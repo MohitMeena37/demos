@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bean Brew partner portal and app, a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--roast:#3B2416;--kraft:#D8C3A0;--paper:#F2E8D8;--green:#5E7F4F;--cherry:#B23A2E;--ink:#24170F;--mute:#7a6553;--line:#cbb595}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:3px}
+.slab{font-family:'Alfa Slab One',Georgia,serif;font-weight:400}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.bn{background:var(--roast);color:#d9c7ad;font-size:13px;text-align:center;padding:9px 16px}.bn b{color:#fff}
+header{padding:56px 0 30px}
+h1{font-family:'Alfa Slab One';font-weight:400;font-size:clamp(44px,6vw,86px);line-height:1;color:var(--roast);max-width:13ch}
+.lede{max-width:52ch;color:var(--mute);font-size:19px;margin-top:18px}
+/* shelf */
+.shelf{margin-top:40px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:end}
+.bag{position:relative;border:0;background:none;text-align:center;padding:0;transition:transform .25s}
+.bag:hover{transform:translateY(-6px)}
+.bag svg{width:100%;height:auto;display:block}
+.bag .nm{font-weight:700;font-size:15px;margin-top:10px;display:block}
+.bag .pr{font-size:13px;color:var(--mute)}
+.bag[aria-pressed=true] .pr{color:var(--cherry);font-weight:700}
+.bag .q{position:absolute;top:14px;right:10px;background:var(--cherry);color:#fff;border-radius:999px;font-size:13px;font-weight:800;min-width:28px;height:28px;display:none;place-items:center;padding:0 8px}
+.bag[aria-pressed=true] .q{display:grid;animation:pop .3s}
+@keyframes pop{from{transform:scale(.3)}}
+.plank{height:16px;background:var(--roast);border-radius:4px;margin-top:-2px;box-shadow:0 14px 20px -12px rgba(0,0,0,.4)}
+.order{margin-top:30px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.card{background:#fff;border-radius:22px;padding:24px;border:1px solid #eadcc6}
+.card h3{font-family:'Alfa Slab One';font-weight:400;font-size:24px;color:var(--roast)}
+.cafe{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.cafe button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600}
+.cafe button[aria-pressed=true]{background:var(--roast);color:#fff;border-color:var(--roast)}
+.line{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px dashed var(--line);font-size:15px}
+.line .ctl{display:flex;gap:8px;align-items:center}
+.line .ctl button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;font-weight:800}
+.empty{color:var(--mute);font-size:15px;padding:16px 0}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin-top:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.cal div{aspect-ratio:1;border-radius:10px;background:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute);position:relative}
+.cal div.d{background:var(--green);color:#fff}
+.cal div.r{background:var(--kraft);color:var(--roast)}
+.freq{display:flex;gap:6px;margin-top:12px}
+.freq button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px;font-weight:700;font-size:14px}
+.freq button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.keys{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}.keys i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.place{margin-top:16px;width:100%;border:0;border-radius:14px;background:var(--cherry);color:#fff;padding:15px;font-weight:800;font-size:16px}
+.place:disabled{opacity:.45}
+.ok{margin-top:12px;font-size:15px;color:var(--green);font-weight:700;min-height:24px}
+section{padding:96px 0}
+h2{font-family:'Alfa Slab One';font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1.02;color:var(--roast);max-width:18ch}
+.sub{color:var(--mute);max-width:56ch;margin-top:14px;font-size:18px}
+.dark{background:var(--roast);color:var(--paper)}
+.dark h2{color:var(--kraft)}.dark .sub{color:#cdb79a}
+.counters{display:grid;grid-template-columns:360px 1fr;gap:40px;margin-top:44px;align-items:start}
+.phone{width:340px;height:690px;border-radius:50px;background:#120b07;padding:11px;box-shadow:0 40px 60px -30px rgba(0,0,0,.6)}
+.scr{width:100%;height:100%;border-radius:40px;background:var(--paper);color:var(--ink);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#120b07;z-index:3}
+.pb{flex:1;padding:50px 16px 16px;overflow:hidden}
+.ven{display:flex;gap:6px;margin:10px 0}
+.ven button{flex:1;border:0;background:#fff;border-radius:12px;padding:9px 4px;font-size:12px;font-weight:700;line-height:1.2}
+.ven button small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.ven button[aria-pressed=true]{background:var(--roast);color:#fff}.ven button[aria-pressed=true] small{color:#d9c7ad}
+.mi{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:11px 12px;margin-bottom:8px;font-size:14px}
+.mi small{display:block;color:var(--mute);font-size:12px}
+.mi button{border:0;background:var(--roast);color:#fff;border-radius:10px;padding:7px 11px;font-weight:700;font-size:13px}
+.ticket{position:absolute;left:12px;right:12px;bottom:14px;background:var(--roast);color:#fff;border-radius:20px;padding:16px;transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.ticket.on{transform:none}
+.ticket b{font-family:'Alfa Slab One';font-weight:400;font-size:40px;color:var(--kraft);display:block;line-height:1}
+.prog{height:8px;border-radius:9px;background:#5a3b28;margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--kraft);transition:width 6s linear}
+.side h3{font-family:'Alfa Slab One';font-weight:400;font-size:28px;color:var(--kraft);margin-bottom:8px}
+.side p{color:#cdb79a;max-width:46ch}
+.side ul{list-style:none;margin-top:20px}
+.side li{padding:14px 0;border-top:1px solid #5a3b28;display:flex;gap:14px}
+.side li b{color:#fff;display:block}
+.side li span{color:#cdb79a;font-size:15px}
+.acc{margin-top:40px;background:#fff;border-radius:24px;border:1px solid #eadcc6;overflow:hidden}
+.acc table{width:100%;border-collapse:collapse;font-size:15px}
+.acc th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:14px 18px;border-bottom:1px solid #eadcc6}
+.acc td{padding:14px 18px;border-bottom:1px solid #f1e6d4}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.pill.l{background:#f7dcd6;color:var(--cherry)}.pill.g{background:#e1ead9;color:var(--green)}.pill.s{background:#f4ead9;color:var(--mute)}
+.acc td button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.acc td button.sent{background:var(--green);border-color:var(--green);color:#fff}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.svc .card p{color:var(--mute);font-size:15px;margin-top:6px}
+.step{display:flex;gap:8px;margin-top:14px}
+.step span{flex:1;height:6px;border-radius:6px;background:#eadcc6}
+.step span.on{background:var(--green)}
+.svc button{margin-top:14px;border:0;background:var(--roast);color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.plan div{border-top:4px solid var(--roast);padding-top:16px}
+.plan small{color:var(--cherry);font-weight:800}
+.plan h3{font-family:'Alfa Slab One';font-weight:400;font-size:24px;color:var(--roast);margin:6px 0 8px}
+.plan p{color:var(--mute);font-size:16px}
+.end{background:var(--kraft)}
+.end p{max-width:56ch;margin-top:14px;font-size:18px}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0}
+.proof div{font-size:15px;color:var(--roast)}.proof b{display:block}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns a{text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:800}
+.btns .p{background:var(--roast);color:#fff}.btns .gh{border:2px solid var(--roast);color:var(--roast)}
+footer{background:var(--roast);color:#b59c80;font-size:13px;padding:22px 0}
+@media (max-width:980px){.order,.counters,.svc,.plan,.proof{grid-template-columns:1fr}.shelf{grid-template-columns:repeat(3,1fr)}.phone{margin:0 auto}.acc{overflow-x:auto}.acc table{min-width:640px}}
+@media (max-width:420px){.wrap{padding:0 18px}.shelf{grid-template-columns:repeat(3,1fr);gap:8px}.bag .nm{font-size:12px}.phone{transform:scale(.92);margin:-26px auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bn"><b>Concept by The Beyond Horizon.</b> A sample built for Bean Brew Coffee to show what we would build. Not affiliated with Bean Brew. Cafe names, orders and accounts here are invented.</div>
+<header><div class="wrap">
+ <h1>Your cafes reorder beans without writing an email.</h1>
+ <p class="lede">A wholesale partner picks origins off the shelf, sets how often they want them, and the roast and delivery days land on your calendar. Try it as a partner cafe.</p>
+ <div class="shelf" id="shelf"></div><div class="plank"></div>
+ <div class="order">
+  <div class="card"><h3>Standing order</h3>
+   <div class="cafe" id="cafe"></div>
+   <div id="lines"></div>
+   <div class="tot"><span>Each delivery</span><span id="tot">AED 0</span></div>
+  </div>
+  <div class="card"><h3>Roast and delivery</h3>
+   <div class="freq" id="freq"><button aria-pressed="false" data-f="7">Weekly</button><button aria-pressed="true" data-f="14">Every 2 weeks</button><button aria-pressed="false" data-f="28">Monthly</button></div>
+   <div class="cal" id="cal"></div>
+   <div class="keys"><span><i style="background:#D8C3A0"></i>Roast day</span><span><i style="background:#5E7F4F"></i>Delivery</span></div>
+   <button class="place" id="place" disabled>Start standing order</button>
+   <div class="ok" id="ok" role="status"></div>
+  </div>
+ </div>
+</div></header>
+
+<section class="dark"><div class="wrap">
+ <h2>Order ahead at all three counters.</h2>
+ <p class="sub">Bean Brew pours inside Glitch and Flayva at Al Ghurair Centre and Lala Land at Uptown Mirdif. Guests pick a counter, pay, and come back when the cup is ready.</p>
+ <div class="counters">
+  <div class="phone"><div class="scr"><div class="isl"></div><div class="pb">
+   <div style="font-size:13px;color:#7a6553">Good morning, Hessa</div>
+   <div class="slab" style="font-size:26px;color:#3B2416;line-height:1.1">Where are you?</div>
+   <div class="ven" id="ven"></div>
+   <div id="pm"></div>
+  </div>
+  <div class="ticket" id="tk"><div style="font-size:13px;color:#d9c7ad" id="tkv"></div><b id="tkn">#204</b><div id="tkt" style="font-size:14px"></div><div class="prog"><i id="pg"></i></div><div style="font-size:12px;color:#d9c7ad;margin-top:8px" id="tks">Grinding</div></div>
+  </div></div>
+  <div class="side"><h3>Why it matters at a mall counter</h3><p>Shoppers walk past a queue. A phone order is a sale you keep, and it tells you who comes back.</p>
+   <ul><li><div><b>One app for every counter</b><span>New sites go live by adding a location, not a new system.</span></div></li>
+   <li><div><b>Beans to take home</b><span>The single origins from your shop sit in the same app, so a latte buyer can leave with a bag of Sidamo.</span></div></li>
+   <li><div><b>Points across counters</b><span>Earned at Lala Land, spent at Glitch.</span></div></li></ul></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>See which cafes are due before they run out.</h2>
+ <p class="sub">Every wholesale account in one list, with its usual reorder rhythm. When a cafe is late, send the reminder from here.</p>
+ <div class="acc"><table><thead><tr><th>Partner cafe</th><th>Usual order</th><th>Last delivery</th><th>Status</th><th></th></tr></thead><tbody id="acc"></tbody></table></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>Training and machine service, booked and tracked.</h2>
+ <p class="sub">The services on your site become requests partners can book and follow, instead of a phone call.</p>
+ <div class="svc" id="svc"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>How we would build it.</h2>
+ <div class="plan">
+  <div><small>Within days</small><h3>Wholesale order form</h3><p>A partner page on beanbrewcoffee.com for standing orders, built on the WooCommerce store you already run.</p></div>
+  <div><small>Weeks 2 to 8</small><h3>Bean Brew app</h3><p>iOS and Android for your three counters: order ahead, points, and beans to take home.</p></div>
+  <div><small>After launch</small><h3>Your monthly team</h3><p>Partner portal, service and training bookings, roast planning, and every new counter added on the same system.</p></div>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <h2>Want partners to reorder on their own?</h2>
+ <p>Reply and we will send the full scope and price.</p>
+ <div class="proof"><div><b>CTO from IIT Roorkee</b>Leads every build</div><div><b>Nine stage factory system</b>In production for a manufacturer in India</div><div><b>Aekshea Foods</b>Ordering system, Europe</div><div><b>Mai Cafe</b>Ordering system, Milwaukee</div></div>
+ <div class="btns"><a class="p" href="mailto:mohit.meena@quantgpttechnologies.in?subject=Bean%20Brew%20portal">Email Mohit</a><a class="gh" href="https://www.instagram.com/thebeyondhorizon_/" target="_blank" rel="noopener">Message us on Instagram</a></div>
+</div></section>
+<footer><div class="wrap">Sample data only. Bean names and prices are from beanbrewcoffee.com; counter names are from Bean Brew's Instagram; partner cafes, orders and drinks are invented. Built by The Beyond Horizon, a software studio.</div></footer>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const B=[['Sidamo','Ethiopia',100,'#B23A2E'],['Kenyan Highlands','Kenya',90,'#5E7F4F'],['Uganda Mountains','Uganda',90,'#C4862F'],['Venezuelan Highlands','Venezuela',100,'#7C4A8A'],['Colombian Mountains','Colombia',100,'#2F6E8C']];
+const q={0:2,1:1};let cafe=0,freq=14;
+function bag(c,o){return '<svg viewBox="0 0 120 160" aria-hidden="true"><path d="M18 22 L102 22 L110 150 Q60 158 10 150Z" fill="#D8C3A0"/><path d="M18 22 L102 22 L104 38 L16 38Z" fill="#c4ab84"/><path d="M30 10 L90 10 L102 22 L18 22Z" fill="#bca075"/><rect x="26" y="62" width="68" height="56" rx="4" fill="#F2E8D8"/><rect x="26" y="62" width="68" height="12" rx="2" fill="'+c+'"/><text x="60" y="94" text-anchor="middle" font-family="Alfa Slab One" font-size="11" fill="#3B2416">'+o.toUpperCase()+'</text><text x="60" y="108" text-anchor="middle" font-family="Manrope" font-size="7" fill="#7a6553">BEAN BREW</text><circle cx="60" cy="46" r="4" fill="#3B2416" opacity=".3"/></svg>'}
+function shelf(){$('#shelf').innerHTML=B.map((b,i)=>'<button class="bag" data-i="'+i+'" aria-pressed="'+!!q[i]+'" aria-label="Add '+b[0]+'"><span class="q">'+(q[i]||'')+'</span>'+bag(b[3],b[1])+'<span class="nm">'+b[0]+'</span><span class="pr">AED '+b[2]+'</span></button>').join('');$$('.bag').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;q[i]=(q[i]||0)+1;render()})}
+const CF=['Sample: Marble Cafe, JLT','Sample: Kite Roastery Bar, Barsha','Sample: Oud Corner, Deira'];
+function cafes(){$('#cafe').innerHTML=CF.map((c,i)=>'<button aria-pressed="'+(i==cafe)+'" data-i="'+i+'">'+c.replace('Sample: ','')+'</button>').join('');$$('#cafe button').forEach(b=>b.onclick=()=>{cafe=+b.dataset.i;cafes()})}
+function lines(){const ks=Object.keys(q).filter(k=>q[k]>0);if(!ks.length){$('#lines').innerHTML='<div class="empty">Tap a bag on the shelf to add it.</div>'}else{$('#lines').innerHTML=ks.map(k=>'<div class="line"><span>'+B[k][0]+'<br><small style="color:#7a6553">'+B[k][1]+', AED '+B[k][2]+' a bag</small></span><span class="ctl"><button data-k="'+k+'" data-d="-1" aria-label="One less">−</button><b>'+q[k]+'</b><button data-k="'+k+'" data-d="1" aria-label="One more">+</button></span></div>').join('');$$('.ctl button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;q[k]=Math.max(0,q[k]+ +b.dataset.d);if(!q[k])delete q[k];render()})}
+ let t=0;for(const k in q)t+=q[k]*B[k][2];$('#tot').textContent='AED '+t;$('#place').disabled=!t}
+function cal(){let h='';for(let d=1;d<=28;d++){const del=(d-3)%freq==0&&d>=3,ro=(d-2)%freq==0&&d>=2;h+='<div class="'+(del?'d':ro?'r':'')+'">'+d+'</div>'}$('#cal').innerHTML=h}
+$$('#freq button').forEach(b=>b.onclick=()=>{$$('#freq button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');freq=+b.dataset.f;cal()});
+$('#place').onclick=()=>{let n=0;for(const k in q)n+=q[k];$('#ok').textContent='Standing order started for '+CF[cafe].replace('Sample: ','')+': '+n+' bags, first roast on the 2nd, delivery on the 3rd.'};
+function render(){shelf();lines()}
+cafes();render();cal();
+/* counters */
+const V=[['Glitch','Al Ghurair'],['Flayva','Al Ghurair'],['Lala Land','Uptown Mirdif']];
+const M=[['Spanish latte','Sample drink',22],['V60, Sidamo','Sample drink',28],['Iced matcha','Sample drink',24]];
+let v=0,n=204;function ven(){$('#ven').innerHTML=V.map((x,i)=>'<button aria-pressed="'+(i==v)+'" data-i="'+i+'">'+x[0]+'<small>'+x[1]+'</small></button>').join('');$$('#ven button').forEach(b=>b.onclick=()=>{v=+b.dataset.i;ven()});
+ $('#pm').innerHTML=M.map((m,i)=>'<div class="mi"><span>'+m[0]+'<small>'+m[1]+', AED '+m[2]+'</small></span><button data-i="'+i+'">Order</button></div>').join('')+'<div class="mi" style="background:#D8C3A0"><span>Sidamo beans to take home<small>From the shop, AED 100</small></span><button data-i="9">Add</button></div>';
+ $$('#pm button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const m=i==9?['Sidamo beans','',100]:M[i];n++;$('#tkv').textContent='Bean Brew at '+V[v][0]+', '+V[v][1];$('#tkn').textContent='#'+n;$('#tkt').textContent=m[0]+', paid AED '+m[2];const tk=$('#tk'),pg=$('#pg');tk.classList.remove('on');pg.style.transition='none';pg.style.width='0';void tk.offsetWidth;tk.classList.add('on');requestAnimationFrame(()=>{pg.style.transition='width 6s linear';pg.style.width='100%'});const st=$('#tks');st.textContent='Grinding';setTimeout(()=>st.textContent='Pulling the shot',2000);setTimeout(()=>st.textContent='Ready at the counter',6000)})}
+ven();
+/* accounts */
+const A=[['Sample: Marble Cafe, JLT','12 bags every 2 weeks','16 days ago','l','Due 2 days ago'],['Sample: Kite Roastery Bar','6 bags weekly','5 days ago','s','Due in 2 days'],['Sample: Oud Corner, Deira','4 bags monthly','33 days ago','l','Due 5 days ago'],['Sample: Palm Office Pantry','3 bags every 2 weeks','6 days ago','g','On track']];
+$('#acc').innerHTML=A.map((a,i)=>'<tr><td><b>'+a[0].replace('Sample: ','')+'</b></td><td>'+a[1]+'</td><td>'+a[2]+'</td><td><span class="pill '+a[3]+'">'+a[4]+'</span></td><td>'+(a[3]=='l'?'<button data-i="'+i+'">Send reminder</button>':'')+'</td></tr>').join('');
+$$('#acc button').forEach(b=>b.onclick=()=>{b.classList.add('sent');b.textContent='Reminder sent'});
+/* service */
+const S=[['Barista training','Two hours on your machine for new staff. Partner picks a date.',['Requested','Trainer booked','Done']],['Machine service','Grinder or boiler issue logged with a photo. Engineer visit tracked to the end.',['Logged','Engineer on the way','Fixed']],['Quality check','Recipe and extraction check against your standard, with notes the cafe keeps.',['Booked','Visited','Report sent']]];
+$('#svc').innerHTML=S.map((s,i)=>'<div class="card"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><div class="step" id="st'+i+'">'+s[2].map((_,j)=>'<span class="'+(j==0?'on':'')+'"></span>').join('')+'</div><div style="font-size:14px;font-weight:700;margin-top:8px" id="sl'+i+'">'+s[2][0]+'</div><button data-i="'+i+'">Move to next step</button></div>').join('');
+const sp=[0,0,0];$$('#svc button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sp[i]<2)sp[i]++;$$('#st'+i+' span').forEach((x,j)=>x.className=j<=sp[i]?'on':'');$('#sl'+i).textContent=S[i][2][sp[i]];if(sp[i]==2)b.disabled=true});
+})();
+</script>
+</body>
+</html>
