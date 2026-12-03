@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Shookra patient app, a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0B2240;--cell:#12355E;--glow:#7FE3E0;--warm:#F2B880;--paper:#F5F7F9;--mute:#9fb3c8;--ink:#0d1b2a;--line:#1f4672}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Public Sans',system-ui,sans-serif;background:var(--deep);color:#fff;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.bn{background:#071628;color:#8aa0b8;font-size:13px;text-align:center;padding:9px 16px}.bn b{color:#fff}
+.hero{position:relative;overflow:hidden;padding:60px 0 90px}
+#cells{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hin{position:relative;z-index:1}
+h1{font-family:Sora;font-weight:300;font-size:clamp(44px,6vw,86px);line-height:1;letter-spacing:-.03em;max-width:13ch}
+h1 b{font-weight:600;color:var(--glow)}
+.lede{max-width:50ch;color:var(--mute);font-size:19px;margin-top:18px}
+.clock{margin-top:40px;display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:stretch}
+.dial{background:rgba(18,53,94,.75);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:28px;padding:26px;display:flex;gap:26px;align-items:center}
+.dial svg{width:240px;height:240px;flex:none}
+.age .k{color:var(--mute);font-size:14px}
+.age b{font-family:Sora;font-weight:600;font-size:64px;line-height:1;display:block}
+.age .d{color:var(--glow);font-weight:700;margin-top:6px}
+.tl{display:flex;gap:6px;margin-top:18px}
+.tl button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.tl button[aria-pressed=true]{background:var(--glow);color:var(--deep);border-color:var(--glow)}
+.mk{background:rgba(18,53,94,.75);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:28px;padding:22px}
+.mk h3{font-family:Sora;font-weight:600;font-size:18px;margin-bottom:6px}
+.mr{display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.mr small{display:block;color:var(--mute);font-size:12px}
+.rng{position:relative;height:10px;border-radius:8px;background:linear-gradient(90deg,#c76b5a 0,#F2B880 30%,#7FE3E0 55%,#7FE3E0 75%,#F2B880 100%);opacity:.9}
+.rng i{position:absolute;top:-5px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--deep);transform:translateX(-50%);transition:left .8s cubic-bezier(.3,1.2,.5,1)}
+.mr .v{text-align:right;font-weight:700;font-family:Sora}
+section{padding:100px 0}
+h2{font-family:Sora;font-weight:300;font-size:clamp(34px,4.4vw,60px);line-height:1.02;letter-spacing:-.02em;max-width:17ch}
+h2 b{font-weight:600;color:var(--glow)}
+.sub{color:var(--mute);max-width:56ch;margin-top:14px;font-size:18px}
+.light{background:var(--paper);color:var(--ink)}
+.light .sub{color:#4b5d70}.light h2 b{color:#127a86}
+.app{display:grid;grid-template-columns:360px 1fr;gap:40px;margin-top:44px;align-items:start}
+.phone{width:340px;height:690px;border-radius:50px;background:#06101c;padding:11px;box-shadow:0 40px 60px -30px rgba(0,0,0,.5)}
+.scr{width:100%;height:100%;border-radius:40px;background:#fff;color:var(--ink);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#06101c;z-index:3}
+.pb{flex:1;padding:52px 16px 10px;overflow:hidden}
+.tabbar{display:flex;border-top:1px solid #e4ebf2;background:#fff}
+.tabbar button{flex:1;border:0;background:none;padding:12px 4px 18px;font-size:12px;font-weight:700;color:#7b8fa3}
+.tabbar button[aria-pressed=true]{color:var(--deep)}
+.view{display:none}.view.on{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.pt{font-family:Sora;font-weight:600;font-size:24px;line-height:1.1}
+.card{background:#f2f6fa;border-radius:16px;padding:12px;margin-top:10px;font-size:14px}
+.card b{font-family:Sora}
+.ses{display:flex;gap:6px;margin-top:8px}
+.ses i{flex:1;height:30px;border-radius:8px;background:#e1e9f1;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#7b8fa3}
+.ses i.d{background:var(--deep);color:#fff}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.slots button{border:1px solid #d6e1ec;background:#fff;border-radius:10px;padding:9px;font-weight:700;font-size:13px}
+.slots button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.cta{width:100%;border:0;border-radius:12px;background:var(--deep);color:#fff;padding:12px;font-weight:700;margin-top:10px}
+.side h3{font-family:Sora;font-weight:600;font-size:24px}
+.side ul{list-style:none;margin-top:14px}
+.side li{padding:14px 0;border-top:1px solid #d6e1ec;display:flex;gap:14px}
+.side li i{font-style:normal;font-family:Sora;font-weight:700;color:#127a86;width:28px}
+.side li b{display:block}
+.side li span{color:#4b5d70;font-size:15px}
+.desk{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.cl{background:var(--cell);border:1px solid var(--line);border-radius:24px;padding:22px}
+.cl h3{font-family:Sora;font-weight:600;font-size:22px}
+.cl .k{color:var(--mute);font-size:14px}
+.due{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:15px;gap:10px}
+.due small{display:block;color:var(--mute);font-size:13px}
+.due button{border:1px solid var(--glow);background:none;color:var(--glow);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.due button.s{background:var(--glow);color:var(--deep)}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.plan div{border-top:1px solid var(--glow);padding-top:16px}
+.plan small{color:var(--glow);font-weight:700}
+.plan h3{font-family:Sora;font-weight:600;font-size:22px;margin:6px 0 8px}
+.plan p{color:var(--mute);font-size:16px}
+.end{background:var(--glow);color:var(--deep)}
+.end p{max-width:56ch;margin-top:14px;font-size:18px}
+.end h2 b{color:var(--deep)}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0}
+.proof div{font-size:15px}.proof b{display:block}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns a{text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:700}
+.btns .p{background:var(--deep);color:#fff}.btns .gh{border:2px solid var(--deep);color:var(--deep)}
+footer{background:#071628;color:#7d93aa;font-size:13px;padding:22px 0}
+@media (max-width:1000px){.clock,.app,.desk,.plan,.proof{grid-template-columns:1fr}.dial{flex-direction:column}.phone{margin:0 auto}.mr{grid-template-columns:110px 1fr 56px}}
+@media (max-width:420px){.wrap{padding:0 18px}.phone{transform:scale(.92);margin:-26px auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bn"><b>Concept by The Beyond Horizon.</b> A sample built for Shookra to show what we would build. Not affiliated with Shookra. The patient, readings and appointments here are invented, not medical data.</div>
+<div class="hero"><canvas id="cells" aria-hidden="true"></canvas><div class="wrap hin">
+ <h1>Measure, intervene, <b>see it move.</b></h1>
+ <p class="lede">Shookra re-measures every patient over time. Here the patient sees it too: their biological age, the screenings from the first visit, and how both change at each re-measure.</p>
+ <div class="clock">
+  <div class="dial"><svg viewBox="0 0 240 240" id="dial" aria-label="Biological age dial"></svg>
+   <div class="age"><div class="k">Sample patient, calendar age 46</div><b id="ba">49</b><div class="k">Biological age</div><div class="d" id="dd"></div>
+    <div class="tl" id="tl"><button aria-pressed="true" data-m="0">First visit</button><button aria-pressed="false" data-m="1">3 months</button><button aria-pressed="false" data-m="2">6 months</button></div></div></div>
+  <div class="mk"><h3>From the three screenings</h3><div id="mks"></div></div>
+ </div>
+</div></div>
+
+<section class="light"><div class="wrap">
+ <h2>One app, from first scan to <b>the next re-measure.</b></h2>
+ <p class="sub">Every "Book a consultation" on shookra.com opens WhatsApp today. The app keeps the booking and everything after it in one place.</p>
+ <div class="app">
+  <div class="phone"><div class="scr"><div class="isl"></div><div class="pb">
+   <div class="view on" id="v0"><div style="font-size:13px;color:#7b8fa3">Good evening, Sara</div><div class="pt">Your results</div><div class="card"><b>Biological age 47</b><br>Down 2 years since your first visit</div><div class="card"><b>Body analysis</b><br>Visceral fat lower, muscle up</div><div class="card"><b>Skin analysis</b><br>Pigmentation improving, hydration steady</div><div class="card"><b>OligoScan</b><br>Magnesium back in range</div></div>
+   <div class="view" id="v1"><div class="pt">Your protocol</div><div class="card"><b>NAD+ Therapy</b>, 6 sessions<div class="ses" id="ses"></div><button class="cta" id="done">Mark today's session done</button></div><div class="card"><b>Morpheus8</b><br>Session 2 of 3, next on 18 Dec</div><div class="card"><b>Re-measure</b><br>Due in 6 weeks with Dr. Bushra Mir</div></div>
+   <div class="view" id="v2"><div class="pt">Book</div><div class="card"><b>Where</b><div class="slots" id="where"><button aria-pressed="true">Business Bay</button><button aria-pressed="false">Andaz, The Palm</button><button aria-pressed="false" style="grid-column:1/-1">Home visit, Dubai</button></div></div><div class="card"><b>Tomorrow</b><div class="slots" id="when"><button aria-pressed="false">10:00</button><button aria-pressed="true">13:30</button><button aria-pressed="false">17:00</button><button aria-pressed="false">20:30</button></div><button class="cta" id="bk">Book IV Therapy</button><div id="bkm" style="margin-top:8px;font-size:13px;color:#127a86;font-weight:700"></div></div></div>
+  </div><div class="tabbar" id="tabs"><button aria-pressed="true" data-v="0">Results</button><button aria-pressed="false" data-v="1">Protocol</button><button aria-pressed="false" data-v="2">Book</button></div></div></div>
+  <div class="side"><h3>What the patient gets</h3><ul>
+   <li><i>01</i><div><b>Readings they can read</b><span>Body, skin and OligoScan results with the physician's notes, shown over time.</span></div></li>
+   <li><i>02</i><div><b>The protocol, step by step</b><span>Sessions, reminders and what to do before each one.</span></div></li>
+   <li><i>03</i><div><b>Booking for both clinics and home</b><span>Business Bay, Andaz Dubai The Palm, or a nurse at home, without a chat thread.</span></div></li>
+   <li><i>04</i><div><b>A reason to come back</b><span>The re-measure date sits on their phone, not in a WhatsApp history.</span></div></li></ul></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>The clinic sees who is <b>due to re-measure.</b></h2>
+ <p class="sub">Both clinics, one list. Patients whose protocol is ending or whose re-measure is due, with one tap to invite them back.</p>
+ <div class="desk" id="desk"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>How we would build it.</h2>
+ <div class="plan">
+  <div><small>Within days</small><h3>Booking that lands</h3><p>A booking form for consultations and home visits that feeds your team, next to the WhatsApp button you already have.</p></div>
+  <div><small>Weeks 2 to 8</small><h3>Shookra patient app</h3><p>iOS and Android in English and Arabic: results over time, protocols, booking for both clinics and home care.</p></div>
+  <div><small>After launch</small><h3>Your monthly team</h3><p>Re-measure lists, memberships, partner offers and the Andaz clinic on the same system.</p></div>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <h2>Want patients to <b>see their good years</b> add up?</h2>
+ <p>Reply and we will send the full scope and price.</p>
+ <div class="proof"><div><b>CTO from IIT Roorkee</b>Leads every build</div><div><b>Nine stage factory system</b>In production for a manufacturer in India</div><div><b>Aekshea Foods</b>Ordering system, Europe</div><div><b>Mai Cafe</b>Ordering system, Milwaukee</div></div>
+ <div class="btns"><a class="p" href="mailto:mohit.meena@quantgpttechnologies.in?subject=Shookra%20patient%20app">Email Mohit</a><a class="gh" href="https://www.instagram.com/thebeyondhorizon_/" target="_blank" rel="noopener">Message us on Instagram</a></div>
+</div></section>
+<footer><div class="wrap">Sample data only. Treatments, screenings, clinics and physician names are from shookra.com. The patient, readings and appointments are invented and are not medical data. Built by The Beyond Horizon, a software studio.</div></footer>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* cells */
+const cv=$('#cells'),cx=cv.getContext('2d');let W,H;const C=[];function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<16;i++)C.push({x:Math.random(),y:Math.random(),r:40+Math.random()*90,p:Math.random()*6});
+let t=0;function draw(){t+=.004;cx.clearRect(0,0,W,H);for(const c of C){const x=c.x*W+Math.sin(t+c.p)*30,y=c.y*H+Math.cos(t*1.3+c.p)*24;const g=cx.createRadialGradient(x,y,c.r*.2,x,y,c.r);g.addColorStop(0,'rgba(127,227,224,.10)');g.addColorStop(.85,'rgba(31,70,114,.35)');g.addColorStop(1,'rgba(127,227,224,.25)');cx.fillStyle=g;cx.beginPath();for(let a=0;a<=Math.PI*2+.01;a+=.2){const rr=c.r*(1+.06*Math.sin(a*3+t*2+c.p));cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.fill()}if(!RM)requestAnimationFrame(draw)}draw();
+/* dial and markers */
+const M=[[49,'',[['Visceral fat','Body analysis',.72,'Level 12','Level 9','Level 8'],['Muscle mass','Body analysis',.38,'31.2 kg','32.4 kg','33.1 kg'],['Magnesium','OligoScan',.22,'Low','Normal','Normal'],['Pigmentation','Skin analysis',.68,'High','Moderate','Moderate'],['Hydration','Skin analysis',.45,'Low','Fair','Good']]],[48,'Down 1 year',null],[47,'Down 2 years',null]];
+const POS=[[.72,.6,.58],[.38,.55,.62],[.22,.6,.62],[.68,.6,.55],[.45,.55,.66]];
+let m=0;function dial(){const ba=M[m][0];const ang=a=>(a-30)/30*270-135;
+ const P=(r,a)=>[120+r*Math.cos((a-90)*Math.PI/180),120+r*Math.sin((a-90)*Math.PI/180)];
+ const arc=(r,a0,a1,col,w,op)=>{const[x0,y0]=P(r,a0),[x1,y1]=P(r,a1);return '<path d="M'+x0+' '+y0+' A'+r+' '+r+' 0 '+(a1-a0>180?1:0)+' 1 '+x1+' '+y1+'" stroke="'+col+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" opacity="'+(op||1)+'"/>'};
+ let s=arc(104,ang(30),ang(60),'#1f4672',12)+arc(80,ang(30),ang(60),'#1f4672',12);
+ s+=arc(104,ang(30),ang(46),'#F2B880',12)+arc(80,ang(30),ang(ba),'#7FE3E0',12);
+ [30,40,50,60].forEach(v=>{const[x,y]=P(124,ang(v));s+='<text x="'+x+'" y="'+(y+4)+'" fill="#6f87a3" font-family="Sora" font-size="11" text-anchor="middle">'+v+'</text>'});
+ s+='<text x="120" y="112" fill="#F2B880" font-family="Sora" font-size="13" text-anchor="middle">calendar 46</text><text x="120" y="134" fill="#7FE3E0" font-family="Sora" font-size="13" text-anchor="middle">biological '+ba+'</text>';
+ $('#dial').innerHTML=s;
+ $('#ba').textContent=ba;$('#dd').textContent=M[m][1]||'3 years above calendar age';
+ const mk=M[0][2];$('#mks').innerHTML=mk.map((r,i)=>'<div class="mr"><span>'+r[0]+'<small>'+r[1]+'</small></span><div class="rng"><i style="left:'+(POS[i][m]*100)+'%"></i></div><span class="v">'+r[3+m]+'</span></div>').join('')}
+$$('#tl button').forEach(b=>b.onclick=()=>{$$('#tl button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');m=+b.dataset.m;dial()});
+dial();
+/* app */
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$$('.view').forEach(v=>v.classList.remove('on'));$('#v'+b.dataset.v).classList.add('on')});
+let sd=3;function ses(){$('#ses').innerHTML=Array.from({length:6},(_,i)=>'<i class="'+(i<sd?'d':'')+'">'+(i+1)+'</i>').join('')}ses();
+$('#done').onclick=()=>{if(sd<6)sd++;ses();if(sd==6)$('#done').textContent='Protocol complete. Re-measure booked'};
+['#where','#when'].forEach(id=>$$(id+' button').forEach(b=>b.onclick=()=>{$$(id+' button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true')}));
+$('#bk').onclick=()=>{$('#bkm').textContent='Booked: IV Therapy, '+$('#where [aria-pressed=true]').textContent+', tomorrow '+$('#when [aria-pressed=true]').textContent+'. Reminder the evening before.'};
+/* desk */
+const D=[['Business Bay','Retail 3, Northside',[['Sample patient A.','Longevity protocol ends Friday','Invite to re-measure'],['Sample patient K.','NAD+ 6 of 6 done','Book review'],['Sample patient R.','Last skin analysis 4 months ago','Invite to re-measure']]],['Andaz Dubai The Palm','Second clinic',[['Sample patient M.','Moving care from Business Bay','Send welcome'],['Sample patient J.','Home visit patient, nearer the Palm','Offer clinic slot'],['Sample patient S.','Morpheus8 2 of 3','Book session 3']]]];
+$('#desk').innerHTML=D.map(c=>'<div class="cl"><h3>'+c[0]+'</h3><div class="k">'+c[1]+'</div>'+c[2].map(r=>'<div class="due"><span>'+r[0]+'<small>'+r[1]+'</small></span><button>'+r[2]+'</button></div>').join('')+'</div>').join('');
+$$('.due button').forEach(b=>b.onclick=()=>{b.classList.add('s');b.textContent='Sent in the app'});
+})();
+</script>
+</body>
+</html>
