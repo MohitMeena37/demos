@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dietlab meal plan app, a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#5F7254;--deep:#25301F;--paper:#F4F3EC;--pro:#3F7D5A;--carb:#E2B03A;--fat:#E06B4A;--mute:#6b6f62;--line:#e1e0d3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;font-stretch:100%;background:var(--paper);color:var(--deep);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--fat);outline-offset:3px}
+.x{font-stretch:125%;font-weight:900;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.bn{background:var(--deep);color:#c9cdbd;font-size:13px;text-align:center;padding:9px 16px}.bn b{color:#fff}
+header{padding:54px 0 80px}
+h1{font-stretch:125%;font-weight:900;font-size:clamp(40px,5.4vw,76px);line-height:.98;max-width:14ch;letter-spacing:-.02em}
+.lede{max-width:52ch;color:var(--mute);font-size:19px;margin-top:16px}
+.lab{margin-top:38px;display:grid;grid-template-columns:1fr 300px 1fr;gap:22px;align-items:stretch}
+.box{background:#fff;border-radius:24px;padding:20px;border:1px solid var(--line)}
+.box h3{font-stretch:125%;font-weight:800;font-size:18px;margin-bottom:10px}
+.goal{display:flex;gap:6px;flex-wrap:wrap}
+.goal button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600}
+.goal button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.dish{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);gap:10px}
+.dish b{font-size:15px;display:block}
+.dish small{color:var(--mute);font-size:12px}
+.dish .m{display:flex;gap:4px;margin-top:4px}
+.dish .m i{font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;color:#fff}
+.dish button{width:34px;height:34px;border-radius:50%;border:0;background:var(--sage);color:#fff;font-weight:800;flex:none}
+.dish button[aria-pressed=true]{background:var(--fat)}
+.flask{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:var(--deep);border-radius:24px;padding:20px;color:#fff}
+.flask svg{width:200px;height:300px;overflow:visible}
+.layer{transition:y .6s cubic-bezier(.3,1.3,.5,1),height .6s cubic-bezier(.3,1.3,.5,1)}
+.kc{font-stretch:125%;font-weight:900;font-size:42px;line-height:1;margin-top:8px}
+.kc small{font-size:14px;font-weight:600;color:#c9cdbd;font-stretch:100%}
+.leg{display:flex;gap:10px;font-size:12px;color:#c9cdbd;margin-top:8px}.leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.read .row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.read .row b{font-stretch:125%;font-weight:900;font-size:26px}
+.bar{height:10px;border-radius:9px;background:#ecebe2;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;transition:width .5s}
+.verdict{margin-top:14px;padding:12px;border-radius:14px;background:#eef3ea;font-weight:700;font-size:15px}
+section{padding:96px 0}
+h2{font-stretch:125%;font-weight:900;font-size:clamp(30px,4vw,54px);line-height:1;max-width:18ch;letter-spacing:-.015em}
+.sub{color:var(--mute);max-width:56ch;margin-top:14px;font-size:18px}
+.dark{background:var(--deep);color:#fff}.dark .sub{color:#c9cdbd}
+.plan{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-top:40px}
+.week{background:#2f3b28;border-radius:24px;padding:22px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{border:0;border-radius:16px;background:#3b4933;color:#fff;padding:12px 6px;text-align:center;min-height:132px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;transition:background .2s}
+.day b{font-stretch:125%;font-weight:800;font-size:15px}
+.day .dots{display:flex;flex-direction:column;gap:4px;width:100%}
+.day .dots span{height:8px;border-radius:5px;background:var(--carb)}
+.day .dots span:nth-child(2){background:var(--pro)}.day .dots span:nth-child(3){background:var(--fat)}
+.day.off{background:#26301f;color:#8e9684}.day.off .dots{opacity:.15}
+.day .st{font-size:11px;color:#c9cdbd}
+.sub2{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.sub2 button{border:1px solid #5a684f;background:none;color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.sub2 button[aria-pressed=true]{background:var(--carb);color:var(--deep);border-color:var(--carb)}
+.acct{background:#fff;color:var(--deep);border-radius:24px;padding:22px}
+.acct h3{font-stretch:125%;font-weight:800;font-size:20px}
+.acct .r{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.acct .r b{font-weight:800}
+.ren{margin-top:12px;padding:12px;border-radius:14px;background:#fbf2dc;font-size:14px}
+.kitchen{margin-top:40px;background:#fff;border-radius:24px;border:1px solid var(--line);overflow:hidden}
+.kh{display:flex;gap:6px;padding:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.kh button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700}
+.kh button[aria-pressed=true]{background:var(--sage);color:#fff;border-color:var(--sage)}
+.kt{width:100%;border-collapse:collapse;font-size:15px}
+.kt th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:12px 18px}
+.kt td{padding:12px 18px;border-top:1px solid #efeee6}
+.kt td.q{font-stretch:125%;font-weight:900;font-size:20px}
+.kt .bg{height:8px;border-radius:5px;background:var(--sage);transition:width .5s}
+.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.pl div{border-top:4px solid var(--deep);padding-top:16px}
+.pl small{color:var(--fat);font-weight:800}
+.pl h3{font-stretch:125%;font-weight:800;font-size:22px;margin:6px 0 8px}
+.pl p{color:var(--mute);font-size:16px}
+.end{background:var(--sage);color:#fff}
+.end p{max-width:56ch;margin-top:14px;font-size:18px;color:#e6eadf}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0}
+.proof div{font-size:15px;color:#e6eadf}.proof b{display:block;color:#fff}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns a{text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:800}
+.btns .p{background:#fff;color:var(--deep)}.btns .gh{border:2px solid #fff;color:#fff}
+footer{background:var(--deep);color:#9aa18f;font-size:13px;padding:22px 0}
+@media (max-width:1000px){.lab,.plan,.pl,.proof{grid-template-columns:1fr}.wk{grid-template-columns:repeat(4,1fr)}.kitchen{overflow-x:auto}.kt{min-width:620px}}
+@media (max-width:420px){.wrap{padding:0 18px}.wk{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bn"><b>Concept by The Beyond Horizon.</b> A sample built for Dietlab to show what we would build. Not affiliated with Dietlab. Customers, plans and kitchen numbers here are invented.</div>
+<header><div class="wrap">
+ <h1>Pick your breakfast. Watch your macros fill.</h1>
+ <p class="lede">Every Dietlab dish already has its calories, protein, carbs and fat on the menu. Put them in an app, and a meal plan builds itself around a goal.</p>
+ <div class="lab">
+  <div class="box"><h3>Breakfast, from your menu</h3><div id="dishes"></div></div>
+  <div class="flask"><svg viewBox="0 0 200 300" aria-label="Macro flask"><defs><clipPath id="cp"><path d="M70 10 H130 V100 L185 270 Q190 290 170 290 H30 Q10 290 15 270 L70 100Z"/></clipPath></defs><g clip-path="url(#cp)"><rect x="0" y="0" width="200" height="300" fill="#2f3b28"/><rect class="layer" id="lf" x="0" width="200" fill="#E06B4A"/><rect class="layer" id="lc" x="0" width="200" fill="#E2B03A"/><rect class="layer" id="lp" x="0" width="200" fill="#3F7D5A"/><line id="tg" x1="0" x2="200" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/></g><path d="M70 10 H130 V100 L185 270 Q190 290 170 290 H30 Q10 290 15 270 L70 100Z" fill="none" stroke="#c9cdbd" stroke-width="4"/><text id="tgl" x="196" fill="#fff" font-family="Archivo" font-size="11" text-anchor="end"></text></svg>
+   <div class="kc" id="kc">0 <small>kcal</small></div><div class="leg"><span><i style="background:#3F7D5A"></i>Protein</span><span><i style="background:#E2B03A"></i>Carbs</span><span><i style="background:#E06B4A"></i>Fat</span></div></div>
+  <div class="box read"><h3>Goal for breakfast</h3><div class="goal" id="goal"></div><div id="rows"></div><div class="verdict" id="ver"></div></div>
+ </div>
+</div></header>
+
+<section class="dark"><div class="wrap">
+ <h2>A meal plan the customer runs, not the phone.</h2>
+ <p class="sub">Pause a day when travelling, change the delivery slot, and renew before it runs out. Every change lands in the kitchen list for that branch.</p>
+ <div class="plan">
+  <div class="week"><div class="wk" id="wk"></div><div class="sub2" id="slot"><button aria-pressed="true" data-s="6 to 8 AM">6 to 8 AM</button><button aria-pressed="false" data-s="11 AM to 1 PM">11 AM to 1 PM</button><button aria-pressed="false" data-s="5 to 7 PM">5 to 7 PM</button></div></div>
+  <div class="acct"><h3>Sample customer: Noura</h3>
+   <div class="r"><span>Plan</span><b>Weight loss, 3 meals</b></div>
+   <div class="r"><span>Branch</span><b>Khalifa City</b></div>
+   <div class="r"><span>Delivery</span><b id="sl">6 to 8 AM</b></div>
+   <div class="r"><span>Days left</span><b id="dl">9</b></div>
+   <div class="ren" id="ren">Tap a day to pause it. Paused days move to the end of the plan.</div></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Tomorrow's prep for every branch.</h2>
+ <p class="sub">Plans, pauses and walk-in orders add up per branch overnight, so each kitchen knows what to cook before the first delivery.</p>
+ <div class="kitchen"><div class="kh" id="kh"></div><table class="kt"><thead><tr><th>Dish</th><th>Portions</th><th style="width:40%"></th></tr></thead><tbody id="kt"></tbody></table></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>How we would build it.</h2>
+ <div class="pl">
+  <div><small>Within days</small><h3>A site that opens</h3><p>Bring dietlabrestaurant.com back with the menu, macros and all five branches, and a plan sign-up form in place of phone calls.</p></div>
+  <div><small>Weeks 2 to 8</small><h3>Dietlab app</h3><p>iOS and Android in English and Arabic: goals, macro tracking, meal plans with pause and renew, online payment.</p></div>
+  <div><small>After launch</small><h3>Your monthly team</h3><p>Kitchen prep lists, driver routes, and every new branch on the same system.</p></div>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <h2>Want plans to renew without a phone call?</h2>
+ <p>Reply and we will send the full scope and price.</p>
+ <div class="proof"><div><b>CTO from IIT Roorkee</b>Leads every build</div><div><b>Nine stage factory system</b>In production for a manufacturer in India</div><div><b>Aekshea Foods</b>Ordering system, Europe</div><div><b>Mai Cafe</b>Ordering system, Milwaukee</div></div>
+ <div class="btns"><a class="p" href="mailto:mohit.meena@quantgpttechnologies.in?subject=Dietlab%20app">Email Mohit</a><a class="gh" href="https://www.instagram.com/thebeyondhorizon_/" target="_blank" rel="noopener">Message us on Instagram</a></div>
+</div></section>
+<footer><div class="wrap">Sample data only. Dish names, prices and macros are from the Dietlab menu linked on Dietlab's Linktree. Customers, plans and portions are invented. Built by The Beyond Horizon, a software studio.</div></footer>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const D=[['Grilled Halloumi',25,331,16,33,15],['Mighty Life',27,427,25,35,20],['Omelette Sandwich',22,369,21,31,18],['Exotic Berry Bowl',27,403,11,71,9],['Healthy Pan Cake',25,375,17,46,15],['Pizza Omelette',27,457,29,23,28],['Avo Fitness',27,407,22,28,23]];
+const G=[['Weight loss',450,30],['Muscle gain',750,50],['Balanced',600,35]];
+let g=0,pick=new Set([5]);
+function goal(){$('#goal').innerHTML=G.map((x,i)=>'<button aria-pressed="'+(i==g)+'" data-i="'+i+'">'+x[0]+'</button>').join('');$$('#goal button').forEach(b=>b.onclick=()=>{g=+b.dataset.i;goal();calc()})}
+function dishes(){$('#dishes').innerHTML=D.map((d,i)=>'<div class="dish"><span><b>'+d[0]+'</b><small>AED '+d[1]+', '+d[2]+' kcal</small><span class="m"><i style="background:#3F7D5A">P '+d[3]+'g</i><i style="background:#E2B03A;color:#25301F">C '+d[4]+'g</i><i style="background:#E06B4A">F '+d[5]+'g</i></span></span><button aria-pressed="'+pick.has(i)+'" data-i="'+i+'" aria-label="Add '+d[0]+'">'+(pick.has(i)?'−':'+')+'</button></div>').join('');$$('.dish button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;pick.has(i)?pick.delete(i):pick.add(i);dishes();calc()})}
+function calc(){let k=0,p=0,c=0,f=0,a=0;pick.forEach(i=>{const d=D[i];a+=d[1];k+=d[2];p+=d[3];c+=d[4];f+=d[5]});
+ const T=G[g],max=1000,H=280,base=290;const hp=p*4/max*H,hc=c*4/max*H,hf=f*9/max*H;
+ let y=base;const set=(id,h)=>{const r=$(id);y-=h;r.setAttribute('y',y);r.setAttribute('height',h)};set('#lp',hp);set('#lc',hc);set('#lf',hf);
+ const ty=base-T[1]/max*H;$('#tg').setAttribute('y1',ty);$('#tg').setAttribute('y2',ty);$('#tgl').setAttribute('y',ty-6);$('#tgl').textContent='goal '+T[1];
+ $('#kc').innerHTML=k+' <small>kcal, AED '+a+'</small>';
+ $('#rows').innerHTML=[['Calories',k,T[1],'#25301F',' kcal'],['Protein',p,T[2],'#3F7D5A',' g']].map(r=>'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'<small style="font-size:13px;font-weight:600;color:#6b6f62"> / '+r[2]+r[4]+'</small></b></div><div class="bar"><i style="width:'+Math.min(100,r[1]/r[2]*100)+'%;background:'+r[3]+'"></i></div>').join('');
+ $('#ver').textContent=!pick.size?'Add a dish to start.':k>T[1]*1.1?'Over the goal by '+(k-T[1])+' kcal. Swap one dish.':p<T[2]?'Calories fit. Protein is '+(T[2]-p)+' g short.':'On target. Save as tomorrow\'s breakfast.'}
+goal();dishes();calc();
+/* week */
+const W=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];const off=new Set([6]);let left=9;
+function wk(){$('#wk').innerHTML=W.map((d,i)=>'<button class="day'+(off.has(i)?' off':'')+'" data-i="'+i+'"><b>'+d+'</b><span class="dots"><span></span><span></span><span></span></span><span class="st">'+(off.has(i)?'Paused':'3 meals')+'</span></button>').join('');$$('.day').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(off.has(i)){off.delete(i)}else{off.add(i)}wk();$('#ren').textContent=off.size+' day'+(off.size==1?'':'s')+' paused this week. Plan now ends '+(off.size)+' day'+(off.size==1?'':'s')+' later; Khalifa City kitchen list updated.'})}
+$$('#slot button').forEach(b=>b.onclick=()=>{$$('#slot button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#sl').textContent=b.dataset.s});
+wk();
+/* kitchen */
+const B=['Al Nahyan','Khalifa City','Al Shahama','Branch 3','Branch 4'];const K={0:[['Pizza Omelette',64],['Mighty Life',48],['Grilled Halloumi',41],['Exotic Berry Bowl',30]],1:[['Mighty Life',57],['Avo Fitness',44],['Healthy Pan Cake',39],['Omelette Sandwich',22]],2:[['Grilled Halloumi',26],['Pizza Omelette',21],['Exotic Berry Bowl',18],['Avo Fitness',12]],3:[['Omelette Sandwich',33],['Mighty Life',29],['Healthy Pan Cake',20],['Grilled Halloumi',14]],4:[['Avo Fitness',31],['Pizza Omelette',27],['Mighty Life',19],['Exotic Berry Bowl',11]]};
+let kb=0;function kit(){$('#kh').innerHTML=B.map((b,i)=>'<button aria-pressed="'+(i==kb)+'" data-i="'+i+'">'+b+(i>2?' (sample)':'')+'</button>').join('');$$('#kh button').forEach(b=>b.onclick=()=>{kb=+b.dataset.i;kit()});
+ const r=K[kb],mx=Math.max(...r.map(x=>x[1]));$('#kt').innerHTML=r.map(x=>'<tr><td>'+x[0]+'</td><td class="q">'+x[1]+'</td><td><div class="bg" style="width:'+(x[1]/mx*100)+'%"></div></td></tr>').join('')}
+kit();
+})();
+</script>
+</body>
+</html>
