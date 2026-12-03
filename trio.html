@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TRIO order ahead app, a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--esp:#2B1D16;--esp2:#3C2A21;--saf:#E3A52B;--mat:#8DB36B;--milk:#FFFFFF;--foam:#F3EEE8;--mute:#7A6A60;--line:#E7DED5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Outfit,system-ui,sans-serif;background:#fff;color:var(--esp);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:3px;border-radius:6px}
+.bod{font-family:'Bodoni Moda',Didot,serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.bn{background:var(--esp);color:#cbb9ad;font-size:13px;text-align:center;padding:9px 16px}
+.bn b{color:#fff}
+
+.hero{background:var(--esp);color:#fff;padding:56px 0 80px;position:relative;overflow:hidden}
+.hg{display:grid;grid-template-columns:1fr 360px 1fr;gap:44px;align-items:center}
+.hero h1{font-family:'Bodoni Moda';font-weight:500;font-size:clamp(44px,5.2vw,76px);line-height:1;letter-spacing:-.01em}
+.hero p{color:#cbb9ad;font-size:18px;margin-top:18px;max-width:34ch}
+.facts{margin-top:26px;display:flex;flex-direction:column;gap:8px;font-size:15px;color:#e8dcd2}
+.facts span b{color:var(--saf);font-weight:600}
+.cupw{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cup{position:relative;width:200px;height:250px}
+.cup svg{position:absolute;inset:0;width:100%;height:100%}
+.lbl{font-family:'Bodoni Moda';font-size:28px;text-align:center;min-height:40px}
+.price{color:#cbb9ad;font-size:15px;text-align:center}
+.phone{width:360px;height:730px;border-radius:52px;background:#120c09;padding:11px;box-shadow:0 40px 70px -30px #000}
+.scr{width:100%;height:100%;border-radius:42px;background:#fff;color:var(--esp);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:98px;height:27px;border-radius:20px;background:#120c09;z-index:5}
+.body{flex:1;overflow-y:auto;padding:52px 16px 14px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.h{font-size:13px;color:var(--mute)}
+.t{font-family:'Bodoni Moda';font-weight:500;font-size:26px;line-height:1.05;margin:2px 0 12px}
+.br{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-bottom:10px}
+.br::-webkit-scrollbar{display:none}
+.br button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:600;white-space:nowrap}
+.br button small{color:var(--mute);font-weight:500;margin-left:4px}
+.br button[aria-pressed=true]{background:var(--esp);color:#fff;border-color:var(--esp)}
+.br button[aria-pressed=true] small{color:#cbb9ad}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.it{border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px;text-align:left;position:relative}
+.it b{display:block;font-size:14px;line-height:1.2;padding-right:16px}
+.it span{font-size:13px;color:var(--mute)}
+.it i{position:absolute;top:10px;right:10px;width:14px;height:14px;border-radius:50%}
+.it[aria-pressed=true]{border-color:var(--esp);box-shadow:0 0 0 1px var(--esp) inset}
+.opt{display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap}
+.opt button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;font-size:13px;font-weight:600}
+.opt button[aria-pressed=true]{background:var(--foam);border-color:var(--esp)}
+.time{margin-top:8px;font-size:14px;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--esp)}
+.go{width:100%;border:0;border-radius:14px;background:var(--esp);color:#fff;padding:14px;font-weight:700;margin-top:10px}
+.ready{position:absolute;inset:0;background:var(--esp);color:#fff;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;z-index:4}
+.ready.on{display:flex;animation:up .4s}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.ring{width:150px;height:150px;position:relative;margin:16px 0}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:'Bodoni Moda';font-size:40px}
+.stamps{display:flex;gap:7px;margin:14px 0 6px}
+.stamps i{width:22px;height:22px;border-radius:50%;border:2px solid #6b5345}
+.stamps i.on{background:var(--saf);border-color:var(--saf)}
+.stamps i.new{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+.ready button{margin-top:16px;border:1px solid #6b5345;background:transparent;color:#fff;border-radius:999px;padding:10px 18px;font-weight:600}
+
+section{padding:100px 0}
+h2{font-family:'Bodoni Moda';font-weight:500;font-size:clamp(36px,4.4vw,60px);line-height:1.04;max-width:18ch}
+.sub{color:var(--mute);max-width:58ch;margin-top:14px;font-size:18px}
+
+/* limited */
+.lim{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:46px;align-items:center}
+.card{border:1px solid var(--line);border-radius:24px;padding:24px;background:#fff}
+.card h3{font-family:'Bodoni Moda';font-weight:500;font-size:28px;line-height:1.1}
+.card p{color:var(--mute);font-size:15px;margin:6px 0 14px}
+.who{display:flex;flex-direction:column;gap:8px}
+.who label{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;cursor:pointer}
+.who label span{font-weight:500;color:var(--mute);font-size:14px}
+.who input{accent-color:var(--esp);margin-right:10px}
+.send{border:0;border-radius:999px;background:var(--saf);color:var(--esp);padding:14px 22px;font-weight:700;margin-top:14px}
+.send:disabled{opacity:.75}
+.lock{background:linear-gradient(160deg,#4a3428,#2B1D16);border-radius:30px;padding:28px 18px;min-height:360px;color:#fff;position:relative;overflow:hidden}
+.lock .tm{text-align:center;font-size:54px;font-weight:600;line-height:1}
+.lock .dt{text-align:center;color:#cbb9ad;font-size:14px;margin-bottom:24px}
+.pn{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border-radius:16px;padding:12px;font-size:14px;margin-bottom:8px;animation:up .45s backwards}
+.pn b{display:block}
+.pn span{color:#eadfd5}
+.res{margin-top:10px;color:#e8dcd2;font-size:14px;min-height:20px}
+
+/* owner */
+.own{background:var(--foam)}
+.board{margin-top:44px;background:#fff;border-radius:24px;border:1px solid var(--line);padding:24px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
+.kp small{color:var(--mute);font-size:14px;display:block}
+.kp b{font-family:'Bodoni Moda';font-size:40px;font-weight:500;line-height:1.1}
+.bg{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.brow{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;padding:7px 0;font-size:15px}
+.brow i{height:12px;border-radius:6px;background:var(--esp);transition:width .8s}
+.brow b{text-align:right;font-variant-numeric:tabular-nums}
+.stock h4{font-size:15px;margin-bottom:8px}
+.sk{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--foam);margin-bottom:6px;font-size:15px}
+.sk em{font-style:normal;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:#fff}
+.sk em.low{background:#fde7cc;color:#8a4b00}
+.move{border:0;border-radius:10px;background:var(--esp);color:#fff;padding:9px 14px;font-weight:600;font-size:14px;margin-top:8px}
+
+.plan{display:grid;grid-template-columns:repeat(3,1fr);margin-top:46px;border-top:1px solid var(--esp)}
+.plan div{padding:20px 26px 0 0}
+.plan small{color:#a06d0c;font-weight:700}
+.plan h3{font-family:'Bodoni Moda';font-weight:500;font-size:28px;line-height:1.1;margin:6px 0 10px}
+.plan p{color:var(--mute);font-size:16px}
+.end{background:var(--esp);color:#fff}
+.end p{color:#cbb9ad;max-width:58ch;font-size:18px;margin-top:16px}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #5a4337;margin:40px 0}
+.proof div{padding:16px 16px 0 0;font-size:15px;color:#cbb9ad}
+.proof b{display:block;color:#fff;font-weight:600}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns a{text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:700}
+.btns .p{background:var(--saf);color:var(--esp)}
+.btns .gh{border:2px solid #fff;color:#fff}
+footer{background:#120c09;color:#9c8a7e;font-size:13px;padding:22px 0}
+
+@media (max-width:1080px){.hg{grid-template-columns:1fr;justify-items:center;text-align:center}.hero p{margin:18px auto 0}.facts{align-items:center}.lim,.bg{grid-template-columns:1fr}.kp{grid-template-columns:1fr 1fr;row-gap:12px}}
+@media (max-width:560px){.wrap{padding:0 18px}.phone{transform:scale(.9);margin:-36px 0}.plan,.proof{grid-template-columns:1fr}.brow{grid-template-columns:110px 1fr 56px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bn"><b>Concept by The Beyond Horizon.</b> A sample built for TRIO to show what we would build. Not affiliated with TRIO. Orders, numbers and customers here are invented.</div>
+
+<header class="hero">
+ <div class="wrap hg">
+  <div>
+   <h1>Order ahead at any of ten TRIOs.</h1>
+   <p>Pick a branch, build the drink, choose a pickup time. The cup fills as you go, and the stamp lands when it is ready.</p>
+   <div class="facts"><span>Menu and prices from <b>trio.ae</b></span><span>Ten branches from Dubai Mall to <b>Lagoon Stop</b></span></div>
+  </div>
+  <div class="phone"><div class="scr"><div class="isl"></div>
+   <div class="body">
+    <div class="h">Good morning, Hamdan</div><div class="t">Where are you picking up?</div>
+    <div class="br" id="br"></div>
+    <div class="menu" id="menu"></div>
+    <div class="opt" id="milk"><button aria-pressed="true" data-m="Full cream">Full cream</button><button aria-pressed="false" data-m="Oat">Oat +3</button><button aria-pressed="false" data-m="Almond">Almond +3</button></div>
+    <div class="opt" id="shot"><button aria-pressed="true" data-s="1">Single</button><button aria-pressed="false" data-s="2">Extra shot +4</button></div>
+    <div class="time"><span>Pickup in</span><b id="tv">10 min</b></div>
+    <input type="range" id="tm" min="5" max="45" step="5" value="10" aria-label="Pickup time">
+    <button class="go" id="go">Order and pay</button>
+   </div>
+   <div class="ready" id="ready">
+    <div class="h" style="color:#cbb9ad" id="rb">TRIO Dubai Mall</div>
+    <div class="ring"><svg viewBox="0 0 150 150" width="150" height="150"><circle cx="75" cy="75" r="66" fill="none" stroke="#4a3428" stroke-width="10"/><circle id="arc" cx="75" cy="75" r="66" fill="none" stroke="#E3A52B" stroke-width="10" stroke-linecap="round" stroke-dasharray="414.7" stroke-dashoffset="414.7"/></svg><b id="rt">10</b></div>
+    <div id="rs">Your order is with the barista</div>
+    <div class="stamps" id="stamps"></div>
+    <div class="h" style="color:#cbb9ad" id="sl">7 of 8 stamps. The next drink is on us.</div>
+    <button id="again">Order something else</button>
+   </div>
+  </div></div>
+  <div class="cupw">
+   <div class="cup"><svg viewBox="0 0 200 250" aria-hidden="true">
+    <defs><clipPath id="cc"><path d="M30 40 L170 40 L152 235 Q150 245 140 245 L60 245 Q50 245 48 235 Z"/></clipPath></defs>
+    <g clip-path="url(#cc)"><rect id="l1" x="0" y="245" width="200" height="0" fill="#3C2A21"/><rect id="l2" x="0" y="245" width="200" height="0" fill="#E8D8C4"/><rect id="l3" x="0" y="245" width="200" height="0" fill="#F7F1EA"/></g>
+    <path d="M30 40 L170 40 L152 235 Q150 245 140 245 L60 245 Q50 245 48 235 Z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+    <rect x="22" y="30" width="156" height="12" rx="4" fill="#fff" fill-opacity=".85"/>
+   </svg></div>
+   <div class="lbl" id="cl">Hot Spanish Latte</div><div class="price" id="cp">AED 32</div>
+  </div>
+ </div>
+</header>
+
+<section>
+ <div class="wrap">
+  <h2>Limited drinks, told to the right regulars.</h2>
+  <p class="sub">On 2 and 3 December the Saffron Latte was only at Jumeirah and Mirdif. With the app, it goes straight to the people who drink at those two branches. Pick who hears about it.</p>
+  <div class="lim">
+   <div class="card">
+    <h3>Saffron Latte, for Eid Al Etihad</h3>
+    <p>Only at TRIO Jumeirah and Mirdif, 2 and 3 December.</p>
+    <div class="who" id="who">
+     <label><span style="color:inherit;font-weight:600"><input type="checkbox" checked data-n="1240">Regulars at Jumeirah</span><span>1,240</span></label>
+     <label><span style="color:inherit;font-weight:600"><input type="checkbox" checked data-n="980">Regulars at Mirdif 35</span><span>980</span></label>
+     <label><span style="color:inherit;font-weight:600"><input type="checkbox" data-n="610">Spanish Latte lovers within 5 km</span><span>610</span></label>
+    </div>
+    <button class="send" id="push">Send to 2,220 people</button>
+   </div>
+   <div class="lock" id="lock"><div class="tm">8:05</div><div class="dt">Wednesday 2 December</div><div id="pns"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="own">
+ <div class="wrap">
+  <h2>All ten branches on one screen.</h2>
+  <p class="sub">What sold, where, and what is about to run out, while there is still time to move stock between branches.</p>
+  <div class="board">
+   <div class="kp">
+    <div><small>App orders today</small><b id="k1">0</b></div>
+    <div><small>Average wait</small><b>6 min</b></div>
+    <div><small>Repeat customers</small><b>58%</b></div>
+    <div><small>Stamps redeemed</small><b>142</b></div>
+   </div>
+   <div class="bg">
+    <div id="bars"></div>
+    <div class="stock">
+     <h4>Bakery, low before noon</h4>
+     <div class="sk"><span>Pain au Chocolat, Dubai Mall</span><em class="low" id="s1">4 left</em></div>
+     <div class="sk"><span>Blueberry Custard Danish, DFC</span><em class="low">6 left</em></div>
+     <div class="sk"><span>Pain au Chocolat, Marsa Boulevard</span><em id="s2">22 left</em></div>
+     <button class="move" id="mv">Move 10 from Marsa Boulevard to Dubai Mall</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>How we would build it.</h2>
+  <div class="plan">
+   <div><small>Within days</small><h3>Order ahead on the web</h3><p>A pickup page for every branch from your current menu, so Instagram followers can order today.</p></div>
+   <div><small>Weeks 2 to 8</small><h3>The TRIO app</h3><p>iOS and Android in English and Arabic, with order ahead, payments, stamps, limited drink alerts and a drive up option at Last Exit.</p></div>
+   <div><small>After launch</small><h3>Your monthly team</h3><p>Owner dashboard, bakery stock across branches, gifting, beans to order, and every new branch on the same system.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="end">
+ <div class="wrap">
+  <h2>Want TRIO in every regular's pocket?</h2>
+  <p>Built to sit next to your till system, not replace it. Reply and we will send the full scope and price.</p>
+  <div class="proof">
+   <div><b>CTO from IIT Roorkee</b>Leads every build</div>
+   <div><b>Nine stage factory system</b>In production for a manufacturer in India</div>
+   <div><b>Aekshea Foods</b>Ordering system, Europe</div>
+   <div><b>Mai Cafe</b>Ordering system, Milwaukee</div>
+  </div>
+  <div class="btns"><a class="p" href="mailto:mohit.meena@quantgpttechnologies.in?subject=TRIO%20app">Email Mohit</a><a class="gh" href="https://www.instagram.com/thebeyondhorizon_/" target="_blank" rel="noopener">Message us on Instagram</a></div>
+ </div>
+</section>
+<footer><div class="wrap">Sample data only. Customers, order counts and stock here are invented. Menu prices are from trio.ae. Built by The Beyond Horizon, a software studio.</div></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const B=[['Dubai Mall',6],['Festival City',4],['Marsa Blvd',3],['Last Exit',8],['Jumeirah',5],['Mirdif 35',4],['Syde',2],['Al Jimi',3],['Umbrella Beach',2],['Lagoon Stop',3]];
+const M=[['Hot Spanish Latte',32,['#3C2A21',.35,'#E8D8C4',.45,'#F7F1EA',.12]],['Iced Spanish Latte',32,['#3C2A21',.3,'#EADBC9',.5,'#ffffff',.1]],['Flat White',27,['#3C2A21',.45,'#E6D3BF',.38,'#F7F1EA',.08]],['Crème Macchiato',29,['#F2E6D8',.45,'#3C2A21',.25,'#FFF8EF',.2]],['Marble Strawberry Matcha',41,['#E58C9A',.3,'#8DB36B',.35,'#F7F1EA',.25]],['Caramel Shortbread Matcha',45,['#C98A3D',.25,'#8DB36B',.45,'#F7F1EA',.2]]];
+let br=0,it=0,milk=0,shot=0;
+$('#br').innerHTML=B.map((b,i)=>'<button aria-pressed="'+(i==0)+'" data-i="'+i+'">'+b[0]+'<small>'+b[1]+' min</small></button>').join('');
+$$('#br button').forEach(b=>b.onclick=()=>{$$('#br button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');br=+b.dataset.i});
+$('#menu').innerHTML=M.map((m,i)=>'<button class="it" aria-pressed="'+(i==0)+'" data-i="'+i+'"><i style="background:'+m[2][2]+'"></i><b>'+m[0]+'</b><span>AED '+m[1]+'</span></button>').join('');
+$$('#menu .it').forEach(b=>b.onclick=()=>{$$('#menu .it').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');it=+b.dataset.i;cup()});
+function grp(id,cb){$$(id+' button').forEach(b=>b.onclick=()=>{$$(id+' button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');cb(b);cup()})}
+grp('#milk',b=>milk=b.dataset.m=='Full cream'?0:3);grp('#shot',b=>shot=b.dataset.s=='2'?4:0);
+$('#tm').oninput=()=>$('#tv').textContent=$('#tm').value+' min';
+function cup(){const m=M[it],c=m[2];let y=245;const H=205;
+ [['#l1',c[0],c[1]+(shot?.08:0)],['#l2',c[2],c[3]],['#l3',c[4],c[5]]].forEach(([id,col,h],k)=>{const r=$(id);const hh=H*h;y-=hh;r.setAttribute('fill',col);
+  if(RM){r.setAttribute('y',y);r.setAttribute('height',hh)}else{r.animate([{y:245,height:0},{y:y,height:hh}],{duration:700,delay:k*250,fill:'forwards',easing:'cubic-bezier(.3,.7,.2,1)'});r.setAttribute('y',y);r.setAttribute('height',hh)}});
+ $('#cl').textContent=m[0];$('#cp').textContent='AED '+(m[1]+milk+shot)}
+cup();
+let stamps=6;
+$('#go').onclick=()=>{const T=+$('#tm').value;$('#rb').textContent='TRIO '+B[br][0];$('#ready').classList.add('on');stamps=Math.min(8,stamps+1);
+ $('#stamps').innerHTML=[...Array(8)].map((_,i)=>'<i class="'+(i<stamps?'on':'')+(i==stamps-1?' new':'')+'"></i>').join('');
+ $('#sl').textContent=stamps>=8?'8 of 8 stamps. Your next drink is free.':stamps+' of 8 stamps. One more for a free drink.';
+ let s=T;$('#rt').textContent=s;$('#rs').textContent='Your '+M[it][0]+' is with the barista';const arc=$('#arc');arc.style.transition='none';arc.style.strokeDashoffset=414.7;
+ const t0=performance.now(),D=RM?10:4500;(function f(n){const p=Math.min(1,(n-t0)/D);arc.style.strokeDashoffset=414.7*(1-p);$('#rt').textContent=Math.max(0,Math.ceil(T*(1-p)));if(p<1)requestAnimationFrame(f);else{$('#rt').textContent='✓';$('#rs').textContent='Ready at the pickup shelf, under Hamdan'}})(t0)};
+$('#again').onclick=()=>$('#ready').classList.remove('on');
+
+/* limited */
+function tot(){const n=$$('#who input:checked').reduce((a,i)=>a+ +i.dataset.n,0);$('#push').textContent='Send to '+n.toLocaleString('en-GB')+' people';return n}
+$$('#who input').forEach(i=>i.onchange=tot);
+$('#push').onclick=e=>{const n=tot();if(!n)return;e.target.disabled=true;e.target.textContent='Sent to '+n.toLocaleString('en-GB');
+ const P=[['TRIO','Saffron Latte is here for Eid Al Etihad. Only at Jumeirah and Mirdif, today and tomorrow.'],['TRIO','Tap to order ahead. Ready in 8 minutes at TRIO Jumeirah.']];
+ $('#pns').innerHTML='';P.forEach((p,i)=>setTimeout(()=>{const d=document.createElement('div');d.className='pn';d.innerHTML='<b>'+p[0]+'</b><span>'+p[1]+'</span>';$('#pns').appendChild(d)},RM?0:300+i*900));
+ setTimeout(()=>{const r=document.createElement('div');r.className='res';r.textContent='By 10:00: '+Math.round(n*.07)+' orders from this message.';$('#lock').appendChild(r)},RM?0:2400)};
+
+/* owner */
+const S=[['Dubai Mall',312],['Festival City',268],['Jumeirah',241],['Mirdif 35',197],['Last Exit',188],['Marsa Blvd',144],['Al Jimi',121],['Syde',98],['Lagoon Stop',76],['Umbrella Beach',64]];
+$('#bars').innerHTML=S.map(s=>'<div class="brow"><span>'+s[0]+'</span><i style="width:0"></i><b>'+s[1]+'</b></div>').join('');
+let done=false;new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!done){done=true;$$('.brow i').forEach((b,i)=>setTimeout(()=>b.style.width=(S[i][1]/312*100)+'%',RM?0:i*80));const tot=S.reduce((a,b)=>a+b[1],0),t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1200);$('#k1').textContent=Math.round(tot*p).toLocaleString('en-GB');if(p<1)requestAnimationFrame(f)})(t0)}})},{threshold:.3}).observe($('.board'));
+$('#mv').onclick=e=>{e.target.disabled=true;e.target.textContent='Driver booked, arriving 10:40';$('#s1').textContent='14 at 10:40';$('#s1').classList.remove('low');$('#s2').textContent='12 left'};
+})();
+</script>
+</body>
+</html>
