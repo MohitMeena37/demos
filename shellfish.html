@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Shellfish Bar bookings and boil builder, a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D62828;--ink:#151212;--butter:#F6C445;--kraft:#C9A27A;--paper:#EBDDC7;--mute:#6e5f52;--line:#d6c4a8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Barlow,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.bn{background:var(--ink);color:#bfb3a3;font-size:13px;text-align:center;padding:9px 16px}.bn b{color:#fff}
+header{background:var(--red);color:#fff;padding:50px 0 70px;position:relative;overflow:hidden}
+h1{font-family:'Bowlby One';font-weight:400;font-size:clamp(44px,6.2vw,92px);line-height:.92;text-transform:uppercase;max-width:12ch}
+.lede{max-width:46ch;font-size:19px;margin-top:16px;color:#ffe1dc}
+.build{margin-top:36px;display:grid;grid-template-columns:1fr 380px 1fr;gap:20px;align-items:stretch}
+.col{background:#fff;color:var(--ink);border-radius:22px;padding:20px}
+.col h3{font-family:'Bowlby One';font-weight:400;font-size:20px;text-transform:uppercase;margin-bottom:10px}
+.ch{display:flex;flex-direction:column;gap:8px}
+.ch button{border:2px solid #eee2d0;background:#fbf6ee;border-radius:14px;padding:11px 12px;text-align:left;font-weight:700;font-size:15px;line-height:1.25}
+.ch button small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.ch button[aria-pressed=true]{border-color:var(--ink);background:var(--butter)}
+.heat{margin-top:16px}
+.heat input{width:100%;accent-color:var(--red)}
+.heat .lv{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-weight:700}
+.bagw{background:var(--ink);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+.bagw svg{width:260px;height:300px;overflow:visible}
+#bag{transform-origin:130px 280px}
+#bag.shake{animation:shake .9s ease}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-7deg)}60%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+.steam path{animation:rise 2.4s infinite ease-in-out;opacity:.0}
+.steam path:nth-child(2){animation-delay:.8s}.steam path:nth-child(3){animation-delay:1.6s}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}40%{opacity:.6}100%{opacity:0;transform:translateY(-30px)}}
+.bagw .lab{color:#fff;font-family:'Bowlby One';font-size:22px;text-transform:uppercase;text-align:center;line-height:1.1;margin-top:6px}
+.bagw .lab small{display:block;font-family:Barlow;font-size:14px;color:#bfb3a3;text-transform:none;font-weight:600}
+.shk{margin-top:12px;border:0;border-radius:999px;background:var(--butter);color:var(--ink);padding:12px 22px;font-weight:800;font-size:15px}
+section{padding:96px 0}
+h2{font-family:'Bowlby One';font-weight:400;font-size:clamp(32px,4.4vw,60px);line-height:.98;text-transform:uppercase;max-width:16ch}
+.sub{color:var(--mute);max-width:56ch;margin-top:14px;font-size:18px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.form{background:#fff;border-radius:22px;padding:24px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.form h3{font-family:'Bowlby One';font-weight:400;font-size:22px;text-transform:uppercase}
+.form .k{font-size:13px;color:var(--mute);margin-bottom:12px}
+.fld{border:1px solid #e6d9c4;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:15px;color:#9a8a78;background:#fbf7f0}
+.fld.miss{border-style:dashed;border-color:var(--red);color:var(--red);background:#fff2f0;font-weight:700}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pill{border:1px solid #e6d9c4;border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:15px;background:#fbf7f0}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.send{width:100%;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:16px;margin-top:8px}
+.send.old{background:#e6d9c4;color:var(--ink)}.send.new{background:var(--red);color:#fff}
+.out{margin-top:12px;min-height:70px;font-size:15px;font-weight:600}
+.flyer{position:absolute;left:50%;top:60%;width:40px;height:28px;background:var(--butter);border-radius:4px;transform:translate(-50%,0);opacity:0}
+.flyer.void{animation:void 1.4s forwards}
+@keyframes void{0%{opacity:1}100%{opacity:0;transform:translate(-50%,-260px) scale(.1) rotate(200deg)}}
+.inbox{background:var(--ink);color:#fff;border-radius:14px;padding:12px;margin-top:10px;font-size:14px;display:none}
+.inbox.on{display:block;animation:pop .4s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.board{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.br{background:var(--ink);color:#fff;border-radius:22px;padding:22px}
+.br h3{font-family:'Bowlby One';font-weight:400;font-size:24px;text-transform:uppercase}
+.br .k{color:#bfb3a3;font-size:14px}
+.slot{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #2e2724;font-size:15px}
+.slot b{font-family:'Bowlby One';font-weight:400;font-size:18px}
+.slot .bar{height:12px;border-radius:8px;background:#2e2724;overflow:hidden}.slot .bar i{display:block;height:100%;background:var(--butter);transition:width .5s}
+.slot .bar i.full{background:var(--red)}
+.slot small{color:#bfb3a3}
+.walk{margin-top:12px;border:1px solid #4a3f3a;background:none;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.pl div{border-top:6px solid var(--red);padding-top:16px}
+.pl small{font-weight:800;color:var(--mute)}
+.pl h3{font-family:'Bowlby One';font-weight:400;font-size:22px;text-transform:uppercase;margin:6px 0 8px}
+.pl p{color:var(--mute);font-size:16px}
+.end{background:var(--ink);color:#fff}
+.end p{max-width:56ch;margin-top:14px;font-size:18px;color:#bfb3a3}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0}
+.proof div{font-size:15px;color:#bfb3a3}.proof b{display:block;color:#fff}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns a{text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:800}
+.btns .p{background:var(--butter);color:var(--ink)}.btns .gh{border:2px solid #fff;color:#fff}
+footer{background:#0b0909;color:#8f8377;font-size:13px;padding:22px 0}
+@media (max-width:1000px){.build,.vs,.board,.pl,.proof{grid-template-columns:1fr}}
+@media (max-width:420px){.wrap{padding:0 18px}.bagw svg{width:200px;height:240px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bn"><b>Concept by The Beyond Horizon.</b> A sample built for Shellfish Bar to show what we would build. Not affiliated with Shellfish Bar. Prices, bookings and guests here are invented.</div>
+<header><div class="wrap">
+ <h1>Build the boil. Book the table.</h1>
+ <p class="lede">Pick the feast, the sauce and the heat, shake the bag, and lock in a table at JLT or Al Rigga with a date, a time and the whole crew.</p>
+ <div class="build">
+  <div class="col"><h3>Pick your feast</h3><div class="ch" id="feast"></div></div>
+  <div class="bagw"><svg viewBox="0 0 260 300" aria-label="Boil bag"><g class="steam" fill="none" stroke="#bfb3a3" stroke-width="4" stroke-linecap="round"><path d="M95 60 q-12 -18 0 -36"/><path d="M130 50 q-12 -18 0 -36"/><path d="M165 60 q-12 -18 0 -36"/></g>
+   <g id="bag"><path d="M50 90 Q40 80 60 76 L200 76 Q220 80 210 90 L228 270 Q230 290 210 290 L50 290 Q30 290 32 270Z" fill="#f4efe6" opacity=".95"/><path d="M58 76 Q130 96 202 76" fill="none" stroke="#cfc6b8" stroke-width="4"/><path id="sauce" d="M36 200 L224 200 L228 270 Q230 290 210 290 L50 290 Q30 290 32 270Z" fill="#D62828" opacity=".85"/><g id="bits"></g><rect x="92" y="120" width="76" height="34" rx="6" fill="#151212"/><text x="130" y="143" text-anchor="middle" fill="#F6C445" font-family="Bowlby One" font-size="15">SHELLFISH</text></g></svg>
+   <div class="lab" id="lab">King Crab Boil<small>Sichuan Chili Butter, heat 3 of 5</small></div><button class="shk" id="shk">Shake the bag</button></div>
+  <div class="col"><h3>Pick your sauce</h3><div class="ch" id="sauceC"></div>
+   <div class="heat"><h3 style="margin:14px 0 4px">Heat</h3><input type="range" min="1" max="5" value="3" id="ht" aria-label="Heat level"><div class="lv"><span>Mild</span><span>Hands shaking</span></div></div></div>
+ </div>
+</div></header>
+
+<section><div class="wrap">
+ <h2>Your table form today, and the one that books.</h2>
+ <p class="sub">Press send on both. The one on shellfish-bar.com shows a thank you, but the request is not sent anywhere, and it never asks for the day, the time or how many are coming.</p>
+ <div class="vs">
+  <div class="form"><h3>Lock in your table</h3><div class="k">As on shellfish-bar.com/visit.html today</div>
+   <div class="fld">Your Name: Crab Crusher</div><div class="fld">Email Address</div><div class="fld">Phone Number</div><div class="fld">Special Requests</div>
+   <div class="fld miss">No date</div><div class="fld miss">No time</div><div class="fld miss">No party size</div>
+   <button class="send old" id="old">Secure Table</button><div class="flyer" id="fly"></div><div class="out" id="oo"></div></div>
+  <div class="form"><h3>Book at Shellfish Bar</h3><div class="k">Concept</div>
+   <div class="row3" id="br"><div class="pill on" data-b="JLT">JLT</div><div class="pill" data-b="Al Rigga">Al Rigga</div><div class="pill">Fri 4 Dec</div></div>
+   <div class="row3" style="margin-top:8px" id="tm"><div class="pill">19:00</div><div class="pill on">20:30</div><div class="pill">22:00</div></div>
+   <div class="row3" style="margin-top:8px" id="px"><div class="pill">2</div><div class="pill on">6</div><div class="pill">10+</div></div>
+   <div class="fld" style="margin-top:8px">Special Requests: extra spicy, birthday</div>
+   <button class="send new" id="neu">Book table</button><div class="out" id="no"><div class="inbox" id="ib"></div></div></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>Two branches. One board.</h2>
+ <p class="sub">Every booking, walk-in and group lands on tonight's board for the right branch, with a WhatsApp confirmation to the guest.</p>
+ <div class="board" id="board"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>How we would build it.</h2>
+ <div class="pl">
+  <div><small>Within days</small><h3>A form that books</h3><p>Fix the table form so every request reaches you, add date, time, party size and branch, and add Al Rigga to the site.</p></div>
+  <div><small>Weeks 2 to 8</small><h3>Bookings and ordering</h3><p>Booking with WhatsApp confirmations, a host board for both branches, and pickup orders for the boils.</p></div>
+  <div><small>After launch</small><h3>Your monthly team</h3><p>Group and office bookings, regulars, new menu drops, and every new branch on the same system.</p></div>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <h2>Want every table request to reach you?</h2>
+ <p>Reply and we will send the full scope and price.</p>
+ <div class="proof"><div><b>CTO from IIT Roorkee</b>Leads every build</div><div><b>Nine stage factory system</b>In production for a manufacturer in India</div><div><b>Aekshea Foods</b>Ordering system, Europe</div><div><b>Mai Cafe</b>Ordering system, Milwaukee</div></div>
+ <div class="btns"><a class="p" href="mailto:mohit.meena@quantgpttechnologies.in?subject=Shellfish%20Bar%20bookings">Email Mohit</a><a class="gh" href="https://www.instagram.com/thebeyondhorizon_/" target="_blank" rel="noopener">Message us on Instagram</a></div>
+</div></section>
+<footer><div class="wrap">Sample data only. Feasts, sauces, address and hours are from shellfish-bar.com; the Al Rigga branch is from Shellfish Bar's Instagram. The site lists market pricing, so no prices are shown. Bookings and guests are invented. Built by The Beyond Horizon, a software studio.</div></footer>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const F=[['The King Crab Boil','Alaskan king crab, corn, beef sausage','crab'],['The Crawfish Classic','Crawfish, baby potatoes, corn','craw'],['The JLT Trio','Prawns, mussels, clams','trio']];
+const S=[['Sichuan Chili Butter','Numbing peppercorn, chili oil','#D62828'],['Louisiana Garlic Blast','Roasted garlic, cayenne, lemon','#E8A33D'],['The Bayou Collision','Ginger, soy, habanero','#8E2B12']];
+let f=0,s=0,h=3;
+function ch(id,arr,cur,fn){$(id).innerHTML=arr.map((x,i)=>'<button aria-pressed="'+(i==cur)+'" data-i="'+i+'">'+x[0]+'<small>'+x[1]+'</small></button>').join('');$$(id+' button').forEach(b=>b.onclick=()=>fn(+b.dataset.i))}
+function bits(){let g='';const k=F[f][2];for(let i=0;i<9;i++){const x=60+(i*53)%150,y=210+((i*29)%60);if(k=='crab')g+='<rect x="'+x+'" y="'+y+'" width="44" height="12" rx="6" fill="#e2552f" transform="rotate('+((i*37)%60-30)+' '+x+' '+y+')"/>';else if(k=='craw')g+='<ellipse cx="'+x+'" cy="'+y+'" rx="14" ry="8" fill="#c2401f"/><circle cx="'+(x+14)+'" cy="'+(y-4)+'" r="4" fill="#c2401f"/>';else g+=(i%3==0?'<ellipse cx="'+x+'" cy="'+y+'" rx="12" ry="7" fill="#1d1a2a"/>':i%3==1?'<path d="M'+x+' '+y+' q10 -14 20 0" stroke="#f08a5d" stroke-width="7" fill="none"/>':'<ellipse cx="'+x+'" cy="'+y+'" rx="11" ry="8" fill="#e8d9b8"/>')}
+ for(let i=0;i<3;i++)g+='<rect x="'+(70+i*50)+'" y="'+(250+(i%2)*10)+'" width="16" height="30" rx="7" fill="#F6C445"/>';$('#bits').innerHTML=g}
+function lab(){$('#lab').innerHTML=F[f][0].replace('The ','')+'<small>'+S[s][0]+', heat '+h+' of 5</small>';$('#sauce').setAttribute('fill',S[s][2]);$('#sauce').setAttribute('opacity',(.55+h*.09).toFixed(2))}
+function all(){ch('#feast',F,f,i=>{f=i;all()});ch('#sauceC',S,s,i=>{s=i;all()});bits();lab()}
+$('#ht').oninput=e=>{h=+e.target.value;lab()};
+$('#shk').onclick=()=>{const b=$('#bag');b.classList.remove('shake');void b.getBBox();b.classList.add('shake');$('#shk').textContent='Ready. Book a table below'};
+all();
+/* forms */
+$('#old').onclick=()=>{const fl=$('#fly');fl.classList.remove('void');void fl.offsetWidth;fl.classList.add('void');$('#oo').innerHTML='"Thanks! Your table request has been noted."<br><span style="color:#D62828">Nothing was sent. The page clears the form and shows the message. No date, time or party size was ever asked.</span>'};
+function pick(id){$$(id+' .pill').forEach(p=>p.onclick=()=>{if(p.textContent.startsWith('Fri'))return;$$(id+' .pill').forEach(x=>{if(!x.textContent.startsWith('Fri'))x.classList.remove('on')});p.classList.add('on')})}
+pick('#br');pick('#tm');pick('#px');
+$('#neu').onclick=()=>{const b=$('#br .pill.on').textContent,t=$('#tm .pill.on').textContent,p=$('#px .pill.on').textContent;const ib=$('#ib');ib.classList.remove('on');void ib.offsetWidth;ib.innerHTML='<b>New booking, Shellfish Bar '+b+'</b><br>Fri 4 Dec, '+t+', '+p+' guests. Extra spicy, birthday.<br><span style="color:#F6C445">WhatsApp confirmation sent to the guest. Added to tonight\'s board.</span>';ib.classList.add('on');add(b,t,+p.replace('+',''))};
+/* board */
+const BD={JLT:{'19:00':[18,30],'20:30':[24,30],'22:00':[12,30]},'Al Rigga':{'19:00':[10,24],'20:30':[16,24],'22:00':[6,24]}};
+function board(){$('#board').innerHTML=Object.keys(BD).map(b=>'<div class="br"><h3>'+b+'</h3><div class="k">'+(b=='JLT'?'J2 Tower, Cluster J':'New branch')+', tonight</div>'+Object.entries(BD[b]).map(([t,v])=>'<div class="slot"><b>'+t+'</b><div class="bar"><i class="'+(v[0]>=v[1]?'full':'')+'" style="width:'+Math.min(100,v[0]/v[1]*100)+'%"></i></div><small>'+v[0]+' of '+v[1]+' seats</small></div>').join('')+'<button class="walk" data-b="'+b+'">Add walk-in of 4 at 22:00</button></div>').join('');$$('.walk').forEach(w=>w.onclick=()=>add(w.dataset.b,'22:00',4))}
+function add(b,t,p){const v=BD[b][t];v[0]=Math.min(v[1],v[0]+p);board()}
+board();
+})();
+</script>
+</body>
+</html>
