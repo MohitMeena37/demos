@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Roadside sponsorship system, sample by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio showing a shipped product to a business owner
+   IDEA: one system, three doors: sponsor website, office hub, crew phone
+   PICTURE: the working product in a browser frame and a phone frame
+   COLOUR and TYPE: navy, signal orange, road green; Inter
+   LAYOUT: intro, live demo with tabs, our work, how we work, next step */
+:root{--bg:#f4f5f8;--card:#fff;--ink:#141a2b;--mut:#5f6679;--line:#e3e6ee;--soft:#f0f2f6;--navy:#141a2b;--acc:#e07a1f;--grn:#3d7a4d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.bh{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.bh .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.bh b{font-weight:800}.bh b i{font-style:normal;color:var(--acc)}
+.bh nav{display:flex;gap:18px;font-size:14px;flex-wrap:wrap}.bh nav a{text-decoration:none;color:#cfd3de}.bh nav a:hover{color:#fff}
+.intro{background:var(--navy);color:#fff;padding:36px 0 46px}
+.intro h1{font-size:clamp(30px,4.4vw,50px);line-height:1.06;margin:0 0 14px;max-width:900px;text-wrap:balance}
+.intro p{color:#cfd3de;max-width:720px;margin:0 0 24px;font-size:17px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.door{background:#1f2740;border:1px solid #2d3756;border-radius:12px;padding:18px;text-align:left;cursor:pointer;color:#fff;min-height:44px}
+.door:hover,.door.on{border-color:var(--acc);background:#26304d}
+.door b{display:block;font-size:17px;margin-bottom:4px}.door span{color:#aeb4c6;font-size:14px}
+.sample{font-size:13px;color:#aeb4c6;margin-top:14px}
+.band{padding:clamp(28px,4vw,56px) 0}
+.band h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 20px;max-width:760px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:9px 18px;font-weight:600;cursor:pointer;min-height:44px}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.try{background:#fff5ea;border:1px solid #f6d5b3;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:12px}
+.try b{color:#a8550d}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(20,26,43,.35)}
+.fbar{background:#eceef3;padding:9px 14px;font-size:12.5px;color:#6a7084;display:flex;gap:10px;align-items:center}
+.fbar i{display:inline-flex;gap:5px}.fbar i:before{content:"";width:34px;height:10px;background:radial-gradient(circle,#ff6159 4px,transparent 5px) 0 0/12px 10px repeat-x}
+.fbar span{background:#fff;border-radius:6px;padding:3px 12px;flex:1;max-width:420px}
+.pane{display:none}.pane.on{display:block}
+/* website */
+.ws header{display:flex;justify-content:space-between;align-items:center;padding:14px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}
+.ws header b{font-size:18px}.ws header b i{font-style:normal;color:var(--acc)}
+.ws header nav{display:flex;gap:18px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.ws .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px 26px;background:linear-gradient(180deg,#f7f8fb,#fff)}
+.ws .hero h3{font-size:clamp(26px,3.4vw,40px);line-height:1.08;margin:0 0 10px}
+.ws .hero p{color:var(--mut);margin:0 0 16px}
+.ws .sec{padding:24px 26px;border-top:1px solid var(--line)}
+.ws .sec h4{font-size:20px;margin:0 0 12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{background:var(--soft);border-radius:10px;padding:16px}.step b{display:block;margin-bottom:4px}.step span{color:var(--mut);font-size:14px}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.sc{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.sc .pic{height:96px;background:linear-gradient(180deg,#cfe3d4,#9cc7a6);position:relative}
+.sc .pic:after{content:"";position:absolute;left:50%;bottom:12px;width:110px;height:26px;margin-left:-55px;border-radius:50%;background:#4f9a60;box-shadow:0 0 0 10px #8a93a6}
+.sc .bd{padding:12px 14px}.sc .bd b{display:block}.sc .bd small{color:var(--mut);display:block;margin-bottom:8px}
+/* app */
+.app{display:flex;height:640px}
+.side{width:210px;flex:none;background:var(--navy);color:#cfd3de;padding:18px 0;display:flex;flex-direction:column}
+.side .lg{margin:0 18px 14px;font-weight:800;color:#fff;line-height:1.15}.side .lg i{font-style:normal;color:var(--acc)}
+.side a{display:flex;gap:10px;align-items:center;padding:10px 18px;text-decoration:none;color:#cfd3de;border-left:4px solid transparent;cursor:pointer;min-height:44px}
+.side a.on{background:#222a40;color:#fff;border-left-color:var(--acc)}
+.side a em{margin-left:auto;background:var(--acc);color:#fff;border-radius:10px;font-size:11px;padding:1px 7px;font-style:normal;font-weight:700}
+.main{flex:1;overflow:auto;padding:20px 22px}
+.main h3{margin:0 0 14px;font-size:19px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.card,.box{background:#fff;border:1px solid var(--line);border-radius:10px}
+.card{padding:13px 15px}.box{padding:15px;margin-bottom:14px}
+.k{font-size:12.5px;color:var(--mut)}.v{font-size:24px;font-weight:700}.s{font-size:12.5px;color:var(--mut)}
+.box h5{font-size:14.5px;margin:0 0 10px}
+.g2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px;border-bottom:1px solid var(--soft);white-space:nowrap}
+td.n,th.n{text-align:right}
+tr.ck{cursor:pointer}tr.ck:hover td{background:var(--soft)}
+.pill{display:inline-block;white-space:nowrap;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.pg{color:#1f7a45;background:#e2f4e9}.pb{color:#2a4a9a;background:#e5ebfa}.pa{color:#a86200;background:#fff1d9}.pr{color:#b4361f;background:#fde6e1}.px{color:#555c70;background:#eceef3}
+.btn{border:0;border-radius:22px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px;background:var(--soft)}
+.btn.o{background:var(--acc);color:#fff}.btn.d{background:var(--navy);color:#fff}
+.btn:focus-visible,.tab:focus-visible,.door:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{height:9px;border-radius:5px;background:var(--soft);overflow:hidden;width:90px;display:inline-block;vertical-align:middle;margin-right:8px}.bar i{display:block;height:100%;background:var(--acc)}
+.fl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fl input,.fl select,.f input,.f select,.f textarea{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;font-size:16px;min-height:44px}
+.fl input{flex:1 1 200px}
+.muted{color:var(--mut);font-size:13px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#1f7a45}.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#2fb36b}
+/* phone */
+.phonewrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start;padding:24px}
+.phone{background:#0d111c;border-radius:38px;padding:12px;box-shadow:0 24px 50px -24px rgba(0,0,0,.5)}
+.scr{background:#f4f5f8;border-radius:28px;height:620px;overflow:auto;position:relative}
+.ph{background:var(--navy);color:#fff;padding:18px 18px 14px}.ph small{color:#aeb4c6}
+.ph b{display:block;font-size:19px}
+.job{background:#fff;margin:10px 12px;border-radius:12px;padding:13px;border:1px solid var(--line);cursor:pointer}
+.job b{display:block}.job small{color:var(--mut)}
+.chk{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--soft);font-size:14px}
+.chk input{width:22px;height:22px;accent-color:var(--acc)}
+.prev{width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin-top:8px}
+.side-note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.side-note ol{margin:8px 0 0;padding-left:20px;color:var(--mut)}
+/* work */
+.work{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.case{background:var(--navy);color:#fff;border-radius:14px;padding:24px}
+.case h3{margin:6px 0 8px;font-size:24px}.case p{color:#cfd3de;margin:0 0 14px}
+.case .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.case .nums div{background:#1f2740;border-radius:10px;padding:12px}.case .nums b{display:block;font-size:20px;color:#ffb36b}.case .nums span{font-size:13px;color:#cfd3de}
+.case a{color:#ffb36b}
+.list{display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;text-decoration:none}
+.item b{display:block}.item span{color:var(--mut);font-size:14px}.item em{font-style:normal;color:var(--acc);font-weight:600;font-size:14px;white-space:nowrap}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.how b{display:block;font-size:17px;margin-bottom:6px}.how span{color:var(--mut);font-size:14.5px}
+.next{background:var(--acc);color:#fff;border-radius:14px;padding:26px}
+.next h2{color:#fff}.next ol{margin:10px 0 0;padding-left:22px;font-size:17px}
+.next p{margin:12px 0 0}
+footer{padding:22px 0 36px;color:var(--mut);font-size:13px}
+.ov{position:fixed;inset:0;background:rgba(10,14,24,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov.on{display:flex}
+.dlg{background:#fff;border-radius:12px;max-width:500px;width:100%;padding:22px;max-height:90vh;overflow:auto}
+.dlg h4{margin:0 0 4px;font-size:18px}
+.f{display:grid;gap:10px;margin:14px 0}.f label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;display:none;z-index:10;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.on{display:block}
+.toast button{margin-left:12px;background:var(--acc);color:#fff;border:0;border-radius:16px;padding:5px 12px;font-weight:600;cursor:pointer}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.work,.ws .hero,.phonewrap{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.doors,.steps,.how,.case .nums{grid-template-columns:minmax(0,1fr)}.app{flex-direction:column;height:auto}.side{width:auto;flex-direction:row;overflow-x:auto;padding:0}.side .lg{display:none}.side a{flex:none;border-left:0;border-bottom:3px solid transparent}.side a.on{border-bottom-color:var(--acc)}.main{max-height:640px}.phonewrap{padding:14px}.bh nav{display:none}}
+@media(prefers-reduced-motion:no-preference){.pane.on{animation:f .2s ease}@keyframes f{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="bh"><div class="wrap"><b>The Beyond <i>Horizon</i></b><nav><a href="#demo">Try the system</a><a href="#work">Our work</a><a href="#how">How we work</a><a href="#next">Your venture</a></nav></div></div>
+
+<section class="intro"><div class="wrap">
+<h1>One system for a roadside sponsorship business: website, office and crews</h1>
+<p>A working sample, not a slideshow. Everything below is clickable and connected. An enquiry sent on the website lands in the office, and a job closed on a crew phone shows up in the council report.</p>
+<div class="doors">
+<button class="door" data-door="web"><b>1. Sponsor website</b><span>Businesses find a free roundabout near them and enquire</span></button>
+<button class="door" data-door="hub"><b>2. Office hub</b><span>Sites, sponsors, renewals and council statements in one place</span></button>
+<button class="door" data-door="crew"><b>3. Crew phone app</b><span>Install and maintenance jobs, closed with a photo</span></button>
+</div>
+<div class="sample">Sample made by The Beyond Horizon. "Your Brand" stands in for your company. All names and numbers are examples.</div>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap">
+<div class="tabs" role="tablist"><button class="tab" data-tab="web">Sponsor website</button><button class="tab" data-tab="hub">Office hub</button><button class="tab" data-tab="crew">Crew phone app</button></div>
+<div class="try" id="try"></div>
+<div class="frame"><div class="fbar"><i></i><span id="url"></span></div>
+<div class="pane ws" id="p-web"></div>
+<div class="pane" id="p-hub"><div class="app"><nav class="side" id="hnav"></nav><div class="main" id="hmain"></div></div></div>
+<div class="pane" id="p-crew"><div class="phonewrap"><div class="phone"><div class="scr" id="scr"></div></div>
+<div class="side-note"><b>Why the crew app matters</b><ol><li>Every visit has a time, a place and a photo, so a council never has to take your word for it.</li><li>Damage reported by the public turns into a job for the nearest crew.</li><li>When a job is closed, the office and the monthly council statement update by themselves.</li></ol>
+<p class="muted" style="margin-top:12px">Works on any phone, including with weak signal at the roadside.</p></div></div></div>
+</div>
+</div></section>
+
+<section class="band" id="work" style="background:#fff"><div class="wrap">
+<h2>Our work</h2><p class="lead">We build software that a business runs on every day. Some of it is below, all of it on our site.</p>
+<div class="work">
+<div class="case"><span class="pill" style="background:#26304d;color:#ffb36b">Running in production</span>
+<h3>PRODEAZY, the system that runs Bang Diamond Tools</h3>
+<p>A manufacturer in India ran sales, purchase and production on spreadsheets and email. We built one system for all of it, from the first enquiry to dispatch and payment, from purchase request to quality check, and production planning, with 7 user roles.</p>
+<div class="nums"><div><b>2 days to live</b><span>monthly reports, now a live dashboard with 25+ figures</span></div><div><b>Under 5 min</b><span>to change a form, was a 1 to 2 week development job</span></div><div><b>Stockouts</b><span>stopped, stock is live and visible to purchasing</span></div></div>
+<a href="https://www.thebeyondhorizon.com/portfolio/prodeazy">Read the case study</a></div>
+<div class="list">
+<a class="item" href="https://aeksheafoods.at"><div><b>Aekshea Foods, Austria</b><span>B2B wholesale ordering for trade customers</span></div><em>Live site</em></a>
+<a class="item" href="https://www.thebeyondhorizon.com/portfolio/kerbcop"><div><b>KERBCOP, New Zealand</b><span>Mobile app for a parking services company, iOS, Android and web</span></div><em>Case study</em></a>
+<a class="item" href="https://maicafemke.com"><div><b>Mai Cafe, Milwaukee</b><span>Restaurant website with reservations and ordering</span></div><em>Live site</em></a>
+<a class="item" href="https://hrdyam.com"><div><b>HRDYAM, India</b><span>Spiritual travel and services platform</span></div><em>Live site</em></a>
+<a class="item" href="https://www.thebeyondhorizon.com/portfolio"><div><b>Everything else</b><span>Websites, apps, ERP and AI tools</span></div><em>Portfolio</em></a>
+</div></div></div></section>
+
+<section class="band" id="how"><div class="wrap">
+<h2>How we work</h2><p class="lead">Our CTO is from IIT Roorkee. One team designs and builds, and you see progress every week.</p>
+<div class="how">
+<div><b>1. A sample first</b><span>Like this page. You see your idea working before you commit to anything.</span></div>
+<div><b>2. Price and date in writing</b><span>A fixed price and a dated timeline, with a mutual NDA.</span></div>
+<div><b>3. You review as we build</b><span>Every stage on a private preview link you can click through.</span></div>
+<div><b>4. It is yours</b><span>The code and accounts transfer to you on payment.</span></div>
+</div></div></section>
+
+<section class="band" id="next" style="padding-top:0"><div class="wrap"><div class="next">
+<h2>Your new venture</h2>
+<p style="margin:0">Send three lines and we will make a clickable sample of it, the same way as this one.</p>
+<ol><li>What it does</li><li>Who the customers are</li><li>What you need first: website, app, or the system behind it</li></ol>
+<p>Reply on LinkedIn to Mohit Meena, The Beyond Horizon. thebeyondhorizon.com</p>
+</div></div></section>
+<footer><div class="wrap">Sample made by The Beyond Horizon. "Your Brand" stands in for your company. All names, sites and numbers in the demo are examples.</div></footer>
+
+<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=(t,c)=>`<span class="pill ${c}">${esc(t)}</span>`;
+const C={mid:"County council, Midlands",york:"Borough council, Yorkshire",nw:"District council, North West",ne:"City council, North East"};
+const SHARE={mid:40,york:35,nw:40,ne:45};
+const OCC={mid:[79,241,300,80],york:[37,98,148,66],nw:[24,51,96,53],ne:[34,84,95,88]};
+const sites=[
+{id:"R-014",loc:"Ring road north",town:"Midtown",pc:"MT4",c:"mid",panels:4,sold:0,sp:"",ends:"",traffic:"About 30,000 vehicles a day"},
+{id:"R-022",loc:"Retail park entrance",town:"Midtown",pc:"MT2",c:"mid",panels:4,sold:4,sp:"Car dealership",ends:"2027-03-31"},
+{id:"R-031",loc:"Hospital approach",town:"Midtown",pc:"MT1",c:"mid",panels:3,sold:3,sp:"Estate agent",ends:"2027-01-14"},
+{id:"R-047",loc:"Business park link",town:"Eastfield",pc:"EF3",c:"mid",panels:4,sold:4,sp:"Logistics firm",ends:"2027-09-30"},
+{id:"R-052",loc:"Town centre bypass",town:"Eastfield",pc:"EF1",c:"mid",panels:2,sold:0,sp:"",ends:"",traffic:"About 18,000 vehicles a day"},
+{id:"R-063",loc:"Ring road south",town:"Midtown",pc:"MT6",c:"mid",panels:4,sold:4,sp:"Solicitors",ends:"2028-01-29"},
+{id:"R-118",loc:"Industrial estate",town:"Eastfield",pc:"EF5",c:"mid",panels:4,sold:4,sp:"Builders merchant",ends:"2026-12-31"},
+{id:"R-140",loc:"Leisure centre",town:"Westbury",pc:"WB2",c:"mid",panels:3,sold:3,sp:"Gym",ends:"2027-01-30"},
+{id:"R-207",loc:"Garden centre junction",town:"Westbury",pc:"WB4",c:"mid",panels:4,sold:4,sp:"Garden centre",ends:"2027-01-20"},
+{id:"B-009",loc:"Station approach",town:"Northgate",pc:"NG1",c:"york",panels:4,sold:3,sp:"Hotel",ends:"2027-06-30",traffic:"About 22,000 vehicles a day"},
+{id:"B-015",loc:"Market street",town:"Northgate",pc:"NG2",c:"york",panels:2,sold:0,sp:"",ends:"",traffic:"About 12,000 vehicles a day"},
+{id:"B-021",loc:"College roundabout",town:"Northgate",pc:"NG4",c:"york",panels:4,sold:4,sp:"Driving school",ends:"2027-02-01"},
+{id:"D-004",loc:"Canal bridge",town:"Millbrook",pc:"MB3",c:"nw",panels:3,sold:1,sp:"Cafe",ends:"2027-08-31",traffic:"About 9,000 vehicles a day"},
+{id:"D-011",loc:"Supermarket junction",town:"Millbrook",pc:"MB1",c:"nw",panels:4,sold:0,sp:"",ends:"",traffic:"About 25,000 vehicles a day"},
+{id:"C-030",loc:"Stadium way",town:"Harbourside",pc:"HS7",c:"ne",panels:4,sold:4,sp:"Car wash",ends:"2027-04-30"},
+{id:"C-034",loc:"Quayside link",town:"Harbourside",pc:"HS2",c:"ne",panels:3,sold:2,sp:"Bakery",ends:"2027-05-31",traffic:"About 15,000 vehicles a day"}];
+const TODAY=new Date(2026,11,3);
+const days=d=>d?Math.round((new Date(d+"T00:00:00")-TODAY)/864e5):null;
+const fmt=d=>d?new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+const status=s=>s.sold===0?["Available","pg"]:days(s.ends)!==null&&days(s.ends)<=60?["Renewal due","pa"]:s.sold<s.panels?["Panels free","pb"]:["Sponsored","px"];
+const site=id=>sites.find(s=>s.id===id);
+const enq=[{who:"Accountants, Eastfield",site:"R-052",panels:2,when:"Yesterday",st:"Contacted"},{who:"Car hire, Northgate",site:"B-015",panels:1,when:"1 Dec",st:"Offer sent"}];
+const sent={"R-118":"Sent 2 Dec"};
+const jobs=[{id:"J-552",site:"R-118",work:"Replace damaged panel",crew:"Crew 2",date:"Today",st:"Reported",note:"Panel cracked, reported by a member of the public"},{id:"J-549",site:"R-022",work:"Install new sponsor signs",crew:"Crew 2",date:"Today",st:"Booked",note:"4 panels, artwork approved by council"},{id:"J-547",site:"R-063",work:"Grass cut and litter pick",crew:"Crew 3",date:"Tue 1 Dec",st:"Done"},{id:"J-544",site:"R-207",work:"Clean panels",crew:"Crew 2",date:"Mon 30 Nov",st:"Done"},{id:"J-541",site:"R-140",work:"Remove expired signs",crew:"Crew 1",date:"Mon 7 Dec",st:"Booked"}];
+const photos={};
+const REP={mid:{Nov:[18400,46,2],Oct:[17900,44,1]},york:{Nov:[7200,21,1],Oct:[7050,20,0]},nw:{Nov:[3900,12,0],Oct:[3900,11,1]},ne:{Nov:[6700,18,1],Oct:[6550,18,0]}};
+let extraVisits=0;
+let toastGo=null;
+const toast=(m,go)=>{const t=$("#toast");t.innerHTML=esc(m)+(go?` <button id="tgo">${esc(go[0])}</button>`:"");toastGo=go?go[1]:null;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),6000)};
+const ov=$("#ov"),dlg=$("#dlg");
+const openD=h=>{dlg.innerHTML=h;ov.classList.add("on");const f=dlg.querySelector("input,select,button");f&&f.focus()};
+const closeD=()=>ov.classList.remove("on");
+ov.addEventListener("click",e=>{if(e.target===ov||e.target.hasAttribute("data-x"))closeD()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
+
+/* ---------- website ---------- */
+let wq="",wc="";
+function web(){
+const L=sites.filter(s=>s.sold<s.panels&&(!wc||s.c===wc)&&(!wq||(s.loc+s.town+s.pc).toLowerCase().includes(wq.toLowerCase())));
+return `<header><b>Your <i>Brand</i></b><nav><span>Sponsor a roundabout</span><span>For councils</span><span>About</span><span>Contact</span></nav></header>
+<div class="hero"><div><h3>Put your business on the roundabout your customers drive past</h3><p>Choose a site near you, see how many panels are free, and enquire in two minutes. We handle the council approval, the signs and the upkeep.</p>
+<button class="btn o" data-jump="find">Find a roundabout</button></div>
+<svg viewBox="0 0 360 200" role="img" aria-label="Roundabout with sponsor signs"><rect width="360" height="200" rx="12" fill="#dfe9e2"/><path d="M0 150 Q180 90 360 150 L360 200 L0 200Z" fill="#8a93a6"/><ellipse cx="180" cy="150" rx="120" ry="30" fill="#8a93a6"/><ellipse cx="180" cy="146" rx="92" ry="21" fill="#4f9a60"/><ellipse cx="180" cy="142" rx="74" ry="14" fill="#63ad73"/>
+<g><rect x="112" y="96" width="62" height="36" rx="3" fill="#fff"/><rect x="116" y="100" width="54" height="11" rx="2" fill="#e07a1f"/><rect x="116" y="115" width="38" height="5" rx="2" fill="#c8ccd8"/><rect x="141" y="132" width="4" height="12" fill="#6a7084"/></g>
+<g><rect x="186" y="96" width="62" height="36" rx="3" fill="#fff"/><rect x="190" y="100" width="54" height="11" rx="2" fill="#141a2b"/><rect x="190" y="115" width="44" height="5" rx="2" fill="#c8ccd8"/><rect x="215" y="132" width="4" height="12" fill="#6a7084"/></g>
+<rect x="40" y="168" width="34" height="14" rx="4" fill="#e07a1f"/><rect x="290" y="160" width="34" height="14" rx="4" fill="#2a4a9a"/></svg></div>
+<div class="sec"><h4>How it works</h4><div class="steps"><div class="step"><b>1. Pick a site</b><span>Search by town or postcode and see free panels and daily traffic.</span></div><div class="step"><b>2. We do the rest</b><span>Council approval, sign production and installation.</span></div><div class="step"><b>3. Seen every day</b><span>Signs kept clean and the roundabout maintained, with photos.</span></div></div></div>
+<div class="sec" id="find"><h4>Available roundabouts</h4>
+<div class="fl"><input id="wq" placeholder="Town or postcode, try Midtown or NG" value="${esc(wq)}" aria-label="Town or postcode"><select id="wc" aria-label="Council"><option value="">All areas</option>${Object.keys(C).map(k=>`<option value="${k}" ${k===wc?"selected":""}>${C[k]}</option>`).join("")}</select></div>
+<div class="sites">${L.map(s=>`<div class="sc"><div class="pic"></div><div class="bd"><b>${s.loc}, ${s.town}</b><small>${s.pc} · ${C[s.c]}</small><small>${s.panels-s.sold} of ${s.panels} panels free · ${s.traffic}</small><button class="btn d" data-enq="${s.id}">Enquire</button></div></div>`).join("")||'<p class="muted">Nothing free there yet. Try another town.</p>'}</div></div>
+<div class="sec"><h4>For councils</h4><p class="muted" style="margin:0">Sponsorship pays for the upkeep of your roundabouts. Every month you get a statement with the income, your share and photos of every maintenance visit.</p></div>`}
+function enqDlg(id){const s=site(id),free=s.panels-s.sold;
+openD(`<h4>Enquire about ${s.loc}, ${s.town}</h4><div class="muted">${free} panel${free>1?"s":""} free · ${s.traffic}</div>
+<form class="f" id="ef"><label>Business name<input id="eb" required value="Florist, ${s.town}"></label><label>Your name<input id="en" required value="Sam Taylor"></label>
+<label>Email<input id="em" type="email" required value="sam@example.com"></label><label>Panels wanted<select id="ep">${Array.from({length:free},(_,i)=>`<option>${i+1}</option>`).join("")}</select></label>
+<div class="row"><button class="btn o" type="submit">Send enquiry</button><button class="btn" type="button" data-x>Cancel</button></div></form>`);
+$("#ef").addEventListener("submit",e=>{e.preventDefault();enq.unshift({who:$("#eb").value.trim()||"New business",site:id,panels:+$("#ep").value,when:"Just now",st:"New"});closeD();draw();toast("Enquiry sent. It has just landed in the office hub.",["See it in the office",()=>{hv="sponsors";go("hub")}])})}
+
+/* ---------- hub ---------- */
+const HV=[["dash","Dashboard"],["sites","Sites"],["sponsors","Sponsors"],["installs","Installs"],["reports","Council reports"]];
+let hv="dash",fc="",fs="",fq="",rc="mid",rm="Nov";
+function hub(){
+const nb=enq.filter(e=>e.st==="New").length;
+$("#hnav").innerHTML=`<div class="lg">Your <i>Brand</i><br><span class="muted" style="color:#8a90a2;font-weight:500">Office hub</span></div>`+HV.map(([k,n])=>`<a data-hv="${k}" class="${k===hv?"on":""}">${n}${k==="sponsors"&&nb?`<em>${nb}</em>`:""}</a>`).join("");
+$("#hmain").innerHTML=({dash,sites:sitesV,sponsors,installs,reports})[hv]();}
+function dash(){const nb=enq.filter(e=>e.st==="New").length,open=jobs.filter(j=>j.st!=="Done").length,due=sites.filter(s=>status(s)[0]==="Renewal due").length;
+return `<h3>Dashboard <span class="live">live</span></h3><div class="cards">
+<div class="card"><div class="k">Live contracts</div><div class="v">82</div><div class="s">councils and public bodies</div></div>
+<div class="card"><div class="k">Sponsor enquiries</div><div class="v">${enq.length}</div><div class="s">${nb} new</div></div>
+<div class="card"><div class="k">Renewals due</div><div class="v">${due}</div><div class="s">next 60 days</div></div>
+<div class="card"><div class="k">Open crew jobs</div><div class="v">${open}</div><div class="s">installs and maintenance</div></div></div>
+<div class="g2"><div class="box"><h5>Councils by occupancy</h5><div class="scroll"><table><tr><th>Council</th><th class="n">Sites</th><th class="n">Panels sold</th><th>Occupancy</th></tr>
+${Object.keys(C).map(k=>{const [n,so,p,o]=OCC[k];return `<tr class="ck" data-council="${k}"><td>${C[k]}</td><td class="n">${n}</td><td class="n">${so} of ${p}</td><td><span class="bar"><i style="width:${o}%"></i></span>${o}%</td></tr>`}).join("")}</table></div></div>
+<div class="box"><h5>Needs attention today</h5><table>
+<tr class="ck" data-hv="sponsors"><td>${nb} new sponsor ${nb===1?"enquiry":"enquiries"}</td><td>${P("Sales","pg")}</td></tr>
+<tr class="ck" data-hv="sponsors"><td>${due-Object.keys(sent).length} renewal offers ready</td><td>${P("Sponsors","pa")}</td></tr>
+<tr class="ck" data-hv="installs"><td>${jobs.filter(j=>j.st==="Reported").length} damage reports open</td><td>${P("Crews","pr")}</td></tr>
+<tr class="ck" data-hv="reports"><td>November statements due</td><td>${P("Reports","pb")}</td></tr></table></div></div>`}
+function sitesV(){const L=sites.filter(s=>(!fc||s.c===fc)&&(!fs||status(s)[0]===fs)&&(!fq||(s.id+s.loc+s.town+s.pc).toLowerCase().includes(fq.toLowerCase())));
+return `<h3>Sites</h3><div class="fl"><input id="fq" placeholder="Search site, road, town" value="${esc(fq)}" aria-label="Search sites"><select id="fc" aria-label="Council"><option value="">All councils</option>${Object.keys(C).map(k=>`<option value="${k}" ${k===fc?"selected":""}>${C[k]}</option>`).join("")}</select>
+<select id="fs" aria-label="Status"><option value="">Any status</option>${["Available","Panels free","Renewal due","Sponsored"].map(x=>`<option ${x===fs?"selected":""}>${x}</option>`).join("")}</select></div>
+<div class="box"><div class="scroll"><table><tr><th>Site</th><th>Location</th><th>Council</th><th class="n">Panels sold</th><th>Sponsor</th><th>Ends</th><th>Status</th></tr>
+${L.map(s=>{const st=status(s);return `<tr class="ck" data-site="${s.id}"><td><b>${s.id}</b></td><td>${s.loc}, ${s.town}</td><td>${C[s.c]}</td><td class="n">${s.sold} of ${s.panels}</td><td>${s.sp||'<span class="muted">None yet</span>'}</td><td>${s.ends?fmt(s.ends):'<span class="muted">None</span>'}</td><td>${P(st[0],st[1])}</td></tr>`}).join("")||'<tr><td colspan="7" class="muted">No sites match.</td></tr>'}</table></div>
+<div class="muted" style="margin-top:8px">${L.length} example sites · click one for its panels and jobs</div></div>`}
+function siteDlg(id){const s=site(id),st=status(s),J=jobs.filter(j=>j.site===id);
+openD(`<h4>${s.id} · ${s.loc}, ${s.town}</h4><div class="muted">${C[s.c]}</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin:14px 0">${Array.from({length:s.panels},(_,i)=>`<span class="pill ${i<s.sold?"pb":"pg"}">${i<s.sold?"Sold":"Free"}</span>`).join("")}</div>
+<table><tr><td>Status</td><td>${P(st[0],st[1])}</td></tr><tr><td>Sponsor</td><td>${s.sp||"None yet"}</td></tr><tr><td>Contract ends</td><td>${s.ends?fmt(s.ends):"None"}</td></tr><tr><td>Crew jobs</td><td style="white-space:normal">${J.length?J.map(j=>esc(j.id+", "+j.work+" ("+j.st+")")).join("<br>"):"None"}</td></tr></table>
+<div class="row"><button class="btn o" data-book="${s.id}">Book a maintenance visit</button><button class="btn" data-x>Close</button></div>`)}
+function sponsors(){const R=sites.filter(s=>status(s)[0]==="Renewal due").sort((a,b)=>a.ends<b.ends?-1:1);
+return `<h3>Sponsors</h3><div class="box"><h5>Enquiries from the website</h5><div class="scroll"><table><tr><th>Business</th><th>Site</th><th class="n">Panels</th><th>Received</th><th>Status</th><th></th></tr>
+${enq.map((e,i)=>`<tr><td>${esc(e.who)}</td><td>${e.site} · ${site(e.site).loc}</td><td class="n">${e.panels}</td><td>${esc(e.when)}</td><td>${P(e.st,e.st==="New"?"pg":e.st==="Contacted"?"pb":"px")}</td><td>${e.st==="New"?`<button class="btn" data-contact="${i}">Mark contacted</button>`:e.st==="Contacted"?`<button class="btn" data-offer="${i}">Send offer</button>`:""}</td></tr>`).join("")}</table></div></div>
+<div class="box"><h5>Renewals due in the next 60 days</h5><div class="scroll"><table><tr><th>Sponsor</th><th>Site</th><th>Ends</th><th></th></tr>
+${R.map(s=>`<tr><td>${s.sp}</td><td>${s.id} · ${s.loc}</td><td>${fmt(s.ends)}</td><td>${sent[s.id]?P(sent[s.id],"pg"):`<button class="btn o" data-renew="${s.id}">Send renewal offer</button>`}</td></tr>`).join("")}</table></div>
+<div class="muted" style="margin-top:8px">The offer and invoice go by email, and the sponsor can renew online.</div></div>`}
+function installs(){return `<h3>Installs and maintenance</h3><div class="box"><div class="scroll"><table><tr><th>Job</th><th>Site</th><th>Work</th><th>Crew</th><th>Date</th><th>Status</th><th>Photo</th></tr>
+${jobs.map(j=>`<tr><td><b>${j.id}</b></td><td>${j.site} · ${site(j.site).loc}</td><td>${esc(j.work)}</td><td>${j.crew}</td><td>${j.date}</td><td>${P(j.st==="Done"?"Done":j.st,j.st==="Done"?"pg":j.st==="Reported"?"pr":"pb")}</td><td>${photos[j.id]?`<img src="${photos[j.id]}" alt="Job photo" style="width:56px;height:36px;object-fit:cover;border-radius:5px">`:j.st==="Done"?'<span class="muted">On file</span>':'<span class="muted">Waiting</span>'}</td></tr>`).join("")}</table></div>
+<div class="muted" style="margin-top:8px">Crews close jobs in the phone app. Open the Crew phone app tab and close J-552 to see it appear here.</div></div>`}
+function reports(){const [inc,vis,nw]=REP[rc][rm],add=rc==="mid"&&rm==="Nov"?extraVisits:0,sh=Math.round(inc*SHARE[rc]/100),g=n=>"£"+n.toLocaleString("en-GB"),occ=OCC[rc][3];
+return `<h3>Council reports</h3><div class="fl"><select id="rc" aria-label="Council">${Object.keys(C).map(k=>`<option value="${k}" ${k===rc?"selected":""}>${C[k]}</option>`).join("")}</select><select id="rm" aria-label="Month">${["Nov","Oct"].map(m=>`<option value="${m}" ${m===rm?"selected":""}>${m==="Nov"?"November":"October"} 2026</option>`).join("")}</select></div>
+<div class="cards"><div class="card"><div class="k">Sponsorship income</div><div class="v">${g(inc)}</div></div><div class="card"><div class="k">Council share</div><div class="v">${g(sh)}</div><div class="s">${SHARE[rc]}% by contract</div></div>
+<div class="card"><div class="k">Maintenance visits</div><div class="v">${vis+add}</div><div class="s">all with photos</div></div><div class="card"><div class="k">Occupancy</div><div class="v">${occ}%</div></div></div>
+<div class="box"><h5>Monthly statement · ${C[rc]}</h5><table><tr><th>Item</th><th class="n">Amount</th></tr><tr><td>Sponsorship invoiced</td><td class="n">${g(inc)}</td></tr><tr><td>Council share, ${SHARE[rc]}%</td><td class="n">${g(sh)}</td></tr><tr><td>New sponsors this month</td><td class="n">${nw}</td></tr><tr><td>Maintenance visits with photos</td><td class="n">${vis+add}</td></tr></table>
+<div class="row"><button class="btn o" data-sendrep>Send statement to council</button></div></div>`}
+
+/* ---------- crew app ---------- */
+let cj=null,ck={};
+function crew(){const mine=jobs.filter(j=>j.crew==="Crew 2"&&j.date==="Today");
+if(!cj){return `<div class="ph"><small>Thu 3 Dec</small><b>Crew 2 · Today</b><small>${mine.filter(j=>j.st!=="Done").length} jobs to do</small></div>
+${mine.map(j=>`<div class="job" data-cj="${j.id}"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(j.work)}</b>${P(j.st==="Done"?"Done":j.st,j.st==="Done"?"pg":j.st==="Reported"?"pr":"pb")}</div><small>${j.site} · ${site(j.site).loc}, ${site(j.site).town}</small></div>`).join("")}
+<p class="muted" style="padding:6px 16px">Tap a job to open it.</p>`}
+const j=jobs.find(x=>x.id===cj),s=site(j.site),items=["Area made safe with cones","Work completed","Signs clean and straight","Area left tidy"];
+if(j.st==="Done")return `<div class="ph"><small data-back style="cursor:pointer">‹ Back to today</small><b>${j.id} done</b></div><div style="padding:16px">${photos[j.id]?`<img class="prev" src="${photos[j.id]}" alt="Job photo">`:""}<p>Closed and sent to the office. The council statement now counts this visit.</p><button class="btn d" data-back>Back to today</button></div>`;
+return `<div class="ph"><small data-back style="cursor:pointer">‹ Back to today</small><b>${esc(j.work)}</b><small>${j.site} · ${s.loc}, ${s.town}</small></div>
+<div style="padding:14px 16px"><div class="muted" style="margin-bottom:8px">${esc(j.note||"")}</div>
+${items.map((t,i)=>`<label class="chk"><input type="checkbox" data-ck="${i}" ${ck[i]?"checked":""}>${t}</label>`).join("")}
+<label class="muted" style="display:block;margin-top:12px">Photo of the finished work<input type="file" accept="image/*" id="cph" style="display:block;margin-top:6px;font-size:14px"></label>
+${photos[j.id]?`<img class="prev" src="${photos[j.id]}" alt="Job photo">`:""}
+<button class="btn o" style="width:100%;margin-top:14px" data-done>${Object.values(ck).filter(Boolean).length<4?"Tick all 4 checks to close":"Close job"}</button>
+<p class="muted">No photo to hand? It still closes, the demo just skips the picture.</p></div>`}
+
+/* ---------- frame ---------- */
+let tab="web";
+const TRY={web:"<b>Try:</b> type Midtown in the search, press Enquire on a roundabout and send the form. Then open the office hub.",hub:"<b>Try:</b> open Sponsors to see the enquiry, send a renewal offer, click a council on the dashboard, or click any site.",crew:"<b>Try:</b> tap the damaged panel job, tick the 4 checks, add a photo and close it. Then check Installs and Council reports in the office hub."};
+const URL={web:"yourbrand.co.uk",hub:"hub.yourbrand.co.uk",crew:"Crew app on the phone"};
+function draw(){
+document.querySelectorAll(".tab,.door").forEach(b=>b.classList.toggle("on",(b.dataset.tab||b.dataset.door)===tab));
+document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+tab));
+$("#try").innerHTML=TRY[tab];$("#url").textContent=URL[tab];
+if(tab==="web")$("#p-web").innerHTML=web();if(tab==="hub")hub();if(tab==="crew")$("#scr").innerHTML=crew();}
+function go(t,scroll=true){tab=t;draw();if(scroll)$("#demo").scrollIntoView({behavior:"smooth"})}
+function keep(sel,set){const e=$(sel),p=e.selectionStart;set(e.value);draw();const n=$(sel);n.focus();n.setSelectionRange(p,p)}
+document.addEventListener("input",e=>{const id=e.target.id;
+if(id==="wq")keep("#wq",v=>wq=v);else if(id==="fq")keep("#fq",v=>fq=v);
+else if(id==="wc"){wc=e.target.value;draw()}else if(id==="fc"){fc=e.target.value;draw()}else if(id==="fs"){fs=e.target.value;draw()}
+else if(id==="rc"){rc=e.target.value;draw()}else if(id==="rm"){rm=e.target.value;draw()}
+else if(e.target.dataset.ck!==undefined){ck[e.target.dataset.ck]=e.target.checked;draw()}});
+document.addEventListener("change",e=>{if(e.target.id==="cph"){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{photos[cj]=r.result;draw()};r.readAsDataURL(f)}});
+document.addEventListener("click",e=>{
+if(e.target.id==="tgo"){$("#toast").classList.remove("on");toastGo&&toastGo();return}
+const t=e.target.closest("[data-tab],[data-door],[data-jump],[data-enq],[data-hv],[data-council],[data-site],[data-book],[data-contact],[data-offer],[data-renew],[data-sendrep],[data-cj],[data-back],[data-done]");if(!t)return;const d=t.dataset;
+if(d.tab)go(d.tab,false);else if(d.door)go(d.door);
+else if(d.jump)$("#find").scrollIntoView({behavior:"smooth"});
+else if(d.enq)enqDlg(d.enq);
+else if(d.hv){hv=d.hv;draw()}else if(d.council){fc=d.council;hv="sites";draw()}
+else if(d.site)siteDlg(d.site);
+else if(d.book){jobs.unshift({id:"J-"+(553+jobs.length),site:d.book,work:"Maintenance visit",crew:"Crew 3",date:"Mon 7 Dec",st:"Booked"});closeD();hv="installs";draw();toast("Visit booked for Crew 3 on Mon 7 Dec.")}
+else if(d.contact){enq[+d.contact].st="Contacted";draw()}
+else if(d.offer){enq[+d.offer].st="Offer sent";draw();toast("Offer sent with the panel price and artwork guide.")}
+else if(d.renew){sent[d.renew]="Sent today";draw();toast("Renewal offer and invoice sent to the sponsor.")}
+else if(d.sendrep!==undefined)toast("Statement sent to the council as a PDF and a live link.");
+else if(d.cj){cj=d.cj;ck={};draw()}
+else if(d.back!==undefined){cj=null;draw()}
+else if(d.done!==undefined){if(Object.values(ck).filter(Boolean).length<4){toast("Tick all 4 checks first.");return}const j=jobs.find(x=>x.id===cj);j.st="Done";extraVisits++;draw();toast(j.id+" closed. The office and the council report have updated.",["See it in the office",()=>{hv="installs";go("hub")}])}});
+draw();
+}
+</script>
+</body>
+</html>
