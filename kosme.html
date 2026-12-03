@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kosme, l'application, un concept de The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#0B3D2E;--sage:#E6EEE8;--route:#C2185B;--sun:#F5C542;--paper:#FFFFFF;--mute:#5E6E67;--line:#D6E0DA;--ink:#0B3D2E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--route);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.bn{background:var(--pine);color:#b8d0c4;font-size:13px;text-align:center;padding:9px 16px}
+.bn b{color:#fff}
+.serif{font-family:Gloock,Georgia,serif;font-weight:400}
+
+.hero{padding:56px 0 80px;background:linear-gradient(180deg,#fff 0,#fff 55%,var(--sage) 55%)}
+.hero h1{font-family:Gloock;font-weight:400;font-size:clamp(44px,5.8vw,84px);line-height:1;letter-spacing:-.015em;max-width:15ch}
+.hero .lead{max-width:54ch;color:var(--mute);font-size:19px;margin-top:18px}
+.gps{margin-top:40px;display:grid;grid-template-columns:280px 1fr 320px;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(11,61,46,.45)}
+.crit{padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.crit h3{font-size:14px;font-weight:700;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.sl label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:4px}
+.sl label span{color:var(--mute);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--route)}
+.mapbox{position:relative;background:var(--sage);min-height:460px}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.hex{transition:fill .5s;stroke:#E6EEE8;stroke-width:3;cursor:pointer}
+.legend{position:absolute;right:16px;top:14px;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.legend i{width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,#d9e4dd,#7fb69a,#0B3D2E)}
+.res{padding:22px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.res h3{font-size:14px;font-weight:700;color:var(--mute)}
+.m{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:#fff;text-align:left;width:100%;transition:border-color .3s}
+.m .n{width:34px;height:34px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-weight:800}
+.m:first-of-type .n{background:var(--route);color:#fff}
+.m b{display:block;font-size:15px}
+.m small{color:var(--mute);font-size:13px}
+.m .sc{font-family:Gloock;font-size:26px}
+.m[aria-pressed=true]{border-color:var(--route);box-shadow:0 0 0 1px var(--route) inset}
+.why{background:var(--sage);border-radius:14px;padding:12px 14px;font-size:14px;min-height:118px}
+.why .bar{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;margin-top:6px;font-size:13px}
+.why .bar i{height:6px;border-radius:3px;background:#cfdcd4;position:relative;overflow:hidden}
+.why .bar i b{position:absolute;inset:0;background:var(--pine);transform-origin:left;transition:transform .5s}
+.src{font-size:12px;color:var(--mute)}
+
+section{padding:100px 0}
+h2{font-family:Gloock;font-weight:400;font-size:clamp(36px,4.4vw,60px);line-height:1.04;letter-spacing:-.01em;max-width:18ch}
+.sub{color:var(--mute);max-width:58ch;margin-top:14px;font-size:18px}
+
+/* app */
+.app{display:grid;grid-template-columns:1fr 350px 1fr;gap:44px;align-items:center;margin-top:50px}
+.notes{display:flex;flex-direction:column;gap:24px}
+.note{background:none;border:0;text-align:left;opacity:.45;transition:opacity .3s}
+.note.on{opacity:1}
+.note b{font-family:Gloock;font-weight:400;font-size:30px;display:block;line-height:1.05}
+.note span{color:var(--mute);font-size:15px}
+.phone{width:350px;height:720px;border-radius:52px;background:#0B3D2E;padding:11px;box-shadow:0 40px 70px -40px rgba(11,61,46,.7)}
+.scr{width:100%;height:100%;border-radius:42px;background:#F7FAF8;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:98px;height:27px;border-radius:20px;background:#0B3D2E;z-index:5}
+.view{flex:1;position:relative;overflow:hidden}
+.pg{position:absolute;inset:0;padding:54px 16px 14px;overflow-y:auto;transition:transform .45s cubic-bezier(.3,.7,.2,1),opacity .35s;scrollbar-width:none}
+.pg::-webkit-scrollbar{display:none}
+.pg.r{transform:translateX(100%);opacity:0}.pg.l{transform:translateX(-30%);opacity:0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding:8px 4px 18px}
+.tabs button{background:none;border:0;font-size:11px;font-weight:700;color:#8aa096;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs svg{width:22px;height:22px}
+.tabs button[aria-selected=true]{color:var(--route)}
+.h{font-size:13px;color:var(--mute)}
+.t{font-family:Gloock;font-size:28px;line-height:1.05;margin:2px 0 12px}
+.c{background:#fff;border:1px solid #e1e9e4;border-radius:16px;padding:12px;margin-bottom:9px}
+.c.dk{background:var(--pine);color:#fff;border:0}
+.c.dk small{color:#b8d0c4}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--sage);white-space:nowrap}
+.tag.r{background:#fbe3ec;color:var(--route)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp .c{margin:0}
+.cmp b{font-family:Gloock;font-weight:400;font-size:21px;display:block;line-height:1.1}
+.cmp .kv{display:block;font-size:12px;padding:5px 0}.cmp .kv span{display:block}.cmp .kv strong{font-size:13px!important}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid #edf2ef}
+.kv span{color:var(--mute)}
+.win{box-shadow:0 0 0 2px var(--route) inset}
+.chat{display:flex;flex-direction:column;gap:8px}
+.bub{max-width:88%;padding:10px 12px;border-radius:16px;font-size:14px;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.bub.u{align-self:flex-end;background:var(--route);color:#fff;border-bottom-right-radius:4px}
+.bub.a{background:#fff;border:1px solid #e1e9e4;border-bottom-left-radius:4px}
+.bub .s{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;background:var(--sage);padding:3px 8px;border-radius:999px}
+.qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600}
+.typing:after{content:"…";animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.prog{height:8px;border-radius:4px;background:#e1e9e4;overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:var(--route);transition:width .5s}
+.todo{display:flex;gap:10px;align-items:center;width:100%;text-align:left}
+.bx{width:22px;height:22px;border-radius:7px;border:1.5px solid #a9bcb2;flex:none;display:grid;place-items:center}
+.todo.done .bx{background:var(--pine);border-color:var(--pine)}
+.todo.done .bx:after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.todo.done .tt{text-decoration:line-through;color:var(--mute)}
+.toast{position:absolute;left:12px;right:12px;bottom:84px;background:var(--pine);color:#fff;border-radius:14px;padding:11px 13px;font-size:14px;opacity:0;transform:translateY(14px);transition:.3s;pointer-events:none;z-index:6}
+.toast.on{opacity:1;transform:none}
+
+/* recruiters */
+.rec{background:var(--pine);color:#fff}
+.rec .sub{color:#b8d0c4}
+.board{margin-top:46px;display:grid;grid-template-columns:340px 1fr;gap:22px}
+.offer{background:#fff;color:var(--ink);border-radius:22px;padding:22px}
+.offer h3{font-family:Gloock;font-weight:400;font-size:24px;line-height:1.1}
+.offer .kv{font-size:14px}
+.pub{width:100%;margin-top:14px;border:0;border-radius:14px;background:var(--route);color:#fff;padding:13px;font-weight:700}
+.pub:disabled{opacity:.7}
+.cands{background:#0F4A38;border-radius:22px;padding:20px;border:1px solid #1d5c48}
+.cands .hd{display:flex;justify-content:space-between;font-size:14px;color:#b8d0c4;margin-bottom:10px}
+.cd{display:grid;grid-template-columns:42px 1fr auto auto;gap:12px;align-items:center;padding:12px;border-radius:14px;background:#135340;margin-bottom:8px;animation:in .4s backwards}
+.cd .av{width:42px;height:42px;border-radius:50%;background:var(--sun);color:var(--pine);display:grid;place-items:center;font-weight:800}
+.cd small{color:#b8d0c4;display:block}
+.cd .mt{font-family:Gloock;font-size:24px}
+.cd button{border:1px solid #6fa38d;background:transparent;color:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.cd button.ok{background:var(--sun);color:var(--pine);border-color:var(--sun)}
+.empty{color:#b8d0c4;font-size:15px;padding:30px 0;text-align:center}
+
+/* data */
+.data{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:46px;align-items:start}
+.feed{border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.feed .hd{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.src2{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 18px;border-bottom:1px solid #eef3f0;align-items:center}
+.src2 b{display:block}
+.src2 small{color:var(--mute)}
+.st{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--sage)}
+.st.run{background:#fff4d6;color:#8a6400}
+.diff{background:var(--sage);border-radius:22px;padding:22px}
+.diff h3{font-family:Gloock;font-weight:400;font-size:24px}
+.diff p{color:var(--mute);font-size:15px;margin:6px 0 14px}
+.dl{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:14px;display:flex;gap:10px;align-items:flex-start;animation:in .4s backwards}
+.dl i{font-style:normal;font-weight:800;color:var(--route)}
+.btn{border:0;border-radius:999px;background:var(--pine);color:#fff;padding:13px 20px;font-weight:700}
+
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:46px;border-top:2px solid var(--pine)}
+.plan div{padding:20px 26px 0 0}
+.plan small{color:var(--route);font-weight:700}
+.plan h3{font-family:Gloock;font-weight:400;font-size:28px;line-height:1.1;margin:6px 0 10px}
+.plan p{color:var(--mute);font-size:16px}
+.end{background:var(--sage)}
+.end p{max-width:60ch;font-size:18px;margin-top:16px;color:#2f4a40}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #b7c9bf;margin:40px 0}
+.proof div{padding:16px 16px 0 0;font-size:15px;color:var(--mute)}
+.proof b{display:block;color:var(--ink)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns a{text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:700}
+.btns .p{background:var(--route);color:#fff}
+.btns .gh{border:2px solid var(--pine);color:var(--pine)}
+footer{background:var(--pine);color:#9fbcae;font-size:13px;padding:22px 0}
+
+@media (max-width:1060px){.gps{grid-template-columns:1fr}.crit,.res{border:0}.mapbox{min-height:380px}.app{grid-template-columns:1fr;justify-items:center}.notes{flex-direction:row;flex-wrap:wrap}.board,.data{grid-template-columns:1fr}}
+@media (max-width:620px){.wrap{padding:0 18px}.plan,.proof{grid-template-columns:1fr}.phone{transform:scale(.9);margin:-36px 0}.cd{grid-template-columns:42px 1fr auto}.cd button{grid-column:2/-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bn"><b>Concept de The Beyond Horizon.</b> Un exemple réalisé pour Kosme pour montrer ce que nous construirions. Sans lien avec Kosme. Toutes les données sont fictives.</div>
+
+<header class="hero">
+ <div class="wrap">
+  <h1>Où exercer, en trois réglages.</h1>
+  <p class="lead">Voici le GPS de carrière tel que nous le construirions pour le lancement. Choisissez une profession et vos priorités : la carte et les trois meilleures options se recalculent devant vous.</p>
+  <div class="gps">
+   <div class="crit">
+    <div><h3>Profession</h3><div class="seg" id="prof"><button aria-pressed="true" data-v="inf">Infirmier</button><button aria-pressed="false" data-v="mg">Médecin généraliste</button><button aria-pressed="false" data-v="kin">Kiné</button></div></div>
+    <div><h3>Mode d'exercice</h3><div class="seg" id="mode"><button aria-pressed="false" data-v="lib">Libéral</button><button aria-pressed="true" data-v="sal">Salarié</button><button aria-pressed="false" data-v="mix">Mixte</button></div></div>
+    <div class="sl"><label for="q">Qualité de vie <span id="qv">60</span></label><input type="range" id="q" min="0" max="100" value="60"></div>
+    <div class="sl"><label for="a">Aides à l'installation <span id="av">40</span></label><input type="range" id="a" min="0" max="100" value="40"></div>
+    <div class="sl"><label for="p">Besoin de soignants <span id="pv">70</span></label><input type="range" id="p" min="0" max="100" value="70"></div>
+    <div class="sl"><label for="d">Distance de Rennes <span id="dv">45 min</span></label><input type="range" id="d" min="15" max="120" step="5" value="45"></div>
+   </div>
+   <div class="mapbox"><svg id="map" viewBox="0 0 520 460" aria-label="Carte des territoires de Bretagne, colorés selon vos critères"></svg><div class="legend">Moins adapté <i></i> Très adapté</div></div>
+   <div class="res" aria-live="polite">
+    <h3>Vos trois meilleures options</h3>
+    <div id="top"></div>
+    <div class="why" id="why"></div>
+    <div class="src">Sources affichées pour chaque chiffre : zonage ARS, INSEE, Annuaire Santé. Ici, données d'exemple.</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section>
+ <div class="wrap">
+  <h2>L'application, prête pour les stores.</h2>
+  <p class="sub">iOS et Android avec une seule base de code. Utilisez la barre d'onglets du téléphone, tout réagit.</p>
+  <div class="app">
+   <div class="notes">
+    <button class="note on" data-i="0"><b>Comparer</b><span>Deux postes côte à côte : revenu estimé, trajet, gardes, aides.</span></button>
+    <button class="note" data-i="1"><b>Kompagnon</b><span>Une IA qui répond avec ses sources, jamais au hasard.</span></button>
+   </div>
+   <div class="phone"><div class="scr"><div class="isl"></div>
+    <div class="view" id="view">
+     <div class="pg" data-p="0">
+      <div class="h">Bonjour Camille</div><div class="t">Comparer deux options</div>
+      <div class="cmp" id="cmp"></div>
+      <button class="c" id="pick" style="width:100%;margin-top:9px;text-align:left;border:0;background:var(--pine);color:#fff;font-weight:700;padding:14px;border-radius:14px">Garder l'option la mieux notée</button>
+     </div>
+     <div class="pg r" data-p="1">
+      <div class="h">Kompagnon</div><div class="t">Posez votre question</div>
+      <div class="chat" id="chat"><div class="bub a">Bonjour Camille. Je compare les lieux, les modes d'exercice et les aides, toujours avec la source.</div></div>
+      <div class="qs" id="qs"><button>Quelles aides si je m'installe à Ploërmel ?</button><button>Libéral ou salarié pour commencer ?</button><button>Quels besoins à Vitré ?</button></div>
+     </div>
+     <div class="pg r" data-p="2">
+      <div class="h">Mon projet</div><div class="t">Infirmière en libéral, été 2027</div>
+      <div class="c"><div class="row"><b style="font-size:15px">Avancement</b><span class="tag" id="pct">40 %</span></div><div class="prog"><i id="bar" style="width:40%"></i></div></div>
+      <div id="todos"></div>
+      <div class="c dk"><small>Votre référente Carrière Santé</small><div style="margin-top:4px;font-size:15px">Magalie vous rappelle jeudi à 18 h pour préparer la rencontre avec la MSP.</div></div>
+     </div>
+     <div class="pg r" data-p="3">
+      <div class="h">Pour vous</div><div class="t">Opportunités</div>
+      <div id="opps"></div>
+     </div>
+    </div>
+    <div class="tabs" role="tablist">
+     <button role="tab" aria-selected="true" data-i="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg>Comparer</button>
+     <button role="tab" aria-selected="false" data-i="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Kompagnon</button>
+     <button role="tab" aria-selected="false" data-i="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mon projet</button>
+     <button role="tab" aria-selected="false" data-i="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/></svg>Offres</button>
+    </div>
+    <div class="toast" id="toast"></div>
+   </div></div>
+   <div class="notes">
+    <button class="note" data-i="2"><b>Mon projet</b><span>Les étapes, et le référent qui suit chaque soignant.</span></button>
+    <button class="note" data-i="3"><b>Offres</b><span>Postes, remplacements et installations filtrés par vos critères.</span></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="rec">
+ <div class="wrap">
+  <h2>L'espace établissements, là où Kosme gagne sa vie.</h2>
+  <p class="sub">L'application est gratuite pour les soignants. Les établissements publient une offre et voient les profils compatibles qui ont accepté d'être visibles. Publiez l'offre pour voir.</p>
+  <div class="board">
+   <div class="offer">
+    <small style="color:var(--mute);font-weight:700">Centre hospitalier, exemple</small>
+    <h3>Infirmier en médecine polyvalente</h3>
+    <div class="kv"><span>Lieu</span><b>Ploërmel, Morbihan</b></div>
+    <div class="kv"><span>Contrat</span><b>CDI, temps plein</b></div>
+    <div class="kv"><span>Rythme</span><b>12 h, jour</b></div>
+    <div class="kv"><span>Logement</span><b>Studio les 3 premiers mois</b></div>
+    <button class="pub" id="pub">Publier l'offre</button>
+   </div>
+   <div class="cands"><div class="hd"><span>Profils compatibles</span><span id="cc">0</span></div><div id="cl"><div class="empty">Aucune offre publiée pour l'instant.</div></div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Des données qui se mettent à jour seules.</h2>
+  <p class="sub">Le zonage, les aides et les besoins changent souvent. Les sources officielles sont relues chaque semaine et chaque changement est signalé avant d'être publié.</p>
+  <div class="data">
+   <div class="feed"><div class="hd"><span>Sources</span><span id="last">Dernière relecture : lundi</span></div><div id="srcs"></div></div>
+   <div class="diff"><h3>Changements de la semaine</h3><p>Ce que l'équipe valide avant que les soignants ne le voient.</p><div id="dfl"></div><button class="btn" id="run">Relire les sources maintenant</button></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap">
+  <h2>Comment nous le construirions.</h2>
+  <div class="plan">
+   <div><small>Dès la première semaine</small><h3>Inscription utile</h3><p>Le formulaire bêta demande aussi la profession, la région et le projet, pour que l'application s'ouvre sur des offres pertinentes le jour du lancement.</p></div>
+   <div><small>Avant le lancement</small><h3>L'application</h3><p>iOS et Android, comparateur, Kompagnon avec sources, projet et référents, puis la soumission sur l'App Store et Google Play.</p></div>
+   <div><small>Après le lancement</small><h3>Votre équipe au mois</h3><p>Espace établissements et facturation, nouvelles régions, données mises à jour, nouvelles fonctionnalités chaque mois.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="end">
+ <div class="wrap">
+  <h2>On en parle ?</h2>
+  <p>Hébergement en Europe, une seule base de code pour les deux stores, et la même équipe après le lancement. Répondez et nous vous envoyons le périmètre complet et le prix.</p>
+  <div class="proof">
+   <div><b>CTO diplômé de l'IIT Roorkee</b>Pilote chaque projet</div>
+   <div><b>Système d'usine en 9 étapes</b>En production chez un industriel en Inde</div>
+   <div><b>Aekshea Foods</b>Système de commande, Europe</div>
+   <div><b>Mai Cafe</b>Système de commande, Milwaukee</div>
+  </div>
+  <div class="btns"><a class="p" href="mailto:mohit.meena@quantgpttechnologies.in?subject=Application%20Kosme">Écrire à Mohit</a><a class="gh" href="https://www.instagram.com/thebeyondhorizon_/" target="_blank" rel="noopener">Nous écrire sur Instagram</a></div>
+ </div>
+</section>
+<footer><div class="wrap">Données fictives uniquement. Noms, lieux, chiffres et établissements inventés. Réalisé par The Beyond Horizon, studio de développement.</div></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- GPS ---------- */
+const PLACES=[["Rennes",3,4],["Vitré",5,4],["Fougères",5,2],["Saint-Malo",3,1],["Dinan",2,2],["Redon",4,7],["Ploërmel",1,6],["Pontivy",-1,5],["Vannes",0,8],["Lorient",-2,7],["Quimper",-5,6],["Morlaix",-4,2],["Brest",-7,3],["Lannion",-2,1],["St-Brieuc",0,2],["Carhaix",-3,4],["Loudéac",0,4],["Châteaubriant",5,6],["Lamballe",1,3],["Concarneau",-5,8],["Guingamp",-2,3],["Josselin",1,5],["Montfort",2,4]];
+const rnd=(s=>()=>{s=(s*16807)%2147483647;return s/2147483647})(42);
+const P=PLACES.map(([n,x,y])=>({n,x,y,q:30+rnd()*70,a:10+rnd()*90,need:{inf:20+rnd()*80,mg:20+rnd()*80,kin:20+rnd()*80},dist:Math.round(Math.hypot(x-3,y-4)*16)+10}));
+const set=(id,f)=>$$(id+' button').forEach(b=>b.onclick=()=>{$$(id+' button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');f(b.dataset.v);calc()});
+let prof='inf',mode='sal',sel=0;set('#prof',v=>prof=v);set('#mode',v=>mode=v);
+['q','a','p','d'].forEach(k=>$('#'+k).oninput=()=>{$('#'+k+'v').textContent=k=='d'?$('#d').value+' min':$('#'+k).value;calc()});
+const HX=(x,y)=>[272+x*34+(y%2?17:0),26+y*48];
+function hexPath(cx,cy,r){let d='';for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}return d+'Z'}
+// background tiles
+let bg='';for(let y=0;y<10;y++)for(let x=-8;x<8;x++){const [cx,cy]=HX(x,y);if(cx<10||cx>510||cy>450)continue;const near=PLACES.some(p=>p[1]==x&&p[2]==y);const nb=PLACES.some(p=>Math.abs(p[1]-x)<=1&&Math.abs(p[2]-y)<=1);if(!near&&nb)bg+='<path d="'+hexPath(cx,cy,20)+'" fill="#dbe6df" stroke="#E6EEE8" stroke-width="3"/>'}
+function col(t){const a=[217,228,221],b=[127,182,154],c=[11,61,46];const m=t<.5?a.map((v,i)=>v+(b[i]-v)*t*2):b.map((v,i)=>v+(c[i]-v)*(t-.5)*2);return 'rgb('+m.map(Math.round).join(',')+')'}
+function score(p){const w={q:+$('#q').value,a:+$('#a').value,p:+$('#p').value};const D=+$('#d').value;
+ let s=(p.q*w.q+(mode=='lib'?p.a:p.a*.5)*w.a+p.need[prof]*w.p)/((w.q+w.a+w.p)||1);if(p.dist>D)s*=Math.max(.25,1-(p.dist-D)/60);return Math.round(s)}
+function calc(){P.forEach(p=>p.s=score(p));const top=[...P].sort((a,b)=>b.s-a.s).slice(0,3);sel=Math.min(sel,2);
+ const [ox,oy]=HX(3,4);const t0=top[0];const [tx,ty]=HX(t0.x,t0.y);
+ const mn=Math.min(...P.map(p=>p.s)),mx=Math.max(...P.map(p=>p.s));let s=bg+P.map((p,i)=>{const [cx,cy]=HX(p.x,p.y);const t=(p.s-mn)/((mx-mn)||1);return '<path class="hex" data-i="'+i+'" d="'+hexPath(cx,cy,21)+'" fill="'+col(t)+'"/>'}).join('');s+=P.filter(p=>!top.includes(p)&&p.n!='Rennes').map(p=>{const [cx,cy]=HX(p.x,p.y);return '<text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="10.5" font-weight="600" font-family="Figtree" fill="#24463a" stroke="#E6EEE8" stroke-width="3" paint-order="stroke">'+p.n+'</text>'}).join('');
+ s+='<path id="rt" d="M'+ox+' '+oy+' Q'+((ox+tx)/2)+' '+(Math.min(oy,ty)-70)+' '+tx+' '+ty+'" fill="none" stroke="#C2185B" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>';
+ s+=top.map((p,i)=>{const [cx,cy]=HX(p.x,p.y);return '<circle cx="'+cx+'" cy="'+cy+'" r="'+(i?9:12)+'" fill="'+(i?'#fff':'#C2185B')+'" stroke="#C2185B" stroke-width="3"/><text x="'+cx+'" y="'+(cy-20)+'" text-anchor="middle" font-size="13" font-weight="700" font-family="Figtree" fill="#0B3D2E">'+p.n+'</text>'}).join('');
+ s+='<circle cx="'+ox+'" cy="'+oy+'" r="7" fill="#0B3D2E"/><text x="'+(ox+12)+'" y="'+(oy+20)+'" font-size="12" font-family="Figtree" fill="#5E6E67">Vous, Rennes</text>';
+ $('#map').innerHTML=s;const rt=$('#rt');if(!RM){const L=rt.getTotalLength();rt.style.strokeDasharray=L;rt.style.strokeDashoffset=L;rt.getBoundingClientRect();rt.style.transition='stroke-dashoffset .9s ease';rt.style.strokeDashoffset=0;setTimeout(()=>{rt.style.transition='none';rt.style.strokeDasharray='2 9'},950)}
+ $('#top').innerHTML=top.map((p,i)=>'<button class="m" aria-pressed="'+(i==sel)+'" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span><b>'+p.n+'</b><small>'+({sal:'Poste salarié',lib:'Installation libérale',mix:'Exercice mixte'})[mode]+', '+p.dist+' min</small></span><span class="sc">'+p.s+'</span></button>').join('');
+ $$('.m').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;calc()});
+ const p=top[sel];$('#why').innerHTML='<b>Pourquoi '+p.n+'</b>'+[['Qualité de vie',p.q],['Aides',p.a],['Besoin',p.need[prof]]].map(([k,v])=>'<div class="bar"><span>'+k+'</span><i><b style="transform:scaleX('+(v/100).toFixed(2)+')"></b></i><span>'+Math.round(v)+'</span></div>').join('');
+ $$('.hex').forEach(h=>h.onclick=()=>{const q=P[h.dataset.i];const i=top.indexOf(q);if(i>=0){sel=i;calc()}})}
+calc();
+
+/* ---------- phone ---------- */
+let cur=0;function go(i){if(i==cur)return;$$('#view .pg').forEach((p,k)=>{p.classList.remove('l','r');if(k<i)p.classList.add('l');if(k>i)p.classList.add('r')});cur=i;$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));$$('.note').forEach(n=>n.classList.toggle('on',n.dataset.i==i))}
+$$('.tabs button,.note').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2400)}
+const C=[['CH de Ploërmel','Salarié',[['Revenu net estimé','2 450 € / mois'],['Trajet','52 min'],['Gardes','1 week-end sur 3'],['Aides','Logement 3 mois']],74],['MSP de Josselin','Libéral',[['Revenu net estimé','3 100 € / mois'],['Trajet','44 min'],['Gardes','Tour de rôle'],['Aides','Zone prioritaire']],81]];
+$('#cmp').innerHTML=C.map((c,i)=>'<div class="c'+(i==1?' win':'')+'"><span class="tag'+(i==1?' r':'')+'">'+c[1]+'</span><b style="margin-top:6px">'+c[0]+'</b>'+c[2].map(k=>'<div class="kv"><span>'+k[0]+'</span><strong style="font-size:12px">'+k[1]+'</strong></div>').join('')+'<div class="kv"><span>Score</span><strong>'+c[3]+'</strong></div></div>').join('');
+$('#pick').onclick=()=>{toast('MSP de Josselin ajoutée à votre projet. Magalie est prévenue.');setTimeout(()=>go(2),1200)};
+const A=[['Quelles aides si je m\'installe à Ploërmel ?','Ploërmel est en zone d\'intervention prioritaire dans cet exemple. Vous pourriez demander une aide à l\'installation et une aide au logement de la commune.','Zonage ARS Bretagne'],
+ ['Libéral ou salarié pour commencer ?','Avec vos critères, un poste salarié 12 mois puis une installation en MSP réduit le risque. Je peux comparer les deux scénarios sur 3 ans.','Vos critères et données Kosme'],
+ ['Quels besoins à Vitré ?','Dans cet exemple, 4 offres d\'infirmier ouvertes à Vitré et 2 cabinets qui cherchent un collaborateur.','Offres Kosme et Annuaire Santé']];
+$$('#qs button').forEach((b,i)=>b.onclick=()=>{const ch=$('#chat');const u=document.createElement('div');u.className='bub u';u.textContent=A[i][0];ch.appendChild(u);const a=document.createElement('div');a.className='bub a typing';a.textContent='Je vérifie les sources';ch.appendChild(a);
+ setTimeout(()=>{a.classList.remove('typing');a.innerHTML=A[i][1]+'<br><span class="s">Source : '+A[i][2]+'</span>';const pg=$('[data-p="1"]');pg.scrollTop=pg.scrollHeight},RM?0:1100)});
+const T=[['Comparer 3 territoires',1],['Visiter la MSP de Josselin',0],['Préparer le dossier d\'aide',0],['Signer le contrat de collaboration',0]];
+function todos(){$('#todos').innerHTML=T.map((t,i)=>'<button class="c todo'+(t[1]?' done':'')+'" data-i="'+i+'"><span class="bx"></span><span class="tt" style="font-weight:600;font-size:15px">'+t[0]+'</span></button>').join('');$$('.todo').forEach(b=>b.onclick=()=>{T[b.dataset.i][1]^=1;todos()});const p=Math.round(20+T.filter(t=>t[1]).length/T.length*80);$('#pct').textContent=p+' %';$('#bar').style.width=p+'%'}
+todos();
+const O=[['Infirmier, CDI','CH de Ploërmel','Salarié'],['Remplacement 3 semaines','Cabinet, Vitré','Libéral'],['Collaboration','MSP de Josselin','Libéral'],['Infirmier de nuit','EHPAD, Redon','Salarié']];
+$('#opps').innerHTML=O.map(o=>'<div class="c"><div class="row"><div><b style="font-size:15px">'+o[0]+'</b><div class="h">'+o[1]+'</div></div><span class="tag">'+o[2]+'</span></div><button class="tag r" style="border:0;margin-top:8px">Je suis intéressé</button></div>').join('');
+$$('#opps .tag.r').forEach(b=>b.onclick=()=>{b.textContent='Envoyé';toast('Votre profil a été partagé avec l\'établissement.')});
+
+/* ---------- recruiters ---------- */
+const CD=[['CL','Camille L.','Infirmière, 4 ans, Rennes',94],['TM','Thomas M.','Infirmier, 2 ans, Vannes',88],['SB','Sarah B.','Infirmière, 7 ans, Lorient',83],['YK','Yann K.','Infirmier, sortie d\'école 2026',79]];
+$('#pub').onclick=e=>{e.target.disabled=true;e.target.textContent='Offre publiée';$('#cl').innerHTML='';
+ CD.forEach((c,i)=>setTimeout(()=>{const d=document.createElement('div');d.className='cd';d.innerHTML='<span class="av">'+c[0]+'</span><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span><span class="mt">'+c[3]+'</span><button>Proposer un échange</button>';$('#cl').appendChild(d);$('#cc').textContent=(i+1)+' profils';d.querySelector('button').onclick=ev=>{ev.target.textContent='Demande envoyée';ev.target.classList.add('ok')}},RM?0:500+i*600))};
+
+/* ---------- data ---------- */
+const S=[['Zonage ARS','Zones d\'intervention prioritaire'],['INSEE','Population, âge, équipements'],['Annuaire Santé','Professionnels installés'],['Aides des communes','Logement, installation']];
+function srcs(st){$('#srcs').innerHTML=S.map((s,i)=>'<div class="src2"><span><b>'+s[0]+'</b><small>'+s[1]+'</small></span><span class="st'+(st[i]=='run'?' run':'')+'">'+(st[i]=='run'?'Lecture…':st[i])+'</span></div>').join('')}
+srcs(['À jour','À jour','À jour','À jour']);
+const DF=[['+3','communes passent en zone prioritaire autour de Carhaix'],['Nouveau','aide au logement à Ploërmel pour les soignants'],['−2','cabinets de kiné à Guingamp, besoin en hausse']];
+$('#dfl').innerHTML='<div class="dl" style="color:var(--mute)">Aucun changement en attente.</div>';
+$('#run').onclick=e=>{e.target.disabled=true;let st=['run','run','run','run'];srcs(st);
+ S.forEach((_,i)=>setTimeout(()=>{st[i]='À jour';srcs(st);if(i==3){$('#last').textContent='Dernière relecture : à l\'instant';$('#dfl').innerHTML=DF.map((d,k)=>'<div class="dl" style="animation-delay:'+k*200+'ms"><i>'+d[0]+'</i><span>'+d[1]+'</span></div>').join('');e.target.textContent='Changements à valider';}},RM?0:500+i*500))};
+})();
+</script>
+</body>
+</html>
