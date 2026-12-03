@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Murmur reservations and guest book, a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1E1520;--plum:#2C1F2D;--rust:#C4562E;--ochre:#D9A441;--cream:#EFE6D2;--mute:#b8aba0;--line:#3d2f3e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Karla,system-ui,sans-serif;background:var(--night);color:var(--cream);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.bn{background:#120c13;color:#9b8f86;font-size:13px;text-align:center;padding:9px 16px}.bn b{color:var(--cream)}
+.hero{position:relative;min-height:760px;overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hin{position:relative;z-index:2;padding-top:70px;display:grid;grid-template-columns:1.1fr 420px;gap:40px;align-items:start}
+h1{font-family:Cormorant;font-weight:500;font-size:clamp(50px,6.6vw,96px);line-height:.95}
+h1 i{color:var(--ochre)}
+.lede{max-width:44ch;color:var(--mute);font-size:19px;margin-top:20px}
+.book{background:rgba(44,31,45,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:26px;padding:24px}
+.book h3{font-family:Cormorant;font-weight:600;font-size:30px;line-height:1}
+.ven{display:flex;gap:6px;margin:14px 0}
+.ven button{flex:1;border:1px solid var(--line);background:none;border-radius:14px;padding:10px;text-align:left;font-size:14px;font-weight:600;line-height:1.2}
+.ven button small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.ven button[aria-pressed=true]{border-color:var(--ochre);background:#3a2a2a}
+.lbl{font-size:13px;color:var(--mute);margin:12px 0 6px}
+.party,.times{display:flex;gap:6px;flex-wrap:wrap}
+.party button,.times button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600}
+.party button[aria-pressed=true],.times button[aria-pressed=true]{background:var(--cream);color:var(--night);border-color:var(--cream)}
+.times button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.occ{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.occ button{border:1px dashed #5a4a5a;background:none;border-radius:999px;padding:6px 11px;font-size:13px}
+.occ button[aria-pressed=true]{border-style:solid;border-color:var(--rust);color:#ffd9c9}
+.go{margin-top:18px;width:100%;border:0;border-radius:14px;background:var(--rust);color:#fff;padding:15px;font-weight:700;font-size:16px}
+.ok{margin-top:10px;min-height:44px;font-size:14px;color:#e8d9b8}
+section{padding:100px 0}
+h2{font-family:Cormorant;font-weight:500;font-size:clamp(38px,5vw,70px);line-height:1;max-width:16ch}
+h2 i{color:var(--ochre)}
+.sub{color:var(--mute);max-width:56ch;margin-top:14px;font-size:18px}
+.host{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-top:44px}
+.room{background:var(--plum);border:1px solid var(--line);border-radius:26px;padding:20px;position:relative}
+.room svg{width:100%;height:auto;display:block}
+.tb{cursor:pointer;transition:fill .3s}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.guest{background:var(--cream);color:var(--night);border-radius:26px;padding:24px}
+.guest .k{font-size:13px;color:#7a6a66}
+.guest h3{font-family:Cormorant;font-weight:600;font-size:34px;line-height:1.05}
+.guest .r{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #dccfb7;font-size:15px}
+.guest .r b{font-weight:700;text-align:right}
+.tag{display:inline-block;background:#f4d9cd;color:#8a3a1f;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;margin:2px 4px 0 0}
+.gbtn{margin-top:14px;display:flex;gap:8px}
+.gbtn button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:700;font-size:14px;background:var(--night);color:var(--cream)}
+.gbtn button.alt{background:#e3d6bd;color:var(--night)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.stats div{border-top:1px solid var(--line);padding-top:12px}
+.stats b{font-family:Cormorant;font-size:46px;font-weight:600;display:block;line-height:1}
+.stats small{color:var(--mute)}
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.ev{background:var(--plum);border:1px solid var(--line);border-radius:22px;padding:20px}
+.ev small{color:var(--ochre);font-weight:700}
+.ev h3{font-family:Cormorant;font-weight:600;font-size:28px;line-height:1.05;margin:6px 0}
+.ev p{color:var(--mute);font-size:15px}
+.sb{height:8px;border-radius:6px;background:#3d2f3e;margin-top:14px;overflow:hidden}.sb i{display:block;height:100%;background:var(--ochre);transition:width .4s}
+.ev button{margin-top:12px;border:1px solid var(--ochre);background:none;color:var(--ochre);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.plan div{border-top:1px solid var(--ochre);padding-top:16px}
+.plan small{color:var(--ochre);font-weight:700}
+.plan h3{font-family:Cormorant;font-weight:600;font-size:30px;margin:4px 0 8px}
+.plan p{color:var(--mute);font-size:16px}
+.end{background:var(--rust);color:#fff}
+.end p{max-width:56ch;margin-top:14px;font-size:18px;color:#ffe3d6}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0}
+.proof div{font-size:15px;color:#ffe3d6}.proof b{display:block;color:#fff}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns a{text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:700}
+.btns .p{background:var(--night);color:var(--cream)}.btns .gh{border:2px solid #fff;color:#fff}
+footer{background:#120c13;color:#8f847c;font-size:13px;padding:22px 0}
+@media (max-width:1000px){.hin,.host,.events,.plan,.proof{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{min-height:0;padding-bottom:60px}}
+@media (max-width:420px){.wrap{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bn"><b>Concept by The Beyond Horizon.</b> A sample built for Murmur to show what we would build. Not affiliated with Murmur or Vintage Gazelle Hospitality. Guests, tables and bookings here are invented.</div>
+<div class="hero"><canvas id="sky" aria-hidden="true"></canvas><div class="wrap hin">
+ <div><h1>Plan your seating, <i>then take it.</i></h1><p class="lede">Murmur's site says "plan your seating", and right now that means an email or a call. Here a guest picks the night, the party and the moment, and the flock settles on their table.</p></div>
+ <div class="book" id="book"><h3>Book a table</h3>
+  <div class="ven" id="ven"><button aria-pressed="true" data-v="0">Murmur<small>Vida 02 Hotel, Aljada</small></button><button aria-pressed="false" data-v="1">mini murmur<small>Marsa Boulevard</small></button></div>
+  <div class="lbl">Guests</div><div class="party" id="party"></div>
+  <div class="lbl">Friday, from 16:00</div><div class="times" id="times"></div>
+  <div class="lbl">Occasion</div><div class="occ" id="occ"></div>
+  <button class="go" id="go">Reserve</button><div class="ok" id="ok" role="status"></div></div>
+</div></div>
+
+<section style="background:var(--plum)"><div class="wrap">
+ <h2>Tonight's room, <i>at a glance.</i></h2>
+ <p class="sub">The host sees every table, who is coming and what they need. Tap a table to open the guest.</p>
+ <div class="host">
+  <div class="room"><svg viewBox="0 0 640 400" id="room" aria-label="Floor plan"></svg><div class="legend"><span><i style="background:#D9A441"></i>Booked</span><span><i style="background:#C4562E"></i>Seated</span><span><i style="background:#4a3a4b"></i>Free</span></div></div>
+  <div class="guest" id="guest"></div>
+ </div>
+ <div class="stats" id="stats"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Evenings that <i>fill themselves.</i></h2>
+ <p class="sub">Tasting nights and new signature forms go to the guests who came before, with seats they can hold in one tap.</p>
+ <div class="events" id="events"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>How we would build it.</h2>
+ <div class="plan">
+  <div><small>Within days</small><h3>Booking on the site</h3><p>A real reservation flow behind "plan your seating", with page titles and links on murmur.ae and v-g-h.ae set right.</p></div>
+  <div><small>Weeks 2 to 8</small><h3>Host app and guest book</h3><p>Floor plan, tonight's list, guest notes and occasions, and confirmations by WhatsApp or email in English and Arabic.</p></div>
+  <div><small>After launch</small><h3>Your monthly team</h3><p>Events, a members list, and every new Vintage Gazelle concept on the same system.</p></div>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <h2 style="max-width:20ch">Want every table booked without a call?</h2>
+ <p>Reply and we will send the full scope and price.</p>
+ <div class="proof"><div><b>CTO from IIT Roorkee</b>Leads every build</div><div><b>Nine stage factory system</b>In production for a manufacturer in India</div><div><b>Aekshea Foods</b>Ordering system, Europe</div><div><b>Mai Cafe</b>Ordering system, Milwaukee</div></div>
+ <div class="btns"><a class="p" href="mailto:mohit.meena@quantgpttechnologies.in?subject=Murmur%20reservations">Email Mohit</a><a class="gh" href="https://www.instagram.com/thebeyondhorizon_/" target="_blank" rel="noopener">Message us on Instagram</a></div>
+</div></section>
+<footer><div class="wrap">Sample data only. Venues, hours and dish names are from murmur.ae and Murmur's Instagram. Guests, tables, bookings and events are invented. Built by The Beyond Horizon, a software studio.</div></footer>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* murmuration */
+const cv=$('#sky'),cx=cv.getContext('2d');let W,H,B=[],target=null;
+function rs(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio}rs();addEventListener('resize',rs);
+for(let i=0;i<220;i++)B.push({x:Math.random()*W,y:Math.random()*H*.7,vx:Math.random()*2-1,vy:Math.random()*2-1});
+let t=0;function step(){t+=.006;const cxp=W*(.5+.25*Math.sin(t)),cyp=H*(.33+.12*Math.sin(t*1.7));cx.clearRect(0,0,W,H);
+ for(const b of B){let ax=0,ay=0;const tx=target?target[0]:cxp,ty=target?target[1]:cyp;ax+=(tx-b.x)*.0009;ay+=(ty-b.y)*.0009;
+  for(let k=0;k<4;k++){const o=B[(Math.random()*B.length)|0];const dx=b.x-o.x,dy=b.y-o.y,d=dx*dx+dy*dy;if(d<900*devicePixelRatio){ax+=dx*.02;ay+=dy*.02}ax+=(o.vx-b.vx)*.02;ay+=(o.vy-b.vy)*.02}
+  b.vx=(b.vx+ax)*.985;b.vy=(b.vy+ay)*.985;const sp=Math.hypot(b.vx,b.vy),mx=(target?2.4:3.2)*devicePixelRatio;if(sp>mx){b.vx*=mx/sp;b.vy*=mx/sp}b.x+=b.vx;b.y+=b.vy;
+  const a=Math.atan2(b.vy,b.vx);cx.save();cx.translate(b.x,b.y);cx.rotate(a);cx.fillStyle=b===B[0]?'#D9A441':'rgba(239,230,210,.55)';cx.beginPath();cx.moveTo(5*devicePixelRatio,0);cx.lineTo(-4*devicePixelRatio,3*devicePixelRatio);cx.lineTo(-2*devicePixelRatio,0);cx.lineTo(-4*devicePixelRatio,-3*devicePixelRatio);cx.fill();cx.restore()}
+ if(!RM)requestAnimationFrame(step)}
+step();
+/* booking */
+let v=0,p=2,tm=2,oc=new Set();const TM=['16:00','17:30','19:00','20:30','21:45','23:00'],FULL={0:[3],1:[2]};
+function ven(){$$('#ven button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.v==v);b.onclick=()=>{v=+b.dataset.v;ven();times()}})}
+function party(){$('#party').innerHTML=[1,2,3,4,5,6,'8+'].map(n=>'<button aria-pressed="'+(n==p)+'" data-n="'+n+'">'+n+'</button>').join('');$$('#party button').forEach(b=>b.onclick=()=>{p=b.dataset.n=='8+'?8:+b.dataset.n;party()})}
+function times(){$('#times').innerHTML=TM.map((x,i)=>'<button aria-pressed="'+(i==tm)+'" data-i="'+i+'"'+(FULL[v].includes(i)?' disabled aria-label="'+x+', full"':'')+'>'+x+'</button>').join('');$$('#times button').forEach(b=>b.onclick=()=>{tm=+b.dataset.i;times()})}
+function occ(){$('#occ').innerHTML=['Birthday','Anniversary','Business','Allergy note'].map(o=>'<button aria-pressed="'+oc.has(o)+'">'+o+'</button>').join('');$$('#occ button').forEach(b=>b.onclick=()=>{const o=b.textContent;oc.has(o)?oc.delete(o):oc.add(o);occ()})}
+$('#go').onclick=()=>{const r=$('#book').getBoundingClientRect(),h=$('.hero').getBoundingClientRect();target=[(r.left-h.left+r.width/2)*devicePixelRatio,(r.top-h.top+40)*devicePixelRatio];if(RM)step();
+ $('#ok').textContent='Table for '+p+' at '+['Murmur, Aljada','mini murmur, Marsa Boulevard'][v]+', Friday '+TM[tm]+(oc.size?', '+[...oc].join(' and ').toLowerCase():'')+'. Confirmation sent on WhatsApp. The host already knows.';$('#go').textContent='Reserved';setTimeout(()=>{target=null;$('#go').textContent='Reserve'},4200)};
+ven();party();times();occ();
+/* room */
+const T=[[70,70,'c',2,'b',0],[170,70,'c',2,'s',1],[270,70,'c',2,'f'],[400,60,'r',4,'b',2],[540,60,'r',4,'s',3],[90,190,'r',4,'f'],[230,200,'r',6,'b',4],[400,200,'r',6,'s',5],[560,200,'c',2,'b',6],[110,320,'c',2,'f'],[260,320,'r',4,'b',7],[430,320,'r',8,'b',8]];
+const G=[['Hessa A.','19:00, 2 guests',['Anniversary'],'Third visit','Wagyu Shortrib Hummus','No shellfish'],['Omar K.','Seated 17:40',['Business'],'Regular, 9 visits','Machboos Arancini','None'],['Fatima R.','20:30, 4 guests',['Birthday'],'First visit','Ask on arrival','Nut allergy'],['Layla & guests','Seated 18:10',[],'Second visit','Bombay Butter Arayes','None'],['Al Suwaidi family','21:45, 6 guests',['Family'],'Regular, 5 visits','Korean Fried Chicken','Kids menu, high chair'],['University group','Seated 18:30',['Celebration'],'First visit','Hokkaido Buns','Vegetarian x2'],['Rashid M.','20:30, 2 guests',[],'Fourth visit','Shrimp Pil-Pil','None'],['Mariam S.','21:45, 4 guests',['Birthday'],'Second visit','Garlic Cheese Bread','Cake at 22:30'],['Company dinner','23:00, 8 guests',['Business'],'Booked by email','Set menu requested','Invoice needed']];
+let sel=0;function room(){let s='<rect x="10" y="10" width="620" height="380" rx="20" fill="none" stroke="#3d2f3e" stroke-width="2"/><text x="600" y="380" text-anchor="end" fill="#8f847c" font-family="Karla" font-size="12">Pass and kitchen</text><text x="30" y="380" fill="#8f847c" font-family="Karla" font-size="12">Entrance</text>';
+ T.forEach((x,i)=>{const col=x[4]=='b'?'#D9A441':x[4]=='s'?'#C4562E':'#4a3a4b',on=x[5]===sel&&x[4]!='f';const w=x[2]=='c'?0:(x[3]>=6?110:80);
+  s+=(x[2]=='c'?'<circle class="tb" data-i="'+i+'" cx="'+x[0]+'" cy="'+x[1]+'" r="28" fill="'+col+'" stroke="'+(on?'#EFE6D2':'none')+'" stroke-width="4"/>':'<rect class="tb" data-i="'+i+'" x="'+(x[0]-w/2)+'" y="'+(x[1]-26)+'" width="'+w+'" height="52" rx="12" fill="'+col+'" stroke="'+(on?'#EFE6D2':'none')+'" stroke-width="4"/>')+'<text x="'+x[0]+'" y="'+(x[1]+5)+'" text-anchor="middle" font-family="Karla" font-weight="700" font-size="14" fill="'+(x[4]=='f'?'#8f847c':'#1E1520')+'" pointer-events="none">'+x[3]+'</text>'});
+ $('#room').innerHTML=s;$$('.tb').forEach(e=>e.onclick=()=>{const x=T[+e.dataset.i];if(x[4]=='f')return;sel=x[5];room();guest()})}
+function guest(){const g=G[sel];$('#guest').innerHTML='<div class="k">Table guest</div><h3>'+g[0]+'</h3><div>'+g[2].map(t=>'<span class="tag">'+t+'</span>').join('')+'</div><div class="r"><span>Booking</span><b>'+g[1]+'</b></div><div class="r"><span>History</span><b>'+g[3]+'</b></div><div class="r"><span>Ordered last time</span><b>'+g[4]+'</b></div><div class="r"><span>Note</span><b>'+g[5]+'</b></div><div class="gbtn"><button id="seat">Seat now</button><button class="alt" id="msgb">Send "table ready"</button></div>';
+ $('#seat').onclick=()=>{const x=T.find(x=>x[5]===sel);if(x){x[4]='s';room();stats();$('#seat').textContent='Seated'}};$('#msgb').onclick=()=>{$('#msgb').textContent='Sent on WhatsApp'}}
+function stats(){const bk=T.filter(x=>x[4]=='b').reduce((a,x)=>a+x[3],0),st=T.filter(x=>x[4]=='s').reduce((a,x)=>a+x[3],0),fr=T.filter(x=>x[4]=='f').length;$('#stats').innerHTML=[['Covers booked',bk+st],['Seated now',st],['Tables free',fr],['Occasions tonight',4]].map(s=>'<div><b>'+s[1]+'</b><small>'+s[0]+'</small></div>').join('')}
+room();guest();stats();
+/* events */
+const E=[['Thursday 10 Dec','Signature forms night','Five courses from the new menu, paired with house-made sodas.',24,17],['Friday 18 Dec','National Day week supper','Emirati dishes reimagined, one long table.',30,26],['Saturday 26 Dec','Dessert evening','The dessert menu with the pastry team.',20,8]];
+$('#events').innerHTML=E.map((e,i)=>'<div class="ev"><small>'+e[0]+', sample</small><h3>'+e[1]+'</h3><p>'+e[2]+'</p><div class="sb"><i id="sb'+i+'" style="width:'+(e[4]/e[3]*100)+'%"></i></div><div style="font-size:13px;color:#b8aba0;margin-top:6px" id="sl'+i+'">'+(e[3]-e[4])+' of '+e[3]+' seats left</div><button data-i="'+i+'">Invite past guests</button></div>').join('');
+$$('.ev button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,e=E[i];e[4]=Math.min(e[3],e[4]+Math.ceil((e[3]-e[4])*.6));$('#sb'+i).style.width=(e[4]/e[3]*100)+'%';$('#sl'+i).textContent=(e[3]-e[4])+' of '+e[3]+' seats left';b.textContent='Invites sent';b.disabled=true});
+})();
+</script>
+</body>
+</html>
