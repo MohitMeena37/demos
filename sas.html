@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SAS Aesthetica treatment planner, a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Mulish:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A25A;--champ:#EBD9B4;--ivory:#FFFCF6;--esp:#2A211B;--rose:#E8C8C0;--mute:#7c6f63;--line:#eee2cf}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Mulish,system-ui,sans-serif;background:var(--ivory);color:var(--esp);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.bn{background:var(--esp);color:#cbbfb2;font-size:13px;text-align:center;padding:9px 16px}.bn b{color:#fff}
+header{padding:60px 0 90px;background:radial-gradient(circle at 85% 10%,#f6ead2 0,transparent 45%)}
+.logo{font-family:Italiana;font-size:20px;letter-spacing:.3em;color:var(--gold)}
+h1{font-family:Italiana;font-weight:400;font-size:clamp(46px,6.2vw,92px);line-height:1;margin-top:14px;max-width:13ch}
+.lede{max-width:50ch;color:var(--mute);font-size:19px;margin-top:18px;font-weight:300}
+.planner{margin-top:42px;display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:stretch}
+.fig{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;position:relative}
+.fig svg{width:100%;height:auto;display:block}
+.spot{cursor:pointer}
+.spot circle.r{fill:#fff;stroke:var(--gold);stroke-width:2;transition:all .3s}
+.spot.on circle.r{fill:var(--gold)}
+.spot circle.p{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:0}
+.spot.on circle.p{animation:ping 1.6s infinite}
+@keyframes ping{0%{opacity:.8;r:9}100%{opacity:0;r:22}}
+.spot text{font-size:12px;fill:var(--esp);font-weight:700}
+.pl{background:var(--esp);color:var(--ivory);border-radius:28px;padding:26px;display:flex;flex-direction:column}
+.pl h3{font-family:Italiana;font-weight:400;font-size:32px;line-height:1}
+.pl .k{color:#cbbfb2;font-size:14px}
+.items{margin-top:14px;flex:1}
+.it{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #3d3129;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateX(10px)}}
+.it b{font-weight:700}
+.it small{display:block;color:#cbbfb2;font-size:13px}
+.it em{font-style:normal;font-size:12px;border:1px solid var(--gold);color:var(--champ);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.empty{color:#cbbfb2;padding:16px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opts .g{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{border:1px solid #5a4a3f;background:none;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700}
+.opts button[aria-pressed=true]{background:var(--gold);color:var(--esp);border-color:var(--gold)}
+.lbl{font-size:12px;color:#cbbfb2;margin-bottom:6px}
+.go{margin-top:16px;border:0;border-radius:14px;background:var(--gold);color:var(--esp);padding:14px;font-weight:800;font-size:16px}
+.go:disabled{opacity:.4}
+.ok{min-height:44px;margin-top:10px;font-size:14px;color:var(--champ)}
+section{padding:100px 0}
+h2{font-family:Italiana;font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:1.04;max-width:17ch}
+.sub{color:var(--mute);max-width:56ch;margin-top:14px;font-size:18px;font-weight:300}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.fm{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px}
+.fm h3{font-family:Italiana;font-weight:400;font-size:28px}
+.fm .k{font-size:13px;color:var(--mute);margin-bottom:12px}
+.f{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:15px;color:#a39584;background:#fffaf2}
+.f.miss{border:1px dashed #b8584a;color:#b8584a;background:#fdf0ec;font-weight:700}
+.f.ok2{color:var(--esp);font-weight:600;background:#f8efdf;border-color:var(--champ)}
+.cb{margin-top:10px;font-size:14px;color:var(--mute)}
+.rose{background:var(--rose)}
+.one{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;margin-top:44px}
+.pc{background:#fff;border-radius:24px;padding:24px}
+.pc .nm{font-family:Italiana;font-size:34px;line-height:1}
+.pc .k{color:var(--mute);font-size:14px}
+.tl{margin-top:14px;border-left:2px solid var(--champ);padding-left:18px}
+.tl div{position:relative;padding:8px 0;font-size:15px}
+.tl div::before{content:"";position:absolute;left:-25px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.tl div.d::before{background:#7fa38e}
+.tl small{display:block;color:var(--mute);font-size:13px}
+.br{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bx{background:var(--esp);color:var(--ivory);border-radius:22px;padding:20px}
+.bx h3{font-family:Italiana;font-weight:400;font-size:26px}
+.bx .k{color:#cbbfb2;font-size:13px}
+.bx .r{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #3d3129;font-size:14px}
+.bx b{color:var(--champ)}
+.mv{grid-column:1/-1;align-self:start;border:1px solid var(--esp);background:none;border-radius:999px;padding:11px;font-weight:800;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.steps div{border-top:1px solid var(--gold);padding-top:16px}
+.steps small{color:#9c7a3a;font-weight:800}
+.steps h3{font-family:Italiana;font-weight:400;font-size:28px;margin:6px 0 8px}
+.steps p{color:var(--mute);font-size:16px}
+.end{background:var(--esp);color:var(--ivory)}
+.end p{max-width:56ch;margin-top:14px;font-size:18px;color:#cbbfb2}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0}
+.proof div{font-size:15px;color:#cbbfb2}.proof b{display:block;color:#fff}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns a{text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:800}
+.btns .p{background:var(--gold);color:var(--esp)}.btns .gh{border:1px solid var(--ivory);color:var(--ivory)}
+footer{background:#1a140f;color:#968a7d;font-size:13px;padding:22px 0}
+@media (max-width:980px){.planner,.vs,.one,.steps,.proof{grid-template-columns:1fr}.fig{max-width:360px;margin:0 auto}}
+@media (max-width:420px){.wrap{padding:0 18px}.opts{grid-template-columns:1fr}.br{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bn"><b>Concept by The Beyond Horizon.</b> A sample built for SAS Aesthetica Clinic to show what we would build. Not affiliated with SAS Aesthetica Clinic. Patients and bookings here are invented.</div>
+<header><div class="wrap">
+ <div class="logo">SAS AESTHETICA</div>
+ <h1>Tap what you want to change.</h1>
+ <p class="lede">Face, lips, skin, body, hair and smile, all under one roof in Oud Metha and Al Garhoud. Tap the areas and your plan builds from SAS treatments, ready to book with a doctor.</p>
+ <div class="planner">
+  <div class="fig"><svg viewBox="0 0 300 420" id="fig" aria-label="Tap areas to plan"></svg></div>
+  <div class="pl"><div class="k">Your plan</div><h3 id="ph">Nothing selected yet</h3><div class="items" id="items"><div class="empty">Tap a gold point on the figure.</div></div>
+   <div class="opts"><div><div class="lbl">Branch</div><div class="g" id="br"><button aria-pressed="true">Al Garhoud</button><button aria-pressed="false">Oud Metha</button></div></div>
+   <div><div class="lbl">Saturday</div><div class="g" id="tm"><button aria-pressed="false">11:00</button><button aria-pressed="true">15:30</button><button aria-pressed="false">19:00</button></div></div></div>
+   <button class="go" id="go" disabled>Book free consultation</button><div class="ok" id="ok" role="status"></div></div>
+ </div>
+</div></header>
+
+<section><div class="wrap">
+ <h2>The booking form that saves a call back.</h2>
+ <p class="sub">The appointment form on sasaestheticaclinic.com asks for a date, but not a time, a branch or a treatment, so each request needs a phone call before it is a booking.</p>
+ <div class="vs">
+  <div class="fm"><div class="k">On sasaestheticaclinic.com today</div><h3>Book appointment</h3><div class="f">Your Name</div><div class="f">Email Address</div><div class="f">Phone Number</div><div class="f">Date</div><div class="f">Tell us the treatment you are interested in</div><div class="f miss">No time</div><div class="f miss">No branch</div><div class="f miss">No treatment list</div><div class="cb">Next step: your team calls back to settle all three.</div></div>
+  <div class="fm"><div class="k">Concept</div><h3>Book appointment</h3><div class="f ok2">Treatment: Hydrafacial, from the list</div><div class="f ok2">Branch: Al Garhoud</div><div class="f ok2">Saturday 15:30, doctor available</div><div class="f ok2">Free consultation, 20% offer applied</div><div class="cb">Next step: WhatsApp confirmation and a reminder the day before. No call needed.</div></div>
+ </div>
+</div></section>
+
+<section class="rose"><div class="wrap">
+ <h2>One patient across aesthetic, dental and both branches.</h2>
+ <p class="sub">A patient who starts with a Hydrafacial in Garhoud and books veneers in Oud Metha keeps one record, one plan and one history.</p>
+ <div class="one">
+  <div class="pc"><div class="k">Sample patient</div><div class="nm">Mariam K.</div><div class="tl" id="tl"></div></div>
+  <div class="br" id="brs"></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>How we would build it.</h2>
+ <div class="steps">
+  <div><small>Within days</small><h3>A form that books</h3><p>Add time, branch and a treatment list to your appointment form, and both branches to the site.</p></div>
+  <div><small>Weeks 2 to 8</small><h3>SAS patient app</h3><p>iOS and Android in English and Arabic: treatment planner, booking for both branches, offers and reminders.</p></div>
+  <div><small>After launch</small><h3>Your monthly team</h3><p>One record for aesthetic and dental, packages, and the Lumi-Pro products sold from the app.</p></div>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <h2>Want every enquiry to arrive as a booking?</h2>
+ <p>Reply and we will send the full scope and price.</p>
+ <div class="proof"><div><b>CTO from IIT Roorkee</b>Leads every build</div><div><b>Nine stage factory system</b>In production for a manufacturer in India</div><div><b>Aekshea Foods</b>Ordering system, Europe</div><div><b>Mai Cafe</b>Ordering system, Milwaukee</div></div>
+ <div class="btns"><a class="p" href="mailto:mohit.meena@quantgpttechnologies.in?subject=SAS%20Aesthetica%20app">Email Mohit</a><a class="gh" href="https://www.instagram.com/thebeyondhorizon_/" target="_blank" rel="noopener">Message us on Instagram</a></div>
+</div></section>
+<footer><div class="wrap">Sample data only. Treatments, branches and the 20% offer are from sasaestheticaclinic.com and SAS Aesthetica's Instagram. Patients, times and bookings are invented. Built by The Beyond Horizon, a software studio.</div></footer>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P={face:['Face',124,66,[['Premium HydraFacial','Cleanse, extract, hydrate','Skin'],['Golden Facial (24 Carat)','Glow before an event','Skin']]],lips:['Lips',150,100,[['Lumi-Pro LIP Booster','Hydration and volume','Lips']]],eyes:['Eyes',176,64,[['Lumi-Pro PN Eye Boost','Under eye support','Eyes']]],hair:['Hair',150,24,[['PRP Hair Therapy','Stimulate regrowth','Hair']]],smile:['Smile',120,116,[['Tooth Whitening','Dental','Dental'],['Veneers','Dental','Dental']]],body:['Body',150,230,[['Zerona Laser','Body contouring','Body'],['Velashape','Cellulite and contour','Body']]],skin:['Skin',96,190,[['Microneedling - RF','Texture and scars','Skin']]]};
+const on=new Set(['face']);const R={hair:1,eyes:1,lips:1,body:1};
+function fig(){let s='<path d="M150 18 C118 18 104 44 106 74 C108 102 126 120 150 120 C174 120 192 102 194 74 C196 44 182 18 150 18Z" fill="#f4e6cf"/><path d="M128 120 L172 120 L176 140 L124 140Z" fill="#f4e6cf"/><path d="M90 150 C110 138 190 138 210 150 L222 290 C200 300 100 300 78 290Z" fill="#f4e6cf"/><path d="M98 294 L146 294 L142 412 L110 412Z M154 294 L202 294 L190 412 L158 412Z" fill="#f4e6cf"/><path d="M90 152 L62 260 L76 264 L104 170Z M210 152 L238 260 L224 264 L196 170Z" fill="#f4e6cf"/>';
+ for(const k in P){const p=P[k];s+='<g class="spot'+(on.has(k)?' on':'')+'" data-k="'+k+'" tabindex="0" role="button" aria-label="'+p[0]+'"><circle class="p" cx="'+p[1]+'" cy="'+p[2]+'" r="9"/><circle class="r" cx="'+p[1]+'" cy="'+p[2]+'" r="9"/><text x="'+(p[1]+(R[k]?14:-14))+'" y="'+(p[2]+4)+'" text-anchor="'+(R[k]?'start':'end')+'">'+p[0]+'</text></g>'}
+ $('#fig').innerHTML=s;$$('.spot').forEach(g=>{const t=()=>{const k=g.dataset.k;on.has(k)?on.delete(k):on.add(k);fig();plan()};g.onclick=t;g.onkeydown=e=>{if(e.key=='Enter')t()}})}
+function plan(){const L=[];on.forEach(k=>P[k][3].forEach(x=>L.push(x)));$('#ph').textContent=L.length?L.length+' treatment'+(L.length>1?'s':'')+', one consultation':'Nothing selected yet';
+ $('#items').innerHTML=L.length?L.map(x=>'<div class="it"><span><b>'+x[0]+'</b><small>'+x[1]+'</small></span><em>'+x[2]+'</em></div>').join(''):'<div class="empty">Tap a gold point on the figure.</div>';$('#go').disabled=!L.length;$('#ok').textContent=''}
+['#br','#tm'].forEach(id=>$$(id+' button').forEach(b=>b.onclick=()=>{$$(id+' button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true')}));
+$('#go').onclick=()=>{$('#ok').textContent='Free consultation booked at '+$('#br [aria-pressed=true]').textContent+', Saturday '+$('#tm [aria-pressed=true]').textContent+'. The doctor sees your plan before you arrive. WhatsApp confirmation sent.'};
+fig();plan();
+/* patient */
+const T=[['Premium HydraFacial','Al Garhoud, aesthetic',1],['Consultation, veneers','Oud Metha, dental',1],['Tooth Whitening','Oud Metha, dental',0],['Golden Facial (24 Carat)','Al Garhoud, before her wedding',0]];
+function tl(){$('#tl').innerHTML=T.map(t=>'<div class="'+(t[2]?'d':'')+'">'+t[0]+'<small>'+t[1]+(t[2]?', done':', booked')+'</small></div>').join('')}tl();
+const B={'Al Garhoud':[['Today',14],['Hydrafacial rooms','2 free at 15:30'],['Doctor on shift','Aesthetic']],'Oud Metha':[['Today',9],['Dental chairs','1 free at 17:00'],['Doctor on shift','Dental']]};
+function brs(){$('#brs').innerHTML=Object.keys(B).map(b=>'<div class="bx"><h3>'+b+'</h3><div class="k">Sample day</div>'+B[b].map(r=>'<div class="r"><span>'+r[0]+'</span><b>'+r[1]+(r[0]=='Today'?' patients':'')+'</b></div>').join('')+'</div>').join('')+'<button class="mv" id="mv">Book her whitening at Oud Metha, 17:00</button>';$('#mv').onclick=()=>{T[2][1]='Oud Metha, dental, booked from the Garhoud desk';tl();B['Oud Metha'][0][1]++;B['Oud Metha'][1][1]='Booked at 17:00';brs();$('#mv').textContent='Booked, same patient record'}}
+brs();
+})();
+</script>
+</body>
+</html>
