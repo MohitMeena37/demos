@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Every valuation on one map: a concept by The Beyond Horizon for Esnad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002B49;--deep:#0D2135;--gold:#8E7F5B;--gold2:#B8A57A;--sand:#F5F3EE;--ink:#18232F;--mute:#6C7580;--line:#DEDAD0;--ok:#2F7D5B;--map:#E9E4D8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Titillium Web',system-ui,sans-serif;background:#fff;color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.ar{font-family:'IBM Plex Sans Arabic',sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 30px}
+.bn{background:var(--deep);color:#a9b6c4;font-size:13px;text-align:center;padding:9px 16px}.bn b{color:#fff}
+header{background:linear-gradient(180deg,var(--navy),var(--deep));color:#fff;padding:24px 0 90px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.18em;font-size:18px}
+.logo i{display:flex;gap:3px}.logo i b{width:5px;height:22px;background:var(--gold2);transform:skewX(-20deg)}
+.top span{font-size:14px;color:#a9b6c4}
+.hg{display:grid;grid-template-columns:.85fr 1.15fr;gap:46px;align-items:center;margin-top:56px}
+h1{font-weight:300;font-size:clamp(40px,5vw,64px);line-height:1.05}
+h1 b{font-weight:700;color:var(--gold2)}
+.lede{margin-top:18px;color:#c3ced9;max-width:44ch;font-size:18.5px}
+.mapbox{background:var(--map);border-radius:4px;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.mapbox svg{display:block;width:100%;height:auto}
+.plot{cursor:pointer;transition:fill .25s}
+.plot:hover{fill:#d6cdb6}
+.pin{transform-box:fill-box;transform-origin:center}
+.ring{fill:none;stroke:var(--gold);stroke-width:2;opacity:0}
+.ring.go{animation:ring 1.6s ease-out}
+@keyframes ring{0%{opacity:.9;r:4}100%{opacity:0;r:60}}
+.comp{opacity:0;transition:opacity .4s}
+.comp.in{opacity:1}
+.val{background:#fff;color:var(--ink);padding:14px 18px;border-top:3px solid var(--gold);display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:4px 22px;align-items:end}.val .hd{grid-row:span 2}
+.val small{display:block;font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.05em}
+.val h4{font-size:18px;color:var(--navy);margin:2px 0 8px}
+.val .big{font-size:26px;font-weight:700;color:var(--navy)}
+.val .r{display:flex;justify-content:space-between;font-size:13.5px;border-top:1px solid var(--line);padding:5px 0}
+.val .r span:first-child{color:var(--mute)}
+.hint{position:absolute;left:14px;top:12px;font-size:13px;color:var(--navy);background:rgba(255,255,255,.8);padding:4px 10px}
+section{padding:100px 0}
+h2{font-weight:300;font-size:clamp(32px,4vw,50px);line-height:1.1;color:var(--navy);max-width:20ch}
+h2 b{font-weight:700}
+.sub{color:#4d5966;max-width:60ch;margin-top:14px;font-size:18px}
+.bank{margin-top:40px;display:grid;grid-template-columns:300px 1fr;gap:26px}
+.reqs button{display:block;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);margin-bottom:10px;background:#fff}
+.reqs button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 4px 0 0 var(--gold)}
+.reqs b{display:block;color:var(--navy)}
+.reqs span{font-size:14px;color:var(--mute)}
+.track{background:var(--sand);padding:28px;border:1px solid var(--line)}
+.track h4{font-size:22px;color:var(--navy)}
+.track p{font-size:15px;color:var(--mute)}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);margin-top:28px;position:relative}
+.stages::before{content:"";position:absolute;left:10%;right:10%;top:15px;height:2px;background:var(--line)}
+.bar{position:absolute;left:10%;top:15px;height:2px;background:var(--gold);transition:width 1s ease}
+.st{text-align:center;position:relative;font-size:14px;color:var(--mute)}
+.st i{display:block;width:32px;height:32px;border-radius:50%;margin:0 auto 10px;background:#fff;border:2px solid var(--line);font-style:normal;line-height:28px;font-weight:700;transition:all .4s}
+.st.done i{background:var(--gold);border-color:var(--gold);color:#fff}
+.st.now i{border-color:var(--navy);color:var(--navy);box-shadow:0 0 0 6px rgba(0,43,73,.08)}
+.st.done,.st.now{color:var(--ink)}
+.note{margin-top:22px;background:#fff;border:1px solid var(--line);padding:14px 16px;font-size:15px}
+.note b{color:var(--navy)}
+.team{background:var(--sand)}
+.tgrid{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tcol{background:#fff;padding:26px;border:1px solid var(--line)}
+.tcol h4{font-size:20px;color:var(--navy);margin-bottom:10px}
+.tcol li{list-style:none;padding:9px 0;border-top:1px solid var(--line);font-size:15.5px}
+.tcol.us{border-top:3px solid var(--gold)}
+.end{background:var(--navy);color:#c3ced9}
+.end h2{color:#fff}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:32px 0}
+.proof b{display:block;color:#fff}
+.proof div{font-size:15px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ctas a{text-decoration:none;padding:13px 22px;font-weight:600}
+.ctas .p{background:var(--gold2);color:var(--deep)}.ctas .o{border:1px solid #fff;color:#fff}
+footer{padding:22px 0;font-size:13px;color:var(--mute)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:980px){.hg,.bank,.tgrid{grid-template-columns:1fr}.proof{grid-template-columns:1fr 1fr}.val{grid-template-columns:1fr 1fr}.val .hd{grid-column:span 2;grid-row:auto}}
+@media (max-width:480px){.wrap{padding:0 18px}.proof{grid-template-columns:1fr}.stages{grid-template-columns:repeat(5,1fr);font-size:12px}.st{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.comp{opacity:1}}
+</style>
+</head>
+<body>
+<div class="bn"><b>Concept by The Beyond Horizon.</b> A sample made for Esnad Real Estate Valuation to show how we could help build its map and client systems. Not affiliated with Esnad. Plots, prices and requests here are invented.</div>
+<header><div class="wrap">
+ <div class="top"><div class="logo"><i><b></b><b></b><b></b></i>ESNAD</div><span class="ar">نحن لك سند</span></div>
+ <div class="hg">
+  <div>
+   <h1>Every valuation, <b>on one map.</b></h1>
+   <p class="lede">Your new Software &amp; GIS role connects maps to your internal systems. Here is what that can look like for a valuer: tap a plot, see the comparable deals around it, and start the report with the numbers already in.</p>
+  </div>
+  <div class="mapbox">
+   <svg viewBox="0 0 600 420" id="map" role="img" aria-label="Sample district map with plots"></svg>
+   <div class="val" id="val"></div>
+   <div class="hint">Tap any plot</div>
+  </div>
+ </div>
+</div></header>
+
+<section><div class="wrap">
+ <div class="reveal"><h2>Banks see <b>where their valuation is</b>, without calling.</h2>
+ <p class="sub">Banks and financial institutions are a big part of your work. A request portal shows each one the stage of every report, and your team updates it once.</p></div>
+ <div class="bank reveal">
+  <div class="reqs" id="reqs"></div>
+  <div class="track" id="track"></div>
+ </div>
+</div></section>
+
+<section class="team"><div class="wrap">
+ <div class="reveal"><h2>Your .NET team keeps the core. <b>We add the hands.</b></h2>
+ <p class="sub">The role asks one developer for React screens, .NET services, Oracle spatial queries, ArcGIS work and integrations. We would take the parts that fit us, beside your team.</p></div>
+ <div class="tgrid">
+  <div class="tcol reveal"><h4>What we would take</h4><ul>
+   <li>React screens for valuers, managers and bank clients</li>
+   <li>Map views built with the ArcGIS JavaScript SDK, reading your existing services</li>
+   <li>REST integrations between your systems and portals</li>
+   <li>Testing and documentation for every release</li></ul></div>
+  <div class="tcol us reveal"><h4>What stays with your team</h4><ul>
+   <li>ASP.NET Core services and the Oracle database</li>
+   <li>Publishing GIS layers and spatial data quality</li>
+   <li>Security and access policies</li>
+   <li>Final say on every release</li></ul></div>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <div class="reveal"><h2>Built on insight. <b>Built faster with a team.</b></h2></div>
+ <div class="proof reveal"><div><b>CTO from IIT Roorkee</b>Writes the code himself</div><div><b>React and Go</b>Our everyday stack, Arabic and English</div><div><b>Nine stage factory system</b>In production for a manufacturer in India</div><div><b>Aekshea Foods, Mai Cafe</b>Ordering systems in Europe and the US</div></div>
+ <div class="ctas"><a class="p" href="mailto:quantgpttechnologies@gmail.com?subject=Esnad%20map%20and%20portal">Email Mohit</a><a class="o" href="https://wa.me/917597392744" target="_blank" rel="noopener">WhatsApp</a></div>
+</div></section>
+<div class="wrap"><footer>Sample only. Plots, prices, comparables and bank requests are invented to show how the screens would work, and are not valuations. Built by The Beyond Horizon, a software studio.</footer></div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P=[[40,40,120,90,'Plot 1024','Residential',820,1450],[180,40,110,90,'Plot 1025','Residential',760,1520],[310,40,130,90,'Plot 1026','Commercial',1100,2350],[460,40,110,90,'Plot 1027','Residential',700,1480],[40,170,150,100,'Plot 2041','Mixed use',1400,1980],[210,170,120,100,'Plot 2042','Residential',880,1530],[350,170,100,100,'Plot 2043','Commercial',650,2420],[470,170,100,100,'Plot 2044','Residential',720,1500],[40,310,130,80,'Plot 3010','Residential',900,1410],[190,310,140,80,'Plot 3011','Commercial',1200,2290],[350,310,220,80,'Plot 3012','Mixed use',1900,1940]];
+let sel=5;
+function draw(){let s='<rect width="600" height="420" fill="#E9E4D8"/><path d="M0 148 H600 M0 288 H600" stroke="#fff" stroke-width="16"/><path d="M170 0 V420 M340 0 V140 M455 140 V300" stroke="#fff" stroke-width="10"/><text x="10" y="152" font-size="11" fill="#8E7F5B" font-family="Titillium Web">Sample road</text>';
+const c=P[sel];const cx=c[0]+c[2]/2,cy=c[1]+c[3]/2;
+P.forEach((p,i)=>{const px=p[0]+p[2]/2,py=p[1]+p[3]/2;const near=i!=sel&&Math.hypot(px-cx,py-cy)<260&&p[5]==c[5];s+='<rect class="plot" data-i="'+i+'" x="'+p[0]+'" y="'+p[1]+'" width="'+p[2]+'" height="'+p[3]+'" fill="'+(i==sel?'#002B49':near?'#cfc3a3':'#F7F4EC')+'" stroke="#d3cab4"/><text x="'+(p[0]+8)+'" y="'+(p[1]+18)+'" font-size="11" fill="'+(i==sel?'#fff':'#6C7580')+'" font-family="Titillium Web" pointer-events="none">'+p[4]+'</text>';if(near)s+='<g class="comp"><circle cx="'+px+'" cy="'+py+'" r="6" fill="#8E7F5B"/><text x="'+(px>470?px-9:px+9)+'" text-anchor="'+(px>470?'end':'start')+'" y="'+(py+4)+'" font-size="11" fill="#18232F" font-family="Titillium Web" pointer-events="none">SAR '+p[7].toLocaleString()+'/m²</text></g>'});
+s+='<circle class="ring" id="ring" cx="'+cx+'" cy="'+cy+'" r="4"/><circle cx="'+cx+'" cy="'+cy+'" r="260" fill="none" stroke="#8E7F5B" stroke-dasharray="4 6" opacity=".5"/>';
+$('#map').innerHTML=s;document.querySelectorAll('.plot').forEach(r=>r.onclick=()=>{sel=+r.dataset.i;draw()});
+const comps=P.filter((p,i)=>{const px=p[0]+p[2]/2,py=p[1]+p[3]/2;return i!=sel&&Math.hypot(px-cx,py-cy)<260&&p[5]==c[5]});const avg=comps.length?Math.round(comps.reduce((a,p)=>a+p[7],0)/comps.length):c[7];
+$('#val').innerHTML='<div class="hd"><small>INDICATIVE, FOR THE VALUER</small><h4>'+c[4]+', '+c[5]+'</h4><div class="big">SAR '+(avg*c[6]).toLocaleString()+'</div></div><div class="r"><span>Area</span><span>'+c[6].toLocaleString()+' m²</span></div><div class="r"><span>Comparables found</span><span>'+comps.length+'</span></div><div class="r"><span>Average rate</span><span>SAR '+avg.toLocaleString()+'/m²</span></div><div class="r"><span>Next step</span><span>Site visit</span></div>';
+if(!RM){const rg=$('#ring');rg.classList.remove('go');void rg.getBBox();rg.classList.add('go');setTimeout(()=>document.querySelectorAll('.comp').forEach((g,i)=>setTimeout(()=>g.classList.add('in'),i*150)),250)}else document.querySelectorAll('.comp').forEach(g=>g.classList.add('in'))}
+draw();
+const R=[['Sample Bank A','Villa, Jeddah, mortgage',3],['Sample Bank B','Land, Riyadh, financing',1],['Sample Fund C','Office tower, portfolio review',4]];
+const S=['Request','Site visit','Analysis','Quality review','Report issued'];
+const N=['Request received and assigned to a valuer.','Site visit booked with the owner for Sunday morning.','Comparables and income approach in progress.','Second valuer reviewing before sign off.','Report issued and available to download.'];
+let ri=0;
+function track(){$('#reqs').innerHTML=R.map((r,i)=>'<button aria-pressed="'+(i==ri)+'" data-i="'+i+'"><b>'+r[0]+'</b><span>'+r[1]+'</span></button>').join('');document.querySelectorAll('#reqs button').forEach(b=>b.onclick=()=>{ri=+b.dataset.i;track()});
+const r=R[ri];$('#track').innerHTML='<h4>'+r[1]+'</h4><p>What '+r[0]+' sees in its portal</p><div class="stages"><div class="bar" id="bar" style="width:0"></div>'+S.map((s,i)=>'<div class="st '+(i<r[2]||r[2]==4?'done':i==r[2]?'now':'')+'"><i>'+(i<r[2]||r[2]==4?'&#10003;':i+1)+'</i>'+s+'</div>').join('')+'</div><div class="note"><b>Latest:</b> '+N[r[2]]+'</div>';
+requestAnimationFrame(()=>setTimeout(()=>{$('#bar').style.width=(r[2]/4*80)+'%'},60))}
+track();
+if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>RM?el.classList.add('in'):io.observe(el));
+})();
+</script>
+</body>
+</html>
