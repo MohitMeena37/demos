@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Saatvik Agro · Morena plant system concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#113454;--n2:#0b2640;--o:#f29625;--o2:#ffd29a;--g:#1f9d55;--a:#c27c0e;--bg:#f4f1ea;--line:#dcd6c8;--mut:#6b6659}
+*{box-sizing:border-box}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:#1b1b1b}
+.mono{font-family:"JetBrains Mono",monospace}
+.banner{background:var(--n2);color:#cfdbe7;font-size:12.5px;text-align:center;padding:7px 12px}
+.banner b{color:#fff}
+header{padding:56px 6vw 30px;position:relative;overflow:hidden}
+header .k{color:var(--o);font-weight:800;letter-spacing:.12em;font-size:13px}
+header h1{font-size:clamp(34px,5.4vw,68px);line-height:1;margin:12px 0 16px;color:var(--n);font-weight:900;max-width:15ch}
+header p{max-width:60ch;font-size:17px;line-height:1.6;color:#3b3a35}
+.kernels{position:absolute;right:-40px;top:20px;width:420px;height:420px;opacity:.9}
+.kernel{position:absolute;width:18px;height:24px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 35% 30%,#ffe2b0,#f29625 60%,#c56d0c);animation:fall 6s linear infinite}
+@keyframes fall{0%{transform:translateY(-60px) rotate(0)}100%{transform:translateY(460px) rotate(300deg)}}
+section{padding:40px 6vw}
+h2{font-size:clamp(24px,3vw,36px);color:var(--n);margin:0 0 6px;font-weight:900}
+.sub{color:var(--mut);margin:0 0 22px;max-width:70ch;line-height:1.55}
+/* plant */
+.plant{background:var(--n);border-radius:22px;padding:26px;color:#fff;position:relative;overflow:hidden}
+.belt{position:relative;height:16px;background:repeating-linear-gradient(90deg,#24496d 0 18px,#1b3b5a 18px 36px);border-radius:8px;margin:18px 0 22px;animation:belt 1.2s linear infinite}
+@keyframes belt{to{background-position:36px 0}}
+.load{position:absolute;top:-8px;width:26px;height:26px;border-radius:6px;background:var(--o);box-shadow:0 0 0 3px rgba(242,150,37,.25);animation:move 7s linear infinite}
+@keyframes move{0%{left:0}100%{left:calc(100% - 26px)}}
+.stages{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.st{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;cursor:pointer;transition:.25s}
+.st:hover,.st.on{background:rgba(242,150,37,.18);border-color:var(--o)}
+.st .n{font-size:11px;color:var(--o2)}
+.st .t{font-weight:800;margin-top:3px}
+.st .v{font-size:13px;color:#cfdbe7;margin-top:6px}
+.detail{margin-top:16px;background:rgba(255,255,255,.06);border-radius:14px;padding:14px 16px;min-height:62px;color:#e7eef5;line-height:1.5}
+.cap{display:flex;gap:22px;align-items:flex-end;margin-top:20px;flex-wrap:wrap}
+.big{font-size:52px;font-weight:900;color:var(--o);line-height:1}
+.bar{height:12px;background:rgba(255,255,255,.12);border-radius:8px;flex:1;min-width:220px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--o);width:0;transition:width 1.2s}
+/* trace */
+.grid2{display:grid;grid-template-columns:1fr 1.2fr;gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.batches{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1.5px solid var(--n);border-radius:30px;padding:7px 12px;font-weight:700;cursor:pointer;font-size:13px;background:#fff;color:var(--n)}
+.chip.on{background:var(--n);color:#fff}
+.path{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.node{display:flex;gap:12px;align-items:flex-start;opacity:.15;transform:translateX(-8px);transition:.4s}
+.node.show{opacity:1;transform:none}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--o);margin-top:4px;flex:none;position:relative}
+.node:not(:last-child) .dot:after{content:"";position:absolute;left:6px;top:14px;width:2px;height:34px;background:var(--line)}
+.node .tt{font-weight:800;color:var(--n)} .node .dd{font-size:13px;color:var(--mut);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;color:var(--mut);text-align:left;letter-spacing:.05em;padding:6px}
+td{padding:8px 6px;border-top:1px solid #eee}
+.pass{color:var(--g);font-weight:800}.warn{color:var(--a);font-weight:800}
+.btn{display:inline-block;text-decoration:none;background:var(--n);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;font-family:inherit;font-size:14px}
+.btn.o{background:var(--o);color:#1b1b1b}
+.coa{margin-top:14px;border:2px dashed var(--n);border-radius:14px;padding:14px;display:none;background:#fbfaf6}
+.coa.show{display:block;animation:pop .4s}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.stamp{display:inline-block;border:3px solid var(--g);color:var(--g);font-weight:900;padding:4px 10px;border-radius:8px;transform:rotate(-6deg);margin-top:8px}
+/* orders */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ord tr{transition:.3s}
+.tag{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
+.t1{background:#e1f5e9;color:var(--g)}.t2{background:#e6eef6;color:var(--n)}.t3{background:#fdf0dc;color:var(--a)}
+/* dash */
+.dash{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
+.phone{width:320px;max-width:100%;margin:auto;background:var(--n);border-radius:34px;border:10px solid #111;padding:18px 14px;color:#fff}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.kp div{background:rgba(255,255,255,.09);border-radius:12px;padding:10px}
+.kp small{display:block;font-size:10.5px;color:#c9d6e3;font-weight:700}
+.kp b{font-size:21px}
+.yield{background:#fff;color:#111;border-radius:14px;padding:12px;margin-top:10px}
+.yr{margin-top:7px;font-size:13px}.yr div{height:8px;background:#eef2f6;border-radius:5px;margin-top:3px}.yr i{display:block;height:8px;border-radius:5px;background:var(--o);transition:width 1s}
+input[type=range]{width:100%;accent-color:var(--o)}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan .card h3{margin:6px 0;color:var(--n)}
+.plan .w{font-size:12px;color:var(--o);font-weight:800;letter-spacing:.08em}
+.who{background:var(--n);color:#fff;border-radius:22px;padding:30px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.who p{line-height:1.6;color:#dbe5ee}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+footer{padding:24px 6vw 40px;color:var(--mut);font-size:13px}
+@media(max-width:860px){.stages{grid-template-columns:repeat(2,1fr)}.grid2,.dash,.who,.plan{grid-template-columns:1fr}.kernels{display:none}}
+</style>
+</head>
+<body>
+<div class="banner">Concept by <b>The Beyond Horizon</b> for Saatvik Agro. Not affiliated with Saatvik Agro. All batches, buyers and figures are sample data.</div>
+
+<header>
+<div class="kernels" id="kernels"></div>
+<div class="k">MORENA · 500 TPD TODAY · 1,500 TPD NEXT</div>
+<h1>One system for the whole Morena plant</h1>
+<p>From maize at the weighbridge to Shakti on the truck: every stage, every batch, every buyer and every rupee due, in one place. Your new developer runs and grows it with our team behind them. Click through each part below.</p>
+</header>
+
+<section>
+<h2>1. The plant, live</h2>
+<p class="sub">Tap any stage to see what the shift lead sees. Tonnes move through the line as the day runs.</p>
+<div class="plant">
+ <div class="belt"><div class="load"></div><div class="load" style="animation-delay:-2.3s"></div><div class="load" style="animation-delay:-4.6s"></div></div>
+ <div class="stages" id="stages"></div>
+ <div class="detail" id="detail">Tap a stage.</div>
+ <div class="cap">
+  <div><div style="font-size:12px;color:#cfdbe7;font-weight:700">TODAY'S GRIND</div><div class="big"><span id="grind">0</span> t</div></div>
+  <div style="flex:1"><div style="font-size:12px;color:#cfdbe7;margin-bottom:6px">of <span id="capv">500</span> TPD capacity</div><div class="bar"><i id="capbar"></i></div></div>
+ </div>
+</div>
+</section>
+
+<section>
+<h2>2. Trace any bag in seconds</h2>
+<p class="sub">For FSSC 22000, ISO and halal audits, or a buyer complaint. Pick a batch and the system walks it back to the maize truck, then issues the certificate of analysis.</p>
+<div class="grid2">
+ <div class="card">
+  <div class="batches" id="batches"></div>
+  <div class="path" id="path"></div>
+ </div>
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center"><b id="bname" style="color:var(--n);font-size:18px"></b><span class="mono" id="bid" style="color:var(--mut)"></span></div>
+  <table style="margin-top:10px"><thead><tr><th>PARAMETER</th><th>RESULT</th><th>SPEC</th><th></th></tr></thead><tbody id="qc"></tbody></table>
+  <div style="margin-top:14px"><button class="btn" id="coaBtn">Generate CoA</button></div>
+  <div class="coa" id="coa"></div>
+ </div>
+</div>
+</section>
+
+<section>
+<h2>3. One order book for twelve industries</h2>
+<p class="sub">Each buyer gets its own grade, pack size and documents. Filter by industry, and see stock and trucks at a glance.</p>
+<div class="card">
+ <div class="tabs" id="tabs"></div>
+ <table class="ord"><thead><tr><th>BUYER</th><th>INDUSTRY</th><th>PRODUCT</th><th>QTY</th><th>STATUS</th></tr></thead><tbody id="orders"></tbody></table>
+</div>
+</section>
+
+<section>
+<h2>4. The directors' view</h2>
+<div class="dash">
+ <div>
+  <p class="sub">Drag the slider to see the same dashboard as Morena grows from 500 to 1,500 TPD. New lines arrive as new stages in the same system, not as new software.</p>
+  <div class="card"><label style="font-weight:800;color:var(--n)">Plant capacity: <span id="tpdv">500</span> TPD</label><input type="range" min="500" max="1500" step="100" value="500" id="tpd"></div>
+ </div>
+ <div class="phone">
+  <div style="font-weight:900;font-size:18px">Morena plant · today</div>
+  <div class="kp">
+   <div><small>GRIND</small><b id="dg" style="color:var(--o)">486 t</b></div>
+   <div><small>ON TIME DISPATCH</small><b style="color:#86efac">94%</b></div>
+   <div><small>DUE FROM BUYERS</small><b id="dd">Rs 3.2 Cr</b></div>
+   <div><small>STEAM PER T MAIZE</small><b>1.9 t</b></div>
+  </div>
+  <div class="yield"><b style="font-size:12px;color:var(--mut)">YIELD PER TONNE OF MAIZE</b>
+   <div class="yr">Starch 66%<div><i style="width:66%;background:var(--n)"></i></div></div>
+   <div class="yr">Fibre 12%<div><i style="width:12%"></i></div></div>
+   <div class="yr">Germ 7%<div><i style="width:7%"></i></div></div>
+   <div class="yr">Gluten meal 6%<div><i style="width:6%"></i></div></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section>
+<h2>How we would deliver it</h2>
+<div class="plan">
+ <div class="card"><div class="w">STEP 1</div><h3>Batch records and CoA</h3><p class="sub" style="margin:0">QR labels, lab entry, automatic CoA and trace. The fastest win for audits and buyers.</p></div>
+ <div class="card"><div class="w">STEP 2</div><h3>Plant flow and order book</h3><p class="sub" style="margin:0">Weighbridge to dispatch, stock by grade, truck booking, documents with every invoice.</p></div>
+ <div class="card"><div class="w">STEP 3</div><h3>Directors' dashboard</h3><p class="sub" style="margin:0">Yield, utilities, dispatch and receivables, ready for the move to 1,500 TPD.</p></div>
+</div>
+</section>
+
+<section>
+<div class="who">
+ <div>
+  <h2 style="color:#fff">Who builds it</h2>
+  <p>The Beyond Horizon is a software studio in Ajmer, Rajasthan (QuantGPT Technologies). Our CTO is an IIT Roorkee graduate who writes the code himself. Our nine stage factory system runs in production at Bang Diamond Tools, tracking every job from order to dispatch.</p>
+  <p>It works next to any ERP or accounts software you already use. Morena is close enough for us to visit the plant.</p>
+ </div>
+ <div>
+  <h2 style="color:#fff">Talk to us</h2>
+  <p>Tell us which part matters most and we send a written scope, with the price in INR plus GST once the scope is agreed.</p>
+  <div class="cta">
+   <a class="btn o" href="https://wa.me/917597392744?text=Hi%20Mohit%2C%20about%20the%20Saatvik%20Agro%20plant%20system">WhatsApp Mohit</a>
+   <a class="btn" style="background:#fff;color:var(--n)" href="mailto:quantgpttechnologies@gmail.com?subject=Saatvik%20Agro%20plant%20system">Email us</a>
+  </div>
+ </div>
+</div>
+</section>
+<footer>Concept page by The Beyond Horizon · thebeyondhorizon.com · Sample data only. Saatvik Agro and Shakti are names of their owner; this page is not made or endorsed by them.</footer>
+
+<script>
+// falling kernels
+const K=document.getElementById('kernels');for(let i=0;i<16;i++){const k=document.createElement('div');k.className='kernel';k.style.left=(Math.random()*400)+'px';k.style.animationDelay=(-Math.random()*6)+'s';k.style.animationDuration=(4+Math.random()*4)+'s';K.appendChild(k)}
+// stages
+const S=[['1','Maize intake','21 trucks · 512 t','Weighbridge and moisture check for every truck. A load above 14% moisture is flagged before unloading, and every lot gets an ID that follows it to the bag.'],
+['2','Steeping','Tanks 3 to 8','Steep time per tank against target. Tank 6 is 4 hours over, so the shift lead gets an alert and the next tank is planned around it.'],
+['3','Wet milling','486 t today','Separation, grind and throughput by hour, so the team sees a slowdown in the morning, not at the end of the day.'],
+['4','Starch, glucose, Maltodex','2 batches in QC','Each batch opens a record with its QR label. Maltodex SD batch 1127 is waiting for its DE value from the lab.'],
+['5','By-products','Gluten, fibre, germ','Gluten meal, fibre and germ tonnes against orders. Gluten meal stock covers 3 days at the current order rate.'],
+['6','Packing and dispatch','31 trucks · 9 loading','Trucks booked against orders, with the invoice, CoA and weighment slip ready before the truck leaves the gate.']];
+const SE=document.getElementById('stages'),DE=document.getElementById('detail');
+S.forEach((s,i)=>{const d=document.createElement('div');d.className='st';d.innerHTML=`<div class="n">STAGE ${s[0]}</div><div class="t">${s[1]}</div><div class="v">${s[2]}</div>`;d.onclick=()=>{document.querySelectorAll('.st').forEach(x=>x.classList.remove('on'));d.classList.add('on');DE.textContent=s[3]};SE.appendChild(d)});
+SE.children[0].click();
+let g=0;const gi=setInterval(()=>{g+=9;if(g>=486){g=486;clearInterval(gi)}document.getElementById('grind').textContent=g;},30);
+setTimeout(()=>document.getElementById('capbar').style.width='97%',200);
+// batches
+const B={'MS-1126':{n:'Food Grade Maize Starch',p:[['Maize lot ML-0412','Truck MP07 HB 4471 · 26.4 t · moisture 13.1%'],['Steep tank 4','Shift B · 47 h'],['Starch line 1','Dried 03 Dec 22:40'],['Batch MS-1126','480 bags × 25 kg'],['Buyer: textile mill, Bhilwara','Invoice and CoA sent']],q:[['Moisture','11.8 %','max 13 %',1],['pH','5.2','4.5 to 7.0',1],['Whiteness','96','min 95',1],['Protein','0.31 %','max 0.35 %',1]]},
+'LG-0893':{n:'Liquid Glucose',p:[['Maize lot ML-0409','Truck MP06 GA 1180 · 24.9 t'],['Steep tank 7','Shift A · 45 h'],['Conversion and refining','DE checked every 2 h'],['Batch LG-0893','2 tankers'],['Buyer: sweets maker, Indore','Loading']],q:[['DE','42','40 to 44',1],['Brix','81.2','min 80',1],['Colour','Water white','clear',1],['SO2','28 ppm','max 40 ppm',1]]},
+'MD-1127':{n:'Maltodex SD',p:[['Maize lot ML-0415','Truck MP07 HC 2093 · 25.8 t'],['Steep tank 3','Shift C · 46 h'],['Spray dryer','03 Dec 18:10'],['Batch MD-1127','Waiting for lab'],['Buyer: nutrition brand, Delhi','On hold until QC passes']],q:[['DE','—','15 to 20',0],['Moisture','4.6 %','max 5 %',1],['pH','4.8','4.5 to 6.5',1],['Bulk density','0.52','0.45 to 0.6',1]]}};
+const BE=document.getElementById('batches'),PE=document.getElementById('path'),QE=document.getElementById('qc'),CO=document.getElementById('coa');let cur;
+function pick(id){cur=id;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.id===id));const b=B[id];document.getElementById('bname').textContent=b.n;document.getElementById('bid').textContent=id;
+PE.innerHTML=b.p.map(x=>`<div class="node"><div class="dot"></div><div><div class="tt">${x[0]}</div><div class="dd">${x[1]}</div></div></div>`).join('');
+[...PE.children].reverse().forEach((n,i)=>setTimeout(()=>n.classList.add('show'),150+i*260));
+QE.innerHTML=b.q.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td style="color:var(--mut)">${r[2]}</td><td class="${r[3]?'pass':'warn'}">${r[3]?'Pass':'Waiting'}</td></tr>`).join('');CO.classList.remove('show')}
+Object.keys(B).forEach(id=>{const c=document.createElement('button');c.className='chip';c.dataset.id=id;c.textContent=id;c.onclick=()=>pick(id);BE.appendChild(c)});pick('MS-1126');
+document.getElementById('coaBtn').onclick=()=>{const b=B[cur];const ok=b.q.every(r=>r[3]);CO.innerHTML=ok?`<b>Certificate of Analysis · ${cur}</b><div style="font-size:13px;color:var(--mut);margin-top:4px">${b.n} · tested ${new Date().toLocaleDateString('en-IN')} · traced to ${b.p[0][0]}</div><div class="stamp">RELEASED</div>`:`<b>CoA blocked · ${cur}</b><div style="font-size:13px;color:var(--a);margin-top:4px">DE value is still waiting for the lab. The batch stays on hold and the buyer's truck is not released until QC passes.</div>`;CO.classList.add('show')};
+// orders
+const O=[['Sweets maker, Indore','Confectionery','Liquid Glucose','60 t','Loading','t1'],['Paper mill, Muzaffarnagar','Pulp and paper','Industrial Starch','120 t','Truck booked','t2'],['Feed plant, Ludhiana','Animal nutrition','Maize Gluten Meal','80 t','In stock','t2'],['Nutrition brand, Delhi','Dairy and nutrition','Maltodex SD','24 t','Waiting QC','t3'],['Textile mill, Bhilwara','Textiles','Industrial Starch','45 t','Dispatched','t1'],['Tablet maker, Baddi','Pharma','Food Grade Maize Starch','18 t','In stock','t2'],['Corrugation unit, Gwalior','Adhesives','Industrial Starch','36 t','Truck booked','t2'],['Bakery chain, Jaipur','Confectionery','Maltodex HD','12 t','Dispatched','t1']];
+const inds=['All',...new Set(O.map(o=>o[1]))];const TE=document.getElementById('tabs'),OE=document.getElementById('orders');
+function show(f){document.querySelectorAll('#tabs .chip').forEach(c=>c.classList.toggle('on',c.textContent===f));OE.innerHTML=O.filter(o=>f==='All'||o[1]===f).map(o=>`<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td>${o[2]}</td><td>${o[3]}</td><td><span class="tag ${o[5]}">${o[4]}</span></td></tr>`).join('')}
+inds.forEach(i=>{const c=document.createElement('button');c.className='chip';c.textContent=i;c.onclick=()=>show(i);TE.appendChild(c)});show('All');
+// dashboard slider
+const T=document.getElementById('tpd');T.oninput=()=>{const v=+T.value;document.getElementById('tpdv').textContent=v;document.getElementById('capv').textContent=v;document.getElementById('dg').textContent=Math.round(v*0.972)+' t';document.getElementById('dd').textContent='Rs '+(3.2*v/500).toFixed(1)+' Cr';document.getElementById('grind').textContent=Math.round(v*0.972);document.getElementById('capbar').style.width='97%'};
+</script>
+</body>
+</html>
