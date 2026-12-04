@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Concept demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--hf:Inter;--bg:#fff;--ink:#141414;--mute:#5f5f66;--line:#e6e6ea;--soft:#f5f5f7;--accent:#333;--accent2:#999;--top:#111;--topink:#fff;--ok:#1d7a4c;--warn:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hf),Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.6vw,42px);font-weight:800}h2{font-size:19px;margin-bottom:10px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.top{background:var(--top);color:var(--topink);padding:12px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#brand{display:flex;gap:12px;align-items:center}
+.mark{width:42px;height:42px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 18px var(--hf),Inter;font-style:italic}
+#brand b{display:block;font:800 19px var(--hf),Inter}#brand small{opacity:.8;font-size:13px}
+#nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+#nav a{color:var(--topink);text-decoration:none;padding:10px 13px;border-radius:999px;font-weight:600;font-size:14.5px;min-height:44px;display:flex;align-items:center;gap:6px}
+#nav a[aria-current]{background:var(--topink);color:var(--top)}
+.cnt{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
+#banner{background:var(--soft);color:var(--mute);font-size:14px;padding:10px max(4vw,16px)}#banner b{color:var(--ink)}
+.view{display:none;padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}.view.on{display:block}
+.lead{color:var(--mute);margin:8px 0 14px;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px}
+.how{padding-left:20px;line-height:1.7}
+.fld{margin-top:10px}.fld label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+#iform{display:flex;flex-wrap:wrap;gap:0 12px}#iform .fld{flex:1 1 100%}#iform .fld.half{flex:1 1 40%}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;background:#fff;color:var(--ink)}
+.drop{display:flex!important;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:10px;min-height:64px;color:var(--mute);cursor:pointer;font-weight:500!important}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;min-height:46px;font-size:16px;cursor:pointer}
+.sm{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 11px;font-weight:700;font-size:13px;cursor:pointer;min-height:36px}
+.done{background:var(--soft);border-radius:12px;padding:14px;margin-top:12px;width:100%}.done p{margin:6px 0}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hdr{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.hdr input,.hdr select{width:auto;min-width:200px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap}tr.hl td{background:var(--soft)}
+.pill{border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:700;background:var(--soft);white-space:nowrap}.p-New{background:var(--accent);color:#fff}
+.empty{color:var(--mute);font-size:14px;padding:8px}
+.board{display:grid;gap:12px;min-width:860px}
+.col{background:var(--soft);border-radius:14px;padding:10px;min-height:200px}
+.col h3{font-size:15px;margin:4px 4px 10px;display:flex;justify-content:space-between}.col h3 i{font-style:normal;color:var(--mute)}
+.tk{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:9px 10px;margin-bottom:9px;font-size:14px}
+.tk.flag{border-left-color:var(--warn)}.tk .meta{color:var(--mute);font-size:13px;margin:3px 0 6px}.warn{color:var(--warn);font-size:13px;font-weight:600;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 20px}
+.kpi{border:2px solid var(--line);border-radius:14px;padding:14px}.kpi .v{font:800 clamp(22px,2.6vw,32px) var(--hf),Inter;white-space:nowrap}.kpi .l{color:var(--mute);font-size:14px}
+.kpi.hi{background:var(--top);border-color:var(--top);color:var(--topink)}.kpi.hi .l{color:var(--topink);opacity:.8}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.track{height:14px;border-radius:7px;background:var(--soft);display:flex;overflow:hidden}.track i{display:block;height:100%}
+.num{text-align:right;font-weight:700;white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.alerts{padding-left:18px;line-height:1.7;margin:0}
+.phone{max-width:380px;margin:0 auto;border:10px solid #1b1b1f;border-radius:34px;padding:16px;background:#fff;min-height:560px}
+.foot{background:var(--top);color:var(--topink);padding:22px max(4vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}.foot a{color:var(--topink);font-weight:700}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}#nav a{flex:none}#iform .fld.half{flex:1 1 100%}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;padding-left:8.5em;position:relative;text-align:left!important}.stack td::before{content:attr(data-l);position:absolute;left:0;width:8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 4.5em}}
+</style></head><body>
+<header class="top"><div id="brand"></div><nav id="nav" aria-label="Demo views"></nav></header>
+<div id="banner"></div>
+<main>
+<section class="view" id="v-intake"></section>
+<section class="view" id="v-inbox"></section>
+<section class="view" id="v-jobs"></section>
+<section class="view" id="v-dash"></section>
+<section class="view" id="v-extra"></section>
+<section class="view" id="v-about"></section>
+</main>
+<footer class="foot"><span>Concept demo by The Beyond Horizon. Not a live service.</span><span><a href="https://thebeyondhorizon.com">thebeyondhorizon.com</a> · WhatsApp +91 75973 92744</span></footer>
+<script>window.CFG={
+title:'Platinum Express: fleet safety concept',client:'Platinum Express',name:'Platinum Express',sub:'Inspections, defects and maintenance',mark:'PX',font:'Archivo',
+colors:{accent:'#ff3131',accent2:'#9c9da4',top:'#0b0b0b',topink:'#ffffff',soft:'#f4f3f3',line:'#e7e4e4'},
+bannerTip:'Report a defect as a driver on the first tab, then fix it in the shop and watch the safety numbers move.',
+views:[{id:'intake',label:'Driver: report defect'},{id:'inbox',label:'Shop work orders'},{id:'jobs',label:'Maintenance board'},{id:'dash',label:'Safety view'},{id:'extra',label:'Pre-trip app'},{id:'about',label:'How we build it'}],
+idPrefix:'WO-',idStart:7730,
+intake:{title:'A defect found at 5 am is fixed before roadside finds it.',lead:'Out-of-service orders at inspections cost freight, insurance and CSA points. Most come from defects a driver already noticed. This makes reporting them a 30 second job and fixing them the shop\'s first task.',
+ steps:['The driver picks the unit and the defect, adds a photo','A work order opens for the shop with the unit, location and severity','Out-of-service defects block dispatch for that unit until the shop signs off'],
+ fields:[{k:'driver',label:'Driver',value:'Harpreet S.',half:1},{k:'unit',label:'Unit',type:'select',options:['Truck 118 (2023 Freightliner)','Truck 142 (2024 Volvo)','Trailer 2207','Trailer 2251'],half:1},
+ {k:'defect',label:'Defect',type:'select',options:['Brake out of adjustment','Tire tread below 4/32 (steer)','Lamp inoperative','Air leak','ABS warning light','Mud flap missing']},
+ {k:'where',label:'Location',type:'select',options:['Yuba City yard','Sacramento drop yard','On route, I-5 near Redding','On route, I-80 near Reno'],half:1},{k:'loaded',label:'Loaded?',type:'select',options:['Empty','Loaded'],half:1},
+ {k:'file',label:'Photo',type:'file',ph:'Take a photo of the defect'},{k:'notes',label:'Notes',type:'textarea',ph:'Noticed on pre-trip, driver side rear'}],
+ submit:'Report defect'},
+oos:d=>/Brake|steer|Air leak/.test(d),
+route(v){const o=this.oos(v.defect);return {plant:o?'Out of service':'Repair at next stop',why:o?`${v.defect} is an out-of-service item. ${v.unit.split(' (')[0]} is blocked from dispatch and the shop is paged with the location: ${v.where}.`:`${v.defect} logged. The shop schedules it for the next yard visit; dispatch can still use ${v.unit.split(' (')[0]}.`}},
+confirmTitle:r=>`${r.id} opened for ${r.unit.split(' (')[0]}`,
+seedReqs:[
+ {driver:'Luis M.',unit:'Truck 142 (2024 Volvo)',defect:'Air leak',where:'Sacramento drop yard',status:'New',route:{plant:'Out of service'},ts:'25 min ago'},
+ {driver:'Gurpreet K.',unit:'Trailer 2251',defect:'Lamp inoperative',where:'Yuba City yard',status:'New',route:{plant:'Repair at next stop'},ts:'2 h ago'},
+ {driver:'Mike T.',unit:'Truck 118 (2023 Freightliner)',defect:'Tire tread below 4/32 (steer)',where:'Yuba City yard',status:'Scheduled',route:{plant:'Out of service'},ts:'yesterday'}],
+inboxTitle:'Shop work orders',inboxLead:'Out-of-service defects at the top. Nothing waits for a driver to remember it at the end of the week.',
+inboxCols:[{k:'id',label:'Order'},{label:'Unit',fmt:r=>r.unit.split(' (')[0]},{k:'defect',label:'Defect'},{k:'where',label:'Location'},{k:'driver',label:'Reported by'},{label:'Severity',fmt:r=>r.route.plant}],
+actLabel:'Schedule repair',
+act(r){const o=CFG.oos(r.defect);return {status:'Scheduled',title:`${r.id} scheduled`,lines:[['Unit',r.unit],['Assigned to',r.where.includes('route')?'Mobile tech, nearest vendor':'Yuba City shop, bay 2'],['Parts','Checked in stock'],['Dispatch',o?'Unit blocked until signed off':'Unit available']],
+ job:{title:`${r.unit.split(' (')[0]}: ${r.defect}`,meta:r.where,stage:1,flag:o?'Out of service: blocked from dispatch':''}}},
+stages:['Reported','Scheduled','In shop','Fixed','Verified and released'],
+seedJobs:[
+ {title:'Truck 118: steer tire',meta:'Yuba City yard',stage:2,flag:'Out of service: blocked from dispatch'},
+ {title:'Truck 131: PM service A',meta:'Due at 25,000 mi',stage:1},
+ {title:'Trailer 2209: brake chamber',meta:'Sacramento drop yard',stage:3},
+ {title:'Truck 107: annual DOT inspection',meta:'Due in 9 days',stage:0},
+ {title:'Trailer 2190: lamp',meta:'Yuba City yard',stage:4}],
+jobsTitle:'Maintenance board',jobsLead:'Defects, preventive maintenance and annual inspections on one board. Release a unit and dispatch sees it straight away.',
+dash(S){const blocked=S.jobs.filter(j=>j.flag&&j.stage<4).length;return {kpis:[[String(blocked),'Units blocked right now'],['96%','Pre-trips done today'],['7','PM services due in 14 days'],['3','Annual inspections due this month']],
+ bars:[['Brakes',34,0,'34%'],['Tires',22,0,'22%'],['Lighting',27,0,'27%'],['Air system',17,0,'17%']],
+ alerts:S.jobs.filter(j=>j.flag&&j.stage<4).map(j=>`${j.title}: ${j.flag}`).concat(['Truck 107 annual inspection due in 9 days','Brake defects are a third of reports this quarter: brake check added to every PM'])}},
+dashTitle:'Safety on one screen',dashLead:'What is likely to get a unit put out of service at the next roadside inspection, before it happens.',
+barsTitle:'Defects reported by category, this quarter',barsLegend:['Share of defects'],
+extra:{html:`<div class="two"><div><h1>The pre-trip, on the driver's phone</h1><p class="lead">A guided walk around in the driver's own language, with photos. Anything that fails opens a work order by itself, and the signed report is stored for the auditor.</p></div><div class="phone"><b style="font-size:13px;color:#ff3131">PLATINUM EXPRESS · PRE-TRIP</b><h2 style="margin-top:8px">Truck 142, Trailer 2251</h2><div id="ck"></div><button class="btn" id="sb" style="width:100%;margin-top:10px">Sign and submit</button><div id="sbr"></div></div></div>`,
+ init(S,u){const items=['Brakes and air lines','Steer tires','Drive tires','Lights and reflectors','Coupling devices','Mirrors and wipers'];
+  u.$('#ck').innerHTML=items.map((t,i)=>`<label style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e7e4e4;font-weight:500">${t}<select data-ck="${i}" style="width:auto;min-height:36px;padding:4px 8px"><option>OK</option><option>Defect</option></select></label>`).join('');
+  u.$('#sb').addEventListener('click',()=>{const bad=u.$$('[data-ck]').filter(s=>s.value==='Defect').map(s=>items[s.dataset.ck]);if(bad.length){bad.forEach(b=>S.jobs.unshift({title:`Truck 142: ${b}`,meta:'From pre-trip',stage:0,flag:/Brakes|Steer/.test(b)?'Out of service: blocked from dispatch':''}));u.renderJobs();u.renderDash()}
+   u.$('#sbr').innerHTML=`<div class="done">${bad.length?`${bad.length} defect${bad.length>1?'s':''} sent to the shop: ${bad.join(', ')}.`:'All OK. Report signed and stored.'} Time stamped and saved for audits.</div>`})}},
+aboutTitle:'Built for a fleet that grew from one truck to over a hundred',
+aboutParas:['Platinum Express runs over 100 power units on late model equipment. At that size, safety is a process problem: defects that drivers notice need to reach the shop the same hour, and units with out-of-service defects should never be dispatched.','This sits next to your ELD and TMS. We connect to them for units and drivers, rather than asking anyone to switch.'],
+plan:[['Week 1 to 3:','Driver pre-trip and defect reporting on the phone, in the languages your drivers use.'],['Week 4 to 6:','Shop work orders, maintenance board and the dispatch block for out-of-service units.'],['Week 7 to 9:','PM schedules, annual inspections and the safety dashboard.'],['After launch:','We stay on as your tech team and tune it with your shop.']]
+};
+</script>
+<script>// Shared demo engine: renders a branded, working ops demo from window.CFG
+(function(){
+const C=window.CFG;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={reqs:C.seedReqs.map((r,i)=>({...r,id:C.idPrefix+(C.idStart+i)})),jobs:C.seedJobs.map(j=>({...j})),seq:C.idStart+C.seedReqs.length,log:[]};
+document.title=C.title;
+const r=document.documentElement.style;Object.entries(C.colors).forEach(([k,v])=>r.setProperty('--'+k,v));
+if(C.font){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+C.font.replace(/ /g,'+')+':ital,wght@0,400;0,600;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap';document.head.appendChild(l);r.setProperty('--hf','"'+C.font+'"')}
+// header
+$('#brand').innerHTML=`<span class="mark">${esc(C.mark)}</span><span><b>${esc(C.name)}</b><small>${esc(C.sub)}</small></span>`;
+$('#nav').innerHTML=C.views.map(v=>`<a href="#${v.id}" data-v="${v.id}">${esc(v.label)}${v.id==='inbox'?' <i class="cnt" id="ic"></i>':''}</a>`).join('');
+$('#banner').innerHTML=`<b>Working concept prepared for ${esc(C.client)} by The Beyond Horizon.</b> ${esc(C.bannerTip)} All names and numbers are examples; nothing is sent.`;
+// intake
+const F=C.intake;
+$('#v-intake').innerHTML=`<div class="two"><div><h1>${esc(F.title)}</h1><p class="lead">${esc(F.lead)}</p><ol class="how">${F.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+<form class="card" id="iform">${F.fields.map(f=>fieldHTML(f)).join('')}<button class="btn" style="width:100%;margin-top:14px">${esc(F.submit)}</button><div id="iconf"></div></form></div>`;
+function fieldHTML(f){const id='f_'+f.k;let inp;
+ if(f.type==='select')inp=`<select id="${id}">${f.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+ else if(f.type==='textarea')inp=`<textarea id="${id}" rows="2" placeholder="${esc(f.ph||'')}"></textarea>`;
+ else if(f.type==='file')inp=`<label class="drop" for="${id}">${esc(f.ph||'Drop a file')}</label><input type="file" id="${id}" hidden>`;
+ else inp=`<input id="${id}" type="${f.type||'text'}" placeholder="${esc(f.ph||'')}" value="${esc(f.value||'')}">`;
+ return `<div class="fld ${f.half?'half':''}"><label for="${id}">${esc(f.label)}</label>${inp}</div>`}
+$('#iform').addEventListener('change',e=>{if(e.target.type==='file'){const n=e.target.files[0]?.name;if(n)e.target.previousElementSibling.textContent='Attached: '+n}});
+$('#iform').addEventListener('submit',e=>{e.preventDefault();const v={};F.fields.forEach(f=>{const el=$('#f_'+f.k);v[f.k]=f.type==='file'?(el.files[0]?.name||''):el.value.trim()});
+ const route=C.route(v);const req={...v,id:C.idPrefix+(S.seq++),status:'New',route,ts:'just now',mine:1};S.reqs.unshift(req);
+ $('#iconf').innerHTML=`<div class="done"><b>${esc(C.confirmTitle(req))}</b><p>${esc(route.why)}</p><a href="#inbox">Open it in the team view</a></div>`;renderInbox()});
+// inbox
+function renderInbox(){const q=($('#q')?.value||'').toLowerCase();const list=S.reqs.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+ $('#ic').textContent=S.reqs.filter(r=>r.status==='New').length;
+ $('#rows').innerHTML=list.map(r=>`<tr class="${r.mine?'hl':''}">${C.inboxCols.map(c=>`<td data-l="${esc(c.label)}" class="${c.r?'r':''}">${c.fmt?c.fmt(r):esc(r[c.k])}</td>`).join('')}<td><span class="pill p-${r.status.replace(/\W/g,'')}">${esc(r.status)}</span></td><td class="r">${r.status==='New'?`<button class="sm" data-act="${r.id}">${esc(C.actLabel)}</button>`:''}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">No matches.</td></tr>'}
+$('#v-inbox').innerHTML=`<div class="hdr"><h1>${esc(C.inboxTitle)}</h1><input id="q" placeholder="Search" aria-label="Search"></div><p class="lead">${esc(C.inboxLead)}</p>
+<div class="card scroll"><table class="stack"><thead><tr>${C.inboxCols.map(c=>`<th class="${c.r?'r':''}">${esc(c.label)}</th>`).join('')}<th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="panel"></div>`;
+$('#q').addEventListener('input',renderInbox);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=S.reqs.find(x=>x.id===b.dataset.act);
+ const out=C.act(r);r.status=out.status;if(out.job){S.jobs.unshift(out.job)}
+ $('#panel').innerHTML=`<div class="card done" style="margin-top:14px"><b>${esc(out.title)}</b>${out.lines.map(l=>`<div class="kv"><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join('')}${out.note?`<p>${esc(out.note)}</p>`:''}<a href="#jobs">See it on the board</a></div>`;renderInbox();renderJobs()});
+// jobs board
+function renderJobs(){const st=C.stages;const f=$('#jf')?.value||'All';
+ $('#board').style.gridTemplateColumns=`repeat(${st.length},minmax(170px,1fr))`;
+ $('#board').innerHTML=st.map((s,i)=>{const js=S.jobs.filter(j=>j.stage===i&&(f==='All'||j.group===f));return `<div class="col"><h3>${esc(s)} <i>${js.length}</i></h3>${js.map(j=>`<div class="tk ${j.flag?'flag':''}"><b>${esc(j.title)}</b><div class="meta">${esc(j.meta)}</div>${j.flag?`<div class="warn">${esc(j.flag)}</div>`:''}${i<st.length-1?`<button class="sm" data-mv="${esc(j.title)}">Move to ${esc(st[i+1])}</button>`:''}</div>`).join('')||'<div class="empty">Empty</div>'}</div>`}).join('')}
+$('#v-jobs').innerHTML=`<div class="hdr"><h1>${esc(C.jobsTitle)}</h1>${C.groups?`<select id="jf" aria-label="Filter">${['All',...C.groups].map(g=>`<option>${esc(g)}</option>`).join('')}</select>`:''}</div><p class="lead">${esc(C.jobsLead)}</p><div class="scroll"><div class="board" id="board"></div></div>`;
+$('#jf')?.addEventListener('change',renderJobs);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const j=S.jobs.find(x=>x.title===b.dataset.mv);if(j){j.stage++;if(j.stage>=C.stages.length-1)j.flag='';renderJobs();renderDash()}});
+// dashboard
+function renderDash(){const d=C.dash(S);
+ $('#kpis').innerHTML=d.kpis.map((k,i)=>`<div class="kpi ${i===0?'hi':''}"><div class="v">${esc(k[0])}</div><div class="l">${esc(k[1])}</div></div>`).join('');
+ const mx=Math.max(...d.bars.map(b=>b[1]+(b[2]||0)),1);
+ $('#bars').innerHTML=d.bars.map(b=>`<div class="bar"><span>${esc(b[0])}</span><span class="track"><i style="width:${b[1]/mx*100}%;background:var(--accent)"></i>${b[2]?`<i style="width:${b[2]/mx*100}%;background:var(--accent2)"></i>`:''}</span><span class="num">${esc(b[3]||b[1])}</span></div>`).join('');
+ $('#alerts').innerHTML=d.alerts.map(a=>`<li>${esc(a)}</li>`).join('')}
+$('#v-dash').innerHTML=`<h1>${esc(C.dashTitle)}</h1><p class="lead">${esc(C.dashLead)}</p><div class="kpis" id="kpis"></div><div class="two"><div class="card"><h2>${esc(C.barsTitle)}</h2><div class="legend">${C.barsLegend.map((l,i)=>`<span><i class="sw" style="background:var(--${i?'accent2':'accent'})"></i>${esc(l)}</span>`).join('')}</div><div id="bars"></div></div><div class="card"><h2>Needs attention today</h2><ul class="alerts" id="alerts"></ul></div></div>`;
+// extra view (phone or portal)
+if(C.extra){$('#v-extra').innerHTML=C.extra.html;C.extra.init&&C.extra.init(S,{esc,$,$$,renderJobs,renderDash,renderInbox})}
+// about
+$('#v-about').innerHTML=`<div class="two"><div><h1>${esc(C.aboutTitle)}</h1>${C.aboutParas.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}</div><div class="card"><h2>How we would build it with ${esc(C.client)}</h2><ol class="how">${C.plan.map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])}</li>`).join('')}</ol><p class="lead" style="margin-top:12px">The Beyond Horizon, a software studio. Our CTO is an IIT Roorkee graduate who leads every build and writes code. Our nine stage factory management system runs every day at Bang Diamond Tools in India.</p><p><a href="https://thebeyondhorizon.com">thebeyondhorizon.com</a> · WhatsApp +91 75973 92744</p></div></div>`;
+function show(){const v=(location.hash||'#'+C.views[0].id).slice(1);const ok=C.views.some(x=>x.id===v)?v:C.views[0].id;$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));$$('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===ok));window.scrollTo(0,0)}
+renderInbox();renderJobs();renderDash();addEventListener('hashchange',show);show();
+})();
+</script>
+</body></html>
