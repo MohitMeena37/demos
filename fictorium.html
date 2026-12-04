@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Built as drawn: a build team for Fictorium, a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#26261C;--paper:#FFFFFF;--sky:#D6E8FB;--peri:#7B83D6;--sage:#AEB8B4;--tang:#F05A28;--butter:#F7E7B4;--lilac:#C9B6F2;--line:#E6E4DC;--mute:#6C6B62}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--tang);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.bn{background:var(--ink);color:#c9c8bf;font-size:13px;text-align:center;padding:9px 16px}.bn b{color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.top .who{font-size:14px;color:var(--mute)}
+.top .tag{font-size:14px;border:1px solid var(--ink);border-radius:999px;padding:6px 14px}
+h1{font-family:'Familjen Grotesk';font-weight:600;font-size:clamp(56px,10vw,150px);line-height:.9;letter-spacing:-.03em;margin:10px 0 18px}
+.lede{max-width:56ch;font-size:19px;color:#45453b}
+/* compare */
+.cmp{margin:40px 0 0;background:var(--sky);border-radius:28px;padding:28px}
+.cmpbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.cmpbar b{font-family:'Familjen Grotesk';font-size:22px;font-weight:600}
+.seg{display:flex;background:#fff;border-radius:999px;padding:4px}
+.seg button{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.stage{position:relative;height:520px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 24px 40px -28px rgba(38,38,28,.5);margin:0 auto;transition:width .45s}
+.stage.mob{width:330px}
+.layer{position:absolute;inset:0}
+.design{background:#fbfbf8;background-image:linear-gradient(#ecebe4 1px,transparent 1px),linear-gradient(90deg,#ecebe4 1px,transparent 1px);background-size:24px 24px}
+.live{clip-path:inset(0 0 0 var(--cut,50%))}
+.handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:0;z-index:5}
+.handle::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--tang)}
+.knob{position:absolute;top:50%;left:-24px;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:var(--tang);color:#fff;display:grid;place-items:center;font-weight:700;cursor:ew-resize;box-shadow:0 6px 16px rgba(240,90,40,.4)}
+.lbl{position:absolute;top:14px;z-index:4;font-size:12px;font-weight:700;background:var(--ink);color:#fff;border-radius:999px;padding:4px 10px}
+.lbl.l{left:14px}.lbl.r{right:14px;background:var(--tang)}
+/* mock store parts (shared by design and live) */
+.st{position:absolute;inset:0;padding:58px 26px 22px;display:flex;flex-direction:column}
+.nav{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.logo{font-family:'Familjen Grotesk';font-weight:700;font-size:22px;letter-spacing:-.02em}
+.hero{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:center;margin-top:16px}
+.stage.mob .hero{grid-template-columns:1fr;gap:12px}
+.ht{font-family:'Familjen Grotesk';font-weight:600;font-size:46px;line-height:.95;letter-spacing:-.02em}
+.stage.mob .ht{font-size:32px}
+.hp{font-size:14px;color:#55554a;margin-top:10px;max-width:34ch}
+.cta{display:inline-block;margin-top:16px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700}
+.tins{display:flex;gap:12px;justify-content:center;align-items:flex-end;height:250px}
+.stage.mob .tins{height:150px}
+.tin{width:92px;border-radius:14px 14px 10px 10px;position:relative}
+.stage.mob .tin{width:64px}
+.tin::before{content:"";position:absolute;left:-4px;right:-4px;top:-10px;height:16px;border-radius:8px;background:var(--ink)}
+.tin i{position:absolute;left:12px;right:12px;bottom:18px;height:30px;border-radius:50%;background:rgba(255,255,255,.55)}
+.row{display:flex;gap:10px;margin-top:14px}
+.chip{font-size:12px;border:1px solid #d6d4cb;border-radius:999px;padding:4px 10px}
+/* design layer styling */
+.design .ht,.design .logo{color:#9a998f}
+.design .tin{background:transparent!important;border:2px dashed #b9b7ad}
+.design .tin::before{background:transparent;border:2px dashed #b9b7ad}
+.design .cta{background:transparent;border:2px dashed #b9b7ad;color:#9a998f}
+.spec{position:absolute;font-family:'Figtree';letter-spacing:0;line-height:1.4;font-size:11px;font-weight:700;color:#d6336c;background:#fff0f5;border:1px solid #f3b3c8;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.redl{position:absolute;border-color:#d6336c;border-style:solid;border-width:0}
+.stage.mob .spec.hide-m{display:none}
+.cmpnote{margin-top:16px;font-size:15px;color:#3d3d34;text-align:center}
+/* pipeline */
+section{padding:110px 0}
+h2{font-family:'Familjen Grotesk';font-weight:600;font-size:clamp(36px,5vw,64px);line-height:.98;letter-spacing:-.02em;max-width:16ch}
+.sub{color:#55554a;max-width:58ch;margin-top:14px;font-size:18px}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px}
+.col{background:#f6f5f0;border-radius:18px;padding:14px;min-height:300px}
+.col h4{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between}
+.col h4 span{color:var(--mute);font-weight:600}
+.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;border:1px solid var(--line);text-align:left;width:100%;transition:transform .2s}
+.card:hover{transform:translateY(-2px)}
+.card b{display:block;font-size:15px}
+.card small{color:var(--mute);font-size:12px}
+.card .sw{display:flex;gap:4px;margin-top:8px}.card .sw i{width:14px;height:14px;border-radius:4px}
+.card .bar{height:5px;border-radius:5px;background:#eceae3;margin-top:8px;overflow:hidden}.card .bar i{display:block;height:100%;background:var(--peri)}
+.detail{margin-top:18px;background:var(--butter);border-radius:20px;padding:22px;display:grid;grid-template-columns:1fr 1.3fr;gap:24px}
+.detail h3{font-family:'Familjen Grotesk';font-size:28px;font-weight:600;line-height:1}
+.checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checks li{background:#fff;border-radius:10px;padding:9px 12px;font-size:14px;display:flex;gap:8px;align-items:center}
+.checks li i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.checks li.ok i{background:var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.adv{margin-top:14px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px}
+/* shopify side */
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;align-items:start}
+.pdp{background:#F2EEE6;border-radius:26px;padding:26px;display:grid;grid-template-columns:150px 1fr;gap:20px}
+.bigtin{margin-top:18px;height:200px;border-radius:20px 20px 14px 14px;position:relative;transition:background .3s}
+.bigtin::before{content:"";position:absolute;left:-6px;right:-6px;top:-12px;height:20px;border-radius:10px;background:var(--ink)}
+.pdp h3{font-family:'Familjen Grotesk';font-size:30px;font-weight:600;line-height:1}
+.opt{margin-top:12px}.opt small{font-size:12px;font-weight:700;display:block;margin-bottom:6px}
+.opt .os{display:flex;gap:6px;flex-wrap:wrap}
+.opt button{border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;background:#fff}
+.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.price{font-family:'Familjen Grotesk';font-size:30px;font-weight:700;margin-top:12px}
+.price s{font-size:16px;color:#55554a;margin-left:8px}
+.add{margin-top:12px;width:100%;background:var(--tang);color:#fff;border-radius:999px;padding:12px;font-weight:700}
+.handoff{background:#f6f5f0;border-radius:26px;padding:26px}
+.handoff h3{font-family:'Familjen Grotesk';font-size:26px;font-weight:600;line-height:1.05}
+.ed{margin-top:14px;display:grid;gap:8px}
+.ed div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;font-size:14px}
+.ed div span{color:var(--mute)}
+.cart{position:fixed;right:24px;bottom:24px;background:var(--ink);color:#fff;border-radius:18px;padding:14px 18px;font-size:14px;transform:translateY(140%);transition:transform .4s;z-index:20;max-width:300px}
+.cart.on{transform:none}
+/* aftercare */
+.after{background:var(--peri);color:#fff}
+.after h2{color:#fff}.after .sub{color:#e7e8ff}
+.req{margin-top:40px;display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+.box{background:#fff;color:var(--ink);border-radius:22px;padding:22px}
+.reqs button{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;font-size:15px}
+.reqs button[aria-pressed=true]{border-color:var(--ink);background:#f6f5f0}
+.tl{list-style:none;margin-top:6px}
+.tl li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);opacity:.25;transition:opacity .4s}
+.tl li.on{opacity:1}
+.tl li b{min-width:86px;font-size:13px}
+.tl li span{font-size:15px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.plan div{border-top:2px solid var(--ink);padding-top:16px}
+.plan small{font-weight:700;color:var(--tang)}
+.plan h3{font-family:'Familjen Grotesk';font-size:24px;font-weight:600;margin:6px 0}
+.plan p{color:#55554a;font-size:16px}
+.end{background:var(--ink);color:#fff}
+.end h2{color:#fff}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:36px 0}
+.proof div{font-size:15px;color:#c9c8bf}.proof b{display:block;color:#fff}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns a{text-decoration:none;border-radius:999px;padding:14px 24px;font-weight:700}
+.btns .p{background:var(--tang);color:#fff}.btns .g{border:1px solid #fff;color:#fff}
+footer{background:#1b1b14;color:#8f8e84;font-size:13px;padding:22px 0}
+@media (max-width:980px){.board{grid-template-columns:1fr 1fr}.detail,.shop,.req,.plan,.proof{grid-template-columns:1fr}.stage{height:600px}.hero{grid-template-columns:1fr}.pdp{grid-template-columns:1fr}}
+@media (max-width:480px){.wrap{padding:0 18px}.board{grid-template-columns:1fr}.checks{grid-template-columns:1fr}.stage.mob{width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bn"><b>Concept by The Beyond Horizon.</b> A sample made for Fictorium to show how we would build your store designs. Not affiliated with Fictorium. The client brand Hushleaf Tea and every store and project here are invented.</div>
+<header class="wrap">
+ <div class="top"><span class="who">For Kristy and the Fictorium studio</span><span class="tag">Shopify build team</span></div>
+ <h1>Built as drawn.</h1>
+ <p class="lede">You design the store. We build it in Shopify exactly to your file, section by section, under your name. Drag the line to see a design become a live store.</p>
+ <div class="cmp">
+  <div class="cmpbar"><b>Hushleaf Tea home page</b>
+   <div class="seg" role="group" aria-label="View"><button aria-pressed="true" data-v="d">Desktop</button><button aria-pressed="false" data-v="m">Mobile</button></div></div>
+  <div class="stage" id="stage">
+   <div class="layer design" id="dl"></div>
+   <div class="layer live" id="ll"></div>
+   <span class="lbl l">Your design file</span><span class="lbl r">Our Shopify build</span>
+   <div class="handle" id="hd"><div class="knob" id="knob" tabindex="0" role="slider" aria-label="Compare design and build" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">&#8596;</div></div>
+  </div>
+  <p class="cmpnote">Same spacing, same type, same motion. Every redline in your file is checked before you see the build.</p>
+ </div>
+</header>
+
+<section><div class="wrap">
+ <h2>Every store in one view.</h2>
+ <p class="sub">Your pipeline, as we would run it. Open a store to see exactly which sections are done, then move it on.</p>
+ <div class="board" id="board"></div>
+ <div class="detail" id="detail"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>The Shopify side, handled.</h2>
+ <p class="sub">Variants, subscriptions and sections your clients can edit without calling anyone. Try it.</p>
+ <div class="shop">
+  <div class="pdp">
+   <div class="bigtin" id="bigtin"><span style="position:absolute;left:0;right:0;top:44%;text-align:center;font-family:Familjen Grotesk;font-weight:700;font-size:15px;line-height:1.1">Hushleaf<br><small style="font-weight:500;font-size:12px">Evening Calm</small></span></div>
+   <div><h3>Evening Calm</h3><p style="font-size:14px;color:#3d3d34;margin-top:6px">Chamomile, lemon balm and oat flower.</p>
+    <div class="opt"><small>Tin</small><div class="os" id="sz"></div></div>
+    <div class="opt"><small>How often</small><div class="os" id="fq"></div></div>
+    <div class="price" id="price"></div>
+    <button class="add" id="add">Add to bag</button></div>
+  </div>
+  <div class="handoff"><h3>What your client can edit themselves</h3>
+   <div class="ed"><div>Hero image and headline <span>Section</span></div><div>Seasonal banner <span>Section</span></div><div>Featured tins <span>Collection</span></div><div>Subscription discount <span>Setting</span></div><div>Store hours and pickup note <span>Block</span></div></div>
+   <p style="font-size:14px;color:#55554a;margin-top:12px">Built as editable theme sections, so small changes never come back to you as tickets.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="after"><div class="wrap">
+ <h2>After launch, the same people.</h2>
+ <p class="sub">When a client asks for a change, it comes to the team that built the store. Pick a request.</p>
+ <div class="req">
+  <div class="box"><b>Change requests</b><div class="reqs" id="reqs"></div></div>
+  <div class="box"><b id="rqt">Timeline</b><ul class="tl" id="tl"></ul></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>How we would start.</h2>
+ <div class="plan">
+  <div><small>Week 1</small><h3>One store as a pilot</h3><p>You pick one store from your pipeline. We build it from your file and show it to you section by section.</p></div>
+  <div><small>After that</small><h3>Your monthly team</h3><p>The same developers on every Fictorium store, so the second build is faster than the first.</p></div>
+  <div><small>Always</small><h3>Your name on it</h3><p>We never contact your clients unless you ask. Handover, edits and aftercare go through you.</p></div>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <h2>Want your next store built as drawn?</h2>
+ <div class="proof"><div><b>CTO from IIT Roorkee</b>Works on the builds himself</div><div><b>Aekshea Foods</b>Ordering system, Europe</div><div><b>Mai Cafe</b>Ordering system, Milwaukee</div><div><b>Nine stage factory system</b>In production for a manufacturer in India</div></div>
+ <div class="btns"><a class="p" href="mailto:quantgpttechnologies@gmail.com?subject=Fictorium%20store%20builds">Email Mohit</a><a class="g" href="https://www.instagram.com/thebeyondhorizon_/" target="_blank" rel="noopener">Message us on Instagram</a></div>
+</div></section>
+<footer><div class="wrap">Sample only. Hushleaf Tea, its products, prices and the projects on the board are invented to show how we work. Built by The Beyond Horizon, a software studio.</div></footer>
+<div class="cart" id="cart"></div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TINC=['#F7C9B8','#C9B6F2','#BFE0C9'];
+function store(isDesign){const sp=(t,css,m)=>isDesign?'<span class="spec'+(m?' hide-m':'')+'" style="'+css+'">'+t+'</span>':'';
+return '<div class="st"><div class="nav"><span class="logo">Hushleaf Tea</span><span>Shop &nbsp; Rituals &nbsp; Bag (0)</span></div><div class="hero"><div><div class="ht" style="position:relative">'+sp('H1 Grotesk 600 / 46','left:0;top:-24px')+'Slow tea for loud days.</div><p class="hp">Small batch blends for the hour after work. Subscribe and save 15 percent.</p><span class="cta" style="position:relative">Shop the tins'+sp('Radius 999, pad 10/18','left:calc(100% + 10px);top:8px',1)+'</span></div><div class="tins" style="position:relative">'+sp('Gap 12, lid overhang 4','right:0;top:0',1)+TINC.map((c,i)=>'<div class="tin" style="height:'+[150,190,165][i]+'px;background:'+c+'"><i></i></div>').join('')+'</div></div><div class="row" style="position:relative">'+sp('Chips 12 / 1px border','left:0;top:-24px',1)+'<span class="chip">Free shipping over $40</span><span class="chip">Compostable tins</span></div></div>'}
+$('#dl').innerHTML=store(true);$('#ll').innerHTML=store(false);
+const stage=$('#stage');function setCut(p){p=Math.max(4,Math.min(96,p));stage.style.setProperty('--cut',p+'%');$('#knob').setAttribute('aria-valuenow',Math.round(p))}
+let drag=false;const mv=e=>{if(!drag)return;const r=stage.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;setCut(x/r.width*100)};
+$('#knob').addEventListener('pointerdown',e=>{drag=true;e.preventDefault()});window.addEventListener('pointermove',mv);window.addEventListener('pointerup',()=>drag=false);
+stage.addEventListener('click',e=>{if(e.target.closest('.knob'))return;const r=stage.getBoundingClientRect();setCut((e.clientX-r.left)/r.width*100)});
+$('#knob').addEventListener('keydown',e=>{const v=+$('#knob').getAttribute('aria-valuenow');if(e.key==='ArrowLeft')setCut(v-5);if(e.key==='ArrowRight')setCut(v+5)});
+let t0=null;(function intro(ts){if(!t0)t0=ts;const p=(ts-t0)/1800;if(p<1){setCut(85-35*(1-Math.pow(1-p,3))*1);requestAnimationFrame(intro)}else setCut(50)})(performance.now());
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));stage.classList.toggle('mob',b.dataset.v==='m')});
+/* board */
+const COLS=['Design in','Building','Shopify setup','Your review','Live'];
+const P=[{n:'Hushleaf Tea',k:'Tea subscriptions',c:1,sw:['#F7C9B8','#C9B6F2','#26261C'],s:[1,1,1,0,0,0,0,0]},{n:'Morrow Bakehouse',k:'Pickup preorders',c:0,sw:['#F7E7B4','#F05A28','#26261C'],s:[0,0,0,0,0,0,0,0]},{n:'Fieldday Skincare',k:'Bundles and samples',c:2,sw:['#D6E8FB','#AEB8B4','#26261C'],s:[1,1,1,1,1,1,0,0]},{n:'Tidewag Pet Co.',k:'Size variants',c:3,sw:['#BFE0C9','#7B83D6','#26261C'],s:[1,1,1,1,1,1,1,0]},{n:'Kilnworth Coffee',k:'Wholesale page',c:4,sw:['#26261C','#F05A28','#F7E7B4'],s:[1,1,1,1,1,1,1,1]}];
+const SEC=['Header and nav','Hero','Product grid','Product page','Subscription options','Cart drawer','Mobile pass','Speed check'];
+let sel=0;function board(){$('#board').innerHTML=COLS.map((c,ci)=>{const cards=P.map((p,i)=>[p,i]).filter(([p])=>p.c===ci);return '<div class="col"><h4>'+c+'<span>'+cards.length+'</span></h4>'+cards.map(([p,i])=>{const d=p.s.filter(Boolean).length;return '<button class="card" data-i="'+i+'"><b>'+p.n+'</b><small>'+p.k+'</small><div class="sw">'+p.sw.map(x=>'<i style="background:'+x+'"></i>').join('')+'</div><div class="bar"><i style="width:'+(d/8*100)+'%"></i></div></button>'}).join('')+'</div>'}).join('');$$('.card').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;detail()});detail()}
+function detail(){const p=P[sel];const d=p.s.filter(Boolean).length;$('#detail').innerHTML='<div><small style="font-weight:700">'+COLS[p.c]+'</small><h3>'+p.n+'</h3><p style="font-size:15px;margin-top:8px">'+d+' of 8 sections built and checked against your file.</p>'+(p.c<4?'<button class="adv" id="adv">Move to '+COLS[p.c+1]+'</button>':'<p style="margin-top:12px;font-weight:700">Live. Aftercare is on.</p>')+'</div><ul class="checks">'+SEC.map((s,i)=>'<li class="'+(p.s[i]?'ok':'')+'"><i></i>'+s+'</li>').join('')+'</ul>';const a=$('#adv');if(a)a.onclick=()=>{p.c++;const need=[0,3,6,8,8][p.c];for(let i=0;i<need;i++)p.s[i]=1;board()}}
+board();
+/* pdp */
+const SZ=[['50 g',14],['100 g',24],['Refill pouch',19]],FQ=[['One time',0],['Every 4 weeks',.15],['Every 8 weeks',.1]];let sz=1,fq=1;
+function pdp(){$('#sz').innerHTML=SZ.map((s,i)=>'<button aria-pressed="'+(i==sz)+'" data-i="'+i+'">'+s[0]+'</button>').join('');$('#fq').innerHTML=FQ.map((s,i)=>'<button aria-pressed="'+(i==fq)+'" data-i="'+i+'">'+s[0]+'</button>').join('');const base=SZ[sz][1],off=FQ[fq][1],pr=(base*(1-off)).toFixed(2);$('#price').innerHTML='$'+pr+(off?'<s>$'+base.toFixed(2)+'</s>':'');$('#bigtin').style.background=['#F7C9B8','#C9B6F2','#BFE0C9'][sz];$('#bigtin').style.height=[160,200,180][sz]+'px';$$('#sz button').forEach(b=>b.onclick=()=>{sz=+b.dataset.i;pdp()});$$('#fq button').forEach(b=>b.onclick=()=>{fq=+b.dataset.i;pdp()})}
+pdp();$('#add').onclick=()=>{const c=$('#cart');c.innerHTML='<b>Added to bag</b><br>Evening Calm, '+SZ[sz][0]+', '+FQ[fq][0].toLowerCase()+'. '+(FQ[fq][1]?'Subscription saved in Shopify, first box ships Monday.':'Ships Monday.');c.classList.add('on');setTimeout(()=>c.classList.remove('on'),3200)};
+/* aftercare */
+const R=[['Swap the hero for the holiday tins',['Request from Fictorium','Changed in the hero section','Checked on mobile and desktop','Sent to you for a yes','Live'],['10:02','10:40','11:05','11:10','11:32']],['Add a gift card page',['Request from Fictorium','Page built from your existing styles','Gift card product set up in Shopify','Sent to you for a yes','Live'],['Mon 09:00','Mon 15:30','Tue 11:00','Tue 12:00','Tue 16:20']],['Bundle three tins at 10 percent off',['Request from Fictorium','Bundle product and discount set up','Shown in cart and product page','Sent to you for a yes','Live'],['14:00','15:20','16:10','16:15','17:00']]];
+let rq=0,tm;function reqs(){$('#reqs').innerHTML=R.map((r,i)=>'<button aria-pressed="'+(i==rq)+'" data-i="'+i+'">'+r[0]+'</button>').join('');$$('#reqs button').forEach(b=>b.onclick=()=>{rq=+b.dataset.i;reqs();run()})}
+function run(){clearInterval(tm);const r=R[rq];$('#rqt').textContent=r[0];$('#tl').innerHTML=r[1].map((s,i)=>'<li><b>'+r[2][i]+'</b><span>'+s+'</span></li>').join('');let k=0;const li=$$('#tl li');li[0].classList.add('on');tm=setInterval(()=>{k++;if(k>=li.length){clearInterval(tm);return}li[k].classList.add('on')},650)}
+reqs();run();
+})();
+</script>
+</body>
+</html>
