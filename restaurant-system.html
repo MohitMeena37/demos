@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurant system demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shipped restaurant product, warm and confident, never salesy
+   IDEA: the restaurant's own ordering app, kitchen screen and owner dashboard working together
+   PICTURE: the live phone ordering screen itself; orders placed travel to kitchen and owner views
+   COLOUR and TYPE: sumac red dominant, saffron accent, white ground; Archivo 800 titles, Inter body
+   LAYOUT: top bar with four views; each view is the working tool, full width, stacking under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--card:light-dark(#ffffff,#1e181a);--soft:light-dark(#f6f1ef,#241d20);--ink:light-dark(#1b1414,#f4ecea);--mute:light-dark(#6d5f5f,#b9a9a7);--red:#7a1f2b;--red2:light-dark(#9b2a39,#c84a5a);--sun:#f2a900;--ok:light-dark(#1d7a4c,#4ccf8b);--line:light-dark(#eadfdc,#3a2e31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--red);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--sun);display:grid;place-items:center;color:var(--red);font:800 20px Archivo}
+.brand b{font:800 20px Archivo;display:block}.brand span{font-size:13px;opacity:.85}
+.nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px}
+.nav a[aria-current]{background:#fff;color:var(--red)}
+.badge{background:var(--sun);color:#1b1414;border-radius:999px;font-size:12px;padding:0 7px;font-weight:800}
+.note{background:var(--soft);padding:10px max(4vw,16px);font-size:14px;color:var(--mute)}
+.note b{color:var(--ink)}
+.view{display:none;padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+.view.on{display:block}
+.btn{background:var(--red2);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:700;min-height:44px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<header class="top">
+ <div class="logo">E</div>
+ <div class="brand"><b>Ember &amp; Sumac</b><span>Grills · Bakery · Catering · 3 branches</span></div>
+ <nav class="nav" aria-label="Demo views">
+  <a href="#order" data-v="order">Guest app</a>
+  <a href="#book" data-v="book">Bookings</a>
+  <a href="#kitchen" data-v="kitchen">Kitchen <span class="badge" id="kc">0</span></a>
+  <a href="#owner" data-v="owner">Owner</a>
+ </nav>
+</header>
+<div class="note"><b>Live demo by The Beyond Horizon.</b> Ember &amp; Sumac is a sample restaurant. Place an order or a booking, then open Kitchen and Owner to see it arrive. Nothing is charged or sent.</div>
+
+<style>
+.og{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.hero{display:flex;gap:16px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,4vw,44px)}
+.branches{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;min-height:44px}
+.chip[aria-pressed=true]{border-color:var(--red2);background:var(--red2);color:#fff}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.cats .chip{flex:none}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:110px;display:grid;place-items:center}
+.pic svg{width:86px;height:86px}
+.dish .b{padding:12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.dish h3{font-size:18px}
+.dish p{margin:0;font-size:14px;color:var(--mute);flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.price{font-weight:800;white-space:nowrap}
+.add{background:var(--sun);color:#1b1414;border:0;border-radius:10px;font-weight:800;min-height:44px;min-width:44px;padding:0 14px}
+.cart{position:sticky;top:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.cart h2{font-size:22px;margin-bottom:6px}
+.line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:800}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:12px 0}
+.seg{display:flex;gap:6px;margin:10px 0}
+.seg .chip{flex:1}
+label{font-size:14px;font-weight:600;display:block;margin-top:10px}
+input,select,textarea{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.empty{color:var(--mute);font-size:15px;padding:10px 0}
+.done{background:var(--soft);border-radius:16px;padding:16px;margin-top:12px}
+.wa{background:#e7f8ee;color:#123;border-radius:12px;padding:12px;font-size:14px;margin-top:10px;white-space:pre-line}
+@media(max-width:860px){.og{grid-template-columns:minmax(0,1fr)}.cart{position:static}}
+.fab{display:none}
+@media(max-width:860px){.fab:not([hidden]){display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:5;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.25)}}
+</style>
+<section class="view" id="v-order">
+ <div class="og">
+  <div>
+   <div class="hero"><h1>Order direct. Your price, no app commission.</h1></div>
+   <div class="branches" id="branches" role="group" aria-label="Choose branch"></div>
+   <div class="cats" id="cats" role="group" aria-label="Menu sections"></div>
+   <div class="menu" id="menu"></div>
+  </div>
+  <button class="btn fab" id="fab" hidden><span id="fabn"></span><span>View order</span></button>
+  <aside class="cart" id="cart" aria-label="Your order">
+   <h2>Your order</h2>
+   <div id="lines"></div>
+   <div class="seg" role="group" aria-label="Order type"><button class="chip" data-t="Pickup" aria-pressed="true">Pickup</button><button class="chip" data-t="Delivery" aria-pressed="false">Delivery</button></div>
+   <label for="nm">Name</label><input id="nm" autocomplete="name" placeholder="Sara">
+   <label for="ph">WhatsApp number</label><input id="ph" inputmode="tel" placeholder="+971 50 123 4567">
+   <div class="tot"><span>Total</span><span id="tot">AED 0</span></div>
+   <button class="btn" id="place" style="width:100%" disabled>Place order</button>
+   <div id="conf"></div>
+  </aside>
+ </div>
+</section>
+
+<style>
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.bk h1{font-size:clamp(28px,3.6vw,40px);margin-bottom:8px}
+.form{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.list{display:flex;flex-direction:column;gap:10px}
+.bitem{background:var(--soft);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--sun);color:#1b1414;white-space:nowrap}
+@media(max-width:760px){.bk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-book">
+ <div class="bk">
+  <div>
+   <h1>Tables, family groups and catering in one place.</h1>
+   <p style="color:var(--mute)">Every request lands with the right branch manager on WhatsApp, with the guest's details already filled in. No lost phone messages.</p>
+   <h2 style="font-size:20px;margin:18px 0 10px">Requests today</h2>
+   <div class="list" id="blist"></div>
+  </div>
+  <form class="form" id="bform">
+   <label for="bt">Request type</label><select id="bt"><option>Table</option><option>Family group (10+)</option><option>Office catering</option><option>Iftar or event</option></select>
+   <div class="two"><div><label for="bb">Branch</label><select id="bb"></select></div><div><label for="bg">Guests</label><input id="bg" type="number" min="1" value="6"></div></div>
+   <div class="two"><div><label for="bd">Date</label><input id="bd" type="date"></div><div><label for="bh">Time</label><input id="bh" type="time" value="20:00"></div></div>
+   <label for="bn">Name</label><input id="bn" placeholder="Omar">
+   <label for="bx">Notes</label><textarea id="bx" rows="2" placeholder="Baby chair, mixed grill platter for the table"></textarea>
+   <button class="btn" style="width:100%;margin-top:14px">Send request</button>
+   <div id="bconf"></div>
+  </form>
+ </div>
+</section>
+
+<style>
+.kh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.kh h1{font-size:clamp(28px,3.6vw,40px)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.col{background:var(--soft);border-radius:18px;padding:12px;min-height:220px}
+.col h2{font-size:17px;margin:4px 4px 10px;display:flex;justify-content:space-between}
+.tk{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--sun);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+.tk.ready{border-left-color:var(--ok)}
+.tk b{font-size:15px}
+.tk ul{margin:6px 0;padding-left:18px}
+.tk .row{margin-top:6px}
+.age{color:var(--mute);font-size:13px;white-space:nowrap}
+@media(max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-kitchen">
+ <div class="kh"><h1>Kitchen screen</h1><select id="kb" aria-label="Kitchen branch" style="width:auto"></select></div>
+ <div class="board">
+  <div class="col"><h2>New <span id="n0"></span></h2><div id="c0"></div></div>
+  <div class="col"><h2>Cooking <span id="n1"></span></h2><div id="c1"></div></div>
+  <div class="col"><h2>Ready <span id="n2"></span></h2><div id="c2"></div></div>
+ </div>
+</section>
+
+<style>
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 22px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.kpi .v{font:800 clamp(24px,3vw,34px) Archivo;white-space:nowrap}
+.kpi .l{font-size:14px;color:var(--mute)}
+.kpi.hi{background:var(--red);border-color:var(--red);color:#fff}.kpi.hi .l{color:#f3d6da}
+.og2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.panel h2{font-size:19px;margin-bottom:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5em;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.track{height:14px;border-radius:7px;background:var(--soft);overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.num{text-align:right;font-weight:700;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right;white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media(max-width:860px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.og2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em}.stack td:empty{display:none}}
+</style>
+<section class="view" id="v-owner">
+ <h1 style="font-size:clamp(28px,3.6vw,42px)">Today across all branches</h1>
+ <p style="color:var(--mute);margin:6px 0 0">Sample figures for the demo. Your own orders from the guest app are added live.</p>
+ <div class="kp" id="kp"></div>
+ <div class="og2">
+  <div class="panel"><h2>Orders by branch: direct vs delivery apps</h2>
+   <div class="legend"><span><i class="sw" style="background:var(--red2)"></i>Direct (no commission)</span><span><i class="sw" style="background:var(--sun)"></i>Delivery apps</span></div>
+   <div id="bars"></div></div>
+  <div class="panel"><h2>Regular guests to win back</h2>
+   <table><thead><tr><th>Guest</th><th>Visits</th><th class="r">Last order</th></tr></thead><tbody id="regs"></tbody></table>
+   <button class="btn alt" id="offer" style="width:100%;margin-top:12px">Send a WhatsApp offer to these guests</button>
+   <div id="oconf"></div></div>
+ </div>
+</section>
+
+<style>
+.foot{background:var(--red);color:#fff;padding:28px max(4vw,16px);display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.foot h2{font-size:clamp(22px,2.6vw,30px);max-width:640px}
+.foot a{color:#fff;font-weight:700}
+.foot p{margin:4px 0 0;opacity:.9}
+</style>
+<footer class="foot">
+ <div><h2>We build this for your restaurant, with your menu, branches and brand.</h2><p>The Beyond Horizon, a software studio. Ordering, bookings, kitchen screens and owner reports, set up branch by branch.</p></div>
+ <div><p><a href="https://thebeyondhorizon.com">thebeyondhorizon.com</a></p><p>WhatsApp: +91 75973 92744</p></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BR=['Al Barsha','Deira','Sharjah'];
+const ICON={grill:'<svg viewBox="0 0 80 80"><rect x="10" y="44" width="60" height="10" rx="5" fill="#3a2a2a"/><path d="M18 40h44" stroke="#f2a900" stroke-width="6" stroke-linecap="round"/><rect x="20" y="24" width="10" height="14" rx="4" fill="#9b2a39"/><rect x="35" y="22" width="10" height="16" rx="4" fill="#c2573a"/><rect x="50" y="24" width="10" height="14" rx="4" fill="#9b2a39"/></svg>',
+wrap:'<svg viewBox="0 0 80 80"><path d="M22 20l36 10-12 34-28-8z" fill="#f2d39a"/><path d="M26 30l26 7-6 18-22-6z" fill="#c2573a"/><path d="M28 34l18 5" stroke="#5c8a3a" stroke-width="4"/></svg>',
+bread:'<svg viewBox="0 0 80 80"><ellipse cx="40" cy="44" rx="28" ry="16" fill="#e8b56a"/><ellipse cx="40" cy="40" rx="24" ry="11" fill="#f2cf8c"/><circle cx="32" cy="38" r="3" fill="#5c8a3a"/><circle cx="46" cy="41" r="3" fill="#9b2a39"/></svg>',
+bowl:'<svg viewBox="0 0 80 80"><path d="M14 36h52a26 22 0 0 1-52 0z" fill="#9b2a39"/><ellipse cx="40" cy="36" rx="26" ry="7" fill="#f0e2c8"/><circle cx="34" cy="34" r="4" fill="#5c8a3a"/><circle cx="46" cy="35" r="3" fill="#f2a900"/></svg>',
+drink:'<svg viewBox="0 0 80 80"><path d="M26 18h28l-4 46H30z" fill="#f2a900"/><path d="M28 30h24" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="44" y="8" width="4" height="22" fill="#9b2a39"/></svg>'};
+const BG={grill:'#f6e3dd',wrap:'#f8ecd8',bread:'#f7eedc',bowl:'#efe6e2',drink:'#fbf0d6'};
+const M=[
+{id:1,c:'Grills',n:'Mixed grill platter',d:'Shish tawook, kofta, lamb tikka, rice, garlic sauce',p:58,i:'grill'},
+{id:2,c:'Grills',n:'Chicken tikka plate',d:'Charcoal tikka, naan, salad, mint chutney',p:34,i:'grill'},
+{id:3,c:'Wraps',n:'Shawarma combo',d:'Chicken shawarma, fries, drink',p:29,i:'wrap'},
+{id:4,c:'Wraps',n:'Falafel wrap',d:'Falafel, tahini, pickles, tomato',p:14,i:'wrap'},
+{id:5,c:'Bakery',n:'Fatayer box of 6',d:'Cheese, zaatar and spinach',p:24,i:'bread'},
+{id:6,c:'Bakery',n:'Manakish zaatar',d:'Fresh from the oven, olive oil',p:9,i:'bread'},
+{id:7,c:'Sides',n:'Hummus and bread',d:'Chickpea, tahini, warm bread',p:16,i:'bowl'},
+{id:8,c:'Sides',n:'Lentil soup',d:'Lemon, cumin, crispy bread',p:12,i:'bowl'},
+{id:9,c:'Drinks',n:'Fresh lemon mint',d:'Made to order',p:15,i:'drink'}];
+const CATS=['All',...new Set(M.map(m=>m.c))];
+const S={br:'Al Barsha',cat:'All',cart:{},type:'Pickup',orders:[],books:[],seq:1041};
+const ago=m=>m<1?'just now':m+' min';
+// seed orders for kitchen (sample)
+const seed=[['Al Barsha',[[1,1],[9,2]],'Pickup','Hamad',4,1],['Al Barsha',[[3,2]],'Delivery','Priya',9,0],['Deira',[[5,1],[7,1]],'Pickup','Yusuf',6,0],['Sharjah',[[2,2],[6,3]],'Delivery','Lina',12,1],['Al Barsha',[[4,3],[8,1]],'Pickup','Ahmed',15,2]];
+const now=Date.now();
+seed.forEach(([b,it,t,n,mins,st])=>S.orders.push({no:S.seq++,b,it,t,n,ts:now-mins*60000,st,demo:1}));
+S.books.push({t:'Office catering',b:'Deira',g:40,d:'Tomorrow',h:'13:00',n:'Al Noor Logistics'},{t:'Family group (10+)',b:'Al Barsha',g:14,d:'Friday',h:'20:30',n:'Khalid'});
+
+function renderBranches(){$('#branches').innerHTML=BR.map(b=>`<button class="chip" aria-pressed="${b===S.br}" data-b="${b}">${b}</button>`).join('')}
+function renderCats(){$('#cats').innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===S.cat}" data-c="${c}">${c}</button>`).join('')}
+function renderMenu(){$('#menu').innerHTML=M.filter(m=>S.cat==='All'||m.c===S.cat).map(m=>`<article class="dish"><div class="pic" style="background:${BG[m.i]}">${ICON[m.i]}</div><div class="b"><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="price">AED ${m.p}</span><button class="add" data-add="${m.id}" aria-label="Add ${m.n}">Add</button></div></div></article>`).join('')}
+function total(){return Object.entries(S.cart).reduce((a,[id,q])=>a+M.find(m=>m.id==id).p*q,0)}
+function renderCart(){const e=Object.entries(S.cart).filter(([,q])=>q>0);
+$('#lines').innerHTML=e.length?e.map(([id,q])=>{const m=M.find(x=>x.id==id);return `<div class="line"><span>${m.n}</span><span class="qty"><button data-q="${id}" data-d="-1" aria-label="One less">−</button>${q}<button data-q="${id}" data-d="1" aria-label="One more">+</button></span></div>`}).join(''):'<div class="empty">Add a dish from the menu to start.</div>';
+$('#tot').textContent='AED '+total();$('#place').disabled=!e.length;const n=e.reduce((a,[,q])=>a+q,0);$('#fab').hidden=!n;$('#fabn').textContent=n+(n>1?' items':' item')+' · AED '+total()}
+function line(o){return o.it.map(([id,q])=>`${q} × ${M.find(m=>m.id==id).n}`)}
+function renderKitchen(){const b=$('#kb').value||BR[0];const os=S.orders.filter(o=>o.b===b);
+[0,1,2].forEach(st=>{const l=os.filter(o=>o.st===st);$('#n'+st).textContent=l.length;
+$('#c'+st).innerHTML=l.map(o=>`<div class="tk ${st===2?'ready':''}"><div class="row" style="margin:0"><b>#${o.no} · ${esc(o.n)}</b><span class="age">${ago(Math.round((Date.now()-o.ts)/60000))}</span></div><ul>${line(o).map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><span>${o.t}</span>${st<2?`<button class="add" data-bump="${o.no}">${st?'Ready':'Start'}</button>`:`<button class="add" data-bump="${o.no}">Handed over</button>`}</div></div>`).join('')||'<div class="empty">Nothing here.</div>'});
+$('#kc').textContent=S.orders.filter(o=>o.st<2).length}
+function renderBook(){$('#blist').innerHTML=S.books.map(k=>`<div class="bitem"><div><b>${esc(k.n)}</b> · ${esc(k.g)} guests<br><span style="color:var(--mute);font-size:14px">${esc(k.b)} · ${esc(k.d)} ${esc(k.h)}</span></div><span class="tag">${esc(k.t)}</span></div>`).join('')}
+const BASE={'Al Barsha':[46,61],'Deira':[38,54],'Sharjah':[29,47]};
+function renderOwner(){const mine=S.orders.filter(o=>!o.demo);
+const per=BR.map(b=>{const add=mine.filter(o=>o.b===b).length;return [b,BASE[b][0]+add,BASE[b][1]]});
+const dir=per.reduce((a,x)=>a+x[1],0),app=per.reduce((a,x)=>a+x[2],0);
+const avg=42,saved=Math.round(dir*avg*0.25),rev=Math.round((dir+app)*avg+mine.reduce((a,o)=>a+o.it.reduce((s,[id,q])=>s+M.find(m=>m.id==id).p*q,0),0)-mine.length*avg);
+const mx=Math.max(...per.map(x=>x[1]+x[2]));
+$('#kp').innerHTML=[['AED '+rev.toLocaleString('en'),'Sales today',0],[dir+app,'Orders today',0],[Math.round(dir/(dir+app)*100)+'%','Ordered direct',0],['AED '+saved.toLocaleString('en'),'Commission kept, est. at 25%',1]].map(([v,l,h])=>`<div class="kpi ${h?'hi':''}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+$('#bars').innerHTML=per.map(([b,d,a])=>`<div class="bar"><span>${b}</span><span class="track" style="width:${(d+a)/mx*100}%"><i style="width:${d/(d+a)*100}%;background:var(--red2)"></i><i style="width:${a/(d+a)*100}%;background:var(--sun)"></i></span><span class="num">${d} / ${a}</span></div>`).join('');
+const R=[['Fatima A.',14,'12 days ago'],['Rahul M.',11,'19 days ago'],['Noura S.',9,'23 days ago'],['Jason T.',8,'31 days ago']];
+$('#regs').innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${r[2]}</td></tr>`).join('')}
+function show(){const v=(location.hash||'#order').slice(1);const ok=['order','book','kitchen','owner'].includes(v)?v:'order';
+$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));$$('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===ok));
+if(ok==='kitchen')renderKitchen();if(ok==='owner')renderOwner()}
+
+$('#kb').innerHTML=$('#bb').innerHTML=BR.map(b=>`<option>${b}</option>`).join('');
+const d=new Date();d.setDate(d.getDate()+1);$('#bd').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+if(t.id==='fab'||t.parentElement?.id==='fab'){$('#cart').scrollIntoView({behavior:'smooth'})}
+if(t.dataset.b){S.br=t.dataset.b;renderBranches()}
+if(t.dataset.c){S.cat=t.dataset.c;renderCats();renderMenu()}
+if(t.dataset.add){S.cart[t.dataset.add]=(S.cart[t.dataset.add]||0)+1;renderCart()}
+if(t.dataset.q){S.cart[t.dataset.q]=Math.max(0,(S.cart[t.dataset.q]||0)+ +t.dataset.d);renderCart()}
+if(t.dataset.t){S.type=t.dataset.t;$$('.seg .chip').forEach(c=>c.setAttribute('aria-pressed',c===t))}
+if(t.dataset.bump){const o=S.orders.find(x=>x.no==t.dataset.bump);if(o.st<2)o.st++;else S.orders=S.orders.filter(x=>x!==o);renderKitchen()}
+});
+$('#place').addEventListener('click',()=>{const it=Object.entries(S.cart).filter(([,q])=>q>0).map(([id,q])=>[+id,q]);const n=$('#nm').value.trim()||'Guest';
+const o={no:S.seq++,b:S.br,it,t:S.type,n,ts:Date.now(),st:0};S.orders.push(o);const tot=total();S.cart={};renderCart();renderKitchen();
+$('#conf').innerHTML=`<div class="done"><b>Order #${o.no} sent to the ${esc(o.b)} kitchen.</b><div class="wa">WhatsApp to ${esc(n)} (preview):\nThanks ${esc(n)}, Ember & Sumac ${esc(o.b)} has your order #${o.no}, AED ${tot}, ${o.t.toLowerCase()}. We will message you when it is ready.</div><p style="margin:10px 0 0"><a href="#kitchen">See it on the kitchen screen</a> · <a href="#owner">Owner view</a></p></div>`;
+$('#kb').value=o.b});
+$('#kb').addEventListener('change',renderKitchen);
+$('#bform').addEventListener('submit',e=>{e.preventDefault();const k={t:$('#bt').value,b:$('#bb').value,g:$('#bg').value||1,d:$('#bd').value,h:$('#bh').value,n:$('#bn').value.trim()||'Guest'};S.books.unshift(k);renderBook();
+$('#bconf').innerHTML=`<div class="done"><b>Request sent to the ${esc(k.b)} manager.</b><div class="wa">WhatsApp to branch manager (preview):\nNew ${esc(k.t.toLowerCase())}: ${esc(k.n)}, ${esc(k.g)} guests, ${esc(k.d)} at ${esc(k.h)}.${$('#bx').value?'\nNotes: '+esc($('#bx').value):''}</div></div>`});
+$('#offer').addEventListener('click',()=>{$('#oconf').innerHTML='<div class="done"><div class="wa" style="margin:0">Preview to 4 guests:\nWe miss you at Ember & Sumac. Show this message for a free lemon mint with any grill this week.</div></div>'});
+renderBranches();renderCats();renderMenu();renderCart();renderBook();renderKitchen();
+addEventListener('hashchange',show);show();
+setInterval(()=>{if(location.hash==='#kitchen')renderKitchen()},30000);
+}
+</script>
+</body></html>
