@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Concept demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--hf:Inter;--bg:#fff;--ink:#141414;--mute:#5f5f66;--line:#e6e6ea;--soft:#f5f5f7;--accent:#333;--accent2:#999;--top:#111;--topink:#fff;--ok:#1d7a4c;--warn:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hf),Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.6vw,42px);font-weight:800}h2{font-size:19px;margin-bottom:10px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.top{background:var(--top);color:var(--topink);padding:12px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#brand{display:flex;gap:12px;align-items:center}
+.mark{width:42px;height:42px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 18px var(--hf),Inter;font-style:italic}
+#brand b{display:block;font:800 19px var(--hf),Inter}#brand small{opacity:.8;font-size:13px}
+#nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+#nav a{color:var(--topink);text-decoration:none;padding:10px 13px;border-radius:999px;font-weight:600;font-size:14.5px;min-height:44px;display:flex;align-items:center;gap:6px}
+#nav a[aria-current]{background:var(--topink);color:var(--top)}
+.cnt{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
+#banner{background:var(--soft);color:var(--mute);font-size:14px;padding:10px max(4vw,16px)}#banner b{color:var(--ink)}
+.view{display:none;padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}.view.on{display:block}
+.lead{color:var(--mute);margin:8px 0 14px;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px}
+.how{padding-left:20px;line-height:1.7}
+.fld{margin-top:10px}.fld label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+#iform{display:flex;flex-wrap:wrap;gap:0 12px}#iform .fld{flex:1 1 100%}#iform .fld.half{flex:1 1 40%}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;background:#fff;color:var(--ink)}
+.drop{display:flex!important;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:10px;min-height:64px;color:var(--mute);cursor:pointer;font-weight:500!important}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;min-height:46px;font-size:16px;cursor:pointer}
+.sm{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 11px;font-weight:700;font-size:13px;cursor:pointer;min-height:36px}
+.done{background:var(--soft);border-radius:12px;padding:14px;margin-top:12px;width:100%}.done p{margin:6px 0}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hdr{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.hdr input,.hdr select{width:auto;min-width:200px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap}tr.hl td{background:var(--soft)}
+.pill{border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:700;background:var(--soft);white-space:nowrap}.p-New{background:var(--accent);color:#fff}
+.empty{color:var(--mute);font-size:14px;padding:8px}
+.board{display:grid;gap:12px;min-width:860px}
+.col{background:var(--soft);border-radius:14px;padding:10px;min-height:200px}
+.col h3{font-size:15px;margin:4px 4px 10px;display:flex;justify-content:space-between}.col h3 i{font-style:normal;color:var(--mute)}
+.tk{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:9px 10px;margin-bottom:9px;font-size:14px}
+.tk.flag{border-left-color:var(--warn)}.tk .meta{color:var(--mute);font-size:13px;margin:3px 0 6px}.warn{color:var(--warn);font-size:13px;font-weight:600;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 20px}
+.kpi{border:2px solid var(--line);border-radius:14px;padding:14px}.kpi .v{font:800 clamp(22px,2.6vw,32px) var(--hf),Inter;white-space:nowrap}.kpi .l{color:var(--mute);font-size:14px}
+.kpi.hi{background:var(--top);border-color:var(--top);color:var(--topink)}.kpi.hi .l{color:var(--topink);opacity:.8}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.track{height:14px;border-radius:7px;background:var(--soft);display:flex;overflow:hidden}.track i{display:block;height:100%}
+.num{text-align:right;font-weight:700;white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.alerts{padding-left:18px;line-height:1.7;margin:0}
+.phone{max-width:380px;margin:0 auto;border:10px solid #1b1b1f;border-radius:34px;padding:16px;background:#fff;min-height:560px}
+.foot{background:var(--top);color:var(--topink);padding:22px max(4vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}.foot a{color:var(--topink);font-weight:700}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}#nav a{flex:none}#iform .fld.half{flex:1 1 100%}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;padding-left:8.5em;position:relative;text-align:left!important}.stack td::before{content:attr(data-l);position:absolute;left:0;width:8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 4.5em}}
+</style></head><body>
+<header class="top"><div id="brand"></div><nav id="nav" aria-label="Demo views"></nav></header>
+<div id="banner"></div>
+<main>
+<section class="view" id="v-intake"></section>
+<section class="view" id="v-inbox"></section>
+<section class="view" id="v-jobs"></section>
+<section class="view" id="v-dash"></section>
+<section class="view" id="v-extra"></section>
+<section class="view" id="v-about"></section>
+</main>
+<footer class="foot"><span>Concept demo by The Beyond Horizon. Not a live service.</span><span><a href="https://thebeyondhorizon.com">thebeyondhorizon.com</a> · WhatsApp +91 75973 92744</span></footer>
+<script>window.CFG={
+title:'Duztec Engineering: Dahej shop floor, contractor and MIS concept',client:'Duztec Engineering',name:'Duztec',sub:'Fog cannons and HPDS builds tracked from order to commissioning, with contractor manpower checked against the work',mark:'DZ',font:'Rajdhani',
+colors:{accent:'#7f9a1f',accent2:'#aac737',top:'#0a2c3d',topink:'#ffffff',soft:'#f5f6f9',line:'#d9dee3'},
+bannerTip:'Log a shift on the first tab, check a contractor bill on the second, then follow each fog cannon and HPDS build through the plant and see the daily MIS.',
+views:[{id:'intake',label:'Shift log'},{id:'inbox',label:'Contractor bills'},{id:'jobs',label:'Build board'},{id:'dash',label:'Daily MIS'},{id:'extra',label:'Supervisor app'},{id:'about',label:'How we build it'}],
+idPrefix:'SH-',idStart:1210,
+intake:{title:'One shift log replaces the manpower register, the tracker and the night call.',lead:'The supervisor records each shift on a phone: contractor, people present, hours, and which machine build they worked on. The same entry feeds production progress, the contractor bill check and the daily MIS, so nobody retypes it into Excel at night.',
+ steps:['The supervisor picks the contractor, shift and build','Head count, hours and work done are entered at the end of the shift','Progress moves on the build board; hours wait for the bill check'],
+ fields:[{k:'con',label:'Contractor',type:'select',options:['Fabrication contractor A (example)','Painting contractor B (example)','Electrical contractor C (example)']},
+ {k:'shift',label:'Shift',type:'select',options:['Day shift','Night shift'],half:1},{k:'job',label:'Build',type:'select',options:['Fog cannon 60 m, cement plant (example)','HPDS ring, crusher house (example)','Truck mounted mist cannon (example)','Fog curtain, port conveyor (example)'],half:1},
+ {k:'men',label:'People present',type:'select',options:['8','12','14'],half:1},{k:'hrs',label:'Hours each',type:'select',options:['8','10','12'],half:1},
+ {k:'notes',label:'Work done',type:'textarea',value:'Barrel frame welded, fan mounting plate fitted. Nozzle ring waiting for SS tube from stores.'}],
+ submit:'Save shift'},
+route(v){const mh=parseInt(v.men)*parseInt(v.hrs);const night=v.shift==='Night shift';
+ return {plant:`Logged ${mh} h, bill pending`,why:`${mh} man hours logged for ${v.con.replace(' (example)','')} on ${v.job.replace(' (example)','')}. These hours become the reference when this contractor's bill arrives, and the build board moves forward.${night?' Night shift entries are flagged for a morning check by the plant head.':''}`}},
+confirmTitle:r=>`${r.id} saved for ${r.shift.toLowerCase()}`,
+seedReqs:[
+ {con:'Fabrication contractor A (example)',shift:'Night shift',job:'Fog cannon 60 m, cement plant (example)',men:'14',hrs:'12',status:'New',route:{plant:'Billed 196 h, logged 168 h'},ts:'this morning'},
+ {con:'Painting contractor B (example)',shift:'Day shift',job:'Truck mounted mist cannon (example)',men:'8',hrs:'8',status:'New',route:{plant:'Billed 64 h, logged 64 h'},ts:'yesterday'},
+ {con:'Electrical contractor C (example)',shift:'Day shift',job:'HPDS ring, crusher house (example)',men:'12',hrs:'10',status:'Closed',route:{plant:'Billed 120 h, logged 120 h'},ts:'2 days ago'}],
+inboxTitle:'Contractor bills against the shift logs',inboxLead:'Each bill is matched to the logged head count and hours for the same days and builds. Differences show up before payment, not after.',
+inboxCols:[{k:'id',label:'Ref'},{label:'Contractor',fmt:r=>r.con.replace(' (example)','')},{k:'shift',label:'Shift'},{label:'Build',fmt:r=>r.job.split(',')[0].replace(' (example)','')},{label:'Check',fmt:r=>r.route.plant}],
+actLabel:'Verify bill',
+act(r){const diff=/196/.test(r.route.plant);
+ return {status:'Closed',title:`${r.id} verified`,lines:[['Logged',r.men+' people x '+r.hrs+' h'],['Billed',diff?'196 man hours':'Matches the log'],['Result',diff?'28 man hours not supported by shift logs; sent back to the contractor':'Approved for payment'],['Record','Bill, logs and approver saved together for audit']],
+ job:{title:`${r.job.split(',')[0].replace(' (example)','')}`,meta:r.con.replace(' (example)',''),stage:2,flag:diff?'Bill difference 28 h':''}}},
+stages:['Order','Design','Fabrication','Assembly','Testing','Dispatch','Commissioning'],
+seedJobs:[
+ {title:'Fog cannon 60 m, cement plant (example)',meta:'Due 18 Dec',stage:2,flag:'Waiting for SS tube'},
+ {title:'HPDS ring, crusher house (example)',meta:'Due 22 Dec',stage:3},
+ {title:'Truck mounted mist cannon (example)',meta:'Due 12 Dec',stage:4},
+ {title:'Fog curtain, port conveyor (example)',meta:'Due 9 Jan',stage:1},
+ {title:'Wastewater evaporation unit (example)',meta:'Site work this week',stage:6}],
+jobsTitle:'Build board, order to commissioning',jobsLead:'Every machine on order with its stage, due date and what is holding it, from design through fabrication, testing, dispatch and site commissioning.',
+dash(S){return {kpis:[['312','Man hours today (example)'],['2','Builds held for material'],['28 h','Bill difference this week'],['5','Builds in progress']],
+ bars:[['Fabrication contractor A',196,168,'billed vs logged'],['Painting contractor B',64,64,''],['Electrical contractor C',120,120,'']],
+ alerts:['Fog cannon 60 m is waiting for SS tube; stores show 0 on hand, PO not yet raised.','Contractor A billed 28 hours more than the night shift logs.','Truck mounted mist cannon passes testing today; dispatch documents pending.']}},
+dashTitle:'Daily MIS for management, built from the floor',dashLead:'Man hours, contractor bills, material shortages and build status in one view, from the same shift logs, instead of trackers rebuilt every evening.',
+barsTitle:'Contractor hours, billed and logged',barsLegend:['Billed','Logged'],
+extra:{html:`<div class="two"><div><h1>The plant head sees Dahej on a phone</h1><p class="lead">Who is on the floor, which builds moved today, what is short in stores, and any contractor bill that does not match the logs, refreshed as supervisors save shifts.</p></div><div class="phone"><b style="font-size:13px;color:#7f9a1f">DUZTEC · DAHEJ</b><h2 style="margin-top:8px">Night shift, example</h2><div id="ro"></div><button class="btn" id="go" style="width:100%;margin-top:10px">Raise PO for SS tube</button><div id="ror"></div></div></div>`,
+ init(S,u){const t=[['People on floor','34'],['Builds worked on','4'],['Material short','SS tube 25 mm'],['Bills to check','1']];
+  const draw=()=>u.$('#ro').innerHTML=t.map(m=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #d9dee3"><span>${m[0]}</span><b style="color:#0a2c3d">${m[1]}</b></div>`).join('');draw();
+  u.$('#go').addEventListener('click',()=>{t[2][1]='PO raised';draw();u.$('#ror').innerHTML='<div class="done">Purchase request for SS tube 25 mm sent to the purchase team, linked to the fog cannon build. Stores and the supervisor see the expected date.</div>'})}},
+aboutTitle:'Software for the Dahej floor, sized to how you work',
+aboutParas:['Duztec is hiring a Production Planning and Operations Coordinator in Dahej to keep daily and weekly production plans, monitor contractor manpower, cross check contractor bills against actual deployment, track material and prepare daily MIS in Excel. That is a lot of retyping between registers, trackers and reports.','The Beyond Horizon would build the layer that does that work once: a shift log on the phone, a contractor bill check against the logs, a build board from order to site commissioning, material shortages linked to builds, and a daily MIS that builds itself. Your new coordinator spends the day on the floor, not in spreadsheets.','Our CTO is an IIT Roorkee graduate who still writes the code himself. We built a nine stage factory management system that runs every day at Bang Diamond Tools, from order to dispatch, used on tablets by operators, supervisors and the owner.'],
+plan:[['Weeks 1 to 2:','A paid pilot: shift logs and the contractor bill check for one contractor, with a daily man hours report.'],['After that:','The build board, material shortages and the plant head app, on a monthly basis.'],['Always:','Your data, on your server if you prefer. Pricing would be in INR plus GST, shared after we understand the scope.']]
+};
+</script>
+<script>// Shared demo engine: renders a branded, working ops demo from window.CFG
+(function(){
+const C=window.CFG;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={reqs:C.seedReqs.map((r,i)=>({...r,id:C.idPrefix+(C.idStart+i)})),jobs:C.seedJobs.map(j=>({...j})),seq:C.idStart+C.seedReqs.length,log:[]};
+document.title=C.title;
+const r=document.documentElement.style;Object.entries(C.colors).forEach(([k,v])=>r.setProperty('--'+k,v));
+if(C.font){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+C.font.replace(/ /g,'+')+':ital,wght@0,400;0,600;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap';document.head.appendChild(l);r.setProperty('--hf','"'+C.font+'"')}
+// header
+$('#brand').innerHTML=`<span class="mark">${esc(C.mark)}</span><span><b>${esc(C.name)}</b><small>${esc(C.sub)}</small></span>`;
+$('#nav').innerHTML=C.views.map(v=>`<a href="#${v.id}" data-v="${v.id}">${esc(v.label)}${v.id==='inbox'?' <i class="cnt" id="ic"></i>':''}</a>`).join('');
+$('#banner').innerHTML=`<b>Working concept prepared for ${esc(C.client)} by The Beyond Horizon.</b> ${esc(C.bannerTip)} All names and numbers are examples; nothing is sent.`;
+// intake
+const F=C.intake;
+$('#v-intake').innerHTML=`<div class="two"><div><h1>${esc(F.title)}</h1><p class="lead">${esc(F.lead)}</p><ol class="how">${F.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+<form class="card" id="iform">${F.fields.map(f=>fieldHTML(f)).join('')}<button class="btn" style="width:100%;margin-top:14px">${esc(F.submit)}</button><div id="iconf"></div></form></div>`;
+function fieldHTML(f){const id='f_'+f.k;let inp;
+ if(f.type==='select')inp=`<select id="${id}">${f.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+ else if(f.type==='textarea')inp=`<textarea id="${id}" rows="2" placeholder="${esc(f.ph||'')}">${esc(f.value||'')}</textarea>`;
+ else if(f.type==='file')inp=`<label class="drop" for="${id}">${esc(f.ph||'Drop a file')}</label><input type="file" id="${id}" hidden>`;
+ else inp=`<input id="${id}" type="${f.type||'text'}" placeholder="${esc(f.ph||'')}" value="${esc(f.value||'')}">`;
+ return `<div class="fld ${f.half?'half':''}"><label for="${id}">${esc(f.label)}</label>${inp}</div>`}
+$('#iform').addEventListener('change',e=>{if(e.target.type==='file'){const n=e.target.files[0]?.name;if(n)e.target.previousElementSibling.textContent='Attached: '+n}});
+$('#iform').addEventListener('submit',e=>{e.preventDefault();const v={};F.fields.forEach(f=>{const el=$('#f_'+f.k);v[f.k]=f.type==='file'?(el.files[0]?.name||''):el.value.trim()});
+ const route=C.route(v);const req={...v,id:C.idPrefix+(S.seq++),status:'New',route,ts:'just now',mine:1};S.reqs.unshift(req);
+ $('#iconf').innerHTML=`<div class="done"><b>${esc(C.confirmTitle(req))}</b><p>${esc(route.why)}</p><a href="#inbox">Open it in the team view</a></div>`;renderInbox()});
+// inbox
+function renderInbox(){const q=($('#q')?.value||'').toLowerCase();const list=S.reqs.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+ $('#ic').textContent=S.reqs.filter(r=>r.status==='New').length;
+ $('#rows').innerHTML=list.map(r=>`<tr class="${r.mine?'hl':''}">${C.inboxCols.map(c=>`<td data-l="${esc(c.label)}" class="${c.r?'r':''}">${c.fmt?c.fmt(r):esc(r[c.k])}</td>`).join('')}<td><span class="pill p-${r.status.replace(/\W/g,'')}">${esc(r.status)}</span></td><td class="r">${r.status==='New'?`<button class="sm" data-act="${r.id}">${esc(C.actLabel)}</button>`:''}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">No matches.</td></tr>'}
+$('#v-inbox').innerHTML=`<div class="hdr"><h1>${esc(C.inboxTitle)}</h1><input id="q" placeholder="Search" aria-label="Search"></div><p class="lead">${esc(C.inboxLead)}</p>
+<div class="card scroll"><table class="stack"><thead><tr>${C.inboxCols.map(c=>`<th class="${c.r?'r':''}">${esc(c.label)}</th>`).join('')}<th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="panel"></div>`;
+$('#q').addEventListener('input',renderInbox);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=S.reqs.find(x=>x.id===b.dataset.act);
+ const out=C.act(r);r.status=out.status;if(out.job){S.jobs.unshift(out.job)}
+ $('#panel').innerHTML=`<div class="card done" style="margin-top:14px"><b>${esc(out.title)}</b>${out.lines.map(l=>`<div class="kv"><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join('')}${out.note?`<p>${esc(out.note)}</p>`:''}<a href="#jobs">See it on the board</a></div>`;renderInbox();renderJobs()});
+// jobs board
+function renderJobs(){const st=C.stages;const f=$('#jf')?.value||'All';
+ $('#board').style.gridTemplateColumns=`repeat(${st.length},minmax(170px,1fr))`;
+ $('#board').innerHTML=st.map((s,i)=>{const js=S.jobs.filter(j=>j.stage===i&&(f==='All'||j.group===f));return `<div class="col"><h3>${esc(s)} <i>${js.length}</i></h3>${js.map(j=>`<div class="tk ${j.flag?'flag':''}"><b>${esc(j.title)}</b><div class="meta">${esc(j.meta)}</div>${j.flag?`<div class="warn">${esc(j.flag)}</div>`:''}${i<st.length-1?`<button class="sm" data-mv="${esc(j.title)}">Move to ${esc(st[i+1])}</button>`:''}</div>`).join('')||'<div class="empty">Empty</div>'}</div>`}).join('')}
+$('#v-jobs').innerHTML=`<div class="hdr"><h1>${esc(C.jobsTitle)}</h1>${C.groups?`<select id="jf" aria-label="Filter">${['All',...C.groups].map(g=>`<option>${esc(g)}</option>`).join('')}</select>`:''}</div><p class="lead">${esc(C.jobsLead)}</p><div class="scroll"><div class="board" id="board"></div></div>`;
+$('#jf')?.addEventListener('change',renderJobs);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const j=S.jobs.find(x=>x.title===b.dataset.mv);if(j){j.stage++;if(j.stage>=C.stages.length-1)j.flag='';renderJobs();renderDash()}});
+// dashboard
+function renderDash(){const d=C.dash(S);
+ $('#kpis').innerHTML=d.kpis.map((k,i)=>`<div class="kpi ${i===0?'hi':''}"><div class="v">${esc(k[0])}</div><div class="l">${esc(k[1])}</div></div>`).join('');
+ const mx=Math.max(...d.bars.map(b=>b[1]+(b[2]||0)),1);
+ $('#bars').innerHTML=d.bars.map(b=>`<div class="bar"><span>${esc(b[0])}</span><span class="track"><i style="width:${b[1]/mx*100}%;background:var(--accent)"></i>${b[2]?`<i style="width:${b[2]/mx*100}%;background:var(--accent2)"></i>`:''}</span><span class="num">${esc(b[3]||b[1])}</span></div>`).join('');
+ $('#alerts').innerHTML=d.alerts.map(a=>`<li>${esc(a)}</li>`).join('')}
+$('#v-dash').innerHTML=`<h1>${esc(C.dashTitle)}</h1><p class="lead">${esc(C.dashLead)}</p><div class="kpis" id="kpis"></div><div class="two"><div class="card"><h2>${esc(C.barsTitle)}</h2><div class="legend">${C.barsLegend.map((l,i)=>`<span><i class="sw" style="background:var(--${i?'accent2':'accent'})"></i>${esc(l)}</span>`).join('')}</div><div id="bars"></div></div><div class="card"><h2>Needs attention today</h2><ul class="alerts" id="alerts"></ul></div></div>`;
+// extra view (phone or portal)
+if(C.extra){$('#v-extra').innerHTML=C.extra.html;C.extra.init&&C.extra.init(S,{esc,$,$$,renderJobs,renderDash,renderInbox})}
+// about
+$('#v-about').innerHTML=`<div class="two"><div><h1>${esc(C.aboutTitle)}</h1>${C.aboutParas.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}</div><div class="card"><h2>How we would build it with ${esc(C.client)}</h2><ol class="how">${C.plan.map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])}</li>`).join('')}</ol><p class="lead" style="margin-top:12px">The Beyond Horizon, a software studio. Our CTO is an IIT Roorkee graduate who leads every build and writes code. Our nine stage factory management system runs every day at Bang Diamond Tools in India.</p><p><a href="https://thebeyondhorizon.com">thebeyondhorizon.com</a> · WhatsApp +91 75973 92744</p></div></div>`;
+function show(){const v=(location.hash||'#'+C.views[0].id).slice(1);const ok=C.views.some(x=>x.id===v)?v:C.views[0].id;$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));$$('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===ok));window.scrollTo(0,0)}
+renderInbox();renderJobs();renderDash();addEventListener('hashchange',show);show();
+})();
+</script>
+</body></html>
