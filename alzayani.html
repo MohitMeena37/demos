@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Concept demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--hf:Inter;--bg:#fff;--ink:#141414;--mute:#5f5f66;--line:#e6e6ea;--soft:#f5f5f7;--accent:#333;--accent2:#999;--top:#111;--topink:#fff;--ok:#1d7a4c;--warn:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hf),Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.6vw,42px);font-weight:800}h2{font-size:19px;margin-bottom:10px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.top{background:var(--top);color:var(--topink);padding:12px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#brand{display:flex;gap:12px;align-items:center}
+.mark{width:42px;height:42px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 18px var(--hf),Inter;font-style:italic}
+#brand b{display:block;font:800 19px var(--hf),Inter}#brand small{opacity:.8;font-size:13px}
+#nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+#nav a{color:var(--topink);text-decoration:none;padding:10px 13px;border-radius:999px;font-weight:600;font-size:14.5px;min-height:44px;display:flex;align-items:center;gap:6px}
+#nav a[aria-current]{background:var(--topink);color:var(--top)}
+.cnt{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
+#banner{background:var(--soft);color:var(--mute);font-size:14px;padding:10px max(4vw,16px)}#banner b{color:var(--ink)}
+.view{display:none;padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}.view.on{display:block}
+.lead{color:var(--mute);margin:8px 0 14px;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px}
+.how{padding-left:20px;line-height:1.7}
+.fld{margin-top:10px}.fld label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+#iform{display:flex;flex-wrap:wrap;gap:0 12px}#iform .fld{flex:1 1 100%}#iform .fld.half{flex:1 1 40%}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;background:#fff;color:var(--ink)}
+.drop{display:flex!important;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:10px;min-height:64px;color:var(--mute);cursor:pointer;font-weight:500!important}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;min-height:46px;font-size:16px;cursor:pointer}
+.sm{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 11px;font-weight:700;font-size:13px;cursor:pointer;min-height:36px}
+.done{background:var(--soft);border-radius:12px;padding:14px;margin-top:12px;width:100%}.done p{margin:6px 0}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hdr{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.hdr input,.hdr select{width:auto;min-width:200px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap}tr.hl td{background:var(--soft)}
+.pill{border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:700;background:var(--soft);white-space:nowrap}.p-New{background:var(--accent);color:#fff}
+.empty{color:var(--mute);font-size:14px;padding:8px}
+.board{display:grid;gap:12px;min-width:860px}
+.col{background:var(--soft);border-radius:14px;padding:10px;min-height:200px}
+.col h3{font-size:15px;margin:4px 4px 10px;display:flex;justify-content:space-between}.col h3 i{font-style:normal;color:var(--mute)}
+.tk{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:9px 10px;margin-bottom:9px;font-size:14px}
+.tk.flag{border-left-color:var(--warn)}.tk .meta{color:var(--mute);font-size:13px;margin:3px 0 6px}.warn{color:var(--warn);font-size:13px;font-weight:600;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 20px}
+.kpi{border:2px solid var(--line);border-radius:14px;padding:14px}.kpi .v{font:800 clamp(22px,2.6vw,32px) var(--hf),Inter;white-space:nowrap}.kpi .l{color:var(--mute);font-size:14px}
+.kpi.hi{background:var(--top);border-color:var(--top);color:var(--topink)}.kpi.hi .l{color:var(--topink);opacity:.8}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.track{height:14px;border-radius:7px;background:var(--soft);display:flex;overflow:hidden}.track i{display:block;height:100%}
+.num{text-align:right;font-weight:700;white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.alerts{padding-left:18px;line-height:1.7;margin:0}
+.phone{max-width:380px;margin:0 auto;border:10px solid #1b1b1f;border-radius:34px;padding:16px;background:#fff;min-height:560px}
+.foot{background:var(--top);color:var(--topink);padding:22px max(4vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}.foot a{color:var(--topink);font-weight:700}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}#nav a{flex:none}#iform .fld.half{flex:1 1 100%}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;padding-left:8.5em;position:relative;text-align:left!important}.stack td::before{content:attr(data-l);position:absolute;left:0;width:8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 4.5em}}
+</style></head><body>
+<header class="top"><div id="brand"></div><nav id="nav" aria-label="Demo views"></nav></header>
+<div id="banner"></div>
+<main>
+<section class="view" id="v-intake"></section>
+<section class="view" id="v-inbox"></section>
+<section class="view" id="v-jobs"></section>
+<section class="view" id="v-dash"></section>
+<section class="view" id="v-extra"></section>
+<section class="view" id="v-about"></section>
+</main>
+<footer class="foot"><span>Concept demo by The Beyond Horizon. Not a live service.</span><span><a href="https://thebeyondhorizon.com">thebeyondhorizon.com</a> · WhatsApp +91 75973 92744</span></footer>
+<script>window.CFG={
+title:'Alzayani Investments: AI and automation concept',client:'Alzayani Investments',name:'Alzayani Investments',sub:'AI and automation across the business units',mark:'AZ',font:'Sora',
+colors:{accent:'#18233f',accent2:'#57554e',top:'#18233f',topink:'#ffffff',soft:'#f3f3f1',line:'#dcdbd6'},
+bannerTip:'Send an enquiry as a customer on the first tab, approve the AI reply in the desk, then see how each automation moves from pilot to group rollout.',
+views:[{id:'intake',label:'Customer enquiry'},{id:'inbox',label:'AI desk'},{id:'jobs',label:'Automation pipeline'},{id:'dash',label:'Group view'},{id:'extra',label:'Process finder'},{id:'about',label:'How we build it'}],
+idPrefix:'AZ-',idStart:7301,
+intake:{title:'One front door for every enquiry in the group.',lead:'Customers write on WhatsApp, the website or email. The AI agent reads the message, works out which business it belongs to, pulls the right details and drafts the reply. A person approves it before it goes out.',
+ steps:['The customer writes in Arabic or English, on any channel','The agent routes it to the right business and fills in the details','Staff approve the drafted reply and the follow up is tracked'],
+ fields:[{k:'unit',label:'Business',type:'select',options:['Euro Motors, service booking','Zayani Leasing, lease enquiry','Bodyworks, accident repair estimate','Z Motors, test drive','Zayani Foods, catering order']},
+ {k:'ch',label:'Channel',type:'select',options:['WhatsApp','Website form','Email'],half:1},{k:'lang',label:'Language',type:'select',options:['English','Arabic'],half:1},
+ {k:'urg',label:'Customer status',type:'select',options:['Existing customer','New customer'],half:1},{k:'cust',label:'Customer',value:'Mr. A. Hassan (example)',half:1},
+ {k:'notes',label:'Message',type:'textarea',value:'My car is due for its 30,000 km service. Is Thursday morning possible, and can I get a replacement car?'}],
+ submit:'Send enquiry'},
+route(v){const ex=/Existing/.test(v.urg);
+ return {plant:ex?'Matched to customer':'New lead',why:ex?`The agent matched ${v.cust} to an existing record and routed the message to ${v.unit.split(',')[0]}. It drafted a reply in ${v.lang} with the next free slots for staff to approve.`:`New customer for ${v.unit.split(',')[0]}. The agent created the lead, drafted a reply in ${v.lang} and set a follow up for tomorrow if there is no answer.`}},
+confirmTitle:r=>`${r.id} routed to ${r.unit.split(',')[0]}`,
+seedReqs:[
+ {unit:'Bodyworks, accident repair estimate',ch:'WhatsApp',lang:'Arabic',urg:'New customer',cust:'Ms. N. Saleh (example)',status:'New',route:{plant:'New lead'},ts:'9 min ago'},
+ {unit:'Zayani Leasing, lease enquiry',ch:'Website form',lang:'English',urg:'Existing customer',cust:'Fleet manager, logistics firm (example)',status:'New',route:{plant:'Matched to customer'},ts:'35 min ago'},
+ {unit:'Zayani Foods, catering order',ch:'Email',lang:'English',urg:'New customer',cust:'Office manager (example)',status:'Replied',route:{plant:'New lead'},ts:'2 h ago'}],
+inboxTitle:'AI desk',inboxLead:'Every enquiry the agent has routed, with its drafted reply. Staff approve, edit or take over. Nothing goes to a customer without a person seeing it.',
+inboxCols:[{k:'id',label:'Enquiry'},{label:'Business',fmt:r=>r.unit.split(',')[0]},{k:'ch',label:'Channel'},{k:'lang',label:'Language'},{label:'Agent result',fmt:r=>r.route.plant}],
+actLabel:'Approve reply',
+act(r){const u=r.unit.split(',')[0];
+ return {status:'Replied',title:`${r.id}: reply approved and sent`,lines:[['Business',u],['Reply',`Sent on ${r.ch} in ${r.lang}, with the details the agent pulled from the system`],['Record','Customer and enquiry saved to the CRM of that business'],['Follow up','Reminder set if the customer does not answer in 24 hours']],
+ job:{title:`${r.id}: ${u} enquiry`,meta:r.ch,stage:3,flag:''}}},
+stages:['Process mapped','Pilot built','Measured','Approved','Rolled out','Next unit'],
+seedJobs:[
+ {title:'Service booking agent',meta:'Euro Motors after sales',stage:4},
+ {title:'Lease document check',meta:'Zayani Leasing credit team',stage:2,flag:'Needs sign off from compliance'},
+ {title:'Repair estimate from photos',meta:'Bodyworks',stage:1},
+ {title:'Supplier invoice matching',meta:'Group finance',stage:3},
+ {title:'Catering order intake',meta:'Zayani Foods',stage:0}],
+jobsTitle:'Automation pipeline',jobsLead:'Every automation from mapping the process to rolling it out, with the business owner, the measured result and the next unit it goes to.',
+dash(S){return {kpis:[['1,140','Hours saved a month (example)'],['86%','Enquiries routed without a person'],['4 min','First reply time'],['6','Business units live']],
+ bars:[['Euro Motors',92,0,'92% routed'],['Zayani Leasing',84,0,'84%'],['Bodyworks',78,0,'78%'],['Zayani Foods',88,0,'88%']],
+ alerts:['Lease document check: 31 files checked this week, 4 flagged for missing documents.','Arabic enquiries are 42% of WhatsApp volume. Reply templates updated.','Supplier invoice matching: 3 duplicates caught this month.']}},
+dashTitle:'One group view, measured',dashLead:'Hours saved, routing accuracy and response time by business unit, so every automation is judged on numbers before it goes to the next unit.',
+barsTitle:'Enquiries routed by the agent',barsLegend:['Routed without a person'],
+extra:{html:`<div class="two"><div><h1>Finding what to automate first</h1><p class="lead">We sit with each business, list the repeated tasks, and score them on volume, time and risk. The top ones become pilots. Each pilot has an owner and a number it must move before it is rolled out.</p></div><div class="phone"><b style="font-size:13px;color:#18233f">ALZAYANI · PROCESS FINDER</b><h2 style="margin-top:8px">Top candidates, example</h2><div id="ro"></div><button class="btn" id="go" style="width:100%;margin-top:10px">Start the next pilot</button><div id="ror"></div></div></div>`,
+ init(S,u){const t=[['Service booking replies','Live'],['Lease document check','Pilot'],['Repair estimate from photos','Next'],['Fleet renewal reminders','Scored'],['Supplier invoice matching','Scored']];
+  const draw=()=>u.$('#ro').innerHTML=t.map(m=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #dcdbd6"><span>${m[0]}</span><b style="color:${m[1]==='Live'?'#198754':m[1]==='Pilot'?'#18233f':'#57554e'}">${m[1]}</b></div>`).join('');draw();
+  u.$('#go').addEventListener('click',()=>{const p=t.find(m=>m[1]==='Pilot');if(p)p[1]='Live';const n=t.find(m=>m[1]==='Next');if(n)n[1]='Pilot';const s=t.find(m=>m[1]==='Scored');if(s)s[1]='Next';draw();u.$('#ror').innerHTML='<div class="done">Pilot started with an owner, a two week build and a target: minutes saved per case and error rate.</div>'})}},
+aboutTitle:'A build team beside your AI and automation lead',
+aboutParas:['Alzayani Investments is hiring an AI and Automation Specialist to find automation opportunities across the business units, build with generative AI, machine learning and RPA, and drive the group digital plan. Across motors, leasing, bodyworks, foods and property, that is more building than one person can do.','The Beyond Horizon would work as the build team for that person: AI agents, integrations with your existing systems, WhatsApp and web channels, and dashboards, delivered pilot by pilot on a monthly basis. Your specialist sets the priorities and owns the results.','Our CTO is an IIT Roorkee graduate who still writes the code himself. We build AI agents, MCP servers and fine tuned models inside products that are already live, and we built a nine stage factory management system that runs every day on a factory floor.'],
+plan:[['Weeks 1 to 2:','A paid pilot: one automation for one business unit, measured against how it works today.'],['After that:','A monthly retainer, one pilot after another across the group, each one measured before rollout.'],['Always:','Your systems, your data, your approval before anything reaches a customer.']]
+};
+</script>
+<script>// Shared demo engine: renders a branded, working ops demo from window.CFG
+(function(){
+const C=window.CFG;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={reqs:C.seedReqs.map((r,i)=>({...r,id:C.idPrefix+(C.idStart+i)})),jobs:C.seedJobs.map(j=>({...j})),seq:C.idStart+C.seedReqs.length,log:[]};
+document.title=C.title;
+const r=document.documentElement.style;Object.entries(C.colors).forEach(([k,v])=>r.setProperty('--'+k,v));
+if(C.font){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+C.font.replace(/ /g,'+')+':ital,wght@0,400;0,600;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap';document.head.appendChild(l);r.setProperty('--hf','"'+C.font+'"')}
+// header
+$('#brand').innerHTML=`<span class="mark">${esc(C.mark)}</span><span><b>${esc(C.name)}</b><small>${esc(C.sub)}</small></span>`;
+$('#nav').innerHTML=C.views.map(v=>`<a href="#${v.id}" data-v="${v.id}">${esc(v.label)}${v.id==='inbox'?' <i class="cnt" id="ic"></i>':''}</a>`).join('');
+$('#banner').innerHTML=`<b>Working concept prepared for ${esc(C.client)} by The Beyond Horizon.</b> ${esc(C.bannerTip)} All names and numbers are examples; nothing is sent.`;
+// intake
+const F=C.intake;
+$('#v-intake').innerHTML=`<div class="two"><div><h1>${esc(F.title)}</h1><p class="lead">${esc(F.lead)}</p><ol class="how">${F.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+<form class="card" id="iform">${F.fields.map(f=>fieldHTML(f)).join('')}<button class="btn" style="width:100%;margin-top:14px">${esc(F.submit)}</button><div id="iconf"></div></form></div>`;
+function fieldHTML(f){const id='f_'+f.k;let inp;
+ if(f.type==='select')inp=`<select id="${id}">${f.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+ else if(f.type==='textarea')inp=`<textarea id="${id}" rows="2" placeholder="${esc(f.ph||'')}">${esc(f.value||'')}</textarea>`;
+ else if(f.type==='file')inp=`<label class="drop" for="${id}">${esc(f.ph||'Drop a file')}</label><input type="file" id="${id}" hidden>`;
+ else inp=`<input id="${id}" type="${f.type||'text'}" placeholder="${esc(f.ph||'')}" value="${esc(f.value||'')}">`;
+ return `<div class="fld ${f.half?'half':''}"><label for="${id}">${esc(f.label)}</label>${inp}</div>`}
+$('#iform').addEventListener('change',e=>{if(e.target.type==='file'){const n=e.target.files[0]?.name;if(n)e.target.previousElementSibling.textContent='Attached: '+n}});
+$('#iform').addEventListener('submit',e=>{e.preventDefault();const v={};F.fields.forEach(f=>{const el=$('#f_'+f.k);v[f.k]=f.type==='file'?(el.files[0]?.name||''):el.value.trim()});
+ const route=C.route(v);const req={...v,id:C.idPrefix+(S.seq++),status:'New',route,ts:'just now',mine:1};S.reqs.unshift(req);
+ $('#iconf').innerHTML=`<div class="done"><b>${esc(C.confirmTitle(req))}</b><p>${esc(route.why)}</p><a href="#inbox">Open it in the team view</a></div>`;renderInbox()});
+// inbox
+function renderInbox(){const q=($('#q')?.value||'').toLowerCase();const list=S.reqs.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+ $('#ic').textContent=S.reqs.filter(r=>r.status==='New').length;
+ $('#rows').innerHTML=list.map(r=>`<tr class="${r.mine?'hl':''}">${C.inboxCols.map(c=>`<td data-l="${esc(c.label)}" class="${c.r?'r':''}">${c.fmt?c.fmt(r):esc(r[c.k])}</td>`).join('')}<td><span class="pill p-${r.status.replace(/\W/g,'')}">${esc(r.status)}</span></td><td class="r">${r.status==='New'?`<button class="sm" data-act="${r.id}">${esc(C.actLabel)}</button>`:''}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">No matches.</td></tr>'}
+$('#v-inbox').innerHTML=`<div class="hdr"><h1>${esc(C.inboxTitle)}</h1><input id="q" placeholder="Search" aria-label="Search"></div><p class="lead">${esc(C.inboxLead)}</p>
+<div class="card scroll"><table class="stack"><thead><tr>${C.inboxCols.map(c=>`<th class="${c.r?'r':''}">${esc(c.label)}</th>`).join('')}<th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="panel"></div>`;
+$('#q').addEventListener('input',renderInbox);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=S.reqs.find(x=>x.id===b.dataset.act);
+ const out=C.act(r);r.status=out.status;if(out.job){S.jobs.unshift(out.job)}
+ $('#panel').innerHTML=`<div class="card done" style="margin-top:14px"><b>${esc(out.title)}</b>${out.lines.map(l=>`<div class="kv"><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join('')}${out.note?`<p>${esc(out.note)}</p>`:''}<a href="#jobs">See it on the board</a></div>`;renderInbox();renderJobs()});
+// jobs board
+function renderJobs(){const st=C.stages;const f=$('#jf')?.value||'All';
+ $('#board').style.gridTemplateColumns=`repeat(${st.length},minmax(170px,1fr))`;
+ $('#board').innerHTML=st.map((s,i)=>{const js=S.jobs.filter(j=>j.stage===i&&(f==='All'||j.group===f));return `<div class="col"><h3>${esc(s)} <i>${js.length}</i></h3>${js.map(j=>`<div class="tk ${j.flag?'flag':''}"><b>${esc(j.title)}</b><div class="meta">${esc(j.meta)}</div>${j.flag?`<div class="warn">${esc(j.flag)}</div>`:''}${i<st.length-1?`<button class="sm" data-mv="${esc(j.title)}">Move to ${esc(st[i+1])}</button>`:''}</div>`).join('')||'<div class="empty">Empty</div>'}</div>`}).join('')}
+$('#v-jobs').innerHTML=`<div class="hdr"><h1>${esc(C.jobsTitle)}</h1>${C.groups?`<select id="jf" aria-label="Filter">${['All',...C.groups].map(g=>`<option>${esc(g)}</option>`).join('')}</select>`:''}</div><p class="lead">${esc(C.jobsLead)}</p><div class="scroll"><div class="board" id="board"></div></div>`;
+$('#jf')?.addEventListener('change',renderJobs);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const j=S.jobs.find(x=>x.title===b.dataset.mv);if(j){j.stage++;if(j.stage>=C.stages.length-1)j.flag='';renderJobs();renderDash()}});
+// dashboard
+function renderDash(){const d=C.dash(S);
+ $('#kpis').innerHTML=d.kpis.map((k,i)=>`<div class="kpi ${i===0?'hi':''}"><div class="v">${esc(k[0])}</div><div class="l">${esc(k[1])}</div></div>`).join('');
+ const mx=Math.max(...d.bars.map(b=>b[1]+(b[2]||0)),1);
+ $('#bars').innerHTML=d.bars.map(b=>`<div class="bar"><span>${esc(b[0])}</span><span class="track"><i style="width:${b[1]/mx*100}%;background:var(--accent)"></i>${b[2]?`<i style="width:${b[2]/mx*100}%;background:var(--accent2)"></i>`:''}</span><span class="num">${esc(b[3]||b[1])}</span></div>`).join('');
+ $('#alerts').innerHTML=d.alerts.map(a=>`<li>${esc(a)}</li>`).join('')}
+$('#v-dash').innerHTML=`<h1>${esc(C.dashTitle)}</h1><p class="lead">${esc(C.dashLead)}</p><div class="kpis" id="kpis"></div><div class="two"><div class="card"><h2>${esc(C.barsTitle)}</h2><div class="legend">${C.barsLegend.map((l,i)=>`<span><i class="sw" style="background:var(--${i?'accent2':'accent'})"></i>${esc(l)}</span>`).join('')}</div><div id="bars"></div></div><div class="card"><h2>Needs attention today</h2><ul class="alerts" id="alerts"></ul></div></div>`;
+// extra view (phone or portal)
+if(C.extra){$('#v-extra').innerHTML=C.extra.html;C.extra.init&&C.extra.init(S,{esc,$,$$,renderJobs,renderDash,renderInbox})}
+// about
+$('#v-about').innerHTML=`<div class="two"><div><h1>${esc(C.aboutTitle)}</h1>${C.aboutParas.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}</div><div class="card"><h2>How we would build it with ${esc(C.client)}</h2><ol class="how">${C.plan.map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])}</li>`).join('')}</ol><p class="lead" style="margin-top:12px">The Beyond Horizon, a software studio. Our CTO is an IIT Roorkee graduate who leads every build and writes code. Our nine stage factory management system runs every day at Bang Diamond Tools in India.</p><p><a href="https://thebeyondhorizon.com">thebeyondhorizon.com</a> · WhatsApp +91 75973 92744</p></div></div>`;
+function show(){const v=(location.hash||'#'+C.views[0].id).slice(1);const ok=C.views.some(x=>x.id===v)?v:C.views[0].id;$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));$$('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===ok));window.scrollTo(0,0)}
+renderInbox();renderJobs();renderDash();addEventListener('hashchange',show);show();
+})();
+</script>
+</body></html>
