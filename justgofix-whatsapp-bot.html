@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer}
   <div class="tour">
     <button class="play" id="playBtn">Play the 1 minute tour</button>
     <button class="ghost" id="resetBtn">Start over</button>
-    <div class="cap" id="cap"><b>Tip</b><span>Or type on the phone yourself, in Hindi, English or Hinglish.</span></div>
+    <div class="cap" id="cap"><b>Tip</b><span>Or type on the phone yourself. It understands Hinglish, Hindi script, English, typos, and questions like price, timing or "kab aayega".</span></div>
   </div>
   <div class="sample">Concept by The Beyond Horizon. Not affiliated with JustGoFix. The bookings, customers and technicians on the board are sample data.</div>
 </div></header>
@@ -77,11 +77,13 @@ button{font:inherit;cursor:pointer}
 .sheet h3{margin:6px 16px 8px;font-size:15px}
 .opt{padding:11px 16px;border-top:1px solid #eef0f2;cursor:pointer}
 .opt:hover{background:#f5f7fa}.opt small{display:block;color:#667788}
+.who{max-width:390px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.who label{font-weight:700}.who select{flex:1;font:16px "Plus Jakarta Sans",sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}.who span{flex-basis:100%;font-size:13px;color:var(--mut)}
 .hl{outline:3px solid var(--y)!important;outline-offset:2px}
 </style>
 <nav class="tabs"><button id="tPhone" class="on">Customer's WhatsApp</button><button id="tBoard">Team board <span id="tBadge"></span></button></nav>
 <main class="stage">
 <section id="paneP" class="show">
+  <div class="who"><label for="who">Chatting as</label><select id="who"><option value="919800000001">Anjali, Kankarbagh</option><option value="919800000002">Rohit Kumar, Boring Road</option><option value="919800000003">Sunita Devi, Patliputra</option><option value="919800000004">Imran Khan, Danapur</option><option value="919800000005">Pooja Mishra, Rajendra Nagar</option></select><span>Switch to book as another customer. Each one has their own chat.</span></div>
   <div class="phone"><div class="scr">
     <div class="bar"><div class="av">JGF</div><div><b>JustGoFix</b><small>Business account</small></div></div>
     <div class="msgs" id="msgs"></div>
@@ -154,7 +156,8 @@ button{font:inherit;cursor:pointer}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SLA=30, OPEN=8, CLOSE=20, ME='919800000001';
+const SLA=30, OPEN=8, CLOSE=20;
+let ME='919800000001', SESS={}, TX={};
 const AREAS=["Boring Road","Boring Canal Road","Kankarbagh","Rajendra Nagar","Patliputra","Bailey Road","Danapur","Ashiana Nagar","Anisabad","Saguna More","Gardanibagh","Frazer Road","Gandhi Maidan","Patna City","Rajeev Nagar","Kidwaipuri","Shastri Nagar","Kurji","Digha","Phulwari Sharif","Khagaul","Raja Bazar","Exhibition Road","Bankipur","Mithapur","Gola Road","Jakkanpur","Indrapuri","Lohanipur","Bahadurpur"];
 const P=(id,t,k)=>({id,t,k:k||[]});
 const CAT=[
@@ -178,30 +181,106 @@ const dayLbl=date=>new Date(date+'T12:00:00+05:30').toLocaleDateString('en-GB',{
 const clock=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'});
 const atIST=(date,h)=>new Date(`${date}T${String(h).padStart(2,'0')}:00:00+05:30`);
 const today=()=>ist().date;
-const dayWord=d=>d===today()?'Aaj':d===addDays(today(),1)?'Kal':'Is din';
+const dayWord=d=>d===today()?'Aaj':d===addDays(today(),1)?'Kal':d===addDays(today(),2)?'Parso':'Is din';
 const timeText=(tm,date,sl)=>tm==='now'?`Abhi, ${SLA} minute mein`:`${dayWord(date)} (${dayLbl(date)})${slotBy(sl)?', '+slotBy(sl).t:''}`;
 
-// understanding
-const norm=s=>String(s||'').toLowerCase().split(/\s+/).filter(Boolean).join(' ');
-const word=(t,k)=>k.length<=3?t.split(/[^a-z0-9./]+/).includes(k):t.includes(k);
-function detSvc(x){const t=norm(x);let b='',bs=0;for(const s of CAT){let sc=0;for(const k of s.k)if(word(t,k))sc+=2;if(sc>bs){b=s.id;bs=sc}}return b}
-function detPrb(sid,x){const s=svc(sid);if(!s)return'';const t=norm(x);let b='',bs=0;for(const p of s.p){let sc=0;for(const k of p.k)if(word(t,k))sc++;if(sc>bs){b=p.id;bs=sc}}return b}
+// understanding: Hinglish, Hindi script, English, typos
+const DEV={'एसी':'ac','ए.सी.':'ac','आरओ':'ro','आर.ओ.':'ro','पानी':'paani','नल':'nal','टपक':'tapak','टपकता':'tapak','दीमक':'deemak','कॉकरोच':'cockroach','कोकरोच':'cockroach','तिलचट्टा':'cockroach','खटमल':'khatmal','मच्छर':'machhar','चूहे':'chuhe','चूहा':'chuha','पंखा':'pankha','बिजली':'bijli','लाइट':'light','स्विच':'switch','वायरिंग':'wiring','सफाई':'safai','बाथरूम':'bathroom','किचन':'kitchen','सोफा':'sofa','टंकी':'tanki','मोटर':'motor','पाइप':'pipe','लीक':'leak','ठंडा':'thanda','ठंडी':'thandi','नहीं':'nahi','नही':'nahi','अभी':'abhi','जल्दी':'jaldi','तुरंत':'turant','कल':'kal','आज':'aaj','परसों':'parso','सुबह':'subah','शाम':'shaam','दोपहर':'dopahar','रात':'raat','हाँ':'haan','हां':'haan','ठीक':'theek','है':'hai','नमस्ते':'namaste','नमस्कार':'namaskar','प्रणाम':'pranam','धन्यवाद':'dhanyavaad','शुक्रिया':'shukriya','कितना':'kitna','कितने':'kitna','पैसे':'paise','चार्ज':'charge','कब':'kab','आएगा':'aayega','आयेगा':'aayega','मेरा':'mera','नाम':'naam','कैंसिल':'cancel','रद्द':'cancel','स्टेटस':'status','बुकिंग':'booking','टीम':'team','बात':'baat','करनी':'karni','करना':'karna','पटना':'patna','कंकड़बाग':'kankarbagh','बोरिंग':'boring','रोड':'road','राजेंद्र':'rajendra','नगर':'nagar','दानापुर':'danapur','पाटलिपुत्र':'patliputra','बेली':'bailey','सर्विस':'service','गैस':'gas','फिल्टर':'filter','गंदा':'ganda','खराब':'kharab','चल':'chal','रहा':'raha','रही':'rahi','नाली':'nali','जाम':'jam','गीजर':'geyser','इन्वर्टर':'inverter','प्लंबर':'plumber','इलेक्ट्रीशियन':'electrician','पेस्ट':'pest','कंट्रोल':'control','मकान':'makaan','गली':'gali','पास':'paas','बजे':'baje','मेनू':'menu','हेलो':'hello','हाय':'hi','भाई':'bhai','जी':'ji','का':'ka','की':'ki','के':'ke','में':'mein','से':'se','को':'ko','और':'aur','दो':'do','भेजो':'bhejo','चाहिए':'chahiye','कर':'kar','रहा':'raha','आ':'aa','गया':'gaya','गई':'gayi','हो':'ho'};
+const SPELL={pani:'paani',paní:'paani',thnda:'thanda',thandaa:'thanda',thndi:'thandi',nhi:'nahi',nai:'nahi',nahin:'nahi',nahii:'nahi',nh:'nahi',kl:'kal',abi:'abhi',abhie:'abhi',plz:'please',pls:'please',plzz:'please',tmrw:'tomorrow',tmrrw:'tomorrow',tomorow:'tomorrow',tommorow:'tomorrow',tommorrow:'tomorrow',aircon:'ac',airconditioner:'ac',cockroch:'cockroach',cocroach:'cockroach',cokroch:'cockroach',cockroaches:'cockroach',kokroch:'cockroach',plumbar:'plumber',plumer:'plumber',electrition:'electrician',electrican:'electrician',elecrician:'electrician',bijlee:'bijli',safaai:'safai',purifire:'purifier',haa:'haan',han:'haan',hn:'haan',ha:'haan',hanji:'haan',haanji:'haan',thik:'theek',thk:'theek',tik:'theek',thikhai:'theek',okk:'ok',okay:'ok',okey:'ok',sham:'shaam',subha:'subah',suba:'subah',dopehar:'dopahar',dophar:'dopahar',parson:'parso',parsoo:'parso',bje:'baje',bajey:'baje',bijali:'bijli',pankhaa:'pankha',deemag:'deemak',dimag:'deemak',dimak:'deemak',kharb:'kharab',khrab:'kharab',krna:'karna',krni:'karni',karo:'karo',kro:'karo',chahie:'chahiye',chaiye:'chahiye',chahiye:'chahiye',bhejiye:'bhejo',bhejdo:'bhejo',bhejna:'bhejo',jldi:'jaldi',jaldii:'jaldi',turnt:'turant',kitne:'kitna',kitni:'kitna',kitnaa:'kitna',paisa:'paise',rupay:'paise',rupaye:'paise',rupees:'paise',rs:'paise',acha:'achha',accha:'achha',thanku:'thanks',thankyou:'thanks',thnx:'thanks',thanx:'thanks',ty:'thanks',dhanywad:'dhanyavaad',dhanyawad:'dhanyavaad',shukriyaa:'shukriya',namastey:'namaste',namsate:'namaste',hii:'hi',hiii:'hi',hlo:'hello',helo:'hello',hy:'hi',hey:'hi',hlw:'hello'};
+const VOCAB=new Set(['tomorrow','cancel','status','booking','plumber','electrician','cockroach','termite','purifier','cleaning','kitchen','bathroom','morning','evening','afternoon','address','service','warranty','payment','technician','namaste','installation','leakage','cooling','servicing','mosquito','wiring','inverter','geyser','bedbug','filter','reschedule','complaint','refund','location','tonight']);
+for(const s of CAT){for(const k of s.k)if(!k.includes(' ')&&k.length>=5)VOCAB.add(k);for(const p of s.p)for(const k of p.k)if(!k.includes(' ')&&k.length>=5)VOCAB.add(k)}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const TYPO={};
+function fixTypo(w){if(w.length<5||VOCAB.has(w)||/\d/.test(w))return w;if(w in TYPO)return TYPO[w];
+  let best=w,bd=w.length>=8?2:1;for(const v of VOCAB){const x=lev(w,v);if(x<=bd&&(x<bd||best===w)){best=v;bd=x}}return TYPO[w]=best}
+function norm(s){let t=String(s||'').toLowerCase().replace(/[ऀ-ॿ.]+/g,w=>/[ऀ-ॿ]/.test(w)?' '+(DEV[w]??DEV[w.replace(/\.$/,'')]??w)+' ':w);
+  t=t.replace(/[^a-z0-9ऀ-ॿ.:\s]/g,' ').replace(/(^|\s)[.:]+|[.:]+(?=\s|$)/g,' ');
+  return t.split(/\s+/).filter(Boolean).map(x=>SPELL[x]??x).map(fixTypo).join(' ')}
+// whole-word for short keywords, word-prefix for longer ones, phrase match for multi-word
+function has(t,k){if(k.includes(' '))return(' '+t+' ').includes(' '+k);const w=t.split(' ');return k.length<=3?w.includes(k):w.some(x=>x.startsWith(k))}
+const word=has;
+function detSvcs(x){const t=norm(x),pos=[];
+  for(const s of CAT){let first=-1;for(const k of s.k){if(has(t,k)){const i=(' '+t).indexOf(' '+k.split(' ')[0]);if(first<0||i<first)first=i}}if(first>=0)pos.push([first,s.id])}
+  if(pos.length)return pos.sort((a,b)=>a[0]-b[0]).map(p=>p[1]);
+  const sc=CAT.map(s=>[s.p.reduce((n,p)=>n+p.k.filter(k=>has(t,k)).length,0),s.id]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
+  return sc.length&&(sc.length===1||sc[0][0]>sc[1][0])?[sc[0][1]]:[]}
+const detSvc=x=>detSvcs(x)[0]||'';
+function detPrb(sid,x){const s=svc(sid);if(!s)return'';const t=norm(x);let b='',bs=0;for(const p of s.p){let sc=0;for(const k of p.k)if(has(t,k))sc++;if(sc>bs){b=p.id;bs=sc}}return b}
 const detPin=x=>(String(x).match(/\b(8\d{5})\b/)||[])[1]||'';
-const detArea=x=>{const t=norm(x);return AREAS.find(a=>t.includes(a.toLowerCase()))||''};
-const detNow=x=>{const t=norm(x);return['abhi','urgent','jaldi','turant','asap','right now','immediately','emergency','now'].some(k=>word(t,k))};
-const detKal=x=>{const t=norm(x);return word(t,'kal')||t.includes('tomorrow')};
-const greet=t=>['hi','hii','hiii','hello','helo','hey','namaste','namaskar','menu','start','good morning','good evening','pranam','hlo','hy','main menu'].includes(t);
-const wantsHuman=t=>['agent','human','person','team se baat','baat karni','baat karna','call me','call karo','customer care','executive','insaan'].some(k=>t.includes(k))||t==='team'||t==='talk';
-const yes=t=>['yes','y','haan','ha','han','haa','ok','okay','confirm','theek','thik','theek hai','thik hai','done','ji','haan ji','ha ji'].includes(t);
-const thanks=t=>['thank','thanks','dhanyavad','dhanyavaad','shukriya','thx'].some(w=>t.startsWith(w))||t==='ok'||t==='okay';
+const detArea=x=>{const t=' '+norm(x)+' ';return AREAS.find(a=>t.includes(' '+a.toLowerCase()+' ')||t.includes(' '+a.toLowerCase().replace(' ','')+' '))||''};
+const detNow=x=>detTime(norm(x)).now===true;
+const detKal=x=>detTime(norm(x)).day===1;
+function detTime(t){const r={};
+  if(['abhi','turant','jaldi','urgent','asap','emergency','immediately'].some(k=>has(t,k))||has(t,'right now')||t.split(' ').includes('now'))r.now=true;
+  if(has(t,'parso')||t.includes('day after tomorrow'))r.day=2;else if(has(t,'kal')||has(t,'tomorrow'))r.day=1;else if(has(t,'aaj')||has(t,'today')||has(t,'tonight'))r.day=0;
+  let h=null;const m=t.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|baje|o clock)\b/);
+  if(m){h=+m[1];const ap=m[3];if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0;
+    if(ap!=='am'&&ap!=='pm'){if((has(t,'raat')||has(t,'night')||has(t,'shaam')||has(t,'evening'))&&h<12)h+=12;else if(!has(t,'subah')&&!has(t,'morning')&&h>=1&&h<=7)h+=12}}
+  else if(has(t,'subah')||has(t,'morning'))h=10;else if(has(t,'dopahar')||has(t,'afternoon')||has(t,'noon'))h=13;
+  else if(has(t,'shaam')||has(t,'evening'))h=16;else if(has(t,'raat')||has(t,'night')||has(t,'tonight'))h=19;
+  if(h!==null){r.hour=h;const s=SLOTS.find(s=>h>=s.s&&h<s.e)||(h===8?SLOTS[0]:null);r.slot=s?s.id:null;if(r.day===undefined)r.day=null;if(r.slot)r.now=false}
+  return r}
+const GREET=new Set(['hi','hello','namaste','namaskar','pranam','menu','start','good','morning','evening','afternoon','sir','madam','ji','bhai','please','main','hai','jgf','justgofix','there','ram','sat','sri','akal','salaam','salam','assalamualaikum','adaab']);
+const greetOnly=t=>{const w=t.split(' ').filter(Boolean);return w.length>0&&w.length<=4&&w.every(x=>GREET.has(x))&&['hi','hello','namaste','namaskar','pranam','menu','start','good','salaam','salam','assalamualaikum','adaab','ram'].some(g=>w.includes(g))};
+const greet=t=>greetOnly(t);
+const wantsHuman=t=>['agent','human','insaan','real person','customer care','executive','manager','owner','call me','call karo','call kar','phone karo','phone kar','team se baat','baat karni','baat karna','baat karao','kisi se baat','talk to'].some(k=>has(t,k))||t==='team'||t==='talk';
+const yes=t=>/^(yes|y|yeah|yep|haan|haan ji|ji|ji haan|ok|ok ji|ok done|confirm|confirm karo|confirm kar do|theek|theek hai|theek hai ji|done|sahi|sahi hai|bilkul|kar do|haan kar do|chalega|achha|achha theek hai|perfect|sure|book|book karo|book kar do|yes please)$/.test(t);
+const noWord=t=>/^(no|nahi|na|nope|mat karo|nahi chahiye|rehne do|cancel|nahi ji|no thanks)$/.test(t);
+const thanks=t=>/^(thanks|thank you|dhanyavaad|shukriya|thanks ji|ok thanks|thank|thanks bhai|bahut dhanyavaad)( .*)?$/.test(t)||t==='ok'||t==='achha';
 const serviceable=pin=>pin.startsWith('800')||['801503','801505','801105','801506'].includes(pin);
+const ADDRWORD=/\b(house|flat|h ?no|makaan|makan|ghar|gali|lane|road|near|paas|sector|block|plot|colony|apartment|apt|tower|floor|mohalla|nagar|chowk|more|path|enclave|niwas|bhawan|bhavan)\b/;
+function looksAddress(t,raw){if(raw.trim().length<15)return false;let x=' '+t+' ';for(const a of AREAS)x=x.replace(' '+a.toLowerCase()+' ',' ');x=x.replace(/\b8\d{5}\b/g,'');
+  const n=(x.match(new RegExp(ADDRWORD.source,'g'))||[]).length;return /\d/.test(x)&&n>=1||n>=2}
+const hourLabel=h=>h===0?'12 AM':h<12?h+' AM':h===12?'12 PM':(h-12)+' PM';
+
+// questions customers ask in the middle of anything (sample answers; JustGoFix sets its own policies)
+function intent(t,raw){
+  if(!t)return null;
+  if(/\b(chutiya|madarchod|bhenchod|bc|mc|fuck|fucking|bitch|harami|kamina|saala|sala)\b/.test(t))return{k:'abuse'};
+  if(/(nahi aaya|nahi aya|nahi pahuncha|not (come|came|arrived|reached)|abhi tak nahi|kab se wait|bahut late|late ho gaya|late hai|bekar|bakwas|ghatiya|worst|bad service|refund|complaint|shikayat|fraud|dhoka|paisa wapas|cheat|rude|badtameez|kaam theek nahi|theek se nahi)/.test(t))return{k:'complaint'};
+  if(/(kab (tak )?(aa|aay|aaeg|aaye|pahunch|reach)|kitni der|kitna time lag|kahan (hai|pahunch|tak)|where is|eta\b|how long|kab tak aayega|technician kahan)/.test(t))return{k:'eta'};
+  if(/(reschedule|time badal|time change|timing change|date badal|din badal|postpone|prepone|aage kar|baad mein (aana|aao|bhejo)|time shift|change (the )?time|dusre din)/.test(t))return{k:'resched'};
+  if(/(address (badal|change|galat|update)|location (badal|change|galat))/.test(t))return{k:'addr'};
+  const nm=t.match(/(?:mera naam|my name is|name is|naam hai|naam)\s+([a-z]{3,15})(?:\s+([a-z]{3,15}))?/);
+  if(nm&&!['hai','kya','nahi','batao','pata'].includes(nm[1]))return{k:'name',v:[nm[1],nm[2]&&!['hai','h','he','ji'].includes(nm[2])?nm[2]:''].filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)).join(' ')};
+  if(/\b(bot|robot|machine|ai)\b.*\b(ho|hai|are|is)\b|\bare you (a )?(human|real|bot)|insaan ho|real person ho|computer ho/.test(t))return{k:'bot'};
+  if(/(timing|timings|working hours|kab tak khul|kab khul|(kitna|kitne) baje (tak|se)|\bopen\b|khule|khula|band hota|holiday|chhutti|sunday|ravivar)/.test(t))return{k:'hours'};
+  if(/(kitna|price|rate|charge|cost|paise|fees|fee\b|kharcha|kitne ka|visit charge|budget|sasta|mehnga|quotation|quote)/.test(t))return{k:'price'};
+  if(/(payment|pay\b|upi|gpay|google pay|paytm|phonepe|phone pe|cash|card|online pay|bill)/.test(t))return{k:'pay'};
+  if(/(warranty|guarantee|gaurantee|garanti|dobara kharab|phir se kharab)/.test(t))return{k:'warranty'};
+  if(/(verified|trusted|safe|bharosa|bharose|background|trained|experience|anubhav|expert)/.test(t))return{k:'trust'};
+  if(/(amc|annual|saal bhar|yearly|contract|subscription|care plan|maintenance plan|package)/.test(t))return{k:'amc'};
+  if(/(kahan kahan|which area|kis area|area mein aate|area cover|service available|aate ho|aate hai|serve karte|kya aap .* (aate|aayenge|service))/.test(t))return{k:'cover'};
+  if(/(kya kya|kaun kaun|kaunsi service|which services|what services|what do you do|kya karte|list of service)/.test(t))return{k:'list'};
+  if(/(kaun ho|who are you|kya hai justgofix|about you|company ke bare|kahan se ho)/.test(t))return{k:'about'};
+  if(/(voice|audio|photo|pic|image|video) (bhej|send)/.test(t))return{k:'media'};
+  if(/^(help|madad|sahayata|kaise book|how to book|kaise kare|kya karu|samajh nahi aaya)$/.test(t))return{k:'help'};
+  return null}
+function answer(it,t){
+  switch(it.k){
+  case 'price':return 'Price problem par depend karta hai. Technician aakar problem dekhega aur kaam shuru karne se pehle price batayega. Aap tab mana bhi kar sakte hain.';
+  case 'pay':return 'Payment kaam ho jaane ke baad technician ko kar sakte hain, cash ya UPI se.';
+  case 'warranty':return 'Kaam ke baad koi dikkat aaye toh isi chat mein ticket number ke saath likhein. Team turant dekhegi.';
+  case 'hours':return `Technicians roz ${hourLabel(OPEN)} se ${hourLabel(CLOSE)} tak kaam karte hain. Booking aap kabhi bhi yahan kar sakte hain.`;
+  case 'trust':return 'Har technician JustGoFix ki team ka hai. Aane se pehle unka naam aur phone number yahin WhatsApp par milta hai.';
+  case 'amc':return 'Saal bhar ke plan (AMC) ki details hamari team aapko degi. "Team se baat" dabaiye.';
+  case 'cover':{const a=detArea(t),p=detPin(t);if(a)return `Haan, ${a} mein hamari service hai.`;if(p)return serviceable(p)?`Haan, ${p} mein hamari service hai.`:`${p} ke liye team confirm karegi.`;
+    return `Patna mein hum ${AREAS.slice(0,8).join(', ')} aur aas paas ke areas mein aate hain. Apna area ya pincode likhein, main bata dunga.`}
+  case 'list':return 'Hum yeh services dete hain: '+CAT.map(s=>s.t).join(', ')+'.';
+  case 'about':return 'JustGoFix Patna ki home services company hai: AC, RO, plumbing, electrical, cleaning aur pest control. Main unka WhatsApp assistant hoon.';
+  case 'bot':return 'Main JustGoFix ka WhatsApp assistant hoon. Booking main kar deta hoon. Kisi insaan se baat karni ho toh "team" likhein.';
+  case 'media':return 'Abhi main sirf likha hua message aur location samajhta hoon. Problem likh kar bata dijiye.';
+  case 'help':return 'Bas apni problem likh dijiye, jaise "AC thanda nahi kar raha, Kankarbagh, kal subah". Main baaki sab puchh lunga.';
+  case 'abuse':return 'Main aapki madad ke liye hoon. Kripya bataiye kya problem hai, main turant booking kar deta hoon.';}
+  return null}
 
 // data
 let S, bookings, msgs, nextNo, chats;
 function seed(){
   const now=Date.now(), min=m=>new Date(now+m*60000);
   const t=today(), tm=addDays(t,1);
-  S={state:'',d:{},editing:false,paused:false,rating:'',name:'Anjali'};
+  SESS={};TX={};
   msgs=[]; nextNo=1006;
   bookings=[
    {no:1001,name:'Priya Sharma',phone:'919811000101',svc:'plumbing',prb:'Blocked drain / sink',area:'Rajendra Nagar',addr:'Road 6, house 22, near Rajendra Nagar Terminal',urgent:true,due:min(-8),st:'assigned',tech:2,at:min(-38),ch:[]},
@@ -217,49 +296,85 @@ function seed(){
 }
 const tk=b=>'JGF-'+b.no;
 
-// conversation engine (same rules as the real bot)
+// conversation engine
 const svcRows=()=>CAT.map(s=>({id:'svc:'+s.id,title:s.t,desc:s.ds}));
 const R=(text,extra)=>Object.assign({text},extra||{});
-function welcome(lead){reset();S.state='choose_service';
-  const text=(lead||`Namaste ${S.name.split(' ')[0]}! JustGoFix mein aapka swagat hai.\nPatna mein AC, RO, plumbing, electrical, cleaning aur pest control, aapke ghar par.\n\n`)+'Neeche se service chunein, ya seedha likh dein jaise "AC thanda nahi kar raha, Kankarbagh".';
+const MORE={buttons:[{id:'cmd:menu',title:'Booking karein'},{id:'cmd:status',title:'Meri booking'},{id:'cmd:human',title:'Team se baat'}]};
+function welcome(lead){reset();S.queue=[];S.carry=null;S.resched=null;S.state='choose_service';
+  const text=(lead||`Namaste ${S.name.split(' ')[0]}! JustGoFix mein aapka swagat hai.\nPatna mein AC, RO, plumbing, electrical, cleaning aur pest control, aapke ghar par.\n\n`)+'Neeche se service chunein, ya seedha likh dein jaise "AC thanda nahi kar raha, Kankarbagh, kal subah".';
   return[R(text,{list:{button:'Service chunein',rows:[...svcRows(),{id:'cmd:status',title:'Booking status',desc:'Check an existing booking'},{id:'cmd:human',title:'Talk to our team',desc:'A person will reply'}]}})]}
 function reset(){S.state='';S.editing=false;S.d={}}
-function applyArea(d,a,p){if(!a&&!p)return;d.area=a;d.pin=p;d.check=!!p&&!serviceable(p)}
+function applyArea(d,a,p){if(!a&&!p)return;d.area=a||d.area||'';d.pin=p||'';d.check=!!p&&!serviceable(p)}
 function availToday(){const h=ist().h;return SLOTS.filter(s=>h<s.e-1)}
 const slotOK=(d,s)=>d.date===today()?ist().h<s.e-1:true;
+const within=()=>{if(typeof playing!=='undefined'&&playing)return true;const h=ist().h;return h>=OPEN&&h<CLOSE};
+// fill time from free words like "kal subah", "aaj 4 baje", "parso shaam", "abhi"
+function applyTime(d,tm){
+  if(tm.now&&within()&&!tm.slot){d.tm='now';d.date='';d.slot='';return}
+  if(tm.day===undefined&&!tm.slot)return;
+  let day=tm.day;
+  if(day===null||day===undefined){day=0;const s=slotBy(tm.slot);if(s&&ist().h>=s.e-1)day=1}
+  d.date=addDays(today(),day);d.tm=day===0?'today':'tomorrow';d.slot='';
+  if(tm.slot&&slotOK(d,slotBy(tm.slot)))d.slot=tm.slot}
+function fillExtras(d,raw,t){
+  if(!d.area&&!d.pin)applyArea(d,detArea(t),detPin(raw));
+  if(!d.tm){applyTime(d,detTime(t))}}
 function slotPrompt(d,lead){const rows=SLOTS.filter(s=>slotOK(d,s)).map(s=>({id:'slot:'+s.id,title:s.t}));
   return R((lead?lead+'\n\n':'')+`${dayWord(d.date)}, ${dayLbl(d.date)} ko kaunsa time theek rahega?`,{list:{button:'Time chunein',rows}})}
 function ask(d,st){S.d=d;S.state=st;
   if(st==='choose_problem'){const s=svc(d.svc);return[R(`${s.t}: kya problem hai? Neeche se chunein, ya apne shabdon mein likh dein.`,{list:{button:'Problem chunein',rows:s.p.map(p=>({id:'prb:'+p.id,title:p.t}))}})]}
-  if(st==='ask_area')return[R('Aap Patna mein kis area mein hain? Area ka naam ya pincode likhein, jaise "Boring Road" ya "800001".')];
+  if(st==='ask_area')return[R('Aap Patna mein kis area mein hain? Area ka naam ya pincode likhein, jaise "Boring Road" ya "800001". Ya location share kar dein.')];
   if(st==='ask_address')return[R('Pura address bhejein: makaan number, gali aur koi landmark.\nYa WhatsApp mein attach se apni location share karein.')];
-  if(st==='choose_timing')return[R('Technician kab aaye?',{buttons:[{id:'tim:now',title:`Abhi (${SLA} min)`},{id:'tim:today',title:'Aaj, time chunein'},{id:'tim:tomorrow',title:'Kal, time chunein'}]})];
-  if(st==='choose_slot')return[slotPrompt(d)];}
+  if(st==='choose_timing')return[R(S.resched?`${S.resched} ke liye naya time chunein.`:'Technician kab aaye?',{buttons:[{id:'tim:now',title:`Abhi (${SLA} min)`},{id:'tim:today',title:'Aaj, time chunein'},{id:'tim:tomorrow',title:'Kal, time chunein'}]})];
+  if(st==='choose_slot'){const rows=SLOTS.filter(s=>slotOK(d,s));if(!rows.length){const was=dayWord(d.date);d.date=addDays(d.date,1);d.tm='tomorrow';return[slotPrompt(d,`${was} ke saare time slot nikal gaye, isliye ${dayWord(d.date).toLowerCase()} ka time chunein.`)]}return[slotPrompt(d)]}
+  return[]}
+function reprompt(){const d=S.d||{};
+  switch(S.state){case 'confirm':return[summary(d)];case 'choose_edit':return[editMenu()];
+  case 'choose_problem':case 'ask_area':case 'ask_address':case 'choose_timing':case 'choose_slot':return ask(d,S.state);}
+  return[]}
 function advance(d){
+  if(S.resched)return reschedAdvance(d);
   if(!d.svc){S.d=d;S.state='choose_service';return[R('Kaunsi service chahiye?',{list:{button:'Service chunein',rows:svcRows()}})]}
   if(!d.prb)return ask(d,'choose_problem');
   if(!d.area&&!d.pin)return ask(d,'ask_area');
   if(!d.addr)return ask(d,'ask_address');
   if(!d.tm)return ask(d,'choose_timing');
+  if(d.tm==='now'&&!within()){d.tm='';return afterHours(d)}
   if(d.tm!=='now'&&!d.slot)return ask(d,'choose_slot');
   S.d=d;S.state='confirm';S.editing=false;return[summary(d)]}
+function afterHours(d){const h=ist().h,tom=h>=CLOSE;d.date=tom?addDays(today(),1):today();d.tm=tom?'tomorrow':'today';d.slot='';S.d=d;S.state='choose_slot';
+  return[slotPrompt(d,`Technicians ${hourLabel(OPEN)} se ${hourLabel(CLOSE)} tak kaam karte hain, isliye abhi turant visit nahi ho payegi. ${tom?'Kal':'Aaj'} ke liye time chunein.`)]}
+const areaTxt=d=>d.area&&d.pin?d.area+' ('+d.pin+')':d.pin||d.area;
 function summary(d){S.state='confirm';
-  return R(`Apni booking check karein:\n\nService: ${svcT(d.svc)}\nProblem: ${prbT(d.svc,d.prb)}\nArea: ${d.area&&d.pin?d.area+' ('+d.pin+')':d.pin||d.area}\nAddress: ${d.addr}\nTime: ${timeText(d.tm,d.date,d.slot)}\nNaam: ${S.name}`,
+  return R(`Apni booking check karein:\n\nService: ${svcT(d.svc)}\nProblem: ${prbT(d.svc,d.prb)}\nArea: ${areaTxt(d)}\nAddress: ${d.addr}\nTime: ${timeText(d.tm,d.date,d.slot)}\nNaam: ${S.name}`,
    {buttons:[{id:'cf:yes',title:'Confirm booking'},{id:'cf:edit',title:'Kuch badlein'},{id:'cf:no',title:'Cancel'}]})}
-function freeText(text){const t=norm(text);if(!t)return welcome();
-  if(thanks(t)){S.state='';return[R("Dhanyavaad. Kuch aur chahiye toh 'menu' likhein.")]}
-  const s=detSvc(text);if(!s)return welcome('Maaf kijiye, samajh nahi paya ki kaunsi service chahiye. ');
-  const d={svc:s};const p=detPrb(s,text);if(p)d.prb=p;
-  applyArea(d,detArea(text),detPin(text));
-  if(detNow(text))d.tm='now';else if(detKal(text)){d.tm='tomorrow';d.date=addDays(today(),1)}
-  reset();return advance(d)}
+const editMenu=()=>R('Kya badalna hai?',{list:{button:'Chunein',rows:['Service','Problem','Area','Address','Time'].map(x=>({id:'edit:'+x.toLowerCase(),title:x}))}});
+function freeText(text,t){
+  if(!t)return welcome();
+  if(thanks(t)){S.state='';return[R("Aapka swagat hai. Kuch aur chahiye toh bas likh dijiye.",MORE)]}
+  const svcs=detSvcs(t),it=intent(t,text);
+  if(!svcs.length){
+    if(it){const a=answer(it,t);if(a)return[R(a,MORE)]}
+    if(/\?|^(kya|kaise|kyun|kab|kaun|kahan|how|what|why|when|where|can|do you|is|are)\b/.test(text.trim().toLowerCase()))
+      return[R('Iska sahi jawab hamari team de payegi. Booking ke liye bas problem likh dijiye.',MORE)];
+    return welcome('Maaf kijiye, main samajh nahi paya ki kaunsi service chahiye. ')}
+  const d={svc:svcs[0]};const p=detPrb(d.svc,t);if(p)d.prb=p;
+  fillExtras(d,text,t);
+  if(d.prb&&!d.addr&&looksAddress(t,text)&&(d.area||d.pin))d.addr=text.trim().slice(0,300);
+  reset();S.queue=svcs.slice(1);
+  const out=advance(d);
+  if(svcs.length>1)out.unshift(R(`Pehle ${svcT(svcs[0])} ki booking karte hain, uske baad ${svcs.slice(1).map(svcT).join(' aur ')} ki.`));
+  return out}
 function create(d){const now=new Date();
-  const b={no:nextNo++,name:S.name,phone:ME,svc:d.svc,prb:prbT(d.svc,d.prb),area:d.area||'',pin:d.pin||'',check:!!d.check,addr:d.addr,loc:d.loc,urgent:d.tm==='now',date:d.date,slot:d.slot,st:'new',at:now,mine:true,ch:[]};
+  const b={no:nextNo++,name:S.name,phone:ME,svc:d.svc,prb:prbT(d.svc,d.prb),area:d.area||'',pin:d.pin||'',check:!!d.check,addr:d.addr,loc:d.loc,urgent:d.tm==='now',date:d.date,slot:d.slot,st:'new',at:now,demo:true,ch:[]};
   b.due=b.urgent?new Date(now.getTime()+SLA*60000):atIST(d.date,slotBy(d.slot).s);
-  bookings.unshift(b);reset();fresh=b.no;renderBoard();notifyBoard();
+  bookings.unshift(b);const carry={area:d.area,pin:d.pin,check:d.check,addr:d.addr,loc:d.loc,tm:d.tm,date:d.date,slot:d.slot};reset();fresh=b.no;renderBoard();notifyBoard();
   let t=`Booking confirm ho gayi.\nTicket: ${tk(b)}\n\n`+(b.urgent?`Hamara technician ${SLA} minute mein pahunchne ki koshish karega.\n`:`Technician aayega: ${timeText(d.tm,d.date,d.slot)}.\n`)+'Technician assign hote hi uska naam aur number yahin bhejenge.';
   if(b.check)t+='\n\nHamari team confirm karegi ki aapka area hamari service mein aata hai.';
-  return[R(t+'\n\nStatus ke liye "status" likhein. Cancel ke liye "cancel".')]}
+  const out=[R(t+'\n\nStatus ke liye "status" likhein. Cancel ke liye "cancel".')];
+  if(S.queue&&S.queue.length){const n=S.queue.shift();S.carry=carry;
+    out.push(R(`Ab ${svcT(n)} ki booking bhi kar dein? Wahi address aur wahi time rahega.`,{buttons:[{id:'next:'+n,title:'Haan, kar do'},{id:'cmd:nonext',title:'Abhi nahi'}]}))}
+  return out}
 const mine=()=>bookings.filter(b=>b.phone===ME);
 const openSt=s=>['new','assigned','on_the_way'].includes(s);
 const LBL={new:'Booking received',assigned:'Technician assigned',on_the_way:'Technician on the way',done:'Completed',cancelled:'Cancelled'};
@@ -269,92 +384,189 @@ function status(){const bs=mine().slice(0,3);
   if(!bs.length)return[R('Aapke number par koi booking nahi mili.',{buttons:[{id:'cmd:menu',title:'Nayi booking'}]})];
   let t='Aapki bookings:\n';for(const b of bs){t+=`\n${tk(b)}: ${svcT(b.svc)}\nStatus: ${LBL[b.st]}\n`;if(openSt(b.st))t+=`Time: ${bTime(b)}\n`;const x=techOf(b);if(x&&b.st!=='cancelled')t+=`Technician: ${x.n}, ${x.ph}\n`}
   return[R(t.trim(),{buttons:[{id:'cmd:menu',title:'Nayi booking'},{id:'cmd:cancel',title:'Booking cancel'},{id:'cmd:human',title:'Team se baat'}]})]}
+function eta(){const b=mine().find(x=>openSt(x.st));
+  if(!b)return[R('Aapki koi active booking nahi hai. Nayi booking ke liye problem likh dijiye.',MORE)];
+  const x=techOf(b),m=Math.round((b.due-new Date())/60000);
+  let t=`${tk(b)}: ${LBL[b.st]}.\n`;
+  if(x)t+=`Technician: ${x.n}, ${x.ph}\n`;else t+='Technician abhi assign ho raha hai. Assign hote hi naam aur number yahin aayega.\n';
+  if(b.urgent){t+=m>=0?`Lagbhag ${m} minute mein pahunchne ki koshish hai.`:`Maaf kijiye, ${-m} minute der ho gayi hai. Team ko abhi bata diya hai.`;if(m<0)b.late=true}
+  else t+=`Time: ${bTime(b)}`;
+  renderBoard();return[R(t,{buttons:[{id:'cmd:human',title:'Team se baat'},{id:'cmd:resched',title:'Time badlein'}]})]}
 function cancelMenu(){const bs=mine().filter(b=>openSt(b.st));
-  if(!bs.length){S.state='';return[R("Cancel karne ke liye koi active booking nahi hai. Nayi booking ke liye 'menu' likhein.")]}
+  if(!bs.length){S.state='';return[R("Cancel karne ke liye koi active booking nahi hai.",MORE)]}
+  if(bs.length===1)return[R(`${tk(bs[0])} (${svcT(bs[0].svc)}, ${bTime(bs[0])}) cancel kar dein?`,{buttons:[{id:'cancelbk:'+bs[0].no,title:'Haan, cancel karo'},{id:'cmd:keep',title:'Nahi, rehne do'}]})];
   S.state='choose_cancel';return[R('Kaunsi booking cancel karni hai?',{list:{button:'Booking chunein',rows:bs.map(b=>({id:'cancelbk:'+b.no,title:tk(b),desc:svcT(b.svc)+', '+bTime(b)}))}})]}
-function handoff(){S.paused=true;S.state='';getChat(ME,S.name).paused=true;renderBoard();notifyBoard();
-  return[R(`Theek hai, hamari team jaldi aapse yahin baat karegi. Seedha call ke liye: +91 92049 46507\n\nBot wapas chahiye toh 'menu' likhein.`)]}
+function handoff(lead){S.paused=true;S.state='';getChat(ME,S.name).paused=true;renderBoard();notifyBoard();
+  return[R(`${lead?lead+' ':''}Hamari team ${within()?'jaldi':hourLabel(OPEN)+' ke baad'} aapse yahin baat karegi. Seedha call ke liye: +91 92049 46507\n\nBot wapas chahiye toh 'menu' likhein.`)]}
+function complaint(){const b=mine()[0];if(b){b.complaint=true;renderBoard()}
+  return handoff(b?`Maaf kijiye. ${tk(b)} ke baare mein aapki shikayat team ko bhej di hai.`:'Maaf kijiye.')}
+function reschedStart(t){const bs=mine().filter(b=>openSt(b.st));
+  if(!bs.length)return[R('Badalne ke liye koi active booking nahi hai.',MORE)];
+  if(bs.length>1&&!S.resched){S.state='choose_resched';return[R('Kaunsi booking ka time badalna hai?',{list:{button:'Booking chunein',rows:bs.map(b=>({id:'resched:'+b.no,title:tk(b),desc:svcT(b.svc)+', '+bTime(b)}))}})]}
+  S.resched=S.resched||tk(bs[0]);reset();const d={};if(t)applyTime(d,detTime(t));return reschedAdvance(d)}
+function reschedAdvance(d){
+  if(!d.tm)return ask(d,'choose_timing');
+  if(d.tm==='now'&&!within()){d.tm='';return afterHours(d)}
+  if(d.tm!=='now'&&!d.slot)return ask(d,'choose_slot');
+  const b=mine().find(x=>tk(x)===S.resched);S.resched=null;reset();
+  if(!b)return[R('Booking nahi mili.',MORE)];
+  b.urgent=d.tm==='now';b.date=d.date;b.slot=d.slot;b.due=b.urgent?new Date(Date.now()+SLA*60000):atIST(d.date,slotBy(d.slot).s);b.moved=true;fresh=b.no;renderBoard();notifyBoard();
+  return[R(`${tk(b)} ka naya time: ${b.urgent?'Abhi, '+SLA+' minute mein':timeText('slot',b.date,b.slot)}. Team ko bata diya hai.`)]}
+function matchOpt(t,opts){if(!opts||!t)return null;
+  if(/^\d{1,2}$/.test(t)){const o=opts[+t-1];return o||null}
+  for(const o of opts){const n=norm(o.title);if(n===t||(t.length>=4&&n.startsWith(t))||(n.length>=6&&lev(n,t)<=2))return o}
+  return null}
 
 function route(text,id,loc){
-  const t=norm(text);
-  if(S.paused){if(greet(t)||id==='cmd:menu'){S.paused=false;getChat(ME).paused=false;renderBoard();return welcome()}return[]}
+  const raw=String(text||'');let t=norm(raw);
+  if(!t&&/👍|✅|👌|🆗/.test(raw))t='ok';
+  if(!t&&/🙏|❤|😊|🙂/.test(raw))t='thanks';
+  // a typed answer to the options on screen: "2", "Kankarbagh", "confirm booking"
+  if(!id&&t&&t.length<=40&&S.state!=='await_rating'&&S.state!=='choose_slot'){const o=matchOpt(t,S.opts);if(o)id=o.id}
+  if(S.paused){if(greet(t)||id==='cmd:menu'||t==='menu'||t==='bot'){S.paused=false;getChat(ME).paused=false;renderBoard();return welcome()}return[]}
   if(id==='cmd:menu'||greet(t))return welcome();
-  if(id==='cmd:human'||wantsHuman(t))return handoff();
-  if(id==='cmd:status'||t==='status'||t.startsWith('status ')){S.state='';return status()}
+  if(id==='cmd:human'||(!id&&wantsHuman(t)))return handoff('Theek hai.');
+  if(id==='cmd:status'||t==='status'||t==='meri booking'||t==='my booking'||t.startsWith('status '))return(S.state=S.state==='confirm'?S.state:'',status());
+  if(id==='cmd:keep'){S.state='';return[R('Theek hai, booking waise hi rahegi.')]}
+  if(id==='cmd:nonext'){S.queue=[];S.carry=null;return[R('Theek hai. Jab chahiye bas likh dijiye.')]}
+  if(id.startsWith('next:')){const n=id.slice(5);const c=S.carry||{};S.carry=null;reset();return advance({svc:n,area:c.area,pin:c.pin,check:c.check,addr:c.addr,loc:c.loc,tm:c.tm,date:c.date,slot:c.slot})}
+  if(id==='cmd:resched')return reschedStart('');
+  if(id.startsWith('resched:')){const b=mine().find(x=>'resched:'+x.no===id);if(!b)return[R('Booking nahi mili.')];S.resched=tk(b);reset();return ask({},'choose_timing')}
   if(id.startsWith('cancelbk:')){S.state='';const b=mine().find(x=>'cancelbk:'+x.no===id);
     if(!b)return[R('Yeh booking nahi mili.')];if(!openSt(b.st))return[R(`${tk(b)} pehle se ${LBL[b.st].toLowerCase()} hai.`)];
-    b.st='cancelled';renderBoard();return[R(`${tk(b)} cancel ho gayi. Jab chahein 'menu' likh kar nayi booking karein.`)]}
-  if(id==='cmd:cancel'||['cancel','cancel booking','booking cancel'].includes(t)){
-    if(S.state&&!['await_rating','choose_cancel'].includes(S.state)&&Object.keys(S.d).length){reset();return[R("Theek hai, yeh booking yahin rok di. Nayi booking ke liye 'menu' likhein.")]}
+    b.st='cancelled';renderBoard();return[R(`${tk(b)} cancel ho gayi. Jab chahein dobara book kar sakte hain.`)]}
+  if(id==='cmd:cancel'||(!id&&/^(cancel|cancel booking|booking cancel|cancel karo|cancel kar do|cancel karna hai|booking cancel karni hai|booking cancel karo|nahi chahiye ab)$/.test(t))){
+    if(S.state&&!['await_rating','choose_cancel','choose_service'].includes(S.state)&&(Object.keys(S.d||{}).length||S.resched)){reset();S.resched=null;return[R("Theek hai, yeh booking yahin rok di. Jab chahein dobara likh dijiye.")]}
     return cancelMenu()}
-  if(id.startsWith('svc:')){reset();return svc(id.slice(4))?advance({svc:id.slice(4)}):welcome()}
-  const d=Object.assign({},S.d);
+  if(id.startsWith('svc:')){const x=id.slice(4);if(!svc(x))return welcome();if(S.editing&&S.state==='choose_service'){return advance({...S.d,svc:x,prb:''})}reset();S.queue=[];return advance({svc:x})}
+  // things people ask at any point
+  const it=id?null:intent(t,raw);
+  if(it){
+    if(it.k==='complaint')return complaint();
+    if(it.k==='eta')return eta();
+    if(it.k==='resched'&&!['choose_timing','choose_slot'].includes(S.state))return reschedStart(t);
+    if(it.k==='addr'&&!S.state)return handoff('Address badalne ke liye.');
+    if(it.k==='name'){S.name=it.v;const rest=t.replace(/(mera naam|my name is|name is|naam hai|naam)\s+[a-z]+(\s+[a-z]+)?/,'').trim();
+      if(rest.length<4)return[R(`Dhanyavaad, ${it.v} ji.`),...(reprompt().length?reprompt():[])]}
+  }
+  const d=Object.assign({},S.d||{});
+  const faqFirst=()=>{const a=it&&answer(it,t);return a?[R(a),...reprompt()]:null};
   switch(S.state){
-  case 'await_rating':{let r=0;if(id.startsWith('rate:'))r=+id.slice(5);else if(/^[1-5]($|[ /])/.test(t))r=+t[0];
+  case 'await_rating':{let r=0;if(id.startsWith('rate:'))r=+id.slice(5);else if(/^[1-5]( |\/|$)/.test(t))r=+t[0];
+    else if(/(bahut badhiya|excellent|very good|best|zabardast|shandar)/.test(t))r=5;else if(/(achha|good|badhiya|nice)/.test(t))r=4;else if(/(theek|ok|average)/.test(t))r=3;else if(/(kharab|bad|poor|bekar)/.test(t))r=2;
     if(r>=1&&r<=5){const b=mine().find(x=>tk(x)===S.rating);S.state='';S.rating='';
       if(b){b.rating=r;if(r<=3)b.complaint=true}
       if(r<=3){S.paused=true;getChat(ME,S.name).paused=true;renderBoard();notifyBoard();return[R('Maaf kijiye ki service achhi nahi rahi. Hamari team aapse jaldi baat karegi aur theek karegi.')]}
       renderBoard();return[R("Shukriya! Aapki rating mil gayi. Agli baar bhi zaroorat ho toh bas 'hi' likhein.")]}
-    S.state='';S.rating='';return freeText(text)}
-  case '':case 'choose_service':case 'choose_cancel':return freeText(text);
+    S.state='';S.rating='';return freeText(raw,t)}
+  case 'choose_service':if(S.editing){const x=detSvc(t);if(x)return advance({...d,svc:x,prb:detPrb(x,t)})}return freeText(raw,t);
+  case '':case 'choose_cancel':case 'choose_resched':return freeText(raw,t);
   case 'choose_problem':{const s=svc(d.svc);if(!s)return welcome();
-    if(id.startsWith('prb:')&&prb(d.svc,id.slice(4)))d.prb=id.slice(4);
-    else if(t){d.prb=detPrb(s.id,t)||text.trim().slice(0,140);applyArea(d,detArea(t),detPin(t))}
+    if(id.startsWith('prb:')&&prb(d.svc,id.slice(4))){d.prb=id.slice(4)}
+    else if(t){const other=detSvcs(t);if(other.length&&other[0]!==d.svc&&!detPrb(d.svc,t)){reset();return freeText(raw,t)}
+      const p=detPrb(s.id,t);if(!p&&it&&answer(it,t))return faqFirst();
+      d.prb=p||(/(pata nahi|nahi pata|malum nahi|don t know|dont know|not sure|samajh nahi)/.test(t)?'Pata nahi, technician dekh lega':raw.trim().slice(0,140));fillExtras(d,raw,t);
+      if(!d.addr&&looksAddress(t,raw)&&(d.area||d.pin))d.addr=raw.trim().slice(0,300)}
     else return ask(d,'choose_problem');return advance(d)}
   case 'ask_area':
     if(loc){d.loc=loc;d.area=detArea(loc.addr)||'From location pin';d.check=!detArea(loc.addr);d.addr=loc.addr}
-    else if(t){const a=detArea(t),p=detPin(t);if(!a&&!p){if(t.length<3)return[R('Area ka naam ya 6 digit pincode likhein, jaise "Kankarbagh" ya "800020".')];d.area=text.trim().slice(0,60);d.check=true}else applyArea(d,a,p)}
+    else if(t){const a=detArea(t),p=detPin(raw);
+      if(!a&&!p){if(it&&answer(it,t))return faqFirst();
+        if(/(pata nahi|nahi pata|malum nahi|don t know)/.test(t))return[R('Koi baat nahi. Bas apni location share kar dijiye (attach mein Location), ya pas ka koi bada landmark likhein.')];
+        if(t.length<3)return[R('Area ka naam ya 6 digit pincode likhein, jaise "Kankarbagh" ya "800020".')];
+        d.area=raw.trim().slice(0,60);d.check=true;if(looksAddress(t,raw))d.addr=raw.trim().slice(0,300)}
+      else{applyArea(d,a,p);if(looksAddress(t,raw)&&t.split(' ').length>=4)d.addr=raw.trim().slice(0,300)}
+      if(!d.tm)applyTime(d,detTime(t))}
     else return ask(d,'ask_area');return advance(d);
   case 'ask_address':
-    if(loc){d.loc=loc;d.addr=loc.addr}else if(text.trim().length>=10)d.addr=text.trim().slice(0,300);
-    else return[R('Thoda pura address likhein: makaan number, gali aur koi landmark. Ya WhatsApp se location share karein.')];return advance(d);
+    if(loc){d.loc=loc;d.addr=loc.addr}
+    else if(raw.trim().length>=10||(/\d/.test(raw)&&raw.trim().length>=6)){if(it&&!looksAddress(t,raw)&&answer(it,t))return faqFirst();d.addr=raw.trim().slice(0,300);if(!d.area){const a=detArea(t);if(a)d.area=a}if(!d.tm)applyTime(d,detTime(t))}
+    else{if(it&&answer(it,t))return faqFirst();return[R('Thoda pura address likhein: makaan number, gali aur koi landmark. Ya WhatsApp se location share karein.')]}
+    return advance(d);
   case 'choose_timing':{let c=id.startsWith('tim:')?id.slice(4):'';
-    if(!id){if(detNow(t))c='now';else if(detKal(t))c='tomorrow';else if(word(t,'aaj')||t.includes('today'))c='today'}
-    if(c==='now'){d.tm='now';d.slot='';d.date=''}
+    if(!c&&t){const tm=detTime(t);
+      if(tm.slot||tm.day!==undefined||tm.now){
+        if(tm.hour!==undefined&&!tm.slot)return[R(`Technicians ${hourLabel(OPEN)} se ${hourLabel(CLOSE)} tak aate hain. Is beech ka koi time bataiye, ya neeche se chunein.`),...ask(d,'choose_timing')];
+        applyTime(d,tm);if(tm.now&&!within())return afterHours(d);if(d.tm)return advance(d)}
+      if(it&&answer(it,t))return faqFirst()}
+    if(c==='now'){if(!within())return afterHours(d);d.tm='now';d.slot='';d.date=''}
     else if(c==='today'){if(!availToday().length){d.tm='tomorrow';d.date=addDays(today(),1);d.slot='';S.d=d;S.state='choose_slot';return[slotPrompt(d,'Aaj ke saare time slot nikal gaye. Kal ke liye time chunein.')]}d.tm='today';d.date=today();d.slot=''}
     else if(c==='tomorrow'){d.tm='tomorrow';d.date=addDays(today(),1);d.slot=''}
-    else return ask(d,'choose_timing');return advance(d)}
+    else return[R('Samajh nahi paya. Jaise "abhi", "aaj shaam" ya "kal subah 10 baje" likhein, ya neeche se chunein.'),...ask(d,'choose_timing')];
+    return advance(d)}
   case 'choose_slot':{let s=id.startsWith('slot:')?slotBy(id.slice(5)):null;
-    if(!id)s=/subah|morning|\b9\b/.test(t)?slotBy('s09'):/dopahar|afternoon|\b12\b/.test(t)?slotBy('s12'):/shaam|sham|evening|\b3\b/.test(t)?slotBy('s15'):/raat|night|\b6\b/.test(t)?slotBy('s18'):null;
+    if(!id&&t){const tm=detTime(t);if(tm.day!==undefined&&tm.day!==null){const nd=addDays(today(),tm.day);if(nd!==d.date){d.date=nd;d.tm=tm.day===0?'today':'tomorrow'}}
+      s=tm.slot?slotBy(tm.slot):/^9$|^9 /.test(t)?slotBy('s09'):/^12/.test(t)?slotBy('s12'):/^3$|^3 /.test(t)?slotBy('s15'):/^6$|^6 /.test(t)?slotBy('s18'):null;
+      if(!s){const o=matchOpt(t,SLOTS.filter(x=>slotOK(d,x)).map(x=>({id:'slot:'+x.id,title:x.t})));if(o)s=slotBy(o.id.slice(5))}
+      if(!s&&it&&answer(it,t))return faqFirst();
+      if(!s&&tm.hour!==undefined)return[slotPrompt(d,`Technicians ${hourLabel(OPEN)} se ${hourLabel(CLOSE)} tak aate hain. Is beech ka time chunein.`)]}
     if(!s||!slotOK(d,s))return[slotPrompt(d,'Yeh time available nahi hai. Neeche diye time mein se chunein.')];d.slot=s.id;return advance(d)}
   case 'confirm':
-    if(id==='cf:yes'||yes(t))return create(d);
-    if(id==='cf:edit'||/change|badal|edit/.test(t)){S.state='choose_edit';return[R('Kya badalna hai?',{list:{button:'Chunein',rows:['Service','Problem','Area','Address','Time'].map(x=>({id:'edit:'+x.toLowerCase(),title:x}))}})]}
-    if(id==='cf:no'||t==='no'||t==='nahi'){reset();return[R("Theek hai, booking nahi ki gayi. Jab chahein 'menu' likh kar dobara shuru karein.")]}
-    return[summary(d)];
-  case 'choose_edit':{let f=id.startsWith('edit:')?id.slice(5):['service','problem','area','address','time'].find(x=>t.includes(x));S.editing=true;
-    if(f==='service'){S.d={};S.state='choose_service';return[R('Nayi service chunein.',{list:{button:'Service chunein',rows:svcRows()}})]}
-    if(f==='problem')d.prb='';else if(f==='area'){d.area='';d.pin='';d.check=false}else if(f==='address'){d.addr='';d.loc=null}else if(f==='time'){d.tm='';d.slot='';d.date=''}
-    else{S.editing=false;return[summary(d)]}return advance(d)}}
+    if(id==='cf:yes'||(!id&&yes(t)))return create(d);
+    if(id==='cf:no'||(!id&&noWord(t))){reset();return[R("Theek hai, booking nahi ki gayi. Jab chahein dobara likh dijiye.")]}
+    if(!id){const f=['service','problem','area','address','time'].find(x=>t.includes(x))||(/(pata|ghar)/.test(t)?'address':/(timing|samay|din|date|kal|aaj|baje)/.test(t)?'time':'');
+      const tm=detTime(t);if(tm.slot||tm.day!==undefined&&tm.day!==null){applyTime(d,tm);S.d=d;return advance(d)}
+      if(f&&/(galat|badal|change|wrong|edit|sahi nahi|update)/.test(t))return editField(d,f);
+      if(/(galat|badal|change|wrong|edit|sahi nahi)/.test(t)){S.state='choose_edit';return[editMenu()]}
+      if(it&&answer(it,t))return faqFirst()}
+    if(id==='cf:edit'){S.state='choose_edit';return[editMenu()]}
+    return[R('Booking pakki karne ke liye "Confirm booking" dabaiye, ya likhein kya badalna hai.'),summary(d)];
+  case 'choose_edit':{const f=id.startsWith('edit:')?id.slice(5):['service','problem','area','address','time'].find(x=>t.includes(x));
+    if(!f){if(it&&answer(it,t))return faqFirst();return[editMenu()]}return editField(d,f)}}
   return welcome()}
+function editField(d,f){S.editing=true;
+  if(f==='service'){S.d={...d,svc:'',prb:''};S.state='choose_service';return[R('Nayi service chunein.',{list:{button:'Service chunein',rows:svcRows()}})]}
+  if(f==='problem')d.prb='';else if(f==='area'){d.area='';d.pin='';d.check=false;d.addr='';d.loc=null}else if(f==='address'){d.addr='';d.loc=null}else if(f==='time'){d.tm='';d.slot='';d.date=''}
+  return advance(d)}
 
-// phone UI
-let busy=false,fresh=0;
-const stamp=d=>clock(d||new Date());
-function bubble(body,me,team){const e=document.createElement('div');e.className='b'+(me?' me':'')+(team?' team':'');e.textContent=body;
-  const tm=document.createElement('div');tm.className='tm';tm.textContent=stamp()+(team?' · team':'');e.append(tm);$('msgs').append(e);$('msgs').scrollTop=1e9}
-function showReply(r,team){bubble(r.text,false,team);
+// phone UI: one WhatsApp chat per demo customer
+const PEOPLE=[
+ {ph:'919800000001',n:'Anjali',loc:{lat:25.5941,lng:85.1561,addr:'Kankarbagh Main Road, Patna, Bihar 800020'}},
+ {ph:'919800000002',n:'Rohit Kumar',loc:{lat:25.6127,lng:85.1155,addr:'Boring Road, near Panchmukhi Mandir, Patna 800001'}},
+ {ph:'919800000003',n:'Sunita Devi',loc:{lat:25.6067,lng:85.0886,addr:'Patliputra Colony, Patna, Bihar 800013'}},
+ {ph:'919800000004',n:'Imran Khan',loc:{lat:25.6276,lng:85.0507,addr:'Danapur Cantt, Patna, Bihar 801503'}},
+ {ph:'919800000005',n:'Pooja Mishra',loc:{lat:25.6093,lng:85.1376,addr:'Rajendra Nagar, Road 4, Patna 800016'}}];
+let busy=false,fresh=0,queue=[];
+const person=ph=>PEOPLE.find(x=>x.ph===ph);
+const sessFor=ph=>SESS[ph]||(SESS[ph]={state:'',d:{},editing:false,paused:false,rating:'',name:person(ph)?.n||'Customer'});
+function switchTo(ph){ME=ph;S=sessFor(ph);$('who').value=ph;$('sheet').classList.remove('on');
+  if(!TX[ph])TX[ph]=[{t:'note',text:`You are ${S.name}, a customer. Write the way a customer would, in Hinglish, Hindi or English. For example: "AC thanda nahi kar raha, kal subah aao", "kitna lagega?", "technician kab aayega", "time badalna hai" or "मेरे घर में दीमक है".`}];
+  $('msgs').innerHTML='';for(const it of TX[ph])draw(it);$('msgs').scrollTop=1e9}
+function deliver(ph,it){it.at=it.at||new Date();(TX[ph]=TX[ph]||[]).push(it);if(ph===ME){draw(it);$('msgs').scrollTop=1e9}}
+function draw(it){
+  const e=document.createElement('div');
+  if(it.t==='note'){e.className='b';e.style.cssText='align-self:center;background:#fff8e1;font-size:13px';e.textContent=it.text;$('msgs').append(e);return}
+  const r=it.reply||{text:it.text};
+  e.className='b'+(it.t==='me'?' me':'')+(it.t==='team'?' team':'');e.textContent=r.text;
+  const tm=document.createElement('div');tm.className='tm';tm.textContent=clock(it.at)+(it.t==='team'?' · team':'');e.append(tm);$('msgs').append(e);
+  if(it.t==='me')return;
+  const ph=ME;
   if(r.buttons?.length){const a=document.createElement('div');a.className='acts';
-    for(const o of r.buttons){const b=document.createElement('button');b.textContent=o.title;b.dataset.id=o.id;b.onclick=()=>{off(a);send(o.title,o.id)};a.append(b)}$('msgs').append(a)}
-  else if(r.list?.rows?.length){const a=document.createElement('div');a.className='acts';const b=document.createElement('button');b.textContent='☰  '+r.list.button;b.className='lst';b.onclick=()=>openSheet(r.list,a);a.append(b);$('msgs').append(a)}
-  $('msgs').scrollTop=1e9}
+    for(const o of r.buttons){const b=document.createElement('button');b.textContent=o.title;b.dataset.id=o.id;b.disabled=!!it.used;b.onclick=()=>{it.used=true;off(a);send(o.title,o.id)};a.append(b)}$('msgs').append(a)}
+  else if(r.list?.rows?.length){const a=document.createElement('div');a.className='acts';const b=document.createElement('button');b.textContent='☰  '+r.list.button;b.className='lst';b.disabled=!!it.used;b.onclick=()=>openSheet(r.list,a,it);a.append(b);$('msgs').append(a)}}
 const off=a=>a.querySelectorAll('button').forEach(b=>b.disabled=true);
-function openSheet(l,a){const s=$('sheetIn');s.innerHTML='<h3>'+esc(l.button)+'</h3>';
+function openSheet(l,a,it){const s=$('sheetIn');s.innerHTML='<h3>'+esc(l.button)+'</h3>';
   for(const o of l.rows){const d=document.createElement('div');d.className='opt';d.dataset.id=o.id;d.innerHTML=esc(o.title)+(o.desc?'<small>'+esc(o.desc)+'</small>':'');
-    d.onclick=()=>{$('sheet').classList.remove('on');off(a);send(o.title,o.id)};s.append(d)}$('sheet').classList.add('on')}
+    d.onclick=()=>{$('sheet').classList.remove('on');it.used=true;off(a);send(o.title,o.id)};s.append(d)}$('sheet').classList.add('on')}
 $('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').classList.remove('on')};
-async function send(text,id='',loc=null){if(busy)return;busy=true;
-  bubble(loc?'📍 '+loc.addr:text,true);getChat(ME,S.name).lines.push({in:true,body:loc?'[location] '+loc.addr:text,at:new Date()});
-  const out=route(text||'',id,loc);
+async function send(text,id='',loc=null){
+  if(busy){queue.push([text,id,loc]);return}
+  busy=true;$('who').disabled=true;
+  const ph=ME,name=S.name;
+  deliver(ph,{t:'me',text:loc?'📍 '+loc.addr:text});getChat(ph,name).lines.push({in:true,body:loc?'[location] '+loc.addr:text,at:new Date()});
+  const out=route(text||'',id,loc);{const l=[...out].reverse().find(r=>r.buttons||r.list);if(out.length)S.opts=l?(l.buttons||l.list.rows):null}
   if(out.length){$('typing').textContent='typing…';await wait(650);$('typing').textContent=''}
-  for(const r of out){showReply(r);getChat(ME,S.name).lines.push({in:false,body:r.text,at:new Date()})}
-  busy=false;if(view==='chats')renderBoard()}
+  for(const r of out){deliver(ph,{t:'bot',reply:r});getChat(ph,name).lines.push({in:false,body:r.text,at:new Date()})}
+  busy=false;$('who').disabled=playing;if(view==='chats')renderBoard();
+  if(queue.length){const q=queue.shift();send(...q)}}
 $('cmp').onsubmit=e=>{e.preventDefault();const t=$('txt').value.trim();if(!t)return;$('txt').value='';send(t)};
-$('pin').onclick=()=>send('','',{lat:25.5941,lng:85.1561,addr:'Kankarbagh Main Road, Patna, Bihar 800020'});
+$('pin').onclick=()=>send('','',person(ME).loc);
+$('who').onchange=e=>switchTo(e.target.value);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function getChat(phone,name){let c=chats.find(x=>x.phone===phone);if(!c){c={phone,name:name||'Customer',paused:false,lines:[]};chats.unshift(c)}return c}
-function teamSend(b,text,extra){if(b.phone!==ME){b.ch.push(text);return}
-  const r=R(text,extra);showReply(r,true);getChat(ME,S.name).lines.push({in:false,body:text,at:new Date()})}
+function teamSend(b,text,extra){const r=R(text,extra);
+  if(!person(b.phone)){b.ch.push(text);return}
+  deliver(b.phone,{t:'team',reply:r});if(r.buttons||r.list)sessFor(b.phone).opts=r.buttons||r.list.rows;getChat(b.phone,b.name).lines.push({in:false,body:text,at:new Date()})}
 
 // board
 let view='bookings',toastT;
@@ -371,7 +583,7 @@ function renderBoard(){
   $('list').innerHTML=bookings.map(b=>{const x=techOf(b),fit=TECHS.filter(t=>t.sk.includes(b.svc)),other=TECHS.filter(t=>!t.sk.includes(b.svc));
     const opt=t=>`<option value="${t.id}" ${t.id===b.tech?'selected':''}>${esc(t.n)}</option>`;
     return`<article class="job ${b.no===fresh?'new':''}" id="job${b.no}">
-     <div><div class="tk">${tk(b)}</div><div>${esc(b.name)}</div><div class="sub">${b.mine?'You, just now on WhatsApp':'Booked '+clock(b.at)}</div></div>
+     <div><div class="tk">${tk(b)}</div><div>${esc(b.name)}</div><div class="sub">${b.demo?'Demo booking, '+clock(b.at):'Booked '+clock(b.at)}</div></div>
      <div><b>${esc(svcT(b.svc))}</b><div class="sub">${esc(b.prb)}</div>${b.rating?`<div aria-label="${b.rating} stars">${'★'.repeat(b.rating)}${'☆'.repeat(5-b.rating)}</div>`:''}${b.complaint?'<div class="flag">Unhappy customer: call back</div>':''}
        <div class="sub" style="margin-top:4px">${esc(b.area)}${b.pin?' ('+b.pin+')':''}: ${esc(b.addr)}</div>${b.check?'<div class="flag">Check we serve this area</div>':''}${b.loc?`<div class="sub"><a href="https://maps.google.com/?q=${b.loc.lat},${b.loc.lng}" target="_blank" rel="noopener">Open map</a></div>`:''}</div>
      <div>${b.urgent?'<span class="pill now">NOW</span>':''} <span class="pill p-${b.st}">${LBL[b.st]}</span><div class="sub" style="margin-top:4px">${b.urgent?SLA+' minute promise':esc(timeText('slot',b.date,b.slot))}</div>${dueHTML(b)}</div>
@@ -386,18 +598,18 @@ function renderChats(){
     <div class="thread">${c.lines.slice(-8).map(l=>`<div class="b ${l.in?'':'me'}">${esc(l.body)}<div class="tm">${clock(l.at)}</div></div>`).join('')}</div>
     <form class="reply" data-p="${c.phone}"><input placeholder="Reply as the JustGoFix team" aria-label="Reply to ${esc(c.name)}"><button class="btn">Send</button></form></div>`).join(''):'<div class="empty">No chats yet.</div>'}
 $('list').addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
-  if(a==='resume'){const c=chats.find(x=>x.phone===el.dataset.p);c.paused=false;if(c.phone===ME){S.paused=false;S.state=''}toast('Handed back to the bot.');return renderBoard()}
+  if(a==='resume'){const c=chats.find(x=>x.phone===el.dataset.p);c.paused=false;if(SESS[c.phone]){SESS[c.phone].paused=false;SESS[c.phone].state=''}toast('Handed back to the bot.');return renderBoard()}
   const b=bookings.find(x=>x.no===+el.dataset.n);if(!b)return;
   if(a==='assign'){const id=+document.querySelector(`[data-sel="${b.no}"]`).value;if(!id)return toast('Pick a technician first.');
     b.tech=id;if(b.st==='new')b.st='assigned';const x=techOf(b);
-    teamSend(b,`Technician assign ho gaya (${tk(b)}).\nNaam: ${x.n}\nPhone: ${x.ph}\nTime: ${bTime(b)}`);toast(`${tk(b)} assigned to ${x.n}. ${b.phone===ME?'Look at the phone: the customer has his name and number.':'Customer notified on WhatsApp.'}`)}
+    teamSend(b,`Technician assign ho gaya (${tk(b)}).\nNaam: ${x.n}\nPhone: ${x.ph}\nTime: ${bTime(b)}`);toast(`${tk(b)} assigned to ${x.n}. ${b.demo?`Look at ${b.name}'s phone: the technician's name and number are there.`:'Customer notified on WhatsApp.'}`)}
   if(a==='way'){b.st='on_the_way';teamSend(b,`${techOf(b).n} aapke ghar ke liye nikal gaye hain (${tk(b)}).`);toast(`${tk(b)}: on the way. Customer notified.`)}
-  if(a==='done'){b.st='done';if(b.phone===ME){S.state='await_rating';S.rating=tk(b)}
+  if(a==='done'){b.st='done';if(person(b.phone)){const ss=sessFor(b.phone);ss.state='await_rating';ss.rating=tk(b);ss.paused=false}
     teamSend(b,`Aapki service complete ho gayi (${tk(b)}). Kaisi rahi? 1 se 5 tak rating dein.`,{list:{button:'Rating dein',rows:[['5','Bahut badhiya'],['4','Achhi'],['3','Theek thaak'],['2','Kharab'],['1','Bahut kharab']].map(([n,l])=>({id:'rate:'+n,title:n+' '+l}))}});toast(`${tk(b)} done. The customer is asked for a rating.`)}
   if(a==='cancel'){b.st='cancelled';teamSend(b,`Aapki booking ${tk(b)} cancel kar di gayi hai. Koi sawal ho toh yahin likhein.`);toast(`${tk(b)} cancelled. Customer told.`)}
   renderBoard()});
 $('list').addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input'),v=i.value.trim();if(!v)return;const c=chats.find(x=>x.phone===f.dataset.p);
-  c.lines.push({in:false,body:v,at:new Date()});if(c.phone===ME)showReply(R(v),true);toast('Sent to '+c.name+' on WhatsApp.');renderBoard()});
+  c.lines.push({in:false,body:v,at:new Date()});if(person(c.phone))deliver(c.phone,{t:'team',reply:R(v)});toast('Sent to '+c.name+' on WhatsApp.');renderBoard()});
 $('vB').onclick=()=>{view='bookings';renderBoard()};$('vC').onclick=()=>{view='chats';renderBoard()};
 function notifyBoard(){if(innerWidth<=980&&!$('paneB').classList.contains('show'))$('tBoard').classList.add('hl')}
 function tab(w){$('paneP').classList.toggle('show',w==='p');$('paneB').classList.toggle('show',w==='b');$('tPhone').classList.toggle('on',w==='p');$('tBoard').classList.toggle('on',w==='b');if(w==='b')$('tBoard').classList.remove('hl')}
@@ -412,7 +624,7 @@ async function typeIn(t){$('txt').focus({preventScroll:true});for(const ch of t)
 async function tapLast(sel,title){await wait(700);const bs=[...document.querySelectorAll(sel)].filter(b=>!b.disabled&&b.textContent.includes(title));const b=bs[bs.length-1];if(!b||stopFlag)throw 0;b.classList.add('hl');await wait(650);b.classList.remove('hl');b.click();await wait(900)}
 async function step(fn){if(stopFlag)throw 0;await fn()}
 async function tour(){if(playing){stopFlag=true;return}
-  playing=true;stopFlag=false;$('playBtn').textContent='Stop the tour';restart();
+  playing=true;stopFlag=false;$('playBtn').textContent='Stop the tour';restart();$('who').disabled=true;
   try{
     if(narrow())tab('p');
     await step(async()=>{cap('1 of 6','A customer in Kankarbagh types one line, in Hinglish.');await wait(900);await typeIn('Namaste')});
@@ -428,13 +640,12 @@ async function tour(){if(playing){stopFlag=true;return}
       const o=[...document.querySelectorAll('.opt')].find(x=>x.dataset.id==='rate:5');o.classList.add('hl');await wait(800);o.click();await wait(1500)});
     cap('Done','That is the whole flow. Now try it yourself: type anything on the phone, or press Start over.');
   }catch(e){if(e)console.error('tour',e);cap('Stopped','Type on the phone to try it yourself, or play the tour again.')}
-  playing=false;stopFlag=false;$('playBtn').textContent='Play the 1 minute tour'}
-function restart(){seed();fresh=0;view='bookings';$('msgs').innerHTML='';$('sheet').classList.remove('on');busy=false;renderBoard();
-  const n=document.createElement('div');n.className='b';n.style.alignSelf='center';n.style.background='#fff8e1';n.style.fontSize='13px';
-  n.textContent='You are the customer. Say "hi", or describe the problem in one line, for example: "nal se paani tapak raha hai, Boring Road".';$('msgs').append(n)}
+  playing=false;stopFlag=false;$('who').disabled=false;$('playBtn').textContent='Play the 1 minute tour'}
+function restart(){seed();fresh=0;view='bookings';queue=[];busy=false;$('who').disabled=false;renderBoard();switchTo(PEOPLE[0].ph)}
 $('playBtn').onclick=tour;
 $('resetBtn').onclick=()=>{if(playing)stopFlag=true;restart();cap('Tip','Type on the phone yourself, in Hindi, English or Hinglish.')};
 restart();
+window.__jgf={say:(t,id,loc)=>{const o=route(t||'',id||'',loc||null);const l=[...o].reverse().find(r=>r.buttons||r.list);if(o.length)S.opts=l?(l.buttons||l.list.rows):null;return o},get S(){return S},get bookings(){return bookings},restart,switchTo,norm,detTime,intent};
 }
 </script>
 </body></html>
