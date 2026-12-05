@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Concept demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--hf:Inter;--bg:#fff;--ink:#141414;--mute:#5f5f66;--line:#e6e6ea;--soft:#f5f5f7;--accent:#333;--accent2:#999;--top:#111;--topink:#fff;--ok:#1d7a4c;--warn:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hf),Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.6vw,42px);font-weight:800}h2{font-size:19px;margin-bottom:10px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.top{background:var(--top);color:var(--topink);padding:12px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#brand{display:flex;gap:12px;align-items:center}
+.mark{width:42px;height:42px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 18px var(--hf),Inter;font-style:italic}
+#brand b{display:block;font:800 19px var(--hf),Inter}#brand small{opacity:.8;font-size:13px}
+#nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+#nav a{color:var(--topink);text-decoration:none;padding:10px 13px;border-radius:999px;font-weight:600;font-size:14.5px;min-height:44px;display:flex;align-items:center;gap:6px}
+#nav a[aria-current]{background:var(--topink);color:var(--top)}
+.cnt{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
+#banner{background:var(--soft);color:var(--mute);font-size:14px;padding:10px max(4vw,16px)}#banner b{color:var(--ink)}
+.view{display:none;padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}.view.on{display:block}
+.lead{color:var(--mute);margin:8px 0 14px;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px}
+.how{padding-left:20px;line-height:1.7}
+.fld{margin-top:10px}.fld label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+#iform{display:flex;flex-wrap:wrap;gap:0 12px}#iform .fld{flex:1 1 100%}#iform .fld.half{flex:1 1 40%}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;background:#fff;color:var(--ink)}
+.drop{display:flex!important;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:10px;min-height:64px;color:var(--mute);cursor:pointer;font-weight:500!important}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;min-height:46px;font-size:16px;cursor:pointer}
+.sm{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 11px;font-weight:700;font-size:13px;cursor:pointer;min-height:36px}
+.done{background:var(--soft);border-radius:12px;padding:14px;margin-top:12px;width:100%}.done p{margin:6px 0}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hdr{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.hdr input,.hdr select{width:auto;min-width:200px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap}tr.hl td{background:var(--soft)}
+.pill{border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:700;background:var(--soft);white-space:nowrap}.p-New{background:var(--accent);color:#fff}
+.empty{color:var(--mute);font-size:14px;padding:8px}
+.board{display:grid;gap:12px;min-width:860px}
+.col{background:var(--soft);border-radius:14px;padding:10px;min-height:200px}
+.col h3{font-size:15px;margin:4px 4px 10px;display:flex;justify-content:space-between}.col h3 i{font-style:normal;color:var(--mute)}
+.tk{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:9px 10px;margin-bottom:9px;font-size:14px}
+.tk.flag{border-left-color:var(--warn)}.tk .meta{color:var(--mute);font-size:13px;margin:3px 0 6px}.warn{color:var(--warn);font-size:13px;font-weight:600;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 20px}
+.kpi{border:2px solid var(--line);border-radius:14px;padding:14px}.kpi .v{font:800 clamp(22px,2.6vw,32px) var(--hf),Inter;white-space:nowrap}.kpi .l{color:var(--mute);font-size:14px}
+.kpi.hi{background:var(--top);border-color:var(--top);color:var(--topink)}.kpi.hi .l{color:var(--topink);opacity:.8}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.track{height:14px;border-radius:7px;background:var(--soft);display:flex;overflow:hidden}.track i{display:block;height:100%}
+.num{text-align:right;font-weight:700;white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.alerts{padding-left:18px;line-height:1.7;margin:0}
+.phone{max-width:380px;margin:0 auto;border:10px solid #1b1b1f;border-radius:34px;padding:16px;background:#fff;min-height:560px}
+.foot{background:var(--top);color:var(--topink);padding:22px max(4vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}.foot a{color:var(--topink);font-weight:700}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}#nav a{flex:none}#iform .fld.half{flex:1 1 100%}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;padding-left:8.5em;position:relative;text-align:left!important}.stack td::before{content:attr(data-l);position:absolute;left:0;width:8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 4.5em}}
+</style></head><body>
+<header class="top"><div id="brand"></div><nav id="nav" aria-label="Demo views"></nav></header>
+<div id="banner"></div>
+<main>
+<section class="view" id="v-intake"></section>
+<section class="view" id="v-inbox"></section>
+<section class="view" id="v-jobs"></section>
+<section class="view" id="v-dash"></section>
+<section class="view" id="v-extra"></section>
+<section class="view" id="v-about"></section>
+</main>
+<footer class="foot"><span>Concept demo by The Beyond Horizon. Not a live service.</span><span><a href="https://thebeyondhorizon.com">thebeyondhorizon.com</a> · WhatsApp +91 75973 92744</span></footer>
+<script>window.CFG={
+title:'G M Fabrics: Odoo rollout and mill floor concept',client:'G M Fabrics',name:'G M Fabrics',sub:'Export orders, mill production and Odoo, from Marol to Tarapur',mark:'GM',font:'Inter',
+colors:{accent:'#8c2f39',accent2:'#2b2d42',top:'#2b2d42',topink:'#ffffff',soft:'#f5f3f1',line:'#e2ddd8'},
+bannerTip:'Book an export order on the first tab, release it to the mill, follow each lot to shipment, then see the Odoo rollout tracker.',
+views:[{id:'intake',label:'Export order'},{id:'inbox',label:'Order desk'},{id:'jobs',label:'Mill board'},{id:'dash',label:'Management view'},{id:'extra',label:'Odoo rollout'},{id:'about',label:'How we build it'}],
+idPrefix:'EO-',idStart:9601,
+intake:{title:'Every export order traceable from yarn to container.',lead:'Sales books the order once in Odoo with the design, colourway, metres and ship date. The mill sees it as weaving and finishing lots, quality records the inspection, and the shipment is planned from the same record, so Marol and Tarapur work from one set of numbers.',
+ steps:['Sales books the order with design, colourway, metres and ship date','The mill plans weaving and finishing lots against loom capacity','Inspection and packing update the order, and the shipment is planned from it'],
+ fields:[{k:'cust',label:'Customer',value:'US furnishing distributor (example)'},
+ {k:'des',label:'Design',type:'select',options:['Jacquard upholstery, design 4471 (example)','Velvet, plain dyed (example)','Linen look drapery (example)','Outdoor performance fabric (example)']},
+ {k:'mtr',label:'Metres',type:'select',options:['3,000 m','8,500 m','15,000 m'],half:1},{k:'ship',label:'Ship by',type:'select',options:['6 weeks','10 weeks','14 weeks'],half:1},
+ {k:'col',label:'Colourways',type:'select',options:['1','4','8'],half:1},{k:'yarn',label:'Yarn',type:'select',options:['In stock','To be purchased'],half:1},
+ {k:'notes',label:'Notes',type:'textarea',value:'Customer wants strike-off approval before bulk. FR test certificate needed.'}],
+ submit:'Book order'},
+route(v){const buy=/purchased/.test(v.yarn);
+ return {plant:buy?'Yarn to buy':'Ready to plan',why:`${v.des}, ${v.mtr} in ${v.col} colourway(s) for ${v.cust}: ${buy?'yarn is not in stock, so a purchase request is raised and weaving is planned after the expected yarn date.':'yarn reserved from stock; weaving lots can be planned on the looms now.'} Strike-off approval is set as a gate before bulk.`}},
+confirmTitle:r=>`${r.id} booked in Odoo`,
+seedReqs:[
+ {cust:'US furnishing distributor (example)',des:'Jacquard upholstery, design 4471 (example)',mtr:'8,500 m',ship:'10 weeks',col:'4',yarn:'To be purchased',status:'New',route:{plant:'Yarn to buy'},ts:'30 min ago'},
+ {cust:'UK contract buyer (example)',des:'Velvet, plain dyed (example)',mtr:'3,000 m',ship:'6 weeks',col:'1',yarn:'In stock',status:'New',route:{plant:'Ready to plan'},ts:'2 h ago'},
+ {cust:'EU retailer (example)',des:'Linen look drapery (example)',mtr:'15,000 m',ship:'14 weeks',col:'8',yarn:'In stock',status:'Planned',route:{plant:'Ready to plan'},ts:'yesterday'}],
+inboxTitle:'Order desk',inboxLead:'Every export order with yarn, strike-off and ship date status, so nothing goes to the looms before it is ready.',
+inboxCols:[{k:'id',label:'Order'},{label:'Design',fmt:r=>r.des.replace(' (example)','')},{k:'mtr',label:'Metres'},{k:'ship',label:'Ship by'},{label:'Status',fmt:r=>r.route.plant}],
+actLabel:'Release to mill',
+act(r){const buy=r.route.plant==='Yarn to buy';
+ return {status:'Planned',title:`${r.id} released to Tarapur`,lines:[['Looms',buy?'Planned after the yarn arrival date':'Lots planned on available looms this week'],['Strike-off','Sample sent for customer approval before bulk'],['Quality','Inspection points and FR test linked to the order'],['Shipment','Container plan updated with the expected ready date']],
+ job:{title:`${r.id}: ${r.des.split(',')[0].replace(' (example)','')}`,meta:r.mtr,stage:buy?0:1,flag:buy?'Waiting for yarn':''}}},
+stages:['Yarn','Weaving','Finishing','Inspection','Packed','Shipped'],
+seedJobs:[
+ {title:'EO-9588: Jacquard upholstery',meta:'8,500 m',stage:1},
+ {title:'EO-9581: Velvet, plain dyed',meta:'3,000 m',stage:2,flag:'Shade variation, re-dye 400 m'},
+ {title:'EO-9575: Outdoor performance',meta:'6,000 m',stage:3},
+ {title:'EO-9569: Linen look drapery',meta:'12,000 m',stage:4},
+ {title:'EO-9560: Jacquard upholstery',meta:'9,200 m',stage:5}],
+jobsTitle:'Mill board',jobsLead:'Every order as lots through weaving, finishing and inspection at Tarapur, visible to sales in Marol without a phone call.',
+dash(S){return {kpis:[['186,000 m','On order (example)'],['91%','Shipped on the promised week'],['2.4%','Second quality'],['3','Orders waiting for yarn']],
+ bars:[['Weaving',84,0,'84% loom use'],['Finishing',78,0,'78%'],['Inspection',92,0,'92% first pass'],['Packing',88,0,'88% on plan']],
+ alerts:['EO-9581 shade variation: 400 m sent back for re-dye.','Yarn for EO-9588 expected in 9 days; ship date at risk by 4 days.','3 strike-offs waiting for customer approval for more than a week.']}},
+dashTitle:'One management view, from Odoo',dashLead:'Order book, on time shipment and quality by stage, built from the same Odoo records the teams use.',
+barsTitle:'Mill stages this week',barsLegend:['Against plan'],
+extra:{html:`<div class="two"><div><h1>Odoo rollout, department by department</h1><p class="lead">Each department goes live on Odoo with its workflows mapped, users trained and its old spreadsheets retired, one at a time, with the shop floor screens built for the mill people who will use them.</p></div><div class="phone"><b style="font-size:13px;color:#8c2f39">GMF · ODOO ROLLOUT</b><h2 style="margin-top:8px">Departments, example</h2><div id="ro"></div><button class="btn" id="go" style="width:100%;margin-top:10px">Go live with the next one</button><div id="ror"></div></div></div>`,
+ init(S,u){const t=[['Sales and export orders','Live'],['Purchase and yarn','Live'],['Production and lots','In setup'],['Quality and inspection','Next'],['Logistics and shipping','Planned']];
+  const draw=()=>u.$('#ro').innerHTML=t.map(m=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2ddd8"><span>${m[0]}</span><b style="color:${m[1]==='Live'?'#198754':m[1]==='In setup'?'#8c2f39':'#2b2d42'}">${m[1]}</b></div>`).join('');draw();
+  u.$('#go').addEventListener('click',()=>{const a=t.find(m=>m[1]==='In setup');if(a)a[1]='Live';const b=t.find(m=>m[1]==='Next');if(b)b[1]='In setup';const c=t.find(m=>m[1]==='Planned');if(c)c[1]='Next';draw();u.$('#ror').innerHTML='<div class="done">Production and lots live on Odoo. Supervisors trained on the tablet screens and the old lot register retired.</div>'})}},
+aboutTitle:'A build team for the Odoo rollout and the mill floor',
+aboutParas:['G M Fabrics is hiring an Odoo Implementation Executive to drive the end to end Odoo rollout across sales, purchase, inventory, production, finance, HR and logistics, coordinating with implementation partners and developers.','The Beyond Horizon would work as a development team for that rollout, on a monthly basis: custom modules and integrations through Odoo\'s API, simple tablet screens for the mill floor at Tarapur, and reports for management. Your implementation executive keeps the plan; your partner keeps the core.','Our CTO is an IIT Roorkee graduate who still writes the code himself. We built a nine stage factory management system that runs every day at Bang Diamond Tools, from order to dispatch, used on tablets by operators, supervisors and the owner.'],
+plan:[['Weeks 1 to 2:','A paid pilot: one piece of the rollout, for example lot tracking on the mill floor connected to Odoo.'],['After that:','A monthly retainer through the rollout, department by department.'],['Always:','Your Odoo, your data, your partner relationship.']]
+};
+</script>
+<script>// Shared demo engine: renders a branded, working ops demo from window.CFG
+(function(){
+const C=window.CFG;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={reqs:C.seedReqs.map((r,i)=>({...r,id:C.idPrefix+(C.idStart+i)})),jobs:C.seedJobs.map(j=>({...j})),seq:C.idStart+C.seedReqs.length,log:[]};
+document.title=C.title;
+const r=document.documentElement.style;Object.entries(C.colors).forEach(([k,v])=>r.setProperty('--'+k,v));
+if(C.font){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+C.font.replace(/ /g,'+')+':ital,wght@0,400;0,600;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap';document.head.appendChild(l);r.setProperty('--hf','"'+C.font+'"')}
+// header
+$('#brand').innerHTML=`<span class="mark">${esc(C.mark)}</span><span><b>${esc(C.name)}</b><small>${esc(C.sub)}</small></span>`;
+$('#nav').innerHTML=C.views.map(v=>`<a href="#${v.id}" data-v="${v.id}">${esc(v.label)}${v.id==='inbox'?' <i class="cnt" id="ic"></i>':''}</a>`).join('');
+$('#banner').innerHTML=`<b>Working concept prepared for ${esc(C.client)} by The Beyond Horizon.</b> ${esc(C.bannerTip)} All names and numbers are examples; nothing is sent.`;
+// intake
+const F=C.intake;
+$('#v-intake').innerHTML=`<div class="two"><div><h1>${esc(F.title)}</h1><p class="lead">${esc(F.lead)}</p><ol class="how">${F.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+<form class="card" id="iform">${F.fields.map(f=>fieldHTML(f)).join('')}<button class="btn" style="width:100%;margin-top:14px">${esc(F.submit)}</button><div id="iconf"></div></form></div>`;
+function fieldHTML(f){const id='f_'+f.k;let inp;
+ if(f.type==='select')inp=`<select id="${id}">${f.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+ else if(f.type==='textarea')inp=`<textarea id="${id}" rows="2" placeholder="${esc(f.ph||'')}">${esc(f.value||'')}</textarea>`;
+ else if(f.type==='file')inp=`<label class="drop" for="${id}">${esc(f.ph||'Drop a file')}</label><input type="file" id="${id}" hidden>`;
+ else inp=`<input id="${id}" type="${f.type||'text'}" placeholder="${esc(f.ph||'')}" value="${esc(f.value||'')}">`;
+ return `<div class="fld ${f.half?'half':''}"><label for="${id}">${esc(f.label)}</label>${inp}</div>`}
+$('#iform').addEventListener('change',e=>{if(e.target.type==='file'){const n=e.target.files[0]?.name;if(n)e.target.previousElementSibling.textContent='Attached: '+n}});
+$('#iform').addEventListener('submit',e=>{e.preventDefault();const v={};F.fields.forEach(f=>{const el=$('#f_'+f.k);v[f.k]=f.type==='file'?(el.files[0]?.name||''):el.value.trim()});
+ const route=C.route(v);const req={...v,id:C.idPrefix+(S.seq++),status:'New',route,ts:'just now',mine:1};S.reqs.unshift(req);
+ $('#iconf').innerHTML=`<div class="done"><b>${esc(C.confirmTitle(req))}</b><p>${esc(route.why)}</p><a href="#inbox">Open it in the team view</a></div>`;renderInbox()});
+// inbox
+function renderInbox(){const q=($('#q')?.value||'').toLowerCase();const list=S.reqs.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+ $('#ic').textContent=S.reqs.filter(r=>r.status==='New').length;
+ $('#rows').innerHTML=list.map(r=>`<tr class="${r.mine?'hl':''}">${C.inboxCols.map(c=>`<td data-l="${esc(c.label)}" class="${c.r?'r':''}">${c.fmt?c.fmt(r):esc(r[c.k])}</td>`).join('')}<td><span class="pill p-${r.status.replace(/\W/g,'')}">${esc(r.status)}</span></td><td class="r">${r.status==='New'?`<button class="sm" data-act="${r.id}">${esc(C.actLabel)}</button>`:''}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">No matches.</td></tr>'}
+$('#v-inbox').innerHTML=`<div class="hdr"><h1>${esc(C.inboxTitle)}</h1><input id="q" placeholder="Search" aria-label="Search"></div><p class="lead">${esc(C.inboxLead)}</p>
+<div class="card scroll"><table class="stack"><thead><tr>${C.inboxCols.map(c=>`<th class="${c.r?'r':''}">${esc(c.label)}</th>`).join('')}<th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="panel"></div>`;
+$('#q').addEventListener('input',renderInbox);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=S.reqs.find(x=>x.id===b.dataset.act);
+ const out=C.act(r);r.status=out.status;if(out.job){S.jobs.unshift(out.job)}
+ $('#panel').innerHTML=`<div class="card done" style="margin-top:14px"><b>${esc(out.title)}</b>${out.lines.map(l=>`<div class="kv"><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join('')}${out.note?`<p>${esc(out.note)}</p>`:''}<a href="#jobs">See it on the board</a></div>`;renderInbox();renderJobs()});
+// jobs board
+function renderJobs(){const st=C.stages;const f=$('#jf')?.value||'All';
+ $('#board').style.gridTemplateColumns=`repeat(${st.length},minmax(170px,1fr))`;
+ $('#board').innerHTML=st.map((s,i)=>{const js=S.jobs.filter(j=>j.stage===i&&(f==='All'||j.group===f));return `<div class="col"><h3>${esc(s)} <i>${js.length}</i></h3>${js.map(j=>`<div class="tk ${j.flag?'flag':''}"><b>${esc(j.title)}</b><div class="meta">${esc(j.meta)}</div>${j.flag?`<div class="warn">${esc(j.flag)}</div>`:''}${i<st.length-1?`<button class="sm" data-mv="${esc(j.title)}">Move to ${esc(st[i+1])}</button>`:''}</div>`).join('')||'<div class="empty">Empty</div>'}</div>`}).join('')}
+$('#v-jobs').innerHTML=`<div class="hdr"><h1>${esc(C.jobsTitle)}</h1>${C.groups?`<select id="jf" aria-label="Filter">${['All',...C.groups].map(g=>`<option>${esc(g)}</option>`).join('')}</select>`:''}</div><p class="lead">${esc(C.jobsLead)}</p><div class="scroll"><div class="board" id="board"></div></div>`;
+$('#jf')?.addEventListener('change',renderJobs);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const j=S.jobs.find(x=>x.title===b.dataset.mv);if(j){j.stage++;if(j.stage>=C.stages.length-1)j.flag='';renderJobs();renderDash()}});
+// dashboard
+function renderDash(){const d=C.dash(S);
+ $('#kpis').innerHTML=d.kpis.map((k,i)=>`<div class="kpi ${i===0?'hi':''}"><div class="v">${esc(k[0])}</div><div class="l">${esc(k[1])}</div></div>`).join('');
+ const mx=Math.max(...d.bars.map(b=>b[1]+(b[2]||0)),1);
+ $('#bars').innerHTML=d.bars.map(b=>`<div class="bar"><span>${esc(b[0])}</span><span class="track"><i style="width:${b[1]/mx*100}%;background:var(--accent)"></i>${b[2]?`<i style="width:${b[2]/mx*100}%;background:var(--accent2)"></i>`:''}</span><span class="num">${esc(b[3]||b[1])}</span></div>`).join('');
+ $('#alerts').innerHTML=d.alerts.map(a=>`<li>${esc(a)}</li>`).join('')}
+$('#v-dash').innerHTML=`<h1>${esc(C.dashTitle)}</h1><p class="lead">${esc(C.dashLead)}</p><div class="kpis" id="kpis"></div><div class="two"><div class="card"><h2>${esc(C.barsTitle)}</h2><div class="legend">${C.barsLegend.map((l,i)=>`<span><i class="sw" style="background:var(--${i?'accent2':'accent'})"></i>${esc(l)}</span>`).join('')}</div><div id="bars"></div></div><div class="card"><h2>Needs attention today</h2><ul class="alerts" id="alerts"></ul></div></div>`;
+// extra view (phone or portal)
+if(C.extra){$('#v-extra').innerHTML=C.extra.html;C.extra.init&&C.extra.init(S,{esc,$,$$,renderJobs,renderDash,renderInbox})}
+// about
+$('#v-about').innerHTML=`<div class="two"><div><h1>${esc(C.aboutTitle)}</h1>${C.aboutParas.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}</div><div class="card"><h2>How we would build it with ${esc(C.client)}</h2><ol class="how">${C.plan.map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])}</li>`).join('')}</ol><p class="lead" style="margin-top:12px">The Beyond Horizon, a software studio. Our CTO is an IIT Roorkee graduate who leads every build and writes code. Our nine stage factory management system runs every day at Bang Diamond Tools in India.</p><p><a href="https://thebeyondhorizon.com">thebeyondhorizon.com</a> · WhatsApp +91 75973 92744</p></div></div>`;
+function show(){const v=(location.hash||'#'+C.views[0].id).slice(1);const ok=C.views.some(x=>x.id===v)?v:C.views[0].id;$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));$$('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===ok));window.scrollTo(0,0)}
+renderInbox();renderJobs();renderDash();addEventListener('hashchange',show);show();
+})();
+</script>
+</body></html>
