@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Concept demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+:root{--hf:Inter;--bg:#fff;--ink:#141414;--mute:#5f5f66;--line:#e6e6ea;--soft:#f5f5f7;--accent:#333;--accent2:#999;--top:#111;--topink:#fff;--ok:#1d7a4c;--warn:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hf),Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,3.6vw,42px);font-weight:800}h2{font-size:19px;margin-bottom:10px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.top{background:var(--top);color:var(--topink);padding:12px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#brand{display:flex;gap:12px;align-items:center}
+.mark{width:42px;height:42px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 18px var(--hf),Inter;font-style:italic}
+#brand b{display:block;font:800 19px var(--hf),Inter}#brand small{opacity:.8;font-size:13px}
+#nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+#nav a{color:var(--topink);text-decoration:none;padding:10px 13px;border-radius:999px;font-weight:600;font-size:14.5px;min-height:44px;display:flex;align-items:center;gap:6px}
+#nav a[aria-current]{background:var(--topink);color:var(--top)}
+.cnt{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
+#banner{background:var(--soft);color:var(--mute);font-size:14px;padding:10px max(4vw,16px)}#banner b{color:var(--ink)}
+.view{display:none;padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}.view.on{display:block}
+.lead{color:var(--mute);margin:8px 0 14px;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px}
+.how{padding-left:20px;line-height:1.7}
+.fld{margin-top:10px}.fld label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+#iform{display:flex;flex-wrap:wrap;gap:0 12px}#iform .fld{flex:1 1 100%}#iform .fld.half{flex:1 1 40%}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;background:#fff;color:var(--ink)}
+.drop{display:flex!important;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:10px;min-height:64px;color:var(--mute);cursor:pointer;font-weight:500!important}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;min-height:46px;font-size:16px;cursor:pointer}
+.sm{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 11px;font-weight:700;font-size:13px;cursor:pointer;min-height:36px}
+.done{background:var(--soft);border-radius:12px;padding:14px;margin-top:12px;width:100%}.done p{margin:6px 0}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hdr{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.hdr input,.hdr select{width:auto;min-width:200px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap}tr.hl td{background:var(--soft)}
+.pill{border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:700;background:var(--soft);white-space:nowrap}.p-New{background:var(--accent);color:#fff}
+.empty{color:var(--mute);font-size:14px;padding:8px}
+.board{display:grid;gap:12px;min-width:860px}
+.col{background:var(--soft);border-radius:14px;padding:10px;min-height:200px}
+.col h3{font-size:15px;margin:4px 4px 10px;display:flex;justify-content:space-between}.col h3 i{font-style:normal;color:var(--mute)}
+.tk{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:9px 10px;margin-bottom:9px;font-size:14px}
+.tk.flag{border-left-color:var(--warn)}.tk .meta{color:var(--mute);font-size:13px;margin:3px 0 6px}.warn{color:var(--warn);font-size:13px;font-weight:600;margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 20px}
+.kpi{border:2px solid var(--line);border-radius:14px;padding:14px}.kpi .v{font:800 clamp(22px,2.6vw,32px) var(--hf),Inter;white-space:nowrap}.kpi .l{color:var(--mute);font-size:14px}
+.kpi.hi{background:var(--top);border-color:var(--top);color:var(--topink)}.kpi.hi .l{color:var(--topink);opacity:.8}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.track{height:14px;border-radius:7px;background:var(--soft);display:flex;overflow:hidden}.track i{display:block;height:100%}
+.num{text-align:right;font-weight:700;white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.alerts{padding-left:18px;line-height:1.7;margin:0}
+.phone{max-width:380px;margin:0 auto;border:10px solid #1b1b1f;border-radius:34px;padding:16px;background:#fff;min-height:560px}
+.foot{background:var(--top);color:var(--topink);padding:22px max(4vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}.foot a{color:var(--topink);font-weight:700}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto}#nav a{flex:none}#iform .fld.half{flex:1 1 100%}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;padding-left:8.5em;position:relative;text-align:left!important}.stack td::before{content:attr(data-l);position:absolute;left:0;width:8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 4.5em}}
+</style></head><body>
+<header class="top"><div id="brand"></div><nav id="nav" aria-label="Demo views"></nav></header>
+<div id="banner"></div>
+<main>
+<section class="view" id="v-intake"></section>
+<section class="view" id="v-inbox"></section>
+<section class="view" id="v-jobs"></section>
+<section class="view" id="v-dash"></section>
+<section class="view" id="v-extra"></section>
+<section class="view" id="v-about"></section>
+</main>
+<footer class="foot"><span>Concept demo by The Beyond Horizon. Not a live service.</span><span><a href="https://thebeyondhorizon.com">thebeyondhorizon.com</a> · WhatsApp +91 75973 92744</span></footer>
+<script>window.CFG={
+title:'Habitat: AI and automation rollout concept',client:'Habitat',name:'Habitat',sub:'AI workflows from one person to the whole business',mark:'H',font:'Inria Serif',
+colors:{accent:'#0274be',accent2:'#071d49',top:'#071d49',topink:'#ffffff',soft:'#f2f4f7',line:'#d1d3d4'},
+bannerTip:'Log a repeated task as a team member on the first tab, approve the automation built for it, then see how it grows from one person to a team-wide tool.',
+views:[{id:'intake',label:'Task to automate'},{id:'inbox',label:'Automation requests'},{id:'jobs',label:'Rollout board'},{id:'dash',label:'Hours saved'},{id:'extra',label:'Site app'},{id:'about',label:'How we build it'}],
+idPrefix:'A-',idStart:1101,
+intake:{title:'Tell us the job you repeat every week.',lead:'Anyone in the business can log a task they repeat: a report, a follow-up email, a document they summarise. The request goes to the AI engineer with the time it takes today, so the first automations are the ones that save the most hours.',
+ steps:['A team member describes the task and how often it happens','The AI engineer builds a small workflow with them and tests it on real work','If it saves time, it is rolled out to the rest of the team'],
+ fields:[{k:'team',label:'Team',type:'select',options:['Site management','Sales and customer experience','Development and design','Finance and contracts','Property management']},
+ {k:'task',label:'Task',type:'select',options:['Weekly site progress report from diary notes and photos','Purchaser variation requests summarised for the contracts team','Subcontractor quotes compared line by line','Defect list from handover inspections','Monthly buyer update emails per project'],half:0},
+ {k:'freq',label:'How often',type:'select',options:['Every week','Every day','Every month'],half:1},{k:'time',label:'Time it takes now',type:'select',options:['2 hours','45 minutes','4 hours'],half:1},
+ {k:'who',label:'Logged by',value:'Site manager, Sunshine Coast project (example)',half:0},
+ {k:'notes',label:'Notes',type:'textarea',value:'Diary is in the app, photos on my phone, report goes to the project director every Friday'}],
+ submit:'Log task'},
+route(v){const hrs={'2 hours':2,'45 minutes':0.75,'4 hours':4}[v.time]*({'Every week':4.3,'Every day':21,'Every month':1}[v.freq]);
+ return {plant:hrs>=8?'High value':'Normal',why:`${v.task} for ${v.team.toLowerCase()}: about ${Math.round(hrs)} hours a month today for one person. ${hrs>=8?'Put near the top of the list.':'Added to the list.'} The AI engineer will sit with the person who logged it before building anything.`}},
+confirmTitle:r=>`${r.id} logged for ${r.team.toLowerCase()}`,
+seedReqs:[
+ {team:'Finance and contracts',task:'Subcontractor quotes compared line by line',freq:'Every week',time:'4 hours',who:'Contracts administrator (example)',status:'New',route:{plant:'High value'},ts:'30 min ago'},
+ {team:'Sales and customer experience',task:'Monthly buyer update emails per project',freq:'Every month',time:'4 hours',who:'Customer experience lead (example)',status:'New',route:{plant:'Normal'},ts:'2 h ago'},
+ {team:'Site management',task:'Weekly site progress report from diary notes and photos',freq:'Every week',time:'2 hours',who:'Site manager (example)',status:'Live',route:{plant:'High value'},ts:'last week'}],
+inboxTitle:'Automation requests',inboxLead:'Every task logged across the business, sorted by hours it could save. Each one is built with the person who does it, then measured.',
+inboxCols:[{k:'id',label:'Request'},{k:'team',label:'Team'},{label:'Task',fmt:r=>r.task.length>44?r.task.slice(0,44)+'...':r.task},{k:'freq',label:'How often'},{label:'Value',fmt:r=>r.route.plant}],
+actLabel:'Build and test',
+act(r){return {status:'Testing',title:`${r.id}: first version in testing`,lines:[['Built with',r.who.replace(' (example)','')+', on real work from this week'],['How it works','Reads the source documents, drafts the output, a person checks and sends'],['Measured','Time before and after, logged for 4 weeks'],['Next','If it saves time, offered to the rest of the team with a short guide']],
+ job:{title:`${r.id}: ${r.task.split(' ').slice(0,4).join(' ')}`,meta:r.team,stage:1,flag:''}}},
+stages:['One person','Tested','Team','Whole business','System','Measured'],
+seedJobs:[
+ {title:'Site progress report',meta:'Site management',stage:2},
+ {title:'Variation request summary',meta:'Contracts',stage:1},
+ {title:'Quote comparison',meta:'Finance and contracts',stage:0,flag:'Needs sample quotes'},
+ {title:'Buyer update emails',meta:'Customer experience',stage:3},
+ {title:'Defects to builder app',meta:'Construction and handover',stage:4}],
+jobsTitle:'Rollout board',jobsLead:'How each automation grows: one person first, then a team, then the whole business, and finally a proper system where it is worth it.',
+dash(S){return {kpis:[['312 h','Saved per month (example)'],['46','People using at least one workflow'],['11','Automations live'],['4','Became team-wide tools']],
+ bars:[['Site management',88,0,'88 h/month'],['Contracts',64,0,'64 h'],['Customer experience',92,0,'92 h'],['Property management',38,0,'38 h']],
+ alerts:['Quote comparison needs 5 sample quotes from the contracts team before it can be built.','Buyer update emails now go out on the first Monday for 3 projects.','Site progress report used by 7 of 9 site managers.']}},
+dashTitle:'Hours saved, by team',dashLead:'Measured from before and after times, so the business can see which automations earn their place.',
+barsTitle:'Hours saved per month',barsLegend:['Hours'],
+extra:{html:`<div class="two"><div><h1>From diary notes to a Friday report</h1><p class="lead">The site manager speaks or types the day's notes and adds photos. On Friday the app drafts the progress report for the project director, with trades, delays and photos in order. The site manager checks it and sends.</p></div><div class="phone"><b style="font-size:13px;color:#0274be">HABITAT · SITE</b><h2 style="margin-top:8px">Week 48, example project</h2><div id="ro"></div><button class="btn" id="go" style="width:100%;margin-top:10px">Draft Friday report</button><div id="ror"></div></div></div>`,
+ init(S,u){const t=[['Diary entries','5 days'],['Photos','38'],['Delays logged','2 (rain, crane)'],['Report','Not started']];
+  const draw=()=>u.$('#ro').innerHTML=t.map(m=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #d1d3d4"><span>${m[0]}</span><b style="color:#071d49">${m[1]}</b></div>`).join('');draw();
+  u.$('#go').addEventListener('click',()=>{t[3][1]='Draft ready';draw();u.$('#ror').innerHTML='<div class="done">Draft report ready: progress by level and trade, 2 delays with reasons, 12 selected photos. Site manager checks and sends.</div>'})}},
+aboutTitle:'A build team beside your new AI Engineer',
+aboutParas:['Habitat is hiring an AI Engineer to coach people one to one, set up automations for emails, reports, summaries and documents, and build towards team-wide automation, custom applications and larger business systems. The coaching has to come from someone inside the business. The building can be shared.','The Beyond Horizon would work as the build team behind that person, on a monthly basis: when a workflow proves itself and needs to become a proper app or an integration with your systems, we build it, test it and maintain it, while your AI Engineer stays with the people.','Our CTO is an IIT Roorkee graduate who still writes the code himself. We build AI agents and automations for businesses that are already running, and we built a nine stage factory management system that runs every day at Bang Diamond Tools, from order to dispatch.'],
+plan:[['Early 2027:','A paid pilot with your AI Engineer: one workflow turned into a proper tool, for example the site progress report.'],['After that:','A monthly retainer for the custom applications and integrations the workflows lead to.'],['Always:','Your systems, your data, a person checks before anything is sent.']]
+};
+</script>
+<script>// Shared demo engine: renders a branded, working ops demo from window.CFG
+(function(){
+const C=window.CFG;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={reqs:C.seedReqs.map((r,i)=>({...r,id:C.idPrefix+(C.idStart+i)})),jobs:C.seedJobs.map(j=>({...j})),seq:C.idStart+C.seedReqs.length,log:[]};
+document.title=C.title;
+const r=document.documentElement.style;Object.entries(C.colors).forEach(([k,v])=>r.setProperty('--'+k,v));
+if(C.font){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+C.font.replace(/ /g,'+')+':ital,wght@0,400;0,600;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap';document.head.appendChild(l);r.setProperty('--hf','"'+C.font+'"')}
+// header
+$('#brand').innerHTML=`<span class="mark">${esc(C.mark)}</span><span><b>${esc(C.name)}</b><small>${esc(C.sub)}</small></span>`;
+$('#nav').innerHTML=C.views.map(v=>`<a href="#${v.id}" data-v="${v.id}">${esc(v.label)}${v.id==='inbox'?' <i class="cnt" id="ic"></i>':''}</a>`).join('');
+$('#banner').innerHTML=`<b>Working concept prepared for ${esc(C.client)} by The Beyond Horizon.</b> ${esc(C.bannerTip)} All names and numbers are examples; nothing is sent.`;
+// intake
+const F=C.intake;
+$('#v-intake').innerHTML=`<div class="two"><div><h1>${esc(F.title)}</h1><p class="lead">${esc(F.lead)}</p><ol class="how">${F.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+<form class="card" id="iform">${F.fields.map(f=>fieldHTML(f)).join('')}<button class="btn" style="width:100%;margin-top:14px">${esc(F.submit)}</button><div id="iconf"></div></form></div>`;
+function fieldHTML(f){const id='f_'+f.k;let inp;
+ if(f.type==='select')inp=`<select id="${id}">${f.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+ else if(f.type==='textarea')inp=`<textarea id="${id}" rows="2" placeholder="${esc(f.ph||'')}">${esc(f.value||'')}</textarea>`;
+ else if(f.type==='file')inp=`<label class="drop" for="${id}">${esc(f.ph||'Drop a file')}</label><input type="file" id="${id}" hidden>`;
+ else inp=`<input id="${id}" type="${f.type||'text'}" placeholder="${esc(f.ph||'')}" value="${esc(f.value||'')}">`;
+ return `<div class="fld ${f.half?'half':''}"><label for="${id}">${esc(f.label)}</label>${inp}</div>`}
+$('#iform').addEventListener('change',e=>{if(e.target.type==='file'){const n=e.target.files[0]?.name;if(n)e.target.previousElementSibling.textContent='Attached: '+n}});
+$('#iform').addEventListener('submit',e=>{e.preventDefault();const v={};F.fields.forEach(f=>{const el=$('#f_'+f.k);v[f.k]=f.type==='file'?(el.files[0]?.name||''):el.value.trim()});
+ const route=C.route(v);const req={...v,id:C.idPrefix+(S.seq++),status:'New',route,ts:'just now',mine:1};S.reqs.unshift(req);
+ $('#iconf').innerHTML=`<div class="done"><b>${esc(C.confirmTitle(req))}</b><p>${esc(route.why)}</p><a href="#inbox">Open it in the team view</a></div>`;renderInbox()});
+// inbox
+function renderInbox(){const q=($('#q')?.value||'').toLowerCase();const list=S.reqs.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+ $('#ic').textContent=S.reqs.filter(r=>r.status==='New').length;
+ $('#rows').innerHTML=list.map(r=>`<tr class="${r.mine?'hl':''}">${C.inboxCols.map(c=>`<td data-l="${esc(c.label)}" class="${c.r?'r':''}">${c.fmt?c.fmt(r):esc(r[c.k])}</td>`).join('')}<td><span class="pill p-${r.status.replace(/\W/g,'')}">${esc(r.status)}</span></td><td class="r">${r.status==='New'?`<button class="sm" data-act="${r.id}">${esc(C.actLabel)}</button>`:''}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">No matches.</td></tr>'}
+$('#v-inbox').innerHTML=`<div class="hdr"><h1>${esc(C.inboxTitle)}</h1><input id="q" placeholder="Search" aria-label="Search"></div><p class="lead">${esc(C.inboxLead)}</p>
+<div class="card scroll"><table class="stack"><thead><tr>${C.inboxCols.map(c=>`<th class="${c.r?'r':''}">${esc(c.label)}</th>`).join('')}<th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="panel"></div>`;
+$('#q').addEventListener('input',renderInbox);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const r=S.reqs.find(x=>x.id===b.dataset.act);
+ const out=C.act(r);r.status=out.status;if(out.job){S.jobs.unshift(out.job)}
+ $('#panel').innerHTML=`<div class="card done" style="margin-top:14px"><b>${esc(out.title)}</b>${out.lines.map(l=>`<div class="kv"><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join('')}${out.note?`<p>${esc(out.note)}</p>`:''}<a href="#jobs">See it on the board</a></div>`;renderInbox();renderJobs()});
+// jobs board
+function renderJobs(){const st=C.stages;const f=$('#jf')?.value||'All';
+ $('#board').style.gridTemplateColumns=`repeat(${st.length},minmax(170px,1fr))`;
+ $('#board').innerHTML=st.map((s,i)=>{const js=S.jobs.filter(j=>j.stage===i&&(f==='All'||j.group===f));return `<div class="col"><h3>${esc(s)} <i>${js.length}</i></h3>${js.map(j=>`<div class="tk ${j.flag?'flag':''}"><b>${esc(j.title)}</b><div class="meta">${esc(j.meta)}</div>${j.flag?`<div class="warn">${esc(j.flag)}</div>`:''}${i<st.length-1?`<button class="sm" data-mv="${esc(j.title)}">Move to ${esc(st[i+1])}</button>`:''}</div>`).join('')||'<div class="empty">Empty</div>'}</div>`}).join('')}
+$('#v-jobs').innerHTML=`<div class="hdr"><h1>${esc(C.jobsTitle)}</h1>${C.groups?`<select id="jf" aria-label="Filter">${['All',...C.groups].map(g=>`<option>${esc(g)}</option>`).join('')}</select>`:''}</div><p class="lead">${esc(C.jobsLead)}</p><div class="scroll"><div class="board" id="board"></div></div>`;
+$('#jf')?.addEventListener('change',renderJobs);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const j=S.jobs.find(x=>x.title===b.dataset.mv);if(j){j.stage++;if(j.stage>=C.stages.length-1)j.flag='';renderJobs();renderDash()}});
+// dashboard
+function renderDash(){const d=C.dash(S);
+ $('#kpis').innerHTML=d.kpis.map((k,i)=>`<div class="kpi ${i===0?'hi':''}"><div class="v">${esc(k[0])}</div><div class="l">${esc(k[1])}</div></div>`).join('');
+ const mx=Math.max(...d.bars.map(b=>b[1]+(b[2]||0)),1);
+ $('#bars').innerHTML=d.bars.map(b=>`<div class="bar"><span>${esc(b[0])}</span><span class="track"><i style="width:${b[1]/mx*100}%;background:var(--accent)"></i>${b[2]?`<i style="width:${b[2]/mx*100}%;background:var(--accent2)"></i>`:''}</span><span class="num">${esc(b[3]||b[1])}</span></div>`).join('');
+ $('#alerts').innerHTML=d.alerts.map(a=>`<li>${esc(a)}</li>`).join('')}
+$('#v-dash').innerHTML=`<h1>${esc(C.dashTitle)}</h1><p class="lead">${esc(C.dashLead)}</p><div class="kpis" id="kpis"></div><div class="two"><div class="card"><h2>${esc(C.barsTitle)}</h2><div class="legend">${C.barsLegend.map((l,i)=>`<span><i class="sw" style="background:var(--${i?'accent2':'accent'})"></i>${esc(l)}</span>`).join('')}</div><div id="bars"></div></div><div class="card"><h2>Needs attention today</h2><ul class="alerts" id="alerts"></ul></div></div>`;
+// extra view (phone or portal)
+if(C.extra){$('#v-extra').innerHTML=C.extra.html;C.extra.init&&C.extra.init(S,{esc,$,$$,renderJobs,renderDash,renderInbox})}
+// about
+$('#v-about').innerHTML=`<div class="two"><div><h1>${esc(C.aboutTitle)}</h1>${C.aboutParas.map(p=>`<p class="lead">${esc(p)}</p>`).join('')}</div><div class="card"><h2>How we would build it with ${esc(C.client)}</h2><ol class="how">${C.plan.map(p=>`<li><b>${esc(p[0])}</b> ${esc(p[1])}</li>`).join('')}</ol><p class="lead" style="margin-top:12px">The Beyond Horizon, a software studio. Our CTO is an IIT Roorkee graduate who leads every build and writes code. Our nine stage factory management system runs every day at Bang Diamond Tools in India.</p><p><a href="https://thebeyondhorizon.com">thebeyondhorizon.com</a> · WhatsApp +91 75973 92744</p></div></div>`;
+function show(){const v=(location.hash||'#'+C.views[0].id).slice(1);const ok=C.views.some(x=>x.id===v)?v:C.views[0].id;$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));$$('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===ok));window.scrollTo(0,0)}
+renderInbox();renderJobs();renderDash();addEventListener('hashchange',show);show();
+})();
+</script>
+</body></html>
