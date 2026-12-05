@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gentur Security · Event operations concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#1c1818;--o:#b4975a;--bg:#f7f5f1;--m:#5b6670;--g:#167a46}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--n);line-height:1.5}
+.banner{background:var(--n);color:#dfe4ea;font-size:12px;text-align:center;padding:8px 12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{padding:56px 0 34px;position:relative}
+header:before{content:"";pointer-events:none;position:absolute;right:0;top:40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,var(--o) 0,transparent 70%);opacity:.18}
+.k{font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--o)}
+h1{font-family:'Inter',serif;font-weight:800;font-size:clamp(34px,5.2vw,60px);line-height:1.06;margin:12px 0 16px;max-width:880px;letter-spacing:-.01em}
+h2{font-family:'Inter',serif;font-weight:800;font-size:32px;line-height:1.12;margin:6px 0}
+.lede{font-size:18px;color:var(--m);max-width:740px}
+section{padding:44px 0;border-top:1px solid rgba(0,0,0,.08)}
+.sub{color:var(--m);margin-bottom:20px;max-width:760px}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 2px 0 rgba(0,0,0,.04),0 12px 30px rgba(0,0,0,.07)}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.stages{display:grid;gap:0;margin-bottom:14px}
+.st{padding:12px 10px;border:2px solid var(--n);margin-left:-2px;background:#fff;font-size:13px;font-weight:700;min-height:64px;transition:.3s}
+.st:first-child{border-radius:12px 0 0 12px;margin-left:0}.st:last-child{border-radius:0 12px 12px 0}
+.st.on{background:var(--n);color:#fff}
+.st small{display:block;font-weight:500;opacity:.7}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid #f0f0f0;font-size:14px;gap:10px}
+.pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.pg{background:#e7f6ee;color:var(--g)}.po{background:#fff3ea;color:var(--o)}.pn{background:#eef1f5;color:var(--n)}
+.btn{display:inline-block;border:none;background:var(--o);color:#fff;font:700 15px 'Inter';padding:12px 20px;border-radius:30px;cursor:pointer;text-decoration:none}
+.btn.n{background:var(--n)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:2px solid var(--n);background:#fff;border-radius:30px;padding:8px 16px;font:700 14px 'Inter';cursor:pointer;color:var(--n)}
+.chip.on{background:var(--n);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid #f0f0f0;text-align:left}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#98a2ad}
+input[type=range]{width:100%;accent-color:var(--o);margin:12px 0}
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.outs div{background:var(--bg);border-radius:14px;padding:14px}
+.outs b{display:block;font-size:26px}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.weeks span{font-size:12px;font-weight:700;color:var(--o)}
+.cta{background:var(--n);color:#fff;border-radius:22px;padding:34px;margin:10px 0 60px}
+.cta h2{color:#fff}.cta p{color:#d3d9e0;max-width:660px}
+.note{font-size:12px;color:#98a2ad;margin-top:8px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.stages{grid-template-columns:1fr!important}.st{margin-left:0;margin-top:-2px;border-radius:0!important;min-height:auto}.outs,.weeks{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="banner">Concept by The Beyond Horizon. Not affiliated with Gentur Security. All names and figures below are sample data.</div>
+<div class="wrap">
+<header><div class="k">An idea for Gentur Security · Dubai, since 2004</div><h1>Every event staffed, checked in and reported from one app.</h1><p class="lede">Gentur secures events and venues for some of the UAE's best known names. This page shows how rostering, site check-in, incidents and client reports could run from one system instead of calls, sheets and WhatsApp groups.</p></header>
+
+<section><div class="k">1 · One event, every step</div><h2>Watch an event night</h2><p class="sub">Guards move from rostered to confirmed to on post, and the client report builds itself.</p>
+<div class="stages" id="stages"></div>
+<div class="grid"><div class="card" id="items"></div>
+<div class="card"><b>What the customer sees</b><div id="feed" style="margin-top:10px;font-size:14px;min-height:120px"></div>
+<button class="btn" id="runflow" style="margin-top:12px">Run a sample day</button><div class="note" id="fstat">Press to watch items move through the stages.</div></div></div>
+</section>
+
+<section><div class="k">2 · Views</div><h2>Ops, supervisor, client</h2><p class="sub">Each sees the same event in the detail they need.</p>
+<div class="chips" id="chips"></div><div class="card" id="ctab"></div></section>
+
+<section><div class="k">3 · Ops time saved</div><h2>What rostering costs today</h2><p class="sub">Move the slider to events per month.</p>
+<div class="card"><div style="display:flex;justify-content:space-between;font-weight:700"><span id="clab"></span><span id="cval"></span></div>
+<input type="range" id="calc"><div class="outs" id="cout"></div><p class="note">Sample maths for illustration, not a quote.</p></div></section>
+
+<section><div class="k">How we would start</div><h2>Small first, then grow</h2><div class="weeks" id="plan"></div></section>
+
+<section><div class="k">Who would build it</div>
+<div class="grid" style="margin-top:14px"><div class="card"><b>The Beyond Horizon, India</b><p>A product studio led by a CTO from IIT Roorkee who still writes code. We run a nine stage factory management system in daily production at Bang Diamond Tools, and build our own café POS product, Kafe Kufe.</p></div>
+<div class="card"><b>Close to you</b><p>Our team works in Hindi and English, sits 90 minutes from Dubai time, and we can meet you in the UAE for the start.</p></div></div></section>
+
+<div class="cta"><h2>Want to try it on your next event?</h2><p>Send us the post plan of one upcoming event. We will set up the roster and check-in for it so your supervisors can test it live.</p>
+<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://wa.me/917597392744?text=Gentur%20event%20ops">WhatsApp Mohit</a><a class="btn n" style="border:2px solid #fff" href="mailto:quantgpttechnologies@gmail.com?subject=Gentur%20event%20ops">Email us</a></div></div>
+</div>
+<script>
+const STAGES=[["Rostered", "plan", "added to the roster"], ["Confirmed", "WhatsApp", "confirmed the shift on WhatsApp"], ["On post", "selfie check-in", "checked in at the post"], ["Released", "end of shift", "released, hours logged"], ["Reported", "client", "included in the client report"]],ITEMS=[["Guard 1042", "Main gate", 4], ["Guard 0877", "VIP entrance", 4], ["Guard 1210", "Car park", 3], ["Guard 0931", "Backstage", 1]],CHIPS=[["Operations", ["Event", "Needed", "Confirmed"], [["Concert, Dubai", "36", "34"], ["Mall activation", "14", "14"]]], ["Supervisor", ["Post", "Guard", "Status"], [["VIP entrance", "Guard 0877", "6 min late"], ["Backstage", "Reserve 2", "Sent"]]], ["Client", ["Metric", "Value"], [["Guard hours", "288"], ["Incidents", "3, all closed"]]]],CALC={"label": "Events per month", "min": 5, "max": 120, "val": 30, "unit": "events", "outs": [["Ops hours saved", 3, 0, "", " h"], ["Shift confirmations automated", 25, 0, "", ""], ["Client reports generated", 1, 0, "", ""]]},PLAN=[["Weeks 1 to 2", "Map one event", "How rostering and reporting work today."], ["Weeks 3 to 6", "Roster and check-in", "Live on real events."], ["Weeks 7 to 10", "Incidents and reports", "Client report per event."], ["After that", "All sites", "Static sites, payroll export, owner dashboard."]];
+const sg=document.getElementById('stages');sg.style.gridTemplateColumns='repeat('+STAGES.length+',1fr)';
+STAGES.forEach((s,i)=>{const d=document.createElement('div');d.className='st';d.innerHTML=s[0]+'<small>'+s[1]+'</small>';sg.appendChild(d)});
+const it=document.getElementById('items');
+function drawItems(pos){it.innerHTML=ITEMS.map((x,i)=>`<div class="item"><span><b>${x[0]}</b> · ${x[1]}</span><span class="pill ${pos[i]>=STAGES.length-1?'pg':pos[i]>0?'po':'pn'}">${STAGES[Math.min(pos[i],STAGES.length-1)][0]}</span></div>`).join('')}
+let pos=ITEMS.map(()=>0);drawItems(pos);
+document.getElementById('runflow').onclick=function(){this.disabled=true;const feed=document.getElementById('feed');feed.innerHTML='';let t=0;
+ for(let step=1;step<STAGES.length;step++){ITEMS.forEach((x,i)=>{if(step<=x[2]){t+=260;setTimeout(()=>{pos[i]=step;drawItems(pos);[...sg.children].forEach((c,j)=>c.classList.toggle('on',j==step));
+  const m=document.createElement('div');m.style.cssText='padding:6px 0;border-bottom:1px dashed #eee';m.innerHTML='<b>'+x[0]+'</b>: '+STAGES[step][2];feed.prepend(m)},t)}})}
+ setTimeout(()=>{document.getElementById('fstat').innerHTML='<span class="pill pg">Report ready for the client</span>'},t+300)};
+const ch=document.getElementById('chips'),ct=document.getElementById('ctab');
+CHIPS.forEach((c,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=c[0];b.onclick=()=>sel(i);ch.appendChild(b)});
+function sel(i){[...ch.children].forEach((b,j)=>b.classList.toggle('on',i==j));const c=CHIPS[i];ct.innerHTML='<table><tr>'+c[1].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+c[2].map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>'+(c[3]?'<p class="note" style="font-size:13px">'+c[3]+'</p>':'')}
+sel(0);
+const cs=document.getElementById('calc');cs.min=CALC.min;cs.max=CALC.max;cs.value=CALC.val;document.getElementById('clab').textContent=CALC.label;
+function cr(){const v=+cs.value;document.getElementById('cval').textContent=v+' '+CALC.unit;document.getElementById('cout').innerHTML=CALC.outs.map(o=>`<div><span style="font-size:13px">${o[0]}</span><b>${o[3]||''}${Math.round(v*o[1]+(o[2]||0)).toLocaleString()}${o[4]||''}</b></div>`).join('')}
+cs.oninput=cr;cr();
+document.getElementById('plan').innerHTML=PLAN.map(p=>`<div class="card"><span>${p[0]}</span><p><b>${p[1]}</b><br>${p[2]}</p></div>`).join('');
+</script></body></html>
