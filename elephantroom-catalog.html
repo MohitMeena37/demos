@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>elephantroom catalog engine · a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#f4f3f1;--sand:#e2ddd7;--clay:#ddd5ce;--pink:#f97390;--ink:#111;--grey:#918b83;--mute:#6b665f;--line:rgba(17,17,17,.1);
+--serif:'DM Serif Display',serif;--sans:'Manrope',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--stone);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+button{font-family:var(--sans)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1.05fr;gap:3vw;align-items:center;padding:110px 5vw 60px;position:relative}
+.top{position:absolute;top:0;left:0;right:0;padding:24px 5vw;display:flex;justify-content:space-between;align-items:center}
+.word{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.word i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pink);margin-right:8px}
+.top small{font-size:12.5px;color:var(--mute);max-width:300px;text-align:right;line-height:1.5}
+.hl h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,5.2vw,88px);line-height:1}
+.hl p{margin-top:24px;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:#3b3833;max-width:500px}
+.hl .note{margin-top:22px;font-size:14px;color:var(--mute);max-width:470px;line-height:1.55}
+.plan{position:relative;height:540px;background:#fff;border-radius:22px;box-shadow:0 40px 80px -30px rgba(17,17,17,.25);overflow:hidden}
+#room{position:absolute;inset:0;width:100%;height:100%}
+.feed{position:absolute;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column;gap:6px}
+.ev{background:var(--stone);border-radius:10px;padding:8px 12px;font-size:12.5px;display:flex;justify-content:space-between;opacity:0;transform:translateY(8px);transition:all .4s}
+.ev.on{opacity:1;transform:none}
+.ev b{font-weight:700}.ev span{color:var(--mute)}
+.why1{background:var(--ink);color:#fff}
+.why1 .in{max-width:1440px;margin:0 auto;padding:10vh 5vw;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:4vw}
+.why1 h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1.08}
+.why1 .n{font-family:var(--serif);font-size:clamp(50px,5.2vw,86px);line-height:1;color:var(--pink)}
+.why1 p{margin-top:12px;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.78)}
+.why1 cite{display:block;margin-top:8px;font-style:normal;font-size:12px;color:rgba(255,255,255,.5)}
+.story{max-width:1440px;margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:5vw}
+.chapters{padding:8vh 0 14vh}
+.ch{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.ch.on{opacity:1}
+.ch .tag{font-size:14px;font-weight:700;color:#d84a6c;margin-bottom:14px}
+.ch h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.2vw,50px);line-height:1.06;margin-bottom:20px}
+.ch p{font-size:17.5px;line-height:1.62;color:#3b3833;margin-bottom:18px}
+.ch ul{list-style:none;border-top:1px solid var(--line)}
+.ch li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}
+.try{margin-top:16px;font-size:14px;color:var(--mute)}.try b{color:var(--ink)}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.dev{position:relative;background:#fff;overflow:hidden;box-shadow:0 0 0 10px var(--ink),0 50px 100px -30px rgba(0,0,0,.4);transition:width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),border-radius .8s}
+.dev.s0,.dev.s2{width:min(100%,780px);height:540px;border-radius:14px}
+.dev.s1{width:350px;height:680px;border-radius:44px}
+.view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s .25s;display:flex;flex-direction:column;gap:12px;padding:20px 22px}
+.view.on{opacity:1;pointer-events:auto}
+#v1{padding:46px 16px 16px}
+.view h3{font-family:var(--serif);font-weight:400;font-size:25px}
+.sub{font-size:12.5px;color:var(--mute)}
+.drop{border:2px dashed var(--sand);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.go{border:0;background:var(--ink);color:#fff;border-radius:22px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer}
+.go.done{background:#e6f3ec;color:#1b6b3c}
+.go.pk{background:var(--pink)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:11px;color:var(--mute);font-weight:700;padding:6px;border-bottom:1px solid #eee}
+td{padding:8px 6px;border-bottom:1px solid #f3f2f0;vertical-align:middle}
+.th{width:34px;height:26px;border-radius:6px;display:inline-block;vertical-align:middle;margin-right:8px}
+.pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.pill.g{background:#e6f3ec;color:#1b6b3c}.pill.a{background:#fff1d9;color:#8a5a00}.pill.r{background:#fde8ec;color:#b3264a}.pill.n{background:#eeecea;color:#6b665f}
+.prog{height:8px;background:#f0eeeb;border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--pink);transition:width .6s}
+.app{display:flex;flex-direction:column;gap:10px;height:100%}
+.room2{height:250px;border-radius:16px;background:var(--stone);position:relative;overflow:hidden}
+.room2 div{position:absolute;border-radius:8px;transition:all .5s}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--sand);background:#fff;border-radius:20px;padding:5px 10px;font-size:12px;cursor:pointer}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.itm{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f3f2f0;font-size:13px}
+.itm small{display:block;color:var(--mute);font-size:11.5px}
+.and{font-size:11px;font-weight:700;color:#1b6b3c;background:#e6f3ec;border-radius:20px;padding:3px 8px}
+.ana{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+.box{border:1px solid #eee;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.hb{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:12.5px;padding:4px 0}
+.hb .t{height:12px;border-radius:6px;background:#f0eeeb;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--ink);border-radius:6px}
+.years{background:var(--sand);padding:14vh 5vw 12vh}
+.yi{max-width:1440px;margin:0 auto}
+.years h2{font-family:var(--serif);font-weight:400;font-size:clamp(42px,5.2vw,86px);line-height:1.02;max-width:14ch}
+.years .lede{margin-top:20px;font-size:18.5px;line-height:1.55;color:#3b3833;max-width:560px}
+.rooms{margin-top:9vh;display:grid;grid-template-columns:1fr 1.15fr 1.3fr;gap:18px;align-items:end}
+.rm{background:#fff;border-radius:18px;padding:26px 24px;position:relative}
+.rm:nth-child(1){min-height:300px}.rm:nth-child(2){min-height:340px}.rm:nth-child(3){min-height:380px;background:var(--ink);color:#fff}
+.rm .y{font-size:13px;font-weight:700;color:#d84a6c}
+.rm h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1.1;margin:8px 0 14px}
+.rm li{list-style:none;padding:9px 0;border-top:1px solid rgba(17,17,17,.1);font-size:15px;line-height:1.45}
+.rm:nth-child(3) li{border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.85)}
+.why{margin-top:11vh;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:3vw;border-top:1px solid rgba(17,17,17,.15);padding-top:6vh}
+.why h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,40px);line-height:1.1}
+.why b{display:block;font-size:16px;margin-bottom:6px}
+.why p{font-size:15px;line-height:1.55;color:#3b3833}
+.close{max-width:1440px;margin:0 auto;padding:14vh 5vw 9vh;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:end}
+.close h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,74px);line-height:1.04}
+.close p{font-size:18px;line-height:1.6;color:#3b3833;margin-bottom:14px}
+.close .w{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--mute);line-height:1.6}.close .w b{color:var(--ink)}
+footer{max-width:1440px;margin:0 auto;padding:22px 5vw 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--mute)}
+@media (max-width:1080px){.hero,.why1 .in,.story,.rooms,.why,.close,.ana{grid-template-columns:1fr}.stage{order:-1}.sticky{position:relative;height:auto;padding:5vh 0}.ch{min-height:auto;padding:7vh 0;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<section class="hero" aria-label="Introduction">
+ <div class="top"><div class="word"><i></i>elephantroom</div><small>A concept made for elephantroom by The Beyond Horizon. Not affiliated. Sample data.</small></div>
+ <div class="hl"><h1>Every piece in every room: real, in stock, at today's price.</h1>
+  <p>A catalog engine that brings each new brand into elephantroom in days, keeps every product's price and stock in sync, and swaps out anything discontinued before a user falls in love with it.</p>
+  <div class="note">See it, love it, buy it only works if the piece can still be bought. The larger the catalog grows, the more that becomes an engineering problem rather than a design one.</div></div>
+ <div class="plan" aria-live="polite"><canvas id="room" aria-hidden="true"></canvas><div class="feed" id="feed"></div></div>
+</section>
+
+<section class="why1" aria-label="Why now"><div class="in">
+ <h2>A new investor, a library of real brands, and a product that sits on iPhone only.</h2>
+ <div><div class="n">Funded</div><p>Backed by Fabrizio Capobianco. The next stretch is about scale: more brands, more platforms, more designers.</p><cite>Lora Fahmy, LinkedIn</cite></div>
+ <div><div class="n">iPhone</div><p>The consumer app is on iPhone only, while brands license the platform to their partner architects.</p><cite>App Store; AEC+Tech</cite></div>
+</div></section>
+
+<section class="story" aria-label="The system">
+ <div class="chapters">
+  <article class="ch on" data-v="0"><div class="tag">First: brands onboarded in days</div>
+   <h2>Drop in a brand's catalog. Get placeable products.</h2>
+   <p>A brand sends a feed, a price list or a folder of models. The engine reads every product, matches dimensions, materials and style tags, flags missing 3D models, and publishes what is ready. Your team reviews exceptions instead of typing in products.</p>
+   <ul><li>Feeds, spreadsheets and model folders read automatically</li><li>Style, size and material tags generated for the AI</li><li>Missing models and bad dimensions flagged for review</li></ul>
+   <div class="try"><b>Try it:</b> import the sample brand catalog.</div></article>
+  <article class="ch" data-v="1"><div class="tag">Then: Android, at parity</div>
+   <h2>The same app for everyone without an iPhone.</h2>
+   <p>An Android app built on the same catalog and AI, so "see it, love it, buy it" works for everyone. Pieces stay synced across devices and the web, and every buy click goes to the brand.</p>
+   <ul><li>Native feel on Android, same features as iOS</li><li>One catalog and one account across devices</li><li>Buy clicks tracked for each brand</li></ul>
+   <div class="try"><b>Try it:</b> switch the style and watch the room change.</div></article>
+  <article class="ch" data-v="2"><div class="tag">Later: the data brands will pay for</div>
+   <h2>Show each brand which pieces get placed, kept and bought.</h2>
+   <p>Every placement, swap and buy click becomes a brand dashboard: which products designers choose, which styles they sit in, which ones lose to a competitor. It is a reason for brands to renew, and a second revenue line for elephantroom.</p>
+   <ul><li>Placements, swaps and buys per product</li><li>Style and room context for each placement</li><li>Monthly reports brands can subscribe to</li></ul>
+   <div class="try"><b>Try it:</b> switch the brand.</div></article>
+ </div>
+ <div class="stage"><div class="sticky"><div class="dev s0" id="dev" role="region" aria-label="Catalog engine preview">
+  <div class="view on" id="v0"><div style="display:flex;justify-content:space-between;align-items:flex-end"><div><h3>Catalog import</h3><div class="sub">Sample brand: "Northwood Living" · 1,240 products</div></div><button class="go pk" id="imp">Import catalog</button></div>
+   <div class="drop"><span>northwood_feed_dec.csv · models_dec.zip</span><span class="sub" id="ip">Waiting</span></div><div class="prog"><i id="pb"></i></div>
+   <table><thead><tr><th>Product</th><th>Size, cm</th><th>Style tags</th><th>Status</th></tr></thead><tbody id="prod"></tbody></table></div>
+  <div class="view" id="v1"><div class="app"><div><div class="sub">Android · Living room</div><h3>Your room, designed</h3></div>
+   <div class="chips" id="sty"><button class="on" data-s="0">Japandi</button><button data-s="1">Mid-Century</button><button data-s="2">Coastal</button></div>
+   <div class="room2" id="r2"></div>
+   <div id="items"></div><button class="go pk" style="align-self:stretch">Buy the sofa</button></div></div>
+  <div class="view" id="v2"><div style="display:flex;justify-content:space-between;align-items:flex-end"><div><h3>Brand report · November</h3><div class="sub">Placements, swaps and buy clicks · sample</div></div><div class="chips" id="br"><button class="on" data-b="0">Northwood</button><button data-b="1">Brand B</button></div></div>
+   <div class="ana"><div class="box"><span class="sub">Most placed products</span><div id="top"></div><span class="sub" style="margin-top:12px">Where the top product is placed</span><div class="itm"><span>Japandi living rooms</span><b>38%</b></div><div class="itm"><span>Modern organic</span><b>27%</b></div><div class="itm"><span>Coastal</span><b>14%</b></div></div><div class="box"><span class="sub">This month</span><div id="kpi"></div></div></div></div>
+ </div></div></div>
+</section>
+
+<section class="years" aria-label="How we stay your engineering team for years"><div class="yi">
+ <h2>How we stay elephantroom's engineering team for years.</h2>
+ <p class="lede">Room by room, each year furnishes a bigger space. The same engineers stay with you every month, next to your own team.</p>
+ <div class="rooms">
+  <div class="rm"><div class="y">Year 1</div><h3>The catalog engine</h3><ul><li>Brand onboarding in days</li><li>Daily price and stock sync</li><li>Discontinued pieces swapped automatically</li></ul></div>
+  <div class="rm"><div class="y">Year 2</div><h3>Every platform</h3><ul><li>Android app at parity with iOS</li><li>Exports for architects' tools</li><li>One account across web and mobile</li></ul></div>
+  <div class="rm"><div class="y">Year 3 and on</div><h3>Revenue from the data</h3><ul><li>Brand dashboards sold as a subscription</li><li>Trade pricing for architects through the app</li><li>AI that learns each brand's best sellers by style</li></ul></div>
+ </div>
+ <div class="why"><h3>Why a team, and why us.</h3>
+  <div><b>Engineering capacity, not a project</b><p>A team that ships alongside yours every month, so your own engineers stay on the AI that makes elephantroom different.</p></div>
+  <div><b>Mobile, AI and data in one team</b><p>Android, catalog pipelines and analytics from the same people, at a cost that leaves your runway intact. You own the code.</p></div>
+  <div><b>Proven in production</b><p>We built and run a nine stage factory system at Bang Diamond Tools, in daily use. Our CTO is from IIT Roorkee.</p></div>
+ </div>
+</div></section>
+
+<section class="close" aria-label="Next step">
+ <h2>We start with the catalog engine in a few weeks, and stay.</h2>
+ <div><p>If this is the direction you want for elephantroom, reply yes and we will send the plan for the first phase.</p>
+ <div class="w"><b>The Beyond Horizon</b>, a software studio in India. thebeyondhorizon.com</div></div>
+</section>
+<footer><span>Concept by The Beyond Horizon for elephantroom. Not affiliated.</span><span>Brands, products, prices and figures are examples.</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* HERO ROOM (top down) */
+const cv=$('#room'),cx=cv.getContext('2d');let W,H,t0=performance.now();
+function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}size();addEventListener('resize',size);
+const P=[{n:'Sofa',b:'Brand A',p:'$1,890',x:.18,y:.14,w:.5,h:.16,c:'#c9b8a6'},{n:'Rug',b:'Brand B',p:'$420',x:.22,y:.34,w:.46,h:.3,c:'#e8d9cd'},{n:'Coffee table',b:'Brand C',p:'$560',x:.34,y:.42,w:.22,h:.12,c:'#8e7a66'},{n:'Armchair',b:'Brand D',p:'$740',x:.72,y:.36,w:.14,h:.16,c:'#f3a6b6'},{n:'Floor lamp',b:'Brand E',p:'$210',x:.74,y:.16,w:.06,h:.06,c:'#111',r:1},{n:'Plant',b:'Brand F',p:'$95',x:.08,y:.56,w:.07,h:.07,c:'#7d9a6a',r:1}];
+const EV=[['Brand A sofa','price updated, $1,950 to $1,890'],['Brand C coffee table','back in stock'],['Brand D armchair','discontinued, replaced with closest match'],['Brand F plant','new size added']];
+function frame(now){const t=(now-t0)/1000;cx.clearRect(0,0,W,H);const pad=26,rw=W-pad*2,rh=H*.62;
+ cx.strokeStyle='#111';cx.lineWidth=6;cx.strokeRect(pad,pad,rw,rh);cx.fillStyle='#faf9f7';cx.fillRect(pad+3,pad+3,rw-6,rh-6);
+ cx.strokeStyle='rgba(17,17,17,.06)';cx.lineWidth=1;for(let x=pad;x<pad+rw;x+=24){cx.beginPath();cx.moveTo(x,pad);cx.lineTo(x,pad+rh);cx.stroke()}
+ cx.fillStyle='#faf9f7';cx.fillRect(pad+rw*.42,pad+rh-6,rw*.16,9);
+ const L={Sofa:[.56,.02],Rug:[.50,.66],'Coffee table':[.24,.56],Armchair:[.72,.56],'Floor lamp':[.80,.27],Plant:[.04,.70]};
+ const al=[];P.forEach((p,i)=>{const k=Math.max(0,Math.min(1,(t-i*.5)/.6));const e=1-Math.pow(1-k,3);al.push(e);if(k<=0)return;
+  const x=pad+p.x*rw,y=pad+p.y*rh-(1-e)*30,w=p.w*rw,h=p.h*rh;cx.globalAlpha=e;cx.fillStyle=p.c;
+  if(p.r){cx.beginPath();cx.arc(x+w/2,y+h/2,Math.min(w,h)/2,0,7);cx.fill()}else{cx.beginPath();cx.roundRect(x,y,w,h,8);cx.fill()}
+  if(p.n==='Armchair'&&t%12>8){cx.strokeStyle='#f97390';cx.lineWidth=3;cx.setLineDash([5,4]);cx.strokeRect(x-4,y-4,w+8,h+8);cx.setLineDash([])}cx.globalAlpha=1});
+ P.forEach((p,i)=>{if(al[i]<=0)return;const l=L[p.n];const lx=pad+l[0]*rw,ly=pad+l[1]*rh;cx.globalAlpha=al[i];cx.fillStyle='#fff';cx.shadowColor='rgba(0,0,0,.08)';cx.shadowBlur=8;cx.beginPath();cx.roundRect(lx,ly,112,34,7);cx.fill();cx.shadowBlur=0;
+  cx.fillStyle='#111';cx.font='700 11.5px Manrope';cx.fillText(p.n,lx+8,ly+14);cx.fillStyle='#6b665f';cx.font='500 11px Manrope';cx.fillText(p.b+' · '+p.p,lx+8,ly+28);cx.globalAlpha=1});
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+let ei=0;function pushEv(){const f=$('#feed');const d=document.createElement('div');d.className='ev';const e=EV[ei%EV.length];d.innerHTML=`<b>${e[0]}</b><span>${e[1]}</span>`;f.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));if(f.children.length>3)f.removeChild(f.firstChild);ei++}
+pushEv();setInterval(pushEv,reduce?6000:2600);
+/* IMPORT */
+const PR=[['Oak lounge chair','#b89a7a','78 x 82 x 76','Japandi, organic','g'],['Boucle sofa, 3 seat','#e7ddd2','214 x 92 x 78','Modern, cozy','g'],['Travertine side table','#cfc3b4','45 x 45 x 50','Minimal, stone','g'],['Rattan pendant','#c7a679','Ø 60','Coastal','a'],['Walnut sideboard','#6f4e37','180 x 45 x 75','Mid-Century','r'],['Linen bed, queen','#ddd3c7','165 x 215 x 100','Scandinavian','g']];
+const LB={g:'Ready',a:'Model missing',r:'Size mismatch'};
+function drawPr(done){$('#prod').innerHTML=PR.map(p=>`<tr><td><span class="th" style="background:${p[1]}"></span>${p[0]}</td><td>${p[2]}</td><td>${p[3]}</td><td><span class="pill ${done?p[4]:'n'}">${done?LB[p[4]]:'Queued'}</span></td></tr>`).join('')}drawPr(false);
+$('#imp').onclick=()=>{$('#pb').style.width='100%';$('#ip').textContent='1,240 read · 1,183 ready · 57 to review';drawPr(true);$('#imp').textContent='Published 1,183 products';$('#imp').classList.add('done')};
+/* APP */
+const ST=[{n:'Japandi',bg:'#efe9e1',it:[['Low oak sofa','Brand A · $1,640','#c9b8a6'],['Paper floor lamp','Brand E · $180','#f4efe6'],['Jute rug','Brand B · $360','#d8c7ae']]},{n:'Mid-Century',bg:'#efe4d9',it:[['Walnut sofa','Brand G · $2,100','#8a5a3b'],['Arc lamp','Brand E · $260','#d9a441'],['Geometric rug','Brand B · $480','#c96f4a']]},{n:'Coastal',bg:'#e9eef0',it:[['Slipcover sofa','Brand A · $1,720','#e9e4da'],['Rattan lamp','Brand H · $150','#c7a679'],['Striped rug','Brand B · $390','#9fb8c4']]}];
+function drawApp(i){const s=ST[i];$('#r2').style.background=s.bg;$('#r2').innerHTML=`<div style="left:10%;top:14%;width:62%;height:24%;background:${s.it[0][2]}"></div><div style="left:16%;top:46%;width:56%;height:38%;background:${s.it[2][2]};opacity:.8"></div><div style="left:78%;top:12%;width:12%;height:12%;border-radius:50%;background:${s.it[1][2]};box-shadow:0 0 0 2px #fff"></div><div style="left:34%;top:56%;width:22%;height:14%;background:#8e7a66"></div>`;
+ $('#items').innerHTML=s.it.map(x=>`<div class="itm"><div>${x[0]}<small>${x[1]}</small></div><span class="and">In stock</span></div>`).join('')}
+$$('#sty button').forEach(b=>b.onclick=()=>{$$('#sty button').forEach(x=>x.classList.toggle('on',x===b));drawApp(+b.dataset.s)});drawApp(0);
+/* BRAND */
+const BR=[{t:[['Boucle sofa',100],['Oak lounge chair',78],['Travertine table',61],['Linen bed',44],['Rattan pendant',30]],k:[['Placements','8,420'],['Kept after swap','71%'],['Buy clicks','1,290'],['Lost to a competitor','Walnut sideboard']]},{t:[['Velvet armchair',100],['Marble coffee table',66],['Brass floor lamp',52],['Wool rug',47],['Oak bench',22]],k:[['Placements','5,110'],['Kept after swap','64%'],['Buy clicks','760'],['Lost to a competitor','Oak bench']]}];
+function drawB(i){const b=BR[i];$('#top').innerHTML=b.t.map(x=>`<div class="hb"><span>${x[0]}</span><div class="t"><i style="width:${x[1]}%"></i></div><b>${x[1]}</b></div>`).join('');$('#kpi').innerHTML=b.k.map(x=>`<div class="itm"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')+'<span class="sub" style="margin-top:12px">Most common swap</span><div class="itm"><span>Walnut sideboard to an oak one</span><b>212 times</b></div><button class="go" style="margin-top:10px;align-self:flex-start">Send report to brand</button>'}
+$$('#br button').forEach(b=>b.onclick=()=>{$$('#br button').forEach(x=>x.classList.toggle('on',x===b));drawB(+b.dataset.b)});drawB(0);
+/* SCROLL */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('.ch').forEach(c=>c.classList.remove('on'));e.target.classList.add('on');const v=e.target.dataset.v;$('#dev').className='dev s'+v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v'+v))}),{rootMargin:'-45% 0px -45% 0px'});
+$$('.ch').forEach(c=>io.observe(c));
+</script></body></html>
