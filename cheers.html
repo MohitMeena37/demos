@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cheers Autopilot · a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&family=Chivo+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a1633;--board:#0c0f15;--flap:#f2ead2;--red:#ed0101;--blue:#0c44ac;--sky:#dfe7f5;--paper:#eef1f6;--mute:#5b667a;--line:rgba(10,22,51,.12);
+--serif:'Young Serif',serif;--sans:'Figtree',sans-serif;--mono:'Chivo Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+button{font-family:var(--sans)}
+
+.hero{min-height:100vh;background:radial-gradient(120% 90% at 80% 0%,#15275a 0%,var(--ink) 55%);color:#fff;padding:100px 5vw 64px;display:grid;grid-template-columns:.95fr 1.15fr;gap:4vw;align-items:center;position:relative;overflow:hidden}
+.top{position:absolute;left:0;right:0;top:0;padding:22px 5vw;display:flex;justify-content:space-between;align-items:center}
+.top img{height:44px;background:#fff;border-radius:8px;padding:6px 10px}
+.top small{font-size:12.5px;color:rgba(255,255,255,.5);text-align:right;max-width:300px;line-height:1.5}
+.hl h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5vw,82px);line-height:1.02;letter-spacing:-.01em}
+.hl p{margin-top:24px;font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:rgba(255,255,255,.72);max-width:500px}
+.hl .q{margin-top:28px;border-left:2px solid var(--red);padding-left:16px;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.6);max-width:470px}
+.hl .q b{color:#fff;font-weight:600}
+.board{background:var(--board);border-radius:14px;padding:18px 18px 14px;box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06)}
+.bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12.5px;color:rgba(255,255,255,.5)}
+.bh b{font-family:var(--mono);color:var(--flap);font-size:15px;letter-spacing:.12em}
+.row{display:grid;grid-template-columns:62px 92px 1fr 70px 128px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid rgba(255,255,255,.05)}
+.cells{display:flex;gap:2px}
+.c{width:15px;height:24px;background:#1b1f28;border-radius:2px;color:var(--flap);font-family:var(--mono);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}
+.c.f{animation:flip .18s ease}
+@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.1)}100%{transform:scaleY(1)}}
+.st .c{color:#9fe3a8}.row.alert .st .c{color:#ff6b6b}.row.done .st .c{color:#7fb6ff}
+.auto{margin-top:14px;background:#fff;color:var(--ink);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;opacity:0;transform:translateY(10px);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.auto.on{opacity:1;transform:none}
+.auto b{font-size:14.5px}.auto span{font-size:13px;color:var(--mute);grid-column:1}
+.bars{grid-row:1/3;grid-column:2;display:flex;gap:14px;text-align:center;font-size:11.5px;color:var(--mute)}
+.bars strong{display:block;font-family:var(--serif);font-weight:400;font-size:30px;color:var(--ink)}
+.bars .r strong{color:var(--red)}
+.again{margin-top:12px;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:30px;padding:8px 15px;font-size:13px;cursor:pointer}
+
+.facts{max-width:1440px;margin:0 auto;padding:11vh 5vw 4vh;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:4vw}
+.facts h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.2vw,50px);line-height:1.08}
+.f .n{font-family:var(--serif);font-size:clamp(52px,5.4vw,86px);line-height:1;color:var(--blue)}
+.f p{margin-top:12px;font-size:15.5px;line-height:1.55;color:#2f3a4e}
+.f cite{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--mute)}
+
+.story{max-width:1440px;margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:5vw}
+.chapters{padding:6vh 0 14vh}
+.ch{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.ch.on{opacity:1}
+.ch .tag{font-size:14px;font-weight:700;color:var(--red);margin-bottom:14px}
+.ch h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.3vw,52px);line-height:1.06;margin-bottom:20px}
+.ch p{font-size:17.5px;line-height:1.62;color:#2c3649;margin-bottom:18px}
+.ch ul{list-style:none;border-top:1px solid var(--line)}
+.ch li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}
+.try{margin-top:16px;font-size:14px;color:var(--mute)}.try b{color:var(--ink)}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.frame{position:relative;width:360px;height:680px;background:#fff;border-radius:44px;box-shadow:0 0 0 10px #0d1224,0 50px 100px -30px rgba(10,22,51,.55);overflow:hidden;transition:width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),border-radius .8s}
+.frame.wide{width:min(100%,760px);height:560px;border-radius:16px}
+.view{position:absolute;inset:0;opacity:0;transition:opacity .45s .2s;pointer-events:none;display:flex;flex-direction:column}
+.view.on{opacity:1;pointer-events:auto}
+/* whatsapp */
+.wa-h{background:#0c44ac;color:#fff;padding:44px 18px 14px;display:flex;gap:10px;align-items:center}
+.wa-h i{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--red);font-weight:800;font-size:13px}
+.wa-h b{display:block;font-size:15px}.wa-h span{font-size:12px;opacity:.75}
+.chat{flex:1;background:#efe9df;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.bub{max-width:84%;background:#fff;border-radius:10px 10px 10px 2px;padding:9px 11px;font-size:13.5px;line-height:1.45;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.bub.me{align-self:flex-end;background:#d9fdd3;border-radius:10px 10px 2px 10px}
+.bub small{display:block;color:#7b8494;font-size:11px;margin-top:3px;text-align:right}
+.tkt{background:#f5f7fb;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:12.5px}
+.tkt s{color:#9aa3b2}.tkt b{color:var(--red)}
+.opts{display:grid;gap:6px;margin-top:2px}
+.opts button{background:#fff;border:1px solid #d8dee8;border-radius:9px;padding:9px;font-size:13.5px;font-weight:600;color:var(--blue);cursor:pointer}
+.opts button:hover{border-color:var(--blue)}
+.langs{display:flex;gap:6px;padding:8px 12px;background:#f7f4ee;border-top:1px solid #e5ddd0}
+.langs button{border:1px solid #d8d0c2;background:#fff;border-radius:16px;padding:4px 10px;font-size:12px;cursor:pointer}
+.langs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* refund */
+.rf{padding:48px 20px 20px;display:flex;flex-direction:column;gap:14px;height:100%}
+.rf h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15}
+.rf .sub{font-size:12.5px;color:var(--mute)}
+.ring{display:flex;gap:16px;align-items:center;background:var(--sky);border-radius:16px;padding:14px}
+.ring svg{width:96px;height:96px;flex-shrink:0}
+.ring b{font-family:var(--serif);font-weight:400;font-size:28px;display:block}
+.ring span{font-size:12.5px;color:#3a4558;line-height:1.4}
+.tl{list-style:none;position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:#dfe4ec}
+.tl li{position:relative;padding:7px 0;font-size:13px;color:var(--mute)}
+.tl li b{display:block;color:var(--ink);font-size:13.5px}
+.tl li::before{content:"";position:absolute;left:-21px;top:11px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #c9d1de}
+.tl li.ok::before{background:var(--blue);border-color:var(--blue)}
+.tl li.now::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px rgba(237,1,1,.15)}
+.step{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;font-size:14px;cursor:pointer;margin-top:auto}
+.saved{font-size:12px;color:var(--mute);text-align:center}
+/* recon */
+.rc{padding:22px 24px;display:flex;flex-direction:column;gap:14px;height:100%}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-end}
+.rc h3{font-family:var(--serif);font-weight:400;font-size:24px}
+.rc .sub{font-size:12.5px;color:var(--mute)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kp div{border:1px solid #e3e8f0;border-radius:12px;padding:10px 12px;font-size:12px;color:var(--mute)}
+.kp strong{display:block;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--ink)}
+.kp .bad strong{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:11px;color:var(--mute);font-weight:600;padding:6px;border-bottom:1px solid #e8ecf2}
+td{padding:9px 6px;border-bottom:1px solid #f1f3f7;font-variant-numeric:tabular-nums}
+.pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.pill.m{background:#e6f4ea;color:#1d6b38}.pill.x{background:#fdeaea;color:#a31616}.pill.w{background:#fff3d6;color:#8a5a00}
+.fix{border:0;background:var(--blue);color:#fff;border-radius:7px;padding:5px 10px;font-size:11.5px;cursor:pointer}
+
+.years{background:var(--ink);color:#fff;padding:14vh 5vw 12vh}
+.yi{max-width:1440px;margin:0 auto}
+.years h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,92px);line-height:1;max-width:14ch}
+.years .lede{margin-top:20px;font-size:18.5px;line-height:1.55;color:rgba(255,255,255,.7);max-width:560px}
+.route{margin-top:9vh;position:relative}
+.route svg{width:100%;height:120px;display:block}
+.legs{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:10px}
+.leg .y{font-family:var(--mono);font-size:14px;color:var(--flap);letter-spacing:.08em}
+.leg h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:1.1;margin:8px 0 14px}
+.leg li{list-style:none;padding:9px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.45;color:rgba(255,255,255,.8)}
+.why{margin-top:11vh;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:3vw;border-top:1px solid rgba(255,255,255,.14);padding-top:6vh}
+.why h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.8vw,44px);line-height:1.08}
+.why b{display:block;font-size:16px;margin-bottom:6px}
+.why p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.72)}
+
+.close{max-width:1440px;margin:0 auto;padding:14vh 5vw 9vh;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:end}
+.close h2{font-family:var(--serif);font-weight:400;font-size:clamp(42px,4.8vw,78px);line-height:1.03}
+.close p{font-size:18px;line-height:1.6;color:#2c3649;margin-bottom:14px}
+.close .w{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--mute);line-height:1.6}.close .w b{color:var(--ink)}
+footer{max-width:1440px;margin:0 auto;padding:22px 5vw 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--mute)}
+@media (max-width:1080px){.hero,.facts,.story,.why,.close,.legs{grid-template-columns:1fr}.stage{order:-1}.sticky{position:relative;height:auto;padding:5vh 0}.ch{min-height:auto;padding:7vh 0;opacity:1}.row{grid-template-columns:56px 80px 1fr 0 110px}.row>:nth-child(4){display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<section class="hero" aria-label="Introduction">
+ <div class="top"><img src="data:image/png;base64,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" alt="Cheers Travel"><small>A concept made for Cheers Travel &amp; Fly Fare by The Beyond Horizon. Not affiliated. Sample data.</small></div>
+ <div class="hl">
+  <h1>The airline moved the flight at 3am. Your customers already know.</h1>
+  <p>Cheers Autopilot handles schedule changes, refunds and reconciliation on its own, and hands your India team only the bookings that need a person.</p>
+  <div class="q"><b>Gagandeep Singh, on LinkedIn:</b> schedule changes, ticketing, refunds, booking updates, travel approvals and invoice reconciliation still rely on repetitive manual work.</div>
+ </div>
+ <div>
+  <div class="board" aria-live="polite"><div class="bh"><b>DEPARTURES · ADL</b><span id="bt">Saturday 03:12</span></div><div id="rows"></div></div>
+  <div class="auto" id="auto"><b>SQ 279 retimed by Singapore Airlines</b><span>38 Cheers travellers told on WhatsApp in their own language</span>
+   <div class="bars"><div><strong id="n1">0</strong>accepted</div><div><strong id="n2">0</strong>chose options</div><div class="r"><strong id="n3">0</strong>to your team</div></div></div>
+  <button class="again" id="again">Play it again</button>
+ </div>
+</section>
+
+<section class="facts" aria-label="Why now">
+ <h2>Australia is writing refund rights into law. Agents are still the ones who action them.</h2>
+ <div class="f"><div class="n">2026</div><p>The Aviation Consumer Protection package passed the House in June. A charter will spell out when airlines must refund or rebook, enforced by a new authority and ombudsperson.</p><cite>Clayton Utz, Nov 2026; Dept of Infrastructure</cite></div>
+ <div class="f"><div class="n">15,400+</div><p>Trustpilot reviews at 4.9 stars, most naming the agent who helped. Autopilot keeps those agents on customers, not on airline queues.</p><cite>Trustpilot, Cheerstravel</cite></div>
+</section>
+
+<section class="story" aria-label="The system">
+ <div class="chapters">
+  <article class="ch on" data-v="0"><div class="tag">First: schedule changes handled on WhatsApp</div>
+   <h2>The change arrives. The customer decides in one tap.</h2>
+   <p>Autopilot watches the schedule change queues, works out who is affected, and messages each traveller with the new time and real alternatives. If they accept, the booking is updated and the ticket reissued. Only the hard cases reach an agent, with the full history attached.</p>
+   <ul><li>Reads airline schedule changes the moment they land</li><li>Messages in English, Hindi or Punjabi, the way your customers talk</li><li>Accept, choose another flight or ask for a call, all logged on the booking</li></ul>
+   <div class="try"><b>Try it:</b> switch the language, then accept the new time.</div></article>
+  <article class="ch" data-v="1"><div class="tag">Then: refunds the customer can watch</div>
+   <h2>"Where is my refund?" answered before they ask.</h2>
+   <p>Every refund gets a tracker the customer opens from a link. It shows where the money is, how long the airline has, and what happens next. Your contact centre stops taking the same call twenty times a day, and the reviews keep sounding like your best agents.</p>
+   <ul><li>Refund stages from request to the money back on their card</li><li>Automatic updates at every step, by WhatsApp and email</li><li>Chases the airline when a refund passes its promised window</li></ul>
+   <div class="try"><b>Try it:</b> move the refund to its next step.</div></article>
+  <article class="ch" data-v="2"><div class="tag">Later: reconciliation that runs every night</div>
+   <h2>Every booking matched to what the airline billed and the customer paid.</h2>
+   <p>Each night Autopilot lines up bookings, airline settlement reports and card payments. Matches are cleared. Gaps such as an unrefunded fare or a missing card fee are flagged with the booking attached, so month end is a review, not a week of spreadsheets.</p>
+   <ul><li>Bookings, airline settlements and payments matched line by line</li><li>Mismatches flagged with the reason and the amount</li><li>Ready for the UK and US the day those markets open</li></ul>
+   <div class="try"><b>Try it:</b> resolve a flagged booking.</div></article>
+ </div>
+ <div class="stage"><div class="sticky"><div class="frame" id="frame" role="region" aria-label="Cheers Autopilot preview">
+  <div class="view on" id="v0">
+   <div class="wa-h"><i>CT</i><div><b>Cheers Travel</b><span>Business account</span></div></div>
+   <div class="chat" id="chat"></div>
+   <div class="langs" id="langs"><button class="on" data-l="en">English</button><button data-l="hi">हिन्दी</button><button data-l="pa">ਪੰਜਾਬੀ</button></div>
+  </div>
+  <div class="view" id="v1"><div class="rf">
+   <div><h3>Your refund, Harpreet</h3><div class="sub">Booking CT-48120 · Adelaide to Delhi · 2 travellers (sample)</div></div>
+   <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#c8d4ea" stroke-width="10"/><circle id="rr" cx="50" cy="50" r="40" fill="none" stroke="#0c44ac" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="60" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .7s"/></svg>
+    <div><b id="ramt">AUD 1,846</b><span id="rtxt">With Air India. Day 12 of their 30 day window.</span></div></div>
+   <ul class="tl" id="tl"></ul>
+   <button class="step" id="rstep">Move to next step</button>
+   <div class="saved" id="saved">Calls to your team about this refund: 0</div>
+  </div></div>
+  <div class="view" id="v2"><div class="rc">
+   <div class="rc-top"><div><h3>Last night's reconciliation</h3><div class="sub">Bookings vs airline settlements vs card payments · sample data</div></div><span class="sub">Run at 02:00 AEST</span></div>
+   <div class="kp"><div><strong>412</strong>bookings checked</div><div><strong id="mt">405</strong>matched</div><div class="bad"><strong id="mm">7</strong>need a look</div></div>
+   <table><thead><tr><th>Booking</th><th>Airline</th><th>Billed</th><th>Paid</th><th>Status</th><th></th></tr></thead><tbody id="rcb"></tbody></table>
+  </div></div>
+ </div></div></div>
+</section>
+
+<section class="years" aria-label="How we stay your tech team for years"><div class="yi">
+ <h2>How we stay Cheers Travel's tech team for years.</h2>
+ <p class="lede">One route, three legs. The same team flies every one of them with you, and keeps the whole system running every month.</p>
+ <div class="route"><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path id="arc" d="M10 100 C 300 -20, 900 -20, 1190 100" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="6 8"/><path id="arcOn" d="M10 100 C 300 -20, 900 -20, 1190 100" fill="none" stroke="#ed0101" stroke-width="3" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1)"/><circle cx="10" cy="100" r="6" fill="#f2ead2"/><circle cx="600" cy="10" r="6" fill="#f2ead2"/><circle cx="1190" cy="100" r="6" fill="#f2ead2"/></svg></div>
+ <div class="legs">
+  <div class="leg"><div class="y">YEAR 1</div><h3>Autopilot for changes and refunds</h3><ul><li>Schedule changes handled on WhatsApp</li><li>Refund tracker for every customer</li><li>Your India team sees only the cases that need a person</li></ul></div>
+  <div class="leg"><div class="y">YEAR 2</div><h3>Books that close themselves, in three markets</h3><ul><li>Nightly reconciliation of bookings, settlements and payments</li><li>UK and US sites, currencies and fare sources on the same platform</li><li>One dashboard across every market</li></ul></div>
+  <div class="leg"><div class="y">YEAR 3 AND ON</div><h3>Customers who never go anywhere else</h3><ul><li>Loyalty for families who fly home every year</li><li>Fare alerts on the routes they always book</li><li>Every trip remembered: names, passports, seats, meals</li></ul></div>
+ </div>
+ <div class="why"><h3>Why a team, and why us.</h3>
+  <div><b>We build it, then we run it</b><p>Every month the same engineers keep Autopilot running, watch the airline feeds and add what the business needs next.</p></div>
+  <div><b>Your hours, your team</b><p>We are in India and work the same hours as your contact centre, so we can sit with the people who use it every day.</p></div>
+  <div><b>Proven in production</b><p>We built and run a nine stage factory system at Bang Diamond Tools, in daily use. Our CTO is from IIT Roorkee. You own the code.</p></div>
+ </div>
+</div></section>
+
+<section class="close" aria-label="Next step">
+ <h2>We start with schedule changes in a few weeks, and stay.</h2>
+ <div><p>If this is the direction you want for Cheers Travel, reply yes and we will send the plan for the first phase.</p>
+ <div class="w"><b>The Beyond Horizon</b>, a software studio in India. thebeyondhorizon.com</div></div>
+</section>
+<footer><span>Concept by The Beyond Horizon for Cheers Travel &amp; Fly Fare. Not affiliated.</span><span>Names, bookings, flights and amounts are examples.</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>Math.round(n).toLocaleString('en-AU');
+/* BOARD */
+const F=[['06:10','QF 683','MELBOURNE','T1','BOARDING'],['07:40','SQ 279','SINGAPORE','I','ON TIME'],['09:05','MH 138','KUALA LUMPUR','I','ON TIME'],['11:20','QR 915','DOHA','I','ON TIME'],['13:45','EK 441','DUBAI','I','ON TIME'],['15:30','VA 425','SYDNEY','T1','ON TIME']];
+const W=[5,6,12,2,8];
+function cells(t,n){t=(t+' '.repeat(n)).slice(0,n);return t.split('').map(ch=>`<span class="c">${ch===' '?'&nbsp;':ch}</span>`).join('')}
+function drawBoard(){$('#rows').innerHTML=F.map((r,i)=>`<div class="row" id="r${i}">${r.map((v,j)=>`<div class="cells ${j===4?'st':''}">${cells(v,W[j])}</div>`).join('')}</div>`).join('')}
+function setCells(el,t,n){t=(t+' '.repeat(n)).slice(0,n);[...el.children].forEach((c,k)=>{const ch=t[k];const v=ch===' '?' ':ch;if(c.textContent!==v){setTimeout(()=>{c.classList.remove('f');void c.offsetWidth;c.classList.add('f');c.textContent=v},reduce?0:k*45)}})}
+let T=[];
+function play(){T.forEach(clearTimeout);T=[];drawBoard();$('#auto').classList.remove('on');['n1','n2','n3'].forEach(x=>$('#'+x).textContent='0');
+ const r=$('#r1');
+ T.push(setTimeout(()=>{r.classList.add('alert');setCells(r.children[0],'10:25',5);setCells(r.children[4],'RETIMED',8)},reduce?0:1300));
+ T.push(setTimeout(()=>{$('#auto').classList.add('on');const tg=[31,4,3];['n1','n2','n3'].forEach((x,i)=>{let v=0;const iv=setInterval(()=>{v++;$('#'+x).textContent=v;if(v>=tg[i])clearInterval(iv)},reduce?0:55)})},reduce?0:2600));
+ T.push(setTimeout(()=>{r.classList.remove('alert');r.classList.add('done');setCells(r.children[4],'NOTIFIED',8)},reduce?0:5200));}
+play();$('#again').onclick=play;
+/* WHATSAPP */
+const L={en:{a:'Hi Harpreet, Singapore Airlines has moved your flight SQ 279 Adelaide to Singapore on Sat 14 Dec.',o:'Was',n:'Now',c:'Your connection to Delhi still works. What would you like to do?',b:['Accept new time','See other flights','Call me'],ok:'Done. Your new e-ticket is attached and your booking is updated. Safe travels.',me:'Accept new time'},
+ hi:{a:'नमस्ते हरप्रीत जी, Singapore Airlines ने 14 दिसंबर की आपकी फ्लाइट SQ 279 एडिलेड से सिंगापुर का समय बदल दिया है।',o:'पहले',n:'अब',c:'दिल्ली की कनेक्शन फ्लाइट ठीक है। आप क्या करना चाहेंगे?',b:['नया समय मंज़ूर','दूसरी फ्लाइट देखें','मुझे कॉल करें'],ok:'हो गया। नया ई-टिकट साथ में है और बुकिंग अपडेट हो गई है। शुभ यात्रा।',me:'नया समय मंज़ूर'},
+ pa:{a:'ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਹਰਪ੍ਰੀਤ ਜੀ, Singapore Airlines ਨੇ 14 ਦਸੰਬਰ ਦੀ ਤੁਹਾਡੀ ਫਲਾਈਟ SQ 279 ਐਡੀਲੇਡ ਤੋਂ ਸਿੰਗਾਪੁਰ ਦਾ ਸਮਾਂ ਬਦਲ ਦਿੱਤਾ ਹੈ।',o:'ਪਹਿਲਾਂ',n:'ਹੁਣ',c:'ਦਿੱਲੀ ਵਾਲੀ ਕੁਨੈਕਸ਼ਨ ਠੀਕ ਹੈ। ਤੁਸੀਂ ਕੀ ਕਰਨਾ ਚਾਹੋਗੇ?',b:['ਨਵਾਂ ਸਮਾਂ ਮਨਜ਼ੂਰ','ਹੋਰ ਫਲਾਈਟਾਂ ਵੇਖੋ','ਮੈਨੂੰ ਕਾਲ ਕਰੋ'],ok:'ਹੋ ਗਿਆ। ਨਵੀਂ ਈ-ਟਿਕਟ ਨਾਲ ਹੈ ਅਤੇ ਬੁਕਿੰਗ ਅੱਪਡੇਟ ਹੋ ਗਈ ਹੈ। ਸਫ਼ਰ ਮੁਬਾਰਕ।',me:'ਨਵਾਂ ਸਮਾਂ ਮਨਜ਼ੂਰ'}};
+let lang='en',acc=false;
+function drawChat(){const t=L[lang];$('#chat').innerHTML=`<div class="bub">${t.a}<div class="tkt">${t.o}: <s>07:40</s> &nbsp; ${t.n}: <b>10:25</b></div>${t.c}<small>03:14</small></div>`+(acc?`<div class="bub me">${t.me}<small>07:02 ✓✓</small></div><div class="bub">${t.ok}<small>07:02</small></div>`:`<div class="opts">${t.b.map((x,i)=>`<button onclick="${i===0?'acceptIt()':''}">${x}</button>`).join('')}</div>`)}
+window.acceptIt=()=>{acc=true;drawChat()};
+$$('#langs button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;$$('#langs button').forEach(x=>x.classList.toggle('on',x===b));drawChat()});drawChat();
+/* REFUND */
+const S=[['Refund requested','2 Dec · flight cancelled by the airline'],['Sent to Air India','2 Dec · reference AI-RF-55821'],['Approved by Air India','Expected by 20 Dec'],['Money on its way','To your card ending 4471'],['Refunded','AUD 1,846 back on your card']];
+const P=[['With Air India. Day 12 of their 30 day window.',40],['Approved. Air India is releasing the money.',70],['On its way to your card, usually 3 to 5 days.',88],['Refunded in full. Thank you for your patience.',100]];
+let rs=2;
+function drawR(){$('#tl').innerHTML=S.map((s,i)=>`<li class="${i<rs?'ok':i===rs?'now':''}"><b>${s[0]}</b>${s[1]}</li>`).join('');const p=P[Math.min(rs-2,3)];$('#rtxt').textContent=p[0];$('#rr').style.strokeDashoffset=100-p[1];$('#rstep').textContent=rs>=4?'Refund complete':'Move to next step'}
+$('#rstep').onclick=()=>{if(rs<4){rs++;drawR()}};drawR();
+/* RECON */
+const B=[['CT-47712','QR','2,310','2,310','m'],['CT-47738','SQ','1,184','1,232','x','Card fee not passed on'],['CT-47751','EK','3,920','3,920','m'],['CT-47790','AI','1,846','0','w','Refund due from airline'],['CT-47802','MH','968','968','m'],['CT-47815','QF','642','642','m'],['CT-47829','EY','2,755','2,705','x','Fare difference not collected'],['CT-47833','TG','1,390','1,390','m']];
+function drawB(){$('#rcb').innerHTML=B.map((b,i)=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td><td><span class="pill ${b[4]}">${b[4]==='m'?'Matched':b[5]}</span></td><td>${b[4]==='m'?'':`<button class="fix" onclick="fixB(${i})">Resolve</button>`}</td></tr>`).join('')}
+window.fixB=i=>{B[i][4]='m';drawB();$('#mt').textContent=+$('#mt').textContent+1;$('#mm').textContent=+$('#mm').textContent-1};drawB();
+/* SCROLL */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('.ch').forEach(c=>c.classList.remove('on'));e.target.classList.add('on');const v=+e.target.dataset.v;$('#frame').classList.toggle('wide',v===2);$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v'+v))}),{rootMargin:'-45% 0px -45% 0px'});
+$$('.ch').forEach(c=>io.observe(c));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('#arcOn').style.strokeDashoffset=0}),{threshold:.4}).observe($('.route'));
+</script></body></html>
