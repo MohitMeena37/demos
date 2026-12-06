@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Time Global, one shipment view across six offices · a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2747;--navy2:#16355e;--sig:#ffc93c;--teal:#1aa39a;--foam:#f1f4f2;--ink:#0d1b2e;--mute:#5d6b7a;--line:rgba(13,27,46,.12);
+--d:'Red Hat Display',sans-serif;--s:'Red Hat Text',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--s);color:var(--ink);background:var(--foam);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px;border-radius:4px}
+button{font-family:var(--s)}
+.hero{min-height:100vh;background:var(--navy);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center;padding:110px 5vw 60px;position:relative;overflow:hidden}
+.top{position:absolute;top:0;left:0;right:0;padding:24px 5vw;display:flex;justify-content:space-between;align-items:center}
+.word{font-family:var(--d);font-weight:900;font-size:21px;letter-spacing:-.01em}.word span{color:var(--sig)}
+.top small{font-size:12.5px;color:rgba(255,255,255,.55);max-width:320px;text-align:right;line-height:1.5}
+.hl h1{font-family:var(--d);font-weight:900;font-size:clamp(46px,5.4vw,92px);line-height:.98;letter-spacing:-.025em}
+.hl p{margin-top:24px;font-size:clamp(16px,1.25vw,19px);line-height:1.65;color:rgba(255,255,255,.78);max-width:520px}
+.clockwrap{position:relative;aspect-ratio:1/1;max-height:76vh;justify-self:center;width:100%}
+#clock{position:absolute;inset:0;width:100%;height:100%}
+.feed{position:absolute;right:-1vw;bottom:2%;width:290px;display:flex;flex-direction:column;gap:8px}
+.wa{background:#fff;color:var(--ink);border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:12.5px;line-height:1.4;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(10px);transition:all .45s}
+.wa.on{opacity:1;transform:none}.wa b{display:block;font-size:11px;color:var(--teal);margin-bottom:2px}
+.band{background:var(--sig)}
+.band .in{max-width:1440px;margin:0 auto;padding:9vh 5vw;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:4vw}
+.band h2{font-family:var(--d);font-weight:900;font-size:clamp(28px,2.7vw,44px);line-height:1.06;letter-spacing:-.015em}
+.band .n{font-family:var(--d);font-weight:900;font-size:clamp(44px,4.4vw,74px);line-height:1}
+.band p{margin-top:10px;font-size:15.5px;line-height:1.55}
+.band cite{display:block;margin-top:8px;font-style:normal;font-size:12.5px;opacity:.65}
+.story{max-width:1440px;margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:5vw}
+.chapters{padding:8vh 0 14vh}
+.ch{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.ch.on{opacity:1}
+.ch .tag{font-size:14.5px;font-weight:700;color:var(--teal);margin-bottom:12px}
+.ch h2{font-family:var(--d);font-weight:900;font-size:clamp(32px,3.1vw,50px);line-height:1.04;letter-spacing:-.02em;margin-bottom:18px}
+.ch p{font-size:17.5px;line-height:1.62;color:#2f3d4d;margin-bottom:18px}
+.ch ul{list-style:none;border-top:1px solid var(--line)}
+.ch li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}
+.try{margin-top:16px;font-size:14.5px;color:var(--mute)}.try b{color:var(--ink)}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.dev{position:relative;background:#fff;overflow:hidden;box-shadow:0 0 0 10px var(--navy),0 50px 100px -30px rgba(13,27,46,.5);transition:width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),border-radius .8s}
+.dev.s0{width:350px;height:690px;border-radius:44px}
+.dev.s1{width:min(100%,820px);height:560px;border-radius:12px}
+.dev.s2{width:min(100%,700px);height:560px;border-radius:28px}
+.view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s .25s;display:flex;flex-direction:column;gap:12px;padding:22px}
+.view.on{opacity:1;pointer-events:auto}
+#v0{padding:44px 16px 16px;background:var(--foam)}
+.view h3{font-family:var(--d);font-weight:900;font-size:23px;letter-spacing:-.01em}
+.sub{font-size:12.5px;color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:10px}
+.card{background:#fff;border-radius:16px;padding:14px;border:1px solid #e3e8ec}
+.box{background:var(--navy);color:#fff;border-radius:16px;padding:14px}
+.box .c{font-family:var(--d);font-weight:900;font-size:19px}
+.ms{display:flex;flex-direction:column;gap:0;position:relative;padding-left:22px}
+.ms div{position:relative;padding:7px 0;font-size:13px;color:#9aa6b2}
+.ms div:before{content:'';position:absolute;left:-18px;top:11px;width:10px;height:10px;border-radius:50%;background:#dfe5ea}
+.ms div.done{color:var(--ink)}.ms div.done:before{background:var(--teal)}
+.ms div.now{color:var(--ink);font-weight:700}.ms div.now:before{background:var(--sig);box-shadow:0 0 0 4px rgba(255,201,60,.35)}
+.ms:before{content:'';position:absolute;left:8px;top:14px;bottom:14px;width:2px;background:#e3e8ec}
+.go{border:0;background:var(--navy);color:#fff;border-radius:22px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer}
+.go.y{background:var(--sig);color:var(--ink)}.go.done{background:#e1f4f1;color:#0e6d66}
+.pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.pill.g{background:#e1f4f1;color:#0e6d66}.pill.a{background:#fff4d6;color:#8a5d00}.pill.r{background:#fde7e4;color:#b0321f}.pill.n{background:#eef1f3;color:#5d6b7a}
+.docs{display:grid;grid-template-columns:200px 1fr;gap:16px;flex:1;min-height:0}
+.dl{display:flex;flex-direction:column;gap:8px}
+.doc{border:1px solid #e3e8ec;border-radius:10px;padding:10px;font-size:12.5px;display:flex;gap:10px;align-items:center}
+.doc i{width:26px;height:32px;border-radius:4px;background:#eef1f3;display:block;flex-shrink:0;position:relative}
+.doc i:after{content:'';position:absolute;left:5px;right:5px;top:8px;height:2px;background:#c7d0d8;box-shadow:0 5px 0 #c7d0d8,0 10px 0 #c7d0d8}
+.doc.read i{background:#e1f4f1}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:11px;color:var(--mute);font-weight:700;padding:6px;border-bottom:1px solid #eee}
+td{padding:8px 6px;border-bottom:1px solid #f1f3f5}
+td.f{color:var(--mute)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kp div{background:var(--foam);border-radius:12px;padding:10px 12px}.kp b{display:block;font-family:var(--d);font-weight:900;font-size:22px}.kp span{font-size:11.5px;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid #d5dde4;background:#fff;border-radius:20px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.years{background:var(--navy);color:#fff;padding:14vh 5vw 12vh}
+.yi{max-width:1440px;margin:0 auto}
+.years h2{font-family:var(--d);font-weight:900;font-size:clamp(42px,5vw,84px);line-height:1;letter-spacing:-.025em;max-width:14ch}
+.years .lede{margin-top:20px;font-size:18.5px;line-height:1.6;color:rgba(255,255,255,.75);max-width:580px}
+.stack{margin-top:9vh;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:end}
+.col{display:flex;flex-direction:column-reverse;gap:8px}
+.ctr{height:46px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 3px,transparent 3px 14px),var(--c,#1aa39a)}
+.col .ct{background:#fff;color:var(--ink);border-radius:10px;padding:22px}
+.ct .y{font-family:var(--d);font-weight:900;color:var(--teal);font-size:15px}
+.ct h3{font-family:var(--d);font-weight:900;font-size:clamp(22px,2vw,30px);line-height:1.1;margin:6px 0 12px;letter-spacing:-.01em}
+.ct li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.why{margin-top:11vh;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:3vw;border-top:1px solid rgba(255,255,255,.18);padding-top:6vh}
+.why h3{font-family:var(--d);font-weight:900;font-size:clamp(28px,2.6vw,40px);line-height:1.05;letter-spacing:-.015em}
+.why b{display:block;font-size:16.5px;margin-bottom:6px;color:var(--sig)}
+.why p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.78)}
+.close{max-width:1440px;margin:0 auto;padding:14vh 5vw 9vh;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:end}
+.close h2{font-family:var(--d);font-weight:900;font-size:clamp(40px,4.4vw,72px);line-height:1;letter-spacing:-.025em}
+.close p{font-size:18px;line-height:1.6;color:#2f3d4d;margin-bottom:14px}
+.close .w{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--mute);line-height:1.6}.close .w b{color:var(--ink)}
+footer{max-width:1440px;margin:0 auto;padding:22px 5vw 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--mute)}
+@media (max-width:1080px){.hero,.band .in,.story,.stack,.why,.close,.docs{grid-template-columns:1fr}.feed{position:relative;right:auto;width:auto}.stage{order:-1}.sticky{position:relative;height:auto;padding:5vh 0}.ch{min-height:auto;padding:7vh 0;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<section class="hero" aria-label="Introduction">
+ <div class="top"><div class="word">Time <span>Global</span></div><small>A concept made for Time Global Shipping by The Beyond Horizon. Not affiliated. Sample data.</small></div>
+ <div class="hl"><h1>Six offices. Four countries. One clock every customer can read.</h1>
+  <p>A shipment system that belongs to Time Global: every job from Dubai, Sharjah, Navi Mumbai, Cochin, Jakarta and Leeds on one board, customers told on WhatsApp at every milestone, and shipping documents read by AI instead of retyped.</p></div>
+ <div class="clockwrap" aria-hidden="true"><canvas id="clock"></canvas><div class="feed" id="feed"></div></div>
+</section>
+
+<section class="band" aria-label="Why now"><div class="in">
+ <h2>A forwarder's real product is the answer to "where is my cargo?". The faster it arrives, the longer the customer stays.</h2>
+ <div><div class="n">6</div><p>Offices in the UAE, India, Indonesia and the UK, each running its own jobs, documents and customers.</p><cite>timeglobalshipping.com</cite></div>
+ <div><div class="n">1 by 1</div><p>Track and Trace on the site takes one number at a time. Customers with ten containers moving want them all in one place.</p><cite>timeglobalshipping.com</cite></div>
+ <div><div class="n">New</div><p>A renovated office and, in your own words, the next era of growth. Systems are what let growth stay profitable.</p><cite>Time Global Shipping, LinkedIn</cite></div>
+</div></section>
+
+<section class="story" aria-label="The system">
+ <div class="chapters">
+  <article class="ch on" data-v="0"><div class="tag">First: customers who never have to ask</div>
+   <h2>Every milestone, on WhatsApp, before the customer thinks to call.</h2>
+   <p>A customer portal and app where importers see all their shipments at once, with every milestone sent to them on WhatsApp the moment it happens: booked, loaded, sailed, arrived, cleared, delivered. Your sales team stops chasing status and starts selling.</p>
+   <ul><li>All of a customer's shipments in one view</li><li>WhatsApp updates at each milestone</li><li>Documents and invoices downloadable from the portal</li></ul>
+   <div class="try"><b>Try it:</b> move the shipment to its next milestone.</div></article>
+  <article class="ch" data-v="1"><div class="tag">Then: documents read, not retyped</div>
+   <h2>Drop in the bill of lading, invoice and packing list. The job fills itself.</h2>
+   <p>AI reads every shipping document, fills the job with shipper, consignee, HS codes, containers and weights, and flags anything that does not match between documents before it becomes a customs hold.</p>
+   <ul><li>Bills of lading, invoices and packing lists read automatically</li><li>Mismatches flagged before customs sees them</li><li>Hours of data entry per job handed back to the team</li></ul>
+   <div class="try"><b>Try it:</b> read the documents.</div></article>
+  <article class="ch" data-v="2"><div class="tag">Later: the whole group on one screen</div>
+   <h2>Jobs, margins and unpaid invoices, office by office.</h2>
+   <p>Management sees every office on one board: live jobs, margin per job, invoices overdue and which customers have gone quiet. Decisions about lanes, staff and credit come from the same numbers in Dubai and in Leeds.</p>
+   <ul><li>Margin per job and per lane</li><li>Overdue invoices by customer and office</li><li>Customers whose volume is dropping, flagged early</li></ul>
+   <div class="try"><b>Try it:</b> switch the office.</div></article>
+ </div>
+ <div class="stage"><div class="sticky"><div class="dev s0" id="dev" role="region" aria-label="Shipment system preview">
+  <div class="view on" id="v0">
+   <div class="row"><div><div class="sub">Electronics importer, Sharjah</div><h3>My shipments</h3></div><span class="pill g">12 moving</span></div>
+   <div class="box"><div class="row" style="color:rgba(255,255,255,.65);font-size:12px"><span>Sea · FCL 2 x 40HC</span><span>TGS-24-1187</span></div><div class="c" style="margin-top:4px">Nhava Sheva to Jebel Ali</div><div class="row" style="margin-top:6px;color:rgba(255,255,255,.75);font-size:12px"><span>ETA 11 Dec</span><span id="st">On the water</span></div></div>
+   <div class="card ms" id="ms"></div>
+   <div class="card" style="padding:10px 12px"><div class="sub">Sent on WhatsApp</div><div id="wam" style="font-size:13px;margin-top:4px;line-height:1.45"></div></div>
+   <div class="card" style="padding:10px 12px"><div class="row"><span><b>Jebel Ali to Riyadh</b><br><span class="sub">Road · 1 x 40HC · ETA 9 Dec</span></span><span class="pill g">On the road</span></div></div>
+   <div class="row" style="margin-top:auto"><span class="sub">Invoice and BL in Documents</span><button class="go y" id="nxt">Next milestone</button></div>
+  </div>
+  <div class="view" id="v1">
+   <div class="row"><div><h3>New job from documents</h3><div class="sub">Sample job · Jakarta to Dubai, LCL</div></div><button class="go y" id="rd">Read documents</button></div>
+   <div class="docs"><div class="dl" id="dl"><div class="doc"><i></i><div>Bill of lading<div class="sub">BL_JKT_0412.pdf</div></div></div><div class="doc"><i></i><div>Commercial invoice<div class="sub">INV_8831.pdf</div></div></div><div class="doc"><i></i><div>Packing list<div class="sub">PL_8831.xlsx</div></div></div><div class="sub" id="rs" style="margin-top:6px">Waiting to read</div></div>
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0"><table><thead><tr><th>Field</th><th>Found</th><th>Check</th></tr></thead><tbody id="fl"></tbody></table>
+     <div class="row"><span class="sub" id="fm">Fields fill in when the documents are read.</span><button class="go" id="cj" disabled style="opacity:.4">Create job</button></div>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="card" style="padding:10px 12px"><div class="sub">Job created as</div><b>TGS-24-1214</b><div class="sub">Dubai office · sea desk</div></div><div class="card" style="padding:10px 12px"><div class="sub">Next steps drafted</div><div style="font-size:12.5px;line-height:1.5">Email to shipper about weight<br>Customs pre-filing on arrival</div></div></div></div></div>
+  </div>
+  <div class="view" id="v2">
+   <div class="row"><div><h3>Group board</h3><div class="sub">This month · sample figures</div></div><div class="chips" id="of"><button class="on" data-o="0">All offices</button><button data-o="1">Dubai</button><button data-o="2">Navi Mumbai</button><button data-o="3">Leeds</button></div></div>
+   <div class="kp" id="kp"></div>
+   <table><thead><tr><th>Customer</th><th>Office</th><th>Jobs</th><th>Margin</th><th>Status</th></tr></thead><tbody id="gt"></tbody></table>
+   <div><div class="sub" style="margin-bottom:6px">Margin by lane</div><div id="ln"></div></div>
+   <div class="row" style="margin-top:auto"><span class="sub">Same numbers for every office, updated as jobs move</span><button class="go">Export for the board</button></div>
+  </div>
+ </div></div></div>
+</section>
+
+<section class="years" aria-label="How we stay your tech team for years"><div class="yi">
+ <h2>How we stay Time Global's tech team for years.</h2>
+ <p class="lede">Container by container, each year stacks on the last. The same engineers stay with you every month, on Gulf hours.</p>
+ <div class="stack">
+  <div class="col"><div class="ct"><div class="y">Year 1</div><h3>Customers informed</h3><ul><li>Customer portal and app</li><li>WhatsApp milestones on every job</li><li>Documents and invoices online</li></ul></div><div class="ctr" style="--c:#1aa39a"></div></div>
+  <div class="col"><div class="ct"><div class="y">Year 2</div><h3>Documents automated</h3><ul><li>AI reading of BL, invoice and packing list</li><li>Mismatch checks before customs</li><li>Instant quotes for regular lanes</li></ul></div><div class="ctr" style="--c:#1aa39a"></div><div class="ctr" style="--c:#ffc93c"></div></div>
+  <div class="col"><div class="ct"><div class="y">Year 3 and on</div><h3>The group run as one</h3><ul><li>Margin and credit by office and lane</li><li>Agent network jobs shared in one system</li><li>New offices live in days, not months</li></ul></div><div class="ctr" style="--c:#1aa39a"></div><div class="ctr" style="--c:#ffc93c"></div><div class="ctr" style="--c:#e8eef3"></div></div>
+ </div>
+ <div class="why"><h3>Why a team, and why us.</h3>
+  <div><b>Your offices, our hours</b><p>We work from India, the same day as Dubai, Mumbai and Cochin, and overlap with Jakarta and Leeds.</p></div>
+  <div><b>One team for web, app, AI and ERP</b><p>The portal, the WhatsApp flows, the document AI and the back office come from the same engineers. You own the code and the data.</p></div>
+  <div><b>Proven in production</b><p>We built and run a nine stage factory system at Bang Diamond Tools, in daily use. Our CTO is from IIT Roorkee.</p></div>
+ </div>
+</div></section>
+
+<section class="close" aria-label="Next step">
+ <h2>We start with WhatsApp milestones in a few weeks, and stay.</h2>
+ <div><p>If this is the direction you want for Time Global, reply yes and we will send the plan for the first phase.</p>
+ <div class="w"><b>The Beyond Horizon</b>, a software studio in India. thebeyondhorizon.com</div></div>
+</section>
+<footer><span>Concept by The Beyond Horizon for Time Global Shipping. Not affiliated.</span><span>Customers, jobs and figures in the screens are examples.</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* HERO CLOCK: offices as hours, shipments as hands */
+const cv=$('#clock'),cx=cv.getContext('2d');let W,H;
+function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+const OF=[['Dubai',0],['Sharjah',1.2],['Leeds',3.6],['Jakarta',6],['Cochin',8.2],['Navi Mumbai',9.6]];
+const pos=(h,R)=>{const a=(h/12)*Math.PI*2-Math.PI/2;return[W/2+Math.cos(a)*R,H/2+Math.sin(a)*R]};
+const SH=[[5,0,0],[3,1,2.2],[2,0,4.1],[4,5,1.1],[0,3,5.3],[5,1,3.4]];
+const t0=performance.now();
+function frame(now){const t=(now-t0)/1000;cx.clearRect(0,0,W,H);const R=Math.min(W,H)*.42;
+ cx.strokeStyle='rgba(255,255,255,.14)';cx.lineWidth=1;cx.beginPath();cx.arc(W/2,H/2,R,0,7);cx.stroke();cx.beginPath();cx.arc(W/2,H/2,R*.72,0,7);cx.stroke();
+ for(let i=0;i<60;i++){const a=i/60*Math.PI*2;const r1=R*(i%5?.97:.93);cx.strokeStyle=i%5?'rgba(255,255,255,.18)':'rgba(255,255,255,.4)';cx.lineWidth=i%5?1:2;cx.beginPath();cx.moveTo(W/2+Math.cos(a)*r1,H/2+Math.sin(a)*r1);cx.lineTo(W/2+Math.cos(a)*R,H/2+Math.sin(a)*R);cx.stroke()}
+ SH.forEach(([a,b,off])=>{const A=pos(OF[a][1],R*.72),B=pos(OF[b][1],R*.72);const k=reduce?.6:((t*.12+off/6)%1);
+  cx.strokeStyle='rgba(26,163,154,.35)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(A[0],A[1]);cx.quadraticCurveTo(W/2,H/2,B[0],B[1]);cx.stroke();
+  const x=(1-k)*(1-k)*A[0]+2*(1-k)*k*W/2+k*k*B[0],y=(1-k)*(1-k)*A[1]+2*(1-k)*k*H/2+k*k*B[1];cx.fillStyle='#ffc93c';cx.fillRect(x-6,y-3.5,12,7)});
+ OF.forEach(([n,h])=>{const p=pos(h,R*.72);cx.fillStyle='#fff';cx.beginPath();cx.arc(p[0],p[1],6,0,7);cx.fill();cx.fillStyle='rgba(255,255,255,.9)';cx.font='700 13px Red Hat Text';const q=pos(h,R*.72+26);cx.textAlign=q[0]<W/2-10?'right':q[0]>W/2+10?'left':'center';cx.fillText(n,q[0],q[1]+4)});
+ const sec=reduce?0:t*.25;cx.strokeStyle='#ffc93c';cx.lineWidth=3;cx.beginPath();cx.moveTo(W/2,H/2);cx.lineTo(W/2+Math.cos(sec-Math.PI/2)*R*.6,H/2+Math.sin(sec-Math.PI/2)*R*.6);cx.stroke();
+ cx.fillStyle='#ffc93c';cx.beginPath();cx.arc(W/2,H/2,7,0,7);cx.fill();cx.textAlign='left';
+ requestAnimationFrame(frame)}
+document.fonts.ready.then(()=>{size();addEventListener('resize',size);requestAnimationFrame(frame)});
+const FD=[['Time Global · Jebel Ali','Your 2 x 40HC from Nhava Sheva have arrived. Customs filing started.'],['Time Global · Jakarta','LCL booking confirmed. Cargo cut off Thursday 4pm.'],['Time Global · Leeds','Your air shipment cleared at Manchester. Delivery tomorrow.'],['Time Global · Cochin','Container loaded. Sailing tonight, ETA Jebel Ali 14 Dec.']];
+let fi=0;function pushF(){const f=$('#feed');const d=document.createElement('div');d.className='wa';const e=FD[fi%FD.length];d.innerHTML=`<b>${e[0]}</b>${e[1]}`;f.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));if(f.children.length>2)f.removeChild(f.firstChild);fi++}
+pushF();setInterval(pushF,reduce?7000:3200);
+/* MILESTONES */
+const MS=[['Booked','Booking confirmed with the line. Cut off 3 Dec.'],['Loaded at Nhava Sheva','Both containers loaded on board.'],['Sailed','Vessel sailed. ETA Jebel Ali 11 Dec.'],['Arrived Jebel Ali','Arrived at Jebel Ali. Customs filing started.'],['Customs cleared','Cleared by Dubai Customs. Delivery booked.'],['Delivered','Delivered to your Sharjah warehouse. POD in Documents.']];
+let mi=2;function drawM(){$('#ms').innerHTML=MS.map((m,i)=>`<div class="${i<mi?'done':i===mi?'now':''}">${m[0]}</div>`).join('');$('#wam').textContent=MS[mi][1];$('#st').textContent=MS[mi][0];$('#nxt').textContent=mi===MS.length-1?'Delivered':'Next milestone'}
+$('#nxt').onclick=()=>{if(mi<MS.length-1){mi++;drawM()}};drawM();
+/* DOCUMENTS */
+const FL=[['Shipper','PT Sinar Elektronik, Jakarta','g','Matches'],['Consignee','Electronics importer, Sharjah','g','Matches'],['HS code','8517.62','g','Matches'],['Packages','48 cartons','g','Matches'],['Gross weight','BL 1,240 kg · PL 1,310 kg','r','Weight differs'],['Incoterm','FOB Jakarta','g','Matches']];
+function drawF(read){$('#fl').innerHTML=FL.map(f=>`<tr><td class="f">${f[0]}</td><td>${read?f[1]:'·'}</td><td>${read?`<span class="pill ${f[2]}">${f[3]}</span>`:'<span class="pill n">Waiting</span>'}</td></tr>`).join('')}drawF(false);
+$('#rd').onclick=()=>{$$('.doc').forEach(d=>d.classList.add('read'));$('#rs').textContent='3 documents read in 9 seconds';drawF(true);$('#fm').innerHTML='<b>1 mismatch:</b> weight on the BL and packing list differ. Ask the shipper before filing.';$('#cj').disabled=false;$('#cj').style.opacity=1;$('#rd').textContent='Read';$('#rd').classList.add('done')};
+/* GROUP */
+const GB=[{k:[['412','Live jobs'],['14.2%','Avg margin'],['AED 1.9M','Overdue'],['3','Customers quiet']],r:[['Building materials trader','Dubai','38','16%','g','Growing'],['Ship spares buyer','Sharjah','21','22%','g','Steady'],['FMCG distributor','Navi Mumbai','44','9%','a','Margin low'],['Retail importer','Leeds','12','13%','r','Invoices 60+ days'],['Oil and gas contractor','Dubai','7','19%','a','Volume down 40%']]},
+{k:[['168','Live jobs'],['15.1%','Avg margin'],['AED 820K','Overdue'],['1','Customers quiet']],r:[['Building materials trader','Dubai','38','16%','g','Growing'],['Oil and gas contractor','Dubai','7','19%','a','Volume down 40%'],['Food importer','Dubai','26','12%','g','Steady'],['Project cargo client','Dubai','4','24%','g','New']]},
+{k:[['121','Live jobs'],['11.8%','Avg margin'],['INR 64L','Overdue'],['1','Customers quiet']],r:[['FMCG distributor','Navi Mumbai','44','9%','a','Margin low'],['Pharma exporter','Navi Mumbai','30','14%','g','Steady'],['Textile exporter','Navi Mumbai','18','12%','r','Invoices 45+ days']]},
+{k:[['34','Live jobs'],['13.4%','Avg margin'],['GBP 41K','Overdue'],['1','Customers quiet']],r:[['Retail importer','Leeds','12','13%','r','Invoices 60+ days'],['Auto parts buyer','Leeds','9','15%','g','Steady'],['Furniture importer','Leeds','6','11%','a','Volume down 25%']]}];
+const LN=[['India to UAE, sea',17],['Indonesia to UAE, LCL',14],['UAE to KSA, road',12],['UK imports, air',10]];
+function drawG(i){const g=GB[i];$('#ln').innerHTML=LN.map(l=>`<div style="display:grid;grid-template-columns:170px 1fr 40px;gap:10px;align-items:center;font-size:12.5px;padding:3px 0"><span>${l[0]}</span><div style="height:9px;background:#eef1f3;border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:${l[1]*5}%;background:#1aa39a"></i></div><b>${l[1]}%</b></div>`).join('');$('#kp').innerHTML=g.k.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');$('#gt').innerHTML=g.r.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="pill ${r[4]}">${r[5]}</span></td></tr>`).join('')}
+$$('#of button').forEach(b=>b.onclick=()=>{$$('#of button').forEach(x=>x.classList.toggle('on',x===b));drawG(+b.dataset.o)});drawG(0);
+/* SCROLL */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('.ch').forEach(c=>c.classList.remove('on'));e.target.classList.add('on');const v=e.target.dataset.v;$('#dev').className='dev s'+v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v'+v))}),{rootMargin:'-45% 0px -45% 0px'});
+$$('.ch').forEach(c=>io.observe(c));
+</script></body></html>
