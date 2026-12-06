@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Power Hub, the contractor counter · a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--panel:#eceeea;--graph:#1b1d1f;--r:#d8342c;--y:#f2b705;--b:#2155c4;--earth:#3a9d4f;--mute:#5f6560;--line:rgba(27,29,31,.12);
+--d:'Barlow Condensed',sans-serif;--s:'Barlow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--s);color:var(--graph);background:var(--panel);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:4px}
+button{font-family:var(--s)}
+.hero{min-height:100vh;background:var(--graph);color:#f4f5f2;display:grid;grid-template-columns:1fr 1.15fr;gap:3vw;align-items:center;padding:110px 5vw 60px;position:relative;overflow:hidden}
+.top{position:absolute;top:0;left:0;right:0;padding:24px 5vw;display:flex;justify-content:space-between;align-items:center}
+.word{font-family:var(--d);font-weight:800;font-size:24px;letter-spacing:.01em}.word i{display:inline-flex;gap:3px;margin-right:10px;vertical-align:middle}.word i b{width:6px;height:18px;border-radius:2px;display:block}
+.top small{font-size:12.5px;color:rgba(244,245,242,.55);max-width:320px;text-align:right;line-height:1.5}
+.hl h1{font-family:var(--d);font-weight:800;font-size:clamp(54px,6.2vw,108px);line-height:.92;text-transform:none}
+.hl p{margin-top:24px;font-size:clamp(16px,1.25vw,19px);line-height:1.65;color:rgba(244,245,242,.78);max-width:520px}
+.scope{position:relative;height:520px;border-radius:18px;background:#111314;border:1px solid #2b2e31;overflow:hidden}
+#wave{position:absolute;inset:0;width:100%;height:100%}
+.band{background:var(--y)}
+.band .in{max-width:1440px;margin:0 auto;padding:9vh 5vw;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:4vw}
+.band h2{font-family:var(--d);font-weight:800;font-size:clamp(32px,3vw,50px);line-height:1}
+.band .n{font-family:var(--d);font-weight:800;font-size:clamp(50px,4.8vw,80px);line-height:.95}
+.band p{margin-top:10px;font-size:15.5px;line-height:1.55}
+.band cite{display:block;margin-top:8px;font-style:normal;font-size:12.5px;opacity:.65}
+.story{max-width:1440px;margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:5vw}
+.chapters{padding:8vh 0 14vh}
+.ch{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.ch.on{opacity:1}
+.ch .tag{font-size:14.5px;font-weight:700;color:var(--b);margin-bottom:12px}
+.ch h2{font-family:var(--d);font-weight:800;font-size:clamp(36px,3.4vw,56px);line-height:.98;margin-bottom:18px}
+.ch p{font-size:17.5px;line-height:1.62;color:#33383a;margin-bottom:18px}
+.ch ul{list-style:none;border-top:1px solid var(--line)}
+.ch li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}
+.try{margin-top:16px;font-size:14.5px;color:var(--mute)}.try b{color:var(--graph)}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.dev{position:relative;background:#fff;overflow:hidden;box-shadow:0 0 0 10px var(--graph),0 50px 100px -30px rgba(0,0,0,.45);transition:width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),border-radius .8s}
+.dev.s0{width:350px;height:690px;border-radius:44px}
+.dev.s1{width:min(100%,820px);height:560px;border-radius:12px}
+.dev.s2{width:min(100%,700px);height:560px;border-radius:28px}
+.view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s .25s;display:flex;flex-direction:column;gap:12px;padding:22px}
+.view.on{opacity:1;pointer-events:auto}
+#v0{padding:44px 16px 16px;background:#f6f7f4}
+.view h3{font-family:var(--d);font-weight:800;font-size:26px;line-height:1}
+.sub{font-size:12.5px;color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:10px}
+.card{background:#fff;border-radius:14px;padding:12px 14px;border:1px solid #e1e4df}
+.ld{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:13.5px;padding:6px 0;border-bottom:1px solid #eef0ec}
+.ld:last-child{border:0}
+.qty{display:flex;gap:6px;align-items:center}.qty button{width:26px;height:26px;border-radius:50%;border:1px solid #d5d9d3;background:#fff;cursor:pointer;font-size:15px;line-height:1}
+.res{background:var(--graph);color:#fff;border-radius:16px;padding:14px}
+.res .k{font-family:var(--d);font-weight:800;font-size:40px;line-height:1;color:var(--y)}
+.go{border:0;background:var(--graph);color:#fff;border-radius:22px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer}
+.go.y{background:var(--y);color:var(--graph)}.go.done{background:#e3f3e6;color:#1f6b33}
+.pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.pill.g{background:#e3f3e6;color:#1f6b33}.pill.a{background:#fff3cd;color:#7d5a00}.pill.r{background:#fbe5e3;color:#a32a22}.pill.n{background:#eef0ec;color:#5f6560}
+.qd{display:grid;grid-template-columns:240px 1fr;gap:16px;flex:1;min-height:0}
+.wa{background:#e9f6e5;border-radius:12px 12px 12px 3px;padding:10px 12px;font-size:12.5px;line-height:1.5;white-space:pre-line}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:11px;color:var(--mute);font-weight:700;padding:6px;border-bottom:1px solid #eee}
+td{padding:8px 6px;border-bottom:1px solid #f1f2ef}
+td.r{text-align:right}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kp div{background:var(--panel);border-radius:12px;padding:10px 12px}.kp b{display:block;font-family:var(--d);font-weight:800;font-size:26px}.kp span{font-size:11.5px;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid #d5d9d3;background:#fff;border-radius:20px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.chips button.on{background:var(--graph);color:#fff;border-color:var(--graph)}
+.years{background:var(--graph);color:#f4f5f2;padding:14vh 5vw 12vh}
+.yi{max-width:1440px;margin:0 auto}
+.years h2{font-family:var(--d);font-weight:800;font-size:clamp(48px,5.4vw,92px);line-height:.94;max-width:14ch}
+.years .lede{margin-top:20px;font-size:18.5px;line-height:1.6;color:rgba(244,245,242,.75);max-width:580px}
+.phases{margin-top:8vh;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.ph{background:#232629;border-radius:14px;padding:24px 22px;border-top:8px solid var(--c)}
+.ph .y{font-family:var(--d);font-weight:700;font-size:17px;color:var(--c)}
+.ph h3{font-family:var(--d);font-weight:800;font-size:clamp(26px,2.3vw,36px);line-height:1;margin:6px 0 14px}
+.ph li{list-style:none;padding:9px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px;line-height:1.45;color:rgba(244,245,242,.85)}
+.why{margin-top:10vh;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:3vw;border-top:1px solid rgba(255,255,255,.15);padding-top:6vh}
+.why h3{font-family:var(--d);font-weight:800;font-size:clamp(32px,2.8vw,46px);line-height:1}
+.why b{display:block;font-size:16.5px;margin-bottom:6px;color:var(--y)}
+.why p{font-size:15px;line-height:1.6;color:rgba(244,245,242,.78)}
+.close{max-width:1440px;margin:0 auto;padding:14vh 5vw 9vh;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:end}
+.close h2{font-family:var(--d);font-weight:800;font-size:clamp(44px,4.8vw,80px);line-height:.95}
+.close p{font-size:18px;line-height:1.6;color:#33383a;margin-bottom:14px}
+.close .w{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--mute);line-height:1.6}.close .w b{color:var(--graph)}
+footer{max-width:1440px;margin:0 auto;padding:22px 5vw 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--mute)}
+@media (max-width:1080px){.hero,.band .in,.story,.phases,.why,.close,.qd{grid-template-columns:1fr}.stage{order:-1}.sticky{position:relative;height:auto;padding:5vh 0}.ch{min-height:auto;padding:7vh 0;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<section class="hero" aria-label="Introduction">
+ <div class="top"><div class="word"><i><b style="background:#d8342c"></b><b style="background:#f2b705"></b><b style="background:#2155c4"></b></i>Power Hub</div><small>A concept made for Power Hub Electrical Trading by The Beyond Horizon. Not affiliated. Sample data.</small></div>
+ <div class="hl"><h1>Steady output, whatever comes in.</h1>
+  <p>Your stabilisers do it for voltage. This does it for orders: contractors size the right stabiliser themselves, send a material list on WhatsApp and get a priced quote across all your brands, and every account's credit and reorders sit on one screen.</p></div>
+ <div class="scope" aria-hidden="true"><canvas id="wave"></canvas></div>
+</section>
+
+<section class="band" aria-label="Why now"><div class="in">
+ <h2>A counter in Al Qusais that carries the catalogue of a much bigger company.</h2>
+ <div><div class="n">38+</div><p>Brands across 15 categories, from Suntek stabilisers and variacs to KNX automation, switchgear and cable.</p><cite>ReachUAE listing</cite></div>
+ <div><div class="n">Online</div><p>Other Dubai sellers already list Suntek stabilisers and variacs online with delivery in 2 to 3 days.</p><cite>Retailer listings</cite></div>
+ <div><div class="n">Since 2021</div><p>An authorised Suntek distributor. The brands are in place. The system around them decides how far they go.</p><cite>Yellow Pages UAE</cite></div>
+</div></section>
+
+<section class="story" aria-label="The system">
+ <div class="chapters">
+  <article class="ch on" data-v="0"><div class="tag">First: contractors size it themselves</div>
+   <h2>A stabiliser selector that ends with a Power Hub order.</h2>
+   <p>A contractor or homeowner adds what they need to protect, a split AC, a fridge, a pump, and the app works out the load, picks the right Suntek model with headroom, and sends the order to your counter. The question "which kVA do I need?" stops costing your team a phone call.</p>
+   <ul><li>Load calculator with sensible headroom</li><li>Right single or three phase model picked</li><li>Order lands on WhatsApp with the model and quantity</li></ul>
+   <div class="try"><b>Try it:</b> add appliances and watch the model change.</div></article>
+  <article class="ch" data-v="1"><div class="tag">Then: material lists priced in minutes</div>
+   <h2>A WhatsApp list in. A priced quote across 38 brands out.</h2>
+   <p>Contractors send lists the way they always do, a photo or a message. AI reads each line, matches it to your catalogue, checks stock, applies that customer's price level and drafts the quote for your team to approve and send back on WhatsApp.</p>
+   <ul><li>Lists read from messages and photos</li><li>Matched to your brands and stock</li><li>Customer price levels applied automatically</li></ul>
+   <div class="try"><b>Try it:</b> price the list.</div></article>
+  <article class="ch" data-v="2"><div class="tag">Later: every account on one screen</div>
+   <h2>Credit, reorders and who has gone quiet.</h2>
+   <p>Every contractor and integrator account in one view: what they buy, what they owe, when they usually reorder, and who has stopped ordering. Your team calls the right customer on the right day instead of waiting for the phone to ring.</p>
+   <ul><li>Credit limits and overdue balances per account</li><li>Reorder reminders from buying patterns</li><li>Accounts going quiet, flagged early</li></ul>
+   <div class="try"><b>Try it:</b> switch the account type.</div></article>
+ </div>
+ <div class="stage"><div class="sticky"><div class="dev s0" id="dev" role="region" aria-label="System preview">
+  <div class="view on" id="v0">
+   <div><div class="sub">Power Hub selector</div><h3>What are you protecting?</h3></div>
+   <div class="card" id="loads"></div>
+   <div class="res"><div class="row" style="color:rgba(255,255,255,.65);font-size:12px"><span>Total load</span><span id="tl">0 W</span></div><div class="k" id="kva">0 kVA</div><div style="font-size:13px;margin-top:4px" id="mdl">Add an appliance</div><div class="sub" style="color:rgba(255,255,255,.6);margin-top:4px">Includes 30% headroom for start-up surges</div></div>
+   <div class="card" style="padding:10px 12px"><div class="row"><span>Delivery to site</span><span class="pill g">Next day, Dubai</span></div></div>
+   <div class="card" style="padding:10px 12px"><div class="sub">Also needed for this load</div><div class="row" style="margin-top:4px"><span>32A MCB and 4mm cable to the unit</span><span class="pill n">Add</span></div></div>
+   <button class="go y" style="margin-top:auto">Order on WhatsApp</button>
+  </div>
+  <div class="view" id="v1">
+   <div class="row"><div><h3>Quote desk</h3><div class="sub">Sample · MEP contractor, Al Quoz · price level B</div></div><button class="go y" id="pq">Price the list</button></div>
+   <div class="qd"><div style="display:flex;flex-direction:column;gap:8px"><div class="sub">Received on WhatsApp, 9:14</div><div class="wa">Salam, need for villa job:
+2.5mm wire red 10 coils
+4mm wire 5 coils
+KNX switch actuator 8ch x2
+MCB 32A x12
+Suntek 10kVA 1ph x1
+Belimo damper actuator x4</div><div class="sub" id="qs">Not priced yet</div></div>
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0"><table><thead><tr><th>Line</th><th>Matched</th><th>Stock</th><th class="r">AED</th></tr></thead><tbody id="ql"></tbody></table>
+     <div class="row"><span class="sub" id="qt">Lines match when the list is priced.</span><button class="go" id="sq" disabled style="opacity:.4">Send quote</button></div>
+     <div class="card" style="padding:10px 12px"><div class="row"><span><b>This customer</b><br><span class="sub">Last order 12 days ago · credit used 62%</span></span><span class="pill a">Pays in 45 days</span></div></div>
+     <div class="wa" style="background:#f1f3ef">Quote Q-2412 ready for approval
+Ducab, Theben, ABB, Suntek, Belimo · 6 lines · valid 7 days</div></div></div>
+  </div>
+  <div class="view" id="v2">
+   <div class="row"><div><h3>Accounts</h3><div class="sub">This month · sample figures</div></div><div class="chips" id="ac"><button class="on" data-a="0">MEP contractors</button><button data-a="1">Integrators</button><button data-a="2">Walk-in</button></div></div>
+   <div class="kp" id="kp"></div>
+   <table><thead><tr><th>Account</th><th>Buys</th><th>Owes</th><th>Next reorder</th><th>Status</th></tr></thead><tbody id="at"></tbody></table>
+   <div><div class="sub" style="margin-bottom:6px">What this group buys, by brand</div><div id="bb"></div></div>
+   <div class="row" style="margin-top:auto"><span class="sub">Call list for today built from the board</span><button class="go">Open call list</button></div>
+  </div>
+ </div></div></div>
+</section>
+
+<section class="years" aria-label="How we stay your tech team for years"><div class="yi">
+ <h2>How we stay Power Hub's tech team for years.</h2>
+ <p class="lede">Three phases, like the supply itself. Each year adds load, and the same engineers keep it balanced every month.</p>
+ <div class="phases">
+  <div class="ph" style="--c:#d8342c"><div class="y">Year 1</div><h3>Orders that size themselves</h3><ul><li>Stabiliser and variac selector</li><li>WhatsApp ordering to your counter</li><li>Catalogue of all brands online</li></ul></div>
+  <div class="ph" style="--c:#f2b705"><div class="y">Year 2</div><h3>Quotes in minutes</h3><ul><li>AI reading of contractor lists</li><li>Stock and price levels applied</li><li>KNX project kit builder for integrators</li></ul></div>
+  <div class="ph" style="--c:#2155c4"><div class="y">Year 3 and on</div><h3>Accounts that grow</h3><ul><li>Credit and overdue tracking</li><li>Reorder reminders from buying patterns</li><li>Reports by brand for your suppliers</li></ul></div>
+ </div>
+ <div class="why"><h3>Why a team, and why us.</h3>
+  <div><b>Built for a trading house</b><p>Catalogue, quotes, stock, credit and WhatsApp in one system, not five tools that do not talk to each other.</p></div>
+  <div><b>One team, every month</b><p>Web, app, AI and back office from the same engineers, on Gulf hours from India. You own the code and the data.</p></div>
+  <div><b>Proven in production</b><p>We built and run a nine stage factory system at Bang Diamond Tools, in daily use. Our CTO is from IIT Roorkee.</p></div>
+ </div>
+</div></section>
+
+<section class="close" aria-label="Next step">
+ <h2>We start with the selector and WhatsApp orders in a few weeks, and stay.</h2>
+ <div><p>If this is the direction you want for Power Hub, reply yes and we will send the plan for the first phase.</p>
+ <div class="w"><b>The Beyond Horizon</b>, a software studio in India. thebeyondhorizon.com</div></div>
+</section>
+<footer><span>Concept by The Beyond Horizon for Power Hub Electrical Trading. Not affiliated.</span><span>Customers, prices and figures in the screens are examples.</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* HERO: unstable in, steady out */
+const cv=$('#wave'),cx=cv.getContext('2d');let W,H;const t0=performance.now();
+function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+function noise(x,t){return Math.sin(x*.013+t*1.7)*.25+Math.sin(x*.031-t*2.3)*.15+(Math.sin(x*.002+t*.6)>.82?-.45:0)}
+function frame(now){const t=reduce?2:(now-t0)/1000;cx.clearRect(0,0,W,H);
+ cx.strokeStyle='rgba(255,255,255,.05)';cx.lineWidth=1;for(let x=0;x<W;x+=32){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}for(let y=0;y<H;y+=32){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
+ const mid=W*.5,bw=110,bh=150;
+ const drawWave=(x0,x1,yc,amp,unstable,col)=>{cx.strokeStyle=col;cx.lineWidth=3;cx.beginPath();for(let x=x0;x<=x1;x+=2){const a=amp*(1+(unstable?noise(x,t):0));const y=yc+Math.sin((x*.045)-t*6)*a;x===x0?cx.moveTo(x,y):cx.lineTo(x,y)}cx.stroke()};
+ const yc=H*.46;
+ drawWave(24,mid-bw/2-10,yc,56,true,'#d8342c');
+ drawWave(mid+bw/2+10,W-24,yc,56,false,'#3a9d4f');
+ cx.fillStyle='#232629';cx.strokeStyle='#3a3e42';cx.lineWidth=2;cx.beginPath();cx.roundRect(mid-bw/2,yc-bh/2,bw,bh,12);cx.fill();cx.stroke();
+ cx.fillStyle='#f2b705';cx.font='800 18px Barlow Condensed';cx.textAlign='center';cx.fillText('STABILISER',mid,yc-44);
+ const vin=Math.round(220+noise(mid,t)*120);cx.fillStyle='#111314';cx.fillRect(mid-38,yc-28,76,40);cx.fillStyle='#3a9d4f';cx.font='700 30px Barlow Condensed';cx.fillText('220V',mid,yc+3);
+ cx.fillStyle='rgba(255,255,255,.55)';cx.font='600 12px Barlow';cx.fillText('OUTPUT',mid,yc+34);
+ cx.textAlign='left';cx.fillStyle='rgba(255,255,255,.75)';cx.font='600 13px Barlow';cx.fillText('Input from the grid',24,40);cx.fillStyle='#d8342c';cx.font='800 34px Barlow Condensed';cx.fillText(vin+'V',24,78);
+ cx.textAlign='right';cx.fillStyle='rgba(255,255,255,.75)';cx.font='600 13px Barlow';cx.fillText('To the equipment',W-24,40);cx.fillStyle='#3a9d4f';cx.font='800 34px Barlow Condensed';cx.fillText('220V',W-24,78);cx.textAlign='left';
+ const ev=[['WhatsApp order','Suntek 10kVA 1ph x1, Al Quoz villa job'],['Quote sent','MEP contractor, 6 lines, 38 brands searched'],['Reorder due','Integrator, KNX actuators, every 3 weeks']];
+ const i=Math.floor(t/3)%ev.length;const y0=H-92;cx.fillStyle='#232629';cx.beginPath();cx.roundRect(24,y0,W-48,64,12);cx.fill();
+ cx.fillStyle='#f2b705';cx.font='700 13px Barlow';cx.fillText(ev[i][0],42,y0+26);cx.fillStyle='#f4f5f2';cx.font='500 15px Barlow';cx.fillText(ev[i][1],42,y0+48);
+ requestAnimationFrame(frame)}
+document.fonts.ready.then(()=>{size();addEventListener('resize',size);requestAnimationFrame(frame)});
+/* SELECTOR */
+const AP=[['Split AC 2 ton',2600,1],['Fridge',300,1],['Water pump 1 hp',750,1],['Washing machine',500,0],['TV and router',250,1]];
+const MD=[[1,'Suntek 1kVA relay, single phase'],[2,'Suntek 2kVA relay, single phase'],[3,'Suntek 3kVA relay, single phase'],[5,'Suntek 5kVA servo, single phase'],[8,'Suntek 8kVA servo, single phase'],[10,'Suntek 10kVA servo, single phase'],[15,'Suntek 15kVA servo, three phase'],[20,'Suntek 20kVA servo, three phase']];
+function drawS(){let w=0;$('#loads').innerHTML=AP.map((a,i)=>{w+=a[1]*a[2];return `<div class="ld"><span>${a[0]}<br><span class="sub">${a[1]} W each</span></span><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Fewer">−</button><b>${a[2]}</b><button data-i="${i}" data-d="1" aria-label="More">+</button></div></div>`}).join('');
+ const k=w*1.3/1000;$('#tl').textContent=w.toLocaleString()+' W';const m=MD.find(x=>x[0]>=k)||MD[MD.length-1];$('#kva').textContent=m[0]+' kVA';$('#mdl').textContent=w?m[1]:'Add an appliance';
+ $$('#loads button').forEach(b=>b.onclick=()=>{const a=AP[+b.dataset.i];a[2]=Math.max(0,Math.min(6,a[2]+ +b.dataset.d));drawS()})}
+drawS();
+/* QUOTE */
+const QL=[['2.5mm red, 10 coils','Ducab 2.5mm LSF red','g','In stock','1,180'],['4mm, 5 coils','Ducab 4mm LSF','g','In stock','930'],['KNX actuator 8ch x2','Theben / Zennio 8ch','a','1 in stock, 1 in 3 days','2,760'],['MCB 32A x12','ABB / Schneider 32A C','g','In stock','420'],['Suntek 10kVA 1ph','Suntek 10kVA servo','g','In stock','2,350'],['Damper actuator x4','Belimo 5Nm','g','In stock','1,640']];
+function drawQ(p){$('#ql').innerHTML=QL.map(q=>`<tr><td>${q[0]}</td><td>${p?q[1]:'·'}</td><td>${p?`<span class="pill ${q[2]}">${q[3]}</span>`:'<span class="pill n">Waiting</span>'}</td><td class="r">${p?q[4]:'·'}</td></tr>`).join('')}drawQ(false);
+$('#pq').onclick=()=>{drawQ(true);$('#qs').textContent='6 lines read and matched in 7 seconds';$('#qt').innerHTML='<b>Total AED 9,280</b> at price level B · 1 line split delivery';$('#sq').disabled=false;$('#sq').style.opacity=1;$('#pq').textContent='Priced';$('#pq').classList.add('done')};
+$('#sq').onclick=()=>{$('#sq').textContent='Sent on WhatsApp';$('#sq').classList.add('done')};
+/* ACCOUNTS */
+const AC=[{k:[['46','Active accounts'],['AED 312K','Owed'],['7','Gone quiet']],r:[['MEP contractor, Al Quoz','Cable, MCBs','AED 41K','Thu','a','Credit 82%'],['Fit-out firm, JLT','Switchgear','AED 18K','Next week','g','Steady'],['Villa contractor, Mirdif','Stabilisers','AED 9K','Overdue','r','No order in 40 days'],['MEP contractor, DIP','Cable, KNX','AED 27K','Mon','g','Growing']]},
+{k:[['18','Active accounts'],['AED 96K','Owed'],['2','Gone quiet']],r:[['Smart home integrator, Al Barsha','KNX, Control4','AED 22K','Tue','g','Growing'],['AV and automation firm, DSO','Sonos, DoorBird','AED 11K','In 2 weeks','g','Steady'],['Building automation, Sharjah','Belimo, Honeywell','AED 31K','Overdue','r','No order in 35 days']]},
+{k:[['240','Orders this month'],['AED 0','Owed'],['31%','Repeat buyers']],r:[['Homeowner, Al Nahda','Stabiliser 5kVA','Paid','·','g','Repeat'],['Workshop, Al Qusais','Variac 3kVA','Paid','·','g','New'],['Cafe, Deira','Stabiliser 3kVA','Paid','·','g','New']]}];
+const BB=[[['Ducab cable',62],['ABB and Schneider',44],['Suntek',31],['Theben and Zennio KNX',22]],[['Theben and Zennio KNX',70],['Control4 and Sonos',41],['Belimo',33],['DoorBird',18]],[['Suntek stabilisers',74],['Suntek variacs',38],['Ducab cable',12],['Switches',9]]];
+function drawA(i){const a=AC[i];$('#bb').innerHTML=BB[i].map(l=>`<div style="display:grid;grid-template-columns:170px 1fr 36px;gap:10px;align-items:center;font-size:12.5px;padding:3px 0"><span>${l[0]}</span><div style="height:9px;background:#eef0ec;border-radius:5px;overflow:hidden"><i style="display:block;height:100%;width:${l[1]}%;background:#2155c4"></i></div><b>${l[1]}%</b></div>`).join('');$('#kp').innerHTML=a.k.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');$('#at').innerHTML=a.r.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="pill ${r[4]}">${r[5]}</span></td></tr>`).join('')}
+$$('#ac button').forEach(b=>b.onclick=()=>{$$('#ac button').forEach(x=>x.classList.toggle('on',x===b));drawA(+b.dataset.a)});drawA(0);
+/* SCROLL */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('.ch').forEach(c=>c.classList.remove('on'));e.target.classList.add('on');const v=e.target.dataset.v;$('#dev').className='dev s'+v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v'+v))}),{rootMargin:'-45% 0px -45% 0px'});
+$$('.ch').forEach(c=>io.observe(c));
+</script></body></html>
