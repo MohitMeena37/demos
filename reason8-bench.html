@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reason8 Bench · a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141311;--paper:#f4f1ea;--mute:#5f5a52;--accent:#ff5a1f;--accent2:#ffb38f;--onaccent:#fff;--yearsbg:#141311;
+--display:'Instrument Serif',serif;--sans:'Geist',sans-serif;--mono:'Geist Mono',monospace;--dw:400}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:var(--sans);cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.banner{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,10,10,.86);color:rgba(255,255,255,.78);font-size:12px;text-align:center;padding:7px 12px;backdrop-filter:blur(6px)}
+.banner b{color:#fff;font-weight:600}
+.top{position:absolute;left:0;right:0;top:0;padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.wordmark{font-family:var(--display);font-size:20px;letter-spacing:-.01em}
+.top small{font-size:12.5px;opacity:.6;text-align:right;max-width:320px;line-height:1.5}
+.hero{min-height:100vh;padding:110px 5vw 70px;display:grid;grid-template-columns:.92fr 1.18fr;gap:4vw;align-items:center;position:relative;overflow:hidden}
+.hl h1{font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(42px,5vw,80px);line-height:1.02;letter-spacing:-.02em}
+.hl p{margin-top:24px;font-size:clamp(16px,1.2vw,19px);line-height:1.6;opacity:.78;max-width:520px}
+.hl .q{margin-top:28px;border-left:2px solid var(--accent);padding-left:16px;font-size:14.5px;line-height:1.55;opacity:.7;max-width:480px}
+.stage{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1.18/1;box-shadow:0 40px 90px rgba(0,0,0,.28)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.again{margin-top:14px;background:none;border:1px solid currentColor;opacity:.7;border-radius:30px;padding:8px 15px;font-size:13px;color:inherit}
+.again:hover{opacity:1}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.facts{max-width:1440px;margin:0 auto;padding:12vh 5vw 6vh;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4vw;align-items:start}
+.facts h2{font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(30px,3vw,48px);line-height:1.08;letter-spacing:-.015em}
+.fact .n{font-family:var(--display);font-size:clamp(40px,4vw,64px);line-height:1;color:var(--accent);letter-spacing:-.02em}
+.fact p{margin-top:12px;font-size:15px;line-height:1.55;color:var(--mute)}
+.fact small{display:block;margin-top:10px;font-size:12px;color:var(--mute);opacity:.8}
+.story{max-width:1440px;margin:0 auto;padding:6vh 5vw 10vh;display:grid;grid-template-columns:.9fr 1.1fr;gap:5vw}
+.chapters{display:flex;flex-direction:column}
+.ch{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:6vh 0}
+.ch .k{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ch h3{margin-top:14px;font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(28px,2.7vw,44px);line-height:1.08;letter-spacing:-.015em}
+.ch p{margin-top:18px;font-size:16.5px;line-height:1.65;color:var(--mute);max-width:520px}
+.ch ul{margin-top:20px;list-style:none;display:grid;gap:10px;max-width:520px}
+.ch li{padding-left:22px;position:relative;font-size:15px;line-height:1.5}
+.ch li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:2px;background:var(--accent)}
+.ch .try{margin-top:22px;font-size:13.5px;font-family:var(--mono);color:var(--ink);opacity:.75}
+.sticky{position:sticky;top:8vh;height:84vh;display:flex;align-items:center;justify-content:center}
+.frame{width:100%;height:100%;position:relative}
+.pane{position:absolute;inset:0;opacity:0;transform:translateY(18px) scale(.985);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none;display:flex;align-items:center;justify-content:center}
+.pane.on{opacity:1;transform:none;pointer-events:auto}
+.win{width:100%;max-height:100%;background:#fff;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;display:flex;flex-direction:column}
+.winbar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(0,0,0,.07);font-size:12.5px;color:#6b7280}
+.winbar i{width:10px;height:10px;border-radius:50%;background:#e5e7eb;display:block}
+.winbar span{margin-left:8px}
+.winbody{padding:18px;overflow:auto}
+.btn{background:var(--ink);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600}
+.btn.alt{background:var(--accent);color:var(--onaccent,#fff)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:#f1f2f4;color:#374151}
+.chip.ok{background:#e8f6ee;color:#137a3d}.chip.warn{background:#fff3e0;color:#b45309}.chip.bad{background:#fdecec;color:#b42318}
+.years{padding:14vh 5vw 12vh;color:#fff;background:var(--yearsbg)}
+.years > .in{max-width:1440px;margin:0 auto}
+.years h2{font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(34px,3.6vw,58px);line-height:1.05;letter-spacing:-.02em;max-width:900px}
+.years > .in > p{margin-top:18px;font-size:18px;line-height:1.6;opacity:.72;max-width:720px}
+.yr{margin-top:7vh;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.y{border-radius:16px;padding:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden}
+.y .t{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--accent2,var(--accent))}
+.y h4{margin-top:12px;font-family:var(--display);font-weight:var(--dw,500);font-size:24px;line-height:1.2}
+.y ul{margin-top:16px;list-style:none;display:grid;gap:9px}
+.y li{font-size:14.5px;line-height:1.5;opacity:.8;padding-left:18px;position:relative}
+.y li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:2px;background:var(--accent2,var(--accent))}
+.how{max-width:1440px;margin:0 auto;padding:12vh 5vw 4vh;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3vw}
+.how h2{grid-column:1/-1;font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(30px,3vw,48px);line-height:1.08;letter-spacing:-.015em;max-width:860px}
+.how .c{border-top:2px solid var(--ink);padding-top:16px}
+.how .c b{font-size:17px}
+.how .c p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--mute)}
+.close{max-width:1100px;margin:0 auto;padding:12vh 5vw 16vh;text-align:center}
+.close h2{font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(34px,4vw,64px);line-height:1.04;letter-spacing:-.02em}
+.close p{margin:22px auto 0;font-size:18px;line-height:1.6;color:var(--mute);max-width:700px}
+.close .yes{display:inline-block;margin-top:34px;background:var(--accent);color:var(--onaccent,#fff);text-decoration:none;font-weight:700;font-size:17px;padding:16px 28px;border-radius:999px;transition:transform .2s}
+.close small{display:block;margin-top:26px;font-size:13px;color:var(--mute)}
+@media (max-width:900px){
+ .hero,.facts,.story,.how{grid-template-columns:1fr}
+ .yr{grid-template-columns:1fr}
+ .sticky{position:relative;top:0;height:auto;min-height:520px}
+ .ch{min-height:auto;padding:5vh 0}
+ .stage{aspect-ratio:1/1}
+}
+
+.hero{background:var(--ink);color:#f4f1ea}
+.hl h1 em{font-style:italic;color:var(--accent)}
+.stage{background:#1d1b18}
+.hud{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;font-family:var(--mono);font-size:12px;color:rgba(244,241,234,.75);pointer-events:none}
+.hud b{display:block;font-family:var(--display);font-size:34px;font-weight:400;color:#fff;line-height:1}
+.mode{position:absolute;left:16px;top:14px;font-family:var(--mono);font-size:12px;background:rgba(0,0,0,.45);color:#fff;padding:6px 10px;border-radius:999px}
+/* board */
+.kb{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.col{background:#f6f4ef;border-radius:12px;padding:10px;min-height:300px}
+.col h5{font-size:12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#6b6358;margin:2px 4px 10px}
+.card{background:#fff;border-radius:10px;padding:11px 12px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.05);margin-bottom:9px;font-size:13.5px;transition:all .5s cubic-bezier(.2,.8,.2,1)}
+.card b{display:block;font-size:13.5px}
+.card span{font-size:12px;color:#7a7268}
+.card .tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.card.flash{box-shadow:0 0 0 2px var(--accent)}
+/* care */
+.site{display:grid;grid-template-columns:1.4fr repeat(4,.8fr);gap:8px;align-items:center;padding:9px 4px;border-top:1px solid #f0ece4;font-size:13px}
+.site.h{font-family:var(--mono);font-size:11px;color:#8a8278;text-transform:uppercase;letter-spacing:.06em;border:none}
+.dot{width:10px;height:10px;border-radius:50%;background:#e5e0d6;display:inline-block;transition:background .3s}
+.dot.g{background:#2bb673}.dot.a{background:#f5a524}
+.log{margin-top:14px;background:#141311;color:#e9e4d8;border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:12px;line-height:1.7;min-height:96px}
+/* portal */
+.portal{display:grid;grid-template-columns:170px 1fr;min-height:360px}
+.side{background:#1f1d1a;color:#d8d2c6;padding:14px;font-size:13px}
+.side .lg{font-family:var(--display);font-size:20px;color:#fff;margin-bottom:14px}
+.side div.it{padding:7px 9px;border-radius:7px;margin-bottom:4px}
+.side div.it.on{background:rgba(255,90,31,.18);color:#fff}
+.side div.it.new{animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:none;opacity:1}}
+.main{padding:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tile{background:#f6f4ef;border-radius:10px;padding:12px}
+.tile b{display:block;font-family:var(--display);font-size:28px;font-weight:400}
+.tile span{font-size:12px;color:#7a7268}
+.rowi{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #f0ece4;font-size:13px}
+.years .y:nth-child(2){transform:translateY(24px)}.years .y:nth-child(3){transform:translateY(48px)}
+@media (max-width:900px){.years .y:nth-child(n){transform:none}.kb{grid-template-columns:1fr}.portal{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="banner"><b>A concept made for Reason8 by The Beyond Horizon.</b> Not affiliated with Reason8. All clients and numbers inside the screens are sample data.</div>
+
+<section class="hero" aria-label="Introduction">
+  <div class="top"><div class="wordmark">Reason8 <span style="opacity:.5">Bench</span></div><small>Concept by The Beyond Horizon, a software team in Ajmer, India</small></div>
+  <div class="hl reveal">
+    <h1>Designed from a blank canvas. <em>Built</em> by a team that is already here.</h1>
+    <p>A senior build team behind Reason8, every month. Your Figma designs built in WordPress under the Reason8 name, your care plans looked after, and the portals clients ask for, quoted instead of turned away.</p>
+    <div class="q">From Reason8's own job ad: Senior Web Designer and Developer, <b>urgently needed</b>. Fluent in WordPress and Elementor, five years or more in agency or studio builds.</div>
+    <button class="again" id="replay">Play it again</button>
+  </div>
+  <div class="stage reveal" aria-label="A Figma frame turning into a live WordPress page">
+    <canvas id="hero"></canvas>
+    <div class="mode" id="mode">Figma frame</div>
+    <div class="hud"><div><b id="q">6</b>builds in the queue</div><div style="text-align:right"><b id="ps">–</b>PageSpeed, mobile</div></div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Why now">
+  <h2 class="reveal">You are hiring because the work is already there. The work does not wait for the hire.</h2>
+  <div class="fact reveal"><div class="n">150+</div><p>websites Reason8 hosts and looks after, with 30+ on monthly care plans. Every one of them needs updates, security and speed, every month.</p><small>reason8agency.co.uk</small></div>
+  <div class="fact reveal"><div class="n">4.9</div><p>on Trustpilot from 100+ reviews, and a promise that every site is designed from a blank canvas, never a template. Extra hands cannot lower that bar.</p><small>reason8agency.co.uk</small></div>
+</section>
+
+<section class="story" aria-label="The system">
+  <div class="chapters">
+    <div class="ch"><div class="k">First · builds</div><h3>Your Figma, built in WordPress, under your name.</h3>
+      <p>You keep the design and the client. We take the build: the same team every month, working from your Figma files and your standards, so a signed design goes live without waiting for a new hire to start.</p>
+      <ul><li>Built to your Figma, checked on desktop and mobile before you see it</li><li>Your theme, your plugins, your hosting, your name on everything</li><li>Speed and accessibility checked on every page before handover</li></ul>
+      <div class="try">Try it: move the next build along.</div></div>
+    <div class="ch"><div class="k">Then · care plans</div><h3>Care plans that run while you sleep.</h3>
+      <p>India is five and a half hours ahead of Leicester. Updates, backups, security scans and speed checks run in your night, and every client gets a short report by the time you open your inbox.</p>
+      <ul><li>Plugin, theme and core updates tested on staging first</li><li>Backups and security scans logged per site</li><li>Anything odd flagged to you, never to your client</li></ul>
+      <div class="try">Try it: run Tuesday night.</div></div>
+    <div class="ch"><div class="k">Later · portals</div><h3>Say yes when a client wants more than a website.</h3>
+      <p>Your case studies already include a learner management platform. When the next client asks for a portal, a booking system or an integration with their CRM, you quote it and we build it, still under the Reason8 name.</p>
+      <ul><li>Client portals, member areas and dashboards</li><li>Bookings, payments and document uploads</li><li>Integrations with the CRM or software your client already uses</li></ul>
+      <div class="try">Try it: add a feature to the portal.</div></div>
+  </div>
+  <div class="sticky"><div class="frame">
+    <div class="pane"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>Reason8 · build board (sample)</span></div><div class="winbody">
+      <div class="kb">
+        <div class="col" id="c0"><h5>Designed in Figma</h5></div>
+        <div class="col" id="c1"><h5>Building</h5></div>
+        <div class="col" id="c2"><h5>Live for client</h5></div>
+      </div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:12.5px;color:#7a7268" id="kbmsg">3 designs signed off, waiting for a developer</span><button class="btn alt" id="mv">Move next build</button></div>
+    </div></div></div>
+    <div class="pane"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>Care plans · Tuesday night run (sample)</span></div><div class="winbody">
+      <div class="site h"><div>Site</div><div>Updates</div><div>Backup</div><div>Security</div><div>Speed</div></div>
+      <div id="sites"></div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end"><button class="btn alt" id="run">Run Tuesday night</button></div>
+      <div class="log" id="log">Waiting for 01:00 UK time…</div>
+    </div></div></div>
+    <div class="pane"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>Member portal for a training provider (sample)</span></div>
+      <div class="portal"><div class="side" id="side"><div class="lg">Learner hub</div><div class="it on">Dashboard</div><div class="it">Courses</div><div class="it">Messages</div></div>
+      <div class="main"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">Good morning, Priya</b><button class="btn alt" id="add">Add a feature</button></div>
+        <div class="tiles" id="tiles"><div class="tile"><b>3</b><span>courses in progress</span></div><div class="tile"><b>86%</b><span>attendance this term</span></div><div class="tile"><b>2</b><span>assignments due</span></div></div>
+        <div style="margin-top:14px" id="feed"><div class="rowi"><span>Level 3 Business Admin, unit 4</span><span class="chip ok">submitted</span></div><div class="rowi"><span>Functional Skills Maths</span><span class="chip warn">due Friday</span></div></div>
+      </div></div></div></div>
+  </div></div>
+</section>
+
+<section class="years" aria-label="How we stay your team for years">
+  <div class="in">
+    <h2 class="reveal">How we stay Reason8's build team for years.</h2>
+    <p class="reveal">Not a freelancer for one site. The same people, every month, who know your Figma system, your clients' sites and the way you like things done.</p>
+    <div class="yr">
+      <div class="y reveal"><div class="t">YEAR 1</div><h4>A build team behind Reason8</h4><ul><li>Figma to WordPress builds, to your standard</li><li>Care-plan updates, backups and speed work every month</li><li>You design, sell and look after clients</li></ul></div>
+      <div class="y reveal"><div class="t">YEAR 2</div><h4>Portals on your price list</h4><ul><li>Client portals, bookings and CRM integrations</li><li>Bigger projects quoted instead of referred on</li><li>A component library that makes every build faster</li></ul></div>
+      <div class="y reveal"><div class="t">YEAR 3 AND ON</div><h4>Reason8 sells software, not only sites</h4><ul><li>A client dashboard for every care-plan customer</li><li>AI search readiness built into every site you host</li><li>More monthly revenue per client, without more hires</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" aria-label="How we work">
+  <h2 class="reveal">How it works with us.</h2>
+  <div class="c reveal"><b>Your name, your clients</b><p>We never contact your clients. Everything ships as Reason8, from your hosting and your accounts.</p></div>
+  <div class="c reveal"><b>One team, every month</b><p>A fixed team that learns your Figma system and your sites, on a monthly plan you can scale up or down.</p></div>
+  <div class="c reveal"><b>What we have shipped</b><p>The system a diamond tools factory runs on, live at Bang Diamond Tools across nine production stages. We build in WordPress, Next.js, Flutter, Go and PostgreSQL.</p></div>
+</section>
+
+<section class="close" aria-label="Next step">
+  <h2 class="reveal">Try us on one real build before you hire.</h2>
+  <p class="reveal">Send one signed-off Figma design. We build it in WordPress on your staging, and you judge the result against your own standard. If it is not Reason8 quality, you have lost nothing.</p>
+  <a class="yes" href="mailto:contact@thebeyondhorizon.com?subject=Reason8%3A%20yes">Reply yes</a>
+  <small>Mohit Meena, The Beyond Horizon · thebeyondhorizon.com</small>
+</section>
+
+<script>(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const chs=[...document.querySelectorAll('.ch')], panes=[...document.querySelectorAll('.pane')];
+  function show(i){panes.forEach((p,j)=>p.classList.toggle('on',j===i)); if(window.onChapter) window.onChapter(i);}
+  if(chs.length){
+    show(0);
+    const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(+e.target.dataset.i)}}),{rootMargin:'-45% 0px -45% 0px'});
+    chs.forEach((c,i)=>{c.dataset.i=i; io2.observe(c)});
+  }
+  document.querySelectorAll('.yes').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});
+    b.addEventListener('mouseleave',()=>b.style.transform='');
+  });
+})();
+function fitCanvas(c){const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return {x,w:r.width,h:r.height};}
+</script>
+<script>
+(function(){
+const c=document.getElementById('hero'); let g=fitCanvas(c), t0=performance.now();
+window.addEventListener('resize',()=>{g=fitCanvas(c)});
+document.getElementById('replay').onclick=()=>{t0=performance.now()};
+const blocks=[ // x,y,w,h in frame units 0..1, kind
+ [0,0,1,.08,'nav'],[.06,.14,.52,.07,'h1'],[.06,.23,.42,.035,'p'],[.06,.28,.36,.035,'p'],[.06,.35,.16,.06,'btn'],[.62,.12,.32,.34,'img'],
+ [.06,.53,.27,.2,'card'],[.365,.53,.27,.2,'card'],[.67,.53,.27,.2,'card'],[0,.82,1,.18,'foot']];
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+function draw(now){
+ const {x,w,h}=g; const t=(now-t0)/1000; x.clearRect(0,0,w,h);
+ // dotted canvas
+ x.fillStyle='#1d1b18';x.fillRect(0,0,w,h);
+ x.fillStyle='rgba(244,241,234,.08)';for(let i=12;i<w;i+=18)for(let j=12;j<h;j+=18)x.fillRect(i,j,1.2,1.2);
+ const fw=w*.78, fh=h*.74, fx=(w-fw)/2, fy=h*.08;
+ const built=ease((t-4.2)/1.4); // 0 wire -> 1 built
+ // frame
+ x.fillStyle=`rgba(255,255,255,${.04+built*.96})`; x.fillRect(fx,fy,fw,fh);
+ x.strokeStyle='rgba(160,120,255,'+(1-built)+')'; x.lineWidth=1.5; x.strokeRect(fx,fy,fw,fh);
+ x.font='500 11px Geist Mono, monospace'; x.fillStyle='rgba(160,120,255,'+(1-built)+')'; x.fillText('Homepage · Desktop 1440',fx,fy-8);
+ blocks.forEach((b,i)=>{
+   const a=ease((t-.25-i*.32)/.6); if(a<=0)return;
+   const bx=fx+b[0]*fw, by=fy+b[1]*fh, bw=b[2]*fw*a, bh=b[3]*fh;
+   if(built<1){x.globalAlpha=1-built; x.strokeStyle='#a078ff'; x.setLineDash([4,3]); x.strokeRect(bx,by,bw,bh); x.setLineDash([]); x.fillStyle='rgba(160,120,255,.12)'; x.fillRect(bx,by,bw,bh); x.globalAlpha=1;}
+   if(built>0){x.globalAlpha=built; const k=b[4];
+     const col={nav:'#141311',h1:'#141311',p:'#bdb6aa',btn:'#ff5a1f',img:'#e9e2d4',card:'#f3efe7',foot:'#141311'}[k];
+     x.fillStyle=col; const r=k==='btn'?bh/2:k==='card'||k==='img'?8:k==='h1'||k==='p'?3:0;
+     x.beginPath(); x.roundRect?x.roundRect(bx,by,bw,bh,r):x.rect(bx,by,bw,bh); x.fill();
+     if(k==='img'){x.fillStyle='#ff5a1f';x.beginPath();x.arc(bx+bw*.62,by+bh*.42,bh*.18,0,7);x.fill();}
+     if(k==='card'){x.fillStyle='#ddd5c6';x.fillRect(bx+10,by+12,bw*.5,6);x.fillRect(bx+10,by+26,bw*.7,4);x.fillRect(bx+10,by+36,bw*.6,4);}
+     x.globalAlpha=1;}
+ });
+ // cursor gliding in wire phase
+ if(t<4.2){const i=Math.min(blocks.length-1,Math.floor((t-.25)/.32)); const b=blocks[Math.max(i,0)]; const px=fx+(b[0]+b[2])*fw, py=fy+(b[1]+b[3])*fh; x.fillStyle='#ff5a1f'; x.beginPath(); x.moveTo(px,py); x.lineTo(px+12,py+5); x.lineTo(px+5,py+12); x.fill();}
+ // sweep line during build
+ if(t>4.2&&t<5.6){const sx=fx+fw*ease((t-4.2)/1.4); x.fillStyle='rgba(255,90,31,.9)'; x.fillRect(sx-1,fy-6,2,fh+12);}
+ document.getElementById('mode').textContent= t<4.2?'Figma frame':(t<5.6?'Building in WordPress…':'Live · built to the frame');
+ const q=t<5.6?6:Math.max(0,6-Math.floor((t-5.6)/.5)); document.getElementById('q').textContent=q;
+ document.getElementById('ps').textContent= t<5.6?'–':Math.min(96,Math.floor(60+(t-5.6)*30));
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+// board
+const designs=[['Accountancy firm, Leicester','Homepage + 6 pages'],['Solicitors, Derby','Redesign, 14 pages'],['Recruitment agency, London','Jobs board + blog']];
+const live=[['Estate agent, Hinckley','Live 2 Dec']];
+const c0=document.getElementById('c0'),c1=document.getElementById('c1'),c2=document.getElementById('c2');
+function card(d,tags){const e=document.createElement('div');e.className='card';e.innerHTML=`<b>${d[0]}</b><span>${d[1]}</span><div class="tags">${tags}</div>`;return e;}
+designs.forEach(d=>c0.appendChild(card(d,'<span class="chip">Figma signed off</span>')));
+live.forEach(d=>c2.appendChild(card(d,'<span class="chip ok">PageSpeed 95</span>')));
+document.getElementById('mv').onclick=()=>{
+  const b=c1.querySelector('.card'); if(b){b.querySelector('.tags').innerHTML='<span class="chip ok">Built to Figma</span><span class="chip ok">PageSpeed 96</span>'; c2.appendChild(b); b.classList.add('flash'); setTimeout(()=>b.classList.remove('flash'),900);}
+  const a=c0.querySelector('.card'); if(a){a.querySelector('.tags').innerHTML='<span class="chip warn">Building · day 2 of 4</span>'; c1.appendChild(a);}
+  const left=c0.querySelectorAll('.card').length+c1.querySelectorAll('.card').length;
+  document.getElementById('kbmsg').textContent= left?`${left} still to go, nobody waiting on a hire`:'Queue clear. Next signed design starts tomorrow.';
+};
+// care
+const sites=['Accountants · Leicester','Solicitors · Derby','Charity · Nuneaton','Estate agent · Hinckley','Recruitment · London','Construction · Coventry'];
+const S=document.getElementById('sites');
+sites.forEach(s=>{const r=document.createElement('div');r.className='site';r.innerHTML=`<div>${s}</div>`+'<div><span class="dot"></span></div>'.repeat(4);S.appendChild(r)});
+let runId=0;
+document.getElementById('run').onclick=()=>{
+  const my=++runId; const log=document.getElementById('log'); log.textContent='';
+  const lines=['01:00 staging copies made for 6 sites','01:12 41 plugin updates tested on staging, 0 broke a page','01:40 backups stored, 6 of 6','02:05 security scans clean, 6 of 6','02:20 speed check: Solicitors · Derby slow hero image, compressed','06:30 six client reports queued for your morning, under the Reason8 name'];
+  const dots=[...S.querySelectorAll('.dot')];
+  dots.forEach((d,i)=>setTimeout(()=>{d.className='dot '+(i===7?'a':'g'); if(i===7)setTimeout(()=>d.className='dot g',900)},120*i));
+  lines.forEach((l,i)=>setTimeout(()=>{if(my===runId)log.innerHTML+=l+'<br>'},500*i));
+};
+// portal
+const feats=[['Bookings','Book a tutorial','Thu 11:00 tutorial booked','ok'],['Documents','Upload evidence','Portfolio evidence uploaded','ok'],['Payments','Pay course fee','Instalment 2 paid','ok']];let fi=0;
+document.getElementById('add').onclick=()=>{ if(fi>=feats.length){fi=0;} const f=feats[fi++]; const s=document.getElementById('side'); const it=document.createElement('div'); it.className='it new'; it.textContent=f[0]; s.appendChild(it); const fd=document.getElementById('feed'); const r=document.createElement('div'); r.className='rowi'; r.innerHTML=`<span>${f[2]}</span><span class="chip ${f[3]}">new</span>`; fd.prepend(r); };
+})();
+</script>
+</body>
+</html>

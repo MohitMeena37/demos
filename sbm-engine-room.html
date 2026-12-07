@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SBM Engine Room · a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;800;900&family=Outfit:wght@400;500;600;700&family=Martian+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101a3d;--paper:#f3f4f8;--mute:#565f7a;--accent:#ffcf2e;--accent2:#ffcf2e;--onaccent:#101a3d;--yearsbg:#101a3d;
+--display:'Darker Grotesque',sans-serif;--sans:'Outfit',sans-serif;--mono:'Martian Mono',monospace;--dw:800}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:var(--sans);cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.banner{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,10,10,.86);color:rgba(255,255,255,.78);font-size:12px;text-align:center;padding:7px 12px;backdrop-filter:blur(6px)}
+.banner b{color:#fff;font-weight:600}
+.top{position:absolute;left:0;right:0;top:0;padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.wordmark{font-family:var(--display);font-size:20px;letter-spacing:-.01em}
+.top small{font-size:12.5px;opacity:.6;text-align:right;max-width:320px;line-height:1.5}
+.hero{min-height:100vh;padding:110px 5vw 70px;display:grid;grid-template-columns:.92fr 1.18fr;gap:4vw;align-items:center;position:relative;overflow:hidden}
+.hl h1{font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(42px,5vw,80px);line-height:1.02;letter-spacing:-.02em}
+.hl p{margin-top:24px;font-size:clamp(16px,1.2vw,19px);line-height:1.6;opacity:.78;max-width:520px}
+.hl .q{margin-top:28px;border-left:2px solid var(--accent);padding-left:16px;font-size:14.5px;line-height:1.55;opacity:.7;max-width:480px}
+.stage{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1.18/1;box-shadow:0 40px 90px rgba(0,0,0,.28)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.again{margin-top:14px;background:none;border:1px solid currentColor;opacity:.7;border-radius:30px;padding:8px 15px;font-size:13px;color:inherit}
+.again:hover{opacity:1}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.facts{max-width:1440px;margin:0 auto;padding:12vh 5vw 6vh;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4vw;align-items:start}
+.facts h2{font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(30px,3vw,48px);line-height:1.08;letter-spacing:-.015em}
+.fact .n{font-family:var(--display);font-size:clamp(40px,4vw,64px);line-height:1;color:var(--accent);letter-spacing:-.02em}
+.fact p{margin-top:12px;font-size:15px;line-height:1.55;color:var(--mute)}
+.fact small{display:block;margin-top:10px;font-size:12px;color:var(--mute);opacity:.8}
+.story{max-width:1440px;margin:0 auto;padding:6vh 5vw 10vh;display:grid;grid-template-columns:.9fr 1.1fr;gap:5vw}
+.chapters{display:flex;flex-direction:column}
+.ch{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:6vh 0}
+.ch .k{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ch h3{margin-top:14px;font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(28px,2.7vw,44px);line-height:1.08;letter-spacing:-.015em}
+.ch p{margin-top:18px;font-size:16.5px;line-height:1.65;color:var(--mute);max-width:520px}
+.ch ul{margin-top:20px;list-style:none;display:grid;gap:10px;max-width:520px}
+.ch li{padding-left:22px;position:relative;font-size:15px;line-height:1.5}
+.ch li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:2px;background:var(--accent)}
+.ch .try{margin-top:22px;font-size:13.5px;font-family:var(--mono);color:var(--ink);opacity:.75}
+.sticky{position:sticky;top:8vh;height:84vh;display:flex;align-items:center;justify-content:center}
+.frame{width:100%;height:100%;position:relative}
+.pane{position:absolute;inset:0;opacity:0;transform:translateY(18px) scale(.985);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none;display:flex;align-items:center;justify-content:center}
+.pane.on{opacity:1;transform:none;pointer-events:auto}
+.win{width:100%;max-height:100%;background:#fff;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;display:flex;flex-direction:column}
+.winbar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(0,0,0,.07);font-size:12.5px;color:#6b7280}
+.winbar i{width:10px;height:10px;border-radius:50%;background:#e5e7eb;display:block}
+.winbar span{margin-left:8px}
+.winbody{padding:18px;overflow:auto}
+.btn{background:var(--ink);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600}
+.btn.alt{background:var(--accent);color:var(--onaccent,#fff)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:#f1f2f4;color:#374151}
+.chip.ok{background:#e8f6ee;color:#137a3d}.chip.warn{background:#fff3e0;color:#b45309}.chip.bad{background:#fdecec;color:#b42318}
+.years{padding:14vh 5vw 12vh;color:#fff;background:var(--yearsbg)}
+.years > .in{max-width:1440px;margin:0 auto}
+.years h2{font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(34px,3.6vw,58px);line-height:1.05;letter-spacing:-.02em;max-width:900px}
+.years > .in > p{margin-top:18px;font-size:18px;line-height:1.6;opacity:.72;max-width:720px}
+.yr{margin-top:7vh;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.y{border-radius:16px;padding:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden}
+.y .t{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--accent2,var(--accent))}
+.y h4{margin-top:12px;font-family:var(--display);font-weight:var(--dw,500);font-size:24px;line-height:1.2}
+.y ul{margin-top:16px;list-style:none;display:grid;gap:9px}
+.y li{font-size:14.5px;line-height:1.5;opacity:.8;padding-left:18px;position:relative}
+.y li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:2px;background:var(--accent2,var(--accent))}
+.how{max-width:1440px;margin:0 auto;padding:12vh 5vw 4vh;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3vw}
+.how h2{grid-column:1/-1;font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(30px,3vw,48px);line-height:1.08;letter-spacing:-.015em;max-width:860px}
+.how .c{border-top:2px solid var(--ink);padding-top:16px}
+.how .c b{font-size:17px}
+.how .c p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--mute)}
+.close{max-width:1100px;margin:0 auto;padding:12vh 5vw 16vh;text-align:center}
+.close h2{font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(34px,4vw,64px);line-height:1.04;letter-spacing:-.02em}
+.close p{margin:22px auto 0;font-size:18px;line-height:1.6;color:var(--mute);max-width:700px}
+.close .yes{display:inline-block;margin-top:34px;background:var(--accent);color:var(--onaccent,#fff);text-decoration:none;font-weight:700;font-size:17px;padding:16px 28px;border-radius:999px;transition:transform .2s}
+.close small{display:block;margin-top:26px;font-size:13px;color:var(--mute)}
+@media (max-width:900px){
+ .hero,.facts,.story,.how{grid-template-columns:1fr}
+ .yr{grid-template-columns:1fr}
+ .sticky{position:relative;top:0;height:auto;min-height:520px}
+ .ch{min-height:auto;padding:5vh 0}
+ .stage{aspect-ratio:1/1}
+}
+
+.hl h1{font-size:clamp(46px,5.6vw,92px);line-height:.92;letter-spacing:-.01em}
+.hero{background:radial-gradient(120% 100% at 85% 0%,#1d2c63 0%,var(--ink) 60%);color:#fff}
+.hl h1 em{font-style:normal;color:var(--accent)}
+.stage{background:#0b1430}
+.hud{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.7);pointer-events:none}
+.hud b{display:block;font-family:var(--display);font-weight:900;font-size:40px;color:#fff;line-height:.9}
+.hud .r b{color:#ff6b6b}.hud .g b{color:var(--accent)}
+.ch h3{font-size:clamp(32px,3vw,50px);line-height:1}
+.facts h2{line-height:1}
+.ch .k{color:#8a6a00}.fact .n{color:var(--ink)}
+/* gantt */
+.gt{display:grid;grid-template-columns:150px 1fr;gap:10px 12px;align-items:center;font-size:13px}
+.gt .lab b{display:block;font-size:13.5px}.gt .lab span{font-size:11.5px;color:#6b7392}
+.track{position:relative;height:30px;background:#f3f4f8;border-radius:8px}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:6px;background:#c9cee0;transition:all .8s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;padding:0 8px;font-size:11px;font-weight:600;color:#101a3d;white-space:nowrap}
+.bar.bh{background:var(--accent)}
+.due{position:absolute;top:-6px;bottom:-6px;width:2px;background:#ff5b5b}
+.scale{grid-column:2;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:#8a91ad}
+.sw{display:flex;align-items:center;gap:10px;margin-top:16px;justify-content:space-between}
+.tog{width:52px;height:28px;border-radius:999px;background:#d7dbea;border:none;position:relative;transition:background .3s}
+.tog::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog.on{background:var(--ink)}.tog.on::after{left:27px;background:var(--accent)}
+/* phone */
+.phonewrap{display:flex;gap:28px;align-items:center;justify-content:center;width:100%}
+.phone{width:280px;height:570px;border-radius:42px;background:#0b1024;padding:12px;box-shadow:0 30px 80px rgba(16,26,61,.35)}
+.scr{width:100%;height:100%;border-radius:32px;background:#fffaf2;overflow:hidden;position:relative}
+.view{position:absolute;inset:0;padding:42px 18px 18px;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:0;transform:translateX(30px)}
+.view.on{opacity:1;transform:none}
+.view h6{font-family:var(--display);font-weight:900;font-size:30px;line-height:.95;color:#1c2a1a}
+.meal{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px;margin-top:10px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.meal i{width:46px;height:46px;border-radius:12px;display:block;flex:none}
+.meal b{font-size:13px;display:block}.meal span{font-size:11.5px;color:#7b7b70}
+.pts{margin-top:14px;background:#1c2a1a;color:#fff;border-radius:18px;padding:16px}
+.pts b{font-family:var(--display);font-weight:900;font-size:44px;line-height:.9;color:var(--accent)}
+.pbar{height:8px;background:rgba(255,255,255,.15);border-radius:9px;margin-top:10px;overflow:hidden}.pbar div{height:100%;background:var(--accent);width:0;transition:width 1s}
+.cta{position:absolute;left:18px;right:18px;bottom:18px;background:#1c2a1a;color:#fff;border-radius:14px;padding:13px;text-align:center;font-weight:600;font-size:14px}
+.side-note{max-width:230px;font-size:13.5px;line-height:1.55;color:var(--mute)}
+.side-note b{display:block;font-family:var(--display);font-weight:900;font-size:28px;color:var(--ink);line-height:1}
+/* tickets */
+.tk{display:grid;grid-template-columns:1.3fr 1.5fr .8fr .9fr;gap:8px;align-items:center;padding:9px 2px;border-top:1px solid #eef0f6;font-size:12.5px;transition:background .4s}
+.tk.h{font-family:var(--mono);font-size:10px;color:#8a91ad;border:none;text-transform:uppercase}
+.tk.done{background:#f8fbf3}
+.sum{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sum div{background:#f3f4f8;border-radius:10px;padding:10px 12px}.sum b{display:block;font-family:var(--display);font-weight:900;font-size:30px;line-height:1}.sum span{font-size:11.5px;color:#6b7392}
+.years .y{background:rgba(255,207,46,.06);border-color:rgba(255,207,46,.25)}
+.years .y:nth-child(1){transform:rotate(-1.2deg)}.years .y:nth-child(3){transform:rotate(1.2deg)}
+@media (max-width:900px){.phonewrap{flex-direction:column}.years .y:nth-child(n){transform:none}.gt{grid-template-columns:110px 1fr}}
+</style>
+</head>
+<body>
+<div class="banner"><b>A concept made for Smith Brothers Media by The Beyond Horizon.</b> Not affiliated with SBM. Clients and numbers inside the screens are sample data.</div>
+
+<section class="hero" aria-label="Introduction">
+  <div class="top"><div class="wordmark" style="font-weight:900;font-size:24px">SBM <span style="color:var(--accent)">Engine Room</span></div><small>Concept by The Beyond Horizon, a software team in Ajmer, India</small></div>
+  <div class="hl reveal">
+    <h1>Marketing sells it. Design draws it. Then it <em>waits for a developer.</em></h1>
+    <p>A Flutter, React and Rails pod that works on your board every month, under the SBM name, so the briefs your four teams win stop queuing behind one hire.</p>
+    <div class="q">From SBM's job ad: Agency Full Stack Developer, React, Flutter and Ruby on Rails, on work that runs <b style="color:#fff">from startup MVPs to enterprise systems.</b></div>
+    <button class="again" id="replay">Play it again</button>
+  </div>
+  <div class="stage reveal" aria-label="Briefs from four departments queue for development, then a second pod drains the queue">
+    <canvas id="hero"></canvas>
+    <div class="hud"><div class="r"><b id="wait">0</b>briefs waiting for dev</div><div class="g" style="text-align:right"><b id="ship">0</b>shipped this month</div></div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Why now">
+  <h2 class="reveal">Twelve years and a thousand clients. Every one of them is one brief away from needing an app.</h2>
+  <div class="fact reveal"><div class="n">1000+</div><p>clients over 12+ years, across marketing, design, development and video, all under one roof in Cheltenham.</p><small>smithbrothersmedia.com.au</small></div>
+  <div class="fact reveal"><div class="n">4,000+</div><p>product lines a long-time ecommerce client ranks on, supported by your team since 2014. Work like that never stops needing developers.</p><small>Client review on smithbrothersmedia.com.au</small></div>
+</section>
+
+<section class="story" aria-label="The system">
+  <div class="chapters">
+    <div class="ch"><div class="k">First · the board</div><h3>A pod on your board, in your sprints.</h3>
+      <p>We work inside your ClickUp, log time in Harvest and open pull requests your leads review. The same developers every month, so they learn your clients, your code and your standards.</p>
+      <ul><li>Flutter, React and Rails, the stack in your own job ad</li><li>Pull requests and code review in your Git flow</li><li>Scale the pod up for a big launch, down after it</li></ul>
+      <div class="try">Try it: switch the pod on and watch the due dates.</div></div>
+    <div class="ch"><div class="k">Then · the app after the campaign</div><h3>The campaign brings the customers. The app keeps them.</h3>
+      <p>Your marketing team already builds the audience. Selling the loyalty app, the ordering app or the client portal that comes next turns a campaign client into a product client, and the pod builds it in Flutter for iOS and Android at once.</p>
+      <ul><li>One Flutter codebase for iOS and Android</li><li>Built to your design team's screens</li><li>Analytics your marketing team can actually use</li></ul>
+      <div class="try">Try it: tap through the sample app.</div></div>
+    <div class="ch"><div class="k">Later · support</div><h3>Support that stops eating the roadmap.</h3>
+      <p>A thousand clients mean a steady drip of small tickets. Melbourne is five and a half hours ahead of India, so the pod clears the routine ones overnight, and your developers start the day on the work that grows accounts.</p>
+      <ul><li>Routine fixes, plugin updates and content changes</li><li>Anything client facing or risky goes to your lead first</li><li>A morning summary in ClickUp</li></ul>
+      <div class="try">Try it: triage tonight's tickets.</div></div>
+  </div>
+  <div class="sticky"><div class="frame">
+    <div class="pane"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>Dev board · next 6 weeks (sample clients)</span></div><div class="winbody">
+      <div class="gt" id="gt"></div>
+      <div class="sw"><span style="font-size:13px;color:#565f7a" id="gtmsg">2 of 4 builds land after the client's due date</span><span style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600">Add the pod <button class="tog" id="tog" aria-label="Add the pod"></button></span></div>
+    </div></div></div>
+    <div class="pane"><div class="phonewrap">
+      <div class="phone"><div class="scr" id="scr">
+        <div class="view on"><h6>Fresh this week</h6>
+          <div class="meal"><i style="background:#f2c14e"></i><div><b>Harissa chicken bowl</b><span>540 cal · high protein</span></div></div>
+          <div class="meal"><i style="background:#8cc084"></i><div><b>Green goddess salad</b><span>380 cal · vegetarian</span></div></div>
+          <div class="meal"><i style="background:#e07a5f"></i><div><b>Beef ragu, slow cooked</b><span>620 cal</span></div></div>
+          <div class="cta">Build my week · 5 meals</div></div>
+        <div class="view"><h6>Delivery Thursday</h6>
+          <div class="meal"><i style="background:#3d405b"></i><div><b>Cheltenham, 6 to 8 pm</b><span>Driver tracking on the day</span></div></div>
+          <div class="meal"><i style="background:#81b29a"></i><div><b>Paid with Apple Pay</b><span>Pause or skip any week</span></div></div>
+          <div class="cta">Confirm order</div></div>
+        <div class="view"><h6>Your rewards</h6><div class="pts"><b id="ptn">0</b><div style="font-size:12px;opacity:.8">points · 160 to a free week</div><div class="pbar"><div id="pb"></div></div></div>
+          <div class="meal"><i style="background:#f2c14e"></i><div><b>Refer a friend</b><span>+200 points when they order</span></div></div>
+          <div class="cta">Share my code</div></div>
+      </div></div>
+      <div class="side-note"><b>Sample client</b>A meal delivery brand your team already runs ads for. The app turns their campaign traffic into weekly orders.<br><br><button class="btn alt" id="nx">Next screen</button></div>
+    </div></div>
+    <div class="pane"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>Support queue · tonight (sample)</span></div><div class="winbody">
+      <div class="tk h"><div>Client</div><div>Ticket</div><div>Type</div><div>Status</div></div>
+      <div id="tks"></div>
+      <div class="sum"><div><b id="s1">0</b><span>cleared overnight</span></div><div><b id="s2">0</b><span>waiting for your lead</span></div><div><b id="s3">0h</b><span>of your developers' day saved</span></div></div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end"><button class="btn alt" id="tri">Triage tonight</button></div>
+    </div></div></div>
+  </div></div>
+</section>
+
+<section class="years" aria-label="How we stay your team for years">
+  <div class="in">
+    <h2 class="reveal">How we stay SBM's engine room for years.</h2>
+    <p class="reveal">Not a contractor for one sprint. The same pod, every month, growing with the accounts your teams win.</p>
+    <div class="yr">
+      <div class="y reveal"><div class="t">YEAR 1</div><h4>A pod on your board</h4><ul><li>MVPs and app builds in Flutter, React and Rails</li><li>Your ClickUp, your Harvest, your code review</li><li>Routine support cleared overnight</li></ul></div>
+      <div class="y reveal"><div class="t">YEAR 2</div><h4>An app after every campaign</h4><ul><li>Loyalty, ordering and portal apps as a product line</li><li>Shared components that make every app faster</li><li>Support plans sold with every build</li></ul></div>
+      <div class="y reveal"><div class="t">YEAR 3 AND ON</div><h4>Tech revenue that recurs</h4><ul><li>Maintenance and feature plans across your app clients</li><li>AI features added to apps you already run</li><li>More monthly revenue per client, without hiring for every spike</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" aria-label="How we work">
+  <h2 class="reveal">How it works with us.</h2>
+  <div class="c reveal"><b>Your name on everything</b><p>We never contact your clients. The work ships as SBM, from your repositories and your accounts.</p></div>
+  <div class="c reveal"><b>A fixed pod, monthly</b><p>The same developers every month on a plan you can scale up for a launch and down after it.</p></div>
+  <div class="c reveal"><b>What we have shipped</b><p>The system a diamond tools factory runs on, live at Bang Diamond Tools across nine production stages. We build in Flutter, Next.js, Go and PostgreSQL.</p></div>
+</section>
+
+<section class="close" aria-label="Next step">
+  <h2 class="reveal">Try the pod on one sprint before you hire.</h2>
+  <p class="reveal">Give us one MVP or one backlog for two weeks, inside your ClickUp. Your leads review every pull request. If it is not SBM standard, you have lost nothing.</p>
+  <a class="yes" href="mailto:contact@thebeyondhorizon.com?subject=SBM%3A%20yes">Reply yes</a>
+  <small>Mohit Meena, The Beyond Horizon · thebeyondhorizon.com</small>
+</section>
+
+<script>(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const chs=[...document.querySelectorAll('.ch')], panes=[...document.querySelectorAll('.pane')];
+  function show(i){panes.forEach((p,j)=>p.classList.toggle('on',j===i)); if(window.onChapter) window.onChapter(i);}
+  if(chs.length){
+    show(0);
+    const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(+e.target.dataset.i)}}),{rootMargin:'-45% 0px -45% 0px'});
+    chs.forEach((c,i)=>{c.dataset.i=i; io2.observe(c)});
+  }
+  document.querySelectorAll('.yes').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});
+    b.addEventListener('mouseleave',()=>b.style.transform='');
+  });
+})();
+function fitCanvas(c){const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return {x,w:r.width,h:r.height};}
+</script>
+<script>
+(function(){
+const c=document.getElementById('hero'); let g=fitCanvas(c), t0=performance.now(); window.addEventListener('resize',()=>{g=fitCanvas(c)});
+document.getElementById('replay').onclick=()=>{t0=performance.now()};
+const lanes=[['MARKETING','#ff8a5b'],['DESIGN','#7ad0ff'],['VIDEO','#c49bff'],['TECH','#7ee0a6']];
+const rnd=(i)=>{const s=Math.sin(i*99.13)*43758.5453;return s-Math.floor(s)};
+function draw(now){
+ const {x,w,h}=g, t=(now-t0)/1000; x.clearRect(0,0,w,h);
+ x.fillStyle='#0b1430';x.fillRect(0,0,w,h);
+ const top=h*.2, laneH=(h*.66)/4, lx=w*.05, qx=w*.58, qw=w*.16, sx=w*.82;
+ x.font='600 10px Martian Mono, monospace';
+ // lanes
+ lanes.forEach((l,i)=>{const y=top+i*laneH+laneH/2; x.fillStyle='rgba(255,255,255,.55)'; x.fillText(l[0],lx,y-14);
+   x.strokeStyle='rgba(255,255,255,.08)'; x.setLineDash([3,5]); x.beginPath(); x.moveTo(lx,y); x.lineTo(qx,y); x.stroke(); x.setLineDash([]);});
+ // queue bucket
+ x.fillStyle='rgba(255,255,255,.05)'; x.fillRect(qx,top,qw,laneH*4);
+ x.fillStyle='rgba(255,255,255,.55)'; x.fillText('DEV QUEUE',qx,top-10);
+ // briefs flowing
+ const spawn=Math.min(t,9)*3.2; let arrived=0;
+ for(let i=0;i<spawn;i++){const born=i/3.2, age=t-born, lane=Math.floor(rnd(i)*4), y=top+lane*laneH+laneH/2;
+   const p=Math.min(age/1.6,1); if(p>=1){arrived++;continue;}
+   const bx=lx+(qx-lx)*p; x.fillStyle=lanes[lane][1]; x.beginPath(); x.roundRect?x.roundRect(bx-9,y-6,18,12,3):x.rect(bx-9,y-6,18,12); x.fill();}
+ // pod drains from t>5
+ const podOn=t>5.2, drained=podOn?Math.min(arrived,Math.floor((t-5.2)*4.2)):0, baseShip=podOn?0:0;
+ const slowShip=Math.floor(Math.max(0,t-1.5)*.45); // one hire ships slowly
+ const shipped=Math.min(arrived,slowShip+drained); const waiting=Math.max(0,arrived-shipped);
+ // stack in queue
+ const cols=4, cw=qw/cols;
+ for(let k=0;k<waiting;k++){const cx=qx+(k%cols)*cw+4, cy=top+laneH*4-14-Math.floor(k/cols)*14; if(cy<top)continue; x.fillStyle=waiting>10?'rgba(255,107,107,.9)':'rgba(255,255,255,.75)'; x.fillRect(cx,cy,cw-8,10);}
+ // shipped side
+ x.fillStyle='rgba(255,255,255,.55)'; x.fillText('SHIPPED',sx,top-10);
+ for(let k=0;k<shipped;k++){const cx=sx+(k%5)*14, cy=top+laneH*4-12-Math.floor(k/5)*12; x.fillStyle='#ffcf2e'; x.fillRect(cx,cy,10,8);}
+ // pipes
+ x.strokeStyle='rgba(255,255,255,.25)'; x.lineWidth=2; x.beginPath(); x.moveTo(qx+qw,top+laneH*3.5); x.lineTo(sx-8,top+laneH*3.5); x.stroke();
+ x.font='600 10px Martian Mono, monospace'; x.fillStyle='rgba(255,255,255,.5)'; x.fillText('1 developer',qx+qw+8,top+laneH*3.5-8);
+ if(podOn){const a=Math.min(1,(t-5.2)/.6); x.globalAlpha=a; x.strokeStyle='#ffcf2e'; x.lineWidth=4; x.beginPath(); x.moveTo(qx+qw,top+laneH*1.5); x.lineTo(sx-8,top+laneH*1.5); x.stroke();
+   x.fillStyle='#ffcf2e'; x.fillText('+ BEYOND HORIZON POD',qx+qw+8,top+laneH*1.5-10); x.fillText('Flutter · React · Rails',qx+qw+8,top+laneH*1.5+18);
+   const ft=(t*1.8)%1; x.fillRect(qx+qw+(sx-8-qx-qw)*ft-5,top+laneH*1.5-4,10,8); x.globalAlpha=1;}
+ document.getElementById('wait').textContent=waiting; document.getElementById('ship').textContent=shipped;
+ requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+
+// gantt
+const jobs=[['Retail chain','Click and collect app',0,62,48],['Health brand','Member portal',10,70,60],['Trades franchise','Quoting tool',30,85,90],['Startup','MVP, 8 screens',40,100,100]];
+const gt=document.getElementById('gt');
+jobs.forEach((j,i)=>{gt.insertAdjacentHTML('beforeend',`<div class="lab"><b>${j[0]}</b><span>${j[1]}</span></div><div class="track"><div class="due" style="left:${j[4]}%"></div><div class="bar" id="b${i}" style="left:${j[2]}%;width:${j[3]-j[2]}%">1 developer</div></div>`)});
+gt.insertAdjacentHTML('beforeend','<div class="scale"><span>wk 1</span><span>wk 2</span><span>wk 3</span><span>wk 4</span><span>wk 5</span><span>wk 6</span></div>');
+const tog=document.getElementById('tog');
+tog.onclick=()=>{const on=tog.classList.toggle('on');
+ jobs.forEach((j,i)=>{const b=document.getElementById('b'+i); const len=on?(j[3]-j[2])*.55:(j[3]-j[2]); b.style.width=len+'%'; b.classList.toggle('bh',on); b.textContent=on?'Your lead + BH pod':'1 developer';});
+ document.getElementById('gtmsg').textContent=on?'All 4 builds land before the client\'s due date':'2 of 4 builds land after the client\'s due date';};
+// phone
+const views=[...document.querySelectorAll('#scr .view')]; let vi=0;
+document.getElementById('nx').onclick=()=>{views[vi].classList.remove('on'); vi=(vi+1)%views.length; views[vi].classList.add('on');
+ if(vi===2){let n=0;const el=document.getElementById('ptn');const it=setInterval(()=>{n+=24;if(n>=840){n=840;clearInterval(it)}el.textContent=n},30);document.getElementById('pb').style.width='84%';}};
+// tickets
+const T=[['Retail chain','Banner image not updating','Content','ok'],['Health brand','Form email not sending','Bug','ok'],['Trades franchise','Plugin update pending','Update','ok'],['Law firm','Change pricing table','Content','ok'],['Retail chain','Checkout tax rule for WA','Risky','lead'],['Startup','New push notification copy','Content','ok'],['Health brand','Refund flow question','Client facing','lead']];
+const tks=document.getElementById('tks');
+T.forEach((r,i)=>tks.insertAdjacentHTML('beforeend',`<div class="tk" id="t${i}"><div>${r[0]}</div><div>${r[1]}</div><div>${r[2]}</div><div><span class="chip">open</span></div></div>`));
+let triId=0;
+document.getElementById('tri').onclick=()=>{const my=++triId; let a=0,b=0;
+ T.forEach((r,i)=>{const row=document.getElementById('t'+i); row.classList.remove('done'); row.lastElementChild.innerHTML='<span class="chip">open</span>';});
+ T.forEach((r,i)=>setTimeout(()=>{if(my!==triId)return; const row=document.getElementById('t'+i);
+   if(r[3]==='ok'){row.classList.add('done');row.lastElementChild.innerHTML='<span class="chip ok">done 02:'+(10+i*7)+'</span>';a++}else{row.lastElementChild.innerHTML='<span class="chip warn">for your lead</span>';b++}
+   document.getElementById('s1').textContent=a;document.getElementById('s2').textContent=b;document.getElementById('s3').textContent=(a*0.75).toFixed(1).replace('.0','')+'h';},350*i));};
+})();
+</script>
+</body>
+</html>
