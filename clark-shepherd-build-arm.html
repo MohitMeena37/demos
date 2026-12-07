@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clark Shepherd, from positioning to a live site</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--a:#0b1830;--c:#2b6cff;--c2:#2b6cff;--paper:#f5f6f9;--ink:#0b1830;--d:'Fraunces',sans-serif;--s:'Instrument Sans',sans-serif;--line:rgba(0,0,0,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--s);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@media (hover:hover){body,button,a{cursor:none}}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+button{font-family:var(--s)}
+#pre{position:fixed;inset:0;z-index:100;background:var(--a);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:5vw}
+#pre .pc{font-family:var(--d);font-weight:700;font-size:22vw;line-height:.8;letter-spacing:-.04em}
+#pre .pn{font-size:15px;opacity:.6;margin-bottom:2vh}
+#cur{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--c);z-index:90;pointer-events:none;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+#cur.big{width:64px;height:64px}
+.grain{position:fixed;inset:-50%;z-index:80;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;padding:22px 4vw;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference;color:#fff}
+.word{font-family:var(--d);font-weight:700;font-size:19px;letter-spacing:.01em}
+.top small{font-size:12px;opacity:.7;max-width:320px;text-align:right;line-height:1.5}
+.hero{height:100vh;min-height:720px;position:relative;background:var(--a);color:#fff;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 70%,rgba(0,0,0,.55),transparent 60%);pointer-events:none}
+.hin{position:absolute;left:4vw;bottom:15vh;z-index:2;max-width:min(860px,58vw)}
+.hero h1{font-family:var(--d);font-weight:700;font-size:clamp(46px,5.6vw,98px);line-height:.98;letter-spacing:-.025em}
+.sp{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.sp>span{display:inline-block;will-change:transform}
+.hero .lede{margin-top:26px;font-size:clamp(16px,1.2vw,19px);line-height:1.6;color:rgba(255,255,255,.78);max-width:560px}
+.live{position:absolute;right:4vw;bottom:15vh;z-index:2;width:min(470px,32vw);height:300px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.live .lt{position:absolute;top:14px;left:18px;font-size:12px;letter-spacing:.02em;color:rgba(255,255,255,.7);display:flex;gap:8px;align-items:center;z-index:2}
+.live .lt i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.3}}
+#hc{position:absolute;left:0;top:28px;width:100%;height:calc(100% - 28px)}
+.mq{position:absolute;left:0;right:0;bottom:0;z-index:2;border-top:1px solid rgba(255,255,255,.14);padding:16px 0;overflow:hidden;white-space:nowrap}
+.mqi{display:inline-block;font-family:var(--d);font-weight:600;font-size:17px;color:rgba(255,255,255,.75);animation:mq 38s linear infinite}
+.mqi b{color:var(--c);margin:0 26px;font-weight:600}
+@keyframes mq{to{transform:translateX(-50%)}}
+.facts{padding:16vh 4vw 12vh;max-width:1500px;margin:0 auto}
+.facts h2{font-family:var(--d);font-weight:700;font-size:clamp(36px,4.4vw,76px);line-height:1.02;letter-spacing:-.02em;max-width:1150px}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:9vh}
+.fc{border-radius:26px;padding:34px 30px 30px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden;min-height:290px;display:flex;flex-direction:column}
+.fc:first-child{background:var(--a);color:#fff;border:0}
+.fc .n{font-family:var(--d);font-weight:700;font-size:clamp(52px,5.6vw,96px);line-height:.95;letter-spacing:-.03em;color:var(--c)}
+.fc p{margin-top:auto;padding-top:26px;font-size:16px;line-height:1.55}
+.fc cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;opacity:.6}
+.chs{background:var(--a);color:#fff;padding:6vh 0}
+.chs-h{padding:10vh 4vw 4vh;font-family:var(--d);font-weight:700;font-size:clamp(34px,4vw,68px);letter-spacing:-.02em;line-height:1}
+.chs-h span{color:var(--c)}
+.chap{min-height:100vh;display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.25fr);gap:4vw;align-items:center;padding:6vh 4vw}
+.ct .tag{display:inline-flex;gap:10px;align-items:center;font-size:14px;font-weight:600;color:var(--c);margin-bottom:22px}
+.ct .tag em{font-style:normal;color:rgba(255,255,255,.45);font-weight:500}
+.ct h2{font-family:var(--d);font-weight:700;font-size:clamp(32px,3.1vw,54px);line-height:1.03;letter-spacing:-.02em;margin-bottom:22px}
+.ct p{font-size:17px;line-height:1.65;color:rgba(255,255,255,.74);margin-bottom:22px;max-width:520px}
+.ct ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;max-width:540px}
+.ct li{padding:9px 15px;border-radius:99px;border:1px solid rgba(255,255,255,.2);font-size:14px;color:rgba(255,255,255,.85)}
+.ct .try{margin-top:22px;font-size:14px;color:rgba(255,255,255,.55)}.ct .try b{color:#fff}
+.stg{perspective:1600px;display:flex;justify-content:center}
+.dev{width:100%;max-width:860px;height:470px;border-radius:24px;background:#fff;color:#141821;position:relative;overflow:hidden;transform-style:preserve-3d;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 0 9px rgba(255,255,255,.06),0 60px 120px -30px rgba(0,0,0,.7),0 0 120px -30px var(--c)}
+.dev.phone{width:360px;height:700px;border-radius:46px}
+.dev:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.5),transparent 35%);pointer-events:none;z-index:3;opacity:.35}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;gap:11px;padding:24px;overflow:hidden;font-size:14px}
+.view h3{font-family:var(--d);font-size:19px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sub{font-size:12px;color:#6b7280;margin-top:2px}
+.pill{display:inline-block;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pill.g{background:#dcfce7;color:#166534}.pill.a{background:#fef3c7;color:#92400e}.pill.n{background:#eef0f4;color:#374151}.pill.r{background:#fee2e2;color:#991b1b}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-size:11px;color:#6b7280;font-weight:600;padding:7px 6px;border-bottom:1px solid #e5e7eb}td{padding:9px 6px;border-bottom:1px solid #f0f1f4}
+.box{border:1px solid #e5e7eb;border-radius:14px;padding:12px 14px;font-size:13px}.box span{display:block;font-size:11px;color:#6b7280;margin-bottom:4px}
+.soft{background:#f4f5f8;border-radius:12px;padding:11px 14px;font-size:12.5px;color:#374151}
+.go{border:0;border-radius:14px;padding:14px;font-size:14px;font-weight:700;background:var(--c);color:var(--btxt);transition:transform .2s}
+.go:hover{transform:translateY(-2px)}.go.done{background:#dcfce7;color:#166534}
+.chips{display:flex;gap:6px}.chips button{border:1px solid #d1d5db;background:#fff;border-radius:99px;padding:6px 12px;font-size:12px}.chips button.on{background:#141821;color:#fff;border-color:#141821}
+.bar{height:8px;border-radius:9px;background:#eef0f4;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:9px}
+.years{padding:16vh 4vw 10vh;max-width:1500px;margin:0 auto}
+.years h2{font-family:var(--d);font-weight:700;font-size:clamp(36px,4.4vw,76px);line-height:1.02;letter-spacing:-.02em;max-width:1000px}
+.years .lede{margin-top:18px;font-size:18px;line-height:1.6;opacity:.7;max-width:640px}
+.bento{display:grid;grid-template-columns:1fr 1fr 1.25fr;grid-template-rows:auto;gap:18px;margin-top:8vh;align-items:end}
+.yc{border-radius:28px;padding:30px;position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);--mx:50%;--my:50%}
+.yc:after{content:'';position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 22%,transparent),transparent 60%);pointer-events:none}
+.yc:nth-child(1){min-height:300px}.yc:nth-child(2){min-height:360px}.yc:nth-child(3){min-height:430px;background:var(--a);color:#fff;border:0}
+.yc .y{font-size:13px;font-weight:700;color:var(--c);letter-spacing:.02em}
+.yc h3{font-family:var(--d);font-weight:700;font-size:clamp(26px,2.3vw,38px);line-height:1.05;margin:14px 0 22px;letter-spacing:-.01em}
+.yc li{list-style:none;padding:11px 0;border-top:1px solid rgba(127,127,127,.22);font-size:15px}
+.why{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:3vw;margin-top:10vh;padding-top:6vh;border-top:1px solid var(--line)}
+.why h4{font-family:var(--d);font-size:clamp(26px,2.3vw,38px);line-height:1.05;letter-spacing:-.01em}
+.why b{display:block;font-size:15px;margin-bottom:8px;color:var(--c2)}
+.why p{font-size:15px;line-height:1.6;opacity:.75}
+.close{background:var(--a);color:#fff;padding:18vh 4vw 8vh;position:relative;overflow:hidden}
+.close h2{font-family:var(--d);font-weight:700;font-size:clamp(48px,7vw,130px);line-height:.95;letter-spacing:-.035em;max-width:1300px}
+.close p{margin-top:30px;font-size:19px;line-height:1.6;max-width:620px;color:rgba(255,255,255,.75)}
+.mag{margin-top:7vh;display:inline-flex;align-items:center;justify-content:center;width:210px;height:210px;border-radius:50%;background:var(--c);color:var(--btxt);font-family:var(--d);font-weight:700;font-size:20px;text-align:center;line-height:1.2;padding:20px}
+.foot{display:flex;justify-content:space-between;margin-top:14vh;padding-top:26px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:rgba(255,255,255,.5);gap:20px}
+@media (max-width:900px){.hin{max-width:none;right:4vw;bottom:auto;top:18vh}.live{display:none}.fg,.bento,.why{grid-template-columns:1fr}.chap{grid-template-columns:1fr}.dev{height:520px}.top small{display:none}}
+@media (prefers-reduced-motion:reduce){.mqi,.grain,.live .lt i{animation:none}}
+.go,.mag{--btxt:#ffffff}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script></head><body>
+<div id="pre"><div class="pn">Clark Shepherd, a concept by The Beyond Horizon</div><div class="pc">0</div></div>
+<div id="cur"></div><div class="grain"></div>
+<header class="top"><div class="word">CLARK SHEPHERD · BUILD ARM</div><small>A concept made for Clark Shepherd by The Beyond Horizon. Not affiliated. Sample data.</small></header>
+<section class="hero"><canvas id="gl"></canvas>
+<div class="hin"><h1 class="split"><span class="sp"><span>Your</span></span> <span class="sp"><span>positioning</span></span> <span class="sp"><span>gives</span></span> <span class="sp"><span>the</span></span> <span class="sp"><span>firm</span></span> <span class="sp"><span>a</span></span> <span class="sp"><span>reason.</span></span> <span class="sp"><span>The</span></span> <span class="sp"><span>new</span></span> <span class="sp"><span>site</span></span> <span class="sp"><span>should</span></span> <span class="sp"><span>say</span></span> <span class="sp"><span>it</span></span> <span class="sp"><span>in</span></span> <span class="sp"><span>three</span></span> <span class="sp"><span>weeks.</span></span></h1><p class="lede">A concept for Clark Shepherd: a build arm behind your repositioning work, so every accounting firm you guide gets its new homepage live while the decision is still fresh.</p></div>
+<div class="live"><div class="lt"><i></i>Firm rollout, sample data</div><canvas id="hc"></canvas></div>
+<div class="mq"><div class="mqi">Clark Shepherd<b>/</b>Built from your brief<b>/</b>Enquiries tagged by service<b>/</b>Your questions, self serve<b>/</b>Clark Shepherd<b>/</b>Built from your brief<b>/</b>Enquiries tagged by service<b>/</b>Your questions, self serve<b>/</b>Clark Shepherd<b>/</b>Built from your brief<b>/</b>Enquiries tagged by service<b>/</b>Your questions, self serve<b>/</b>Clark Shepherd<b>/</b>Built from your brief<b>/</b>Enquiries tagged by service<b>/</b>Your questions, self serve<b>/</b></div></div></section>
+<section class="facts"><h2 class="rv">You ask firms if another CPA could use their headline. Then the website has to change.</h2><div class="fg"><div class="fc"><div class="n" data-n="3">3</div><p>Prospects compare the same service on three firms&#x27; websites, your own example on clark-shepherd.com.</p><cite>clark-shepherd.com, checked 7 Dec 2026</cite></div><div class="fc"><div class="n" data-n="1">1</div><p>Service to lead with, a claim with an example, and a clear brief for the writer: the output of your work.</p><cite>clark-shepherd.com</cite></div><div class="fc"><div class="n" data-n="0">0</div><p>Build partners named on the site, so each firm still has to find someone to put the new message live.</p><cite>Our read of the offer</cite></div></div></section>
+<section class="chs"><div class="chs-h">From the sprint to a live site, then a tool that finds you firms.</div><section class="chap"><div class="ct"><div class="tag">First: the brief becomes a homepage</div><h2>The firm leaves your sprint with a site that already says it.</h2><p>Your brief goes to us. We build the new homepage and service pages exactly to the positioning and copy you approved, and the firm goes live in about three weeks.</p>
+<ul><li>Built from your brief</li><li>Your approval on every page</li><li>Live in about three weeks</li></ul><div class="try"><b>Try it:</b> approve the next page.</div></div>
+<div class="stg"><div class="dev"><div class="view" style=""><div class="row"><div><h3>Rollout · sample CPA firm</h3><div class="sub">From Clark&#x27;s brief · sample</div></div><span class="pill a" id="v1p">3 of 4 approved</span></div>
+<table><thead><tr><th>Page</th><th>Leads with</th><th>Status</th></tr></thead><tbody id="v1t"></tbody></table>
+
+<button class="go" id="v1b" style="margin-top:auto">Approve contact page</button></div></div></div></section><section class="chap"><div class="ct"><div class="tag">Then: proof that the new message works</div><h2>Enquiries tracked by service, so the firm sees advisory work grow.</h2><p>Every enquiry on the new site is tagged by service. Partners see advisory requests rise and tax only calls fall, and you get a before and after you can show the next firm.</p>
+<ul><li>Enquiries tagged by service</li><li>Before and after for case studies</li><li>Shared with you and the partners</li></ul><div class="try"><b>Try it:</b> switch view.</div></div>
+<div class="stg"><div class="dev"><div class="view" style=""><div class="row"><div><h3>Enquiries by service</h3><div class="sub">Sample firm, 90 days</div></div><div class="chips" id="v2c"><button class="on" data-c="0">Before</button><button class="" data-c="1">After</button></div></div>
+<div id="v2v" style="display:flex;flex-direction:column;gap:10px"></div></div></div></div></section><section class="chap"><div class="ct"><div class="tag">Later: a self serve headline test</div><h2>Firms test their own headline and find you first.</h2><p>A small tool on your site asks the questions you ask in a sprint and scores a firm&#x27;s headline. Partners who score low book a call with you. It is lead generation that sounds exactly like you.</p>
+<ul><li>Your questions, self serve</li><li>Score and short report</li><li>Low scores book a call</li></ul><div class="try"><b>Try it:</b> run the test.</div></div>
+<div class="stg"><div class="dev"><div class="view" style=""><div class="row"><div><h3>Headline test · sample firm</h3><div class="sub">Could another firm use this headline?</div></div><span class="pill n">Self serve</span></div>
+<div id="v3l" style="display:flex;flex-direction:column;gap:13px;margin-top:6px"></div>
+<button class="go" id="v3b" style="margin-top:auto">Book a call with Clark</button></div></div></div></section></section>
+<section class="years"><h2 class="rv">How we stay your build arm for years.</h2><p class="lede">You keep the client and the strategy. We put it live, every time.</p><div class="bento"><div class="yc"><div class="y">YEAR 1</div><h3>Every sprint goes live</h3><ul><li>Homepage from your brief</li><li>Live in about three weeks</li><li>Your approval on every page</li></ul></div><div class="yc"><div class="y">YEAR 2</div><h3>Proof you can sell</h3><ul><li>Enquiries tagged by service</li><li>Before and after case studies</li><li>Referral income per build</li></ul></div><div class="yc"><div class="y">YEAR 3 AND ON</div><h3>A pipeline of firms</h3><ul><li>Self serve headline test</li><li>Firms that find you first</li><li>One partner for sites and tools</li></ul></div></div>
+<div class="why"><h4>What others cannot give you.</h4><div><b>Your method first</b><p>We build what your brief says, nothing we invent.</p></div><div><b>Quiet partner</b><p>The firm works with you. We stay behind the work.</p></div><div><b>Senior engineering</b><p>Our CTO is from IIT Roorkee, and we run a nine stage factory system at Bang Diamond Tools, in daily use.</p></div></div></section>
+<section class="close"><h2 class="rv">We start with your next firm, and stay.</h2><p>If a build arm behind your positioning work sounds useful, reply yes and we will send how it would work.</p><div class="mag">Reply yes on LinkedIn</div>
+<div class="foot"><span>Concept by The Beyond Horizon, Ajmer. Sample data throughout.</span><span>Clark Shepherd is not affiliated with this page.</span></div></section>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hc=$('#hc'),cx=hc.getContext('2d');let W,H;function fit(){const r=hc.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;hc.width=W*d;hc.height=H*d;cx.setTransform(d,0,0,d,0,0)}fit();addEventListener('resize',fit);
+const C1='#2b6cff',TX='#fff',FS="'Instrument Sans',sans-serif";
+function draw(t){const S=["Sprint", "Brief", "Homepage", "Live", "Leads"];const p=(t%7)/7;const n=S.length,g=10,w=(W-36-g*(n-1))/n;
+S.forEach((s,i)=>{const x=18+i*(w+g),y=H*.3,on=p>i/n*.85;cx.fillStyle=on?C1:'rgba(255,255,255,.08)';cx.beginPath();cx.roundRect(x,y,w,58,12);cx.fill();
+cx.fillStyle=on?TX:'rgba(255,255,255,.8)';cx.font='600 12.5px '+FS;cx.textAlign='center';cx.fillText(s,x+w/2,y+33);cx.textAlign='left'});
+cx.fillStyle='rgba(255,255,255,.65)';cx.font='500 12px '+FS;cx.fillText("Sample CPA firm \u00b7 positioning to live site in 3 weeks",18,H-22)}
+(function loop(ts){cx.clearRect(0,0,W,H);draw(ts/1000);requestAnimationFrame(loop)})(0);
+(()=>{const R=[["Homepage", "Advisory for owner managed firms", "g:Approved"], ["Advisory service", "Monthly numbers by day 5", "g:Approved"], ["About", "Why partners chose this niche", "g:Approved"], ["Contact", "Book a fit call", "a:Ready"]];const cell=v=>(typeof v=='string'&&v[1]==':'&&'gamnr'.includes(v[0]))?`<span class="pill ${v[0]}">${v.slice(2)}</span>`:v;
+const d=()=>$('#v1t').innerHTML=R.map(r=>'<tr>'+r.map(x=>'<td>'+cell(x)+'</td>').join('')+'</tr>').join('');d();
+$('#v1b').onclick=()=>{R[3][2]="g:Approved";d();$('#v1p').textContent="4 of 4 approved";$('#v1p').className='pill g';$('#v1b').textContent="Approved";$('#v1b').classList.add('done')}})();
+(()=>{const P=["<div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:10px\"><div class=\"box\"><span>Advisory</span><b style=\"font-size:24px;font-family:var(--d)\">9</b></div><div class=\"box\"><span>Tax only</span><b style=\"font-size:24px;font-family:var(--d)\">41</b></div><div class=\"box\"><span>Ideal fit</span><b style=\"font-size:24px;font-family:var(--d)\">6</b></div></div><div class=\"soft\">Old homepage, sample figures</div>", "<div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:10px\"><div class=\"box\"><span>Advisory</span><b style=\"font-size:24px;font-family:var(--d)\">27</b></div><div class=\"box\"><span>Tax only</span><b style=\"font-size:24px;font-family:var(--d)\">18</b></div><div class=\"box\"><span>Ideal fit</span><b style=\"font-size:24px;font-family:var(--d)\">21</b></div></div><div class=\"soft\">New homepage from Clark's brief, sample figures</div>"];const s=i=>{$('#v2v').innerHTML=P[i];$$('#v2c button').forEach((b,j)=>b.classList.toggle('on',i==j))};
+$$('#v2c button').forEach(b=>b.onclick=()=>s(+b.dataset.c));s(0)})();
+(()=>{const R=[["Names one client type", 20, "Weak"], ["Leads with one service", 35, "Weak"], ["Claim with an example", 15, "Missing"], ["Different from 3 rivals", 25, "Weak"]];const d=()=>$('#v3l').innerHTML=R.map(r=>`<div><div class="row" style="font-size:13px;margin-bottom:6px"><span>${r[0]}</span><b>${r[2]}</b></div><div class="bar"><i style="width:${r[1]}%;transition:width .8s"></i></div></div>`).join('');d();
+$('#v3b').onclick=()=>{R[2][1]=15;R[2][2]="Booked: fix with Clark";d();$('#v3b').textContent="Call booked";$('#v3b').classList.add('done')}})();
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({lerp:.09});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const cur=$('#cur');addEventListener('mousemove',e=>{gsap.to(cur,{x:e.clientX,y:e.clientY,duration:.25})});
+$$('button,.mag,.yc').forEach(b=>{b.addEventListener('mouseenter',()=>cur.classList.add('big'));b.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const o={v:0};const tl=gsap.timeline();
+tl.to(o,{v:100,duration:reduce?.1:1.3,ease:'power2.inOut',onUpdate:()=>$('#pre .pc').textContent=Math.round(o.v)})
+ .to('#pre',{yPercent:-100,duration:.9,ease:'expo.inOut'})
+ .from('.hero h1 .sp>span',{yPercent:110,duration:1.1,stagger:.045,ease:'expo.out'},'-=.35')
+ .from('.hero .lede,.live',{y:40,opacity:0,duration:1,stagger:.12,ease:'expo.out'},'-=.8');
+$$('.rv').forEach(el=>gsap.from(el,{y:70,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 85%'}}));
+$$('.fc').forEach((el,i)=>gsap.from(el,{y:90,opacity:0,duration:1,delay:i*.1,ease:'expo.out',scrollTrigger:{trigger:'.fg',start:'top 85%'}}));
+$$('.fc .n').forEach(el=>{const m=el.dataset.n.match(/^([^0-9]*)([0-9][0-9,.]*)(.*)$/);if(!m)return;const end=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,ob={v:0};
+ ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(ob,{v:end,duration:1.6,ease:'power3.out',onUpdate:()=>el.textContent=m[1]+ob.v.toFixed(dec)+m[3]})})});
+$$('.chap').forEach(ch=>{const d=ch.querySelector('.dev');
+ gsap.fromTo(d,{rotateX:28,rotateY:-22,rotateZ:4,scale:.82,y:80},{rotateX:0,rotateY:0,rotateZ:0,scale:1,y:0,ease:'none',scrollTrigger:{trigger:ch,start:'top 95%',end:'center 55%',scrub:1}});
+ gsap.from(ch.querySelectorAll('.ct > *'),{y:50,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:ch,start:'top 70%'}});
+ d.addEventListener('mousemove',e=>{const r=d.getBoundingClientRect();gsap.to(d,{rotateY:((e.clientX-r.left)/r.width-.5)*6,rotateX:-((e.clientY-r.top)/r.height-.5)*6,duration:.6})});
+ d.addEventListener('mouseleave',()=>gsap.to(d,{rotateX:0,rotateY:0,duration:.8}))});
+$$('.yc').forEach((el,i)=>{gsap.from(el,{y:120,opacity:0,duration:1.1,delay:i*.12,ease:'expo.out',scrollTrigger:{trigger:'.bento',start:'top 85%'}});
+ el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+const mag=$('.mag');mag.addEventListener('mousemove',e=>{const r=mag.getBoundingClientRect();gsap.to(mag,{x:(e.clientX-r.left-r.width/2)*.35,y:(e.clientY-r.top-r.height/2)*.35,duration:.4})});mag.addEventListener('mouseleave',()=>gsap.to(mag,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}));
+</script>
+<script type="module">
+import * as THREE from 'three';
+const A='#0b1830',C='#2b6cff';const NOISE=`vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=mod289(i);vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}
+`;
+const cv=document.getElementById('gl');let mx=0,my=0;
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(A);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(A,6,13);const camera=new THREE.PerspectiveCamera(42,1,.1,50);let tick=()=>{};
+
+const geo=new THREE.IcosahedronGeometry(.92,128);
+const mat=new THREE.ShaderMaterial({uniforms:{t:{value:0},c1:{value:new THREE.Color(A)},c2:{value:new THREE.Color(C)},m:{value:new THREE.Vector2()}},
+vertexShader:NOISE+`uniform float t;uniform vec2 m;varying float vn;varying vec3 vN;varying vec3 vV;
+void main(){float n=snoise(normal*.85+vec3(t*.18,t*.14,m.x*.5));float n2=snoise(normal*2.4+vec3(t*.3));vn=n;vec3 p=position+normal*(n*.26+n2*.05+m.y*.04);
+vec4 mv=modelViewMatrix*vec4(p,1.);vN=normalize(normalMatrix*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`,
+fragmentShader:`uniform vec3 c1;uniform vec3 c2;varying float vn;varying vec3 vN;varying vec3 vV;
+void main(){float f=pow(1.-abs(dot(normalize(vN),normalize(vV))),2.2);vec3 hi=mix(c2,vec3(1.),.55);vec3 col=mix(c2*.55+c1,c2,smoothstep(-.5,.2,vn));col=mix(col,hi,smoothstep(.35,.9,vn));float l=max(dot(normalize(vN),normalize(vec3(-.4,.7,.6))),0.);col*= .55+.6*l;col+=pow(l,24.)*.6;col+=f*mix(c2,vec3(1.),.4)*.9;gl_FragColor=vec4(col,1.);}`});
+const orb=new THREE.Mesh(geo,mat);orb.position.set(1.75,.5,0);scene.add(orb);
+const pg=new THREE.BufferGeometry();const N=2200;const pp=new Float32Array(N*3);
+for(let i=0;i<N;i++){const r=1.7+Math.random()*1.4,a=Math.random()*6.283,y=(Math.random()-.5)*.5;pp.set([Math.cos(a)*r,y,Math.sin(a)*r],i*3)}
+pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const ring=new THREE.Points(pg,new THREE.PointsMaterial({size:.018,color:C,transparent:true,opacity:.75}));ring.position.copy(orb.position);ring.rotation.x=.45;scene.add(ring);
+camera.position.z=5.2;
+tick=(t)=>{mat.uniforms.t.value=t;mat.uniforms.m.value.set(mx,my);orb.rotation.y=t*.12+mx*.4;orb.rotation.x=my*.3;ring.rotation.y=t*.06;ring.rotation.z=mx*.15};
+
+function rs(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}rs();addEventListener('resize',rs);
+addEventListener('mousemove',e=>{mx+=((e.clientX/innerWidth-.5)-mx)*.5;my+=((e.clientY/innerHeight-.5)-my)*.5});
+const clk=new THREE.Clock();renderer.setAnimationLoop(()=>{tick(clk.getElapsedTime());renderer.render(scene,camera)});window.__gl=1;
+</script></body></html>
