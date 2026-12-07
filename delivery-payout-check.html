@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery payout check: weekly report (demo)</title>
+<style>
+  :root{--ink:#14161a;--muted:#5d6470;--line:#e4e6ea;--bg:#f6f7f9;--card:#fff;--red:#c2410c;--redbg:#fff1e8;--green:#15803d;--greenbg:#ecfdf3;--accent:#1d4ed8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:#e8efff;padding:4px 10px;border-radius:999px}
+  h1{font-size:28px;margin:12px 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 22px;max-width:720px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .kpi .v{font-size:24px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi.bad .v{color:var(--red)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;overflow:hidden}
+  .card h2{font-size:16px;margin:0;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  .card h2 span{font-weight:500;color:var(--muted);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px 16px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600;background:#fafbfc}
+  td.n,th.n{text-align:right}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+  .pill.bad{color:var(--red);background:var(--redbg)}
+  .pill.ok{color:var(--green);background:var(--greenbg)}
+  .act{color:var(--accent);font-weight:600;font-size:13px}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .step b{display:block;margin-bottom:6px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+  .foot{margin-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+  .foot strong{color:var(--ink)}
+  @media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Demo with sample data</span>
+  <h1>Delivery payout check: week of 30 Nov to 6 Dec</h1>
+  <p class="sub">Every Monday the owner gets this one page. It matches what each delivery app paid against what the POS says was sold, and lists only the orders where money went missing, so someone can dispute them before the window closes.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">Orders through apps</div><div class="v">412</div></div>
+    <div class="kpi"><div class="l">Sold per POS</div><div class="v">$11,846</div></div>
+    <div class="kpi"><div class="l">Paid out by apps</div><div class="v">$9,103</div></div>
+    <div class="kpi bad"><div class="l">Unexplained gap</div><div class="v">$268</div></div>
+  </div>
+
+  <div class="card">
+    <h2>By app <span>commission is expected, the gap is not</span></h2>
+    <table>
+      <thead><tr><th>App</th><th class="n">Orders</th><th class="n">Sold per POS</th><th class="n">Commission and fees</th><th class="n">Paid out</th><th class="n">Gap</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>DoorDash</td><td class="n">188</td><td class="n">$5,402</td><td class="n">$1,134</td><td class="n">$4,149</td><td class="n">$119</td><td><span class="pill bad">6 orders to check</span></td></tr>
+        <tr><td>Uber Eats</td><td class="n">151</td><td class="n">$4,377</td><td class="n">$1,050</td><td class="n">$3,215</td><td class="n">$112</td><td><span class="pill bad">4 orders to check</span></td></tr>
+        <tr><td>Grubhub</td><td class="n">73</td><td class="n">$2,067</td><td class="n">$291</td><td class="n">$1,739</td><td class="n">$37</td><td><span class="pill bad">2 orders to check</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Orders to dispute this week <span>12 orders, $268</span></h2>
+    <table>
+      <thead><tr><th>Order</th><th>App</th><th>What happened</th><th class="n">Deducted</th><th>Next step</th></tr></thead>
+      <tbody>
+        <tr><td>#4471</td><td>DoorDash</td><td>Missing item refund, POS shows item was made and bagged</td><td class="n">$31.50</td><td class="act">Dispute with photo</td></tr>
+        <tr><td>#4502</td><td>Uber Eats</td><td>Full refund, order marked delivered</td><td class="n">$46.20</td><td class="act">Dispute</td></tr>
+        <tr><td>#4519</td><td>DoorDash</td><td>Error charge on an order the POS shows as completed</td><td class="n">$27.00</td><td class="act">Dispute</td></tr>
+        <tr><td>#4533</td><td>Grubhub</td><td>Promo cost charged to the restaurant, promo not opted in</td><td class="n">$18.75</td><td class="act">Ask for reversal</td></tr>
+        <tr><td>#4560</td><td>Uber Eats</td><td>Missing item claim, second claim from the same customer this month</td><td class="n">$22.40</td><td class="act">Dispute and flag customer</td></tr>
+        <tr><td>+7 more</td><td colspan="2" style="color:var(--muted)">Smaller deductions, listed in the full sheet</td><td class="n">$122.15</td><td class="act">Review</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Last 8 weeks <span>found vs recovered</span></h2>
+    <table>
+      <thead><tr><th>Week</th><th class="n">Gap found</th><th class="n">Recovered after dispute</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>12 Oct</td><td class="n">$301</td><td class="n">$188</td><td><span class="pill ok">check started</span></td></tr>
+        <tr><td>19 Oct</td><td class="n">$274</td><td class="n">$201</td><td></td></tr>
+        <tr><td>26 Oct</td><td class="n">$290</td><td class="n">$176</td><td></td></tr>
+        <tr><td>2 Nov</td><td class="n">$233</td><td class="n">$165</td><td></td></tr>
+        <tr><td>9 Nov</td><td class="n">$251</td><td class="n">$190</td><td></td></tr>
+        <tr><td>16 Nov</td><td class="n">$219</td><td class="n">$158</td><td></td></tr>
+        <tr><td>23 Nov</td><td class="n">$244</td><td class="n">$171</td><td></td></tr>
+        <tr><td>30 Nov</td><td class="n">$268</td><td class="n">pending</td><td><span class="pill bad">disputes open</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="how">
+    <div class="step"><b>1. Pull the reports</b><p>Payout reports from each delivery app and the order list from your POS, every week, without anyone downloading files.</p></div>
+    <div class="step"><b>2. Match order by order</b><p>Expected commission and fees are set aside. Refunds, error charges and promo costs that the POS cannot explain are flagged.</p></div>
+    <div class="step"><b>3. One page on Monday</b><p>The owner or manager gets this report by email or WhatsApp, with the orders to dispute and what to say.</p></div>
+  </div>
+
+  <p class="foot">All numbers on this page are sample data for illustration. Built by <strong>The Beyond Horizon</strong>, a software team in Ajmer, India, that builds small internal tools like this for restaurants and multi location businesses. thebeyondhorizon.com</p>
+</div>
+</body>
+</html>
