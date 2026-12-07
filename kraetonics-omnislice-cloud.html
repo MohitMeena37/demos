@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kraetonics, OmniSlice in the browser · a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#0b1a24;--b:#0b1a24;--c:#00c2a8;--paper:#f2f5f6;--ink:#0b1a24;--mute:#5f6b78;--line:rgba(0,0,0,.11);--d:'Chakra Petch',sans-serif;--s:'IBM Plex Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--s);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:4px}
+button{font-family:var(--s)}
+.hero{min-height:100vh;background:var(--a);color:#fff;display:grid;grid-template-columns:1fr 1.1fr;gap:3vw;align-items:center;padding:110px 5vw 60px;position:relative;overflow:hidden}
+.top{position:absolute;top:0;left:0;right:0;padding:24px 5vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.word{font-family:var(--d);font-weight:700;font-size:20px;letter-spacing:.01em}.word span{color:var(--c)}
+.top small{font-size:12.5px;color:rgba(255,255,255,.55);max-width:330px;text-align:right;line-height:1.5}
+.hl h1{font-family:var(--d);font-weight:700;font-size:clamp(44px,5vw,84px);line-height:1.02;letter-spacing:-.01em}
+.hl p{margin-top:24px;font-size:clamp(16px,1.25vw,19px);line-height:1.65;color:rgba(255,255,255,.8);max-width:540px}
+.cad{position:relative;height:540px;border:1px solid rgba(255,255,255,.16);border-radius:10px}
+#hc{position:absolute;inset:0;width:100%;height:100%}
+.band{background:var(--c);color:var(--bandtxt,#fff)}
+.band .in{max-width:1440px;margin:0 auto;padding:9vh 5vw;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:4vw}
+.band h2{font-family:var(--d);font-weight:700;font-size:clamp(26px,2.5vw,42px);line-height:1.08}
+.band .n{font-family:var(--d);font-weight:700;font-size:clamp(36px,3.6vw,60px);line-height:1}
+.band p{margin-top:10px;font-size:15.5px;line-height:1.55}
+.band cite{display:block;margin-top:8px;font-style:normal;font-size:12.5px;opacity:.75}
+.story{max-width:1440px;margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:5vw}
+.chapters{padding:8vh 0 14vh}
+.ch{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.ch.on{opacity:1}
+.ch .tag{font-size:14.5px;font-weight:800;color:var(--c);margin-bottom:12px;filter:saturate(1.2) brightness(.85)}
+.ch h2{font-family:var(--d);font-weight:700;font-size:clamp(30px,2.9vw,46px);line-height:1.06;margin-bottom:18px}
+.ch p{font-size:17.5px;line-height:1.62;color:#3a4350;margin-bottom:18px}
+.ch ul{list-style:none;border-top:1px solid var(--line)}
+.ch li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}
+.try{margin-top:16px;font-size:14.5px;color:var(--mute)}.try b{color:var(--ink)}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.dev{position:relative;background:#fff;overflow:hidden;box-shadow:0 0 0 10px var(--a),0 50px 100px -30px rgba(0,0,0,.45);transition:width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),border-radius .8s}
+.dev.s0{width:min(100%,820px);height:560px;border-radius:12px}.dev.s1{width:min(100%,820px);height:560px;border-radius:12px}.dev.s2{width:min(100%,700px);height:560px;border-radius:28px}
+.view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s .25s;display:flex;flex-direction:column;gap:11px;padding:22px;overflow:hidden}
+.view.on{opacity:1;pointer-events:auto}
+.view h3{font-family:var(--d);font-weight:700;font-size:22px;line-height:1.15}
+.sub{font-size:12.5px;color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;gap:10px}
+.box{background:#fff;border:1px solid #e3e7ec;border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.45}
+.box span{display:block;font-size:11px;color:var(--mute)}
+.soft{background:#f5f6f8;border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.45}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid #d5dbe3;background:#fff;border-radius:20px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.chips button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.go{border:0;background:var(--a);color:#fff;border-radius:22px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer}
+.go.o{background:var(--c);color:var(--bandtxt,#fff)}.go.done{background:#e2f4ea;color:#17663a}
+.pill{font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;white-space:nowrap;display:inline-block}
+.pill.g{background:#e2f4ea;color:#17663a}.pill.a{background:#fff1dc;color:#8a5200}.pill.n{background:#eef1f4;color:#5f6b78}.pill.r{background:#ffe5e3;color:#a3251b}
+.bar{height:8px;border-radius:6px;background:#eef1f4;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:6px;transition:width .8s}
+.steps{display:grid;gap:6px}
+.steps div{border-radius:8px;padding:8px;font-size:11.5px;text-align:center;background:#eef1f4;color:#5f6b78}
+.steps div.d{background:#e2f4ea;color:#17663a}.steps div.cur{background:var(--c);color:var(--bandtxt,#fff);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:11px;color:var(--mute);font-weight:800;padding:6px;border-bottom:1px solid #eee}
+td{padding:8px 6px;border-bottom:1px solid #f1f3f6}
+.years{background:var(--a);color:#fff;padding:14vh 5vw 12vh}
+.yi{max-width:1440px;margin:0 auto}
+.years h2{font-family:var(--d);font-weight:700;font-size:clamp(40px,4.8vw,80px);line-height:1.02;max-width:15ch}
+.years .lede{margin-top:20px;font-size:18.5px;line-height:1.6;color:rgba(255,255,255,.75);max-width:600px}
+.yrs{margin-top:9vh;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:end}
+.yc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.yc:nth-child(1){min-height:280px}.yc:nth-child(2){min-height:320px}.yc:nth-child(3){min-height:360px;background:var(--c);color:var(--bandtxt,#fff);border-color:var(--c)}
+.yc .y{font-size:13px;font-weight:800;letter-spacing:.04em;opacity:.8;margin-bottom:12px}
+.yc h3{font-family:var(--d);font-weight:700;font-size:clamp(24px,2vw,32px);line-height:1.08;margin-bottom:12px}
+.yc li{list-style:none;padding:8px 0;border-top:1px solid rgba(255,255,255,.2);font-size:15px;line-height:1.45}
+.why{margin-top:10vh;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:3vw;border-top:1px solid rgba(255,255,255,.18);padding-top:6vh}
+.why h3{font-family:var(--d);font-weight:700;font-size:clamp(28px,2.6vw,40px);line-height:1.05}
+.why b{display:block;font-size:16.5px;margin-bottom:6px;color:var(--c)}
+.why p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.78)}
+.close{max-width:1440px;margin:0 auto;padding:14vh 5vw 9vh;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:end}
+.close h2{font-family:var(--d);font-weight:700;font-size:clamp(36px,4.2vw,68px);line-height:1.03}
+.close p{font-size:18px;line-height:1.6;color:#3a4350;margin-bottom:14px}
+.close .w{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--mute);line-height:1.6}.close .w b{color:var(--ink)}
+footer{max-width:1440px;margin:0 auto;padding:22px 5vw 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--mute)}
+@media (max-width:1080px){.hero,.band .in,.story,.yrs,.why,.close{grid-template-columns:1fr}.stage{order:-1}.sticky{position:relative;height:auto;padding:5vh 0}.ch{min-height:auto;padding:7vh 0;opacity:1}.dev.s0,.dev.s1,.dev.s2{width:100%!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.ch .tag{color:#00806f;filter:none}</style></head><body>
+<section class="hero" aria-label="Introduction">
+ <div class="top"><div class="word">KRAETONICS <span>/</span> OMNISLICE CLOUD</div><small>A concept made for Kraetonics by The Beyond Horizon. Not affiliated. Sample data.</small></div>
+ <div class="hl"><h1>Graded materials and off axis prints, previewed in a browser tab.</h1><p>A concept for OmniSlice: a customer portal for licences and support, a browser preview that shows toolpaths before anyone installs anything, and a print library that keeps users coming back.</p></div>
+ <div class="cad" aria-hidden="true"><canvas id="hc"></canvas></div>
+</section>
+<section class="band" aria-label="Why now"><div class="in"><h2>OmniSlice is real, funded software. Customers still meet it through a contact form.</h2><div><div class="n">$2M</div><p>Two year AFRL contract awarded to Kraetonics.</p><cite>kraetonics.com</cite></div><div><div class="n">OmniSlice</div><p>Hybrid additive manufacturing: FGMs and off axis, conformal printing on ordinary 3 axis printers.</p><cite>kraetonics.com</cite></div><div><div class="n">No portal</div><p>No licence portal, online quote or browser preview on the site.</p><cite>kraetonics.com, 7 Dec 2026</cite></div></div></section>
+<section class="story" aria-label="The system"><div class="chapters"><article class="ch on" data-v="0"><div class="tag">First: a customer and licence portal</div><h2>Licences, downloads and support tickets in one login.</h2><p>Researchers and printer makers sign in to manage seats, download builds, read release notes and open support tickets. Your team stops handling licences by email.</p><ul><li>Seats and licence keys per organisation</li><li>Builds and release notes</li><li>Support tickets with files attached</li></ul><div class="try"><b>Try it:</b> add a seat.</div></article><article class="ch" data-v="1"><div class="tag">Then: a browser preview</div><h2>Upload a part, pick the materials, see the toolpath.</h2><p>A web preview that runs a light version of OmniSlice: upload an STL, choose the gradient and path mode, and see layers and print time. Prospects try it before they buy, and your sales calls start further along.</p><ul><li>STL upload in the browser</li><li>Gradient and path mode options</li><li>Layers and estimated print time</li></ul><div class="try"><b>Try it:</b> switch to conformal paths.</div></article><article class="ch" data-v="2"><div class="tag">Later: a library of proven prints</div><h2>Settings that worked, shared by the people who printed them.</h2><p>A library of OmniSlice profiles and parts from the community, rated by results. New users start from something that works, and the library becomes a reason to stay with OmniSlice.</p><ul><li>Profiles by printer and material</li><li>Results with photos</li><li>Organisations share privately or publicly</li></ul><div class="try"><b>Try it:</b> switch between printers.</div></article></div>
+ <div class="stage"><div class="sticky"><div class="dev s0" id="dev" role="region" aria-label="Preview"><div class="view on" id="v0" style=""><div class="row"><div><h3>OmniSlice portal</h3><div class="sub">Sample university lab · 4 seats</div></div><span class="pill g" id="ls">4 of 5 seats used</span></div>
+<table><thead><tr><th>User</th><th>Licence</th><th>Last active</th></tr></thead><tbody id="lt"></tbody></table>
+<div class="box"><span>Latest build</span>OmniSlice 3.2 · conformal path speedup · release notes</div>
+<button class="go o" id="la" style="margin-top:auto">Add seat for new student</button></div><div class="view" id="v1" style=""><div class="row"><div><h3>Preview · bracket_v3.stl</h3><div class="sub">Browser preview · sample part</div></div><div class="chips" id="pm"><button class="on" data-m="0">Planar</button><button data-m="1">Conformal</button></div></div>
+<div style="flex:1;border-radius:10px;background:#0b1a24;position:relative;overflow:hidden" id="pv"></div>
+<div class="row"><span class="sub" id="pt">412 layers · 3 h 40 min · PLA to TPU</span><span class="pill n">Sample</span></div></div><div class="view" id="v2" style=""><div class="row"><div><h3>Print library</h3><div class="sub">Sample profiles</div></div><div class="chips" id="pl"><button class="on" data-p="0">Prusa MK4</button><button data-p="1">Bambu X1</button></div></div>
+<table><thead><tr><th>Profile</th><th>Materials</th><th>Prints</th></tr></thead><tbody id="plt"></tbody></table></div></div></div></div>
+</section>
+<section class="years" aria-label="How we stay your tech team for years"><div class="yi">
+ <h2>How we stay Kraetonics' software team for years.</h2><p class="lede">Your team keeps the slicing science. We build and run everything customers touch, every month.</p>
+ <div class="yrs"><div class="yc"><div class="y">YEAR 1</div><h3>Customers self serve</h3><ul><li>Licence and support portal</li><li>Builds and release notes</li><li>Seat management</li></ul></div><div class="yc"><div class="y">YEAR 2</div><h3>Try before you buy</h3><ul><li>Browser preview</li><li>Online quotes for labs</li><li>Usage insight for sales</li></ul></div><div class="yc"><div class="y">YEAR 3 AND ON</div><h3>A community around OmniSlice</h3><ul><li>Print and profile library</li><li>Partner printer makers</li><li>Education licences at scale</li></ul></div></div>
+ <div class="why"><h3>What others cannot give you.</h3><div><b>A team that stays</b><p>We build the portal and preview and keep them running as OmniSlice ships new versions.</p></div><div><b>Web, cloud and 3D</b><p>Portals, WebGL previews and the cloud behind them from one team. You own the code.</p></div><div><b>We know manufacturing</b><p>We built and run a nine stage factory system at Bang Diamond Tools, in daily use. Our CTO is from IIT Roorkee.</p></div></div>
+</div></section>
+<section class="close" aria-label="Next step"><h2>We start with the portal in a few weeks, and stay.</h2>
+ <div><p>If this fits where OmniSlice is going, reply yes and we will send the plan.</p><div class="w"><b>The Beyond Horizon</b>, a software studio in India. thebeyondhorizon.com</div></div></section>
+<footer><span>Concept by The Beyond Horizon for Kraetonics. Not affiliated.</span><span>Names, numbers and records in the screens are examples.</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('#hc'),cx=cv.getContext('2d');let W,H;const t0=performance.now();
+function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+
+function draw(t){
+ const n=36,cxp=W*.5,cy=H*.55;
+ for(let l=0;l<n;l++){const p=l/n;const y=cy+90-l*5;const r=110+Math.sin(p*Math.PI*2+t*.6)*18;
+  const g=Math.floor(p*255);cx.strokeStyle=`rgba(${255-g},${120+g/3},${168+g/4},.85)`;cx.lineWidth=2.2;cx.beginPath();
+  for(let a=0;a<=Math.PI*2+.05;a+=.08){const x=cxp+Math.cos(a)*r*(1+.15*Math.sin(3*a+l*.2)),yy=y+Math.sin(a)*r*.32;if(a==0)cx.moveTo(x,yy);else cx.lineTo(x,yy)}cx.stroke()}
+ const k=(t*8)%n;cx.fillStyle='#00c2a8';cx.font='600 13px IBM Plex Sans';cx.fillText('Layer '+Math.floor(k)+' of '+n+' · gradient: PLA to TPU',30,40);
+ cx.fillStyle='rgba(255,255,255,.6)';cx.fillText('OmniSlice preview · sample part · conformal path',30,62);
+}
+document.fonts.ready.then(()=>{size();addEventListener('resize',size);requestAnimationFrame(function loop(now){const t=reduce?2:(now-t0)/1000;cx.clearRect(0,0,W,H);draw(t);requestAnimationFrame(loop)})});
+
+const LT=[['A. Patel','Research','Today'],['M. Chen','Research','2 days'],['J. Ortiz','Research','1 week'],['Lab PC','Node locked','Today']];
+function drawL(){$('#lt').innerHTML=LT.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td></tr>`).join('')}drawL();
+$('#la').onclick=()=>{LT.push(['New student','Research','Invited']);drawL();$('#ls').textContent='5 of 5 seats used';$('#la').textContent='Invite sent';$('#la').classList.add('done')};
+function drawPv(m){let h='';for(let i=0;i<22;i++){const y=88-i*3.6;h+=`<i style="position:absolute;left:${18+(m?Math.sin(i/3)*6:0)}%;width:${64-(m?Math.abs(Math.sin(i/4))*8:0)}%;top:${y}%;height:2px;background:hsl(${170-i*6},90%,55%);border-radius:${m?'40%':'0'};transform:${m?'rotate('+(Math.sin(i/2)*6)+'deg)':'none'}"></i>`}$('#pv').innerHTML=h;$('#pt').textContent=m?'318 layers · 2 h 55 min · conformal · PLA to TPU':'412 layers · 3 h 40 min · planar · PLA to TPU';$$('#pm button').forEach((b,j)=>b.classList.toggle('on',m==j))}
+$$('#pm button').forEach(b=>b.onclick=()=>drawPv(+b.dataset.m));drawPv(0);
+const PL=[[['Graded gripper','PLA to TPU','128'],['RF lens, graded','PLA to ABS-CF','41'],['Conformal antenna','PETG','76']],[['Graded gripper','PLA to TPU','203'],['Lattice insole','TPU 95A','310'],['Off axis bracket','PETG-CF','58']]];
+function drawPL(i){$('#plt').innerHTML=PL[i].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');$$('#pl button').forEach((b,j)=>b.classList.toggle('on',i==j))}
+$$('#pl button').forEach(b=>b.onclick=()=>drawPL(+b.dataset.p));drawPL(0);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('.ch').forEach(c=>c.classList.remove('on'));e.target.classList.add('on');const v=e.target.dataset.v;$('#dev').className='dev s'+v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v'+v))}),{rootMargin:'-45% 0px -45% 0px'});
+$$('.ch').forEach(c=>io.observe(c));
+</script></body></html>
