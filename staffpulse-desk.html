@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>StaffPulse, the AI recruiter desk · a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#0e2a47;--b:#0e2a47;--c:#ff5d73;--paper:#f3f5f8;--ink:#0e1a2a;--mute:#5f6b78;--line:rgba(0,0,0,.11);--d:'Space Grotesk',sans-serif;--s:'Nunito Sans',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--s);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:4px}
+button{font-family:var(--s)}
+.hero{min-height:100vh;background:var(--a);color:#fff;display:grid;grid-template-columns:1fr 1.1fr;gap:3vw;align-items:center;padding:110px 5vw 60px;position:relative;overflow:hidden}
+.top{position:absolute;top:0;left:0;right:0;padding:24px 5vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.word{font-family:var(--d);font-weight:700;font-size:20px;letter-spacing:.01em}.word span{color:var(--c)}
+.top small{font-size:12.5px;color:rgba(255,255,255,.55);max-width:330px;text-align:right;line-height:1.5}
+.hl h1{font-family:var(--d);font-weight:700;font-size:clamp(44px,5vw,84px);line-height:1.02;letter-spacing:-.01em}
+.hl p{margin-top:24px;font-size:clamp(16px,1.25vw,19px);line-height:1.65;color:rgba(255,255,255,.8);max-width:540px}
+.cad{position:relative;height:540px;border:1px solid rgba(255,255,255,.16);border-radius:10px}
+#hc{position:absolute;inset:0;width:100%;height:100%}
+.band{background:var(--c);color:var(--bandtxt,#fff)}
+.band .in{max-width:1440px;margin:0 auto;padding:9vh 5vw;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:4vw}
+.band h2{font-family:var(--d);font-weight:700;font-size:clamp(26px,2.5vw,42px);line-height:1.08}
+.band .n{font-family:var(--d);font-weight:700;font-size:clamp(36px,3.6vw,60px);line-height:1}
+.band p{margin-top:10px;font-size:15.5px;line-height:1.55}
+.band cite{display:block;margin-top:8px;font-style:normal;font-size:12.5px;opacity:.75}
+.story{max-width:1440px;margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:5vw}
+.chapters{padding:8vh 0 14vh}
+.ch{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.ch.on{opacity:1}
+.ch .tag{font-size:14.5px;font-weight:800;color:var(--c);margin-bottom:12px;filter:saturate(1.2) brightness(.85)}
+.ch h2{font-family:var(--d);font-weight:700;font-size:clamp(30px,2.9vw,46px);line-height:1.06;margin-bottom:18px}
+.ch p{font-size:17.5px;line-height:1.62;color:#3a4350;margin-bottom:18px}
+.ch ul{list-style:none;border-top:1px solid var(--line)}
+.ch li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}
+.try{margin-top:16px;font-size:14.5px;color:var(--mute)}.try b{color:var(--ink)}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.dev{position:relative;background:#fff;overflow:hidden;box-shadow:0 0 0 10px var(--a),0 50px 100px -30px rgba(0,0,0,.45);transition:width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),border-radius .8s}
+.dev.s0{width:min(100%,820px);height:560px;border-radius:12px}.dev.s1{width:min(100%,820px);height:560px;border-radius:12px}.dev.s2{width:min(100%,700px);height:560px;border-radius:28px}
+.view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s .25s;display:flex;flex-direction:column;gap:11px;padding:22px;overflow:hidden}
+.view.on{opacity:1;pointer-events:auto}
+.view h3{font-family:var(--d);font-weight:700;font-size:22px;line-height:1.15}
+.sub{font-size:12.5px;color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;gap:10px}
+.box{background:#fff;border:1px solid #e3e7ec;border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.45}
+.box span{display:block;font-size:11px;color:var(--mute)}
+.soft{background:#f5f6f8;border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.45}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid #d5dbe3;background:#fff;border-radius:20px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+.chips button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.go{border:0;background:var(--a);color:#fff;border-radius:22px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer}
+.go.o{background:var(--c);color:var(--bandtxt,#fff)}.go.done{background:#e2f4ea;color:#17663a}
+.pill{font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;white-space:nowrap;display:inline-block}
+.pill.g{background:#e2f4ea;color:#17663a}.pill.a{background:#fff1dc;color:#8a5200}.pill.n{background:#eef1f4;color:#5f6b78}.pill.r{background:#ffe5e3;color:#a3251b}
+.bar{height:8px;border-radius:6px;background:#eef1f4;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:6px;transition:width .8s}
+.steps{display:grid;gap:6px}
+.steps div{border-radius:8px;padding:8px;font-size:11.5px;text-align:center;background:#eef1f4;color:#5f6b78}
+.steps div.d{background:#e2f4ea;color:#17663a}.steps div.cur{background:var(--c);color:var(--bandtxt,#fff);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:11px;color:var(--mute);font-weight:800;padding:6px;border-bottom:1px solid #eee}
+td{padding:8px 6px;border-bottom:1px solid #f1f3f6}
+.years{background:var(--a);color:#fff;padding:14vh 5vw 12vh}
+.yi{max-width:1440px;margin:0 auto}
+.years h2{font-family:var(--d);font-weight:700;font-size:clamp(40px,4.8vw,80px);line-height:1.02;max-width:15ch}
+.years .lede{margin-top:20px;font-size:18.5px;line-height:1.6;color:rgba(255,255,255,.75);max-width:600px}
+.yrs{margin-top:9vh;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:end}
+.yc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.yc:nth-child(1){min-height:280px}.yc:nth-child(2){min-height:320px}.yc:nth-child(3){min-height:360px;background:var(--c);color:var(--bandtxt,#fff);border-color:var(--c)}
+.yc .y{font-size:13px;font-weight:800;letter-spacing:.04em;opacity:.8;margin-bottom:12px}
+.yc h3{font-family:var(--d);font-weight:700;font-size:clamp(24px,2vw,32px);line-height:1.08;margin-bottom:12px}
+.yc li{list-style:none;padding:8px 0;border-top:1px solid rgba(255,255,255,.2);font-size:15px;line-height:1.45}
+.why{margin-top:10vh;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:3vw;border-top:1px solid rgba(255,255,255,.18);padding-top:6vh}
+.why h3{font-family:var(--d);font-weight:700;font-size:clamp(28px,2.6vw,40px);line-height:1.05}
+.why b{display:block;font-size:16.5px;margin-bottom:6px;color:var(--c)}
+.why p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.78)}
+.close{max-width:1440px;margin:0 auto;padding:14vh 5vw 9vh;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:end}
+.close h2{font-family:var(--d);font-weight:700;font-size:clamp(36px,4.2vw,68px);line-height:1.03}
+.close p{font-size:18px;line-height:1.6;color:#3a4350;margin-bottom:14px}
+.close .w{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--mute);line-height:1.6}.close .w b{color:var(--ink)}
+footer{max-width:1440px;margin:0 auto;padding:22px 5vw 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--mute)}
+@media (max-width:1080px){.hero,.band .in,.story,.yrs,.why,.close{grid-template-columns:1fr}.stage{order:-1}.sticky{position:relative;height:auto;padding:5vh 0}.ch{min-height:auto;padding:7vh 0;opacity:1}.dev.s0,.dev.s1,.dev.s2{width:100%!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.ch .tag{color:#d83a52;filter:none}</style></head><body>
+<section class="hero" aria-label="Introduction">
+ <div class="top"><div class="word">STAFFPULSE <span>·</span> RECRUITER DESK</div><small>A concept made for StaffPulse Technologies by The Beyond Horizon. Not affiliated. Sample data.</small></div>
+ <div class="hl"><h1>The requirement lands at 9. The shortlist is out by 10.</h1><p>A concept for StaffPulse: an AI recruiter desk that reads a job description, ranks and formats resumes, tracks every submission, and gives each US client a portal, so the team places more without working more hours.</p></div>
+ <div class="cad" aria-hidden="true"><canvas id="hc"></canvas></div>
+</section>
+<section class="band" aria-label="Why now"><div class="in"><h2>US staffing runs on speed. The first good submittal usually wins.</h2><div><div class="n">4 partners</div><p>StaffPulse Technologies LLP, with US operations and a sales team in Ahmedabad.</p><cite>Company records, LinkedIn</cite></div><div><div class="n">Growthwith</div><p>The hero heading on staffpulseinc.com is missing a space: Fostering Growthwith Every Pulse.</p><cite>staffpulseinc.com, 7 Dec 2026</cite></div><div><div class="n">Two stories</div><p>The site sells technology services, while the LinkedIn page sells career help for job seekers.</p><cite>staffpulseinc.com vs LinkedIn</cite></div></div></section>
+<section class="story" aria-label="The system"><div class="chapters"><article class="ch on" data-v="0"><div class="tag">First: a JD to shortlist copilot</div><h2>Paste the requirement. Get the ranked shortlist with reasons.</h2><p>The desk reads the job description, scores candidates from your bench and job boards against must haves like visa, rate and location, and explains each score so the recruiter can trust it.</p><ul><li>Must haves: visa, rate, location, years</li><li>Ranked shortlist with reasons</li><li>Recruiter stays in control</li></ul><div class="try"><b>Try it:</b> rank the candidates.</div></article><article class="ch" data-v="1"><div class="tag">Then: formatting and a submission tracker</div><h2>Client ready resumes in one click, and every submittal tracked.</h2><p>Resumes are reformatted to each client's template with contact details handled your way. Every submittal, interview and offer is tracked against the requirement, so nothing goes cold.</p><ul><li>Client templates applied automatically</li><li>Submittal to offer pipeline</li><li>Duplicate submission check</li></ul><div class="try"><b>Try it:</b> move the candidate to interview.</div></article><article class="ch" data-v="2"><div class="tag">Later: a portal for each client</div><h2>Clients see their requirements, submittals and feedback in one place.</h2><p>Each US client logs in to see open requirements, candidates submitted, and give feedback in one click. Feedback flows straight back to the recruiter, and the desk learns what each client likes.</p><ul><li>Open requirements and submittals</li><li>One click feedback</li><li>Fill rate and time to submit</li></ul><div class="try"><b>Try it:</b> switch between the client view and the metrics.</div></article></div>
+ <div class="stage"><div class="sticky"><div class="dev s0" id="dev" role="region" aria-label="Preview"><div class="view on" id="v0" style=""><div class="row"><div><h3>Requirement · Java lead, Dallas</h3><div class="sub">C2C · H1B ok · $70 to 75/hr · onsite 3 days</div></div><span class="pill n" id="rk">Not ranked</span></div>
+<table><thead><tr><th>Candidate</th><th>Visa</th><th>Rate</th><th>Match</th></tr></thead><tbody id="ct"></tbody></table>
+<div class="box" id="why"><span>Why</span>Rank to see the reasons.</div>
+<button class="go o" id="rb" style="margin-top:auto">Rank candidates</button></div><div class="view" id="v1" style=""><div class="row"><div><h3>Submissions this week</h3><div class="sub">Sample clients</div></div><span class="pill g">14 submitted</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1" id="pp"></div>
+<button class="go o" id="pb">Move Priya to interview</button></div><div class="view" id="v2" style=""><div class="row"><div><h3>Client portal · Sample Health Systems</h3><div class="sub">Dallas, TX</div></div><div class="chips" id="cv"><button class="on" data-v="0">Requirements</button><button data-v="1">Metrics</button></div></div>
+<div id="cvv" style="display:flex;flex-direction:column;gap:10px;flex:1"></div></div></div></div></div>
+</section>
+<section class="years" aria-label="How we stay your tech team for years"><div class="yi">
+ <h2>How we stay StaffPulse's tech team for years.</h2><p class="lede">The same team every month, building the desk your recruiters work in and keeping it sharp.</p>
+ <div class="yrs"><div class="yc"><div class="y">YEAR 1</div><h3>Faster submittals</h3><ul><li>Fixed site and one clear story</li><li>JD to shortlist copilot</li><li>Resume formatting</li></ul></div><div class="yc"><div class="y">YEAR 2</div><h3>Nothing goes cold</h3><ul><li>Submission tracker</li><li>Bench hotlist automation</li><li>Duplicate checks</li></ul></div><div class="yc"><div class="y">YEAR 3 AND ON</div><h3>Clients come back</h3><ul><li>Client portal with feedback</li><li>Fill rate metrics</li><li>Matching that learns each client</li></ul></div></div>
+ <div class="why"><h3>What others cannot give you.</h3><div><b>A team that stays</b><p>We build the desk and keep improving it every month as your recruiters use it. You own the code and data.</p></div><div><b>AI that explains itself</b><p>Scores come with reasons, so recruiters trust them and clients see better submittals.</p></div><div><b>Proven in production</b><p>We built and run a nine stage factory system at Bang Diamond Tools, in daily use. Our CTO is from IIT Roorkee.</p></div></div>
+</div></section>
+<section class="close" aria-label="Next step"><h2>We start with the shortlist copilot in a few weeks, and stay.</h2>
+ <div><p>If this is useful for StaffPulse, reply yes and we will send the plan for the first phase.</p><div class="w"><b>The Beyond Horizon</b>, a software studio in India. thebeyondhorizon.com</div></div></section>
+<footer><span>Concept by The Beyond Horizon for StaffPulse Technologies. Not affiliated.</span><span>Names, numbers and records in the screens are examples.</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('#hc'),cx=cv.getContext('2d');let W,H;const t0=performance.now();
+function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+
+function draw(t){
+ const cards=8;for(let i=0;i<cards;i++){const p=((t*.18+i/cards)%1);const x=40+p*(W-200);const y=60+(i%4)*((H-160)/4);const s=[92,64,88,71,95,58,83,77][i];
+  cx.globalAlpha=Math.min(1,Math.sin(p*Math.PI)*1.6);cx.fillStyle='#fff';cx.beginPath();cx.roundRect(x,y,150,64,10);cx.fill();
+  cx.fillStyle='#0e2a47';cx.font='700 13px Space Grotesk';cx.fillText(['Java dev, TX','Data eng, NJ','React lead, CA','QA, remote','DevOps, GA','BA, NY','.NET, IL','SRE, WA'][i],x+12,y+24);
+  cx.fillStyle='#eef1f5';cx.fillRect(x+12,y+38,100,8);cx.fillStyle=s>80?'#2bb673':s>65?'#f5a623':'#ff5d73';cx.fillRect(x+12,y+38,s,8);cx.fillStyle='#0e2a47';cx.font='700 12px Nunito Sans';cx.fillText(s+'%',x+118,y+46);cx.globalAlpha=1}
+ cx.fillStyle='#ff5d73';cx.font='700 13px Space Grotesk';cx.fillText('MATCH SCORE AGAINST JD · SAMPLE REQUIREMENT · JAVA LEAD, DALLAS',30,H-30);
+}
+document.fonts.ready.then(()=>{size();addEventListener('resize',size);requestAnimationFrame(function loop(now){const t=reduce?2:(now-t0)/1000;cx.clearRect(0,0,W,H);draw(t);requestAnimationFrame(loop)})});
+
+const CT=[['Ravi K.','H1B','$72',91,'12 yrs Java, Spring Boot, led 6, Dallas local'],['Meera S.','GC','$78',74,'Strong, but rate above range'],['Arjun P.','H1B','$70',86,'Microservices, Kafka, relocating to Dallas'],['Sam T.','USC','$75',62,'Java 8 only, no cloud']];
+function drawC(r){const rows=r?[...CT].sort((a,b)=>b[3]-a[3]):CT;$('#ct').innerHTML=rows.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>${r?`<span class="pill ${c[3]>80?'g':c[3]>70?'a':'r'}">${c[3]}%</span>`:'<span class="pill n">-</span>'}</td></tr>`).join('');if(r)$('#why').innerHTML='<span>Why Ravi is first</span>'+CT[0][4]+'. Rate inside range. Visa fits C2C.'}drawC(false);
+$('#rb').onclick=()=>{drawC(true);$('#rk').textContent='Ranked in 40 s';$('#rk').className='pill g';$('#rb').textContent='Shortlist ready';$('#rb').classList.add('done')};
+const PP={Submitted:['Ravi K.','Arjun P.','Priya N.'],Interview:['Kiran D.'],Offer:['Nisha R.'],Placed:['Aman V.']};
+function drawP(){$('#pp').innerHTML=Object.entries(PP).map(([k,v])=>`<div class="soft"><b>${k}</b>${v.map(n=>`<div class="box" style="margin-top:6px">${n}</div>`).join('')}</div>`).join('')}drawP();
+$('#pb').onclick=()=>{PP.Submitted=PP.Submitted.filter(n=>n!='Priya N.');PP.Interview.push('Priya N.');drawP();$('#pb').textContent='Interview set for 9 Dec';$('#pb').classList.add('done')};
+const CV=[`<table><thead><tr><th>Requirement</th><th>Submitted</th><th>Feedback</th></tr></thead><tbody><tr><td>Java lead</td><td>3</td><td><span class="pill g">Interview Ravi</span></td></tr><tr><td>Data engineer</td><td>2</td><td><span class="pill a">Waiting</span></td></tr><tr><td>Scrum master</td><td>4</td><td><span class="pill n">Reviewing</span></td></tr></tbody></table>`,
+`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><div class="box"><span>Time to first submittal</span><b style="font-size:22px">5.2 h</b></div><div class="box"><span>Interview rate</span><b style="font-size:22px">38%</b></div><div class="box"><span>Fill rate</span><b style="font-size:22px">24%</b></div></div><div class="soft">Sample numbers. Real ones come from your tracker.</div>`];
+function drawV(i){$('#cvv').innerHTML=CV[i];$$('#cv button').forEach((b,j)=>b.classList.toggle('on',i==j))}
+$$('#cv button').forEach(b=>b.onclick=()=>drawV(+b.dataset.v));drawV(0);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('.ch').forEach(c=>c.classList.remove('on'));e.target.classList.add('on');const v=e.target.dataset.v;$('#dev').className='dev s'+v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v'+v))}),{rootMargin:'-45% 0px -45% 0px'});
+$$('.ch').forEach(c=>io.observe(c));
+</script></body></html>
