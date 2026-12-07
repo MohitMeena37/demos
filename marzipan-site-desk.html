@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Marzipan Site Desk · a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1230;--paper:#f7f3ee;--mute:#5d566b;--accent:#e8577e;--accent2:#f5b8c8;--onaccent:#fff;--yearsbg:#1b1230;
+--display:'Bricolage Grotesque',sans-serif;--sans:'Figtree',sans-serif;--mono:'JetBrains Mono',monospace;--dw:600}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:var(--sans);cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.banner{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,10,10,.86);color:rgba(255,255,255,.78);font-size:12px;text-align:center;padding:7px 12px;backdrop-filter:blur(6px)}
+.banner b{color:#fff;font-weight:600}
+.top{position:absolute;left:0;right:0;top:0;padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.wordmark{font-family:var(--display);font-size:20px;letter-spacing:-.01em}
+.top small{font-size:12.5px;opacity:.6;text-align:right;max-width:320px;line-height:1.5}
+.hero{min-height:100vh;padding:110px 5vw 70px;display:grid;grid-template-columns:.92fr 1.18fr;gap:4vw;align-items:center;position:relative;overflow:hidden}
+.hl h1{font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(42px,5vw,80px);line-height:1.02;letter-spacing:-.02em}
+.hl p{margin-top:24px;font-size:clamp(16px,1.2vw,19px);line-height:1.6;opacity:.78;max-width:520px}
+.hl .q{margin-top:28px;border-left:2px solid var(--accent);padding-left:16px;font-size:14.5px;line-height:1.55;opacity:.7;max-width:480px}
+.stage{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1.18/1;box-shadow:0 40px 90px rgba(0,0,0,.28)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.again{margin-top:14px;background:none;border:1px solid currentColor;opacity:.7;border-radius:30px;padding:8px 15px;font-size:13px;color:inherit}
+.again:hover{opacity:1}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.facts{max-width:1440px;margin:0 auto;padding:12vh 5vw 6vh;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4vw;align-items:start}
+.facts h2{font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(30px,3vw,48px);line-height:1.08;letter-spacing:-.015em}
+.fact .n{font-family:var(--display);font-size:clamp(40px,4vw,64px);line-height:1;color:var(--accent);letter-spacing:-.02em}
+.fact p{margin-top:12px;font-size:15px;line-height:1.55;color:var(--mute)}
+.fact small{display:block;margin-top:10px;font-size:12px;color:var(--mute);opacity:.8}
+.story{max-width:1440px;margin:0 auto;padding:6vh 5vw 10vh;display:grid;grid-template-columns:.9fr 1.1fr;gap:5vw}
+.chapters{display:flex;flex-direction:column}
+.ch{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:6vh 0}
+.ch .k{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ch h3{margin-top:14px;font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(28px,2.7vw,44px);line-height:1.08;letter-spacing:-.015em}
+.ch p{margin-top:18px;font-size:16.5px;line-height:1.65;color:var(--mute);max-width:520px}
+.ch ul{margin-top:20px;list-style:none;display:grid;gap:10px;max-width:520px}
+.ch li{padding-left:22px;position:relative;font-size:15px;line-height:1.5}
+.ch li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:2px;background:var(--accent)}
+.ch .try{margin-top:22px;font-size:13.5px;font-family:var(--mono);color:var(--ink);opacity:.75}
+.sticky{position:sticky;top:8vh;height:84vh;display:flex;align-items:center;justify-content:center}
+.frame{width:100%;height:100%;position:relative}
+.pane{position:absolute;inset:0;opacity:0;transform:translateY(18px) scale(.985);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none;display:flex;align-items:center;justify-content:center}
+.pane.on{opacity:1;transform:none;pointer-events:auto}
+.win{width:100%;max-height:100%;background:#fff;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;display:flex;flex-direction:column}
+.winbar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(0,0,0,.07);font-size:12.5px;color:#6b7280}
+.winbar i{width:10px;height:10px;border-radius:50%;background:#e5e7eb;display:block}
+.winbar span{margin-left:8px}
+.winbody{padding:18px;overflow:auto}
+.btn{background:var(--ink);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600}
+.btn.alt{background:var(--accent);color:var(--onaccent,#fff)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:#f1f2f4;color:#374151}
+.chip.ok{background:#e8f6ee;color:#137a3d}.chip.warn{background:#fff3e0;color:#b45309}.chip.bad{background:#fdecec;color:#b42318}
+.years{padding:14vh 5vw 12vh;color:#fff;background:var(--yearsbg)}
+.years > .in{max-width:1440px;margin:0 auto}
+.years h2{font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(34px,3.6vw,58px);line-height:1.05;letter-spacing:-.02em;max-width:900px}
+.years > .in > p{margin-top:18px;font-size:18px;line-height:1.6;opacity:.72;max-width:720px}
+.yr{margin-top:7vh;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.y{border-radius:16px;padding:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden}
+.y .t{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--accent2,var(--accent))}
+.y h4{margin-top:12px;font-family:var(--display);font-weight:var(--dw,500);font-size:24px;line-height:1.2}
+.y ul{margin-top:16px;list-style:none;display:grid;gap:9px}
+.y li{font-size:14.5px;line-height:1.5;opacity:.8;padding-left:18px;position:relative}
+.y li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:2px;background:var(--accent2,var(--accent))}
+.how{max-width:1440px;margin:0 auto;padding:12vh 5vw 4vh;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3vw}
+.how h2{grid-column:1/-1;font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(30px,3vw,48px);line-height:1.08;letter-spacing:-.015em;max-width:860px}
+.how .c{border-top:2px solid var(--ink);padding-top:16px}
+.how .c b{font-size:17px}
+.how .c p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--mute)}
+.close{max-width:1100px;margin:0 auto;padding:12vh 5vw 16vh;text-align:center}
+.close h2{font-family:var(--display);font-weight:var(--dw,500);font-size:clamp(34px,4vw,64px);line-height:1.04;letter-spacing:-.02em}
+.close p{margin:22px auto 0;font-size:18px;line-height:1.6;color:var(--mute);max-width:700px}
+.close .yes{display:inline-block;margin-top:34px;background:var(--accent);color:var(--onaccent,#fff);text-decoration:none;font-weight:700;font-size:17px;padding:16px 28px;border-radius:999px;transition:transform .2s}
+.close small{display:block;margin-top:26px;font-size:13px;color:var(--mute)}
+@media (max-width:900px){
+ .hero,.facts,.story,.how{grid-template-columns:1fr}
+ .yr{grid-template-columns:1fr}
+ .sticky{position:relative;top:0;height:auto;min-height:520px}
+ .ch{min-height:auto;padding:5vh 0}
+ .stage{aspect-ratio:1/1}
+}
+
+.hero{background:var(--ink);color:#f6f2ec}
+.hl h1 em{font-style:normal;color:var(--accent2)}
+.stage{background:#140d24}
+.hud{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.65);pointer-events:none}
+.hud b{display:block;font-family:var(--display);font-weight:700;font-size:38px;color:#fff;line-height:.95}
+.hud .g b{color:var(--accent)}
+.ch .k{color:#c23d63}.fact .n{color:var(--accent)}
+.gt{display:grid;grid-template-columns:160px 1fr;gap:10px 12px;align-items:center;font-size:13px}
+.gt .lab b{display:block;font-size:13.5px}.gt .lab span{font-size:11.5px;color:#8a8178}
+.track{position:relative;height:30px;background:#f3eee7;border-radius:8px}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:6px;background:#d9d0c4;transition:all .8s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;padding:0 8px;font-size:11px;font-weight:600;color:#14110f;white-space:nowrap;overflow:hidden}
+.bar.bh{background:var(--accent);color:#fff}
+.due{position:absolute;top:-6px;bottom:-6px;width:2px;background:#14110f}
+.scale{grid-column:2;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:#9a9086}
+.sw{display:flex;align-items:center;gap:10px;margin-top:16px;justify-content:space-between}
+.tog{width:52px;height:28px;border-radius:999px;background:#ddd4c8;border:none;position:relative;transition:background .3s}
+.tog::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog.on{background:var(--ink)}.tog.on::after{left:27px;background:var(--accent)}
+.tk{display:grid;grid-template-columns:1.25fr 1.6fr .9fr;gap:8px;align-items:center;padding:9px 2px;border-top:1px solid #f0ebe4;font-size:12.5px;transition:background .4s}
+.tk.h{font-family:var(--mono);font-size:10px;color:#9a9086;border:none;text-transform:uppercase}
+.tk.done{background:#f7fbf4}
+.sum{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sum div{background:#f6f2ec;border-radius:10px;padding:10px 12px}.sum b{display:block;font-family:var(--display);font-weight:700;font-size:28px;line-height:1}.sum span{font-size:11.5px;color:#8a8178}
+.site{border:1px solid #eee6dc;border-radius:12px;overflow:hidden}
+.site .hd{background:#0d2b45;color:#fff;padding:18px 18px 22px}
+.site .hd small{font-family:var(--mono);font-size:10px;opacity:.7}
+.site .hd h5{font-family:var(--display);font-size:26px;line-height:1.05;margin-top:6px}
+.site .srch{display:flex;gap:8px;margin-top:12px}
+.site .srch span{flex:1;background:#fff;border-radius:8px;padding:9px;font-size:12px;color:#777}
+.site .srch i{background:#ffcc4d;border-radius:8px;padding:9px 12px;font-size:12px;font-style:normal;font-weight:700;color:#0d2b45}
+.role{display:flex;justify-content:space-between;padding:10px 18px;border-top:1px solid #f0ebe4;font-size:12.5px}
+.role span{color:#8a8178}
+.a11y{margin-top:12px;display:grid;gap:6px}
+.a11y div{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:7px 10px;background:#faf7f2;border-radius:8px}
+.years .y{background:rgba(232,87,126,.07);border-color:rgba(245,184,200,.25)}
+@media (max-width:900px){.gt{grid-template-columns:110px 1fr}}
+</style>
+</head>
+<body>
+<div class="banner"><b>A concept made for Marzipan by The Beyond Horizon.</b> Not affiliated with Marzipan. Clients and numbers inside the screens are sample data.</div>
+
+<section class="hero" aria-label="Introduction">
+  <div class="top"><div class="wordmark" style="font-weight:700">Marzipan <span style="color:var(--accent2)">Site Desk</span></div><small>Concept by The Beyond Horizon, a software team in Ajmer, India</small></div>
+  <div class="hl reveal">
+    <h1>Three ways clients use you. <em>One web desk behind all three.</em></h1>
+    <p>Your Senior Web Developer ad describes three jobs at once: tickets for fulfilment clients, audits and fixes for consulting clients, and owning the whole site for programme clients. We can sit behind Joe and your senior team as the build desk for all three, under the Marzipan name, so the flat monthly price keeps its margin as you grow.</p>
+    <div class="q">From Marzipan's job ad: Next.js and React on Vercel, WordPress and Sanity, DNS, redirects and uptime, and <b style="color:#fff">reporting whether each site is bringing in more traffic and conversions.</b></div>
+    <button class="again" id="replay">Play it again</button>
+  </div>
+  <div class="stage reveal" aria-label="Tickets from three kinds of client flow into one desk and come out shipped">
+    <canvas id="hero"></canvas>
+    <div class="hud"><div><b id="open">0</b>client tickets waiting</div><div class="g" style="text-align:right"><b id="live">0</b>shipped this week</div></div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Why now">
+  <h2 class="reveal">Life science clients judge you by a site that never stops changing.</h2>
+  <div class="fact reveal"><div class="n">3</div><p>client models in one role: fulfilment, consulting and running the programme. Each needs a different rhythm, and one hire has to switch between them every day.</p><small>Marzipan job ad</small></div>
+  <div class="fact reveal"><div class="n">2</div><p>roles advertised at once: the Senior Web Developer and a PPC Manager. More paid traffic means more landing pages, tests and tracking for the web side to build.</p><small>wearemarzipan.com/careers</small></div>
+</section>
+
+<section class="story" aria-label="The system">
+  <div class="chapters">
+    <div class="ch"><div class="k">First · fulfilment</div><h3>Client tickets cleared the same week.</h3>
+      <p>Product pages, conference landing pages, redirects, form changes. Tickets land in your system, our developers pick them up in Next.js or WordPress, and your team approves each pull request before it goes live.</p>
+      <ul><li>Your GitHub, your Vercel, your review</li><li>Same developers every month, so they learn each client's brand</li><li>Clear notes on what changed, ready for the weekly client call</li></ul>
+      <div class="try">Try it: clear this week's tickets.</div></div>
+    <div class="ch"><div class="k">Then · running the sites</div><h3>Domains, redirects and uptime, checked every night.</h3>
+      <p>The work behind the front end is what clients only notice when it breaks. We check DNS, certificates, redirects, uptime and Core Web Vitals across every client site each night, and anything risky goes to your team first.</p>
+      <ul><li>SSL renewals, broken redirects and 404s caught early</li><li>Lighthouse and Core Web Vitals tracked per client</li><li>A short morning note for Joe, not a wall of alerts</li></ul>
+      <div class="try">Try it: run tonight's checks.</div></div>
+    <div class="ch"><div class="k">Later · growth</div><h3>A monthly report that shows the site earning its keep.</h3>
+      <p>For programme clients, the site has to prove itself in demo requests, not page views. We wire GA4 and Tag Manager properly, ship the tests your strategists choose, and put the numbers in a report your team presents.</p>
+      <ul><li>Every form, quote request and download tracked</li><li>A/B tests on the pages your PPC traffic lands on</li><li>Results you can show at the weekly client meeting</li></ul>
+      <div class="try">Try it: ship this month's changes.</div></div>
+  </div>
+  <div class="sticky"><div class="frame">
+    <div class="pane"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>Client tickets · this week (sample clients)</span></div><div class="winbody">
+      <div class="tk h"><div>Client</div><div>Ticket</div><div>Status</div></div>
+      <div id="tq"></div>
+      <div class="sum"><div><b id="q1">0</b><span>shipped</span></div><div><b id="q2">0</b><span>waiting for your approval</span></div><div><b id="q3">0</b><span>days the oldest waited</span></div></div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end"><button class="btn alt" id="tqb">Clear this week's tickets</button></div>
+    </div></div></div>
+    <div class="pane"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>Tonight's checks · 9 client sites (sample)</span></div><div class="winbody">
+      <div class="tk h"><div>Site</div><div>Check</div><div>Status</div></div>
+      <div id="tks"></div>
+      <div class="sum"><div><b id="s1">0</b><span>fixed overnight</span></div><div><b id="s2">0</b><span>waiting for your lead</span></div><div><b id="s3">0</b><span>client emails avoided</span></div></div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end"><button class="btn alt" id="tri">Run tonight's checks</button></div>
+    </div></div></div>
+    <div class="pane"><div class="win"><div class="winbar"><i></i><i></i><i></i><span>sample-cdmo.com · monthly report</span></div><div class="winbody">
+      <div class="sum" style="margin-top:0"><div><b id="g1">412</b><span>demo requests a month</span></div><div><b id="g2">1.9%</b><span>PPC landing page conversion</span></div><div><b id="g3">61</b><span>mobile performance score</span></div></div>
+      <div class="a11y" id="ax"></div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:#5d566b" id="axmsg">4 changes planned this month</span><button class="btn alt" id="axb">Ship this month's changes</button></div>
+    </div></div></div>
+  </div></div>
+</section>
+
+<section class="years" aria-label="How we stay your team for years">
+  <div class="in">
+    <h2 class="reveal">How we stay Marzipan's web desk for years.</h2>
+    <p class="reveal">Not a freelancer for one site. The same small team every month, behind every client you sign.</p>
+    <div class="yr">
+      <div class="y reveal"><div class="t">YEAR 1</div><h4>Tickets and sites off your plate</h4><ul><li>Fulfilment tickets cleared every week</li><li>Every client site checked every night</li><li>Your seniors review, approve and present</li></ul></div>
+      <div class="y reveal"><div class="t">YEAR 2</div><h4>A life science site kit</h4><ul><li>Shared Next.js blocks for products, events and resources</li><li>New client sites in weeks, with tracking built in</li><li>More clients on the same flat monthly price model</li></ul></div>
+      <div class="y reveal"><div class="t">YEAR 3 AND ON</div><h4>Margin that grows with you</h4><ul><li>Web delivery that scales without hiring for each client</li><li>Testing and personalisation on sites you already run</li><li>Your senior team spends its time on strategy and clients</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" aria-label="How we work">
+  <h2 class="reveal">How it works with us.</h2>
+  <div class="c reveal"><b>Your name on everything</b><p>We never contact your clients. Work ships as Marzipan, from your repositories, under your review. Your senior team stays the face clients meet every week.</p></div>
+  <div class="c reveal"><b>A fixed team, monthly</b><p>The same developers every month. Liverpool is five and a half hours behind us, so tickets raised in your afternoon can be done by your next morning.</p></div>
+  <div class="c reveal"><b>What we have shipped</b><p>The system a diamond tools factory runs on, live at Bang Diamond Tools across nine production stages. We build in Next.js, React, WordPress, Go and PostgreSQL.</p></div>
+</section>
+
+<section class="close" aria-label="Next step">
+  <h2 class="reveal">Try the desk on one client.</h2>
+  <p class="reveal">Give us one client's ticket queue, or one site to look after, for two weeks. Your team approves every change. If it is not Marzipan standard, you have lost nothing.</p>
+  <a class="yes" href="mailto:contact@thebeyondhorizon.com?subject=Marzipan%3A%20yes">Reply yes</a>
+  <small>Mohit Meena, The Beyond Horizon · thebeyondhorizon.com</small>
+</section>
+
+<script>(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const chs=[...document.querySelectorAll('.ch')], panes=[...document.querySelectorAll('.pane')];
+  function show(i){panes.forEach((p,j)=>p.classList.toggle('on',j===i)); if(window.onChapter) window.onChapter(i);}
+  if(chs.length){
+    show(0);
+    const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(+e.target.dataset.i)}}),{rootMargin:'-45% 0px -45% 0px'});
+    chs.forEach((c,i)=>{c.dataset.i=i; io2.observe(c)});
+  }
+  document.querySelectorAll('.yes').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});
+    b.addEventListener('mouseleave',()=>b.style.transform='');
+  });
+})();
+function fitCanvas(c){const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return {x,w:r.width,h:r.height};}
+</script>
+<script>
+(function(){
+const c=document.getElementById('hero'); let g=fitCanvas(c), t0=performance.now(); window.addEventListener('resize',()=>{g=fitCanvas(c)});
+document.getElementById('replay').onclick=()=>{t0=performance.now()};
+function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();}
+const lanes=[['FULFILMENT','#f5b8c8'],['CONSULTING','#c9b6ff'],['RUNNING THE PROGRAMME','#ffd59e']];
+function draw(now){
+ const {x,w,h}=g, t=(now-t0)/1000; x.clearRect(0,0,w,h); x.fillStyle='#140d24'; x.fillRect(0,0,w,h);
+ const top=h*.24, lh=h*.17, deskX=w*.62, deskW=w*.14;
+ lanes.forEach((l,i)=>{const y=top+i*(lh+h*.04); x.fillStyle='rgba(255,255,255,.04)'; rr(x,w*.05,y,deskX-w*.07,lh,10); x.fill(); x.fillStyle=l[1]; x.font='600 10px JetBrains Mono'; x.fillText(l[0],w*.07,y+18);});
+ const desk=t>3.2, a=desk?Math.min(1,(t-3.2)/.6):0;
+ x.globalAlpha=.25+.75*a; x.fillStyle='#e8577e'; rr(x,deskX,top,deskW,3*lh+2*h*.04,14); x.fill(); x.globalAlpha=1;
+ x.fillStyle='#fff'; x.font='700 12px JetBrains Mono'; x.save(); x.translate(deskX+deskW/2+4,top+ (3*lh)/2+20); x.rotate(-Math.PI/2); x.textAlign='center'; x.fillText(desk?'MARZIPAN DESK · BH':'ONE DEVELOPER',0,0); x.restore();
+ let waiting=0, shipped=0; const N=Math.min(Math.floor(t*3),36);
+ for(let i=0;i<N;i++){const lane=i%3, born=i/3, age=t-born; const y=top+lane*(lh+h*.04)+lh*.45+((i*13)%Math.floor(lh*.4));
+   const speed=desk?1:.25; const prog=Math.min(1,age*speed*.5); let px=w*.07+prog*(deskX-w*.12);
+   if(prog>=1){ const thr=desk? (t-3.2)*3.2 : t*.35; if(i<thr){shipped++; px=deskX+deskW+16+(shipped%5)*14; const yy=top+20+Math.floor(shipped/5)*14; x.fillStyle='#e8577e'; rr(x,px,yy,10,8,3); x.fill(); continue;} else {waiting++;} }
+   else waiting++;
+   x.fillStyle=lanes[lane][1]; rr(x,px,y,24,9,3); x.fill();}
+ x.fillStyle='rgba(255,255,255,.5)'; x.font='600 10px JetBrains Mono'; x.fillText('SHIPPED',deskX+deskW+16,top+10);
+ document.getElementById('open').textContent=waiting; document.getElementById('live').textContent=shipped;
+ requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+
+const Q=[['Sample biotech','New product page with spec table','ok',2],['Sample CDMO','Conference landing page and form','ok',4],['Sample medtech','Redirect map after URL change','ok',6],['Sample CRO','Cookie banner and consent mode','lead',3],['Sample biotech','Resource library filter by assay','ok',5],['Sample pharma','Hero copy and images swap','ok',1]];
+const tq=document.getElementById('tq');
+function qReset(){tq.innerHTML='';Q.forEach((r,i)=>tq.insertAdjacentHTML('beforeend',`<div class="tk" id="q${i}r"><div>${r[0]}</div><div>${r[1]}</div><div><span class="chip">open</span></div></div>`));['q1','q2'].forEach(k=>document.getElementById(k).textContent='0');document.getElementById('q3').textContent='6';}
+qReset(); let qId=0;
+document.getElementById('tqb').onclick=()=>{const my=++qId; qReset(); let a=0,b=0;
+ Q.forEach((r,i)=>setTimeout(()=>{if(my!==qId)return; const row=document.getElementById('q'+i+'r');
+  if(r[2]==='ok'){row.classList.add('done');row.lastElementChild.innerHTML='<span class="chip ok">shipped</span>';a++}else{row.lastElementChild.innerHTML='<span class="chip warn">for your approval</span>';b++}
+  document.getElementById('q1').textContent=a;document.getElementById('q2').textContent=b;document.getElementById('q3').textContent=i===Q.length-1?'1':document.getElementById('q3').textContent;},380*(i+1)));};
+
+const T=[['Sample biotech','SSL certificate renews in 5 days','ok'],['Sample CDMO','14 old URLs returning 404','ok'],['Sample medtech','WordPress core and 3 plugins out of date','ok'],['Sample CRO','Vercel build failing on main','lead'],['Sample pharma','LCP 4.2s on mobile product pages','ok'],['Sample biotech','Form submissions not reaching the CRM since 02:10','lead'],['Sample CDMO','Uptime dip, 3 minutes at 01:40','ok']];
+const tks=document.getElementById('tks');
+T.forEach((r,i)=>tks.insertAdjacentHTML('beforeend',`<div class="tk" id="t${i}"><div>${r[0]}</div><div>${r[1]}</div><div><span class="chip">open</span></div></div>`));
+let triId=0;
+document.getElementById('tri').onclick=()=>{const my=++triId; let a=0,b=0;
+ T.forEach((r,i)=>{const row=document.getElementById('t'+i); row.classList.remove('done'); row.lastElementChild.innerHTML='<span class="chip">open</span>';});
+ T.forEach((r,i)=>setTimeout(()=>{if(my!==triId)return; const row=document.getElementById('t'+i);
+   if(r[2]==='ok'){row.classList.add('done');row.lastElementChild.innerHTML='<span class="chip ok">fixed 02:'+(10+i*6)+'</span>';a++}else{row.lastElementChild.innerHTML='<span class="chip warn">for your lead</span>';b++}
+   document.getElementById('s1').textContent=a;document.getElementById('s2').textContent=b;document.getElementById('s3').textContent=a;},330*i));};
+
+const A=[['Quote form: event tracking missing on step 2','Quote form tracked end to end in GA4'],['PPC landing page: one long form','Two-step form, tested against the old one'],['Hero image 1.8 MB on mobile','Hero image resized and preloaded'],['No thank-you page for demo requests','Thank-you page with a calendar link']];
+const ax=document.getElementById('ax');
+function axReset(){ax.innerHTML='';A.forEach((r,i)=>ax.insertAdjacentHTML('beforeend',`<div id="a${i}"><span>${r[0]}</span><span class="chip">planned</span></div>`));document.getElementById('axmsg').textContent='4 changes planned this month';document.getElementById('g1').textContent='412';document.getElementById('g2').textContent='1.9%';document.getElementById('g3').textContent='61';}
+axReset(); let axId=0;
+const steps=[['412','1.9%','61'],['431','2.0%','61'],['452','2.6%','63'],['468','2.7%','88'],['489','2.9%','88']];
+document.getElementById('axb').onclick=()=>{const my=++axId; axReset();
+ A.forEach((r,i)=>setTimeout(()=>{if(my!==axId)return; const d=document.getElementById('a'+i); d.firstElementChild.textContent=r[1]; d.lastElementChild.className='chip ok'; d.lastElementChild.textContent='shipped';
+   const s=steps[i+1]; document.getElementById('g1').textContent=s[0];document.getElementById('g2').textContent=s[1];document.getElementById('g3').textContent=s[2];
+   document.getElementById('axmsg').textContent=(i===A.length-1)?'All 4 shipped. Sample numbers, for illustration':(A.length-i-1)+' changes left';},500*(i+1)));};
+})();
+</script>
+</body>
+</html>
