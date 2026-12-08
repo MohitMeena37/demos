@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Consolidated Timber Holdings · Port to panel, one record · Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--char:#1d1f1c;--pine:#e6cf9f;--pine2:#d4b679;--birch:#f4ecdc;--bark:#5b4632;--red:#CC0000;--moss:#3e5a3f;--line:#d8ccb4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,sans-serif;background:var(--birch);color:var(--char);font-size:16.5px;line-height:1.65}
+.banner{position:sticky;top:0;z-index:30;background:var(--char);color:#cfc8b8;font-size:12.5px;text-align:center;padding:8px 18px}
+.banner b{color:var(--pine)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.02}
+.kick{font-size:13px;font-weight:500;color:var(--red);letter-spacing:.05em;margin-bottom:14px}
+.hero{background:var(--char);color:var(--birch);min-height:92vh;position:relative;overflow:hidden;display:flex;align-items:center}
+.ply{position:absolute;right:-140px;top:12%;width:40vw;max-width:560px;height:76%;display:flex;flex-direction:column;justify-content:center;gap:0;transform:rotate(-6deg)}
+.ply i{display:block;height:7.2%;transform:scaleX(0);transform-origin:right;animation:lay .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes lay{to{transform:none}}
+.hero h1{font-size:clamp(56px,8vw,118px);max-width:9ch;position:relative}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--pine)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .wrap>*{max-width:640px}
+.hero p{max-width:520px;color:#cfc8b8;font-size:19px;margin-top:26px;position:relative}
+section{padding:110px 0}
+h2{font-size:clamp(40px,5vw,66px);max-width:16ch}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-top:50px;border-top:2px solid var(--char)}
+.cols div{padding:26px 26px 0 0}
+.cols h3{font-size:26px;margin-bottom:8px}
+.cols p{color:#4d4a42;font-size:15.5px}
+.noticed{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.noticed div{background:#fff;padding:20px;border-left:4px solid var(--pine2);font-size:14.5px}
+.noticed b{display:block;font-family:Fraunces;font-size:20px;margin-bottom:4px}
+/* container */
+.app{background:#fff;margin-top:46px;box-shadow:0 30px 70px rgba(29,31,28,.13);display:grid;grid-template-columns:1fr 1fr}
+.app .l{padding:34px;border-right:1px solid var(--line)}
+.app .r{padding:34px;background:#fbf7ef}
+.ct{display:flex;align-items:center;gap:16px;padding:16px;background:var(--char);color:var(--birch);margin-bottom:20px}
+.ct .box{width:74px;height:40px;background:repeating-linear-gradient(90deg,var(--red) 0 6px,#a30000 6px 9px);position:relative;flex:none;animation:ship 3s ease-in-out infinite alternate}
+@keyframes ship{to{transform:translateX(10px)}}
+.ct small{display:block;color:#a9a294;font-size:12.5px}
+.sl{margin:16px 0}
+.sl label{display:flex;justify-content:space-between;font-size:13.5px;font-weight:500}
+.sl input{width:100%;accent-color:var(--red)}
+.big{font-family:Fraunces;font-size:58px;line-height:1}
+.mrow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.mrow b{font-weight:500}
+.warn{margin-top:16px;padding:12px 14px;border-left:3px solid var(--red);background:#fdeaea;color:#8a1010;font-size:14.5px;display:none}
+.ok{margin-top:16px;padding:12px 14px;border-left:3px solid var(--moss);background:#eef3ec;color:#2d4a2e;font-size:14.5px;display:none}
+/* stock */
+.stock{margin-top:46px;display:grid;grid-template-columns:340px 1fr;gap:34px}
+.prod button{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);padding:14px 16px;margin-bottom:8px;font:500 15px Roboto;cursor:pointer;color:var(--char)}
+.prod button.on{border-color:var(--char);background:var(--char);color:var(--birch)}
+.depots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.dep{background:#fff;padding:18px;border-top:3px solid var(--pine2)}
+.dep h3{font-size:21px}
+.dep small{color:#7a7364}
+.dep .n{font-family:Fraunces;font-size:40px;margin-top:6px;transition:.4s}
+.dep .bar{height:6px;background:#efe6d3;margin-top:6px}.dep .bar i{display:block;height:100%;background:var(--moss);transition:width .8s}
+/* uktr */
+.dd{margin-top:46px;background:var(--char);color:var(--birch);padding:38px;display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.dd ul{list-style:none}
+.dd li{padding:12px 0;border-bottom:1px solid #3a3c37;display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.dd li span.s{font-weight:500}
+.dd li.miss span.s{color:#ff7b7b}.dd li.have span.s{color:#9fd49a}
+.dd button{margin-top:18px;background:var(--pine);border:0;color:var(--char);font:600 14px Roboto;padding:12px 18px;cursor:pointer}
+.stamp{margin-top:18px;font-family:Fraunces;font-size:28px}
+/* vision */
+.vision{background:var(--moss);color:var(--birch)}
+.vision .dream{font-family:Fraunces;font-weight:400;font-size:clamp(23px,2.5vw,32px);line-height:1.38;max-width:880px;margin-top:28px}
+.yrs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.yrs div{border-top:2px solid var(--pine);padding-top:14px}
+.yrs h3{font-size:28px;color:var(--pine)}
+.yrs p{font-size:15px;color:#dfe6dc}
+.vs{display:grid;grid-template-columns:1fr 1fr;margin-top:44px}
+.vs div{padding:32px;background:#fff}.vs div+div{background:var(--char);color:var(--birch)}
+.vs h3{font-size:26px;margin-bottom:12px}
+.vs li{list-style:none;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.vs div+div li{border-color:#3a3c37}
+.cta{text-align:center;padding:130px 0}
+.cta h2{margin:0 auto;max-width:17ch}
+.cta p{max-width:640px;margin:22px auto 0;color:#4d4a42;font-size:18px}
+.mag{display:inline-block;margin-top:32px;background:var(--red);color:#fff;text-decoration:none;font-weight:500;padding:19px 36px;font-size:17px;transition:transform .15s}
+footer{background:var(--char);color:#8f897b;font-size:12.5px;padding:26px 0}
+.reveal{opacity:0;transform:translateY(22px);transition:1s cubic-bezier(.2,.8,.2,1)}.reveal.on{opacity:1;transform:none}
+@media(max-width:960px){.app,.stock,.dd,.vs{grid-template-columns:1fr}.cols,.noticed,.yrs{grid-template-columns:1fr 1fr}.ply{opacity:.35;width:90vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ply i{transform:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="banner">Concept prepared for <b>Consolidated Timber Holdings</b> by The Beyond Horizon. Not affiliated with CTH or its group companies. Products, prices and stock figures are examples.</div>
+
+<header class="hero">
+  <div class="ply" id="ply"></div>
+  <div class="wrap">
+    <div class="kick" style="color:var(--pine)">Falcon Timber · Hoffman Thornwood · Triesse</div>
+    <h1>Port to panel. <em>One record.</em></h1>
+    <p>Every container through Tilbury, every board pressed at Triesse, every sheet on a merchant's lorry, costed, certified and visible across the group the moment it moves.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="kick reveal">What we noticed</div>
+    <h2 class="reveal">Three companies, one balance sheet, many systems.</h2>
+    <div class="noticed reveal">
+      <div><b>Business Central</b>Being built out for the plants, by the look of your systems hire</div>
+      <div><b>Port and depots</b>Import through Tilbury with stock spread across UK depots</div>
+      <div><b>UKTR and CoC</b>Due diligence and chain of custody owed on every batch</div>
+      <div><b>Tight market</b>Your January update put the focus on service and what you can control</div>
+    </div>
+    <div class="cols reveal">
+      <div><h3>Margin moves before the boat lands</h3><p>A container is bought in euros or dollars, shipped, duty paid and landed weeks later. If landed cost per sheet is worked out after the fact, a swing in FX or freight eats margin that nobody saw coming.</p></div>
+      <div><h3>Stock sits in the wrong company</h3><p>A Falcon customer wants birch ply that Hoffman Thornwood has on the floor. Without one view of group stock, sales teams sell what they can see and the rest ages.</p></div>
+      <div><h3>Compliance is paperwork per batch</h3><p>UK Timber Regulation due diligence and FSC or PEFC claims need the right documents on every batch. Done by email and folders, one missing certificate can hold a shipment or worse.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <div class="kick reveal">Try it</div>
+    <h2 class="reveal">Know the margin on the water.</h2>
+    <p class="reveal" style="max-width:640px;color:#4d4a42;margin-top:16px">An example container of birch plywood is at sea. Move the exchange rate and freight. Landed cost and group margin update live, and the system warns sales before the price list goes stale.</p>
+    <div class="app reveal">
+      <div class="l">
+        <div class="ct"><div class="box"></div><div>Container MSKU 718204<small>Birch ply 18mm BB/BB · 1,150 sheets · ETA Tilbury in 9 days</small></div></div>
+        <div class="sl"><label>EUR to GBP <span id="fxv"></span></label><input type="range" id="fx" min="0.80" max="0.92" step="0.005" value="0.845"></div>
+        <div class="sl"><label>Ocean freight per container <span id="frv"></span></label><input type="range" id="fr" min="1400" max="4200" step="50" value="2100"></div>
+        <div class="sl"><label>Group list price per sheet <span id="pv"></span></label><input type="range" id="pr" min="36" max="52" step="0.5" value="38.5"></div>
+      </div>
+      <div class="r">
+        <div style="font-size:13px;color:#7a7364">Landed cost per sheet</div>
+        <div class="big" id="lc"></div>
+        <div style="margin-top:14px">
+          <div class="mrow"><span>Supplier price</span><b id="c1"></b></div>
+          <div class="mrow"><span>Freight and port</span><b id="c2"></b></div>
+          <div class="mrow"><span>Duty and handling</span><b id="c3"></b></div>
+          <div class="mrow"><span>Margin at list price</span><b id="mg"></b></div>
+        </div>
+        <div class="warn" id="warn">Margin is below the 18 percent floor. Sales teams at Falcon and Hoffman Thornwood get a reprice prompt before they quote this batch.</div>
+        <div class="ok" id="ok">Margin is healthy. The batch is released to all group sales teams at list.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick reveal">New idea</div>
+    <h2 class="reveal">Sell the whole group's stock from any desk.</h2>
+    <div class="stock">
+      <div class="prod reveal" id="prod"></div>
+      <div class="depots reveal" id="depots"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="kick reveal">New idea</div>
+    <h2 class="reveal">A due diligence pack that builds itself.</h2>
+    <div class="dd reveal">
+      <div><p style="color:#cfc8b8">Every incoming batch gets its UKTR and chain of custody record assembled from the supplier's documents as they arrive. If anything is missing, the batch is held from sale until it is fixed, and the record is ready the day an auditor asks.</p>
+      <div class="stamp" id="stamp">Batch 26 1144 · held</div></div>
+      <div><ul id="docs"></ul><button id="upl">Supplier uploads missing harvest licence</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="vision">
+  <div class="wrap">
+    <div class="kick reveal" style="color:var(--pine)">Where this goes</div>
+    <h2 class="reveal">The group that always knows its numbers.</h2>
+    <p class="dream reveal">Picture two years on. Every container's margin is known before it docks. A merchant in Leeds orders birch ply online and it ships from whichever group company holds it. Triesse sees yield per press per shift. Auditors get a complete due diligence record in one click. When the market turns, CTH moves first because it sees first, and every new company or depot joins the same system in weeks.</p>
+    <div class="yrs reveal">
+      <div><h3>Month 1</h3><p>Landed cost per container in Business Central, live with FX and freight.</p></div>
+      <div><h3>Month 6</h3><p>Group stock view across all companies and depots. UKTR pack per batch.</p></div>
+      <div><h3>Year 2</h3><p>Merchant portal for stock, reorders and certificates. Triesse yield tracking.</p></div>
+      <div><h3>Year 3</h3><p>Buying advice from sell through and FX history. New sites onboarded in weeks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick reveal">Why a team</div>
+    <h2 class="reveal">Business Central is the start, not the finish.</h2>
+    <div class="vs reveal">
+      <div><h3>One systems hire</h3><ul><li>Configures BC, but integrations and apps wait</li><li>Each company asks for different things</li><li>Knowledge sits with one person</li><li>Holidays stop progress</li></ul></div>
+      <div><h3>The Beyond Horizon as your team</h3><ul><li>A senior team for BC extensions, integrations, portals and plant apps</li><li>We have built multi stage manufacturing systems that run in production today</li><li>Our CTO is an IIT Roorkee engineer who writes the code himself</li><li>Monthly retainer, documented code you own, here for years</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="reveal">Let us be CTH's systems team for the long run.</h2>
+    <p class="reveal">We would start with landed cost per container inside Business Central, then group stock and the due diligence pack, company by company. If that sounds right, just reply yes.</p>
+    <a class="mag reveal" id="mag" href="mailto:quantgpttechnologies@gmail.com?subject=CTH%20yes">Reply yes</a>
+  </div>
+</section>
+<footer><div class="wrap">The Beyond Horizon · QuantGPT Technologies Pvt. Ltd. · thebeyondhorizon.com · Concept page, not affiliated with Consolidated Timber Holdings. Sample data only.</div></footer>
+
+<script>
+const ply=document.getElementById('ply');const tones=['#e6cf9f','#cfae73','#e9d6ad','#b99257','#edddb8','#c9a66a','#e2c792','#a8834c','#efe1c0','#c5a065','#e6cf9f','#b18a51','#ead8b2'];
+tones.forEach((c,i)=>{const e=document.createElement('i');e.style.background=c;e.style.animationDelay=(0.15+i*0.09)+'s';ply.appendChild(e)});
+const fx=document.getElementById('fx'),fr=document.getElementById('fr'),pr=document.getElementById('pr');
+function calc(){const sup=27.4*+fx.value/0.845*0.845; const eur=32.4; const s=eur*+fx.value; const f=(+fr.value+650)/1150; const d=s*0.035+1.1; const lc=s+f+d; const m=(+pr.value-lc)/+pr.value*100;
+ document.getElementById('fxv').textContent=(+fx.value).toFixed(3);document.getElementById('frv').textContent='£'+(+fr.value).toLocaleString();document.getElementById('pv').textContent='£'+(+pr.value).toFixed(2);
+ document.getElementById('lc').textContent='£'+lc.toFixed(2);document.getElementById('c1').textContent='£'+s.toFixed(2);document.getElementById('c2').textContent='£'+f.toFixed(2);document.getElementById('c3').textContent='£'+d.toFixed(2);
+ document.getElementById('mg').textContent=m.toFixed(1)+'%';document.getElementById('mg').style.color=m<18?'#CC0000':'#3e5a3f';
+ document.getElementById('warn').style.display=m<18?'block':'none';document.getElementById('ok').style.display=m<18?'none':'block'}
+[fx,fr,pr].forEach(e=>e.oninput=calc);calc();
+const P=[{n:"Birch ply 18mm BB/BB",s:[["Falcon Timber","Depot stock",120],["Hoffman Thornwood","Rainham",640],["Triesse","For veneering",210],["In transit","MSKU 718204",1150]]},
+ {n:"Oak veneered MDF 19mm",s:[["Falcon Timber","Depot stock",0],["Hoffman Thornwood","Rainham",35],["Triesse","Pressed this week",480],["In transit","None",0]]},
+ {n:"Structural plywood 9mm",s:[["Falcon Timber","Depot stock",860],["Hoffman Thornwood","Rainham",1220],["Triesse","Not stocked",0],["In transit","TGHU 330911",900]]}];
+const prod=document.getElementById('prod'),dep=document.getElementById('depots');let cur=0;
+function stock(){prod.innerHTML=P.map((p,i)=>`<button class="${i===cur?'on':''}" data-i="${i}">${p.n}</button>`).join('')+`<p style="font-size:14px;color:#7a7364;margin-top:10px">A Falcon salesperson searches once and sees every sheet the group owns, then sells it from wherever it sits.</p>`;
+ prod.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;stock()});
+ const mx=Math.max(...P[cur].s.map(x=>x[2]),1);
+ dep.innerHTML=P[cur].s.map(x=>`<div class="dep"><h3>${x[0]}</h3><small>${x[1]}</small><div class="n">${x[2].toLocaleString()}</div><div class="bar"><i style="width:${x[2]/mx*100}%"></i></div></div>`).join('')}
+stock();
+const D=[["Supplier declaration",1],["Species and country of harvest",1],["FSC claim on invoice",1],["Harvest licence",0],["Transport documents",1],["Risk assessment",1]];
+function docs(){document.getElementById('docs').innerHTML=D.map(d=>`<li class="${d[1]?'have':'miss'}"><span>${d[0]}</span><span class="s">${d[1]?'On file':'Missing'}</span></li>`).join('');
+ const all=D.every(d=>d[1]);document.getElementById('stamp').textContent=all?'Batch 26 1144 · released for sale':'Batch 26 1144 · held';document.getElementById('stamp').style.color=all?'#9fd49a':'#ff7b7b'}
+document.getElementById('upl').onclick=function(){D[3][1]=1;docs();this.disabled=true;this.textContent='Record complete'};docs();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const mag=document.getElementById('mag');mag.addEventListener('mousemove',e=>{const r=mag.getBoundingClientRect();mag.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});mag.addEventListener('mouseleave',()=>mag.style.transform='');
+</script>
+</body>
+</html>
