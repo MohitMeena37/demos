@@ -1,10 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>LTC · Core configurator and plant plan · Working concept</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>LTC Core OS · a working core portal and plant plan</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#e1251b;--navy:#243746;--nv2:#1a2833;--nv3:#30475a;--ice:#eef2f5;--line:#d5dee6;--mut:#6b7b89;--ok:#1d7a4b;--bad:#c81e14;--amb:#d98a00}
@@ -129,15 +125,86 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:0 20px 34px}
 @media(max-width:760px){.offer>div:after{display:none}.cfg{grid-template-columns:1fr}.ctl,.res{border:0}.pc{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;padding:8px}.logo,.side .who{display:none}.kp{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.gh,.gr{grid-template-columns:80px 1fr}.wrap,.head,.notes,.offer{padding-left:14px;padding-right:14px}.offer>div{padding:26px}.chrome span{min-width:0;flex:1}.chrome b{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
-<div class="banner">Working concept prepared for <b>LTC Group and LTC Middle East</b> by The Beyond Horizon. Not affiliated with LTC. Customers, coils, losses and prices are sample data.</div>
-
-<div class="head">
-  <h1>Your customer designs the core. <em>Your plant already knows the plan.</em></h1>
-  <div><p>This is software, not a slide. Size a core in the customer portal, check it against the loss guarantee, compare Jebel Ali, Italy and Taiwan, then place the order. It lands on the Jebel Ali plant plan below, with coils allocated by heat and a slot on the cutting line.</p><div class="hint"><i></i>Move the MVA slider, then press Place order and scroll down</div></div>
-</div>
-
+<style>:root{--aw-night:#243746;--aw-light:#eef2f5;--aw-acc:#e1251b;--aw-onacc:#ffffff;--aw-stage:#eef2f5;--aw-stageink:#243746;--aw-disp:Archivo;--aw-dw:900;--aw-body:Archivo;--aw-mono:'JetBrains Mono',monospace}
+.lenis.lenis-smooth{scroll-behavior:auto}
+body{overflow-x:hidden}
+#aw-ld{position:fixed;inset:0;background:var(--aw-night);z-index:99;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;color:var(--aw-light)}
+#aw-ld b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:min(22vw,260px);line-height:.8}
+#aw-ld span{font-family:var(--aw-body);font-size:13px;opacity:.6;margin-bottom:2vw}
+.aw-note{background:var(--aw-light);color:var(--aw-night);font:500 12px/1.4 var(--aw-body);text-align:center;padding:7px 12px;position:relative;z-index:30}
+.aw-nav{position:fixed;top:30px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;z-index:20;mix-blend-mode:difference;color:#fff;font:500 13px var(--aw-body);pointer-events:none}
+.aw-nav b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:22px;letter-spacing:.02em}
+.aw-hero{position:relative;height:100vh;min-height:680px;overflow:hidden;background:var(--aw-night);color:var(--aw-light)}
+#aw-dust{position:absolute;inset:0;width:100%;height:100%}
+.aw-hero .aw-meta{position:absolute;left:4vw;right:4vw;bottom:5vh;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3vw;font:14px/1.5 var(--aw-body);align-items:end;z-index:2;pointer-events:none}
+.aw-meta p{max-width:42ch;opacity:.82}
+.aw-meta .k{font-family:var(--aw-mono);font-size:12px;opacity:.55;letter-spacing:.04em}
+.aw-meta .n b{display:block;font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:56px;line-height:1;color:var(--aw-acc)}
+.aw-mq{border-block:1px solid color-mix(in srgb,var(--aw-light) 14%,transparent);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--aw-night)}
+.aw-mq div{display:inline-block;animation:awmq 38s linear infinite;font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:44px;letter-spacing:.02em;color:var(--aw-light);text-transform:uppercase}
+.aw-mq i{font-style:normal;color:var(--aw-acc);margin:0 28px;font-size:28px;vertical-align:middle}
+@keyframes awmq{to{transform:translateX(-50%)}}
+.aw-day{position:relative;background:var(--aw-light);color:var(--aw-night)}
+.aw-day .aw-w{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.aw-clock{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 4vw;border-right:1px solid color-mix(in srgb,var(--aw-night) 12%,transparent)}
+.aw-clock small{font-family:var(--aw-mono);font-size:12px;letter-spacing:.06em;opacity:.6;text-transform:uppercase}
+.aw-clock b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:min(15vw,210px);line-height:.85;letter-spacing:-.01em;display:block;margin:10px 0;white-space:nowrap}
+.aw-clock .aw-bar{height:10px;background:color-mix(in srgb,var(--aw-night) 9%,transparent);border-radius:6px;overflow:hidden;max-width:420px}
+.aw-clock .aw-bar i{display:block;height:100%;width:0;background:var(--aw-acc);transition:width .5s}
+.aw-clock em{font:15px/1.5 var(--aw-body);font-style:normal;max-width:34ch;opacity:.75;margin-top:14px}
+.aw-steps{padding:30vh 4vw}
+.aw-st{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .4s}
+.aw-st.on{opacity:1}
+.aw-st h3{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(34px,3.6vw,58px);line-height:1;text-transform:uppercase;margin-bottom:18px}
+.aw-st .pain{font:17px/1.55 var(--aw-body);max-width:44ch}
+.aw-st .fixl{margin-top:18px;padding:14px 16px;border-left:3px solid var(--aw-acc);background:color-mix(in srgb,var(--aw-acc) 11%,transparent);font:15px/1.5 var(--aw-body);max-width:46ch}
+.aw-try{background:var(--aw-stage);padding:14vh 0 8vh}
+.aw-try .aw-hd{padding:0 4vw 6vh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end;color:var(--aw-stageink)}
+.aw-try .aw-hd h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(48px,6.4vw,110px);line-height:.9;text-transform:uppercase}
+.aw-try .aw-hd p{opacity:.78;max-width:46ch;font:16px/1.55 var(--aw-body)}
+.aw-hint{padding:3vh 4vw 0;display:flex;gap:10px;flex-wrap:wrap;font:13px var(--aw-body);color:var(--aw-stageink)}
+.aw-hint span{border:1px solid color-mix(in srgb,var(--aw-stageink) 28%,transparent);border-radius:30px;padding:7px 13px;opacity:.85}
+.aw-ideas{background:var(--aw-light);color:var(--aw-night);padding:14vh 4vw}
+.aw-ideas h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(44px,5.6vw,96px);line-height:.92;text-transform:uppercase;max-width:16ch;margin-bottom:7vh}
+.aw-bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.aw-bx{border-radius:22px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:color-mix(in srgb,var(--aw-night) 7%,var(--aw-light));transition:transform .3s;font-family:var(--aw-body)}
+.aw-bx:hover{transform:translateY(-4px)}
+.aw-bx b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:30px;line-height:1;text-transform:uppercase}
+.aw-bx p{font-size:14.5px;line-height:1.5;opacity:.82;max-width:38ch;margin-top:12px}
+.aw-bx .n{font-family:var(--aw-mono);font-size:12px;opacity:.5}
+.aw-bx.a{grid-column:span 3;background:var(--aw-night);color:var(--aw-light)}
+.aw-bx.b{grid-column:span 3;background:var(--aw-acc);color:var(--aw-onacc)}
+.aw-bx.c,.aw-bx.d,.aw-bx.e{grid-column:span 2}
+.aw-yrs{background:var(--aw-night);color:var(--aw-light);overflow:hidden}
+.aw-track{display:flex;height:100vh;width:max-content}
+.aw-pn{width:72vw;height:100vh;padding:14vh 5vw;border-right:1px solid color-mix(in srgb,var(--aw-light) 12%,transparent);display:flex;flex-direction:column;justify-content:space-between;flex:none;font-family:var(--aw-body)}
+.aw-pn:first-child{width:46vw}
+.aw-pn .t{font-family:var(--aw-mono);font-size:13px;opacity:.6;text-transform:uppercase}
+.aw-pn b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:min(13vw,190px);line-height:.85;color:var(--aw-acc);display:block}
+.aw-pn h4{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:44px;text-transform:uppercase;margin-top:10px;line-height:1}
+.aw-pn p{font-size:18px;line-height:1.5;max-width:40ch;opacity:.85}
+.aw-pn h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(48px,5.6vw,100px);line-height:.9;text-transform:uppercase}
+.aw-close{background:var(--aw-acc);color:var(--aw-onacc);padding:16vh 4vw 8vh}
+.aw-close h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(56px,9vw,170px);line-height:.86;text-transform:uppercase}
+.aw-close .row{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;margin-top:8vh;align-items:end}
+.aw-close p{font:18px/1.55 var(--aw-body);max-width:48ch}
+.aw-close .sig{font-family:var(--aw-mono);font-size:13px;line-height:1.8}
+.aw-close a{display:inline-block;margin-top:22px;background:var(--aw-night);color:var(--aw-light);text-decoration:none;font:700 16px var(--aw-body);padding:15px 28px;border-radius:40px}
+.aw-foot{background:var(--aw-night);color:var(--aw-light);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 4vw;font:12.5px var(--aw-body);opacity:1}
+.aw-foot span{opacity:.6}
+@media(max-width:600px){.aw-nav span{display:none}}
+@media(max-width:900px){.aw-day .aw-w{grid-template-columns:1fr}.aw-clock{position:relative;height:auto;padding:10vh 4vw;border:0}.aw-try .aw-hd,.aw-close .row,.aw-hero .aw-meta{grid-template-columns:1fr}.aw-bx.a,.aw-bx.b,.aw-bx.c,.aw-bx.d,.aw-bx.e{grid-column:span 6}.aw-track{flex-direction:column;width:auto;height:auto}.aw-pn,.aw-pn:first-child{width:auto;height:auto;min-height:60vh}.aw-st{min-height:50vh}.aw-steps{padding:4vh 4vw}.aw-meta .n b{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.aw-mq div{animation:none}}
+</style>
+</head><body>
+<div id="aw-ld"><span>Slitting the first coil</span><b>0</b></div>
+<div class="aw-note">Concept prepared for LTC Group and LTC Middle East by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<nav class="aw-nav"><b>LTC CORE OS</b><span>For LTC Group and LTC Middle East</span></nav>
+<section class="aw-hero"><canvas id="aw-dust" aria-label="FROM COIL TO CORE."></canvas>
+<div class="aw-meta"><p>A working customer portal and plant plan for LTC. A transformer maker sizes a core, checks it against the loss guarantee and orders. Steel by heat, a line slot and the loss test follow on one plan. Move your mouse through the steel.</p><div class="n"><span class="k">Core finished in Jebel Ali, 2025</span><b>500 MVA</b></div><div class="n"><span class="k">Group output a month</span><b>12,000 t</b></div></div></section>
+<div class="aw-mq"><div>Jebel Ali<i>✶</i>Legnano<i>✶</i>Taipei<i>✶</i>HiB 0.27<i>✶</i>Laser 0.23<i>✶</i>Step lap<i>✶</i>400 kV<i>✶</i>No load loss<i>✶</i>Grain oriented<i>✶</i>Jebel Ali<i>✶</i>Legnano<i>✶</i>Taipei<i>✶</i>HiB 0.27<i>✶</i>Laser 0.23<i>✶</i>Step lap<i>✶</i>400 kV<i>✶</i>No load loss<i>✶</i>Grain oriented<i>✶</i></div></div>
+<section class="aw-day"><div class="aw-w"><div class="aw-clock"><small>One day at Jebel Ali</small><b>08:00</b><div class="aw-bar"><i></i></div><em>An enquiry from Riyadh</em></div><div class="aw-steps"><div class="aw-st" data-t="08:00" data-n="An enquiry from Riyadh"><h3>The quote by hand</h3><p class="pain">Every enquiry is an email and a drawing. An engineer sizes the core and works out losses by hand before anyone can answer.</p><p class="fixl">The customer sizes the core in the portal and sees mass, loss and lead time in seconds.</p></div><div class="aw-st" data-t="09:15" data-n="400 MVA against a 190 kW guarantee"><h3>The guarantee risk</h3><p class="pain">A core that misses its no load loss guarantee is found at the test bench, weeks after the steel was cut.</p><p class="fixl">The portal checks the design against the guarantee before the order and suggests laser scribed steel when HiB will not make it.</p></div><div class="aw-st" data-t="10:30" data-n="Which plant takes it"><h3>Four regions, one guess</h3><p class="pain">Italy, two Jebel Ali sites, Taiwan and North America. Where an order goes depends on who you ask.</p><p class="fixl">Line time, steel on hand and route to site compared per plant, so the order goes where it ships fastest.</p></div><div class="aw-st" data-t="12:00" data-n="Steel for 223 tonnes"><h3>Heats in a spreadsheet</h3><p class="pain">Coils are allocated from memory and spreadsheets. A shortage shows up when the line is waiting.</p><p class="fixl">Heats are allocated at the moment of order, with a purchase raised for the shortfall.</p></div><div class="aw-st" data-t="16:40" data-n="A core tests at 65.1 kW"><h3>Over the guarantee</h3><p class="pain">Finding why a core tested high means digging through stacking sheets, coils and test logs.</p><p class="fixl">Every test is tied to its heats, crew and step lap settings, so the cause is found in seconds.</p></div></div></div></section>
+<section class="aw-try"><div class="aw-hd"><h2>Now size<br>a core.</h2><p>This is not a picture. Move to 400 MVA, set the guarantee, switch the grade and place the order. The top window is your customer, the one below is your planning office.</p></div>
 <div class="wrap">
   <div class="win">
     <div class="chrome"><i></i><i></i><i></i><span>portal.ltc-group.com / new core</span><b>Signed in as a transformer maker, Riyadh</b></div>
@@ -169,18 +236,15 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:0 20px 34px}
   </div>
 </div>
 
-<div class="notes">
-  <div><h3>Why a customer portal</h3><p>Every enquiry today is an email, a drawing and a quote by hand. When transformer makers can size a core, see the loss against their guarantee and compare plants themselves, your engineers spend time on the hard cores, not the routine ones.</p></div>
-  <div><h3>Why one plan across plants</h3><p>Italy, two sites in Jebel Ali, Taiwan and North America. One plan shows which plant has the line time, the steel and the shortest route to each customer, so orders go where they will ship fastest.</p></div>
-  <div><h3>Why trace from coil to core</h3><p>Grain oriented steel is the most expensive thing in the building. Allocating coils by heat, tracking yield per order and tying every loss test to its coils protects margin and answers any customer question in seconds.</p></div>
-</div>
 
-<div class="offer"><div>
-  <div><h2>We would build this with your team and stay for years.</h2><p>We would work as your monthly engineering team on the portal, the plant plan and the links to your ERP and test benches, with an IIT Roorkee engineer as CTO who writes the code himself, on Gulf and European hours. Start with a small paid pilot on the Jebel Ali portal and plan.</p></div>
-  <a href="mailto:quantgpttechnologies@gmail.com?subject=LTC%20pilot">Reply yes</a>
-</div></div>
-<footer>The Beyond Horizon · QuantGPT Technologies Pvt. Ltd. · thebeyondhorizon.com · Concept only, sample data.</footer>
-
+<div class="aw-hint"><span>Set 400 MVA and 400 kV</span><span>Type 190 kW as the guarantee</span><span>Switch to Laser 0.23 and place the order</span><span>Open Loss tests and restack</span></div></section>
+<section class="aw-ideas"><h2>What comes after the first year</h2><div class="aw-bento"><div class="aw-bx a"><span class="n">01</span><div><b>A portal for every customer</b><p>Transformer makers size, compare and order cores without waiting for a quote.</p></div></div><div class="aw-bx b"><span class="n">02</span><div><b>One plan, every plant</b><p>Italy, Dubai, Taiwan and North America planned on one screen.</p></div></div><div class="aw-bx c"><span class="n">03</span><div><b>Steel that buys itself</b><p>Heat allocation and purchase timing from real order demand.</p></div></div><div class="aw-bx d"><span class="n">04</span><div><b>Loss data that designs</b><p>Years of test results feeding better core designs and sharper prices.</p></div></div><div class="aw-bx e"><span class="n">05</span><div><b>Robotic line ready</b><p>The planned robotic core line fed by the same plan from day one.</p></div></div></div></section>
+<section class="aw-yrs"><div class="aw-track"><div class="aw-pn"><span class="t">How we would work together</span><h2>Not a project.<br>A team for years.</h2><p>We start in Jebel Ali and grow plant by plant. Same senior team every month, on Gulf and European hours.</p></div><div class="aw-pn"><span class="t">Month one</span><div><b>M1</b><h4>Jebel Ali portal</h4></div><p>Core sizing and loss checks live for Gulf customers.</p></div><div class="aw-pn"><span class="t">Months two to six</span><div><b>M6</b><h4>The plant plan</h4></div><p>Line plan, heats and loss tests for both Jebel Ali sites.</p></div><div class="aw-pn"><span class="t">Year one</span><div><b>Y1</b><h4>Every plant</h4></div><p>Legnano, Taipei and North America on the same plan.</p></div><div class="aw-pn"><span class="t">Years two and three</span><div><b>Y3</b><h4>Data advantage</h4></div><p>Loss and yield history guiding design, buying and price.</p></div></div></section>
+<section class="aw-close"><h2>Built for<br>LTC.</h2><div class="row"><div><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur. Our CTO is an IIT Roorkee engineer who writes the code himself, and we already run multi stage factory systems in production. Everything on this page is sample data. Tell us which screen would help most and we will build that first.</p><a href="mailto:quantgpttechnologies@gmail.com?subject=LTC%20yes">Reply yes</a></div><div class="sig">Mohit Meena<br>Co-founder, The Beyond Horizon<br>QuantGPT Technologies Pvt. Ltd.<br>thebeyondhorizon.com</div></div></section>
+<footer class="aw-foot"><span>The Beyond Horizon · QuantGPT Technologies · Ajmer and Jaipur</span><span>Concept only. Sample data. Not affiliated.</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 const C={mva:160,kv:132,gr:'hib',sl:7,g:104,ordered:0};
 const SPEC={hib:{n:'HiB 0.27 mm',w:.88,c:'#7b8fa1'},dr:{n:'Laser scribed 0.23 mm',w:.74,c:'#5d7488'},cgo:{n:'CGO 0.30 mm',w:1.05,c:'#9aa9b6'}};
@@ -235,5 +299,37 @@ document.getElementById('order').onclick=()=>{const r=calc();C.ordered++;const i
 core();render();
 setInterval(()=>{if(Math.random()<.5){P.tons+=Math.random()*2;P.yield=Math.max(95.5,Math.min(98,P.yield+(Math.random()-.5)*.2));const a=document.getElementById('k1'),b=document.getElementById('k2');if(a){a.textContent=P.tons.toFixed(1);b.textContent=P.yield.toFixed(1)+'%'}}},2500);
 </script>
-</body>
-</html>
+<script>window.__AW={"lines": ["FROM COIL", "TO CORE."], "font": "900 100px Archivo", "acc": "#e1251b", "light": "#eef2f5"};
+(function(){
+const ld=document.getElementById('aw-ld'),lb=ld.querySelector('b');let c=0;
+const AW=window.__AW;
+const t=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(t);setTimeout(()=>{ld.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';ld.style.transform='translateY(-100%)';document.fonts.load(AW.font).then(startDust,startDust)},250)}lb.textContent=c},40);
+const cv=document.getElementById('aw-dust'),x=cv.getContext('2d');let W,H,P=[],mouse={x:-999,y:-999},DPR=Math.min(2,devicePixelRatio||1);
+function targets(){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#fff';g.textBaseline='alphabetic';
+ const L=AW.lines;let fs=Math.min(W*(W<700?0.18:0.13),H*0.3);const F=s=>AW.font.replace('100px',s+'px');g.font=F(fs);let mw=Math.max(...L.map(l=>g.measureText(l).width));if(mw>W*0.92){fs*=W*0.92/mw;g.font=F(fs)}
+ L.forEach((l,i)=>g.fillText(l,W*0.04,H*0.16+fs*(i+1)*0.98));const d=g.getImageData(0,0,W,H).data,pts=[],step=Math.max(4,Math.round(W/300));
+ for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step)if(d[(yy*W+xx)*4+3]>128)pts.push([xx,yy]);return pts}
+function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}
+const ACC=AW.acc,LIGHT=AW.light;
+function startDust(){if(window.__dustReady)return;size();const T=targets();P=T.map(([tx,ty])=>({x:Math.random()*W,y:-Math.random()*H*0.6,tx,ty,vx:0,vy:0,s:Math.random()*1.4+0.8,g:Math.random()<.12}));
+ for(let i=0;i<260;i++)P.push({x:Math.random()*W,y:Math.random()*H,tx:null,vx:(Math.random()-.5)*.2,vy:Math.random()*.3+.05,s:Math.random()*1.2+.3,g:false});
+ window.__dustReady=true;loop()}
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});cv.addEventListener('mouseleave',()=>mouse.x=-999);
+cv.addEventListener('touchmove',e=>{const r=cv.getBoundingClientRect(),q=e.touches[0];mouse.x=q.clientX-r.left;mouse.y=q.clientY-r.top},{passive:true});
+function loop(){x.clearRect(0,0,W,H);for(const p of P){if(p.tx!==null){const dx=p.tx-p.x,dy=p.ty-p.y;p.vx=(p.vx+dx*0.012)*0.86;p.vy=(p.vy+dy*0.012)*0.86;const mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;if(md<9000){const f=(9000-md)/9000*3;p.vx+=mx/Math.sqrt(md+1)*f;p.vy+=my/Math.sqrt(md+1)*f}}else{if(p.y>H){p.y=-5;p.x=Math.random()*W}}
+ p.x+=p.vx;p.y+=p.vy;x.globalAlpha=p.g?1:(p.tx!==null?.92:.35);x.fillStyle=p.g?ACC:LIGHT;x.fillRect(p.x,p.y,p.s,p.s)}x.globalAlpha=1;requestAnimationFrame(loop)}
+addEventListener('resize',()=>{if(window.__dustReady){size();const T=targets();P.filter(p=>p.tx!==null).forEach((p,i)=>{const t=T[i%T.length];p.tx=t[0];p.ty=t[1]})}});
+if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const lenis=new Lenis({lerp:.1});window.__lenis=lenis;function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+const st=[...document.querySelectorAll('.aw-st')],ck=document.querySelector('.aw-clock b'),em=document.querySelector('.aw-clock em'),bi=document.querySelector('.aw-clock .aw-bar i');
+function act(s,i){st.forEach(z=>z.classList.remove('on'));s.classList.add('on');ck.textContent=s.dataset.t;em.textContent=s.dataset.n;bi.style.width=((i+1)/st.length*100)+'%'}
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
+ if(window.__lenis)window.__lenis.on('scroll',ScrollTrigger.update);
+ st.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:e=>{if(e.isActive)act(s,i)}}));
+ const tr=document.querySelector('.aw-track');if(innerWidth>900)gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.aw-yrs',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
+ gsap.utils.toArray('.aw-bx').forEach((b,i)=>gsap.from(b,{y:40,opacity:0,duration:.8,delay:(i%3)*.08,scrollTrigger:{trigger:b,start:'top 88%'}}));
+}else{st.forEach(s=>s.classList.add('on'))}
+if(st.length)act(st[0],0);
+const nav=document.querySelector('.aw-nav');nav.style.transition='opacity .4s';new IntersectionObserver(es=>es.forEach(en=>nav.style.opacity=en.isIntersecting?1:0),{threshold:.25}).observe(document.querySelector('.aw-hero'));
+})();
+</script>
+</body></html>
