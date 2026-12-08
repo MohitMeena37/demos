@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Margin Guard, a working prototype for specialty contractors</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight/700.css">
+<style>:root{--bg:#F5F3EF;--ink:#1B1B1B;--acc:#D9480F;--disp:'Inter Tight';--body:'Inter Tight';--appbg:#FFFFFF;--appink:#1B1B1B;--cbg:#FFFFFF;--cink:#1B1B1B;--sbg:#F1EEE8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.55;margin-left:10px;letter-spacing:0}
+.by{font-size:12px;opacity:.6}
+.hero{padding:2vh 4vw 3vh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:var(--dispw,700);font-size:clamp(34px,4.1vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:16px;opacity:.75;max-width:46ch}
+.hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:fi .25s ease}
+.screen.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg,#fff)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.console{background:var(--cbg,#fff);color:var(--cink,#111);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg,#f4f4f2);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--disp);font-weight:700;font-size:15px;padding:4px 10px 18px}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg,#fff);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ph h2{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg,#f4f4f2);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg,#f4f4f2);border-radius:14px;padding:14px}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px 6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:nw 2.2s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07)}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg,#fff);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:nw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.toast{position:absolute;right:22px;top:18px;background:var(--ink,#111);color:var(--bg,#fff);padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.hint{padding:0 4vw 6vh;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.hint span{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:30px;padding:6px 12px;opacity:.8}
+.story{padding:7vh 4vw;background:var(--ink);color:var(--bg)}
+.story .row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:7vh}
+.story h4{font-family:var(--disp);font-size:13px;font-weight:600;opacity:.55;margin-bottom:12px;letter-spacing:.01em}
+.story p{font-size:16px;line-height:1.55;opacity:.92}
+.story ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.story li{font-size:15px;line-height:1.5;padding-left:16px;position:relative;opacity:.92}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yr{border-top:2px solid var(--acc);padding-top:14px}
+.yr b{font-family:var(--disp);font-size:28px;display:block;letter-spacing:-.02em}
+.yr i{font-style:normal;font-size:12px;opacity:.55;display:block;margin-bottom:8px}
+.yr p{font-size:14px}
+.story .ask{margin-top:7vh;font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:30ch}
+footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:space-between}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%;grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side .live,.side .lg{display:none}.hero{grid-template-columns:1fr}.story .row,.years{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ttl{font-weight:700;font-size:21px;margin:8px 0 2px}.sm{font-size:12.5px;opacity:.6}
+.it{display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #eee;font-size:13px}
+.it input{width:70px;border:1px solid #ddd;border-radius:8px;padding:7px;font-size:13px;text-align:right}
+.cta{width:100%;background:#D9480F;color:#fff;border-radius:12px;padding:13px;font-weight:600;margin-top:12px}
+.ph2{height:120px;border-radius:14px;background:repeating-linear-gradient(45deg,#e8e3da 0 10px,#f1eee8 10px 20px);display:grid;place-items:center;font-size:12px;margin-top:10px}
+.banner{position:absolute;top:8px;left:10px;right:10px;background:#1B1B1B;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}.banner.on{opacity:1;transform:none}
+.big{font-size:32px;font-weight:700}
+</style></head><body>
+<div class="note">Concept prepared for Firefly Capital by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<header class="top"><div class="brand">Margin Guard<small>prototype for specialty contractors</small></div><div class="by">Working prototype by The Beyond Horizon</div></header>
+<section class="hero"><div><div class="for">For Ray Waddell, Founder of CEC and Firefly Capital</div><h1>Know a job is losing money on day 9, not at closeout.</h1></div><p>A foreman logs the day on a phone in two minutes. Labor hours, installed quantities and change work flow into a console that compares every job against its estimate, so a project manager sees margin slipping while there is still time to act. Log the day on the phone and watch.</p></section>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>LTE</span></div><div class="view">
+<div class="banner" id="bn"></div>
+<div class="screen on" data-s="day">
+ <div class="sm">Foreman · Job 2611, Data hall B electrical</div><div class="ttl">Today's log</div>
+ <div class="it"><span>Crew hours</span><input id="hrs" value="96"></div>
+ <div class="it"><span>Busway installed, ft</span><input id="bw" value="140"></div>
+ <div class="it"><span>Cable pulled, ft</span><input value="2,200"></div>
+ <div class="it"><span>Delays</span><span class="sm">Waiting on GC lift, 3 h</span></div>
+ <button class="cta" id="lg">Submit daily log</button>
+</div>
+<div class="screen" data-s="chg">
+ <div class="ttl">Extra work</div><div class="sm">Raise it the day it happens</div>
+ <div class="it"><span>Reroute tray around new duct, per GC</span><span></span></div>
+ <div class="it"><span>Crew hours</span><input value="18"></div>
+ <div class="ph2">Photo attached, GC request in writing</div>
+ <button class="cta" id="co">Send as change order</button>
+</div>
+<div class="screen" data-s="mat">
+ <div class="ttl">Material</div><div class="sm">Delivered to site this week</div>
+ <div class="it"><span>4000A busway, 10 ft sections</span><b>14</b></div><div class="it"><span>Ladder tray 24 in</span><b>60</b></div>
+</div>
+</div><nav class="tabs"><button data-go="day" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Daily log</button><button data-go="chg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Change</button><button data-go="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Material</button></nav></div></div>
+<div class="console"><aside class="side"><div class="lg">Margin Guard</div><button data-p="jobs" class=on>Jobs</button><button data-p="job">Job detail</button><button data-p="chg">Change orders<span class=ct id=ct-chg>1</span></button><div class="live"><span class="dot"></span>Live, linked to the app</div></aside><div class="main"><div class="toast"></div>
+<div class="pane on" data-p="jobs">
+ <div class="ph"><h2>Jobs, margin to date against estimate</h2><span>Sample data</span></div>
+ <div class="kpis"><div class="kpi" id="k1"><b>14</b><span>Active jobs</span></div><div class="kpi" id="k2"><b>2</b><span>Margin at risk</span></div><div class="kpi" id="k3"><b>$18.4M</b><span>Backlog</span></div><div class="kpi" id="k4"><b>$214k</b><span>Unbilled change work</span></div></div>
+ <div class="card"><table class="t"><thead><tr><th>Job</th><th>Client</th><th>Complete</th><th>Hours used</th><th>Margin</th></tr></thead><tbody>
+ <tr><td>2611 Data hall B</td><td>Hyperscale GC</td><td id="pc">38%</td><td id="hu">41%</td><td id="mg"><span class="pill g">On plan</span></td></tr>
+ <tr><td>2598 Fab tool hookup</td><td>Semiconductor</td><td>71%</td><td>79%</td><td><span class="pill a">Watch</span></td></tr>
+ <tr><td>2620 Hospital wing</td><td>Healthcare GC</td><td>12%</td><td>11%</td><td><span class="pill g">On plan</span></td></tr></tbody></table></div>
+</div>
+<div class="pane" data-p="job">
+ <div class="ph"><h2>2611 Data hall B electrical</h2><span>Contract $4.2M</span></div>
+ <div class="grid2"><div class="card"><h3>Earned against spent</h3><div class="big" id="ev">-</div><div class="sm" id="evs">waiting for today's log</div></div>
+ <div class="card"><h3>Live <em>field</em></h3><div class="feed" id="fd"></div></div></div>
+</div>
+<div class="pane" data-p="chg">
+ <div class="ph"><h2>Change orders</h2><span>Priced from the estimate's own rates</span></div>
+ <div class="card"><table class="t"><thead><tr><th>CO</th><th>Job</th><th>Scope</th><th>Value</th><th>Status</th></tr></thead><tbody id="ct">
+ <tr><td>CO-07</td><td>2598</td><td>Added drops, tool 14</td><td>$12,400</td><td><span class="pill a">With GC 9 days</span></td></tr></tbody></table></div>
+</div>
+</div></div>
+</section>
+<div class="hint"><span>Log today on the phone for the data center job</span><span>Watch the job turn amber in the console</span><span>Raise extra work as a change order with a photo</span><span>See the change order priced and sent in the console</span></div>
+<section class="story">
+<div class="row"><div><h4>What we saw</h4><p>Ray, you built CEC from a startup into a contractor completing thousands of complex projects and a $505M exit, and you said technology is most valuable when it solves a real operating problem. In specialty contracting, the most expensive problem is finding out a job lost money at closeout. Productivity slips and change work goes unbilled long before anyone sees it in the numbers.</p></div><div><h4>What this prototype does</h4><ul><li>A two minute daily log on the foreman's phone</li><li>Earned against spent per job, every day, against the estimate</li><li>An alert to the PM when productivity drops below plan</li><li>Change orders priced from the estimate's rates and sent the same day</li></ul></div><div><h4>Bigger ideas</h4><ul><li>A product for Firefly portfolio companies in the trades</li><li>Estimate feedback loops so the next bid is sharper</li><li>Crew productivity benchmarks across many contractors</li><li>Bonding and lender reporting straight from field data</li></ul></div></div>
+<div class="years"><div class="yr"><b>Month 1</b><i>Build team</i><p>We start on one idea from your portfolio or your own list.</p></div><div class="yr"><b>Months 2 to 6</b><i>First product</i><p>A field to margin product in use at one contractor.</p></div><div class="yr"><b>Year 1</b><i>Portfolio</i><p>The same team supports several Firefly companies.</p></div><div class="yr"><b>Years 2 and 3</b><i>Platform</i><p>An operating layer for specialty contractors.</p></div></div>
+<p class="ask">We would be the engineering team behind your next ideas and your portfolio for years, at a cost that lets you test fast.</p>
+</section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(name){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===name));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));$('.view').scrollTop=0}
+function pane(name){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===name));$$('.side button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===name))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('[data-p]');if(p&&p.closest('.side'))pane(p.dataset.p)});
+function feed(sel,html){const f=$(sel);if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+html+'</span>';f.prepend(d);while(f.children.length>9)f.lastChild.remove()}
+function toast(t){const e=$('.toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function kpi(id,val){const e=document.getElementById(id);if(!e)return;e.querySelector('b').textContent=val;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function row(sel,cells,first=true){const tb=$(sel);const tr=document.createElement('tr');tr.className='new';tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('');first?tb.prepend(tr):tb.append(tr);return tr}
+const money=(n,c='$')=>c+Math.round(n).toLocaleString('en-US');
+
+function banner(t){const b=$('#bn');b.innerHTML=t;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),3800)}
+$('#lg').onclick=()=>{$('#pc').textContent='39%';$('#hu').textContent='46%';$('#mg').innerHTML='<span class="pill a">Slipping</span>';kpi('k2','3');
+ $('#ev').textContent='-$41,800';$('#evs').textContent='Busway runs at 1.5 ft per crew hour against 2.1 in the estimate. 3 h lost to GC lift today.';
+ feed('#fd','Daily log: 96 h, 140 ft busway, 3 h GC lift delay');feed('#fd','Productivity 29% under estimate on busway, PM alerted');toast('Job 2611 margin slipping, PM alerted');pane('job');$('#lg').textContent='Submitted'};
+$('#co').onclick=()=>{row('#ct',['CO-08','2611','Tray reroute around new duct','$3,740','<span class="pill b">Sent to GC</span>']);kpi('k4','$217.7k');feed('#fd','CO-08 priced at $3,740 and sent to GC with photo');toast('Change order sent the same day');banner('<b>Margin Guard</b><br>CO-08 sent to the GC. 18 h will not be lost.');pane('chg');$('#co').textContent='Sent'};
+</script></body></html>

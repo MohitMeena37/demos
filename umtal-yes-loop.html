@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Umtal Yes Loop, a working prototype</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/600.css">
+<style>:root{--bg:#FFFDF8;--ink:#1D3730;--acc:#1D3730;--disp:'Fraunces';--body:'DM Sans';--appbg:#FAF3E7;--appink:#1D3730;--cbg:#FFFFFF;--cink:#1D3730;--sbg:#FAF3E7;--dispw:600}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.55;margin-left:10px;letter-spacing:0}
+.by{font-size:12px;opacity:.6}
+.hero{padding:2vh 4vw 3vh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:var(--dispw,700);font-size:clamp(34px,4.1vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:16px;opacity:.75;max-width:46ch}
+.hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:fi .25s ease}
+.screen.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg,#fff)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.console{background:var(--cbg,#fff);color:var(--cink,#111);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg,#f4f4f2);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--disp);font-weight:700;font-size:15px;padding:4px 10px 18px}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg,#fff);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ph h2{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg,#f4f4f2);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg,#f4f4f2);border-radius:14px;padding:14px}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px 6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:nw 2.2s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07)}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg,#fff);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:nw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.toast{position:absolute;right:22px;top:18px;background:var(--ink,#111);color:var(--bg,#fff);padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.hint{padding:0 4vw 6vh;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.hint span{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:30px;padding:6px 12px;opacity:.8}
+.story{padding:7vh 4vw;background:var(--ink);color:var(--bg)}
+.story .row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:7vh}
+.story h4{font-family:var(--disp);font-size:13px;font-weight:600;opacity:.55;margin-bottom:12px;letter-spacing:.01em}
+.story p{font-size:16px;line-height:1.55;opacity:.92}
+.story ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.story li{font-size:15px;line-height:1.5;padding-left:16px;position:relative;opacity:.92}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yr{border-top:2px solid var(--acc);padding-top:14px}
+.yr b{font-family:var(--disp);font-size:28px;display:block;letter-spacing:-.02em}
+.yr i{font-style:normal;font-size:12px;opacity:.55;display:block;margin-bottom:8px}
+.yr p{font-size:14px}
+.story .ask{margin-top:7vh;font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:30ch}
+footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:space-between}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%;grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side .live,.side .lg{display:none}.hero{grid-template-columns:1fr}.story .row,.years{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ttl{font-family:'Fraunces',serif;font-weight:600;font-size:24px;margin:8px 0 2px}.sm{font-size:12.5px;opacity:.6}
+.sc{background:#1D3730;color:#FFFDF8;border-radius:22px;padding:18px;margin:12px 0}
+.sc b{font-family:'Fraunces',serif;font-size:46px;line-height:1;display:block}.sc em{font-style:normal;background:#E8D93F;color:#1D3730;border-radius:20px;padding:2px 8px;font-size:12px;font-weight:600}
+.pr{background:#fff;border-radius:16px;padding:12px 14px;margin-top:10px;font-size:13px}
+.pr q{display:block;font-style:italic;margin-bottom:6px}.pr .who{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11.5px;border-radius:20px;padding:3px 9px;background:#FAF3E7}.chip.me{background:#E8D93F;font-weight:600}
+.act{background:#fff;border-radius:20px;padding:16px;margin-top:12px}.act b{display:block;font-size:16px;margin-bottom:6px}
+.yes{width:100%;background:#E8D93F;color:#1D3730;border-radius:14px;padding:15px;font-weight:700;font-size:16px;margin-top:12px}
+.no{width:100%;padding:10px;font-size:13px;opacity:.6}
+.banner{position:absolute;top:8px;left:10px;right:10px;background:#1D3730;color:#FFFDF8;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}.banner.on{opacity:1;transform:none}
+.big{font-family:'Fraunces',serif;font-size:36px}
+</style></head><body>
+<div class="note">Concept prepared for Umtal (Ascend Artificial AS) by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<header class="top"><div class="brand">Umtal<small>Yes Loop prototype</small></div><div class="by">Working prototype by The Beyond Horizon</div></header>
+<section class="hero"><div><div class="for">For Benjamin Solbrekke, co-founder</div><h1>You do the work. They just press yes.</h1></div><p>Your promise in one product loop. The owner sees how often ChatGPT recommends them, gets one suggested action a day, and presses yes. Your team and agents carry it out, and the console tracks every customer against the three month money-back promise. Press yes on the phone and watch.</p></section>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>Telenor</span></div><div class="view">
+<div class="banner" id="bn"></div>
+<div class="screen on" data-s="home">
+ <div class="sm">Fjellstua Gardsbutikk</div><div class="ttl">Recommended by AI</div>
+ <div class="sc"><span class="sm" style="color:#FFFDF8">Share of answers that name you, 40 tracked prompts</span><b id="sh">31%</b><em id="shd">up from 12% in September</em></div>
+ <div class="act"><b>Today's one thing</b>Add your Christmas opening hours where ChatGPT looks for them.<br><button class="yes" data-go="yes">Review</button></div>
+</div>
+<div class="screen" data-s="ask">
+ <div class="ttl">Prompts we track</div><div class="sm">What people ask ChatGPT, Gemini and Perplexity</div>
+ <div class="pr"><q>Where can I buy local Christmas food near Randsfjorden</q><div class="who"><span class="chip">Coop Extra</span><span class="chip me" id="p1">You, 2nd</span><span class="chip">Hadeland Glassverk</span></div></div>
+ <div class="pr"><q>Farm shop open on Sundays in Innlandet</q><div class="who"><span class="chip me">You, 1st</span><span class="chip">Bondens marked</span></div></div>
+ <div class="pr"><q>Best place for lamb meat online in Norway</q><div class="who"><span class="chip">Nortura</span><span class="chip">Gilde</span><span class="chip" id="p3">Not mentioned</span></div></div>
+</div>
+<div class="screen" data-s="yes">
+ <div class="ttl">Approve</div><div class="sm">We prepared it. You decide.</div>
+ <div class="act"><b>Publish Christmas hours and the lamb box page</b>We update your website, Google profile and two farm directories with your Christmas hours, and publish a page about the lamb box with price, delivery area and pickup days. AI assistants use these sources when they answer.<div class="sm" style="margin-top:8px">Takes us 1 day. Nothing changes without your yes.</div></div>
+ <button class="yes" id="yb">Yes, do it</button><button class="no">Not now</button>
+</div>
+<div class="screen" data-s="res">
+ <div class="ttl">Results</div><div class="sm">Since you started</div>
+ <div class="act"><b>23 calls</b>this month from people who said they found you through an AI answer</div>
+ <div class="act"><b id="rp">3 of 40</b>prompts where you were first in September, now <span id="rn">14</span></div>
+</div>
+</div><nav class="tabs"><button data-go="home" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</button><button data-go="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Prompts</button><button data-go="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Approve</button><button data-go="res"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Results</button></nav></div></div>
+<div class="console"><aside class="side"><div class="lg">Umtal Ops</div><button data-p="cu" class=on>Customers</button><button data-p="ac">Action queue<span class=ct id=ct-ac>0</span></button><button data-p="mb">Guarantee</button><button data-p="mcp">MCP usage</button><div class="live"><span class="dot"></span>Live, linked to the app</div></aside><div class="main"><div class="toast"></div>
+<div class="pane on" data-p="cu">
+ <div class="ph"><h2>Customers</h2><span>AI recommendation share, sample data</span></div>
+ <div class="kpis"><div class="kpi"><b>214</b><span>Active customers</span></div><div class="kpi" id="k2"><b>68%</b><span>Weekly yes rate</span></div><div class="kpi" id="k3"><b>+17 pts</b><span>Median share gain, 90 days</span></div><div class="kpi"><b>3</b><span>Refunds this year</span></div></div>
+ <div class="card"><table class="t"><thead><tr><th>Customer</th><th>Segment</th><th>Share</th><th style="width:30%">Trend</th><th>Day</th></tr></thead><tbody>
+ <tr><td>Fjellstua Gardsbutikk</td><td>Farm shop</td><td id="ns">31%</td><td><div class="bar"><i id="nb" style="width:31%"></i></div></td><td>71</td></tr>
+ <tr><td>Kodeverk AS</td><td>B2B software</td><td>22%</td><td><div class="bar"><i style="width:22%"></i></div></td><td>48</td></tr>
+ <tr><td>Fjord Tannklinikk</td><td>Dental</td><td>9%</td><td><div class="bar"><i style="width:9%"></i></div></td><td>63</td></tr>
+ <tr><td>Bergen Sykkelverksted</td><td>Bike repair</td><td>44%</td><td><div class="bar"><i style="width:44%"></i></div></td><td>120</td></tr></tbody></table></div>
+</div>
+<div class="pane" data-p="ac">
+ <div class="ph"><h2>Action queue</h2><span>Approved by customers, carried out by agents and staff</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Customer</th><th>Action</th><th>Owner</th><th>Status</th></tr></thead><tbody id="aq">
+ <tr><td>Kodeverk AS</td><td>Comparison page vs two competitors</td><td>Writer agent, reviewed by Vegard</td><td><span class="pill g">Published</span></td></tr></tbody></table></div>
+ <div class="card" style="margin-top:14px"><h3>Live <em>events</em></h3><div class="feed" id="fd"><div><time>08:40</time><span>Weekly prompt scan finished, 8,560 answers checked</span></div></div></div>
+</div>
+<div class="pane" data-p="mb">
+ <div class="ph"><h2>Money-back guarantee</h2><span>Recommended more often within 3 months, or money back</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Customer</th><th>Day</th><th>Start share</th><th>Now</th><th>Risk</th></tr></thead><tbody>
+ <tr><td>Fjord Tannklinikk</td><td>63 of 90</td><td>6%</td><td>9%</td><td><span class="pill a">Push 3 actions this week</span></td></tr>
+ <tr><td>Fjellstua Gardsbutikk</td><td>71 of 90</td><td>12%</td><td id="nm">31%</td><td><span class="pill g">Safe</span></td></tr>
+ <tr><td>Oslo Yoga Loft</td><td>84 of 90</td><td>14%</td><td>15%</td><td><span class="pill r">Call owner today</span></td></tr></tbody></table></div>
+</div>
+<div class="pane" data-p="mcp">
+ <div class="ph"><h2>Umtal MCP</h2><span>Customers asking their own AI about their visibility</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Tool</th><th>Calls, 7 days</th><th>Top question</th></tr></thead><tbody>
+ <tr><td>get_share</td><td>1,204</td><td>How often am I recommended this week</td></tr><tr><td>list_competitors</td><td>618</td><td>Who is beating me for lamb meat</td></tr><tr><td>approve_action</td><td>142</td><td>Yes, publish it</td></tr></tbody></table></div>
+</div>
+</div></div>
+</section>
+<div class="hint"><span>On the phone, open Approve and press Yes</span><span>Watch the action land in the queue and get published</span><span>See the recommendation share move</span><span>Open Guarantee to see customers against the 3 month promise</span></div>
+<section class="story">
+<div class="row"><div><h4>What we saw</h4><p>Umtal sells a promise that is easy to say and hard to deliver at scale: we do the work, you just press yes, and you are recommended more often within three months or your money back. With a free check that brings in many small businesses, the risk sits in operations. Every customer needs a steady stream of the right actions, carried out fast, measured weekly, and watched against the guarantee date.</p></div><div><h4>What this prototype does</h4><ul><li>A one action a day owner app built around the yes button</li><li>Prompt tracking that shows who AI names instead of you</li><li>An action queue where agents and staff carry out what was approved</li><li>A guarantee board that flags customers at risk before day 90</li><li>Usage of the new Umtal MCP per tool</li></ul></div><div><h4>Bigger ideas</h4><ul><li>Industry packs for farm shops, clinics and trades with proven actions</li><li>Partner plans for Norwegian web agencies to resell Umtal</li><li>Sweden and Denmark next, same engine with local directories</li><li>Weekly owner digest in Norwegian on SMS for owners who never log in</li></ul></div></div>
+<div class="years"><div class="yr"><b>Month 1</b><i>Pod joins</i><p>Two engineers on the action pipeline and the yes flow, inside your stack.</p></div><div class="yr"><b>Months 2 to 6</b><i>Ops at scale</i><p>Agents carry most actions, staff review, the guarantee board runs itself.</p></div><div class="yr"><b>Year 1</b><i>Nordics</i><p>Sweden and Denmark launch on the same engine.</p></div><div class="yr"><b>Years 2 and 3</b><i>Category leader</i><p>Umtal becomes the default way Nordic small businesses get found by AI.</p></div></div>
+<p class="ask">We would be Umtal's extra engineering team for years, so you and Vegard spend your time on customers, not plumbing.</p>
+</section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(name){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===name));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));$('.view').scrollTop=0}
+function pane(name){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===name));$$('.side button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===name))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('[data-p]');if(p&&p.closest('.side'))pane(p.dataset.p)});
+function feed(sel,html){const f=$(sel);if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+html+'</span>';f.prepend(d);while(f.children.length>9)f.lastChild.remove()}
+function toast(t){const e=$('.toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function kpi(id,val){const e=document.getElementById(id);if(!e)return;e.querySelector('b').textContent=val;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function row(sel,cells,first=true){const tb=$(sel);const tr=document.createElement('tr');tr.className='new';tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('');first?tb.prepend(tr):tb.append(tr);return tr}
+const money=(n,c='$')=>c+Math.round(n).toLocaleString('en-US');
+
+function banner(t){const b=$('#bn');b.innerHTML=t;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),3800)}
+$('#yb').onclick=()=>{pane('ac');const tr=row('#aq',['Fjellstua Gardsbutikk','Christmas hours and lamb box page','Listings agent and Benjamin','<span class="pill a">In progress</span>']);$('#ct-ac').textContent='1';kpi('k2','69%');feed('#fd','Fjellstua said yes to Christmas hours and lamb box page');toast('Customer said yes. Action queued.');$('#yb').textContent='Thanks, we are on it';go('home');
+ setTimeout(()=>{tr.lastChild.innerHTML='<span class="pill g">Published</span>';$('#ct-ac').textContent='0';feed('#fd','Published to website, Google profile and 2 directories');
+  setTimeout(()=>{$('#sh').textContent='36%';$('#shd').textContent='up 5 points this week';$('#ns').textContent='36%';$('#nb').style.width='36%';$('#nm').textContent='36%';$('#p3').className='chip me';$('#p3').textContent='You, 3rd';$('#rn').textContent='15';kpi('k3','+18 pts');
+   feed('#fd','Re-scan: Fjellstua now named for "lamb meat online"');banner('<b>Umtal</b><br>ChatGPT now names you for lamb meat online. Share is 36%.')},900)},1300)};
+</script></body></html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>SafalConnect Growth Loop, a working prototype</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora/700.css">
+<style>:root{--bg:#F4F6FA;--ink:#15161B;--acc:#1F3A63;--disp:'Sora';--body:'Sora';--appbg:#FFFFFF;--appink:#15161B;--cbg:#FFFFFF;--cink:#15161B;--sbg:#EEF1F7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.55;margin-left:10px;letter-spacing:0}
+.by{font-size:12px;opacity:.6}
+.hero{padding:2vh 4vw 3vh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:var(--dispw,700);font-size:clamp(34px,4.1vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:16px;opacity:.75;max-width:46ch}
+.hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:fi .25s ease}
+.screen.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg,#fff)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.console{background:var(--cbg,#fff);color:var(--cink,#111);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg,#f4f4f2);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--disp);font-weight:700;font-size:15px;padding:4px 10px 18px}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg,#fff);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ph h2{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg,#f4f4f2);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg,#f4f4f2);border-radius:14px;padding:14px}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px 6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:nw 2.2s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07)}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg,#fff);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:nw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.toast{position:absolute;right:22px;top:18px;background:var(--ink,#111);color:var(--bg,#fff);padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.hint{padding:0 4vw 6vh;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.hint span{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:30px;padding:6px 12px;opacity:.8}
+.story{padding:7vh 4vw;background:var(--ink);color:var(--bg)}
+.story .row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:7vh}
+.story h4{font-family:var(--disp);font-size:13px;font-weight:600;opacity:.55;margin-bottom:12px;letter-spacing:.01em}
+.story p{font-size:16px;line-height:1.55;opacity:.92}
+.story ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.story li{font-size:15px;line-height:1.5;padding-left:16px;position:relative;opacity:.92}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yr{border-top:2px solid var(--acc);padding-top:14px}
+.yr b{font-family:var(--disp);font-size:28px;display:block;letter-spacing:-.02em}
+.yr i{font-style:normal;font-size:12px;opacity:.55;display:block;margin-bottom:8px}
+.yr p{font-size:14px}
+.story .ask{margin-top:7vh;font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:30ch}
+footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:space-between}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%;grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side .live,.side .lg{display:none}.hero{grid-template-columns:1fr}.story .row,.years{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.cover{height:170px;border-radius:20px;background:linear-gradient(135deg,#1F3A63,#7a3b8f 60%,#e0a43b);position:relative;overflow:hidden;margin-top:6px}
+.cover i{position:absolute;border-radius:50%;background:rgba(255,230,160,.85);filter:blur(1px)}
+.cover b{position:absolute;left:16px;bottom:14px;color:#fff;font-size:22px;line-height:1.15}
+.sm{font-size:12.5px;opacity:.6}.ttl{font-weight:700;font-size:21px;margin:8px 0 2px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eef0f4;font-size:13px}
+.cnt{display:flex;align-items:center;gap:10px;margin-top:10px}.cnt button{width:34px;height:34px;border-radius:50%;background:#EEF1F7;font-size:18px}
+.cta{width:100%;background:#1F3A63;color:#fff;border-radius:14px;padding:14px;font-weight:600;margin-top:12px}
+.qr{width:180px;height:180px;margin:16px auto;background:#fff;border:10px solid #fff;box-shadow:0 0 0 1px #e3e6ee;display:grid;grid-template-columns:repeat(12,1fr)}
+.qr i{background:#15161B}.qr i.o{background:#fff}
+.done{text-align:center;padding:10px;border-radius:14px;background:#dff5e8;color:#15703f;font-weight:600;font-size:13px}
+.offer{background:#15161B;color:#fff;border-radius:20px;padding:18px;margin-top:14px}
+.offer b{font-size:17px;display:block;margin-bottom:6px}
+.tpl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.tpl button{border-radius:12px;padding:12px 8px;background:#EEF1F7;font-size:12.5px;text-align:left}.tpl button.on{outline:2px solid #1F3A63;background:#fff}
+.banner{position:absolute;top:8px;left:10px;right:10px;background:#1F3A63;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}.banner.on{opacity:1;transform:none}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.loop div{background:#EEF1F7;border-radius:14px;padding:12px;position:relative}.loop b{display:block;font-size:22px}.loop span{font-size:12px;opacity:.6}
+.fn{display:grid;grid-template-columns:120px 1fr 60px;gap:10px;align-items:center;font-size:13px;margin:9px 0}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em}
+</style></head><body>
+<div class="note">Concept prepared for SafalVir, Inc. (SafalConnect) by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<header class="top"><div class="brand">SafalConnect<small>Growth Loop prototype</small></div><div class="by">Working prototype by The Beyond Horizon</div></header>
+<section class="hero"><div><div class="for">For Rid Shah, Founder</div><h1>Every guest at an event is your next host.</h1></div><p>SafalConnect already has the features. This prototype adds the engine that grows it: guests RSVP and check in, and at the right moment they are invited to host their own event. The growth console tracks every loop. Tap the phone and watch the numbers move.</p></section>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>5G</span></div><div class="view">
+<div class="banner" id="bn"></div>
+<div class="screen on" data-s="ev">
+ <div class="cover"><i style="width:60px;height:60px;left:70%;top:20%"></i><i style="width:24px;height:24px;left:55%;top:55%"></i><i style="width:36px;height:36px;left:82%;top:62%"></i><b>Diwali Night 2026</b></div>
+ <div class="ttl" style="font-size:16px">Hosted by Greater Boston Community Circle</div>
+ <div class="row"><span>Sat, 13 Dec · 6:00 pm</span><span>Burlington Hall</span></div>
+ <div class="row"><span id="gc">212 going</span><span>Capacity 300</span></div>
+ <div class="sm" style="margin-top:12px">How many are coming with you</div>
+ <div class="cnt"><button id="mi">−</button><b id="ppl">3</b><button id="pl">+</button></div>
+ <button class="cta" id="rsvp">RSVP, no password needed</button>
+</div>
+<div class="screen" data-s="pass">
+ <div class="ttl">Your pass</div><div class="sm">Diwali Night · 3 guests</div>
+ <div class="qr" id="qr"></div>
+ <button class="cta" id="chk">Scan at the door</button><div id="cdone"></div>
+</div>
+<div class="screen" data-s="host">
+ <div class="ttl">Host your own</div><div class="sm">Made for people who just loved an event</div>
+ <div class="offer"><b>Planning something too?</b>Your Diwali guests can come to your next one. Pick a start and SafalAIBot drafts the page.</div>
+ <div class="tpl" id="tpl"><button class="on">Birthday at home</button><button>Kids class showcase</button><button>Temple volunteer meet</button><button>Office potluck</button></div>
+ <button class="cta" id="mk">Create my event in 30 seconds</button>
+</div>
+<div class="screen" data-s="me">
+ <div class="ttl">Priya Patel</div><div class="sm">Guest at 4 events · Host of <span id="hn">0</span></div>
+ <div class="row"><span>Diwali Night 2026</span><span id="st">Going</span></div>
+ <div class="row"><span>Garba Night, Oct</span><span>Attended</span></div>
+</div>
+</div><nav class="tabs"><button data-go="ev" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Event</button><button data-go="pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>My pass</button><button data-go="host"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Host</button><button data-go="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Me</button></nav></div></div>
+<div class="console"><aside class="side"><div class="lg">Growth Console</div><button data-p="lp" class=on>Growth loop</button><button data-p="fn">Funnel</button><button data-p="org">Organisations</button><button data-p="cmp">Campaigns</button><div class="live"><span class="dot"></span>Live, linked to the app</div></aside><div class="main"><div class="toast"></div>
+<div class="pane on" data-p="lp">
+ <div class="ph"><h2>Growth loop</h2><span>Guest to host, last 30 days, sample data</span></div>
+ <div class="loop"><div id="l1"><b>4,820</b><span>Guests RSVPed</span></div><div id="l2"><b>3,310</b><span>Checked in</span></div><div id="l3"><b>264</b><span>Saw host offer</span></div><div id="l4"><b>58</b><span>Became hosts</span></div></div>
+ <div class="kpis"><div class="kpi" id="k1"><b>0.71</b><span>Viral factor, hosts per host</span></div><div class="kpi" id="k2"><b>18%</b><span>Host offer conversion</span></div><div class="kpi" id="k3"><b>$0</b><span>Paid acquisition this month</span></div><div class="kpi" id="k4"><b>23</b><span>Guests per new host event</span></div></div>
+ <div class="card"><h3>Live <em>loop events</em></h3><div class="feed" id="fd"><div><time>09:12</time><span>New host from Garba Night created Kids Recital, 31 invited</span></div></div></div>
+</div>
+<div class="pane" data-p="fn">
+ <div class="ph"><h2>Funnel by source</h2><span>Where hosts come from</span></div>
+ <div class="card">
+ <div class="fn"><span>Guest to host</span><div class="bar"><i id="f1" style="width:62%"></i></div><b id="f1n">58</b></div>
+ <div class="fn"><span>Search pages</span><div class="bar"><i style="width:24%"></i></div><b>22</b></div>
+ <div class="fn"><span>App Store</span><div class="bar"><i style="width:15%"></i></div><b>14</b></div>
+ <div class="fn"><span>Paid social</span><div class="bar"><i style="width:4%"></i></div><b>4</b></div></div>
+</div>
+<div class="pane" data-p="org">
+ <div class="ph"><h2>Organisations</h2><span>Community groups that host every month</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Organisation</th><th>Events</th><th>Members reached</th><th>Plan</th></tr></thead><tbody>
+ <tr><td>Greater Boston Community Circle</td><td>9</td><td>2,140</td><td><span class="pill b">Org Pro</span></td></tr>
+ <tr><td>Lexington Kids Music School</td><td>4</td><td>380</td><td><span class="pill">Free</span></td></tr>
+ <tr><td>Shrewsbury Temple Volunteers</td><td>6</td><td>910</td><td><span class="pill a">Trial</span></td></tr></tbody></table></div>
+</div>
+<div class="pane" data-p="cmp">
+ <div class="ph"><h2>Campaigns</h2><span>Seasonal pushes</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Campaign</th><th>Moment</th><th>Sent to</th><th>Hosts created</th></tr></thead><tbody>
+ <tr><td>Diwali hosts</td><td>After check-in</td><td>1,120</td><td id="cd">31</td></tr><tr><td>New Year parties</td><td>Starts 20 Dec</td><td>scheduled</td><td></td></tr></tbody></table></div>
+</div>
+</div></div>
+</section>
+<div class="hint"><span>RSVP to the Diwali Night on the phone</span><span>Open My pass and check in at the door</span><span>After check-in, tap Host my own event</span><span>Watch guests turn into hosts in the Growth loop</span></div>
+<section class="story">
+<div class="row"><div><h4>What we saw</h4><p>SafalConnect launched on web, iPhone, Android and Apple Watch with a long feature list, from QR check-in to live quiz and SafalAIBot. You are now looking for digital marketing contractors. That tells us the product is ready and growth is the job. Event apps have a growth engine built in that most never switch on: every guest is a potential host.</p></div><div><h4>What this prototype does</h4><ul><li>A guest flow with password-free RSVP and a QR pass</li><li>A host offer shown at the happiest moment, right after check-in</li><li>AI drafted event pages that pre-fill guests from the last event</li><li>A growth console that measures guest to host conversion and viral factor</li><li>Organisation accounts for community groups that host every month</li></ul></div><div><h4>Bigger ideas</h4><ul><li>Seasonal campaigns around Diwali, Eid, Christmas and graduation</li><li>Public event pages built for search, one per city and occasion</li><li>Org Pro plans for temples, schools and associations</li><li>A referral credit when a guest becomes a paying host</li></ul></div></div>
+<div class="years"><div class="yr"><b>Month 1</b><i>Growth pod</i><p>Engineers ship the host offer, attribution and the first loop dashboard.</p></div><div class="yr"><b>Months 2 to 6</b><i>Organisations</i><p>Org accounts, seasonal campaigns and search pages go live.</p></div><div class="yr"><b>Year 1</b><i>Self growing</i><p>Most new hosts come from guests, not ads.</p></div><div class="yr"><b>Years 2 and 3</b><i>Community network</i><p>SafalConnect becomes where communities in every city run their calendar.</p></div></div>
+<p class="ask">We are a product engineering team in India. We would work as SafalVir's build and growth engineering team for years, so your marketing spend goes further.</p>
+</section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(name){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===name));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));$('.view').scrollTop=0}
+function pane(name){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===name));$$('.side button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===name))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('[data-p]');if(p&&p.closest('.side'))pane(p.dataset.p)});
+function feed(sel,html){const f=$(sel);if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+html+'</span>';f.prepend(d);while(f.children.length>9)f.lastChild.remove()}
+function toast(t){const e=$('.toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function kpi(id,val){const e=document.getElementById(id);if(!e)return;e.querySelector('b').textContent=val;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function row(sel,cells,first=true){const tb=$(sel);const tr=document.createElement('tr');tr.className='new';tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('');first?tb.prepend(tr):tb.append(tr);return tr}
+const money=(n,c='$')=>c+Math.round(n).toLocaleString('en-US');
+
+let ppl=3,going=212,l1=4820,l2=3310,l3=264,l4=58;
+function banner(t){const b=$('#bn');b.innerHTML=t;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),3800)}
+$('#qr').innerHTML=Array.from({length:144},(_,i)=>'<i class="'+(((i*7)%5<2||i%13===0)?'o':'')+'"></i>').join('');
+$('#pl').onclick=()=>{ppl=Math.min(8,ppl+1);$('#ppl').textContent=ppl};$('#mi').onclick=()=>{ppl=Math.max(1,ppl-1);$('#ppl').textContent=ppl};
+$('#rsvp').onclick=()=>{going+=ppl;$('#gc').textContent=going+' going';l1+=ppl;kpi('l1',l1.toLocaleString());$('#l1 b').textContent=l1.toLocaleString();feed('#fd','Priya Patel RSVPed Diwali Night with '+ppl);toast('New RSVP, pass sent');$('#rsvp').textContent='You are going';go('pass')};
+$('#chk').onclick=()=>{l2+=ppl;l3++;$('#l2 b').textContent=l2.toLocaleString();$('#l3 b').textContent=l3;feed('#fd','Priya Patel checked in at Burlington Hall');$('#cdone').innerHTML='<div class="done" style="margin-top:12px">Checked in. Enjoy the night.</div>';$('#st').textContent='Checked in';
+ setTimeout(()=>{banner('<b>SafalConnect</b><br>Loved tonight? Host your own and invite these guests.');feed('#fd','Host offer shown to Priya Patel after check-in')},900)};
+$$('#tpl button').forEach(b=>b.onclick=()=>{$$('#tpl button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+$('#mk').onclick=()=>{const t=$('#tpl .on').textContent;l4++;$('#l4 b').textContent=l4;$('#hn').textContent='1';kpi('k1','0.72');kpi('k2','22%');$('#f1n').textContent=l4;$('#f1').style.width='64%';$('#cd').textContent='32';
+ feed('#fd','<b>New host</b> Priya Patel created '+t+', 24 suggested guests from Diwali Night');toast('Guest became a host, attributed to Diwali Night');$('#mk').outerHTML='<div class="offer" style="background:#1F3A63"><b>'+t+' is live</b>SafalAIBot drafted the page and suggested 24 friends from Diwali Night. Invites go out when you tap send.</div>'};
+setInterval(()=>{const L=['Lexington Kids Music School sent reminders to 380','Shrewsbury Temple Volunteers, 41 RSVPs today','New host from search page, Office potluck'];feed('#fd',L[Math.floor(Math.random()*3)])},8000);
+</script></body></html>

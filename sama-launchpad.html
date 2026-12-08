@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>SAMA Launchpad, a working prototype</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/800.css">
+<style>:root{--bg:#F5F6FA;--ink:#0E1A38;--acc:#3557E8;--disp:'Plus Jakarta Sans';--body:'Plus Jakarta Sans';--appbg:#FFFFFF;--appink:#0E1A38;--cbg:#FFFFFF;--cink:#0E1A38;--sbg:#EEF1F8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.55;margin-left:10px;letter-spacing:0}
+.by{font-size:12px;opacity:.6}
+.hero{padding:2vh 4vw 3vh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:var(--dispw,700);font-size:clamp(34px,4.1vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:16px;opacity:.75;max-width:46ch}
+.hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:fi .25s ease}
+.screen.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg,#fff)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.console{background:var(--cbg,#fff);color:var(--cink,#111);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg,#f4f4f2);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--disp);font-weight:700;font-size:15px;padding:4px 10px 18px}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg,#fff);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ph h2{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg,#f4f4f2);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg,#f4f4f2);border-radius:14px;padding:14px}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px 6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:nw 2.2s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07)}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg,#fff);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:nw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.toast{position:absolute;right:22px;top:18px;background:var(--ink,#111);color:var(--bg,#fff);padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.hint{padding:0 4vw 6vh;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.hint span{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:30px;padding:6px 12px;opacity:.8}
+.story{padding:7vh 4vw;background:var(--ink);color:var(--bg)}
+.story .row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:7vh}
+.story h4{font-family:var(--disp);font-size:13px;font-weight:600;opacity:.55;margin-bottom:12px;letter-spacing:.01em}
+.story p{font-size:16px;line-height:1.55;opacity:.92}
+.story ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.story li{font-size:15px;line-height:1.5;padding-left:16px;position:relative;opacity:.92}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yr{border-top:2px solid var(--acc);padding-top:14px}
+.yr b{font-family:var(--disp);font-size:28px;display:block;letter-spacing:-.02em}
+.yr i{font-style:normal;font-size:12px;opacity:.55;display:block;margin-bottom:8px}
+.yr p{font-size:14px}
+.story .ask{margin-top:7vh;font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:30ch}
+footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:space-between}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%;grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side .live,.side .lg{display:none}.hero{grid-template-columns:1fr}.story .row,.years{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ttl{font-weight:800;font-size:23px;letter-spacing:-.02em;margin:8px 0 2px}
+.sm{font-size:12.5px;opacity:.55}
+.jc{background:#EEF1F8;border-radius:16px;padding:13px 14px;margin-top:10px}
+.jc h5{font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.jc .meta{font-size:12px;opacity:.6;margin-top:3px}
+.spark{display:flex;gap:3px;align-items:flex-end;height:30px;margin-top:8px}.spark i{flex:1;background:#3557E8;opacity:.75;border-radius:2px}
+.fld{margin-top:12px}.fld label{font-size:12px;opacity:.6;display:block;margin-bottom:5px}
+.fld select,.fld textarea{width:100%;border:1px solid #dfe3ee;border-radius:12px;padding:10px;font-size:13.5px;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid #dfe3ee;border-radius:20px;padding:6px 11px;font-size:12.5px}.chips button.on{background:#0E1A38;color:#fff;border-color:#0E1A38}
+.cta{width:100%;background:#3557E8;color:#fff;border-radius:14px;padding:14px;font-weight:700;margin-top:14px}
+.mail{border:1px solid #e5e8f0;border-radius:16px;overflow:hidden;margin-top:12px}
+.mail .hd{background:#0E1A38;color:#fff;padding:14px;font-weight:700}
+.mail .bd{padding:14px;font-size:13px;line-height:1.55}
+.mail .bd span{background:#fff3c4;padding:0 3px;border-radius:3px}
+.chk{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-bottom:1px solid #eef0f5}
+.banner{position:absolute;top:8px;left:10px;right:10px;background:#0E1A38;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}.banner.on{opacity:1;transform:none}
+.big{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.cap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.who{display:flex;align-items:center;gap:8px}.av{width:26px;height:26px;border-radius:50%;background:#3557E8;color:#fff;font-size:11px;display:grid;place-items:center;font-weight:700}
+</style></head><body>
+<div class="note">Concept prepared for SAMA, Specialists At Marketing Automation by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<header class="top"><div class="brand">SAMA<small>Launchpad prototype</small></div><div class="by">Working prototype by The Beyond Horizon</div></header>
+<section class="hero"><div><div class="for">For Daher Nemri, CEO</div><h1>Your clients see the work. Your team keeps the margin.</h1></div><p>A client app and a delivery console for a Salesforce marketing automation consultancy. Clients raise requests, approve test sends and watch their journeys. Your team sizes, builds and ships with an extra engineering pod behind it. Tap the phone and the console moves.</p></section>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>LTE</span></div><div class="view">
+<div class="banner" id="bn"></div>
+<div class="screen on" data-s="home">
+ <div class="sm">Northwell Retail · Marketing Cloud</div><div class="ttl">Your journeys</div>
+ <div class="jc"><h5>Winter Sale Welcome <span class="pill g">Live</span></h5><div class="meta">41,220 entered · 38.4% open · 6.1% click</div><div class="spark"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:84%"></i><i style="height:92%"></i></div></div>
+ <div class="jc"><h5>Abandoned Basket <span class="pill r" id="abS">Paused</span></h5><div class="meta" id="abM">Data extension sync failed at 06:12 · SAMA is on it</div></div>
+ <div class="jc"><h5>Loyalty Tier Upgrade <span class="pill a">Test send waiting</span></h5><div class="meta">Needs your approval before 14:00</div><button class="btn" style="margin-top:10px" data-go="appr">Review test send</button></div>
+</div>
+<div class="screen" data-s="req">
+ <div class="ttl">New request</div><div class="sm">SAMA replies with a size and a date within the hour</div>
+ <div class="fld"><label>What do you need</label><div class="chips" id="kind"><button class="on">New journey</button><button>Change a journey</button><button>New report</button><button>Data fix</button></div></div>
+ <div class="fld"><label>Tell us in your words</label><textarea id="rq" rows="4">Add an SMS step to Abandoned Basket for customers who did not open the email within 24 hours</textarea></div>
+ <div class="fld"><label>When do you need it</label><select id="due"><option>This week</option><option>Next week</option><option>This month</option></select></div>
+ <button class="cta" id="send">Send to SAMA</button>
+ <div id="rqs"></div>
+</div>
+<div class="screen" data-s="appr">
+ <div class="ttl">Test send</div><div class="sm">Loyalty Tier Upgrade · Email 1 of 3</div>
+ <div class="mail"><div class="hd">You just reached Gold, Priya</div><div class="bd">Hi <span>Priya</span>, your purchases this year moved you to <span>Gold</span>. Your next reward unlocks at <span>1,200 points</span>. Free delivery is now on every order.</div></div>
+ <div style="margin-top:10px"><div class="chk"><span>Personalisation fields</span><b style="color:#15703f">3 of 3 filled</b></div><div class="chk"><span>Links checked</span><b style="color:#15703f">7 of 7</b></div><div class="chk"><span>Seed list inboxes</span><b style="color:#15703f">Gmail, Outlook, Apple</b></div><div class="chk"><span>Audience</span><b>18,904 members</b></div></div>
+ <button class="cta" id="ok">Approve and go live</button>
+ <button class="btn gh" style="width:100%;margin-top:8px;padding:12px" id="chg">Ask for a change</button>
+</div>
+<div class="screen" data-s="rep">
+ <div class="ttl">Results</div><div class="sm">This month, from your journeys</div>
+ <div class="jc"><div class="sm">Revenue influenced</div><div class="big" id="rv">£184,300</div></div>
+ <div class="jc"><div class="sm">Requests delivered on time</div><div class="big">96%</div></div>
+ <div class="jc"><div class="sm">Average time from request to live</div><div class="big">2.6 days</div></div>
+</div>
+</div><nav class="tabs"><button data-go="home" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Journeys</button><button data-go="req"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Request</button><button data-go="appr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Approve</button><button data-go="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Results</button></nav></div></div>
+<div class="console"><aside class="side"><div class="lg">SAMA Delivery</div><button data-p="q" class=on>Request queue<span class=ct id=ct-q>3</span></button><button data-p="mon">Journey monitor<span class=ct id=ct-mon>1</span></button><button data-p="cap">Capacity</button><button data-p="acc">Accounts</button><div class="live"><span class="dot"></span>Live, linked to the app</div></aside><div class="main"><div class="toast"></div>
+<div class="pane on" data-p="q">
+ <div class="ph"><h2>Request queue</h2><span>All clients, sized and assigned</span></div>
+ <div class="kpis"><div class="kpi" id="k1"><b>14</b><span>Open requests</span></div><div class="kpi" id="k2"><b>52 min</b><span>Median time to size</span></div><div class="kpi" id="k3"><b>96%</b><span>Delivered on time</span></div><div class="kpi" id="k4"><b>£61,400</b><span>Billable this month</span></div></div>
+ <div class="card"><table class="t"><thead><tr><th>Client</th><th>Request</th><th>Size</th><th>Owner</th><th>Status</th></tr></thead><tbody id="qt">
+ <tr><td>Harbour Bank</td><td>Consent preference centre</td><td>L, 40h</td><td><div class="who"><span class="av">BH</span>Pod</div></td><td><span class="pill b">Building</span></td></tr>
+ <tr><td>Kestrel Travel</td><td>Datorama spend dashboard</td><td>M, 16h</td><td><div class="who"><span class="av">AL</span>Amira</div></td><td><span class="pill a">Sized</span></td></tr>
+ <tr><td>Northwell Retail</td><td>Loyalty Tier Upgrade</td><td>M, 22h</td><td><div class="who"><span class="av">BH</span>Pod</div></td><td><span class="pill a" id="lty">Client approval</span></td></tr>
+ </tbody></table></div>
+</div>
+<div class="pane" data-p="mon">
+ <div class="ph"><h2>Journey monitor</h2><span>Every client org, every 5 minutes</span></div>
+ <div class="card" style="margin-bottom:14px"><table class="t"><thead><tr><th>Client</th><th>Journey</th><th>Signal</th><th>Since</th><th></th></tr></thead><tbody>
+ <tr><td>Northwell Retail</td><td>Abandoned Basket</td><td id="abC"><span class="pill r">DE sync failed, 0 entries</span></td><td>06:12</td><td><button class="btn" id="fix">Fix and resume</button></td></tr>
+ <tr><td>Harbour Bank</td><td>Mortgage Renewal</td><td><span class="pill a">Open rate down 9 pts</span></td><td>Mon</td><td><button class="btn gh">Open</button></td></tr>
+ <tr><td>Kestrel Travel</td><td>Post Trip Review</td><td><span class="pill g">Healthy</span></td><td></td><td></td></tr>
+ </tbody></table></div>
+ <div class="card"><h3>Live <em>events</em></h3><div class="feed" id="fd"><div><time>06:12</time><span>Northwell Retail, Abandoned Basket paused, data extension sync failed</span></div></div></div>
+</div>
+<div class="pane" data-p="cap">
+ <div class="ph"><h2>Capacity</h2><span>Your consultants plus the engineering pod</span></div>
+ <div class="cap"><div class="card"><h3>Engineering pod, December <em>The Beyond Horizon</em></h3><div class="big" id="ph">212 h</div><div class="sm" style="margin:4px 0 10px">of 320 h used</div><div class="bar"><i id="pb" style="width:66%"></i></div>
+ <table class="t" style="margin-top:12px"><tr><td>Custom Cloud Pages and APIs</td><td>88 h</td></tr><tr><td>Data extension and SQL fixes</td><td>61 h</td></tr><tr><td>Datorama connectors</td><td>39 h</td></tr><tr><td>QA and seed testing</td><td>24 h</td></tr></table></div>
+ <div class="card"><h3>What the pod frees up <em>consultant time</em></h3><div class="big">31%</div><div class="sm">more consultant hours on strategy and new accounts</div><div class="feed" style="margin-top:12px" id="cf"><div><time>Fri</time><span>Harbour Bank preference centre moved to the pod</span></div></div></div></div>
+</div>
+<div class="pane" data-p="acc">
+ <div class="ph"><h2>Accounts</h2><span>Health per client</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Client</th><th>Platform</th><th>Journeys</th><th>Health</th><th>Renewal</th></tr></thead><tbody>
+ <tr><td>Northwell Retail</td><td>Marketing Cloud</td><td>12</td><td><div class="bar"><i id="nh" style="width:72%"></i></div></td><td>Mar</td></tr>
+ <tr><td>Harbour Bank</td><td>Marketing Cloud, Datorama</td><td>19</td><td><div class="bar"><i style="width:81%"></i></div></td><td>Jun</td></tr>
+ <tr><td>Kestrel Travel</td><td>Pardot</td><td>7</td><td><div class="bar"><i style="width:90%"></i></div></td><td>Jan</td></tr></tbody></table></div>
+</div>
+</div></div>
+</section>
+<div class="hint"><span>Raise a request on the phone and watch it land in the queue</span><span>In the console, press Fix on the failing journey</span><span>Approve the test send on the phone</span><span>Open Capacity to see the pod hours move</span></div>
+<section class="story">
+<div class="row"><div><h4>What we saw</h4><p>A marketing automation consultancy sells senior judgement, but a large share of every month goes on build work. Cloud pages, SQL, data extension fixes, connectors and QA. That work is where margin leaks and where clients feel delays. SAMA brings over 40 years of combined experience in Marketing Cloud, Datorama and Pardot. The constraint is how many hands can turn that judgement into shipped journeys.</p></div><div><h4>What this prototype does</h4><ul><li>A client app where requests arrive in the client's own words and come back sized within the hour</li><li>Test sends approved on a phone with every check visible</li><li>A journey monitor across all client orgs that catches a failed sync before the client does</li><li>A capacity board that shows how much build work the pod carries</li></ul></div><div><h4>Bigger ideas</h4><ul><li>Productise your best journeys as packs clients can switch on</li><li>Monthly health reports written for the client's board</li><li>An AI first draft of SQL and AMPscript, reviewed by your consultants</li><li>A renewal radar that flags accounts drifting before the contract date</li></ul></div></div>
+<div class="years"><div class="yr"><b>Month 1</b><i>Pod starts</i><p>Two engineers take build tickets on Marketing Cloud, SQL and cloud pages under your consultants.</p></div><div class="yr"><b>Months 2 to 6</b><i>Client app</i><p>Requests, approvals and results move into a SAMA branded app for every account.</p></div><div class="yr"><b>Year 1</b><i>Monitor</i><p>Every client org is watched. Failures get fixed before anyone calls.</p></div><div class="yr"><b>Years 2 and 3</b><i>Products</i><p>Journey packs and reports become recurring products on top of consulting.</p></div></div>
+<p class="ask">We would be your build team behind the scenes, white label, on your clients and your standards, for years.</p>
+</section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(name){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===name));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));$('.view').scrollTop=0}
+function pane(name){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===name));$$('.side button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===name))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('[data-p]');if(p&&p.closest('.side'))pane(p.dataset.p)});
+function feed(sel,html){const f=$(sel);if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+html+'</span>';f.prepend(d);while(f.children.length>9)f.lastChild.remove()}
+function toast(t){const e=$('.toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function kpi(id,val){const e=document.getElementById(id);if(!e)return;e.querySelector('b').textContent=val;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function row(sel,cells,first=true){const tb=$(sel);const tr=document.createElement('tr');tr.className='new';tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('');first?tb.prepend(tr):tb.append(tr);return tr}
+const money=(n,c='$')=>c+Math.round(n).toLocaleString('en-US');
+
+let pod=212,open=14;
+$$('#kind button').forEach(b=>b.onclick=()=>{$$('#kind button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+function banner(t){const b=$('#bn');b.innerHTML=t;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),3800)}
+$('#send').onclick=()=>{const t=$('#rq').value.trim()||'New request',k=$('#kind .on').textContent;open++;
+ row('#qt',['Northwell Retail',t.slice(0,44)+(t.length>44?'...':''),'<span class="pill">Sizing</span>','<div class="who"><span class="av">BH</span>Pod</div>','<span class="pill b">New</span>']);
+ kpi('k1',open);$('#ct-q').textContent=+$('#ct-q').textContent+1;toast('New request from Northwell Retail, '+k);
+ $('#rqs').innerHTML='<div class="jc"><h5>'+k+' <span class="pill b">Received</span></h5><div class="meta">SAMA will size it within the hour</div></div>';
+ setTimeout(()=>{const tr=$('#qt tr');tr.children[2].innerHTML='M, 12h';tr.children[4].innerHTML='<span class="pill a">Sized</span>';$('#rqs .pill').className='pill a';$('#rqs .pill').textContent='12 hours, Thursday';banner('<b>SAMA</b><br>Your SMS step is sized at 12 hours. Ready Thursday.')},1600)};
+$('#fix').onclick=()=>{$('#abC').innerHTML='<span class="pill g">Resumed, 1,184 entries replayed</span>';$('#fix').textContent='Done';$('#fix').classList.add('gh');
+ $('#abS').className='pill g';$('#abS').textContent='Live';$('#abM').textContent='Back live at '+now()+' · 1,184 missed customers replayed';
+ feed('#fd','Pod fixed the sync key, replayed 1,184 entries');$('#ct-mon').textContent='0';pod+=2;cap();$('#nh').style.width='80%';banner('<b>SAMA</b><br>Abandoned Basket is live again. Nobody was lost.');toast('Abandoned Basket resumed for Northwell Retail')};
+$('#ok').onclick=()=>{$('#lty').className='pill g';$('#lty').textContent='Live';$('#ok').textContent='Approved';feed('#fd','Northwell Retail approved Loyalty Tier Upgrade, live to 18,904');kpi('k4','£63,600');toast('Client approved. Loyalty Tier Upgrade is live.');go('rep');$('#rv').textContent='£186,900'};
+$('#chg').onclick=()=>{go('req');$('#rq').value='In the Loyalty email, change the headline to mention free delivery first'};
+function cap(){$('#ph').textContent=pod+' h';$('#pb').style.width=(pod/320*100)+'%';feed('#cf','Pod hours now '+pod+' of 320')}
+setInterval(()=>{const L=['Harbour Bank, Mortgage Renewal sent 2,310','Kestrel Travel, Post Trip Review 41% open','Northwell Retail, Winter Sale Welcome 1,020 new entries'];feed('#fd',L[Math.floor(Math.random()*3)])},8000);
+</script></body></html>

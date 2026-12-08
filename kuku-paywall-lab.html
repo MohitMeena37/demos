@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Paywall Lab, a working prototype for Kuku TV growth</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/800.css">
+<style>:root{--bg:#0F0B14;--ink:#F4EEF8;--acc:#FF3D6E;--disp:'Plus Jakarta Sans';--body:'Plus Jakarta Sans';--appbg:#0F0B14;--appink:#F4EEF8;--cbg:#FFFFFF;--cink:#16101C;--sbg:#F4F0F7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.55;margin-left:10px;letter-spacing:0}
+.by{font-size:12px;opacity:.6}
+.hero{padding:2vh 4vw 3vh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:var(--dispw,700);font-size:clamp(34px,4.1vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:16px;opacity:.75;max-width:46ch}
+.hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1.5px rgba(128,128,128,.35);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:fi .25s ease}
+.screen.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg,#fff)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.console{background:var(--cbg,#fff);color:var(--cink,#111);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg,#f4f4f2);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--disp);font-weight:700;font-size:15px;padding:4px 10px 18px}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg,#fff);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ph h2{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg,#f4f4f2);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg,#f4f4f2);border-radius:14px;padding:14px}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px 6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:nw 2.2s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07)}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg,#fff);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:nw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.toast{position:absolute;right:22px;top:18px;background:var(--ink,#111);color:var(--bg,#fff);padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.hint{padding:0 4vw 6vh;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.hint span{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:30px;padding:6px 12px;opacity:.8}
+.story{padding:7vh 4vw;background:var(--ink);color:var(--bg)}
+.story .row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:7vh}
+.story h4{font-family:var(--disp);font-size:13px;font-weight:600;opacity:.55;margin-bottom:12px;letter-spacing:.01em}
+.story p{font-size:16px;line-height:1.55;opacity:.92}
+.story ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.story li{font-size:15px;line-height:1.5;padding-left:16px;position:relative;opacity:.92}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yr{border-top:2px solid var(--acc);padding-top:14px}
+.yr b{font-family:var(--disp);font-size:28px;display:block;letter-spacing:-.02em}
+.yr i{font-style:normal;font-size:12px;opacity:.55;display:block;margin-bottom:8px}
+.yr p{font-size:14px}
+.story .ask{margin-top:7vh;font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:30ch}
+footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:space-between}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%;grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side .live,.side .lg{display:none}.hero{grid-template-columns:1fr}.story .row,.years{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.vid{height:470px;border-radius:20px;background:linear-gradient(180deg,rgba(15,11,20,0) 50%,#0F0B14),radial-gradient(circle at 40% 35%,#7a2a48,#2a1530 60%);position:relative;margin-top:4px;overflow:hidden}
+.vid .t{position:absolute;left:14px;bottom:16px;right:14px}.vid .t b{font-size:20px;display:block}.vid .t span{font-size:12px;opacity:.7}
+.prog{height:4px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:10px}.prog i{display:block;height:100%;width:30%;background:#FF3D6E;border-radius:3px;transition:width 1.2s}
+.play{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:22px}
+.wall{position:absolute;inset:auto 0 0 0;background:#1b1322;border-radius:22px 22px 0 0;padding:18px;transform:translateY(105%);transition:.35s}.wall.on{transform:none}
+.of{display:flex;justify-content:space-between;align-items:center;border:1.5px solid #3a2c45;border-radius:14px;padding:12px;margin-top:8px;font-size:13px}.of.on{border-color:#FF3D6E;background:#2a1830}
+.cta{width:100%;background:#FF3D6E;color:#fff;border-radius:14px;padding:13px;font-weight:700;margin-top:12px}
+.banner{position:absolute;top:8px;left:10px;right:10px;background:#FF3D6E;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}.banner.on{opacity:1;transform:none}
+.tabs{background:#0F0B14!important;border-color:#2a2030!important}
+.vr{display:grid;grid-template-columns:90px 1fr 70px 70px;gap:10px;align-items:center;font-size:13px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+</style></head><body>
+<div class="note">Concept prepared for Kuku TV by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<header class="top"><div class="brand">Paywall Lab<small>prototype for Kuku TV growth</small></div><div class="by">Working prototype by The Beyond Horizon</div></header>
+<section class="hero"><div><div class="for">For Keshav Maheshwari, Growth at Kuku TV</div><h1>Run ten paywall tests a week without waiting for an app release.</h1></div><p>A viewer hits the paywall at the cliffhanger of episode 8. Which episode, which price and which offer they see is decided by a server-driven experiment that growth can change in minutes. Watch on the phone and see the test results move.</p></section>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>Jio</span></div><div class="view">
+<div class="banner" id="bn"></div>
+<div class="screen on" data-s="play">
+ <div class="vid"><div class="play" id="pl">▶</div><div class="t"><b>Badla, Episode 8</b><span>The will is read. Her name is not on it.</span><div class="prog"><i id="pg"></i></div></div>
+ <div class="wall" id="wall"><b style="font-size:16px">Find out whose name is on the will</b><div style="font-size:12.5px;opacity:.7;margin-top:4px">Episodes 9 to 60 unlocked</div>
+  <div class="of on" data-p="7"><span>7 day trial, then ₹399 a quarter</span><b>₹7</b></div><div class="of" data-p="899"><span>Full year</span><b>₹899</b></div>
+  <button class="cta" id="sub">Unlock with UPI</button></div></div>
+</div>
+<div class="screen" data-s="pay"><div style="padding:30px 4px;font-size:14px" id="pm">Subscriptions show here.</div></div>
+</div><nav class="tabs"><button data-go="play" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Watch</button><button data-go="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Unlock</button></nav></div></div>
+<div class="console"><aside class="side"><div class="lg">Growth Lab</div><button data-p="ex" class=on>Experiments</button><button data-p="cv">Results</button><button data-p="sv">Churn save</button><div class="live"><span class="dot"></span>Live, linked to the app</div></aside><div class="main"><div class="toast"></div>
+<div class="pane on" data-p="ex">
+ <div class="ph"><h2>Live experiments</h2><span>Server driven, no app release needed</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Test</th><th>Variants</th><th>Traffic</th><th>Status</th></tr></thead><tbody>
+ <tr><td>Paywall episode</td><td>A: ep 6 · B: ep 8 cliffhanger</td><td>50 / 50</td><td><span class="pill g">Running</span></td></tr>
+ <tr><td>Trial price</td><td>₹1 · ₹7</td><td>50 / 50</td><td><span class="pill g">Running</span></td></tr>
+ <tr><td>Offer order</td><td>Trial first · Year first</td><td>off</td><td><button class="btn" id="go2">Start</button></td></tr></tbody></table></div>
+</div>
+<div class="pane" data-p="cv">
+ <div class="ph"><h2>Paywall episode test</h2><span>Sample data, last 72 hours</span></div>
+ <div class="card"><div class="vr"><b>Variant</b><span class="sm">Paywall to paid</span><b>Viewers</b><b>Paid</b></div>
+ <div class="vr"><span>A, ep 6</span><div class="bar"><i style="width:38%"></i></div><span>41,220</span><span>3.8%</span></div>
+ <div class="vr"><span>B, ep 8</span><div class="bar"><i id="bb" style="width:51%"></i></div><span id="bv">40,980</span><span id="bp">5.1%</span></div>
+ <div class="sm" style="margin-top:10px" id="sig">B ahead by 1.3 pts, 94% confidence</div></div>
+ <div class="card" style="margin-top:14px"><h3>Live</h3><div class="feed" id="fd"></div></div>
+</div>
+<div class="pane" data-p="sv">
+ <div class="ph"><h2>Churn save</h2><span>Offers shown when a trial is about to end</span></div>
+ <div class="card"><table class="t"><tr><td>Day 6 reminder with next cliffhanger</td><td><span class="pill g">+9% retained</span></td></tr><tr><td>Switch to quarterly at ₹399</td><td><span class="pill g">+6%</span></td></tr></table></div>
+</div>
+</div></div>
+</section>
+<div class="hint"><span>Play episode 8 on the phone until the cliffhanger</span><span>Pick an offer and subscribe</span><span>Watch variant B conversion move in Results</span><span>Open Experiments and change the paywall episode live</span></div>
+<section class="story">
+<div class="row"><div><h4>What we saw</h4><p>Kuku TV has passed 88 million downloads by one estimate, earns from subscriptions alone, and the parent is preparing for an IPO. At that scale the paywall is the business. Where it appears, what it costs and what it promises decides revenue. If every change needs an app release, growth can only run a handful of tests a month.</p></div><div><h4>What this prototype does</h4><ul><li>A server driven paywall where episode, price and offer come from the experiment</li><li>Live results per variant with confidence</li><li>New tests started from the console without an app release</li><li>Churn save offers before trials end</li></ul></div><div><h4>Bigger ideas</h4><ul><li>Per show paywall placement learned from drop-off curves</li><li>Regional pricing by language and state</li><li>Cliffhanger notifications timed to each viewer</li><li>Creator dashboards for show writers</li></ul></div></div>
+<div class="years"><div class="yr"><b>Month 1</b><i>Growth pod</i><p>Engineers dedicated to the growth roadmap, inside your stack.</p></div><div class="yr"><b>Months 2 to 6</b><i>Lab</i><p>Server driven paywall and experiment tooling live.</p></div><div class="yr"><b>Year 1</b><i>Velocity</i><p>Ten tests a week becomes normal.</p></div><div class="yr"><b>Years 2 and 3</b><i>Scale</i><p>The same lab powers Kuku FM, Guru and new markets.</p></div></div>
+<p class="ask">We would be a growth engineering pod for Kuku, for years, so growth ideas ship the week they are thought of.</p>
+</section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(name){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===name));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));$('.view').scrollTop=0}
+function pane(name){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===name));$$('.side button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===name))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('[data-p]');if(p&&p.closest('.side'))pane(p.dataset.p)});
+function feed(sel,html){const f=$(sel);if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+html+'</span>';f.prepend(d);while(f.children.length>9)f.lastChild.remove()}
+function toast(t){const e=$('.toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function kpi(id,val){const e=document.getElementById(id);if(!e)return;e.querySelector('b').textContent=val;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function row(sel,cells,first=true){const tb=$(sel);const tr=document.createElement('tr');tr.className='new';tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('');first?tb.prepend(tr):tb.append(tr);return tr}
+const money=(n,c='$')=>c+Math.round(n).toLocaleString('en-US');
+
+let pr=7;
+function banner(t){const b=$('#bn');b.innerHTML=t;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),3800)}
+$('#pl').onclick=()=>{$('#pl').style.display='none';$('#pg').style.width='96%';setTimeout(()=>{$('#wall').classList.add('on');feed('#fd','Viewer reached paywall at ep 8, variant B')},1300)};
+$$('.of').forEach(o=>o.onclick=()=>{$$('.of').forEach(x=>x.classList.remove('on'));o.classList.add('on');pr=+o.dataset.p});
+$('#sub').onclick=()=>{$('#wall').classList.remove('on');$('#bv').textContent='40,981';$('#bp').textContent='5.11%';$('#sig').textContent='B ahead by 1.31 pts, 95% confidence. Ready to ship.';feed('#fd','Paid ₹'+pr+' via UPI, variant B, episode 8');toast('New subscriber from variant B');pane('cv');banner('<b>Unlocked</b><br>Episode 9 is playing.');$('#pm').textContent='Active: '+(pr===7?'7 day trial':'Full year')};
+$('#go2').onclick=()=>{$('#go2').outerHTML='<span class="pill g">Running</span>';toast('Offer order test live for 10% of traffic, no release needed')};
+</script></body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Krishna Mill ERP, a working prototype</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/800.css">
+<style>:root{--bg:#FBF7EE;--ink:#2A1E12;--acc:#B5651D;--disp:'Manrope';--body:'Manrope';--appbg:#FFFFFF;--appink:#2A1E12;--cbg:#FFFFFF;--cink:#2A1E12;--sbg:#F5EEE0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.55;margin-left:10px;letter-spacing:0}
+.by{font-size:12px;opacity:.6}
+.hero{padding:2vh 4vw 3vh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:var(--dispw,700);font-size:clamp(34px,4.1vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:16px;opacity:.75;max-width:46ch}
+.hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:fi .25s ease}
+.screen.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg,#fff)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.console{background:var(--cbg,#fff);color:var(--cink,#111);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg,#f4f4f2);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--disp);font-weight:700;font-size:15px;padding:4px 10px 18px}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg,#fff);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ph h2{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg,#f4f4f2);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg,#f4f4f2);border-radius:14px;padding:14px}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px 6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:nw 2.2s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07)}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg,#fff);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:nw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.toast{position:absolute;right:22px;top:18px;background:var(--ink,#111);color:var(--bg,#fff);padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.hint{padding:0 4vw 6vh;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.hint span{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:30px;padding:6px 12px;opacity:.8}
+.story{padding:7vh 4vw;background:var(--ink);color:var(--bg)}
+.story .row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:7vh}
+.story h4{font-family:var(--disp);font-size:13px;font-weight:600;opacity:.55;margin-bottom:12px;letter-spacing:.01em}
+.story p{font-size:16px;line-height:1.55;opacity:.92}
+.story ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.story li{font-size:15px;line-height:1.5;padding-left:16px;position:relative;opacity:.92}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yr{border-top:2px solid var(--acc);padding-top:14px}
+.yr b{font-family:var(--disp);font-size:28px;display:block;letter-spacing:-.02em}
+.yr i{font-style:normal;font-size:12px;opacity:.55;display:block;margin-bottom:8px}
+.yr p{font-size:14px}
+.story .ask{margin-top:7vh;font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:30ch}
+footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:space-between}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%;grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side .live,.side .lg{display:none}.hero{grid-template-columns:1fr}.story .row,.years{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ttl{font-weight:800;font-size:22px;margin:8px 0 2px}.sm{font-size:12.5px;opacity:.6}
+.hc{background:#2A1E12;color:#fff;border-radius:22px;padding:16px;margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hc b{display:block;font-size:24px;letter-spacing:-.02em}.hc span{font-size:11.5px;opacity:.7}
+.ln{background:#F5EEE0;border-radius:14px;padding:12px 14px;margin-top:10px}
+.ln h5{font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.ln p{font-size:12.5px;opacity:.7;margin-top:3px}
+.qc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.qc div{background:#fff;border-radius:10px;padding:8px;text-align:center;font-size:11px}.qc b{display:block;font-size:16px}
+.cta{width:100%;background:#B5651D;color:#fff;border-radius:14px;padding:13px;font-weight:700;margin-top:12px}
+.two{display:flex;gap:8px;margin-top:10px}.two button{flex:1;padding:11px;border-radius:12px;font-weight:700;font-size:13px}
+.ok{background:#1f7a4a;color:#fff}.no{background:#fde4e4;color:#a12424}
+.banner{position:absolute;top:8px;left:10px;right:10px;background:#2A1E12;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}.banner.on{opacity:1;transform:none}
+.mill{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.mill div{background:#F5EEE0;border-radius:12px;padding:10px;font-size:12px}.mill b{display:block;font-size:18px}
+.big{font-size:32px;font-weight:800;letter-spacing:-.02em}
+</style></head><body>
+<div class="note">Concept prepared for Krishna Flour Mill and Krishvana Global Grains by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<header class="top"><div class="brand">Krishna Flour Mill<small>Mill ERP prototype</small></div><div class="by">Working prototype by The Beyond Horizon</div></header>
+<section class="hero"><div><div class="for">For Sandeep Katariya</div><h1>From the wheat truck to the dealer's shop, on one screen.</h1></div><p>A working mill ERP for a Jaipur flour mill that also exports grain. The owner sees intake, milling yield, stock, dealer orders and dues on his phone. The mill office runs everything from the console. Tap the phone and the mill reacts.</p></section>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>Jio 5G</span></div><div class="view">
+<div class="banner" id="bn"></div>
+<div class="screen on" data-s="home">
+ <div class="sm">Today at the mill</div><div class="ttl">Namaste, Sandeep ji</div>
+ <div class="hc"><div><b id="hy">74.2%</b><span>Milling yield today</span></div><div><b id="hd">38.6 t</b><span>Dispatched today</span></div><div><b>212 t</b><span>Wheat in godown</span></div><div><b id="hdue">₹18.4 L</b><span>Dealer dues</span></div></div>
+ <div class="ln"><h5>Truck RJ14 GB 4471 at the gate <span class="pill a">QC waiting</span></h5><p>Lokwan wheat, 21.4 t, from Kota mandi</p><button class="btn" style="margin-top:8px" data-go="in">Check now</button></div>
+ <div class="ln"><h5>3 new dealer orders <span class="pill b">WhatsApp</span></h5><p>Sharma Traders, Agarwal Kirana, Shree Balaji Bakery</p></div>
+</div>
+<div class="screen" data-s="in">
+ <div class="ttl">Wheat intake</div><div class="sm">RJ14 GB 4471 · Kota mandi · Lokwan</div>
+ <div class="ln"><h5>Lab check <span class="sm">sample 2 of 2</span></h5>
+ <div class="qc"><div><b id="mo">12.8%</b>Moisture</div><div><b>0.6%</b>Foreign matter</div><div><b>79.2</b>Hectolitre wt</div></div>
+ <p style="margin-top:8px">Limit 12.5% moisture. Deduct 0.3% weight as per contract with the broker.</p></div>
+ <div class="ln"><h5>Weighbridge</h5><p>Gross 33.1 t · Tare 11.7 t · <b>Net 21.4 t</b> · Payable after deduction 21.34 t</p></div>
+ <div class="two"><button class="ok" id="acc">Accept with deduction</button><button class="no" id="rej">Reject truck</button></div>
+</div>
+<div class="screen" data-s="ord">
+ <div class="ttl">Dealer orders</div><div class="sm">Came in on WhatsApp, read by the system</div>
+ <div class="ln"><h5>Sharma Traders, Tonk Road <span class="pill a" id="o1s">New</span></h5><p>"bhai 40 bag chakki atta 50kg aur 10 bag suji kal tak bhej do"</p><p><b>40 x Atta 50 kg, 10 x Suji 50 kg · ₹1,12,600</b> · Credit used 62%</p><button class="cta" id="o1">Accept and load tomorrow</button></div>
+ <div class="ln"><h5>Shree Balaji Bakery <span class="pill a">New</span></h5><p>25 x Maida 50 kg · ₹69,500 · Credit used 91%</p><p style="color:#a12424">Over 90% of credit. Ask for payment first.</p></div>
+</div>
+<div class="screen" data-s="due">
+ <div class="ttl">Dues</div><div class="sm">Who owes what, oldest first</div>
+ <div class="ln"><h5>Agarwal Kirana, Sanganer <span class="pill r">47 days</span></h5><p>₹2,84,000 · last paid 22 Oct</p><button class="btn" id="rem" style="margin-top:8px">Send WhatsApp reminder</button></div>
+ <div class="ln"><h5>Mahaveer Stores, Ajmer <span class="pill a">31 days</span></h5><p>₹1,46,500</p></div>
+ <div class="ln"><h5>Shree Balaji Bakery <span class="pill a">22 days</span></h5><p>₹2,10,000</p></div>
+</div>
+</div><nav class="tabs"><button data-go="home" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</button><button data-go="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Intake</button><button data-go="ord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Orders</button><button data-go="due"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dues</button></nav></div></div>
+<div class="console"><aside class="side"><div class="lg">Mill Office</div><button data-p="fl" class=on>Mill floor</button><button data-p="st">Stock</button><button data-p="od">Dealer orders<span class=ct id=ct-od>3</span></button><button data-p="ex">Export</button><button data-p="cl">Collections</button><div class="live"><span class="dot"></span>Live, linked to the app</div></aside><div class="main"><div class="toast"></div>
+<div class="pane on" data-p="fl">
+ <div class="ph"><h2>Mill floor today</h2><span>Sample data</span></div>
+ <div class="mill"><div><b id="w1">212 t</b>Wheat in godown</div><div><b>96 t</b>Milled today</div><div><b id="y1">74.2%</b>Atta and maida yield</div><div><b>21.1%</b>Chokar and bran</div><div><b>4.7%</b>Loss</div></div>
+ <div class="grid2"><div class="card"><h3>Gate and lab <em>today</em></h3><table class="t"><thead><tr><th>Truck</th><th>Source</th><th>Net</th><th>Moisture</th><th>Status</th></tr></thead><tbody id="gt">
+ <tr><td>RJ14 GB 4471</td><td>Kota mandi</td><td>21.4 t</td><td>12.8%</td><td id="g1"><span class="pill a">QC waiting</span></td></tr>
+ <tr><td>RJ11 CA 0918</td><td>Bundi FPO</td><td>18.2 t</td><td>11.9%</td><td><span class="pill g">Unloaded</span></td></tr></tbody></table></div>
+ <div class="card"><h3>Live <em>mill and office</em></h3><div class="feed" id="fd"><div><time>08:12</time><span>Roller line 2 started, batch B-1207</span></div></div></div></div>
+</div>
+<div class="pane" data-p="st">
+ <div class="ph"><h2>Finished stock</h2><span>Bags of 50 kg unless noted</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Product</th><th>In stock</th><th>Booked</th><th>Free</th><th style="width:30%">Level</th></tr></thead><tbody>
+ <tr><td>Chakki Atta 50 kg</td><td>1,240</td><td id="ab">310</td><td id="af">930</td><td><div class="bar"><i id="abar" style="width:75%"></i></div></td></tr>
+ <tr><td>Suji 50 kg</td><td>220</td><td id="sb">40</td><td id="sf">180</td><td><div class="bar"><i id="sbar" style="width:60%"></i></div></td></tr>
+ <tr><td>Maida 50 kg</td><td>410</td><td>120</td><td>290</td><td><div class="bar"><i style="width:68%"></i></div></td></tr>
+ <tr><td>Atta 10 kg retail</td><td>3,800</td><td>900</td><td>2,900</td><td><div class="bar"><i style="width:80%"></i></div></td></tr>
+ <tr><td>Chokar 40 kg</td><td>650</td><td>0</td><td>650</td><td><div class="bar"><i style="width:90%"></i></div></td></tr></tbody></table></div>
+</div>
+<div class="pane" data-p="od">
+ <div class="ph"><h2>Dealer orders</h2><span>WhatsApp, phone and sales team in one list</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Dealer</th><th>Items</th><th>Value</th><th>Credit</th><th>Status</th></tr></thead><tbody id="ot">
+ <tr><td>Sharma Traders</td><td>40 Atta, 10 Suji</td><td>₹1,12,600</td><td>62%</td><td id="os"><span class="pill a">New</span></td></tr>
+ <tr><td>Shree Balaji Bakery</td><td>25 Maida</td><td>₹69,500</td><td><span class="pill r">91%</span></td><td><span class="pill r">Hold, collect first</span></td></tr>
+ <tr><td>Agarwal Kirana</td><td>60 Atta 10 kg</td><td>₹21,600</td><td>74%</td><td><span class="pill a">New</span></td></tr></tbody></table></div>
+</div>
+<div class="pane" data-p="ex">
+ <div class="ph"><h2>Export, Krishvana Global Grains</h2><span>Containers and documents</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Container</th><th>Buyer</th><th>Product</th><th>Docs</th><th>Port</th></tr></thead><tbody>
+ <tr><td>KGG-1209</td><td>Dubai importer</td><td>Chakki Atta 1 kg retail</td><td><span class="pill g">Phyto, COO, FSSAI done</span></td><td>Mundra, 14 Dec</td></tr>
+ <tr><td>KGG-1210</td><td>Nepal distributor</td><td>Wheat 25 kg</td><td><span class="pill a">Lab report pending</span></td><td>Raxaul, 19 Dec</td></tr></tbody></table></div>
+</div>
+<div class="pane" data-p="cl">
+ <div class="ph"><h2>Collections</h2><span>Dues ageing</span></div>
+ <div class="grid2"><div class="card"><div class="sm">Total dealer dues</div><div class="big" id="td">₹18.4 L</div><div class="sm" style="margin-top:6px">₹4.1 L older than 45 days</div></div>
+ <div class="card"><h3>Reminders <em>sent today</em></h3><div class="feed" id="rf"></div></div></div>
+</div>
+</div></div>
+</section>
+<div class="hint"><span>On the phone, check a wheat truck in Intake</span><span>Accept a dealer order in Orders and watch stock drop</span><span>Send a payment reminder from Dues</span><span>Open Export for the container plan</span></div>
+<section class="story">
+<div class="row"><div><h4>What we saw</h4><p>A flour mill lives on three numbers that are usually known only at night: how much wheat came in and at what moisture, what the yield was, and who still owes money. Orders arrive on WhatsApp, deductions sit in a register, dues sit in Tally, and export papers sit in email. Running a mill and an export company together doubles that load.</p></div><div><h4>What this prototype does</h4><ul><li>Gate and lab check with moisture deduction worked out on the spot</li><li>Live yield and stock of atta, maida, suji and chokar</li><li>WhatsApp dealer orders read into a single list with credit limits</li><li>Collections with ageing and one tap UPI reminders</li><li>Export containers and documents for Krishvana in the same system</li></ul></div><div><h4>Bigger ideas</h4><ul><li>Wheat buying plan from mandi prices and your own yield history</li><li>A dealer app where shops order and pay themselves</li><li>Batch traceability from farmer lot to bag for export buyers</li><li>Energy per tonne on each roller line to cut the power bill</li></ul></div></div>
+<div class="years"><div class="yr"><b>Month 1</b><i>Gate and dues</i><p>Intake, lab and collections go live first, because that is where money leaks.</p></div><div class="yr"><b>Months 2 to 6</b><i>Full mill</i><p>Production, stock, dispatch and dealer orders on one system.</p></div><div class="yr"><b>Year 1</b><i>Dealer app</i><p>Shops order and pay on their own. Export runs from the same data.</p></div><div class="yr"><b>Years 2 and 3</b><i>Group system</i><p>Mill, export and logistics in one ERP that your team owns.</p></div></div>
+<p class="ask">We are a software studio from Ajmer and Jaipur that already runs a factory ERP in production. We would stay with Krishna for years, not one project.</p>
+</section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(name){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===name));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));$('.view').scrollTop=0}
+function pane(name){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===name));$$('.side button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===name))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('[data-p]');if(p&&p.closest('.side'))pane(p.dataset.p)});
+function feed(sel,html){const f=$(sel);if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+html+'</span>';f.prepend(d);while(f.children.length>9)f.lastChild.remove()}
+function toast(t){const e=$('.toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function kpi(id,val){const e=document.getElementById(id);if(!e)return;e.querySelector('b').textContent=val;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function row(sel,cells,first=true){const tb=$(sel);const tr=document.createElement('tr');tr.className='new';tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('');first?tb.prepend(tr):tb.append(tr);return tr}
+const money=(n,c='$')=>c+Math.round(n).toLocaleString('en-US');
+
+function banner(t){const b=$('#bn');b.innerHTML=t;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),3800)}
+$('#acc').onclick=()=>{$('#g1').innerHTML='<span class="pill g">Accepted, 0.3% cut</span>';$('#w1').textContent='233 t';feed('#fd','RJ14 GB 4471 accepted, 21.34 t payable, moisture deduction applied');toast('Truck accepted. Broker payable updated.');banner('<b>Mill Office</b><br>Truck accepted. 21.34 t added to godown 2.');go('home')};
+$('#rej').onclick=()=>{$('#g1').innerHTML='<span class="pill r">Rejected</span>';feed('#fd','RJ14 GB 4471 rejected at the gate, broker informed');toast('Truck rejected. Broker informed on WhatsApp.');go('home')};
+$('#o1').onclick=()=>{$('#o1s').className='pill g';$('#o1s').textContent='Accepted';$('#o1').textContent='Loading tomorrow 8 am';
+ $('#os').innerHTML='<span class="pill g">Accepted</span>';$('#ab').textContent='350';$('#af').textContent='890';$('#abar').style.width='72%';$('#sb').textContent='50';$('#sf').textContent='170';$('#sbar').style.width='55%';
+ $('#ct-od').textContent='2';feed('#fd','Sharma Traders order accepted, 40 Atta and 10 Suji booked for 8 am');toast('Order accepted. Stock booked and loading slip printed.');banner('<b>Sharma Traders</b><br>Received on WhatsApp: Order confirmed, loading tomorrow 8 am.')};
+$('#rem').onclick=()=>{$('#rem').textContent='Reminder sent';feed('#rf','Agarwal Kirana reminded about ₹2,84,000, UPI link sent');feed('#fd','Payment reminder sent to Agarwal Kirana');toast('WhatsApp reminder with UPI link sent');
+ setTimeout(()=>{$('#td').textContent='₹17.4 L';$('#hdue').textContent='₹17.4 L';feed('#rf','Agarwal Kirana paid ₹1,00,000 by UPI');feed('#fd','₹1,00,000 received from Agarwal Kirana');banner('<b>Payment received</b><br>₹1,00,000 from Agarwal Kirana by UPI.')},1800)};
+setInterval(()=>{const L=['Roller line 1, batch B-1208 started','Packing line, 120 bags of Atta 10 kg done','Truck RJ02 GA 7731 left with 300 bags'];feed('#fd',L[Math.floor(Math.random()*3)])},8000);
+</script></body></html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Deako Upgrade Engine, a working prototype</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight/700.css">
+<style>:root{--bg:#FAFAFA;--ink:#1D1D1D;--acc:#2E8FA0;--disp:'Inter Tight';--body:'Inter Tight';--appbg:#FFFFFF;--appink:#1D1D1D;--cbg:#FFFFFF;--cink:#1D1D1D;--sbg:#F2F1EF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.55;margin-left:10px;letter-spacing:0}
+.by{font-size:12px;opacity:.6}
+.hero{padding:2vh 4vw 3vh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:var(--dispw,700);font-size:clamp(34px,4.1vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:16px;opacity:.75;max-width:46ch}
+.hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:fi .25s ease}
+.screen.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg,#fff)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.console{background:var(--cbg,#fff);color:var(--cink,#111);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg,#f4f4f2);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--disp);font-weight:700;font-size:15px;padding:4px 10px 18px}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg,#fff);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ph h2{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg,#f4f4f2);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg,#f4f4f2);border-radius:14px;padding:14px}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px 6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:nw 2.2s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07)}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg,#fff);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:nw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.toast{position:absolute;right:22px;top:18px;background:var(--ink,#111);color:var(--bg,#fff);padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.hint{padding:0 4vw 6vh;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.hint span{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:30px;padding:6px 12px;opacity:.8}
+.story{padding:7vh 4vw;background:var(--ink);color:var(--bg)}
+.story .row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:7vh}
+.story h4{font-family:var(--disp);font-size:13px;font-weight:600;opacity:.55;margin-bottom:12px;letter-spacing:.01em}
+.story p{font-size:16px;line-height:1.55;opacity:.92}
+.story ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.story li{font-size:15px;line-height:1.5;padding-left:16px;position:relative;opacity:.92}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yr{border-top:2px solid var(--acc);padding-top:14px}
+.yr b{font-family:var(--disp);font-size:28px;display:block;letter-spacing:-.02em}
+.yr i{font-style:normal;font-size:12px;opacity:.55;display:block;margin-bottom:8px}
+.yr p{font-size:14px}
+.story .ask{margin-top:7vh;font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:30ch}
+footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:space-between}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%;grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side .live,.side .lg{display:none}.hero{grid-template-columns:1fr}.story .row,.years{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ttl{font-weight:700;font-size:24px;letter-spacing:-.02em;margin:8px 0 4px}
+.sm{font-size:12.5px;opacity:.55}
+.hcard{background:#1D1D1D;color:#fff;border-radius:22px;padding:18px;margin:14px 0;position:relative;overflow:hidden}
+.hcard b{font-size:40px;letter-spacing:-.03em;display:block;line-height:1}
+.hcard .glow{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(#45B0C2,transparent 70%);opacity:.55}
+.plate{display:inline-block;width:30px;height:46px;border-radius:7px;border:1.5px solid #cfcac4;margin-right:5px;vertical-align:middle;position:relative;background:#fff}
+.plate.s{background:#1D1D1D;border-color:#1D1D1D}.plate.s:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:4px;border-radius:50%;background:#45B0C2;transform:translateX(-50%)}
+.plate.d{background:#1D1D1D;border-color:#1D1D1D}.plate.d:after{content:"";position:absolute;left:50%;bottom:7px;width:12px;height:2px;border-radius:2px;background:#45B0C2;transform:translateX(-50%)}
+.rm{background:#F2F1EF;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.rm h5{font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between}
+.rm .slots{display:flex;gap:6px;flex-wrap:wrap}
+.slot{border:1.5px solid transparent;border-radius:10px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;opacity:.85}
+.slot.sel{border-color:#2E8FA0;background:#fff}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:18px;box-shadow:0 -10px 40px rgba(0,0,0,.18);transform:translateY(105%);transition:.3s;z-index:4}
+.sheet.on{transform:none}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:#F2F1EF;margin-top:8px}
+.opt.on{outline:2px solid #2E8FA0;background:#fff}
+.ci{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+.cta{width:100%;background:#1D1D1D;color:#fff;border-radius:14px;padding:14px;font-weight:600;margin-top:14px}
+.msgs{display:flex;flex-direction:column;gap:8px;min-height:420px}
+.m{max-width:80%;padding:9px 12px;border-radius:16px;font-size:13.5px}
+.m.u{align-self:flex-end;background:#1D1D1D;color:#fff;border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:#F2F1EF;border-bottom-left-radius:4px}
+.cin{display:flex;gap:8px;margin-top:10px}.cin input{flex:1;border:1px solid #ddd;border-radius:20px;padding:9px 14px;font-size:13px}
+.cin button{background:#2E8FA0;color:#fff;border-radius:20px;padding:0 14px;font-size:13px}
+.banner{position:absolute;top:8px;left:10px;right:10px;background:#1D1D1D;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}
+.banner.on{transform:none;opacity:1}
+.flow{display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:10px;flex-wrap:wrap}
+.flow span{background:#fff;border-radius:9px;padding:7px 10px;border:1px solid rgba(0,0,0,.07)}
+.flow i{opacity:.4;font-style:normal}
+</style></head><body>
+<div class="note">Concept prepared for Deako by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<header class="top"><div class="brand">deako<small>Upgrade Engine prototype</small></div><div class="by">Working prototype by The Beyond Horizon</div></header>
+<section class="hero"><div><div class="for">For Derek Richardson, Founder and CEO</div><h1>Every backplate is a sale waiting to happen.</h1></div><p>Builders put Deako into about 10,000 homes a month. This prototype follows one home from closing day to its first smart upgrade, with the builder, the homeowner, support and your data stack all on one live loop. Click anything on the phone and watch the console.</p></section>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>5G</span></div><div class="view">
+<div class="banner" id="bn"></div>
+<div class="screen on" data-s="home">
+ <div class="sm">Welcome home</div>
+ <div class="ttl">1418 Cedar Ridge Ln</div>
+ <div class="sm">Ridgeline Homes · Maple Creek community · Closed 2 Dec</div>
+ <div class="hcard"><div class="glow"></div><div class="sm" style="color:#fff">Deako backplates in your home</div><b id="hp">22</b><div style="font-size:13px;margin-top:6px;opacity:.85"><span id="hs">0</span> smart so far. Every one upgrades in under a minute. No electrician.</div></div>
+ <div class="rm"><h5>Start where you live most <span class="sm">Suggested</span></h5><div style="font-size:13px;opacity:.75;margin-bottom:10px">Kitchen and living room make up 60 percent of switch taps in homes like yours.</div><button class="btn" data-go="rooms">Plan my upgrades</button></div>
+ <div class="rm"><h5>Your install record</h5><div style="font-size:12.5px;line-height:1.7">Electrician: Bright Line Electric<br>Installed 14 Nov · Warranty active<br>Wi-Fi: set to 2.4 GHz at handover</div></div>
+</div>
+<div class="screen" data-s="rooms">
+ <div class="ttl">Rooms</div><div class="sm" style="margin-bottom:12px">Tap a switch to choose an upgrade</div>
+ <div id="rooms"></div>
+ <div class="sheet" id="sheet"><div style="font-weight:700;font-size:16px" id="shT">Kitchen, switch 1</div><div class="sm">Clicks into the backplate that is already in your wall</div>
+  <div class="opt on" data-k="s"><span><span class="plate s"></span>Smart Switch</span><b>$59</b></div>
+  <div class="opt" data-k="d"><span><span class="plate d"></span>Smart Dimmer</span><b>$69</b></div>
+  <button class="cta" id="addB">Add to upgrades</button></div>
+</div>
+<div class="screen" data-s="bag">
+ <div class="ttl">Upgrades</div><div class="sm" style="margin-bottom:10px">Ships in 2 days. Clicks in by hand.</div>
+ <div id="cart"><div class="sm" style="padding:30px 0">Nothing yet. Pick switches in Rooms.</div></div>
+ <div class="ci" style="font-weight:700;border:0"><span>Total</span><span id="tot">$0</span></div>
+ <button class="cta" id="pay">Pay with Apple Pay</button>
+</div>
+<div class="screen" data-s="help">
+ <div class="ttl">Help</div><div class="sm" style="margin-bottom:10px">We already know your home, so you never start from zero</div>
+ <div class="msgs" id="msgs"><div class="m a">Hi, I am Deako Help. I can see the 22 backplates in 1418 Cedar Ridge Ln. What is going on?</div></div>
+ <div class="cin"><input id="ci" placeholder="Type a message"><button id="cs">Send</button></div>
+</div>
+</div><nav class="tabs"><button data-go="home" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button><button data-go="rooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Rooms</button><button data-go="bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Upgrades</button><button data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Help</button></nav></div></div>
+<div class="console"><aside class="side"><div class="lg">Deako Ops</div><button data-p="ov" class=on>Overview</button><button data-p="bld">Builders</button><button data-p="ord">Orders<span class=ct id=ct-ord>0</span></button><button data-p="sup">Support<span class=ct id=ct-sup>2</span></button><button data-p="int">Integrations</button><div class="live"><span class="dot"></span>Live, linked to the app</div></aside><div class="main"><div class="toast"></div>
+<div class="pane on" data-p="ov">
+ <div class="ph"><h2>Today across all builders</h2><span>Sample data</span></div>
+ <div class="kpis"><div class="kpi" id="k1"><b>9,842</b><span>Homes handed over, 30 days</span></div><div class="kpi" id="k2"><b>31.4%</b><span>Activated in the app</span></div><div class="kpi" id="k3"><b>$418,220</b><span>Upgrade revenue, 30 days</span></div><div class="kpi" id="k4"><b>2</b><span>Open tickets</span></div></div>
+ <div class="grid2"><div class="card"><h3>Communities <em>activation after closing</em></h3><table class="t"><thead><tr><th>Community</th><th>Builder</th><th>Homes</th><th style="width:34%">Activated</th></tr></thead><tbody id="comm">
+ <tr><td>Maple Creek</td><td>Ridgeline Homes</td><td>212</td><td><div class="bar"><i id="mc" style="width:38%"></i></div></td></tr>
+ <tr><td>Stone Hollow</td><td>Ridgeline Homes</td><td>164</td><td><div class="bar"><i style="width:22%"></i></div></td></tr>
+ <tr><td>Harbor Point</td><td>Coastline Builders</td><td>301</td><td><div class="bar"><i style="width:47%"></i></div></td></tr>
+ <tr><td>Sage Ridge</td><td>Summit Living</td><td>98</td><td><div class="bar"><i style="width:12%"></i></div></td></tr>
+ <tr><td>Juniper Flats</td><td>Coastline Builders</td><td>256</td><td><div class="bar"><i style="width:29%"></i></div></td></tr>
+ </tbody></table></div>
+ <div class="card"><h3>Live <em>from homes</em></h3><div class="feed" id="fd"><div><time>09:12</time><span>Harbor Point, lot 41 set a Movie Night scene</span></div><div><time>09:05</time><span>Stone Hollow, lot 8 activated the app at closing</span></div></div></div></div>
+</div>
+<div class="pane" data-p="bld">
+ <div class="ph"><h2>Builder portal</h2><span>What Ridgeline Homes sees</span></div>
+ <div class="card" style="margin-bottom:14px"><h3>Closing in the next 14 days <em>Maple Creek</em></h3><table class="t"><thead><tr><th>Lot</th><th>Address</th><th>Closing</th><th>Backplates</th><th></th></tr></thead><tbody>
+ <tr><td>17</td><td>1426 Cedar Ridge Ln</td><td>11 Dec</td><td>24</td><td><button class="btn gh kit">Send closing kit</button></td></tr>
+ <tr><td>18</td><td>1418 Cedar Ridge Ln</td><td>2 Dec</td><td>22</td><td><button class="btn kit" data-me="1">Send closing kit</button></td></tr>
+ <tr><td>23</td><td>1503 Fernhill Ct</td><td>16 Dec</td><td>19</td><td><button class="btn gh kit">Send closing kit</button></td></tr>
+ </tbody></table></div>
+ <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><b>$31</b><span>Builder share per upgraded switch</span></div><div class="kpi"><b>4.8</b><span>Homeowner rating of lighting</span></div><div class="kpi"><b>0</b><span>Warranty calls routed to the builder</span></div></div>
+</div>
+<div class="pane" data-p="ord">
+ <div class="ph"><h2>Upgrade orders</h2><span>From homeowner apps</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Order</th><th>Home</th><th>Items</th><th>Value</th><th>Status</th></tr></thead><tbody id="ords">
+ <tr><td>#40912</td><td>Harbor Point 41</td><td>4 Dimmers</td><td>$276</td><td><span class="pill g">Shipped</span></td></tr>
+ <tr><td>#40907</td><td>Juniper Flats 12</td><td>2 Switches</td><td>$118</td><td><span class="pill g">Shipped</span></td></tr></tbody></table></div>
+</div>
+<div class="pane" data-p="sup">
+ <div class="ph"><h2>Support</h2><span>Every ticket arrives with the install record attached</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Ticket</th><th>Home</th><th>Issue</th><th>Context we already had</th><th>Status</th></tr></thead><tbody id="tix">
+ <tr><td>T-2291</td><td>Sage Ridge 4</td><td>App will not pair</td><td>Router on 5 GHz only</td><td><span class="pill a">Guide sent</span></td></tr>
+ <tr><td>T-2288</td><td>Stone Hollow 30</td><td>Scene lag</td><td>Firmware 2.1, update queued</td><td><span class="pill a">Updating</span></td></tr></tbody></table></div>
+</div>
+<div class="pane" data-p="int">
+ <div class="ph"><h2>Integrations and data workflows</h2><span>The plumbing between builders, homes and your stack</span></div>
+ <div class="flow"><span>Builder closing schedule</span><i>to</i><span>Deako home record</span><i>to</i><span>Homeowner app</span><i>to</i><span>Shopify order</span><i>to</i><span>HubSpot deal</span><i>to</i><span>Builder share ledger</span></div>
+ <div class="card"><h3>Sync log <em>last events</em></h3><table class="t"><thead><tr><th>Time</th><th>Event</th><th>Systems</th><th>Result</th></tr></thead><tbody id="sync">
+ <tr><td>09:01</td><td>Closing schedule import, 3 builders</td><td>Builder ERP to Deako</td><td><span class="pill g">148 homes</span></td></tr>
+ <tr><td>08:30</td><td>Nightly revenue share</td><td>Orders to Ledger</td><td><span class="pill g">Balanced</span></td></tr></tbody></table></div>
+</div>
+</div></div>
+</section>
+<div class="hint"><span>On the phone, open Rooms and tap a switch to upgrade it</span><span>Check out in Upgrades and watch Orders and Integrations</span><span>In Help, type "my switch is blinking"</span><span>In Builders, send a closing kit to a new home</span></div>
+<section class="story">
+<div class="row"><div><h4>What we saw</h4><p>Deako is in about 10,000 new homes a month, and each backplate is a future upgrade. The revenue arrives later, in a moment shared by the builder, the homeowner, support and your own systems. You are hiring an engineer just to connect those systems and make data flow. We read that as the bottleneck: the loop from closing day to first upgrade has no single owner.</p></div><div><h4>What this prototype does</h4><ul><li>A homeowner app that knows the home from day one: builder, lot, every backplate, install record</li><li>Upgrades planned room by room and paid in one tap</li><li>A builder portal with closing kits and a revenue share per upgrade</li><li>Support tickets that arrive with the context already attached</li><li>One sync log from builder schedule to Shopify, HubSpot and the ledger</li></ul></div><div><h4>Bigger ideas</h4><ul><li>Activation score per community, so sales knows which builders to coach</li><li>Move-in day scenes set up by the builder before the keys change hands</li><li>Upgrade nudges timed to real use, like the first winter evening</li><li>A white-label app builders can show off at model homes</li><li>Warranty data that tells hardware which modules fail and where</li></ul></div></div>
+<div class="years"><div class="yr"><b>Month 1</b><i>Integration pod</i><p>Two senior engineers join your team on the integrations and data workflows backlog. Builder schedules flow in by themselves.</p></div><div class="yr"><b>Months 2 to 6</b><i>Upgrade loop</i><p>Homeowner onboarding, room planner and builder closing kits ship inside your React Native app.</p></div><div class="yr"><b>Year 1</b><i>Builder portal</i><p>Every builder sees closings, activation and their revenue share. Support works with full context.</p></div><div class="yr"><b>Years 2 and 3</b><i>Data company</i><p>Activation and failure data across hundreds of thousands of homes drives product, sales and warranty decisions.</p></div></div>
+<p class="ask">We are a senior engineering team in India that works as an extension of yours, on your stack and your rituals, for years rather than weeks.</p>
+</section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(name){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===name));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));$('.view').scrollTop=0}
+function pane(name){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===name));$$('.side button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===name))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('[data-p]');if(p&&p.closest('.side'))pane(p.dataset.p)});
+function feed(sel,html){const f=$(sel);if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+html+'</span>';f.prepend(d);while(f.children.length>9)f.lastChild.remove()}
+function toast(t){const e=$('.toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function kpi(id,val){const e=document.getElementById(id);if(!e)return;e.querySelector('b').textContent=val;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function row(sel,cells,first=true){const tb=$(sel);const tr=document.createElement('tr');tr.className='new';tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('');first?tb.prepend(tr):tb.append(tr);return tr}
+const money=(n,c='$')=>c+Math.round(n).toLocaleString('en-US');
+
+const ROOMS=[['Kitchen',4],['Living room',3],['Primary bedroom',3],['Entry',2],['Dining',2]];
+const state={sel:null,kind:'s',cart:[],smart:0,rev:418220,ords:40912,act:31.4};
+function drawRooms(){ $('#rooms').innerHTML=ROOMS.map(([r,n],ri)=>'<div class="rm"><h5>'+r+'<span class="sm">'+n+' backplates</span></h5><div class="slots">'+Array.from({length:n},(_,i)=>{const it=state.cart.find(c=>c.r===ri&&c.i===i);return '<button class="slot" data-r="'+ri+'" data-i="'+i+'"><span class="plate '+(it?it.k:'')+'"></span>'+(it?(it.k==='s'?'Switch':'Dimmer'):'Basic')+'</button>'}).join('')+'</div></div>').join('')}
+drawRooms();
+document.addEventListener('click',e=>{const s=e.target.closest('.slot');if(s){state.sel=[+s.dataset.r,+s.dataset.i];$('#shT').textContent=ROOMS[state.sel[0]][0]+', switch '+(state.sel[1]+1);$('#sheet').classList.add('on')}
+ const o=e.target.closest('.opt');if(o){$$('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');state.kind=o.dataset.k}});
+$('#addB').onclick=()=>{const[r,i]=state.sel;state.cart=state.cart.filter(c=>!(c.r===r&&c.i===i));state.cart.push({r,i,k:state.kind});$('#sheet').classList.remove('on');drawRooms();drawCart();bus.emit('cart',state.cart.length)};
+function drawCart(){if(!state.cart.length)return;let t=0;$('#cart').innerHTML=state.cart.map(c=>{const p=c.k==='s'?59:69;t+=p;return '<div class="ci"><span>'+ROOMS[c.r][0]+' · '+(c.k==='s'?'Smart Switch':'Smart Dimmer')+'</span><span>$'+p+'</span></div>'}).join('');$('#tot').textContent='$'+t;state.total=t}
+$('#pay').onclick=()=>{if(!state.cart.length){go('rooms');return}const n=state.cart.length,t=state.total;state.smart+=n;$('#hs').textContent=state.smart;bus.emit('order',{n,t});state.cart=[];$('#cart').innerHTML='<div class="sm" style="padding:30px 0">Paid. Your '+n+' switches ship on Wednesday.</div>';$('#tot').textContent='$0';drawRooms();go('home')};
+bus.on('cart',n=>feed('#fd','Maple Creek, lot 18 is planning '+n+' upgrade'+(n>1?'s':'')));
+bus.on('order',({n,t})=>{state.ords++;state.rev+=t;state.act=+(state.act+0.1).toFixed(1);
+ row('#ords',['#'+state.ords,'Maple Creek 18',n+' items','$'+t,'<span class="pill b">Paid</span>']);$('#ct-ord').textContent=+$('#ct-ord').textContent+1;
+ kpi('k3',money(state.rev));kpi('k2',state.act+'%');$('#mc').style.width='41%';
+ feed('#fd','<b>Maple Creek, lot 18</b> ordered '+n+' upgrades, $'+t);
+ row('#sync',[now(),'Order #'+state.ords,'App to Shopify to HubSpot','<span class="pill g">Synced</span>']);
+ row('#sync',[now(),'Builder share, Ridgeline Homes','Order to Ledger','<span class="pill g">+$'+(n*31)+'</span>']);
+ toast('New upgrade order from 1418 Cedar Ridge Ln, synced to Shopify and HubSpot')});
+$$('.kit').forEach(b=>b.onclick=()=>{b.textContent='Sent';b.classList.add('gh');if(b.dataset.me){const bn=$('#bn');bn.innerHTML='<b>Ridgeline Homes</b><br>Welcome to 1418 Cedar Ridge Ln. Your lighting guide and 22 upgrade-ready switches are in the app.';bn.classList.add('on');setTimeout(()=>bn.classList.remove('on'),4200);go('home')}feed('#fd','Ridgeline Homes sent a closing kit');toast('Closing kit sent. The homeowner gets it on their phone.')});
+function say(t,w){const d=document.createElement('div');d.className='m '+w;d.textContent=t;$('#msgs').append(d);$('.view').scrollTop=9e3}
+function send(){const v=$('#ci').value.trim();if(!v)return;$('#ci').value='';say(v,'u');const l=v.toLowerCase();
+ setTimeout(()=>{if(/blink|flash|not work|pair|offline/.test(l)){say('Your living room switch 2 lost Wi-Fi at 7:40 this morning. Your router restarted at that time. I have sent it a reconnect. If it still blinks in 2 minutes, I will book a call, no need to explain again.','a');
+   const tr=row('#tix',['T-'+(2292+Math.floor(Math.random()*9)),'Maple Creek 18',v.slice(0,32),'Router restart 07:40, install 14 Nov','<span class="pill a">Auto fix sent</span>']);
+   $('#ct-sup').textContent=+$('#ct-sup').textContent+1;kpi('k4',$('#ct-sup').textContent);feed('#fd','Ticket opened by Maple Creek 18 with context attached');toast('Ticket opened with install record attached')}
+  else if(/price|cost|dimmer|switch/.test(l)){say('A Smart Switch is $59 and a Smart Dimmer is $69. Both click into the backplates you already have. Want me to plan your kitchen?','a')}
+  else say('Got it. I can help with switches, scenes, upgrades and setup. Try asking about a switch that is blinking.','a')},500)}
+$('#cs').onclick=send;$('#ci').addEventListener('keydown',e=>e.key==='Enter'&&send());
+setInterval(()=>{const L=['Harbor Point, lot 7 set Good Night','Juniper Flats, lot 33 activated the app','Stone Hollow, lot 2 added a dimmer','Sage Ridge, lot 9 scheduled porch lights'];feed('#fd',L[Math.floor(Math.random()*L.length)])},7000);
+</script></body></html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>TQ Live プロトタイプ for 株式会社intu</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp/700.css">
+<style>:root{--bg:#F7F5F0;--ink:#0B2545;--acc:#C0392B;--disp:'Noto Sans JP';--body:'Noto Sans JP';--appbg:#FFFFFF;--appink:#0B2545;--cbg:#FFFFFF;--cink:#0B2545;--sbg:#F1EEE7;--dispw:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.55;margin-left:10px;letter-spacing:0}
+.by{font-size:12px;opacity:.6}
+.hero{padding:2vh 4vw 3vh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:var(--dispw,700);font-size:clamp(34px,4.1vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:16px;opacity:.75;max-width:46ch}
+.hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:fi .25s ease}
+.screen.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg,#fff)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.console{background:var(--cbg,#fff);color:var(--cink,#111);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg,#f4f4f2);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--disp);font-weight:700;font-size:15px;padding:4px 10px 18px}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg,#fff);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ph h2{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg,#f4f4f2);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg,#f4f4f2);border-radius:14px;padding:14px}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px 6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:nw 2.2s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07)}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg,#fff);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:nw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.toast{position:absolute;right:22px;top:18px;background:var(--ink,#111);color:var(--bg,#fff);padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.hint{padding:0 4vw 6vh;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.hint span{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:30px;padding:6px 12px;opacity:.8}
+.story{padding:7vh 4vw;background:var(--ink);color:var(--bg)}
+.story .row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:7vh}
+.story h4{font-family:var(--disp);font-size:13px;font-weight:600;opacity:.55;margin-bottom:12px;letter-spacing:.01em}
+.story p{font-size:16px;line-height:1.55;opacity:.92}
+.story ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.story li{font-size:15px;line-height:1.5;padding-left:16px;position:relative;opacity:.92}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yr{border-top:2px solid var(--acc);padding-top:14px}
+.yr b{font-family:var(--disp);font-size:28px;display:block;letter-spacing:-.02em}
+.yr i{font-style:normal;font-size:12px;opacity:.55;display:block;margin-bottom:8px}
+.yr p{font-size:14px}
+.story .ask{margin-top:7vh;font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:30ch}
+footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:space-between}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%;grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side .live,.side .lg{display:none}.hero{grid-template-columns:1fr}.story .row,.years{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ttl{font-weight:700;font-size:21px;margin:8px 0 2px}
+.sm{font-size:12px;opacity:.6}
+.sc{background:#0B2545;color:#fff;border-radius:22px;padding:18px;margin:12px 0;position:relative;overflow:hidden}
+.sc b{font-size:46px;letter-spacing:-.02em;line-height:1;display:block}.sc em{font-style:normal;color:#ffb4ab;font-size:13px}
+.fct{margin-top:10px}.fct div{display:flex;justify-content:space-between;font-size:12.5px;margin:8px 0 4px}
+.qb{background:#F1EEE7;border-radius:16px;padding:14px;margin-top:10px;font-size:14px;line-height:1.6}
+textarea.ans{width:100%;border:1px solid #ddd6c8;border-radius:14px;padding:10px;font-size:13.5px;margin-top:8px;line-height:1.6}
+.qq{width:100%;border:1px solid #ddd6c8;border-radius:12px;padding:9px;font-size:13px;margin-top:6px}
+.cta{width:100%;background:#C0392B;color:#fff;border-radius:14px;padding:14px;font-weight:700;margin-top:14px}
+.wait{text-align:center;padding:40px 0;font-size:13px}
+.ring{width:54px;height:54px;border-radius:50%;border:5px solid #F1EEE7;border-top-color:#C0392B;margin:0 auto 12px;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.cm{background:#fff7f6;border-left:3px solid #C0392B;padding:10px 12px;border-radius:10px;font-size:13px;margin-top:12px;line-height:1.6}
+.streak{display:flex;gap:6px;margin:10px 0}.streak i{flex:1;height:30px;border-radius:8px;background:#F1EEE7;display:grid;place-items:center;font-style:normal;font-size:11px}.streak i.d{background:#0B2545;color:#fff}
+.banner{position:absolute;top:8px;left:10px;right:10px;background:#0B2545;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}.banner.on{opacity:1;transform:none}
+.pref{display:grid;grid-template-columns:90px 1fr 44px;gap:8px;align-items:center;font-size:12.5px;margin:7px 0}
+.big{font-size:40px;font-weight:700;letter-spacing:-.02em}
+</style></head><body>
+<div class="note">株式会社intu様のためにThe Beyond Horizonが作成したコンセプトです。提携関係はありません。データはすべてサンプルです。</div>
+<header class="top"><div class="brand">intu<small>TQ Live プロトタイプ</small></div><div class="by">The Beyond Horizon 制作の動くプロトタイプ</div></header>
+<section class="hero"><div><div class="for">齊藤利通 様（代表取締役）へ</div><h1>考える力を、その場で見える化する。</h1></div><p>受検したその瞬間にTQレポートが届き、伸びが毎週見えて、先生やコーチは教室全体の変化をライブで追える。スマホで回答を送ると、右のコンソールがすぐに動きます。</p></section>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>5G</span></div><div class="view">
+<div class="banner" id="bn"></div>
+<div class="screen on" data-s="home">
+ <div class="sm">のびのび館 中2クラス</div><div class="ttl">こんにちは、さくらさん</div>
+ <div class="sc"><div class="sm" style="color:#fff">あなたのTQ</div><b id="hs">564</b><em id="hd">前回より +31</em></div>
+ <div class="qb"><b>今日のクエスト</b><br>「当たり前」を3つ疑ってみよう。通学路で見つけたことでOK。<br><button class="btn" style="margin-top:10px" data-go="quest">はじめる</button></div>
+ <div class="qb"><b>次のTQ</b><br>12月20日 講座の最終回で再受検。伸びをグラフで確認できます。<br><button class="btn gh" style="margin-top:10px" data-go="test">いま練習する</button></div>
+</div>
+<div class="screen" data-s="test">
+ <div class="ttl">TQに挑戦</div><div class="sm">正解はありません。思いついたことを全部書いてください</div>
+ <div class="qb">もし学校の宿題が明日からなくなったら、何が起きると思いますか。</div>
+ <textarea class="ans" id="ans" rows="5">自由な時間が増えて、好きなことを深く調べる人が増えると思う。一方で、何をすればいいか分からなくなる人もいる。だから先生は宿題のかわりに「問い」を出すかもしれない。もし家で勉強しない人が増えたら、授業のやり方も変わると思う。</textarea>
+ <div class="sm" style="margin-top:12px">このテーマについて、あなたが考えたい「問い」を3つ</div>
+ <input class="qq" id="q1" value="宿題は何のためにあるのか？"><input class="qq" id="q2" value="宿題がない国の学校はどうしているのか？"><input class="qq" id="q3" value="">
+ <button class="cta" id="sub">回答を送信</button>
+</div>
+<div class="screen" data-s="rep">
+ <div id="repw"><div class="wait"><div class="ring"></div>AIが思考プロセスを分析しています</div></div>
+</div>
+<div class="screen" data-s="quest">
+ <div class="ttl">アイディアクエスト</div><div class="sm">毎日5分。考える習慣をつくる</div>
+ <div class="streak"><i class="d">月</i><i class="d">火</i><i class="d">水</i><i class="d">木</i><i id="fri">金</i><i>土</i><i>日</i></div>
+ <div class="qb">「当たり前」を3つ疑ってみよう。<br><input class="qq" id="qa" value="信号はなぜ赤・黄・青なのか"><input class="qq" value="教室の机はなぜ前を向いているのか"><input class="qq" value="給食はなぜ全員同じなのか"></div>
+ <button class="cta" id="qdone">クエスト完了</button>
+</div>
+</div><nav class="tabs"><button data-go="home" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button><button data-go="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>TQに挑戦</button><button data-go="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>レポート</button><button data-go="quest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>クエスト</button></nav></div></div>
+<div class="console"><aside class="side"><div class="lg">TQ Studio</div><button data-p="live" class=on>ライブ採点<span class=ct id=ct-live>2</span></button><button data-p="cls">クラス</button><button data-p="nat">全国調査</button><button data-p="team">チーム</button><div class="live"><span class="dot"></span>アプリとライブ連動中</div></aside><div class="main"><div class="toast"></div>
+<div class="pane on" data-p="live">
+ <div class="ph"><h2>ライブ採点</h2><span>AI採点と人の確認</span></div>
+ <div class="kpis"><div class="kpi" id="k1"><b>418</b><span>累計受検者</span></div><div class="kpi" id="k2"><b>11秒</b><span>平均レポート時間</span></div><div class="kpi" id="k3"><b>87%</b><span>受検者満足度</span></div><div class="kpi" id="k4"><b>2</b><span>人の確認待ち</span></div></div>
+ <div class="card"><table class="t"><thead><tr><th>受検者</th><th>所属</th><th>TQ</th><th>AI確信度</th><th>状態</th></tr></thead><tbody id="lt">
+ <tr><td>R.K. 高1</td><td>草加市 個人</td><td>702</td><td>0.61</td><td><span class="pill a">確認待ち</span></td></tr>
+ <tr><td>Y.M. 小6</td><td>のびのび館</td><td>488</td><td>0.58</td><td><span class="pill a">確認待ち</span></td></tr>
+ <tr><td>T.S. 会社員</td><td>東京都</td><td>631</td><td>0.93</td><td><span class="pill g">送付済み</span></td></tr></tbody></table></div>
+</div>
+<div class="pane" data-p="cls">
+ <div class="ph"><h2>のびのび館 夏期集中講座</h2><span>受講前と受講後</span></div>
+ <div class="grid2"><div class="card"><h3>生徒 <em>初回 → 最新</em></h3><table class="t"><thead><tr><th>生徒</th><th>初回</th><th>最新</th><th>伸び</th></tr></thead><tbody>
+ <tr><td>さくら</td><td>533</td><td id="sk">564</td><td id="skd"><span class="pill g">+31</span></td></tr>
+ <tr><td>はると</td><td>471</td><td>529</td><td><span class="pill g">+58</span></td></tr>
+ <tr><td>ゆい</td><td>602</td><td>611</td><td><span class="pill">+9</span></td></tr>
+ <tr><td>そうた</td><td>415</td><td>498</td><td><span class="pill g">+83</span></td></tr></tbody></table></div>
+ <div class="card"><h3>クラスの観点別 <em>平均</em></h3>
+ <div class="pref"><span>問いの立て方</span><div class="bar"><i id="c1" style="width:52%"></i></div><b>52</b></div>
+ <div class="pref"><span>視点の広がり</span><div class="bar"><i style="width:61%"></i></div><b>61</b></div>
+ <div class="pref"><span>構造化の深さ</span><div class="bar"><i style="width:47%"></i></div><b>47</b></div>
+ <div class="pref"><span>レイヤーの多さ</span><div class="bar"><i style="width:44%"></i></div><b>44</b></div>
+ <div class="feed" id="cf" style="margin-top:10px"><div><time>昨日</time><span>そうたさん クエスト7日連続</span></div></div></div></div>
+</div>
+<div class="pane" data-p="nat">
+ <div class="ph"><h2>TQ全国思考力調査2026</h2><span>目標 1,000人</span></div>
+ <div class="grid2"><div class="card"><div class="big" id="nn">418</div><div class="sm">/ 1,000人</div><div class="bar" style="margin-top:10px"><i id="nb" style="width:41.8%"></i></div>
+ <h3 style="margin-top:16px">都道府県別</h3>
+ <div class="pref"><span>埼玉県</span><div class="bar"><i id="p1" style="width:78%"></i></div><b id="p1n">162</b></div>
+ <div class="pref"><span>東京都</span><div class="bar"><i style="width:44%"></i></div><b>91</b></div>
+ <div class="pref"><span>茨城県</span><div class="bar"><i style="width:30%"></i></div><b>63</b></div>
+ <div class="pref"><span>千葉県</span><div class="bar"><i style="width:18%"></i></div><b>38</b></div></div>
+ <div class="card"><h3>年代別の平均TQ <em>速報</em></h3>
+ <div class="pref"><span>小学生</span><div class="bar"><i style="width:46%"></i></div><b>461</b></div>
+ <div class="pref"><span>中学生</span><div class="bar"><i style="width:52%"></i></div><b>523</b></div>
+ <div class="pref"><span>高校生</span><div class="bar"><i style="width:58%"></i></div><b>584</b></div>
+ <div class="pref"><span>大人</span><div class="bar"><i style="width:60%"></i></div><b>602</b></div>
+ <div class="feed" id="nf" style="margin-top:10px"></div></div></div>
+</div>
+<div class="pane" data-p="team">
+ <div class="ph"><h2>チーム・法人</h2><span>スポーツ団体や企業向け</span></div>
+ <div class="card"><table class="t"><thead><tr><th>団体</th><th>人数</th><th>平均TQ</th><th>強み</th><th>伸びしろ</th></tr></thead><tbody>
+ <tr><td>女子サッカークラブ</td><td>24</td><td>548</td><td>視点の広がり</td><td>問いの立て方</td></tr>
+ <tr><td>IT企業 新人研修</td><td>36</td><td>611</td><td>構造化の深さ</td><td>レイヤーの多さ</td></tr></tbody></table></div>
+</div>
+</div></div>
+</section>
+<div class="hint"><span>スマホで「TQに挑戦」を開き、回答を送信</span><span>レポートが数秒で届く様子を確認</span><span>コンソールの「全国調査」で受検者数が増える</span><span>「クラス」で受講前後の伸びを確認</span></div>
+<section class="story">
+<div class="row"><div><h4>私たちが見たこと</h4><p>TQはすでに400名以上が受検し、満足度は87%。2026年は全国1,000人規模の調査も始まりました。ただ今は、レポートが数時間から24時間後にメールで届く流れです。考えた直後の熱が冷めてから結果を見ることになり、先生やコーチもクラス全体の変化をまとめて追う場がありません。</p></div><div><h4>このプロトタイプでできること</h4><ul><li>回答から数秒でTQレポートがアプリに届く</li><li>4つの観点と前回からの伸びが一目で分かる</li><li>アイディアクエストの毎日の習慣とTQが一つにつながる</li><li>先生・コーチ向けに受講前後の変化をライブで表示</li><li>全国調査の進捗を都道府県・年代別に集計</li></ul></div><div><h4>さらに大きなアイデア</h4><ul><li>学校向けの探究学習レポートを自動で作成</li><li>採用や新人研修でのTQ活用パッケージ</li><li>スポーツチームの「考える力」と試合成績の関係を分析</li><li>英語版TQで日本から海外へ展開</li></ul></div></div>
+<div class="years"><div class="yr"><b>1か月目</b><i>即時レポート</i><p>既存のTQテストに即時レポートと受検者アプリをつなぎます。</p></div><div class="yr"><b>2〜6か月目</b><i>クラス管理</i><p>先生・コーチ向けコンソールで受講前後の伸びを見える化。</p></div><div class="yr"><b>1年目</b><i>全国調査</i><p>全国1,000人調査をリアルタイムで集計し、白書を公開。</p></div><div class="yr"><b>2〜3年目</b><i>思考インフラ</i><p>学校・企業・自治体が使う「思考力の社会インフラ」へ。</p></div></div>
+<p class="ask">私たちはインドのシニアエンジニアチームです。intuの開発チームとして、何年にもわたって一緒に作り続けます。</p>
+</section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(name){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===name));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));$('.view').scrollTop=0}
+function pane(name){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===name));$$('.side button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===name))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('[data-p]');if(p&&p.closest('.side'))pane(p.dataset.p)});
+function feed(sel,html){const f=$(sel);if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+html+'</span>';f.prepend(d);while(f.children.length>9)f.lastChild.remove()}
+function toast(t){const e=$('.toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function kpi(id,val){const e=document.getElementById(id);if(!e)return;e.querySelector('b').textContent=val;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function row(sel,cells,first=true){const tb=$(sel);const tr=document.createElement('tr');tr.className='new';tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('');first?tb.prepend(tr):tb.append(tr);return tr}
+const money=(n,c='$')=>c+Math.round(n).toLocaleString('en-US');
+
+let total=418,saitama=162;
+function banner(t){const b=$('#bn');b.innerHTML=t;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),3800)}
+function score(){const a=$('#ans').value,qs=['#q1','#q2','#q3'].map(s=>$(s).value.trim()).filter(Boolean);
+ const conn=(a.match(/一方|だから|もし|つまり|なぜ|例えば|しかし/g)||[]).length,sent=(a.match(/。/g)||[]).length;
+ const f1=Math.min(95,30+qs.length*14+qs.filter(q=>/なぜ|何のため|どう/.test(q)).length*6),f2=Math.min(95,35+sent*7),f3=Math.min(95,30+conn*9),f4=Math.min(95,28+Math.floor(a.length/12));
+ return{f:[f1,f2,f3,f4],tq:Math.round((f1+f2+f3+f4)*2.5)}}
+$('#sub').onclick=()=>{go('rep');$('#repw').innerHTML='<div class="wait"><div class="ring"></div>AIが思考プロセスを分析しています</div>';
+ setTimeout(()=>{const s=score(),d=s.tq-564,L=['問いの立て方','視点の広がり','構造化の深さ','レイヤーの多さ'];
+  $('#repw').innerHTML='<div class="ttl">TQレポート</div><div class="sm">'+now()+' 受検 · 分析 9秒</div><div class="sc"><b>'+s.tq+'</b><em>前回より '+(d>=0?'+':'')+d+'</em></div><div class="fct">'+s.f.map((v,i)=>'<div><span>'+L[i]+'</span><b>'+v+'</b></div><div class="bar"><i style="width:'+v+'%"></i></div>').join('')+'</div><div class="cm">「一方で」「もし」で視点を切り替えられています。次は、なぜそうなるのかを一段深く掘ると構造化の深さが伸びます。</div>';
+  $('#hs').textContent=s.tq;$('#hd').textContent='前回より '+(d>=0?'+':'')+d;
+  total++;saitama++;
+  row('#lt',['さくら 中2','のびのび館',s.tq,'0.91','<span class="pill g">即時送付</span>']);kpi('k1',total);kpi('k2','9秒');
+  $('#sk').textContent=s.tq;$('#skd').innerHTML='<span class="pill g">+'+(s.tq-533)+'</span>';$('#c1').style.width='55%';
+  $('#nn').textContent=total;$('#nb').style.width=(total/10)+'%';$('#p1n').textContent=saitama;$('#p1').style.width='79%';
+  feed('#nf','埼玉県 中学生 1名が受検 TQ '+s.tq);feed('#cf','さくらさん TQ '+s.tq+' 前回比 '+(d>=0?'+':'')+d);
+  toast('さくらさんのTQレポートを即時送付しました（'+s.tq+'）')},1500)};
+$('#qdone').onclick=()=>{$('#fri').classList.add('d');banner('<b>アイディアクエスト</b><br>5日連続達成。先生にも共有されました。');feed('#cf','さくらさん クエスト5日連続');toast('さくらさんがクエストを完了')};
+$$('#lt .pill.a').forEach(p=>p.closest('tr').onclick=()=>{});
+setInterval(()=>{total++;$('#nn').textContent=total;$('#nb').style.width=(total/10)+'%';kpi('k1',total);feed('#nf',['東京都 大人 1名が受検','茨城県 小学生 1名が受検','千葉県 高校生 1名が受検'][total%3])},9000);
+</script></body></html>

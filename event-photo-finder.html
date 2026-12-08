@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Event Photo Finder, a working prototype</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/600.css">
+<style>:root{--bg:#111214;--ink:#F2F0EC;--acc:#C9A227;--disp:'Fraunces';--body:'DM Sans';--appbg:#FFFFFF;--appink:#111214;--cbg:#FFFFFF;--cink:#111214;--sbg:#F2F0EC;--dispw:600}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.55;margin-left:10px;letter-spacing:0}
+.by{font-size:12px;opacity:.6}
+.hero{padding:2vh 4vw 3vh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:var(--dispw,700);font-size:clamp(34px,4.1vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:16px;opacity:.75;max-width:46ch}
+.hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1.5px rgba(128,128,128,.35);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:fi .25s ease}
+.screen.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg,#fff)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.console{background:var(--cbg,#fff);color:var(--cink,#111);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg,#f4f4f2);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--disp);font-weight:700;font-size:15px;padding:4px 10px 18px}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg,#fff);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ph h2{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg,#f4f4f2);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg,#f4f4f2);border-radius:14px;padding:14px}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px 6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:nw 2.2s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07)}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg,#fff);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:nw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.toast{position:absolute;right:22px;top:18px;background:var(--ink,#111);color:var(--bg,#fff);padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.hint{padding:0 4vw 6vh;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.hint span{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:30px;padding:6px 12px;opacity:.8}
+.story{padding:7vh 4vw;background:var(--ink);color:var(--bg)}
+.story .row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:7vh}
+.story h4{font-family:var(--disp);font-size:13px;font-weight:600;opacity:.55;margin-bottom:12px;letter-spacing:.01em}
+.story p{font-size:16px;line-height:1.55;opacity:.92}
+.story ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.story li{font-size:15px;line-height:1.5;padding-left:16px;position:relative;opacity:.92}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yr{border-top:2px solid var(--acc);padding-top:14px}
+.yr b{font-family:var(--disp);font-size:28px;display:block;letter-spacing:-.02em}
+.yr i{font-style:normal;font-size:12px;opacity:.55;display:block;margin-bottom:8px}
+.yr p{font-size:14px}
+.story .ask{margin-top:7vh;font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:30ch}
+footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:space-between}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%;grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side .live,.side .lg{display:none}.hero{grid-template-columns:1fr}.story .row,.years{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.phone .scr{color:#111214}
+.ttl{font-family:'Fraunces',serif;font-size:22px;margin:8px 0 2px}.sm{font-size:12.5px;opacity:.6}
+.cam{height:260px;border-radius:24px;background:radial-gradient(circle at 50% 42%,#d9c3a5 0 24%,transparent 25%),radial-gradient(ellipse at 50% 90%,#5b4636 0 30%,transparent 31%),#2b2c30;margin-top:12px;position:relative}
+.cam:after{content:"";position:absolute;inset:40px 70px;border:2px dashed rgba(255,255,255,.6);border-radius:50%}
+.cta{width:100%;background:#111214;color:#fff;border-radius:14px;padding:14px;font-weight:600;margin-top:12px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.gal i{aspect-ratio:1;border-radius:10px;display:block;background:linear-gradient(135deg,#3b3a40,#8a6d4b);position:relative;animation:fi .4s}
+.gal i:nth-child(3n){background:linear-gradient(135deg,#283845,#c9a227)}.gal i:nth-child(4n){background:linear-gradient(160deg,#5a3e4c,#d8b38a)}
+.gal i:after{content:"";position:absolute;left:38%;top:30%;width:24%;height:24%;border-radius:50%;background:#d9c3a5;opacity:.9}
+.banner{position:absolute;top:8px;left:10px;right:10px;background:#111214;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}.banner.on{opacity:1;transform:none}
+.strip{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:10px}.strip i{aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#3b3a40,#8a6d4b)}
+</style></head><body>
+<div class="note">Concept prepared for Tech Health Ventures by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<header class="top"><div class="brand">Photo Finder<small>prototype for event photographers</small></div><div class="by">Working prototype by The Beyond Horizon</div></header>
+<section class="hero"><div><div class="for">For Tatsu Ikeda, CEO Tech Health Ventures and events photographer</div><h1>Every guest finds their own photos before they get home.</h1></div><p>For a photographer trusted by institutions like Harvard and the Boston Athenaeum. A guest scans the QR at the door, takes one selfie, and their photos arrive as you shoot. The organizer sees reach, shares and sponsor views. Take the selfie on the phone and watch.</p></section>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>5G</span></div><div class="view">
+<div class="banner" id="bn"></div>
+<div class="screen on" data-s="in">
+ <div class="sm">Winter Lecture and Reception</div><div class="ttl">Find your photos</div>
+ <div class="sm">One selfie, used only to match you tonight, deleted after 30 days</div>
+ <div class="cam"></div>
+ <button class="cta" id="sf">Take selfie and join</button>
+</div>
+<div class="screen" data-s="mine">
+ <div class="ttl">Your photos</div><div class="sm" id="cnt">0 so far · new ones appear as they are shot</div>
+ <div class="gal" id="gal"></div>
+</div>
+</div><nav class="tabs"><button data-go="in" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg>Join</button><button data-go="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>My photos</button></nav></div></div>
+<div class="console"><aside class="side"><div class="lg">Gallery Desk</div><button data-p="ev" class=on>Event</button><button data-p="up">Uploads</button><button data-p="sp">Sponsors</button><div class="live"><span class="dot"></span>Live, linked to the app</div></aside><div class="main"><div class="toast"></div>
+<div class="pane on" data-p="ev">
+ <div class="ph"><h2>Winter Lecture and Reception</h2><span>Sample data</span></div>
+ <div class="kpis"><div class="kpi" id="k1"><b>212</b><span>Guests joined</span></div><div class="kpi" id="k2"><b>1,840</b><span>Photos delivered</span></div><div class="kpi" id="k3"><b>396</b><span>Shared to social</span></div><div class="kpi" id="k4"><b>14 s</b><span>Shot to phone</span></div></div>
+ <div class="card"><h3>Live <em>delivery</em></h3><div class="feed" id="fd"><div><time>19:40</time><span>Batch 7 delivered, 118 photos to 64 guests</span></div></div></div>
+</div>
+<div class="pane" data-p="up">
+ <div class="ph"><h2>Uploads from camera</h2><span>Tethered or Wi-Fi card</span></div>
+ <div class="card"><h3>Next batch <em>16 photos</em></h3><div class="strip"></div><button class="btn" id="up" style="margin-top:12px">Publish batch 8</button></div>
+</div>
+<div class="pane" data-p="sp">
+ <div class="ph"><h2>Sponsors</h2><span>Branded frame on every share</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Sponsor</th><th>Frame views</th><th>Shares</th></tr></thead><tbody><tr><td>Reception sponsor</td><td id="sv">11,240</td><td id="ss">396</td></tr></tbody></table></div>
+</div>
+</div></div>
+</section>
+<div class="hint"><span>Join the event and take a selfie on the phone</span><span>Upload a new batch from the camera in the console</span><span>Watch the guest's photos arrive</span><span>Open Sponsors to see branded shares</span></div>
+<section class="story">
+<div class="row"><div><h4>What we saw</h4><p>You are sought after by institutions like Yelp, the Boston Athenaeum and Harvard to capture their events. The photos are beautiful, but most guests see them a week later in a long gallery link, if at all. The moment of sharing, which is when the host and its sponsors get value, has passed.</p></div><div><h4>What this prototype does</h4><ul><li>A QR at the door and one selfie to join</li><li>Face matching that sends each guest only their photos</li><li>Photos on the phone seconds after a batch is published</li><li>Branded frames that make every share count for the host and sponsors</li></ul></div><div><h4>Bigger ideas</h4><ul><li>Sell it to institutions as part of your photography package</li><li>License it to other event photographers</li><li>Consent and privacy controls fit for universities</li><li>From your consulting side, the same pod can serve your startup clients</li></ul></div></div>
+<div class="years"><div class="yr"><b>Month 1</b><i>Pilot</i><p>One event with live delivery, using your real workflow.</p></div><div class="yr"><b>Months 2 to 6</b><i>Package</i><p>Live delivery becomes a standard part of your offer.</p></div><div class="yr"><b>Year 1</b><i>Licensing</i><p>Other photographers use it under your brand.</p></div><div class="yr"><b>Years 2 and 3</b><i>Bench</i><p>We also serve the startups you advise.</p></div></div>
+<p class="ask">With 35 years and over 1,000 engagements behind you, you know when a team is worth keeping. We would like to be that team for years.</p>
+</section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(name){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===name));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));$('.view').scrollTop=0}
+function pane(name){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===name));$$('.side button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===name))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('[data-p]');if(p&&p.closest('.side'))pane(p.dataset.p)});
+function feed(sel,html){const f=$(sel);if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+html+'</span>';f.prepend(d);while(f.children.length>9)f.lastChild.remove()}
+function toast(t){const e=$('.toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function kpi(id,val){const e=document.getElementById(id);if(!e)return;e.querySelector('b').textContent=val;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function row(sel,cells,first=true){const tb=$(sel);const tr=document.createElement('tr');tr.className='new';tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('');first?tb.prepend(tr):tb.append(tr);return tr}
+const money=(n,c='$')=>c+Math.round(n).toLocaleString('en-US');
+
+$('.strip').innerHTML=Array.from({length:16},()=>'<i></i>').join('');
+let n=0,g=212,d=1840;
+function banner(t){const b=$('#bn');b.innerHTML=t;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),3800)}
+function add(k){for(let i=0;i<k;i++){$('#gal').insertAdjacentHTML('afterbegin','<i></i>')}n+=k;$('#cnt').textContent=n+' so far · new ones appear as they are shot'}
+$('#sf').onclick=()=>{g++;kpi('k1',g);feed('#fd','New guest joined and matched to 4 earlier photos');add(4);d+=4;kpi('k2',d.toLocaleString());go('mine');toast('Guest matched to 4 photos already shot')};
+$('#up').onclick=()=>{d+=131;kpi('k2',d.toLocaleString());feed('#fd','Batch 8 published, 131 photos matched to 72 guests');add(3);banner('<b>3 new photos of you</b><br>From the reception, just now.');$('#up').textContent='Published';kpi('k3','412');$('#ss').textContent='412';$('#sv').textContent='11,780'};
+</script></body></html>

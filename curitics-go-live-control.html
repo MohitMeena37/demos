@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Go-Live Control, a working prototype for Curitics Health</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/700.css">
+<style>:root{--bg:#F5F6FB;--ink:#0B1022;--acc:#5B3FD9;--disp:'Plus Jakarta Sans';--body:'Plus Jakarta Sans';--appbg:#FFFFFF;--appink:#0B1022;--cbg:#FFFFFF;--cink:#0B1022;--sbg:#F0EEFB}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.55;margin-left:10px;letter-spacing:0}
+.by{font-size:12px;opacity:.6}
+.hero{padding:2vh 4vw 3vh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:var(--dispw,700);font-size:clamp(34px,4.1vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:16px;opacity:.75;max-width:46ch}
+.hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1.5px rgba(128,128,128,.35);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:fi .25s ease}
+.screen.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg,#fff)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.console{background:var(--cbg,#fff);color:var(--cink,#111);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg,#f4f4f2);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--disp);font-weight:700;font-size:15px;padding:4px 10px 18px}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg,#fff);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ph h2{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg,#f4f4f2);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg,#f4f4f2);border-radius:14px;padding:14px}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px 6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:nw 2.2s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07)}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg,#fff);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:nw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.toast{position:absolute;right:22px;top:18px;background:var(--ink,#111);color:var(--bg,#fff);padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.hint{padding:0 4vw 6vh;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.hint span{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:30px;padding:6px 12px;opacity:.8}
+.story{padding:7vh 4vw;background:var(--ink);color:var(--bg)}
+.story .row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:7vh}
+.story h4{font-family:var(--disp);font-size:13px;font-weight:600;opacity:.55;margin-bottom:12px;letter-spacing:.01em}
+.story p{font-size:16px;line-height:1.55;opacity:.92}
+.story ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.story li{font-size:15px;line-height:1.5;padding-left:16px;position:relative;opacity:.92}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yr{border-top:2px solid var(--acc);padding-top:14px}
+.yr b{font-family:var(--disp);font-size:28px;display:block;letter-spacing:-.02em}
+.yr i{font-style:normal;font-size:12px;opacity:.55;display:block;margin-bottom:8px}
+.yr p{font-size:14px}
+.story .ask{margin-top:7vh;font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:30ch}
+footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:space-between}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%;grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side .live,.side .lg{display:none}.hero{grid-template-columns:1fr}.story .row,.years{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ttl{font-weight:700;font-size:21px;margin:8px 0 2px}.sm{font-size:12.5px;opacity:.6}
+.st{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#F0EEFB;border-radius:12px;margin-top:8px;font-size:13px}
+.cta{width:100%;background:#5B3FD9;color:#fff;border-radius:12px;padding:13px;font-weight:600;margin-top:12px}
+.banner{position:absolute;top:8px;left:10px;right:10px;background:#0B1022;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}.banner.on{opacity:1;transform:none}
+.big{font-size:34px;font-weight:700}
+</style></head><body>
+<div class="note">Concept prepared for Curitics Health by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<header class="top"><div class="brand">Curitics<small>Go-Live Control prototype</small></div><div class="by">Working prototype by The Beyond Horizon</div></header>
+<section class="hero"><div><div class="for">For Ankit Kumar Srivastav, VP of Operations</div><h1>Programs in days, not months, needs implementations that run like a launch desk.</h1></div><p>Curitics promises clients they can launch clinical programs in days. This prototype is the operations layer behind that promise: the client's program lead signs off steps from a phone, eligibility files are checked the moment they land, and ops sees every implementation's readiness live.</p></section>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>5G</span></div><div class="view">
+<div class="banner" id="bn"></div>
+<div class="screen on" data-s="go">
+ <div class="sm">Sample Health Plan · CHF care program</div><div class="ttl">Go-live, 15 Jan</div>
+ <div class="st"><span>Program workflow configured</span><span class="pill g">Done</span></div>
+ <div class="st"><span>EHR two-way link tested</span><span class="pill g">Done</span></div>
+ <div class="st" id="s3"><span>Care plan template sign-off</span><button class="btn" id="ap">Approve</button></div>
+ <div class="st" id="s4"><span>Eligibility file, December</span><span class="pill r">412 rows rejected</span></div>
+</div>
+<div class="screen" data-s="fd">
+ <div class="ttl">Data</div><div class="sm">Send files here, we check them instantly</div>
+ <div class="st"><span>eligibility_dec_v2.csv</span><button class="btn" id="upl">Upload</button></div>
+ <div id="fr"></div>
+</div>
+</div><nav class="tabs"><button data-go="go" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Go-live</button><button data-go="fd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Data</button></nav></div></div>
+<div class="console"><aside class="side"><div class="lg">Implementations</div><button data-p="all" class=on>All clients</button><button data-p="feeds">Data feeds<span class=ct id=ct-feeds>1</span></button><button data-p="rd">Readiness</button><div class="live"><span class="dot"></span>Live, linked to the app</div></aside><div class="main"><div class="toast"></div>
+<div class="pane on" data-p="all">
+ <div class="ph"><h2>Client implementations</h2><span>Sample data</span></div>
+ <div class="card"><table class="t"><thead><tr><th>Client</th><th>Program</th><th>Go-live</th><th style="width:28%">Readiness</th><th>Blocker</th></tr></thead><tbody>
+ <tr><td>Sample Health Plan</td><td>CHF care</td><td>15 Jan</td><td><div class="bar"><i id="r1" style="width:62%"></i></div></td><td id="b1"><span class="pill r">Eligibility file</span></td></tr>
+ <tr><td>Valley MSO</td><td>Risk adjustment</td><td>22 Jan</td><td><div class="bar"><i style="width:80%"></i></div></td><td><span class="pill a">Coder training</span></td></tr>
+ <tr><td>Coastal ACO</td><td>HEDIS gaps</td><td>3 Feb</td><td><div class="bar"><i style="width:40%"></i></div></td><td><span class="pill">On track</span></td></tr></tbody></table></div>
+ <div class="card" style="margin-top:14px"><h3>Live</h3><div class="feed" id="fd"></div></div>
+</div>
+<div class="pane" data-p="feeds">
+ <div class="ph"><h2>Data feeds</h2><span>Checked on arrival</span></div>
+ <div class="card"><table class="t"><thead><tr><th>File</th><th>Rows</th><th>Rejected</th><th>Top reason</th></tr></thead><tbody id="ft">
+ <tr><td>eligibility_dec.csv</td><td>18,220</td><td>412</td><td>Member ID format changed</td></tr></tbody></table></div>
+</div>
+<div class="pane" data-p="rd">
+ <div class="ph"><h2>Readiness, Sample Health Plan</h2><span>Score from every go-live step</span></div>
+ <div class="card"><div class="big" id="rs">62%</div><div class="sm">Target 95% a week before go-live</div></div>
+</div>
+</div></div>
+</section>
+<div class="hint"><span>Approve the care plan template on the phone as the client</span><span>Upload the corrected eligibility file</span><span>Watch the feed check and readiness score in the console</span></div>
+<section class="story">
+<div class="row"><div><h4>What we saw</h4><p>Curitics tells clients they can build and change clinical workflows in days, with no code, and it already supports 2.2 million lives and 1,300 platform users. The product is fast. Implementations depend on things outside the product: client sign-offs, eligibility files that change format, EHR links and training. That is where days turn into weeks, and it lands on operations.</p></div><div><h4>What this prototype does</h4><ul><li>A client side app for sign-offs and file uploads</li><li>Feed checks the moment a file arrives</li><li>A readiness score per client from every go-live step</li><li>One board of every implementation and its blocker</li></ul></div><div><h4>Bigger ideas</h4><ul><li>Readiness benchmarks by client type, health plan, MSO or ACO</li><li>Auto mapping when a member ID format changes</li><li>A go-live playbook per program type</li><li>Weekly client reports written from the data</li></ul></div></div>
+<div class="years"><div class="yr"><b>Month 1</b><i>Surge pod</i><p>Engineers who help your Noida team on implementation tooling.</p></div><div class="yr"><b>Months 2 to 6</b><i>Launch desk</i><p>Feeds, sign-offs and readiness in one place.</p></div><div class="yr"><b>Year 1</b><i>Faster go-lives</i><p>More clients live per quarter with the same ops team.</p></div><div class="yr"><b>Years 2 and 3</b><i>Scale</i><p>Implementations stop being the bottleneck to growth.</p></div></div>
+<p class="ask">You already have a strong team in Noida. We would add flexible capacity on the operations tooling, for years, when the client pipeline grows faster than hiring.</p>
+</section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(name){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===name));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));$('.view').scrollTop=0}
+function pane(name){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===name));$$('.side button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===name))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('[data-p]');if(p&&p.closest('.side'))pane(p.dataset.p)});
+function feed(sel,html){const f=$(sel);if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+html+'</span>';f.prepend(d);while(f.children.length>9)f.lastChild.remove()}
+function toast(t){const e=$('.toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function kpi(id,val){const e=document.getElementById(id);if(!e)return;e.querySelector('b').textContent=val;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function row(sel,cells,first=true){const tb=$(sel);const tr=document.createElement('tr');tr.className='new';tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('');first?tb.prepend(tr):tb.append(tr);return tr}
+const money=(n,c='$')=>c+Math.round(n).toLocaleString('en-US');
+
+let r=62;
+function banner(t){const x=$('#bn');x.innerHTML=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),3800)}
+function bump(n){r=Math.min(100,r+n);$('#r1').style.width=r+'%';$('#rs').textContent=r+'%'}
+$('#ap').onclick=()=>{$('#ap').outerHTML='<span class="pill g">Approved</span>';bump(14);feed('#fd','Sample Health Plan approved the care plan template');toast('Client sign-off received')};
+$('#upl').onclick=()=>{$('#upl').outerHTML='<span class="pill g">Checked</span>';$('#fr').innerHTML='<div class="st"><span>18,231 rows</span><span class="pill g">0 rejected</span></div>';row('#ft',['eligibility_dec_v2.csv','18,231','0','<span class="pill g">Clean</span>']);
+ $('#s4').innerHTML='<span>Eligibility file, December</span><span class="pill g">Accepted</span>';$('#b1').innerHTML='<span class="pill g">None</span>';$('#ct-feeds').textContent='0';bump(21);feed('#fd','Eligibility v2 accepted, 0 rejected rows');toast('Feed clean, readiness up');banner('<b>Curitics</b><br>Your file is clean. You are '+r+'% ready for 15 Jan.');pane('all')};
+</script></body></html>
