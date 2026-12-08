@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Puffy Agent Desk · a working customer agent and approvals console for Puffy</title><link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{--aw-night:#2B2F44;--aw-light:#f7f8fb;--aw-acc:#E0BE70;--aw-onacc:#2B2F44;--aw-stage:#23273a;--aw-stageink:#f7f8fb;--aw-disp:'Gloock',serif;--aw-dw:400;--aw-body:'Manrope',sans-serif;--aw-mono:'JetBrains Mono',monospace;--acc:#2B2F44;--appbg:#f7f8fb;--appink:#1f2233;--cbg:#ffffff;--cink:#1f2233;--sbg:#eceef3;--app-font:'Manrope',sans-serif;--app-disp:'Manrope',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-font-smoothing:antialiased}body{background:var(--aw-night);color:var(--aw-light);font-family:var(--aw-body);font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start;font-family:var(--app-font)}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1.5px rgba(128,128,128,.35);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg);color:var(--appink);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:kfi .25s ease}
+.screen.on{display:block}
+@keyframes kfi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.pbn{position:absolute;top:8px;left:10px;right:10px;background:#111;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}
+.pbn.on{opacity:1;transform:none}
+.console{background:var(--cbg);color:var(--cink);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--app-disp);font-weight:800;font-size:16px;padding:4px 10px 18px;line-height:1.1}
+.side .lg small{display:block;font-size:11px;opacity:.55;font-weight:500;font-family:var(--app-font)}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.kdot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:kpu 1.6s infinite}
+@keyframes kpu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative;min-width:0}
+.pane{display:none}.pane.on{display:block;animation:kfi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:10px}
+.ph h2{font-family:var(--app-disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--app-disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:kfl .9s}
+@keyframes kfl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg);border-radius:14px;padding:14px;min-width:0}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:knw 2.2s}
+@keyframes knw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07);white-space:nowrap}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:knw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.toast{position:absolute;right:22px;top:18px;background:#111;color:#fff;padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.ttl{font-weight:800;font-size:22px;margin:8px 0 2px;font-family:var(--app-disp)}.sm{font-size:12.5px;opacity:.6}
+.hc{background:var(--appink);color:var(--appbg);border-radius:22px;padding:16px;margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hc b{display:block;font-size:22px;letter-spacing:-.02em;font-family:var(--app-disp)}.hc span{font-size:11.5px;opacity:.7}
+.ln{background:color-mix(in srgb,var(--appink) 6%,var(--appbg));border-radius:14px;padding:12px 14px;margin-top:10px}
+.ln h5{font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ln p{font-size:12.5px;opacity:.7;margin-top:3px}
+.cta{width:100%;background:var(--acc);color:#fff;border-radius:14px;padding:13px;font-weight:700;margin-top:12px}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.two{display:flex;gap:8px;margin-top:10px}.two button{flex:1;padding:11px;border-radius:12px;font-weight:700;font-size:13px}
+.ok{background:#1f7a4a;color:#fff}.no{background:#fde4e4;color:#a12424}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.seg button{border:1px solid rgba(0,0,0,.12);border-radius:20px;padding:6px 12px;font-size:12.5px}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.inp{width:100%;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:11px 12px;margin-top:8px;background:#fff}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%}}
+@media(max-width:760px){.phone{transform:scale(.9);transform-origin:top center;margin-bottom:-70px}.console{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;padding:8px}.side .lg,.side .live{display:none}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.main{padding:16px}}
+</style>
+<style>
+.lenis.lenis-smooth{scroll-behavior:auto}
+body{overflow-x:hidden}
+#aw-ld{position:fixed;inset:0;background:var(--aw-night);z-index:99;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;color:var(--aw-light)}
+#aw-ld b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:min(22vw,260px);line-height:.8}
+#aw-ld span{font-family:var(--aw-body);font-size:13px;opacity:.6;margin-bottom:2vw}
+.aw-note{background:var(--aw-light);color:var(--aw-night);font:500 12px/1.4 var(--aw-body);text-align:center;padding:7px 12px;position:relative;z-index:30}
+.aw-nav{position:fixed;top:30px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;z-index:20;mix-blend-mode:difference;color:#fff;font:500 13px var(--aw-body);pointer-events:none}
+.aw-nav b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:22px;letter-spacing:.02em}
+.aw-hero{position:relative;height:100vh;min-height:680px;overflow:hidden;background:var(--aw-night);color:var(--aw-light)}
+#aw-dust{position:absolute;inset:0;width:100%;height:100%}
+.aw-hero .aw-meta{position:absolute;left:4vw;right:4vw;bottom:5vh;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3vw;font:14px/1.5 var(--aw-body);align-items:end;z-index:2;pointer-events:none}
+.aw-meta p{max-width:42ch;opacity:.82}
+.aw-meta .k{font-family:var(--aw-mono);font-size:12px;opacity:.55;letter-spacing:.04em}
+.aw-meta .n b{display:block;font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:56px;line-height:1;color:var(--aw-acc)}
+.aw-mq{border-block:1px solid color-mix(in srgb,var(--aw-light) 14%,transparent);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--aw-night)}
+.aw-mq div{display:inline-block;animation:awmq 38s linear infinite;font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:44px;letter-spacing:.02em;color:var(--aw-light);text-transform:uppercase}
+.aw-mq i{font-style:normal;color:var(--aw-acc);margin:0 28px;font-size:28px;vertical-align:middle}
+@keyframes awmq{to{transform:translateX(-50%)}}
+.aw-day{position:relative;background:var(--aw-light);color:var(--aw-night)}
+.aw-day .aw-w{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.aw-clock{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 4vw;border-right:1px solid color-mix(in srgb,var(--aw-night) 12%,transparent)}
+.aw-clock small{font-family:var(--aw-mono);font-size:12px;letter-spacing:.06em;opacity:.6;text-transform:uppercase}
+.aw-clock b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:min(15vw,210px);line-height:.85;letter-spacing:-.01em;display:block;margin:10px 0;white-space:nowrap}
+.aw-clock .aw-bar{height:10px;background:color-mix(in srgb,var(--aw-night) 9%,transparent);border-radius:6px;overflow:hidden;max-width:420px}
+.aw-clock .aw-bar i{display:block;height:100%;width:0;background:var(--aw-acc);transition:width .5s}
+.aw-clock em{font:15px/1.5 var(--aw-body);font-style:normal;max-width:34ch;opacity:.75;margin-top:14px}
+.aw-steps{padding:30vh 4vw}
+.aw-st{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .4s}
+.aw-st.on{opacity:1}
+.aw-st h3{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(34px,3.6vw,58px);line-height:1;text-transform:uppercase;margin-bottom:18px}
+.aw-st .pain{font:17px/1.55 var(--aw-body);max-width:44ch}
+.aw-st .fixl{margin-top:18px;padding:14px 16px;border-left:3px solid var(--aw-acc);background:color-mix(in srgb,var(--aw-acc) 11%,transparent);font:15px/1.5 var(--aw-body);max-width:46ch}
+.aw-try{background:var(--aw-stage);padding:14vh 0 8vh}
+.aw-try .aw-hd{padding:0 4vw 6vh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end;color:var(--aw-stageink)}
+.aw-try .aw-hd h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(48px,6.4vw,110px);line-height:.9;text-transform:uppercase}
+.aw-try .aw-hd p{opacity:.78;max-width:46ch;font:16px/1.55 var(--aw-body)}
+.aw-hint{padding:3vh 4vw 0;display:flex;gap:10px;flex-wrap:wrap;font:13px var(--aw-body);color:var(--aw-stageink)}
+.aw-hint span{border:1px solid color-mix(in srgb,var(--aw-stageink) 28%,transparent);border-radius:30px;padding:7px 13px;opacity:.85}
+.aw-ideas{background:var(--aw-light);color:var(--aw-night);padding:14vh 4vw}
+.aw-ideas h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(44px,5.6vw,96px);line-height:.92;text-transform:uppercase;max-width:16ch;margin-bottom:7vh}
+.aw-bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.aw-bx{border-radius:22px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:color-mix(in srgb,var(--aw-night) 7%,var(--aw-light));transition:transform .3s;font-family:var(--aw-body)}
+.aw-bx:hover{transform:translateY(-4px)}
+.aw-bx b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:30px;line-height:1;text-transform:uppercase}
+.aw-bx p{font-size:14.5px;line-height:1.5;opacity:.82;max-width:38ch;margin-top:12px}
+.aw-bx .n{font-family:var(--aw-mono);font-size:12px;opacity:.5}
+.aw-bx.a{grid-column:span 3;background:var(--aw-night);color:var(--aw-light)}
+.aw-bx.b{grid-column:span 3;background:var(--aw-acc);color:var(--aw-onacc)}
+.aw-bx.c,.aw-bx.d,.aw-bx.e{grid-column:span 2}
+.aw-yrs{background:var(--aw-night);color:var(--aw-light);overflow:hidden}
+.aw-track{display:flex;height:100vh;width:max-content}
+.aw-pn{width:72vw;height:100vh;padding:14vh 5vw;border-right:1px solid color-mix(in srgb,var(--aw-light) 12%,transparent);display:flex;flex-direction:column;justify-content:space-between;flex:none;font-family:var(--aw-body)}
+.aw-pn:first-child{width:46vw}
+.aw-pn .t{font-family:var(--aw-mono);font-size:13px;opacity:.6;text-transform:uppercase}
+.aw-pn b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:min(13vw,190px);line-height:.85;color:var(--aw-acc);display:block}
+.aw-pn h4{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:44px;text-transform:uppercase;margin-top:10px;line-height:1}
+.aw-pn p{font-size:18px;line-height:1.5;max-width:40ch;opacity:.85}
+.aw-pn h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(48px,5.6vw,100px);line-height:.9;text-transform:uppercase}
+.aw-close{background:var(--aw-acc);color:var(--aw-onacc);padding:16vh 4vw 8vh}
+.aw-close h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(56px,9vw,170px);line-height:.86;text-transform:uppercase}
+.aw-close .row{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;margin-top:8vh;align-items:end}
+.aw-close p{font:18px/1.55 var(--aw-body);max-width:48ch}
+.aw-close .sig{font-family:var(--aw-mono);font-size:13px;line-height:1.8}
+.aw-close a{display:inline-block;margin-top:22px;background:var(--aw-night);color:var(--aw-light);text-decoration:none;font:700 16px var(--aw-body);padding:15px 28px;border-radius:40px}
+.aw-foot{background:var(--aw-night);color:var(--aw-light);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 4vw;font:12.5px var(--aw-body);opacity:1}
+.aw-foot span{opacity:.6}
+@media(max-width:600px){.aw-nav span{display:none}}
+@media(max-width:900px){.aw-day .aw-w{grid-template-columns:1fr}.aw-clock{position:relative;height:auto;padding:10vh 4vw;border:0}.aw-try .aw-hd,.aw-close .row,.aw-hero .aw-meta{grid-template-columns:1fr}.aw-bx.a,.aw-bx.b,.aw-bx.c,.aw-bx.d,.aw-bx.e{grid-column:span 6}.aw-track{flex-direction:column;width:auto;height:auto}.aw-pn,.aw-pn:first-child{width:auto;height:auto;min-height:60vh}.aw-st{min-height:50vh}.aw-steps{padding:4vh 4vw}.aw-meta .n b{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.aw-mq div{animation:none}}
+
+#aw-3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.aw-hero h1.aw-big{position:absolute;left:4vw;top:16vh;z-index:2;font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(46px,8.4vw,150px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;pointer-events:none;max-width:12ch}
+.aw-hero h1.aw-big span{display:block;overflow:hidden}
+.aw-hero h1.aw-big i{display:block;font-style:normal;transform:translateY(105%);animation:awup 1s cubic-bezier(.2,.8,.2,1) forwards}
+.aw-hero h1.aw-big span:nth-child(2) i{animation-delay:.12s;color:var(--aw-acc)}
+@keyframes awup{to{transform:none}}
+.aw-hero:after{content:"";position:absolute;inset:auto 0 0 0;height:38vh;background:linear-gradient(transparent,var(--aw-night));pointer-events:none;z-index:1}
+@media(max-width:900px){.aw-hero h1.aw-big{top:12vh;font-size:13vw}}
+</style>
+</head><body>
+<div id="aw-ld"><span>Fluffing the first cloud</span><b>0</b></div>
+<div class="aw-note">Concept prepared for Puffy by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<nav class="aw-nav"><b>PUFFY AGENT DESK</b><span>For Mars Bai and the AI operations team</span></nav>
+<section class="aw-hero"><canvas id="aw-3d" aria-hidden="true"></canvas><h1 class="aw-big"><span><i>Agents that act,</i></span><span><i>inside the lines.</i></span></h1>
+<div class="aw-meta"><p>A working customer agent and an approvals console for Puffy. The agent changes orders, starts trial returns and swaps firmness through tools over your real systems, every step is logged, and anything above its limit waits for a person. Move your mouse to tilt the mattress.</p><div class="n"><span class="k">Of every action logged with its tool</span><b>100%</b></div><div class="n"><span class="k">Refund limit without a person, sample</span><b>$300</b></div></div></section>
+<div class="aw-mq"><div>Puffy Lux<i>✶</i>Puffy Royal<i>✶</i>Sleep trial<i>✶</i>Lifetime warranty<i>✶</i>Shopify<i>✶</i>Returns<i>✶</i>Helpdesk<i>✶</i>MCP servers<i>✶</i>Approvals<i>✶</i>Puffy Lux<i>✶</i>Puffy Royal<i>✶</i>Sleep trial<i>✶</i>Lifetime warranty<i>✶</i>Shopify<i>✶</i>Returns<i>✶</i>Helpdesk<i>✶</i>MCP servers<i>✶</i>Approvals<i>✶</i></div></div>
+<section class="aw-day"><div class="aw-w"><div class="aw-clock"><small>One day of agents at Puffy</small><b>07:00</b><div class="aw-bar"><i></i></div><em>A carrier delay hits 214 orders</em></div><div class="aw-steps"><div class="aw-st" data-t="07:00" data-n="A carrier delay hits 214 orders"><h3>Hours of manual updates</h3><p class="pain">People change delivery dates one by one and send messages by hand.</p><p class="fixl">The agent moves every date and tells every customer, with each change logged.</p></div><div class="aw-st" data-t="10:15" data-n="Jordan says it feels too soft"><h3>A return that did not need to happen</h3><p class="pain">A generic reply leads to a return and a lost sale.</p><p class="fixl">The agent checks the night count and offers a topper or a swap inside policy.</p></div><div class="aw-st" data-t="12:40" data-n="A trial return is requested"><h3>Agents with too much power</h3><p class="pain">An agent that can refund anything is a risk nobody signs off.</p><p class="fixl">Clear limits per tool. Refunds above the limit wait for a person.</p></div><div class="aw-st" data-t="15:00" data-n="A warranty photo arrives"><h3>Judgement calls by a bot</h3><p class="pain">Some decisions should never be automatic.</p><p class="fixl">Warranty claims always go to a person, with the evidence gathered first.</p></div><div class="aw-st" data-t="18:00" data-n="The weekly review"><h3>Nobody knows if it is right</h3><p class="pain">Agents run, but nobody measures whether their actions were correct.</p><p class="fixl">Sampled conversations scored every week, by intent.</p></div></div></div></section>
+<section class="aw-try"><div class="aw-hd"><h2>Now run<br>the agent.</h2><p>This is not a picture. Talk to Puffy on the phone. Say it feels too soft and accept the topper, then ask to return it and watch the refund wait for approval on the console because it is above the agent's limit.</p></div>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>AT&amp;T</span></div><div class="view"><div class="pbn" id="pbn"></div>
+
+<div class="screen on" data-s="home">
+ <div class="sm">Night 38 of your sleep trial</div><div class="ttl">Hi Jordan</div>
+ <div class="hc"><div><b>Puffy Lux</b><span>Queen, delivered Nov 1</span></div><div><b>Lifetime</b><span>Warranty</span></div></div>
+ <div class="ln"><h5>How is your sleep?</h5><p>Ask Puffy anything, it can act on your order</p></div>
+ <button class="cta" data-go="chat">Talk to Puffy</button>
+</div>
+<div class="screen" data-s="chat">
+ <div class="sm">Puffy assistant · acts with your permission</div><div class="ttl">Chat</div>
+ <div id="msgs" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div>
+ <div class="seg" id="ask" style="margin-top:10px"><button data-v="firm">It feels too soft</button><button data-v="ret">I want to return it</button><button data-v="move">Change my delivery</button></div>
+</div>
+<div class="screen" data-s="ord">
+ <div class="sm">Orders</div><div class="ttl">My orders</div>
+ <div class="ln"><h5>Puffy Lux, Queen <b id="os">Delivered</b></h5><p id="on">Order #PF-418822</p></div>
+</div>
+<div class="screen" data-s="me">
+ <div class="sm">Account</div><div class="ttl">Me</div>
+ <div class="ln"><h5>Address</h5><p>Austin, TX</p></div>
+</div>
+</div><div class="tabs"><button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H4z"/></svg>Home</button><button data-go="chat" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button><button data-go="ord" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Orders</button><button data-go="me" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Me</button></div></div></div>
+<div class="console"><aside class="side"><div class="lg">Agent Desk<small>Puffy</small></div><button data-p="act" class="on"><span>Agent actions</span></button><button data-p="tools" class=""><span>Tools and limits</span></button><button data-p="eval" class=""><span>Quality</span></button><div class="live"><span class="kdot"></span>Live, linked to the app</div></aside>
+<div class="main"><div class="toast"></div>
+<div class="pane on" data-p="act">
+ <div class="ph"><h2>Agent actions</h2><span>Every step the agent takes, with the tool it used and who approved it</span></div>
+ <div class="kpis"><div class="kpi"><b id="k1">4,812</b><span>Conversations today</span></div><div class="kpi"><b id="k2">71%</b><span>Resolved by the agent</span></div><div class="kpi"><b id="k3">3</b><span>Waiting for a person</span></div><div class="kpi"><b id="k4">0</b><span>Actions outside policy</span></div></div>
+ <div class="grid2"><div class="card"><h3>Needs approval <em>above the agent's limit</em></h3><table class="t" id="ap"><tr><th>Customer</th><th>Proposed</th><th>Why held</th><th></th></tr>
+ <tr><td>M. Chen, Denver</td><td>Refund $1,249 on night 140</td><td>Outside the trial window</td><td><span class="pill a">Review</span></td></tr></table></div>
+ <div class="card"><h3>Live</h3><div class="feed" id="feed"><div><time>10:02</time><span>Agent moved 214 delivery dates after a carrier delay, customers told by SMS</span></div></div></div></div>
+</div>
+<div class="pane" data-p="tools">
+ <div class="ph"><h2>Tools the agent can use</h2><span>MCP servers over your real systems, each with limits</span></div>
+ <div class="card"><table class="t"><tr><th>Tool</th><th>System</th><th>Can</th><th>Limit without a person</th></tr>
+ <tr><td>orders</td><td>Shopify</td><td>Read, change address and date</td><td>Before dispatch only</td></tr>
+ <tr><td>returns</td><td>Returns platform</td><td>Start trial returns, book pickup</td><td>Inside the trial window</td></tr>
+ <tr><td>refunds</td><td>Payments</td><td>Refund or partial refund</td><td>Up to $300</td></tr>
+ <tr><td>exchange</td><td>Shopify and warehouse</td><td>Swap firmness or size</td><td>Same price band</td></tr>
+ <tr><td>warranty</td><td>Helpdesk</td><td>Open claims with photos</td><td>Always to a person</td></tr></table></div>
+</div>
+<div class="pane" data-p="eval">
+ <div class="ph"><h2>Quality</h2><span>Every week, sampled conversations scored by people</span></div>
+ <div class="card"><table class="t"><tr><th>Intent</th><th>Conversations</th><th>Correct action</th><th>Customer rating</th></tr>
+ <tr><td>Too soft or too firm</td><td>1,120</td><td>96%</td><td>4.7</td></tr><tr><td>Trial return</td><td>860</td><td>98%</td><td>4.5</td></tr><tr><td>Delivery change</td><td>1,410</td><td>99%</td><td>4.8</td></tr><tr><td>Warranty</td><td>210</td><td>Handed to a person</td><td>4.4</td></tr></table></div>
+</div></div></div>
+</section>
+<div class="aw-hint"><span>Tap Talk to Puffy</span><span>Tap It feels too soft, then accept</span><span>Tap I want to return it</span><span>Approve the refund on the console</span></div></section>
+<section class="aw-ideas"><h2>What comes after the first year</h2><div class="aw-bento"><div class="aw-bx a"><span class="n">01</span><div><b>Tools with limits</b><p>MCP servers over Shopify, returns and payments, each with its own limit.</p></div></div><div class="aw-bx b"><span class="n">02</span><div><b>Approvals queue</b><p>Anything above a limit waits for a person, with the evidence.</p></div></div><div class="aw-bx c"><span class="n">03</span><div><b>Action log</b><p>Every step traceable to a tool, a policy and a person.</p></div></div><div class="aw-bx d"><span class="n">04</span><div><b>Weekly evals</b><p>Sampled conversations scored by intent.</p></div></div><div class="aw-bx e"><span class="n">05</span><div><b>Internal agents</b><p>The same tools for suppliers, warehouse and finance.</p></div></div></div></section>
+<section class="aw-yrs"><div class="aw-track"><div class="aw-pn"><span class="t">How we would work together</span><h2>Not a project.<br>A team for years.</h2><p>We start with the tools and limits for orders and returns, then grow into approvals, evaluations and internal agents. Same senior team every month, beside your AI operations team.</p></div><div class="aw-pn"><span class="t">Month one</span><div><b>M1</b><h4>Tools and limits</h4></div><p>MCP servers for orders and returns with logging.</p></div><div class="aw-pn"><span class="t">Months two to six</span><div><b>M6</b><h4>Approvals and evals</h4></div><p>A person in the loop above every limit, weekly scoring.</p></div><div class="aw-pn"><span class="t">Year one</span><div><b>Y1</b><h4>Internal agents</h4></div><p>Suppliers, warehouse and finance on the same tools.</p></div><div class="aw-pn"><span class="t">Years two and three</span><div><b>Y3</b><h4>Agents everywhere</h4></div><p>New workflows added as tools, not projects.</p></div></div></section>
+<section class="aw-close"><h2>Built for<br>Puffy.</h2><div class="row"><div><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur. Our CTO is an IIT Roorkee engineer who writes the code himself, and we already run multi stage factory systems in production. Everything on this page is sample data. Tell us which screen would help most and we will build that first.</p><a href="mailto:quantgpttechnologies@gmail.com?subject=Puffy%20yes">Reply yes</a></div><div class="sig">Mohit Meena<br>Co-founder, The Beyond Horizon<br>QuantGPT Technologies Pvt. Ltd.<br>thebeyondhorizon.com</div></div></section>
+<footer class="aw-foot"><span>The Beyond Horizon · QuantGPT Technologies · Ajmer and Jaipur</span><span>Concept only. Sample data. Not affiliated.</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(n){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===n));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===n));$('.view').scrollTop=0}
+function pane(n){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===n));$$('.side button').forEach(b=>b.classList.toggle('on',b.dataset.p===n))}
+function feed(txt,cls){const f=$('#feed');if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+txt+'</span>';f.prepend(d);while(f.children.length>8)f.lastChild.remove()}
+function toast(m){const t=$('.toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+function pbn(m){const b=$('#pbn');b.innerHTML=m;b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),2800)}
+function flash(id,v){const e=document.getElementById(id);if(!e)return;e.textContent=v;const k=e.closest('.kpi');if(k){k.classList.remove('flash');void k.offsetWidth;k.classList.add('flash')}}
+function badge(p,n){const b=$('.side button[data-p="'+p+'"] .ct');if(b){b.textContent=n;b.style.display=n?'':'none'}}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('.side button[data-p]');if(p)pane(p.dataset.p)});
+
+const S={conv:4812,wait:3};
+function m(who,t){const d=document.createElement('div');d.style.cssText='max-width:85%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.35;'+(who==='me'?'align-self:flex-end;background:var(--app-acc,#2B2F44);color:#fff':'align-self:flex-start;background:#eef0f4');d.innerHTML=t;$('#msgs').appendChild(d)}
+m('bot','Hi Jordan, I can see your Puffy Lux, Queen, delivered Nov 1. How can I help?');
+$$('#ask button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;m('me',b.textContent);S.conv++;flash('k1',S.conv.toLocaleString());
+ if(v==='firm'){setTimeout(()=>{m('bot','Most people settle in by night 30, and you are on night 38. I can add a firm topper for $0 under your trial, or swap to Puffy Royal at the price difference. Want the topper?');feed('Agent, Jordan night 38, too soft. Offered firm topper, inside policy, no approval needed');
+   const y=document.createElement('button');y.className='btn';y.textContent='Yes, send the topper';y.onclick=()=>{y.remove();m('me','Yes, send the topper');m('bot','Done. Order #PF-419031 ships tomorrow, free.');feed('Agent used tool exchange, created #PF-419031 topper $0. Logged');pbn('<b>Topper on its way</b><br>Ships tomorrow, free')};$('#msgs').appendChild(y)},600)}
+ if(v==='ret'){setTimeout(()=>{m('bot','You are inside your trial. I have booked a pickup for Friday and your $1,249 refund will go back to your card once it is collected.');$('#os').textContent='Return booked';
+   const tr=document.createElement('tr');tr.className='new';tr.innerHTML='<td>Jordan K., Austin</td><td>Refund $1,249 on night 38</td><td>Over $300, inside the trial</td><td><button class="btn" id="ok">Approve</button></td>';$('#ap tr').after(tr);S.wait++;flash('k3',S.wait);
+   $('#ok').onclick=()=>{$('#ok').outerHTML='<span class="pill g">Approved</span>';S.wait--;flash('k3',S.wait);feed('Person approved Jordan K. refund, agent will release it at pickup')};
+   feed('Agent used tool returns, booked pickup Fri. Refund $1,249 held for approval, above the $300 limit');pbn('<b>Pickup booked</b><br>Friday, refund after collection')},600)}
+ if(v==='move'){setTimeout(()=>{m('bot','Your mattress is already delivered, so there is nothing to move. If you have a new order coming I can change that one.');feed('Agent, delivery change asked on a delivered order. Explained, no action taken')},600)}});
+</script>
+<script>window.__AW={"lines": ["Agents that act,", "inside the lines."], "font": "800 100px sans-serif", "acc": "#E0BE70", "light": "#f7f8fb", "night": "#2B2F44"};
+(function(){
+const ld=document.getElementById('aw-ld'),lb=ld.querySelector('b');let c=0;
+const AW=window.__AW;
+const t=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(t);setTimeout(()=>{ld.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';ld.style.transform='translateY(-100%)';0},250)}lb.textContent=c},40);
+const cv=document.createElement('canvas'),x=cv.getContext('2d');let W,H,P=[],mouse={x:-999,y:-999},DPR=Math.min(2,devicePixelRatio||1);
+function targets(){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#fff';g.textBaseline='alphabetic';
+ const L=AW.lines;let fs=Math.min(W*(W<700?0.18:0.13),H*0.3);const F=s=>AW.font.replace('100px',s+'px');g.font=F(fs);let mw=Math.max(...L.map(l=>g.measureText(l).width));if(mw>W*0.92){fs*=W*0.92/mw;g.font=F(fs)}
+ L.forEach((l,i)=>g.fillText(l,W*0.04,H*0.16+fs*(i+1)*0.98));const d=g.getImageData(0,0,W,H).data,pts=[],step=Math.max(4,Math.round(W/300));
+ for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step)if(d[(yy*W+xx)*4+3]>128)pts.push([xx,yy]);return pts}
+function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}
+const ACC=AW.acc,LIGHT=AW.light;
+function startDust(){if(window.__dustReady)return;size();const T=targets();P=T.map(([tx,ty])=>({x:Math.random()*W,y:-Math.random()*H*0.6,tx,ty,vx:0,vy:0,s:Math.random()*1.4+0.8,g:Math.random()<.12}));
+ for(let i=0;i<260;i++)P.push({x:Math.random()*W,y:Math.random()*H,tx:null,vx:(Math.random()-.5)*.2,vy:Math.random()*.3+.05,s:Math.random()*1.2+.3,g:false});
+ window.__dustReady=true;loop()}
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});cv.addEventListener('mouseleave',()=>mouse.x=-999);
+cv.addEventListener('touchmove',e=>{const r=cv.getBoundingClientRect(),q=e.touches[0];mouse.x=q.clientX-r.left;mouse.y=q.clientY-r.top},{passive:true});
+function loop(){x.clearRect(0,0,W,H);for(const p of P){if(p.tx!==null){const dx=p.tx-p.x,dy=p.ty-p.y;p.vx=(p.vx+dx*0.012)*0.86;p.vy=(p.vy+dy*0.012)*0.86;const mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;if(md<9000){const f=(9000-md)/9000*3;p.vx+=mx/Math.sqrt(md+1)*f;p.vy+=my/Math.sqrt(md+1)*f}}else{if(p.y>H){p.y=-5;p.x=Math.random()*W}}
+ p.x+=p.vx;p.y+=p.vy;x.globalAlpha=p.g?1:(p.tx!==null?.92:.35);x.fillStyle=p.g?ACC:LIGHT;x.fillRect(p.x,p.y,p.s,p.s)}x.globalAlpha=1;requestAnimationFrame(loop)}
+addEventListener('resize',()=>{if(window.__dustReady){size();const T=targets();P.filter(p=>p.tx!==null).forEach((p,i)=>{const t=T[i%T.length];p.tx=t[0];p.ty=t[1]})}});
+if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const lenis=new Lenis({lerp:.1});window.__lenis=lenis;function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+const st=[...document.querySelectorAll('.aw-st')],ck=document.querySelector('.aw-clock b'),em=document.querySelector('.aw-clock em'),bi=document.querySelector('.aw-clock .aw-bar i');
+function act(s,i){st.forEach(z=>z.classList.remove('on'));s.classList.add('on');ck.textContent=s.dataset.t;em.textContent=s.dataset.n;bi.style.width=((i+1)/st.length*100)+'%'}
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
+ if(window.__lenis)window.__lenis.on('scroll',ScrollTrigger.update);
+ st.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:e=>{if(e.isActive)act(s,i)}}));
+ const tr=document.querySelector('.aw-track');if(innerWidth>900)gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.aw-yrs',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
+ gsap.utils.toArray('.aw-bx').forEach((b,i)=>gsap.from(b,{y:40,opacity:0,duration:.8,delay:(i%3)*.08,scrollTrigger:{trigger:b,start:'top 88%'}}));
+}else{st.forEach(s=>s.classList.add('on'))}
+if(st.length)act(st[0],0);
+const nav=document.querySelector('.aw-nav');nav.style.transition='opacity .4s';new IntersectionObserver(es=>es.forEach(en=>nav.style.opacity=en.isIntersecting?1:0),{threshold:.25}).observe(document.querySelector('.aw-hero'));
+})();
+
+setTimeout(()=>{const l=document.getElementById('aw-ld');if(l){l.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';l.style.transform='translateY(-100%)'}},1800);</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const host=document.getElementById('aw-3d');
+const R=new THREE.WebGLRenderer({canvas:host,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(38,1,.1,200);
+const mouse={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth*2-1;mouse.ty=e.clientY/innerHeight*2-1});
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+const C=window.__AW;const ACC=new THREE.Color(C.acc),LIGHT=new THREE.Color(C.light),NIGHT=new THREE.Color(C.night);
+let sy=0;addEventListener('scroll',()=>{sy=scrollY/innerHeight},{passive:true});
+const tick=(({THREE,scene,camera,mouse})=>{
+ camera.position.set(0,0,13);scene.add(new THREE.AmbientLight(0xffffff,.8));const k=new THREE.DirectionalLight(0xffffff,1.1);k.position.set(3,7,8);scene.add(k);const gold=new THREE.PointLight(0xE0BE70,25,30);gold.position.set(8,-2,4);scene.add(gold);
+ const mat=new THREE.Group();scene.add(mat);mat.position.set(6.2,.6,-2);mat.scale.setScalar(.7);mat.rotation.set(.45,-.55,.05);
+ const g=new THREE.BoxGeometry(5,1.1,6.4,30,6,36);const p=g.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const ex=Math.abs(x)/2.5,ez=Math.abs(z)/3.2;const r=Math.max(ex,ez);if(y>0){y+=.12*Math.cos(x*2.4)*Math.cos(z*2.4)*(1-Math.pow(r,6))+.08}const s=1-.06*Math.pow(Math.abs(y)/.55,3);p.setX(i,x*s);p.setZ(i,z*s);p.setY(i,y)}g.computeVertexNormals();
+ const top=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xf7f8fb,roughness:.85}));mat.add(top);
+ const band=new THREE.Mesh(new THREE.BoxGeometry(5.05,.35,6.45),new THREE.MeshStandardMaterial({color:0x536E82,roughness:.6}));band.position.y=-.45;mat.add(band);
+ const clouds=[];for(let c=0;c<9;c++){const cg=new THREE.Group();const n=4+Math.floor(Math.random()*3);for(let i=0;i<n;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.4+Math.random()*.45,20,16),new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.92}));s.position.set(i*.55-n*.25,Math.random()*.25,Math.random()*.3);cg.add(s)}
+  cg.position.set(2.5+Math.random()*9,(Math.random()-.5)*8,-2-Math.random()*5);cg.scale.setScalar(.6+Math.random()*.6);cg.userData={v:.15+Math.random()*.25,x:cg.position.x};scene.add(cg);clouds.push(cg)}
+ const stars=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array([...Array(900)].map(()=> (Math.random()-.5)*30)),3)),new THREE.PointsMaterial({color:0xE0BE70,size:.05}));stars.position.z=-6;scene.add(stars);
+ return (t,sy)=>{mat.position.y=.6+Math.sin(t*.8)*.25;mat.rotation.y=-.55+mouse.x*.35+Math.sin(t*.3)*.1;mat.rotation.x=.45-mouse.y*.15;
+  clouds.forEach(c=>{c.position.x-=c.userData.v*.01;if(c.position.x<1)c.position.x=12});stars.rotation.z=t*.01;camera.position.y=sy*2;camera.lookAt(1.2,sy*2,0)}
+})({THREE,scene,camera,R,mouse,ACC,LIGHT,NIGHT});
+const clock=new THREE.Clock();const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){const t=clock.getElapsedTime();mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;tick&&tick(reduce?0:t,sy);R.render(scene,camera);requestAnimationFrame(loop)}
+loop();
+</script>
+</body></html>
