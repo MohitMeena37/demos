@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>XPLATFORM Ops · a working maintenance app and Odoo style console for XPLATFORM Group</title><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{--aw-night:#111111;--aw-light:#f6f6f4;--aw-acc:#FF9C00;--aw-onacc:#111111;--aw-stage:#151515;--aw-stageink:#f6f6f4;--aw-disp:'Barlow Condensed',sans-serif;--aw-dw:800;--aw-body:'Barlow',sans-serif;--aw-mono:'JetBrains Mono',monospace;--acc:#FC6D02;--appbg:#f6f6f4;--appink:#111111;--cbg:#ffffff;--cink:#111111;--sbg:#ececea;--app-font:'Barlow',sans-serif;--app-disp:'Barlow',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-font-smoothing:antialiased}body{background:var(--aw-night);color:var(--aw-light);font-family:var(--aw-body);font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start;font-family:var(--app-font)}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1.5px rgba(128,128,128,.35);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg);color:var(--appink);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:kfi .25s ease}
+.screen.on{display:block}
+@keyframes kfi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.pbn{position:absolute;top:8px;left:10px;right:10px;background:#111;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}
+.pbn.on{opacity:1;transform:none}
+.console{background:var(--cbg);color:var(--cink);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--app-disp);font-weight:800;font-size:16px;padding:4px 10px 18px;line-height:1.1}
+.side .lg small{display:block;font-size:11px;opacity:.55;font-weight:500;font-family:var(--app-font)}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.kdot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:kpu 1.6s infinite}
+@keyframes kpu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative;min-width:0}
+.pane{display:none}.pane.on{display:block;animation:kfi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:10px}
+.ph h2{font-family:var(--app-disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--app-disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:kfl .9s}
+@keyframes kfl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg);border-radius:14px;padding:14px;min-width:0}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:knw 2.2s}
+@keyframes knw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07);white-space:nowrap}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:knw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.toast{position:absolute;right:22px;top:18px;background:#111;color:#fff;padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.ttl{font-weight:800;font-size:22px;margin:8px 0 2px;font-family:var(--app-disp)}.sm{font-size:12.5px;opacity:.6}
+.hc{background:var(--appink);color:var(--appbg);border-radius:22px;padding:16px;margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hc b{display:block;font-size:22px;letter-spacing:-.02em;font-family:var(--app-disp)}.hc span{font-size:11.5px;opacity:.7}
+.ln{background:color-mix(in srgb,var(--appink) 6%,var(--appbg));border-radius:14px;padding:12px 14px;margin-top:10px}
+.ln h5{font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ln p{font-size:12.5px;opacity:.7;margin-top:3px}
+.cta{width:100%;background:var(--acc);color:#fff;border-radius:14px;padding:13px;font-weight:700;margin-top:12px}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.two{display:flex;gap:8px;margin-top:10px}.two button{flex:1;padding:11px;border-radius:12px;font-weight:700;font-size:13px}
+.ok{background:#1f7a4a;color:#fff}.no{background:#fde4e4;color:#a12424}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.seg button{border:1px solid rgba(0,0,0,.12);border-radius:20px;padding:6px 12px;font-size:12.5px}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.inp{width:100%;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:11px 12px;margin-top:8px;background:#fff}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%}}
+@media(max-width:760px){.phone{transform:scale(.9);transform-origin:top center;margin-bottom:-70px}.console{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;padding:8px}.side .lg,.side .live{display:none}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.main{padding:16px}}
+.cb{width:18px;height:18px;accent-color:#FC6D02}</style>
+<style>
+.lenis.lenis-smooth{scroll-behavior:auto}
+body{overflow-x:hidden}
+#aw-ld{position:fixed;inset:0;background:var(--aw-night);z-index:99;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;color:var(--aw-light)}
+#aw-ld b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:min(22vw,260px);line-height:.8}
+#aw-ld span{font-family:var(--aw-body);font-size:13px;opacity:.6;margin-bottom:2vw}
+.aw-note{background:var(--aw-light);color:var(--aw-night);font:500 12px/1.4 var(--aw-body);text-align:center;padding:7px 12px;position:relative;z-index:30}
+.aw-nav{position:fixed;top:30px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;z-index:20;mix-blend-mode:difference;color:#fff;font:500 13px var(--aw-body);pointer-events:none}
+.aw-nav b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:22px;letter-spacing:.02em}
+.aw-hero{position:relative;height:100vh;min-height:680px;overflow:hidden;background:var(--aw-night);color:var(--aw-light)}
+#aw-dust{position:absolute;inset:0;width:100%;height:100%}
+.aw-hero .aw-meta{position:absolute;left:4vw;right:4vw;bottom:5vh;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3vw;font:14px/1.5 var(--aw-body);align-items:end;z-index:2;pointer-events:none}
+.aw-meta p{max-width:42ch;opacity:.82}
+.aw-meta .k{font-family:var(--aw-mono);font-size:12px;opacity:.55;letter-spacing:.04em}
+.aw-meta .n b{display:block;font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:56px;line-height:1;color:var(--aw-acc)}
+.aw-mq{border-block:1px solid color-mix(in srgb,var(--aw-light) 14%,transparent);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--aw-night)}
+.aw-mq div{display:inline-block;animation:awmq 38s linear infinite;font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:44px;letter-spacing:.02em;color:var(--aw-light);text-transform:uppercase}
+.aw-mq i{font-style:normal;color:var(--aw-acc);margin:0 28px;font-size:28px;vertical-align:middle}
+@keyframes awmq{to{transform:translateX(-50%)}}
+.aw-day{position:relative;background:var(--aw-light);color:var(--aw-night)}
+.aw-day .aw-w{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.aw-clock{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 4vw;border-right:1px solid color-mix(in srgb,var(--aw-night) 12%,transparent)}
+.aw-clock small{font-family:var(--aw-mono);font-size:12px;letter-spacing:.06em;opacity:.6;text-transform:uppercase}
+.aw-clock b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:min(15vw,210px);line-height:.85;letter-spacing:-.01em;display:block;margin:10px 0;white-space:nowrap}
+.aw-clock .aw-bar{height:10px;background:color-mix(in srgb,var(--aw-night) 9%,transparent);border-radius:6px;overflow:hidden;max-width:420px}
+.aw-clock .aw-bar i{display:block;height:100%;width:0;background:var(--aw-acc);transition:width .5s}
+.aw-clock em{font:15px/1.5 var(--aw-body);font-style:normal;max-width:34ch;opacity:.75;margin-top:14px}
+.aw-steps{padding:30vh 4vw}
+.aw-st{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .4s}
+.aw-st.on{opacity:1}
+.aw-st h3{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(34px,3.6vw,58px);line-height:1;text-transform:uppercase;margin-bottom:18px}
+.aw-st .pain{font:17px/1.55 var(--aw-body);max-width:44ch}
+.aw-st .fixl{margin-top:18px;padding:14px 16px;border-left:3px solid var(--aw-acc);background:color-mix(in srgb,var(--aw-acc) 11%,transparent);font:15px/1.5 var(--aw-body);max-width:46ch}
+.aw-try{background:var(--aw-stage);padding:14vh 0 8vh}
+.aw-try .aw-hd{padding:0 4vw 6vh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end;color:var(--aw-stageink)}
+.aw-try .aw-hd h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(48px,6.4vw,110px);line-height:.9;text-transform:uppercase}
+.aw-try .aw-hd p{opacity:.78;max-width:46ch;font:16px/1.55 var(--aw-body)}
+.aw-hint{padding:3vh 4vw 0;display:flex;gap:10px;flex-wrap:wrap;font:13px var(--aw-body);color:var(--aw-stageink)}
+.aw-hint span{border:1px solid color-mix(in srgb,var(--aw-stageink) 28%,transparent);border-radius:30px;padding:7px 13px;opacity:.85}
+.aw-ideas{background:var(--aw-light);color:var(--aw-night);padding:14vh 4vw}
+.aw-ideas h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(44px,5.6vw,96px);line-height:.92;text-transform:uppercase;max-width:16ch;margin-bottom:7vh}
+.aw-bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.aw-bx{border-radius:22px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:color-mix(in srgb,var(--aw-night) 7%,var(--aw-light));transition:transform .3s;font-family:var(--aw-body)}
+.aw-bx:hover{transform:translateY(-4px)}
+.aw-bx b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:30px;line-height:1;text-transform:uppercase}
+.aw-bx p{font-size:14.5px;line-height:1.5;opacity:.82;max-width:38ch;margin-top:12px}
+.aw-bx .n{font-family:var(--aw-mono);font-size:12px;opacity:.5}
+.aw-bx.a{grid-column:span 3;background:var(--aw-night);color:var(--aw-light)}
+.aw-bx.b{grid-column:span 3;background:var(--aw-acc);color:var(--aw-onacc)}
+.aw-bx.c,.aw-bx.d,.aw-bx.e{grid-column:span 2}
+.aw-yrs{background:var(--aw-night);color:var(--aw-light);overflow:hidden}
+.aw-track{display:flex;height:100vh;width:max-content}
+.aw-pn{width:72vw;height:100vh;padding:14vh 5vw;border-right:1px solid color-mix(in srgb,var(--aw-light) 12%,transparent);display:flex;flex-direction:column;justify-content:space-between;flex:none;font-family:var(--aw-body)}
+.aw-pn:first-child{width:46vw}
+.aw-pn .t{font-family:var(--aw-mono);font-size:13px;opacity:.6;text-transform:uppercase}
+.aw-pn b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:min(13vw,190px);line-height:.85;color:var(--aw-acc);display:block}
+.aw-pn h4{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:44px;text-transform:uppercase;margin-top:10px;line-height:1}
+.aw-pn p{font-size:18px;line-height:1.5;max-width:40ch;opacity:.85}
+.aw-pn h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(48px,5.6vw,100px);line-height:.9;text-transform:uppercase}
+.aw-close{background:var(--aw-acc);color:var(--aw-onacc);padding:16vh 4vw 8vh}
+.aw-close h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(56px,9vw,170px);line-height:.86;text-transform:uppercase}
+.aw-close .row{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;margin-top:8vh;align-items:end}
+.aw-close p{font:18px/1.55 var(--aw-body);max-width:48ch}
+.aw-close .sig{font-family:var(--aw-mono);font-size:13px;line-height:1.8}
+.aw-close a{display:inline-block;margin-top:22px;background:var(--aw-night);color:var(--aw-light);text-decoration:none;font:700 16px var(--aw-body);padding:15px 28px;border-radius:40px}
+.aw-foot{background:var(--aw-night);color:var(--aw-light);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 4vw;font:12.5px var(--aw-body);opacity:1}
+.aw-foot span{opacity:.6}
+@media(max-width:600px){.aw-nav span{display:none}}
+@media(max-width:900px){.aw-day .aw-w{grid-template-columns:1fr}.aw-clock{position:relative;height:auto;padding:10vh 4vw;border:0}.aw-try .aw-hd,.aw-close .row,.aw-hero .aw-meta{grid-template-columns:1fr}.aw-bx.a,.aw-bx.b,.aw-bx.c,.aw-bx.d,.aw-bx.e{grid-column:span 6}.aw-track{flex-direction:column;width:auto;height:auto}.aw-pn,.aw-pn:first-child{width:auto;height:auto;min-height:60vh}.aw-st{min-height:50vh}.aw-steps{padding:4vh 4vw}.aw-meta .n b{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.aw-mq div{animation:none}}
+
+#aw-3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.aw-hero h1.aw-big{position:absolute;left:4vw;top:16vh;z-index:2;font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(46px,8.4vw,150px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;pointer-events:none;max-width:12ch}
+.aw-hero h1.aw-big span{display:block;overflow:hidden}
+.aw-hero h1.aw-big i{display:block;font-style:normal;transform:translateY(105%);animation:awup 1s cubic-bezier(.2,.8,.2,1) forwards}
+.aw-hero h1.aw-big span:nth-child(2) i{animation-delay:.12s;color:var(--aw-acc)}
+@keyframes awup{to{transform:none}}
+.aw-hero:after{content:"";position:absolute;inset:auto 0 0 0;height:38vh;background:linear-gradient(transparent,var(--aw-night));pointer-events:none;z-index:1}
+@media(max-width:900px){.aw-hero h1.aw-big{top:12vh;font-size:13vw}}
+</style>
+</head><body>
+<div id="aw-ld"><span>Lowering the cradle</span><b>0</b></div>
+<div class="aw-note">Concept prepared for XPLATFORM Group by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<nav class="aw-nav"><b>XPLATFORM OPS</b><span>For Mr. Samer Harb, XPLATFORM Group</span></nav>
+<section class="aw-hero"><canvas id="aw-3d" aria-hidden="true"></canvas><h1 class="aw-big"><span><i>Every cradle,</i></span><span><i>every inspection,</i></span><span><i>one system.</i></span></h1>
+<div class="aw-meta"><p>A working maintenance app and Odoo style console for XPLATFORM Group. Technicians sign BMU and cradle inspections on a phone, defects tag the unit out and reserve the part, the Ajman factory tracks every fabrication job, and invoices carry UAE VAT or Saudi ZATCA from the same order. Move your mouse to turn the tower.</p><div class="n"><span class="k">Facade access specialist since</span><b>2012</b></div><div class="n"><span class="k">Countries, one system</span><b>UAE · KSA</b></div></div></section>
+<div class="aw-mq"><div>Building Maintenance Units<i>✶</i>Suspended platforms<i>✶</i>Mast climbers<i>✶</i>Glass vacuum lifters<i>✶</i>Steel fabrication<i>✶</i>Ajman<i>✶</i>Riyadh<i>✶</i>Odoo<i>✶</i>ZATCA<i>✶</i>Building Maintenance Units<i>✶</i>Suspended platforms<i>✶</i>Mast climbers<i>✶</i>Glass vacuum lifters<i>✶</i>Steel fabrication<i>✶</i>Ajman<i>✶</i>Riyadh<i>✶</i>Odoo<i>✶</i>ZATCA<i>✶</i></div></div>
+<section class="aw-day"><div class="aw-w"><div class="aw-clock"><small>One day at XPLATFORM</small><b>07:40</b><div class="aw-bar"><i></i></div><em>Teams head to towers</em></div><div class="aw-steps"><div class="aw-st" data-t="07:40" data-n="Teams head to towers"><h3>Inspection dates in spreadsheets</h3><p class="pain">Which unit is due, and which is overdue, lives in a sheet someone updates by hand.</p><p class="fixl">Every unit has its next inspection in the system, and overdue ones show red.</p></div><div class="aw-st" data-t="09:30" data-n="Imran inspects BMU-1"><h3>Paper checklists</h3><p class="pain">Checklists come back days later and certificates wait for the office.</p><p class="fixl">The technician signs on a phone and the certificate goes to the building straight away.</p></div><div class="aw-st" data-t="10:15" data-n="Broken wires on a rope"><h3>Defects that sit</h3><p class="pain">The defect is noted, but the part, the quote and the tag out happen separately and slowly.</p><p class="fixl">The unit is tagged out, the rope is reserved in Ajman and the quote goes out in one step.</p></div><div class="aw-st" data-t="13:00" data-n="Fabrication for a new tower"><h3>Factory progress by phone call</h3><p class="pain">Project managers call the factory to ask where a monorail is.</p><p class="fixl">Each fabrication job shows its stage and ship date.</p></div><div class="aw-st" data-t="16:00" data-n="Invoices for Dubai and Riyadh"><h3>Two tax regimes, two spreadsheets</h3><p class="pain">UAE VAT and Saudi ZATCA e-invoicing are handled differently by hand.</p><p class="fixl">The same order produces the right invoice for each country.</p></div></div></div></section>
+<section class="aw-try"><div class="aw-hd"><h2>Now run<br>the inspection.</h2><p>This is not a picture. Start the BMU inspection on the phone, tick the checks, and mark broken wires on the rope. Watch the console tag the unit out, reserve the rope from the Ajman store and raise the quote with VAT.</p></div>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>du</span></div><div class="view"><div class="pbn" id="pbn"></div>
+
+<div class="screen on" data-s="home">
+ <div class="sm">Maintenance app · Dubai team</div><div class="ttl">Hi Imran</div>
+ <div class="hc"><div><b>4</b><span>Inspections today</span></div><div><b id="sp">2</b><span>Parts in your van</span></div></div>
+ <div class="ln"><h5>Next, 6 month inspection</h5><p>BMU-1, residential tower, Business Bay</p></div>
+ <button class="cta" data-go="chk">Start inspection</button>
+</div>
+<div class="screen" data-s="chk">
+ <div class="sm">BMU-1 · serial XP-BMU-0412 · roof track</div><div class="ttl">Inspection</div>
+ <div id="cl"></div>
+ <div class="sm" style="margin-top:8px">Wire rope condition</div><div class="seg" id="wr"><button data-v="ok" class="on">Good</button><button data-v="worn">Broken wires found</button></div>
+ <button class="cta" id="fin">Finish and sign</button>
+</div>
+<div class="screen" data-s="part">
+ <div class="sm">From the Ajman store</div><div class="ttl">Parts</div>
+ <div class="ln"><h5>Wire rope 8.3 mm, 120 m <b id="wq">3 in stock</b></h5><p>Fits XP BMU series</p></div>
+ <div class="ln"><h5>Overload limit switch <b>6 in stock</b></h5><p>Fits cradle hoists</p></div>
+</div>
+<div class="screen" data-s="me">
+ <div class="sm">This month</div><div class="ttl">Me</div>
+ <div class="ln"><h5>Inspections signed <b id="ins">31</b></h5><p>Certificates sent automatically</p></div>
+</div>
+</div><div class="tabs"><button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H4z"/></svg>Home</button><button data-go="chk" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7H4V5h11"/></svg>Inspect</button><button data-go="part" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Parts</button><button data-go="me" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Me</button></div></div></div>
+<div class="console"><aside class="side"><div class="lg">XPLATFORM Ops<small>Odoo</small></div><button data-p="base" class="on"><span>Installed base</span></button><button data-p="fab" class=""><span>Ajman factory</span></button><button data-p="inv" class=""><span>Invoices, UAE and KSA</span></button><div class="live"><span class="kdot"></span>Live, linked to the app</div></aside>
+<div class="main"><div class="toast"></div>
+<div class="pane on" data-p="base">
+ <div class="ph"><h2>Installed base</h2><span>Every BMU and cradle, its building, its next inspection</span></div>
+ <div class="kpis"><div class="kpi"><b>214</b><span>Units under maintenance, UAE and KSA</span></div><div class="kpi"><b id="k2">12</b><span>Inspections due this week</span></div><div class="kpi"><b id="k3">3</b><span>Units with an open defect</span></div><div class="kpi"><b id="k4">AED 418K</b><span>Contracts renewing this quarter</span></div></div>
+ <div class="grid2"><div class="card"><h3>Due and overdue</h3><table class="t" id="due"><tr><th>Unit</th><th>Building</th><th>Due</th><th>Status</th></tr>
+ <tr><td>XP-BMU-0412</td><td>Tower, Business Bay</td><td>Today</td><td id="s1"><span class="pill a">In progress</span></td></tr>
+ <tr><td>XP-CR-1180</td><td>Hotel, JBR</td><td>Dec 10</td><td><span class="pill g">Booked</span></td></tr>
+ <tr><td>XP-BMU-0377</td><td>Office, Riyadh</td><td>Dec 4</td><td><span class="pill r">Overdue 4 days</span></td></tr></table></div>
+ <div class="card"><h3>Live</h3><div class="feed" id="feed"><div><time>07:40</time><span>4 inspection teams checked in, Dubai, Sharjah and Riyadh</span></div></div></div></div>
+</div>
+<div class="pane" data-p="fab">
+ <div class="ph"><h2>Ajman factory</h2><span>Fabrication jobs, stage by stage</span></div>
+ <div class="card"><table class="t"><tr><th>Job</th><th>Product</th><th>Stage</th><th>Ship</th></tr>
+ <tr><td>FAB-2207</td><td>Monorail, 48 m</td><td>Welding, 60%</td><td>Dec 19</td></tr><tr><td>FAB-2211</td><td>Cradle, 6 m aluminium</td><td>Painting</td><td>Dec 12</td></tr><tr><td>FAB-2214</td><td>Glass cutting table</td><td>Cutting</td><td>Jan 3</td></tr></table></div>
+</div>
+<div class="pane" data-p="inv">
+ <div class="ph"><h2>Invoices, UAE and KSA</h2><span>VAT in the UAE, ZATCA e-invoices in Saudi, from the same order</span></div>
+ <div class="card"><table class="t" id="iv"><tr><th>Invoice</th><th>Customer</th><th>Country</th><th>Amount</th><th>Status</th></tr>
+ <tr><td>INV-UAE-5521</td><td>Facility manager, Dubai</td><td>UAE</td><td>AED 14,200</td><td><span class="pill g">VAT 5% applied</span></td></tr>
+ <tr><td>INV-KSA-0918</td><td>Contractor, Riyadh</td><td>KSA</td><td>SAR 38,600</td><td><span class="pill g">ZATCA cleared</span></td></tr></table></div>
+</div></div></div>
+</section>
+<div class="aw-hint"><span>Tap Start inspection</span><span>Tick all five checks</span><span>Pick Broken wires found, finish</span><span>Open Invoices, UAE and KSA</span></div></section>
+<section class="aw-ideas"><h2>What comes after the first year</h2><div class="aw-bento"><div class="aw-bx a"><span class="n">01</span><div><b>Installed base</b><p>Every unit, building and inspection date in Odoo.</p></div></div><div class="aw-bx b"><span class="n">02</span><div><b>Phone inspections</b><p>Signed checklists and instant certificates.</p></div></div><div class="aw-bx c"><span class="n">03</span><div><b>Defect to quote</b><p>Tag out, part reserved and quote sent in one step.</p></div></div><div class="aw-bx d"><span class="n">04</span><div><b>Factory jobs</b><p>Fabrication stages and ship dates for every project.</p></div></div><div class="aw-bx e"><span class="n">05</span><div><b>UAE and KSA</b><p>VAT and ZATCA invoicing from the same order.</p></div></div></div></section>
+<section class="aw-yrs"><div class="aw-track"><div class="aw-pn"><span class="t">How we would work together</span><h2>Not a project.<br>A team for years.</h2><p>We start with the installed base and inspections in Odoo, then add the factory, spare parts and Saudi invoicing. Same senior team every month, the Odoo owner you are hiring for, as a team.</p></div><div class="aw-pn"><span class="t">Month one</span><div><b>M1</b><h4>Installed base</h4></div><p>Every BMU and cradle with its next inspection.</p></div><div class="aw-pn"><span class="t">Months two to six</span><div><b>M6</b><h4>Inspections and parts</h4></div><p>Phone checklists, certificates, defects to quotes, spare parts stock.</p></div><div class="aw-pn"><span class="t">Year one</span><div><b>Y1</b><h4>Factory and invoicing</h4></div><p>Fabrication jobs, UAE VAT and ZATCA from one order.</p></div><div class="aw-pn"><span class="t">Years two and three</span><div><b>Y3</b><h4>Contracts that renew</h4></div><p>Maintenance contracts renewed and priced from real history.</p></div></div></section>
+<section class="aw-close"><h2>Built for<br>XPLATFORM.</h2><div class="row"><div><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur. Our CTO is an IIT Roorkee engineer who writes the code himself, and we already run multi stage factory systems in production. Everything on this page is sample data. Tell us which screen would help most and we will build that first.</p><a href="mailto:quantgpttechnologies@gmail.com?subject=XPLATFORM%20yes">Reply yes</a></div><div class="sig">Mohit Meena<br>Co-founder, The Beyond Horizon<br>QuantGPT Technologies Pvt. Ltd.<br>thebeyondhorizon.com</div></div></section>
+<footer class="aw-foot"><span>The Beyond Horizon · QuantGPT Technologies · Ajmer and Jaipur</span><span>Concept only. Sample data. Not affiliated.</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(n){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===n));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===n));$('.view').scrollTop=0}
+function pane(n){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===n));$$('.side button').forEach(b=>b.classList.toggle('on',b.dataset.p===n))}
+function feed(txt,cls){const f=$('#feed');if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+txt+'</span>';f.prepend(d);while(f.children.length>8)f.lastChild.remove()}
+function toast(m){const t=$('.toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+function pbn(m){const b=$('#pbn');b.innerHTML=m;b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),2800)}
+function flash(id,v){const e=document.getElementById(id);if(!e)return;e.textContent=v;const k=e.closest('.kpi');if(k){k.classList.remove('flash');void k.offsetWidth;k.classList.add('flash')}}
+function badge(p,n){const b=$('.side button[data-p="'+p+'"] .ct');if(b){b.textContent=n;b.style.display=n?'':'none'}}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('.side button[data-p]');if(p)pane(p.dataset.p)});
+
+const CK=['Track and rails secure','Brakes tested','Overload device tested at 125%','Emergency descent works','Cradle and gate interlocks'];
+$('#cl').innerHTML=CK.map((c,i)=>'<label class="ln" style="display:flex;gap:10px;align-items:center"><input type="checkbox" class="cb" data-i="'+i+'"><span>'+c+'</span></label>').join('');
+$$('#wr button').forEach(b=>b.onclick=()=>{$$('#wr button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+const S={ins:31,def:3,due:12};
+$('#fin').onclick=()=>{const n=$$('.cb:checked').length;if(n<CK.length){toast((CK.length-n)+' checks left');return}const worn=$('#wr .on').dataset.v==='worn';S.ins++;S.due--;$('#ins').textContent=S.ins;flash('k2',S.due);
+ if(worn){S.def++;flash('k3',S.def);$('#s1').innerHTML='<span class="pill r">Defect, unit tagged out</span>';$('#wq').textContent='2 in stock, 1 reserved';
+  const tr=document.createElement('tr');tr.className='new';tr.innerHTML='<td>INV-UAE-5530</td><td>Tower owner, Business Bay</td><td>UAE</td><td>AED 9,850</td><td><span class="pill a">Quote sent, VAT 5%</span></td>';$('#iv tr').after(tr);
+  feed('XP-BMU-0412 failed wire rope check. Unit tagged out, rope reserved from Ajman, quote AED 9,850 sent to the owner');pbn('<b>Defect logged</b><br>Unit tagged out, quote sent to the owner')}
+ else{$('#s1').innerHTML='<span class="pill g">Passed, certificate sent</span>';feed('XP-BMU-0412 passed. Certificate emailed to the building, next inspection June 8');pbn('<b>Signed</b><br>Certificate sent to the building')}
+ go('home');$$('.cb').forEach(c=>c.checked=false)};
+</script>
+<script>window.__AW={"lines": ["Every cradle,", "every inspection,", "one system."], "font": "800 100px sans-serif", "acc": "#FF9C00", "light": "#f6f6f4", "night": "#111111"};
+(function(){
+const ld=document.getElementById('aw-ld'),lb=ld.querySelector('b');let c=0;
+const AW=window.__AW;
+const t=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(t);setTimeout(()=>{ld.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';ld.style.transform='translateY(-100%)';0},250)}lb.textContent=c},40);
+const cv=document.createElement('canvas'),x=cv.getContext('2d');let W,H,P=[],mouse={x:-999,y:-999},DPR=Math.min(2,devicePixelRatio||1);
+function targets(){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#fff';g.textBaseline='alphabetic';
+ const L=AW.lines;let fs=Math.min(W*(W<700?0.18:0.13),H*0.3);const F=s=>AW.font.replace('100px',s+'px');g.font=F(fs);let mw=Math.max(...L.map(l=>g.measureText(l).width));if(mw>W*0.92){fs*=W*0.92/mw;g.font=F(fs)}
+ L.forEach((l,i)=>g.fillText(l,W*0.04,H*0.16+fs*(i+1)*0.98));const d=g.getImageData(0,0,W,H).data,pts=[],step=Math.max(4,Math.round(W/300));
+ for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step)if(d[(yy*W+xx)*4+3]>128)pts.push([xx,yy]);return pts}
+function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}
+const ACC=AW.acc,LIGHT=AW.light;
+function startDust(){if(window.__dustReady)return;size();const T=targets();P=T.map(([tx,ty])=>({x:Math.random()*W,y:-Math.random()*H*0.6,tx,ty,vx:0,vy:0,s:Math.random()*1.4+0.8,g:Math.random()<.12}));
+ for(let i=0;i<260;i++)P.push({x:Math.random()*W,y:Math.random()*H,tx:null,vx:(Math.random()-.5)*.2,vy:Math.random()*.3+.05,s:Math.random()*1.2+.3,g:false});
+ window.__dustReady=true;loop()}
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});cv.addEventListener('mouseleave',()=>mouse.x=-999);
+cv.addEventListener('touchmove',e=>{const r=cv.getBoundingClientRect(),q=e.touches[0];mouse.x=q.clientX-r.left;mouse.y=q.clientY-r.top},{passive:true});
+function loop(){x.clearRect(0,0,W,H);for(const p of P){if(p.tx!==null){const dx=p.tx-p.x,dy=p.ty-p.y;p.vx=(p.vx+dx*0.012)*0.86;p.vy=(p.vy+dy*0.012)*0.86;const mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;if(md<9000){const f=(9000-md)/9000*3;p.vx+=mx/Math.sqrt(md+1)*f;p.vy+=my/Math.sqrt(md+1)*f}}else{if(p.y>H){p.y=-5;p.x=Math.random()*W}}
+ p.x+=p.vx;p.y+=p.vy;x.globalAlpha=p.g?1:(p.tx!==null?.92:.35);x.fillStyle=p.g?ACC:LIGHT;x.fillRect(p.x,p.y,p.s,p.s)}x.globalAlpha=1;requestAnimationFrame(loop)}
+addEventListener('resize',()=>{if(window.__dustReady){size();const T=targets();P.filter(p=>p.tx!==null).forEach((p,i)=>{const t=T[i%T.length];p.tx=t[0];p.ty=t[1]})}});
+if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const lenis=new Lenis({lerp:.1});window.__lenis=lenis;function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+const st=[...document.querySelectorAll('.aw-st')],ck=document.querySelector('.aw-clock b'),em=document.querySelector('.aw-clock em'),bi=document.querySelector('.aw-clock .aw-bar i');
+function act(s,i){st.forEach(z=>z.classList.remove('on'));s.classList.add('on');ck.textContent=s.dataset.t;em.textContent=s.dataset.n;bi.style.width=((i+1)/st.length*100)+'%'}
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
+ if(window.__lenis)window.__lenis.on('scroll',ScrollTrigger.update);
+ st.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:e=>{if(e.isActive)act(s,i)}}));
+ const tr=document.querySelector('.aw-track');if(innerWidth>900)gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.aw-yrs',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
+ gsap.utils.toArray('.aw-bx').forEach((b,i)=>gsap.from(b,{y:40,opacity:0,duration:.8,delay:(i%3)*.08,scrollTrigger:{trigger:b,start:'top 88%'}}));
+}else{st.forEach(s=>s.classList.add('on'))}
+if(st.length)act(st[0],0);
+const nav=document.querySelector('.aw-nav');nav.style.transition='opacity .4s';new IntersectionObserver(es=>es.forEach(en=>nav.style.opacity=en.isIntersecting?1:0),{threshold:.25}).observe(document.querySelector('.aw-hero'));
+})();
+
+setTimeout(()=>{const l=document.getElementById('aw-ld');if(l){l.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';l.style.transform='translateY(-100%)'}},1800);</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const host=document.getElementById('aw-3d');
+const R=new THREE.WebGLRenderer({canvas:host,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(38,1,.1,200);
+const mouse={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth*2-1;mouse.ty=e.clientY/innerHeight*2-1});
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+const C=window.__AW;const ACC=new THREE.Color(C.acc),LIGHT=new THREE.Color(C.light),NIGHT=new THREE.Color(C.night);
+let sy=0;addEventListener('scroll',()=>{sy=scrollY/innerHeight},{passive:true});
+const tick=(({THREE,scene,camera,mouse})=>{
+ camera.position.set(0,0,14);scene.add(new THREE.AmbientLight(0xffffff,.5));const k=new THREE.DirectionalLight(0xfff1dd,1.4);k.position.set(-4,8,8);scene.add(k);
+ const grp=new THREE.Group();scene.add(grp);grp.position.set(6.4,-2.2,-2);grp.rotation.y=-.5;grp.scale.setScalar(.6);
+ const glass=new THREE.MeshPhysicalMaterial({color:0x8fb3cc,metalness:.6,roughness:.08,transparent:true,opacity:.85});
+ const tower=new THREE.Mesh(new THREE.BoxGeometry(3.4,11,3.4),glass);tower.position.y=1.5;grp.add(tower);
+ const lines=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.4,11,3.4,1,22,1)),new THREE.LineBasicMaterial({color:0x2a3a46}));lines.position.y=1.5;grp.add(lines);
+ const orange=new THREE.MeshStandardMaterial({color:0xFF9C00,roughness:.4,metalness:.3}),dark=new THREE.MeshStandardMaterial({color:0x1b1b1b,roughness:.5});
+ const track=new THREE.Mesh(new THREE.TorusGeometry(1.4,.05,6,48),dark);track.rotation.x=Math.PI/2;track.position.y=7.1;grp.add(track);
+ const bmu=new THREE.Group();grp.add(bmu);bmu.position.y=7.3;
+ const base=new THREE.Mesh(new THREE.BoxGeometry(.9,.5,.9),orange);bmu.add(base);
+ const mast=new THREE.Mesh(new THREE.BoxGeometry(.25,1.2,.25),orange);mast.position.y=.8;bmu.add(mast);
+ const jib=new THREE.Mesh(new THREE.BoxGeometry(3.2,.2,.25),orange);jib.position.set(1.6,1.35,0);bmu.add(jib);
+ const ropeG=new THREE.BufferGeometry();const rp=new Float32Array(6);ropeG.setAttribute('position',new THREE.BufferAttribute(rp,3));const rope=new THREE.LineSegments(ropeG,new THREE.LineBasicMaterial({color:0x111111}));grp.add(rope);
+ const cradle=new THREE.Group();grp.add(cradle);const cb=new THREE.Mesh(new THREE.BoxGeometry(1.6,.5,.55),orange);cradle.add(cb);
+ const rail=new THREE.Mesh(new THREE.BoxGeometry(1.6,.05,.55),dark);rail.position.y=.45;cradle.add(rail);
+ [-.75,.75].forEach(x=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.05,.45,.05),dark);p.position.set(x,.22,.26);cradle.add(p)});
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.MeshStandardMaterial({color:0x1d1d1d}));ground.rotation.x=-Math.PI/2;ground.position.y=-4;grp.add(ground);
+ const v=new THREE.Vector3();
+ return (t,sy)=>{const a=Math.sin(t*.25)*1.2;bmu.rotation.y=a;const tip=new THREE.Vector3(3.1,1.35,0).applyAxisAngle(new THREE.Vector3(0,1,0),a).add(bmu.position);
+  const h=7.0-((Math.sin(t*.5)+1)/2)*9.5;cradle.position.set(tip.x,h,tip.z);cradle.rotation.y=a;rp.set([tip.x,tip.y,tip.z,tip.x,h+.5,tip.z]);ropeG.attributes.position.needsUpdate=true;
+  grp.rotation.y=-.5+mouse.x*.4;camera.position.y=1+sy*2-mouse.y*.5;camera.lookAt(1.6,1+sy*2,0)}
+})({THREE,scene,camera,R,mouse,ACC,LIGHT,NIGHT});
+const clock=new THREE.Clock();const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){const t=clock.getElapsedTime();mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;tick&&tick(reduce?0:t,sy);R.render(scene,camera);requestAnimationFrame(loop)}
+loop();
+</script>
+</body></html>
