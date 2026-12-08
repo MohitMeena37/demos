@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Matsuri Night Picnic, a working prototype</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/600.css">
-<style>:root{--bg:#14110F;--ink:#F6EFE4;--acc:#E5482E;--disp:'Fraunces';--body:'Noto Sans JP';--appbg:#1E1A17;--appink:#F6EFE4;--cbg:#FBF7F1;--cink:#1E1A17;--sbg:#F1EADF;--dispw:600}
+<meta name="robots" content="noindex,nofollow"><title>Matsuri Night Picnic, a working prototype</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/600.css">
+<style>:root{--bg:#14110F;--ink:#F6EFE4;--acc:#E5482E;--disp:'Anton';--body:'Noto Sans JP';--appbg:#1E1A17;--appink:#F6EFE4;--cbg:#FBF7F1;--cink:#1E1A17;--sbg:#F1EADF;--dispw:600;--night:#14110F;--flour:#F6EFE4;--gold:#E5482E;--mono:'IBM Plex Mono',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-font-smoothing:antialiased}
 body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
@@ -91,6 +91,66 @@ footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:
 @media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+html.lenis{height:auto}.console,.phone{--disp:var(--body)}.console .ph h2{font-weight:800}.lenis.lenis-smooth{scroll-behavior:auto}
+body{background:var(--night);color:var(--flour);overflow-x:hidden}
+.note{background:var(--flour);color:var(--night)}
+#ld{position:fixed;inset:0;background:var(--night);z-index:99;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;color:var(--flour)}
+#ld b{font-family:var(--disp);font-size:min(22vw,260px);line-height:.8;font-weight:400}#ld span{font-size:13px;opacity:.6;margin-bottom:2vw}
+.nav{position:fixed;top:30px;left:0;right:0;display:flex;justify-content:space-between;padding:14px 4vw;z-index:20;mix-blend-mode:difference;color:#fff;font-size:13px}
+.nav b{font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:.02em}
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%}
+.hero .meta{position:absolute;left:4vw;right:4vw;bottom:5vh;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3vw;font-size:14px;align-items:end;z-index:2}
+.hero .meta p{max-width:40ch;opacity:.8}.hero .meta .k{font-family:var(--mono);font-size:12px;opacity:.55;letter-spacing:.04em}
+.hero .meta .num b{display:block;font-family:var(--disp);font-size:56px;font-weight:400;line-height:1;color:var(--gold)}
+.mq{border-block:1px solid rgba(246,241,231,.14);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--night)}
+.mq div{display:inline-block;animation:mq 38s linear infinite;font-family:var(--disp);font-size:44px;letter-spacing:.02em;color:var(--flour)}
+.mq i{font-style:normal;color:var(--gold);margin:0 28px;font-size:28px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+.day{position:relative;background:var(--flour);color:var(--night)}
+.day .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.day .clock{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 4vw;border-right:1px solid rgba(0,0,0,.1)}
+.day .clock small{font-family:var(--mono);font-size:12px;letter-spacing:.06em;opacity:.6}
+.day .clock b{font-family:var(--disp);font-weight:400;font-size:min(17vw,230px);line-height:.85;letter-spacing:-.01em;display:block;margin:10px 0}
+.day .clock .silo{height:10px;background:rgba(0,0,0,.08);border-radius:6px;overflow:hidden;max-width:420px}.day .clock .silo i{display:block;height:100%;width:0;background:var(--gold)}
+.day .clock em{font-style:normal;font-size:15px;max-width:34ch;opacity:.75;margin-top:14px}
+.day .steps{padding:30vh 4vw 30vh}
+.day .st{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .4s}
+.day .st.on{opacity:1}
+.day .st h3{font-family:var(--disp);font-weight:400;font-size:clamp(34px,3.6vw,58px);line-height:1;text-transform:uppercase;margin-bottom:18px}
+.day .st .pain{font-size:17px;line-height:1.55;max-width:44ch}
+.day .st .fixl{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(200,150,46,.1);font-size:15px;max-width:46ch}
+.try{background:var(--night);padding:14vh 0 8vh}
+.try .hd{padding:0 4vw 6vh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end}
+.try .hd h2{font-family:var(--disp);font-weight:400;font-size:clamp(48px,6.4vw,110px);line-height:.9;text-transform:uppercase}
+.try .hd p{opacity:.75;max-width:44ch;font-size:16px}
+.try .hint span{border-color:rgba(246,241,231,.25)}
+.ideas{background:var(--flour);color:var(--night);padding:14vh 4vw}
+.ideas h2{font-family:var(--disp);font-weight:400;font-size:clamp(44px,5.6vw,96px);line-height:.92;text-transform:uppercase;max-width:16ch;margin-bottom:7vh}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bx{border-radius:22px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:#EDE5D4;transition:transform .3s}
+.bx:hover{transform:translateY(-4px)}
+.bx b{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase}
+.bx p{font-size:14.5px;opacity:.8;max-width:38ch}.bx .n{font-family:var(--mono);font-size:12px;opacity:.5}
+.bx.a{grid-column:span 3;background:var(--night);color:var(--flour)}.bx.b{grid-column:span 3;background:var(--gold);color:var(--night)}.bx.c{grid-column:span 2}.bx.d{grid-column:span 2}.bx.e{grid-column:span 2}
+.yrs{background:var(--night);overflow:hidden}
+.yrs .track{display:flex;height:100vh;width:max-content}
+.yrs .pn{width:72vw;height:100vh;padding:14vh 5vw;border-right:1px solid rgba(246,241,231,.12);display:flex;flex-direction:column;justify-content:space-between;flex:none}
+.yrs .pn:first-child{width:46vw}
+.yrs .pn .t{font-family:var(--mono);font-size:13px;opacity:.6}
+.yrs .pn b{font-family:var(--disp);font-weight:400;font-size:min(13vw,190px);line-height:.85;color:var(--gold);display:block}
+.yrs .pn h4{font-family:var(--disp);font-weight:400;font-size:44px;text-transform:uppercase;margin-top:10px}
+.yrs .pn p{font-size:18px;line-height:1.5;max-width:40ch;opacity:.85}
+.yrs .pn.i h2{font-family:var(--disp);font-weight:400;font-size:clamp(48px,5.6vw,100px);line-height:.9;text-transform:uppercase}
+.close{background:var(--gold);color:var(--night);padding:16vh 4vw 8vh}
+.close h2{font-family:var(--disp);font-weight:400;font-size:clamp(56px,9vw,170px);line-height:.86;text-transform:uppercase}
+.close .row{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;margin-top:8vh;align-items:end}
+.close p{font-size:18px;line-height:1.55;max-width:46ch}
+.close .sig{font-family:var(--mono);font-size:13px;line-height:1.8}
+footer{background:var(--night);color:var(--flour)}
+@media(max-width:900px){.day .wrap{grid-template-columns:1fr}.day .clock{position:relative;height:auto;padding:10vh 4vw}.try .hd,.close .row,.hero .meta{grid-template-columns:1fr}.bx.a,.bx.b,.bx.c,.bx.d,.bx.e{grid-column:span 6}.yrs .track{flex-direction:column;width:auto;height:auto}.yrs .pn,.yrs .pn:first-child{width:auto;height:auto;min-height:60vh}}
+@media(prefers-reduced-motion:reduce){.mq div{animation:none}}
+
 .phone .scr{color:#F6EFE4}
 .lant{height:180px;border-radius:22px;background:radial-gradient(circle at 30% 40%,#ffb15c 0 6%,transparent 7%),radial-gradient(circle at 60% 30%,#ff7a45 0 5%,transparent 6%),radial-gradient(circle at 78% 55%,#ffd27a 0 4%,transparent 5%),linear-gradient(160deg,#2a1d33,#14110F);position:relative;margin-top:6px}
 .lant b{position:absolute;left:16px;bottom:14px;font-family:'Fraunces',serif;font-size:26px}
@@ -105,9 +165,14 @@ footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:
 .meter{height:22px;border-radius:12px;overflow:hidden;display:flex;margin:10px 0}.meter i{display:block;height:100%;transition:width .6s}
 .big{font-family:'Fraunces',serif;font-size:36px}
 </style></head><body>
+<div id="ld"><span>Lighting the lanterns</span><b>0</b></div>
 <div class="note">Concept prepared for Jon &amp; Coo Inc. by The Beyond Horizon. Not affiliated. Sample data only.</div>
-<header class="top"><div class="brand">Matsuri<small>by Jon & Coo · Night Picnic prototype</small></div><div class="by">Working prototype by The Beyond Horizon</div></header>
-<section class="hero"><div><div class="for">For Ko Takahashi, CEO and Founder</div><h1>Controlled chaos, with a console behind it.</h1></div><p>A traveler in Shinjuku joins tonight's Night Picnic, gets mixed into a circle of locals and visitors, and breaks the ice in two languages. The host watches the mix, the arrivals and the mood live. Join on the phone and watch the console.</p></section>
+<nav class="nav"><b>MATSURI NIGHT PICNIC</b><span>For Ko Takahashi, CEO and Founder</span></nav>
+<section class="hero"><canvas id="dust" aria-label="STRANGERS AT SEVEN. FRIENDS BY TEN."></canvas>
+<div class="meta"><p>An engine for the mix. Travelers join in one tap, circles are balanced between locals and travelers as people arrive, and the host sees every circle live.</p><div class="num"><span class="k">Joined tonight, sample</span><b>41</b></div><div class="num"><span class="k">Locals to travelers, sample</span><b>22 : 19</b></div></div></section>
+<div class="mq"><div>SHINJUKU<i>✶</i>NIGHT PICNIC<i>✶</i>CULTURE OS<i>✶</i>LOCALS<i>✶</i>TRAVELERS<i>✶</i>ICEBREAKER<i>✶</i>LANTERNS<i>✶</i>MATSURI<i>✶</i>SHINJUKU<i>✶</i>NIGHT PICNIC<i>✶</i>CULTURE OS<i>✶</i>LOCALS<i>✶</i>TRAVELERS<i>✶</i>ICEBREAKER<i>✶</i>LANTERNS<i>✶</i>MATSURI<i>✶</i></div></div>
+<section class="day"><div class="wrap"><div class="clock"><small>ONE NIGHT PICNIC</small><b>18:30</b><div class="silo"><i></i></div><em>Joined</em></div><div class="steps"><div class="st" data-t="18:30" data-n="Joined"><h3>The join</h3><p class="pain">Travelers find the picnic through a post and message to ask what to bring.</p><p class="fixl">One tap to join, with the price and what to bring.</p></div><div class="st" data-t="19:00" data-n="Circles forming"><h3>The mix</h3><p class="pain">Five travelers sit together and it turns into a tour group.</p><p class="fixl">Circles balanced by language and interests, rebalanced as people arrive.</p></div><div class="st" data-t="19:10" data-n="Checked in"><h3>The arrival</h3><p class="pain">People arrive late and do not know where to go.</p><p class="fixl">Check in shows the circle and who is waving.</p></div><div class="st" data-t="19:20" data-n="Talking"><h3>The silence</h3><p class="pain">Language gaps make the first ten minutes awkward.</p><p class="fixl">A bilingual icebreaker gets every circle talking.</p></div><div class="st" data-t="21:00" data-n="Quiet circle"><h3>The host</h3><p class="pain">One host cannot watch every circle at 400 people.</p><p class="fixl">A live mix meter that flags quiet circles.</p></div></div></div></section>
+<section class="try"><div class="hd"><h2>Now join<br>tonight.</h2><p>Join as a traveler, check in to your circle and watch the host console rebalance the mix.</p></div>
 <section class="stage">
 <div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>docomo</span></div><div class="view">
 <div class="banner" id="bn"></div>
@@ -149,15 +214,15 @@ footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:
  <tr><td>Shinjuku</td><td>310</td><td>6</td><td><span class="pill g">Weekly</span></td></tr><tr><td>Asakusa</td><td>140</td><td>2</td><td><span class="pill a">Pilot Jan</span></td></tr><tr><td>Osaka Namba</td><td>95</td><td>0</td><td><span class="pill">Find hosts</span></td></tr></tbody></table></div>
 </div>
 </div></div>
-</section>
-<div class="hint"><span>Join tonight's Night Picnic on the phone</span><span>Check in at the park gate</span><span>Open Icebreaker and send an answer</span><span>Watch the mix meter between locals and travelers</span></div>
-<section class="story">
-<div class="row"><div><h4>What we saw</h4><p>Ko, you wrote that Matsuri is not just an event app but an engine to spark real interaction, starting with Night Picnics in Shinjuku where locals and travelers mix. The magic of a matsuri depends on the mix. If one circle has five travelers and no locals, it becomes a tour group. Running that balance by hand works for 40 people. It does not work for 400 across three cities.</p></div><div><h4>What this prototype does</h4><ul><li>Join tonight in one tap with the price and what to bring</li><li>Circles mixed by language and interests, rebalanced as people arrive</li><li>A bilingual icebreaker that gets a circle talking in minutes</li><li>A host console with a live mix meter and quiet circle alerts</li><li>A city view for the waitlist and local hosts in the next neighbourhoods</li></ul></div><div><h4>Bigger ideas</h4><ul><li>Local host program where residents earn by running circles</li><li>Partnerships with hostels and capsule hotels for traveler flow</li><li>Seasonal matsuri passes for repeat visitors</li><li>Culture OS data on which mixes create lasting friendships</li></ul></div></div>
-<div class="years"><div class="yr"><b>Month 1</b><i>Pair team</i><p>Two engineers build alongside you in your Rust, Python and TypeScript stack.</p></div><div class="yr"><b>Months 2 to 6</b><i>Matsuri app</i><p>Joining, circles, icebreakers and the host console go live in Shinjuku.</p></div><div class="yr"><b>Year 1</b><i>Three cities</i><p>Asakusa and Osaka run on local hosts with the same engine.</p></div><div class="yr"><b>Years 2 and 3</b><i>Culture OS</i><p>The platform other cities and brands use to run their own matsuri nights.</p></div></div>
-<p class="ask">You are already building it yourself. We would be the team beside you for years, so Culture OS grows faster than one founder can type.</p>
-</section>
-<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
-<script>
+</section><div class="hint"><span>Join tonight's Night Picnic on the phone</span><span>Check in at the park gate</span><span>Open Icebreaker and send an answer</span><span>Watch the mix meter between locals and travelers</span></div></section>
+<section class="ideas"><h2>Where Matsuri can go</h2><div class="bento"><div class="bx a"><span class="n">01</span><div><b>Local host program</b><p style="margin-top:12px">Residents earn by running circles.</p></div></div><div class="bx b"><span class="n">02</span><div><b>Hostel partners</b><p style="margin-top:12px">A steady flow of travelers every night.</p></div></div><div class="bx c"><span class="n">03</span><div><b>New cities</b><p style="margin-top:12px">Waitlists and hosts before you launch.</p></div></div><div class="bx d"><span class="n">04</span><div><b>Friendship data</b><p style="margin-top:12px">Which mixes turn into lasting friendships.</p></div></div><div class="bx e"><span class="n">05</span><div><b>Culture OS</b><p style="margin-top:12px">The same engine for any shared ritual.</p></div></div></div></section>
+<section class="yrs"><div class="track"><div class="pn i"><span class="t">HOW WE WOULD WORK TOGETHER</span><h2>The team<br>beside you.</h2><p>Not a vendor. People who build next to you in Rust, Python and TypeScript. Same team every month.</p></div><div class="pn"><span class="t">Month one</span><div><b>M1</b><h4>The mix engine</h4></div><p>Join, circles and the host console.</p></div><div class="pn"><span class="t">Months two to six</span><div><b>M6</b><h4>Hosts</h4></div><p>Local host program and hostel partners.</p></div><div class="pn"><span class="t">Year one</span><div><b>Y1</b><h4>Cities</h4></div><p>Three cities on one engine.</p></div><div class="pn"><span class="t">Years two and three</span><div><b>Y3</b><h4>Culture OS</h4></div><p>A platform for real interaction.</p></div></div></section>
+<section class="close"><h2>The boundary dissolves.<br>We build what holds it.</h2><div class="row"><p>We are The Beyond Horizon, an engineering team in India. Everything on this page is sample data.</p><div class="sig">Mohit<br>The Beyond Horizon<br>thebeyondhorizon.com</div></div></section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Ajmer and Jaipur</span><span>thebeyondhorizon.com</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>window.__AW={"lines": ["STRANGERS AT SEVEN.", "FRIENDS BY TEN."], "font": "400 {s}px Anton"};document.fonts.load('400 100px Anton').then(()=>{});
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
 const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
@@ -177,4 +242,29 @@ $('#join').onclick=()=>{j++;tr++;rev+=1500;$('#gc').textContent=j+' joined · 22
 $('#chk').onclick=()=>{c++;kpi('k2',c);$('#c4t').textContent='2';$('#c4m').innerHTML='<span class="pill g">Good</span>';feed('#fd','Circle 4 now 2 locals and 2 travelers');banner('<b>Matsuri</b><br>Welcome. Your circle is by the third lantern. Yui is waving.');go('ice')};
 $('#snd').onclick=()=>{feed('#fd','Circle 4 icebreaker: "'+$('#an').value.slice(0,40)+'"');toast('Circle 4 is talking');$('#rep').innerHTML='<div class="q" style="background:#3a2e27">Yui: え、チャイ大好き。I will bring onigiri<br>Kenta: Ramen in a flask is not possible, sadly</div>'};
 setInterval(()=>{const L=['Circle 1 started a song','Photo spot queue at the big lantern','Circle 6 asked for more mats'];feed('#fd',L[Math.floor(Math.random()*3)])},8000);
+
+(function(){
+const ld=document.getElementById('ld'),lb=ld.querySelector('b');let c=0;const t=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(t);setTimeout(()=>{ld.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';ld.style.transform='translateY(-100%)';document.fonts.load(window.__AW.font.replace('{s}',100)).then(startDust)},250)}lb.textContent=c},40);
+const cv=document.getElementById('dust'),x=cv.getContext('2d');let W,H,P=[],mouse={x:-999,y:-999},DPR=Math.min(2,devicePixelRatio||1);
+function targets(){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#fff';g.textAlign='left';g.textBaseline='alphabetic';
+ const L=window.__AW.lines;let fs=Math.min(W*0.135,H*0.33);g.font=window.__AW.font.replace('{s}',fs);let mw=Math.max(...L.map(l=>g.measureText(l).width));if(mw>W*0.92){fs*=W*0.92/mw;g.font=window.__AW.font.replace('{s}',fs)}
+ L.forEach((l,i)=>g.fillText(l,W*0.04,H*0.16+fs*(i+1)*0.98));const d=g.getImageData(0,0,W,H).data,pts=[],step=Math.max(4,Math.round(W/300));
+ for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step)if(d[(yy*W+xx)*4+3]>128)pts.push([xx,yy]);return pts}
+function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}
+function startDust(){size();const T=targets();P=T.map(([tx,ty])=>({x:Math.random()*W,y:-Math.random()*H*0.6,tx,ty,vx:0,vy:0,s:Math.random()*1.4+0.8,g:Math.random()<.12}));
+ for(let i=0;i<260;i++)P.push({x:Math.random()*W,y:Math.random()*H,tx:null,vx:(Math.random()-.5)*.2,vy:Math.random()*.3+.05,s:Math.random()*1.2+.3,g:false});
+ window.__dustReady=true;loop()}
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});cv.addEventListener('mouseleave',()=>mouse.x=-999);
+function loop(){x.clearRect(0,0,W,H);for(const p of P){if(p.tx!==null){const dx=p.tx-p.x,dy=p.ty-p.y;p.vx=(p.vx+dx*0.012)*0.86;p.vy=(p.vy+dy*0.012)*0.86;const mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;if(md<9000){const f=(9000-md)/9000*3;p.vx+=mx/Math.sqrt(md+1)*f;p.vy+=my/Math.sqrt(md+1)*f}}else{if(p.y>H){p.y=-5;p.x=Math.random()*W}}
+ p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.g?getComputedStyle(document.body).getPropertyValue('--gold'):'rgba(246,241,231,'+(p.tx!==null?.92:.35)+')';x.fillRect(p.x,p.y,p.s,p.s)}requestAnimationFrame(loop)}
+addEventListener('resize',()=>{if(window.__dustReady){size();const T=targets();P.filter(p=>p.tx!==null).forEach((p,i)=>{const t=T[i%T.length];p.tx=t[0];p.ty=t[1]})}});
+if(window.Lenis){const lenis=new Lenis({lerp:.1});window.__lenis=lenis;function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
+ if(window.__lenis)window.__lenis.on('scroll',ScrollTrigger.update);
+ const st=[...document.querySelectorAll('.day .st')],ck=document.querySelector('.day .clock b'),em=document.querySelector('.day .clock em'),si=document.querySelector('.day .clock .silo i');
+ st.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:e=>{if(e.isActive){st.forEach(z=>z.classList.remove('on'));s.classList.add('on');ck.textContent=s.dataset.t;em.textContent=s.dataset.n;si.style.width=((i+1)/st.length*100)+'%'}}}));
+ const tr=document.querySelector('.yrs .track');if(innerWidth>900)gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.yrs',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
+ gsap.utils.toArray('.bx').forEach((b,i)=>gsap.from(b,{y:40,opacity:0,duration:.8,delay:(i%3)*.08,scrollTrigger:{trigger:b,start:'top 88%'}}));
+}else{document.querySelectorAll('.day .st').forEach(s=>s.classList.add('on'))}
+})();
 </script></body></html>

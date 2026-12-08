@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Deforge Live Runs, a working prototype</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono/500.css">
-<style>:root{--bg:#F6F4FF;--ink:#14112B;--acc:#7B4DFF;--disp:'Space Grotesk';--body:'Space Grotesk';--appbg:#ECE5DD;--appink:#111;--cbg:#FFFFFF;--cink:#14112B;--sbg:#F1EDFF}
+<meta name="robots" content="noindex,nofollow"><title>Deforge Live Runs, a working prototype</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono/500.css">
+<style>:root{--bg:#14112B;--ink:#F6F4FF;--acc:#7B4DFF;--disp:'Anton';--body:'Space Grotesk';--appbg:#ECE5DD;--appink:#111;--cbg:#FFFFFF;--cink:#14112B;--sbg:#F1EDFF;--night:#14112B;--flour:#F6F4FF;--gold:#A98BFF;--mono:'IBM Plex Mono',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-font-smoothing:antialiased}
 body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
@@ -17,7 +17,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;padding
 .hero p{font-size:16px;opacity:.75;max-width:46ch}
 .hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
 .stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
-.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45);position:relative}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1.5px rgba(128,128,128,.35);position:relative}
 .phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
 .phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
 .sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
@@ -91,6 +91,66 @@ footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:
 @media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+html.lenis{height:auto}.console,.phone{--disp:var(--body)}.console .ph h2{font-weight:800}.lenis.lenis-smooth{scroll-behavior:auto}
+body{background:var(--night);color:var(--flour);overflow-x:hidden}
+.note{background:var(--flour);color:var(--night)}
+#ld{position:fixed;inset:0;background:var(--night);z-index:99;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;color:var(--flour)}
+#ld b{font-family:var(--disp);font-size:min(22vw,260px);line-height:.8;font-weight:400}#ld span{font-size:13px;opacity:.6;margin-bottom:2vw}
+.nav{position:fixed;top:30px;left:0;right:0;display:flex;justify-content:space-between;padding:14px 4vw;z-index:20;mix-blend-mode:difference;color:#fff;font-size:13px}
+.nav b{font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:.02em}
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%}
+.hero .meta{position:absolute;left:4vw;right:4vw;bottom:5vh;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3vw;font-size:14px;align-items:end;z-index:2}
+.hero .meta p{max-width:40ch;opacity:.8}.hero .meta .k{font-family:var(--mono);font-size:12px;opacity:.55;letter-spacing:.04em}
+.hero .meta .num b{display:block;font-family:var(--disp);font-size:56px;font-weight:400;line-height:1;color:var(--gold)}
+.mq{border-block:1px solid rgba(246,241,231,.14);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--night)}
+.mq div{display:inline-block;animation:mq 38s linear infinite;font-family:var(--disp);font-size:44px;letter-spacing:.02em;color:var(--flour)}
+.mq i{font-style:normal;color:var(--gold);margin:0 28px;font-size:28px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+.day{position:relative;background:var(--flour);color:var(--night)}
+.day .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.day .clock{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 4vw;border-right:1px solid rgba(0,0,0,.1)}
+.day .clock small{font-family:var(--mono);font-size:12px;letter-spacing:.06em;opacity:.6}
+.day .clock b{font-family:var(--disp);font-weight:400;font-size:min(17vw,230px);line-height:.85;letter-spacing:-.01em;display:block;margin:10px 0}
+.day .clock .silo{height:10px;background:rgba(0,0,0,.08);border-radius:6px;overflow:hidden;max-width:420px}.day .clock .silo i{display:block;height:100%;width:0;background:var(--gold)}
+.day .clock em{font-style:normal;font-size:15px;max-width:34ch;opacity:.75;margin-top:14px}
+.day .steps{padding:30vh 4vw 30vh}
+.day .st{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .4s}
+.day .st.on{opacity:1}
+.day .st h3{font-family:var(--disp);font-weight:400;font-size:clamp(34px,3.6vw,58px);line-height:1;text-transform:uppercase;margin-bottom:18px}
+.day .st .pain{font-size:17px;line-height:1.55;max-width:44ch}
+.day .st .fixl{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(200,150,46,.1);font-size:15px;max-width:46ch}
+.try{background:var(--night);padding:14vh 0 8vh}
+.try .hd{padding:0 4vw 6vh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end}
+.try .hd h2{font-family:var(--disp);font-weight:400;font-size:clamp(48px,6.4vw,110px);line-height:.9;text-transform:uppercase}
+.try .hd p{opacity:.75;max-width:44ch;font-size:16px}
+.try .hint span{border-color:rgba(246,241,231,.25)}
+.ideas{background:var(--flour);color:var(--night);padding:14vh 4vw}
+.ideas h2{font-family:var(--disp);font-weight:400;font-size:clamp(44px,5.6vw,96px);line-height:.92;text-transform:uppercase;max-width:16ch;margin-bottom:7vh}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bx{border-radius:22px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:#EDE5D4;transition:transform .3s}
+.bx:hover{transform:translateY(-4px)}
+.bx b{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase}
+.bx p{font-size:14.5px;opacity:.8;max-width:38ch}.bx .n{font-family:var(--mono);font-size:12px;opacity:.5}
+.bx.a{grid-column:span 3;background:var(--night);color:var(--flour)}.bx.b{grid-column:span 3;background:var(--gold);color:var(--night)}.bx.c{grid-column:span 2}.bx.d{grid-column:span 2}.bx.e{grid-column:span 2}
+.yrs{background:var(--night);overflow:hidden}
+.yrs .track{display:flex;height:100vh;width:max-content}
+.yrs .pn{width:72vw;height:100vh;padding:14vh 5vw;border-right:1px solid rgba(246,241,231,.12);display:flex;flex-direction:column;justify-content:space-between;flex:none}
+.yrs .pn:first-child{width:46vw}
+.yrs .pn .t{font-family:var(--mono);font-size:13px;opacity:.6}
+.yrs .pn b{font-family:var(--disp);font-weight:400;font-size:min(13vw,190px);line-height:.85;color:var(--gold);display:block}
+.yrs .pn h4{font-family:var(--disp);font-weight:400;font-size:44px;text-transform:uppercase;margin-top:10px}
+.yrs .pn p{font-size:18px;line-height:1.5;max-width:40ch;opacity:.85}
+.yrs .pn.i h2{font-family:var(--disp);font-weight:400;font-size:clamp(48px,5.6vw,100px);line-height:.9;text-transform:uppercase}
+.close{background:var(--gold);color:var(--night);padding:16vh 4vw 8vh}
+.close h2{font-family:var(--disp);font-weight:400;font-size:clamp(56px,9vw,170px);line-height:.86;text-transform:uppercase}
+.close .row{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;margin-top:8vh;align-items:end}
+.close p{font-size:18px;line-height:1.55;max-width:46ch}
+.close .sig{font-family:var(--mono);font-size:13px;line-height:1.8}
+footer{background:var(--night);color:var(--flour)}
+@media(max-width:900px){.day .wrap{grid-template-columns:1fr}.day .clock{position:relative;height:auto;padding:10vh 4vw}.try .hd,.close .row,.hero .meta{grid-template-columns:1fr}.bx.a,.bx.b,.bx.c,.bx.d,.bx.e{grid-column:span 6}.yrs .track{flex-direction:column;width:auto;height:auto}.yrs .pn,.yrs .pn:first-child{width:auto;height:auto;min-height:60vh}}
+@media(prefers-reduced-motion:reduce){.mq div{animation:none}}
+
 .wah{background:#075E54;color:#fff;margin:-6px -18px 10px;padding:10px 18px;font-weight:600;font-size:14px}
 .wah span{display:block;font-weight:400;font-size:11px;opacity:.8}
 .msgs{display:flex;flex-direction:column;gap:7px;min-height:470px}
@@ -105,9 +165,14 @@ footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:
 .mono{font-family:'JetBrains Mono',monospace;font-size:12px}
 .big{font-size:32px;font-weight:700;letter-spacing:-.02em}
 </style></head><body>
+<div id="ld"><span>Waking the agent</span><b>0</b></div>
 <div class="note">Concept prepared for Deforge by The Beyond Horizon. Not affiliated. Sample data only.</div>
-<header class="top"><div class="brand">Deforge<small>Live Runs prototype</small></div><div class="by">Working prototype by The Beyond Horizon</div></header>
-<section class="hero"><div><div class="for">For Anoy Roy Chowdhury, Co-founder and CEO</div><h1>Non-technical builders need to see their agent work.</h1></div><p>A bakery owner built a support agent in Deforge and put it on WhatsApp. On the phone, a customer chats with it. In the console, the owner watches every run go through the nodes, sees cost per run, and fixes a failed step in one click. Chat on the phone and watch the trace.</p></section>
+<nav class="nav"><b>DEFORGE LIVE RUNS</b><span>For Anoy Roy Chowdhury, Co-founder and CEO</span></nav>
+<section class="hero"><canvas id="dust" aria-label="BUILT IN MINUTES. TRUSTED FOR YEARS."></canvas>
+<div class="meta"><p>What happens after a non-technical builder hits deploy. A bakery agent on WhatsApp, a live trace that lights up each node, and failures explained in plain language with a one click fix.</p><div class="num"><span class="k">Product Hunt, public</span><b>#1</b></div><div class="num"><span class="k">Runs this month, sample</span><b>1,284</b></div></div></section>
+<div class="mq"><div>CANVA FOR AI AGENTS<i>✶</i>CHAT TO BUILD<i>✶</i>WHATSAPP<i>✶</i>LIVE TRACE<i>✶</i>ONE CLICK FIX<i>✶</i>ANVIL<i>✶</i>UPI<i>✶</i>SMB INDIA<i>✶</i>CANVA FOR AI AGENTS<i>✶</i>CHAT TO BUILD<i>✶</i>WHATSAPP<i>✶</i>LIVE TRACE<i>✶</i>ONE CLICK FIX<i>✶</i>ANVIL<i>✶</i>UPI<i>✶</i>SMB INDIA<i>✶</i></div></div>
+<section class="day"><div class="wrap"><div class="clock"><small>ONE SHOP OWNER'S FIRST WEEK</small><b>MON</b><div class="silo"><i></i></div><em>Agent deployed</em></div><div class="steps"><div class="st" data-t="MON" data-n="Agent deployed"><h3>The magic moment</h3><p class="pain">A bakery owner builds an order agent in minutes and puts it on WhatsApp.</p><p class="fixl">Deforge makes this part feel easy. That is the promise.</p></div><div class="st" data-t="WED" data-n="Orders coming in"><h3>The black box</h3><p class="pain">The agent answers customers, but the owner cannot see what it is doing.</p><p class="fixl">A live trace lights up each node as a message flows through.</p></div><div class="st" data-t="THU" data-n="Silent failure"><h3>The quiet break</h3><p class="pain">Someone renames a sheet column. Orders stop saving and nobody notices.</p><p class="fixl">A failure card in plain language with a one click fix.</p></div><div class="st" data-t="THU" data-n="Runs replayed"><h3>The lost orders</h3><p class="pain">Lost orders mean lost customers and a cancelled subscription.</p><p class="fixl">Fixing replays the failed runs, so no order is lost.</p></div><div class="st" data-t="SUN" data-n="Still subscribed"><h3>The bill</h3><p class="pain">Model costs confuse small owners.</p><p class="fixl">Cost per run and usage in rupees a shop owner can read.</p></div></div></div></section>
+<section class="try"><div class="hd"><h2>Now order<br>a cake.</h2><p>Chat as the customer on WhatsApp and watch the run trace light up in the workspace beside it.</p></div>
 <section class="stage">
 <div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>5G</span></div><div class="view">
 <div class="screen on" data-s="chat">
@@ -144,15 +209,15 @@ footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:
  <tr><td>Shop support on WhatsApp</td><td>412</td><td>38%</td></tr><tr><td>Job search alerter</td><td>290</td><td>61%</td></tr><tr><td>Lead qualifier</td><td>188</td><td>44%</td></tr></tbody></table></div>
 </div>
 </div></div>
-</section>
-<div class="hint"><span>Type "do you have eggless cakes" on the phone</span><span>Type "order 1 kg chocolate cake for saturday"</span><span>Watch each node light up in Live runs</span><span>Open Failures and apply the suggested fix</span></div>
-<section class="story">
-<div class="row"><div><h4>What we saw</h4><p>Deforge was #1 Product of the Day on Product Hunt in August 2025 with a clear promise: agent building for people who do not code. The hard moment for those builders comes after deploy. When an agent fails silently, a non-technical owner cannot open logs. Retention for no-code agent tools is won or lost on that moment.</p></div><div><h4>What this prototype does</h4><ul><li>A live run trace that lights up each node as a message flows through</li><li>Plain language failure cards with a one click fix and replay</li><li>Cost per run and usage per model that a small business can read</li><li>WhatsApp as a first class deploy target for shop owners</li><li>Template analytics that show which Anvil templates stay live</li></ul></div><div><h4>Bigger ideas</h4><ul><li>A builder health score that warns before an agent breaks</li><li>Agency seats so freelancers can run agents for many shops</li><li>Deforge on WhatsApp Business for Indian SMBs, priced in rupees</li><li>A template marketplace where builders earn from their agents</li></ul></div></div>
-<div class="years"><div class="yr"><b>Month 1</b><i>Pod joins</i><p>Two engineers on your roadmap, starting with run traces and failure fixes.</p></div><div class="yr"><b>Months 2 to 6</b><i>Channels</i><p>WhatsApp, Instagram and website widget deploys with usage billing.</p></div><div class="yr"><b>Year 1</b><i>Agencies</i><p>Multi workspace agency plan and template revenue share.</p></div><div class="yr"><b>Years 2 and 3</b><i>SMB platform</i><p>The default way small businesses in India run AI agents.</p></div></div>
-<p class="ask">We would be extra hands on Deforge for years, working inside your stack and your standards, so the core team stays on the product vision.</p>
-</section>
-<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
-<script>
+</section><div class="hint"><span>Type "do you have eggless cakes" on the phone</span><span>Type "order 1 kg chocolate cake for saturday"</span><span>Watch each node light up in Live runs</span><span>Open Failures and apply the suggested fix</span></div></section>
+<section class="ideas"><h2>Where Deforge can go</h2><div class="bento"><div class="bx a"><span class="n">01</span><div><b>WhatsApp for SMBs</b><p style="margin-top:12px">Indian shops on WhatsApp, priced in rupees.</p></div></div><div class="bx b"><span class="n">02</span><div><b>Agency seats</b><p style="margin-top:12px">Freelancers running agents for many shops.</p></div></div><div class="bx c"><span class="n">03</span><div><b>Anvil revenue share</b><p style="margin-top:12px">Template creators paid per install.</p></div></div><div class="bx d"><span class="n">04</span><div><b>Plain language failures</b><p style="margin-top:12px">Retention that comes from trust.</p></div></div><div class="bx e"><span class="n">05</span><div><b>Run analytics</b><p style="margin-top:12px">Which agents earn and which stall.</p></div></div></div></section>
+<section class="yrs"><div class="track"><div class="pn i"><span class="t">HOW WE WOULD WORK TOGETHER</span><h2>Extra hands<br>on Deforge.</h2><p>Inside your stack and your standards, so the core team stays on the vision. Same team every month.</p></div><div class="pn"><span class="t">Month one</span><div><b>M1</b><h4>Run traces</h4></div><p>Live traces and failure fixes inside your workspace.</p></div><div class="pn"><span class="t">Months two to six</span><div><b>M6</b><h4>WhatsApp lane</h4></div><p>WhatsApp deploy and rupee plans for small shops.</p></div><div class="pn"><span class="t">Year one</span><div><b>Y1</b><h4>Agencies</h4></div><p>Agency seats and Anvil revenue share live.</p></div><div class="pn"><span class="t">Years two and three</span><div><b>Y3</b><h4>Category</h4></div><p>The way Indian SMBs run agents.</p></div></div></section>
+<section class="close"><h2>Canva for AI agents.<br>With us beside you.</h2><div class="row"><p>We are The Beyond Horizon, an engineering team in India. Everything on this page is sample data.</p><div class="sig">Mohit<br>The Beyond Horizon<br>thebeyondhorizon.com</div></div></section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Ajmer and Jaipur</span><span>thebeyondhorizon.com</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>window.__AW={"lines": ["BUILT IN MINUTES.", "TRUSTED FOR YEARS."], "font": "400 {s}px Anton"};document.fonts.load('400 100px Anton').then(()=>{});
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
 const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
@@ -175,4 +240,29 @@ function send(){const v=$('#ci').value.trim();if(!v)return;$('#ci').value='';say
  else{trace([0,1,2,5]);setTimeout(()=>{say('Yes, all our cakes can be made eggless for ₹50 extra per kg. Chocolate truffle and pineapple are the favourites.','a');row('#rt',[now(),v.slice(0,30),'<span class="mono">in › intent › kb › reply</span>','1.4 s','<span class="pill g">Answered</span>'])},1300)}}
 $('#cs').onclick=send;$('#ci').addEventListener('keydown',e=>e.key==='Enter'&&send());
 $('#fix').onclick=()=>{$('#fix').textContent='Applied';$('#fix').classList.add('gh');$('#fxr').innerHTML='<div class="feed"><div class="new"><time>'+now()+'</time><span>Replayed 3 runs. Orders CC-2201, CC-2203, CC-2207 saved to the sheet</span></div></div>';$('#ct-fx').textContent='0';kpi('k4','98.1%');toast('Fix applied and 3 lost orders recovered')};
+
+(function(){
+const ld=document.getElementById('ld'),lb=ld.querySelector('b');let c=0;const t=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(t);setTimeout(()=>{ld.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';ld.style.transform='translateY(-100%)';document.fonts.load(window.__AW.font.replace('{s}',100)).then(startDust)},250)}lb.textContent=c},40);
+const cv=document.getElementById('dust'),x=cv.getContext('2d');let W,H,P=[],mouse={x:-999,y:-999},DPR=Math.min(2,devicePixelRatio||1);
+function targets(){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#fff';g.textAlign='left';g.textBaseline='alphabetic';
+ const L=window.__AW.lines;let fs=Math.min(W*0.135,H*0.33);g.font=window.__AW.font.replace('{s}',fs);let mw=Math.max(...L.map(l=>g.measureText(l).width));if(mw>W*0.92){fs*=W*0.92/mw;g.font=window.__AW.font.replace('{s}',fs)}
+ L.forEach((l,i)=>g.fillText(l,W*0.04,H*0.16+fs*(i+1)*0.98));const d=g.getImageData(0,0,W,H).data,pts=[],step=Math.max(4,Math.round(W/300));
+ for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step)if(d[(yy*W+xx)*4+3]>128)pts.push([xx,yy]);return pts}
+function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}
+function startDust(){size();const T=targets();P=T.map(([tx,ty])=>({x:Math.random()*W,y:-Math.random()*H*0.6,tx,ty,vx:0,vy:0,s:Math.random()*1.4+0.8,g:Math.random()<.12}));
+ for(let i=0;i<260;i++)P.push({x:Math.random()*W,y:Math.random()*H,tx:null,vx:(Math.random()-.5)*.2,vy:Math.random()*.3+.05,s:Math.random()*1.2+.3,g:false});
+ window.__dustReady=true;loop()}
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});cv.addEventListener('mouseleave',()=>mouse.x=-999);
+function loop(){x.clearRect(0,0,W,H);for(const p of P){if(p.tx!==null){const dx=p.tx-p.x,dy=p.ty-p.y;p.vx=(p.vx+dx*0.012)*0.86;p.vy=(p.vy+dy*0.012)*0.86;const mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;if(md<9000){const f=(9000-md)/9000*3;p.vx+=mx/Math.sqrt(md+1)*f;p.vy+=my/Math.sqrt(md+1)*f}}else{if(p.y>H){p.y=-5;p.x=Math.random()*W}}
+ p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.g?getComputedStyle(document.body).getPropertyValue('--gold'):'rgba(246,241,231,'+(p.tx!==null?.92:.35)+')';x.fillRect(p.x,p.y,p.s,p.s)}requestAnimationFrame(loop)}
+addEventListener('resize',()=>{if(window.__dustReady){size();const T=targets();P.filter(p=>p.tx!==null).forEach((p,i)=>{const t=T[i%T.length];p.tx=t[0];p.ty=t[1]})}});
+if(window.Lenis){const lenis=new Lenis({lerp:.1});window.__lenis=lenis;function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
+ if(window.__lenis)window.__lenis.on('scroll',ScrollTrigger.update);
+ const st=[...document.querySelectorAll('.day .st')],ck=document.querySelector('.day .clock b'),em=document.querySelector('.day .clock em'),si=document.querySelector('.day .clock .silo i');
+ st.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:e=>{if(e.isActive){st.forEach(z=>z.classList.remove('on'));s.classList.add('on');ck.textContent=s.dataset.t;em.textContent=s.dataset.n;si.style.width=((i+1)/st.length*100)+'%'}}}));
+ const tr=document.querySelector('.yrs .track');if(innerWidth>900)gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.yrs',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
+ gsap.utils.toArray('.bx').forEach((b,i)=>gsap.from(b,{y:40,opacity:0,duration:.8,delay:(i%3)*.08,scrollTrigger:{trigger:b,start:'top 88%'}}));
+}else{document.querySelectorAll('.day .st').forEach(s=>s.classList.add('on'))}
+})();
 </script></body></html>
