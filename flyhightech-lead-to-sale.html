@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Lead to Sale, a working prototype for Flyhightech</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora/800.css">
+<style>:root{--bg:#0D1B2A;--ink:#F4F7FB;--acc:#1F7AE0;--disp:'Anton';--body:'Sora';--appbg:#FFFFFF;--appink:#0D1B2A;--cbg:#FFFFFF;--cink:#0D1B2A;--sbg:#EEF3FA;--night:#0D1B2A;--flour:#F4F7FB;--gold:#4DA3FF;--mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.55;margin-left:10px;letter-spacing:0}
+.by{font-size:12px;opacity:.6}
+.hero{padding:2vh 4vw 3vh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:var(--dispw,700);font-size:clamp(34px,4.1vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:16px;opacity:.75;max-width:46ch}
+.hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1.5px rgba(128,128,128,.35);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:fi .25s ease}
+.screen.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg,#fff)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.console{background:var(--cbg,#fff);color:var(--cink,#111);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg,#f4f4f2);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--disp);font-weight:700;font-size:15px;padding:4px 10px 18px}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg,#fff);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ph h2{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg,#f4f4f2);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg,#f4f4f2);border-radius:14px;padding:14px}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px 6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:nw 2.2s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07)}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg,#fff);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:nw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.toast{position:absolute;right:22px;top:18px;background:var(--ink,#111);color:var(--bg,#fff);padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.hint{padding:0 4vw 6vh;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.hint span{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:30px;padding:6px 12px;opacity:.8}
+.story{padding:7vh 4vw;background:var(--ink);color:var(--bg)}
+.story .row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:7vh}
+.story h4{font-family:var(--disp);font-size:13px;font-weight:600;opacity:.55;margin-bottom:12px;letter-spacing:.01em}
+.story p{font-size:16px;line-height:1.55;opacity:.92}
+.story ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.story li{font-size:15px;line-height:1.5;padding-left:16px;position:relative;opacity:.92}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yr{border-top:2px solid var(--acc);padding-top:14px}
+.yr b{font-family:var(--disp);font-size:28px;display:block;letter-spacing:-.02em}
+.yr i{font-style:normal;font-size:12px;opacity:.55;display:block;margin-bottom:8px}
+.yr p{font-size:14px}
+.story .ask{margin-top:7vh;font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:30ch}
+footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:space-between}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%;grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side .live,.side .lg{display:none}.hero{grid-template-columns:1fr}.story .row,.years{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+html.lenis{height:auto}.console,.phone{--disp:var(--body)}.console .ph h2{font-weight:800}.lenis.lenis-smooth{scroll-behavior:auto}
+body{background:var(--night);color:var(--flour);overflow-x:hidden}
+.note{background:var(--flour);color:var(--night)}
+#ld{position:fixed;inset:0;background:var(--night);z-index:99;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;color:var(--flour)}
+#ld b{font-family:var(--disp);font-size:min(22vw,260px);line-height:.8;font-weight:400}#ld span{font-size:13px;opacity:.6;margin-bottom:2vw}
+.nav{position:fixed;top:30px;left:0;right:0;display:flex;justify-content:space-between;padding:14px 4vw;z-index:20;mix-blend-mode:difference;color:#fff;font-size:13px}
+.nav b{font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:.02em}
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%}
+.hero .meta{position:absolute;left:4vw;right:4vw;bottom:5vh;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3vw;font-size:14px;align-items:end;z-index:2}
+.hero .meta p{max-width:40ch;opacity:.8}.hero .meta .k{font-family:var(--mono);font-size:12px;opacity:.55;letter-spacing:.04em}
+.hero .meta .num b{display:block;font-family:var(--disp);font-size:56px;font-weight:400;line-height:1;color:var(--gold)}
+.mq{border-block:1px solid rgba(246,241,231,.14);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--night)}
+.mq div{display:inline-block;animation:mq 38s linear infinite;font-family:var(--disp);font-size:44px;letter-spacing:.02em;color:var(--flour)}
+.mq i{font-style:normal;color:var(--gold);margin:0 28px;font-size:28px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+.day{position:relative;background:var(--flour);color:var(--night)}
+.day .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.day .clock{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 4vw;border-right:1px solid rgba(0,0,0,.1)}
+.day .clock small{font-family:var(--mono);font-size:12px;letter-spacing:.06em;opacity:.6}
+.day .clock b{font-family:var(--disp);font-weight:400;font-size:min(17vw,230px);line-height:.85;letter-spacing:-.01em;display:block;margin:10px 0}
+.day .clock .silo{height:10px;background:rgba(0,0,0,.08);border-radius:6px;overflow:hidden;max-width:420px}.day .clock .silo i{display:block;height:100%;width:0;background:var(--gold)}
+.day .clock em{font-style:normal;font-size:15px;max-width:34ch;opacity:.75;margin-top:14px}
+.day .steps{padding:30vh 4vw 30vh}
+.day .st{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .4s}
+.day .st.on{opacity:1}
+.day .st h3{font-family:var(--disp);font-weight:400;font-size:clamp(34px,3.6vw,58px);line-height:1;text-transform:uppercase;margin-bottom:18px}
+.day .st .pain{font-size:17px;line-height:1.55;max-width:44ch}
+.day .st .fixl{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(200,150,46,.1);font-size:15px;max-width:46ch}
+.try{background:var(--night);padding:14vh 0 8vh}
+.try .hd{padding:0 4vw 6vh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end}
+.try .hd h2{font-family:var(--disp);font-weight:400;font-size:clamp(48px,6.4vw,110px);line-height:.9;text-transform:uppercase}
+.try .hd p{opacity:.75;max-width:44ch;font-size:16px}
+.try .hint span{border-color:rgba(246,241,231,.25)}
+.ideas{background:var(--flour);color:var(--night);padding:14vh 4vw}
+.ideas h2{font-family:var(--disp);font-weight:400;font-size:clamp(44px,5.6vw,96px);line-height:.92;text-transform:uppercase;max-width:16ch;margin-bottom:7vh}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bx{border-radius:22px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:#EDE5D4;transition:transform .3s}
+.bx:hover{transform:translateY(-4px)}
+.bx b{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase}
+.bx p{font-size:14.5px;opacity:.8;max-width:38ch}.bx .n{font-family:var(--mono);font-size:12px;opacity:.5}
+.bx.a{grid-column:span 3;background:var(--night);color:var(--flour)}.bx.b{grid-column:span 3;background:var(--gold);color:var(--night)}.bx.c{grid-column:span 2}.bx.d{grid-column:span 2}.bx.e{grid-column:span 2}
+.yrs{background:var(--night);overflow:hidden}
+.yrs .track{display:flex;height:100vh;width:max-content}
+.yrs .pn{width:72vw;height:100vh;padding:14vh 5vw;border-right:1px solid rgba(246,241,231,.12);display:flex;flex-direction:column;justify-content:space-between;flex:none}
+.yrs .pn:first-child{width:46vw}
+.yrs .pn .t{font-family:var(--mono);font-size:13px;opacity:.6}
+.yrs .pn b{font-family:var(--disp);font-weight:400;font-size:min(13vw,190px);line-height:.85;color:var(--gold);display:block}
+.yrs .pn h4{font-family:var(--disp);font-weight:400;font-size:44px;text-transform:uppercase;margin-top:10px}
+.yrs .pn p{font-size:18px;line-height:1.5;max-width:40ch;opacity:.85}
+.yrs .pn.i h2{font-family:var(--disp);font-weight:400;font-size:clamp(48px,5.6vw,100px);line-height:.9;text-transform:uppercase}
+.close{background:var(--gold);color:var(--night);padding:16vh 4vw 8vh}
+.close h2{font-family:var(--disp);font-weight:400;font-size:clamp(56px,9vw,170px);line-height:.86;text-transform:uppercase}
+.close .row{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;margin-top:8vh;align-items:end}
+.close p{font-size:18px;line-height:1.55;max-width:46ch}
+.close .sig{font-family:var(--mono);font-size:13px;line-height:1.8}
+footer{background:var(--night);color:var(--flour)}
+@media(max-width:900px){.day .wrap{grid-template-columns:1fr}.day .clock{position:relative;height:auto;padding:10vh 4vw}.try .hd,.close .row,.hero .meta{grid-template-columns:1fr}.bx.a,.bx.b,.bx.c,.bx.d,.bx.e{grid-column:span 6}.yrs .track{flex-direction:column;width:auto;height:auto}.yrs .pn,.yrs .pn:first-child{width:auto;height:auto;min-height:60vh}}
+@media(prefers-reduced-motion:reduce){.mq div{animation:none}}
+
+.ttl{font-weight:800;font-size:21px;margin:8px 0 2px}.sm{font-size:12.5px;opacity:.6}
+.cd{background:#EEF3FA;border-radius:16px;padding:13px;margin-top:10px}.cd b{font-size:15px}
+.cta{background:#1F7AE0;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;margin-top:10px;font-size:13px}
+.wa{background:#25A35A}.row2{display:flex;gap:8px}
+.banner{position:absolute;top:8px;left:10px;right:10px;background:#0D1B2A;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}.banner.on{opacity:1;transform:none}
+</style></head><body>
+<div id="ld"><span>Following up the leads</span><b>0</b></div>
+<div class="note">Concept prepared for Flyhightech by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<nav class="nav"><b>FLYHIGHTECH LEAD TO SALE</b><span>For Payal Rathore, Flyhightech</span></nav>
+<section class="hero"><canvas id="dust" aria-label="NOT JUST LEADS. SALES."></canvas>
+<div class="meta"><p>A working Lead to Sale app Flyhightech could give every lead generation client. Leads land on the owner's phone, follow up happens on WhatsApp in one tap, and sales come back to your partner desk.</p><div class="num"><span class="k">Leads this month, sample</span><b>386</b></div><div class="num"><span class="k">Sales reported, sample</span><b>58</b></div></div></section>
+<div class="mq"><div>WEBSITES<i>✶</i>DIGITAL MARKETING<i>✶</i>LEAD GENERATION<i>✶</i>E COMMERCE<i>✶</i>WHATSAPP<i>✶</i>CRM<i>✶</i>APPS<i>✶</i>ERP<i>✶</i>WEBSITES<i>✶</i>DIGITAL MARKETING<i>✶</i>LEAD GENERATION<i>✶</i>E COMMERCE<i>✶</i>WHATSAPP<i>✶</i>CRM<i>✶</i>APPS<i>✶</i>ERP<i>✶</i></div></div>
+<section class="day"><div class="wrap"><div class="clock"><small>ONE LEAD, ONE DAY</small><b>10:00</b><div class="silo"><i></i></div><em>Lead in</em></div><div class="steps"><div class="st" data-t="10:00" data-n="Lead in"><h3>The lead</h3><p class="pain">Your campaign brings a clinic a new lead from a Google ad.</p><p class="fixl">It lands on the owner's phone the same minute.</p></div><div class="st" data-t="10:11" data-n="Followed up"><h3>The follow up</h3><p class="pain">The lead sits in a sheet and goes cold by evening.</p><p class="fixl">WhatsApp follow up in one tap, with a ready message.</p></div><div class="st" data-t="18:00" data-n="Sale"><h3>The sale</h3><p class="pain">The client never tells the agency which leads paid off.</p><p class="fixl">The owner marks the sale, and you see it.</p></div><div class="st" data-t="MONTH END" data-n="Renewal"><h3>The renewal</h3><p class="pain">The client sees a cost for leads, not a return.</p><p class="fixl">A report in rupees of sales from your leads.</p></div><div class="st" data-t="NEXT" data-n="Bigger ask"><h3>The bigger ask</h3><p class="pain">The client asks for a CRM or app and a small team has to say no.</p><p class="fixl">Say yes, delivered as Flyhightech, with the client staying yours.</p></div></div></div></section>
+<section class="try"><div class="hd"><h2>Now close<br>a lead.</h2><p>Follow up on WhatsApp and mark the sale as the clinic owner, and watch the partner desk update beside it.</p></div>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>5G</span></div><div class="view">
+<div class="banner" id="bn"></div>
+<div class="screen on" data-s="ld">
+ <div class="sm">Sample client · Jaipur dental clinic</div><div class="ttl">New leads today</div>
+ <div class="cd"><b>Ritika S.</b> <span class="sm">· Google ad · 11 min ago</span><div class="sm" style="margin-top:6px">Wants teeth whitening, asked about price</div><div class="row2"><button class="cta wa" id="wa">Follow up on WhatsApp</button><button class="cta" id="won">Mark as sale</button></div></div>
+ <div class="cd"><b>Aman K.</b> <span class="sm">· Instagram form · 2 h ago</span><div class="sm" style="margin-top:6px">Root canal enquiry, followed up</div></div>
+ <div class="cd"><b>Neha P.</b> <span class="sm">· Website · yesterday</span><div class="sm" style="margin-top:6px">Braces consultation, booked</div></div>
+</div>
+<div class="screen" data-s="wn"><div class="ttl">Sales this month</div><div class="cd"><b id="wc">7 sales</b><div class="sm" id="wv">₹1,84,000 from 41 leads</div></div></div>
+</div><nav class="tabs"><button data-go="ld" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Leads</button><button data-go="wn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Sales</button></nav></div></div>
+<div class="console"><aside class="side"><div class="lg">Partner Desk</div><button data-p="cl" class=on>Clients</button><button data-p="bg">Bigger asks</button><button data-p="rv">Monthly revenue</button><div class="live"><span class="dot"></span>Live, linked to the app</div></aside><div class="main"><div class="toast"></div>
+<div class="pane on" data-p="cl">
+ <div class="ph"><h2>Lead generation clients</h2><span>Sample data</span></div>
+ <div class="kpis"><div class="kpi" id="k1"><b>12</b><span>Active clients</span></div><div class="kpi" id="k2"><b>386</b><span>Leads this month</span></div><div class="kpi" id="k3"><b>58</b><span>Sales reported</span></div><div class="kpi" id="k4"><b>4 min</b><span>Median follow up</span></div></div>
+ <div class="card"><table class="t"><thead><tr><th>Client</th><th>Leads</th><th>Followed up</th><th>Sales</th></tr></thead><tbody>
+ <tr><td>Sample dental clinic</td><td>41</td><td id="f1">38</td><td id="s1">7</td></tr>
+ <tr><td>Sample coaching centre</td><td>64</td><td>51</td><td>9</td></tr>
+ <tr><td>Sample furniture store</td><td>29</td><td>17</td><td><span class="pill a">2, at risk</span></td></tr></tbody></table></div>
+ <div class="card" style="margin-top:14px"><h3>Live</h3><div class="feed" id="fd"></div></div>
+</div>
+<div class="pane" data-p="bg"><div class="ph"><h2>Bigger asks</h2><span>Delivered as Flyhightech</span></div><div class="card"><table class="t"><thead><tr><th>Client</th><th>Ask</th><th>Status</th></tr></thead><tbody><tr><td>Sample coaching centre</td><td>Student app</td><td><span class="pill b">Scoping</span></td></tr><tr><td>Sample furniture store</td><td>Billing and stock</td><td><span class="pill g">In build</span></td></tr><tr><td>Sample manufacturer</td><td>Factory ERP</td><td><span class="pill">Demo booked</span></td></tr></tbody></table></div></div>
+<div class="pane" data-p="rv"><div class="ph"><h2>Monthly revenue</h2></div><div class="card"><table class="t"><tr><td>Marketing retainers</td><td>12 clients</td></tr><tr><td>Lead to Sale app</td><td id="rv1">9 clients</td></tr><tr><td>Software builds</td><td>2 live</td></tr></table></div></div>
+</div></div>
+</section><div class="hint"><span>Open a new lead on the phone</span><span>Follow up on WhatsApp and mark it won</span><span>Watch the client move on the partner desk</span></div></section>
+<section class="ideas"><h2>Where Flyhightech can go</h2><div class="bento"><div class="bx a"><span class="n">01</span><div><b>A paid app</b><p style="margin-top:12px">Lead to Sale for every marketing client, billed monthly.</p></div></div><div class="bx b"><span class="n">02</span><div><b>Bigger builds</b><p style="margin-top:12px">CRMs, billing apps and stores under your name.</p></div></div><div class="bx c"><span class="n">03</span><div><b>Factory ERP</b><p style="margin-top:12px">Resell a production ERP to manufacturers.</p></div></div><div class="bx d"><span class="n">04</span><div><b>Proof of results</b><p style="margin-top:12px">Renewals backed by sales, not clicks.</p></div></div><div class="bx e"><span class="n">05</span><div><b>Recurring revenue</b><p style="margin-top:12px">Software income next to campaigns.</p></div></div></div></section>
+<section class="yrs"><div class="track"><div class="pn i"><span class="t">HOW WE WOULD WORK TOGETHER</span><h2>A partner pod<br>behind your name.</h2><p>Never in front of your clients. The same team every month, close by in Ajmer.</p></div><div class="pn"><span class="t">Month one</span><div><b>M1</b><h4>Pilot</h4></div><p>Lead to Sale for three of your clients.</p></div><div class="pn"><span class="t">Months two to six</span><div><b>M6</b><h4>Bigger asks</h4></div><p>CRMs and apps delivered as Flyhightech.</p></div><div class="pn"><span class="t">Year one</span><div><b>Y1</b><h4>Product</h4></div><p>A paid app for every lead generation client.</p></div><div class="pn"><span class="t">Years two and three</span><div><b>Y3</b><h4>ERP</h4></div><p>Monthly ERP revenue from manufacturers.</p></div></div></section>
+<section class="close"><h2>Complete IT support.<br>Now actually complete.</h2><div class="row"><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur. Every client and number on this page is sample data.</p><div class="sig">Mohit<br>The Beyond Horizon<br>thebeyondhorizon.com</div></div></section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Ajmer and Jaipur</span><span>thebeyondhorizon.com</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>window.__AW={"lines": ["NOT JUST LEADS.", "SALES."], "font": "400 {s}px Anton"};document.fonts.load('400 100px Anton').then(()=>{});
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(name){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===name));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));$('.view').scrollTop=0}
+function pane(name){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===name));$$('.side button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===name))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('[data-p]');if(p&&p.closest('.side'))pane(p.dataset.p)});
+function feed(sel,html){const f=$(sel);if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+html+'</span>';f.prepend(d);while(f.children.length>9)f.lastChild.remove()}
+function toast(t){const e=$('.toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function kpi(id,val){const e=document.getElementById(id);if(!e)return;e.querySelector('b').textContent=val;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function row(sel,cells,first=true){const tb=$(sel);const tr=document.createElement('tr');tr.className='new';tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('');first?tb.prepend(tr):tb.append(tr);return tr}
+const money=(n,c='$')=>c+Math.round(n).toLocaleString('en-US');
+
+function banner(t){const x=$('#bn');x.innerHTML=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),3800)}
+$('#wa').onclick=()=>{$('#wa').textContent='Sent on WhatsApp';$('#f1').textContent='39';kpi('k4','3 min');feed('#fd','Dental clinic followed up a new lead on WhatsApp in 11 minutes');toast('Lead followed up on WhatsApp')};
+$('#won').onclick=()=>{$('#won').textContent='Sale marked';$('#s1').textContent='8';kpi('k3','59');$('#wc').textContent='8 sales';$('#wv').textContent='₹1,96,500 from 41 leads';feed('#fd','Dental clinic marked a sale from a Google ad lead, ₹12,500');toast('Client reported a sale');banner('<b>Flyhightech</b><br>Nice. That lead became a ₹12,500 sale. 8 sales this month.');go('wn')};
+
+(function(){
+const ld=document.getElementById('ld'),lb=ld.querySelector('b');let c=0;const t=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(t);setTimeout(()=>{ld.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';ld.style.transform='translateY(-100%)';document.fonts.load(window.__AW.font.replace('{s}',100)).then(startDust)},250)}lb.textContent=c},40);
+const cv=document.getElementById('dust'),x=cv.getContext('2d');let W,H,P=[],mouse={x:-999,y:-999},DPR=Math.min(2,devicePixelRatio||1);
+function targets(){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#fff';g.textAlign='left';g.textBaseline='alphabetic';
+ const L=window.__AW.lines;let fs=Math.min(W*0.135,H*0.33);g.font=window.__AW.font.replace('{s}',fs);let mw=Math.max(...L.map(l=>g.measureText(l).width));if(mw>W*0.92){fs*=W*0.92/mw;g.font=window.__AW.font.replace('{s}',fs)}
+ L.forEach((l,i)=>g.fillText(l,W*0.04,H*0.16+fs*(i+1)*0.98));const d=g.getImageData(0,0,W,H).data,pts=[],step=Math.max(4,Math.round(W/300));
+ for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step)if(d[(yy*W+xx)*4+3]>128)pts.push([xx,yy]);return pts}
+function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}
+function startDust(){size();const T=targets();P=T.map(([tx,ty])=>({x:Math.random()*W,y:-Math.random()*H*0.6,tx,ty,vx:0,vy:0,s:Math.random()*1.4+0.8,g:Math.random()<.12}));
+ for(let i=0;i<260;i++)P.push({x:Math.random()*W,y:Math.random()*H,tx:null,vx:(Math.random()-.5)*.2,vy:Math.random()*.3+.05,s:Math.random()*1.2+.3,g:false});
+ window.__dustReady=true;loop()}
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});cv.addEventListener('mouseleave',()=>mouse.x=-999);
+function loop(){x.clearRect(0,0,W,H);for(const p of P){if(p.tx!==null){const dx=p.tx-p.x,dy=p.ty-p.y;p.vx=(p.vx+dx*0.012)*0.86;p.vy=(p.vy+dy*0.012)*0.86;const mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;if(md<9000){const f=(9000-md)/9000*3;p.vx+=mx/Math.sqrt(md+1)*f;p.vy+=my/Math.sqrt(md+1)*f}}else{if(p.y>H){p.y=-5;p.x=Math.random()*W}}
+ p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.g?getComputedStyle(document.body).getPropertyValue('--gold'):'rgba(246,241,231,'+(p.tx!==null?.92:.35)+')';x.fillRect(p.x,p.y,p.s,p.s)}requestAnimationFrame(loop)}
+addEventListener('resize',()=>{if(window.__dustReady){size();const T=targets();P.filter(p=>p.tx!==null).forEach((p,i)=>{const t=T[i%T.length];p.tx=t[0];p.ty=t[1]})}});
+if(window.Lenis){const lenis=new Lenis({lerp:.1});window.__lenis=lenis;function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
+ if(window.__lenis)window.__lenis.on('scroll',ScrollTrigger.update);
+ const st=[...document.querySelectorAll('.day .st')],ck=document.querySelector('.day .clock b'),em=document.querySelector('.day .clock em'),si=document.querySelector('.day .clock .silo i');
+ st.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:e=>{if(e.isActive){st.forEach(z=>z.classList.remove('on'));s.classList.add('on');ck.textContent=s.dataset.t;em.textContent=s.dataset.n;si.style.width=((i+1)/st.length*100)+'%'}}}));
+ const tr=document.querySelector('.yrs .track');if(innerWidth>900)gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.yrs',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
+ gsap.utils.toArray('.bx').forEach((b,i)=>gsap.from(b,{y:40,opacity:0,duration:.8,delay:(i%3)*.08,scrollTrigger:{trigger:b,start:'top 88%'}}));
+}else{document.querySelectorAll('.day .st').forEach(s=>s.classList.add('on'))}
+})();
+</script></body></html>
