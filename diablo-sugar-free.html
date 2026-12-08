@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Diablo Desk · a working trade app and channel console for Diablo Sugar Free</title><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{--aw-night:#2a0f14;--aw-light:#fff7f2;--aw-acc:#108474;--aw-onacc:#ffffff;--aw-stage:#2a0f14;--aw-stageink:#fff7f2;--aw-disp:'Bricolage Grotesque',sans-serif;--aw-dw:800;--aw-body:'Inter',sans-serif;--aw-mono:'JetBrains Mono',monospace;--acc:#8e303a;--appbg:#fff7f2;--appink:#2a0f14;--cbg:#ffffff;--cink:#2a0f14;--sbg:#f7ece6;--app-font:'Inter',sans-serif;--app-disp:'Bricolage Grotesque',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-font-smoothing:antialiased}body{background:var(--aw-night);color:var(--aw-light);font-family:var(--aw-body);font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start;font-family:var(--app-font)}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1.5px rgba(128,128,128,.35);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg);color:var(--appink);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:kfi .25s ease}
+.screen.on{display:block}
+@keyframes kfi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.pbn{position:absolute;top:8px;left:10px;right:10px;background:#111;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}
+.pbn.on{opacity:1;transform:none}
+.console{background:var(--cbg);color:var(--cink);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--app-disp);font-weight:800;font-size:16px;padding:4px 10px 18px;line-height:1.1}
+.side .lg small{display:block;font-size:11px;opacity:.55;font-weight:500;font-family:var(--app-font)}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.kdot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:kpu 1.6s infinite}
+@keyframes kpu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative;min-width:0}
+.pane{display:none}.pane.on{display:block;animation:kfi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:10px}
+.ph h2{font-family:var(--app-disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--app-disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:kfl .9s}
+@keyframes kfl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg);border-radius:14px;padding:14px;min-width:0}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:knw 2.2s}
+@keyframes knw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07);white-space:nowrap}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:knw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.toast{position:absolute;right:22px;top:18px;background:#111;color:#fff;padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.ttl{font-weight:800;font-size:22px;margin:8px 0 2px;font-family:var(--app-disp)}.sm{font-size:12.5px;opacity:.6}
+.hc{background:var(--appink);color:var(--appbg);border-radius:22px;padding:16px;margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hc b{display:block;font-size:22px;letter-spacing:-.02em;font-family:var(--app-disp)}.hc span{font-size:11.5px;opacity:.7}
+.ln{background:color-mix(in srgb,var(--appink) 6%,var(--appbg));border-radius:14px;padding:12px 14px;margin-top:10px}
+.ln h5{font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ln p{font-size:12.5px;opacity:.7;margin-top:3px}
+.cta{width:100%;background:var(--acc);color:#fff;border-radius:14px;padding:13px;font-weight:700;margin-top:12px}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.two{display:flex;gap:8px;margin-top:10px}.two button{flex:1;padding:11px;border-radius:12px;font-weight:700;font-size:13px}
+.ok{background:#1f7a4a;color:#fff}.no{background:#fde4e4;color:#a12424}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.seg button{border:1px solid rgba(0,0,0,.12);border-radius:20px;padding:6px 12px;font-size:12.5px}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.inp{width:100%;border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:11px 12px;margin-top:8px;background:#fff}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%}}
+@media(max-width:760px){.phone{transform:scale(.9);transform-origin:top center;margin-bottom:-70px}.console{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;padding:8px}.side .lg,.side .live{display:none}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.main{padding:16px}}
+.btn.q{padding:2px 9px}</style>
+<style>
+.lenis.lenis-smooth{scroll-behavior:auto}
+body{overflow-x:hidden}
+#aw-ld{position:fixed;inset:0;background:var(--aw-night);z-index:99;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;color:var(--aw-light)}
+#aw-ld b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:min(22vw,260px);line-height:.8}
+#aw-ld span{font-family:var(--aw-body);font-size:13px;opacity:.6;margin-bottom:2vw}
+.aw-note{background:var(--aw-light);color:var(--aw-night);font:500 12px/1.4 var(--aw-body);text-align:center;padding:7px 12px;position:relative;z-index:30}
+.aw-nav{position:fixed;top:30px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;z-index:20;mix-blend-mode:difference;color:#fff;font:500 13px var(--aw-body);pointer-events:none}
+.aw-nav b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:22px;letter-spacing:.02em}
+.aw-hero{position:relative;height:100vh;min-height:680px;overflow:hidden;background:var(--aw-night);color:var(--aw-light)}
+#aw-dust{position:absolute;inset:0;width:100%;height:100%}
+.aw-hero .aw-meta{position:absolute;left:4vw;right:4vw;bottom:5vh;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3vw;font:14px/1.5 var(--aw-body);align-items:end;z-index:2;pointer-events:none}
+.aw-meta p{max-width:42ch;opacity:.82}
+.aw-meta .k{font-family:var(--aw-mono);font-size:12px;opacity:.55;letter-spacing:.04em}
+.aw-meta .n b{display:block;font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:56px;line-height:1;color:var(--aw-acc)}
+.aw-mq{border-block:1px solid color-mix(in srgb,var(--aw-light) 14%,transparent);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--aw-night)}
+.aw-mq div{display:inline-block;animation:awmq 38s linear infinite;font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:44px;letter-spacing:.02em;color:var(--aw-light);text-transform:uppercase}
+.aw-mq i{font-style:normal;color:var(--aw-acc);margin:0 28px;font-size:28px;vertical-align:middle}
+@keyframes awmq{to{transform:translateX(-50%)}}
+.aw-day{position:relative;background:var(--aw-light);color:var(--aw-night)}
+.aw-day .aw-w{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.aw-clock{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 4vw;border-right:1px solid color-mix(in srgb,var(--aw-night) 12%,transparent)}
+.aw-clock small{font-family:var(--aw-mono);font-size:12px;letter-spacing:.06em;opacity:.6;text-transform:uppercase}
+.aw-clock b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:min(15vw,210px);line-height:.85;letter-spacing:-.01em;display:block;margin:10px 0;white-space:nowrap}
+.aw-clock .aw-bar{height:10px;background:color-mix(in srgb,var(--aw-night) 9%,transparent);border-radius:6px;overflow:hidden;max-width:420px}
+.aw-clock .aw-bar i{display:block;height:100%;width:0;background:var(--aw-acc);transition:width .5s}
+.aw-clock em{font:15px/1.5 var(--aw-body);font-style:normal;max-width:34ch;opacity:.75;margin-top:14px}
+.aw-steps{padding:30vh 4vw}
+.aw-st{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .4s}
+.aw-st.on{opacity:1}
+.aw-st h3{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(34px,3.6vw,58px);line-height:1;text-transform:uppercase;margin-bottom:18px}
+.aw-st .pain{font:17px/1.55 var(--aw-body);max-width:44ch}
+.aw-st .fixl{margin-top:18px;padding:14px 16px;border-left:3px solid var(--aw-acc);background:color-mix(in srgb,var(--aw-acc) 11%,transparent);font:15px/1.5 var(--aw-body);max-width:46ch}
+.aw-try{background:var(--aw-stage);padding:14vh 0 8vh}
+.aw-try .aw-hd{padding:0 4vw 6vh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end;color:var(--aw-stageink)}
+.aw-try .aw-hd h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(48px,6.4vw,110px);line-height:.9;text-transform:uppercase}
+.aw-try .aw-hd p{opacity:.78;max-width:46ch;font:16px/1.55 var(--aw-body)}
+.aw-hint{padding:3vh 4vw 0;display:flex;gap:10px;flex-wrap:wrap;font:13px var(--aw-body);color:var(--aw-stageink)}
+.aw-hint span{border:1px solid color-mix(in srgb,var(--aw-stageink) 28%,transparent);border-radius:30px;padding:7px 13px;opacity:.85}
+.aw-ideas{background:var(--aw-light);color:var(--aw-night);padding:14vh 4vw}
+.aw-ideas h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(44px,5.6vw,96px);line-height:.92;text-transform:uppercase;max-width:16ch;margin-bottom:7vh}
+.aw-bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.aw-bx{border-radius:22px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:color-mix(in srgb,var(--aw-night) 7%,var(--aw-light));transition:transform .3s;font-family:var(--aw-body)}
+.aw-bx:hover{transform:translateY(-4px)}
+.aw-bx b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:30px;line-height:1;text-transform:uppercase}
+.aw-bx p{font-size:14.5px;line-height:1.5;opacity:.82;max-width:38ch;margin-top:12px}
+.aw-bx .n{font-family:var(--aw-mono);font-size:12px;opacity:.5}
+.aw-bx.a{grid-column:span 3;background:var(--aw-night);color:var(--aw-light)}
+.aw-bx.b{grid-column:span 3;background:var(--aw-acc);color:var(--aw-onacc)}
+.aw-bx.c,.aw-bx.d,.aw-bx.e{grid-column:span 2}
+.aw-yrs{background:var(--aw-night);color:var(--aw-light);overflow:hidden}
+.aw-track{display:flex;height:100vh;width:max-content}
+.aw-pn{width:72vw;height:100vh;padding:14vh 5vw;border-right:1px solid color-mix(in srgb,var(--aw-light) 12%,transparent);display:flex;flex-direction:column;justify-content:space-between;flex:none;font-family:var(--aw-body)}
+.aw-pn:first-child{width:46vw}
+.aw-pn .t{font-family:var(--aw-mono);font-size:13px;opacity:.6;text-transform:uppercase}
+.aw-pn b{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:min(13vw,190px);line-height:.85;color:var(--aw-acc);display:block}
+.aw-pn h4{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:44px;text-transform:uppercase;margin-top:10px;line-height:1}
+.aw-pn p{font-size:18px;line-height:1.5;max-width:40ch;opacity:.85}
+.aw-pn h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(48px,5.6vw,100px);line-height:.9;text-transform:uppercase}
+.aw-close{background:var(--aw-acc);color:var(--aw-onacc);padding:16vh 4vw 8vh}
+.aw-close h2{font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(56px,9vw,170px);line-height:.86;text-transform:uppercase}
+.aw-close .row{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;margin-top:8vh;align-items:end}
+.aw-close p{font:18px/1.55 var(--aw-body);max-width:48ch}
+.aw-close .sig{font-family:var(--aw-mono);font-size:13px;line-height:1.8}
+.aw-close a{display:inline-block;margin-top:22px;background:var(--aw-night);color:var(--aw-light);text-decoration:none;font:700 16px var(--aw-body);padding:15px 28px;border-radius:40px}
+.aw-foot{background:var(--aw-night);color:var(--aw-light);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 4vw;font:12.5px var(--aw-body);opacity:1}
+.aw-foot span{opacity:.6}
+@media(max-width:600px){.aw-nav span{display:none}}
+@media(max-width:900px){.aw-day .aw-w{grid-template-columns:1fr}.aw-clock{position:relative;height:auto;padding:10vh 4vw;border:0}.aw-try .aw-hd,.aw-close .row,.aw-hero .aw-meta{grid-template-columns:1fr}.aw-bx.a,.aw-bx.b,.aw-bx.c,.aw-bx.d,.aw-bx.e{grid-column:span 6}.aw-track{flex-direction:column;width:auto;height:auto}.aw-pn,.aw-pn:first-child{width:auto;height:auto;min-height:60vh}.aw-st{min-height:50vh}.aw-steps{padding:4vh 4vw}.aw-meta .n b{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.aw-mq div{animation:none}}
+
+#aw-3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.aw-hero h1.aw-big{position:absolute;left:4vw;top:16vh;z-index:2;font-family:var(--aw-disp);font-weight:var(--aw-dw);font-size:clamp(46px,8.4vw,150px);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;pointer-events:none;max-width:12ch}
+.aw-hero h1.aw-big span{display:block;overflow:hidden}
+.aw-hero h1.aw-big i{display:block;font-style:normal;transform:translateY(105%);animation:awup 1s cubic-bezier(.2,.8,.2,1) forwards}
+.aw-hero h1.aw-big span:nth-child(2) i{animation-delay:.12s;color:var(--aw-acc)}
+@keyframes awup{to{transform:none}}
+.aw-hero:after{content:"";position:absolute;inset:auto 0 0 0;height:38vh;background:linear-gradient(transparent,var(--aw-night));pointer-events:none;z-index:1}
+@media(max-width:900px){.aw-hero h1.aw-big{top:12vh;font-size:13vw}}
+</style>
+</head><body>
+<div id="aw-ld"><span>Unwrapping the first bar</span><b>0</b></div>
+<div class="aw-note">Concept prepared for Diablo Sugar Free by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<nav class="aw-nav"><b>DIABLO DESK</b><span>For the Diablo Sugar Free team</span></nav>
+<section class="aw-hero"><canvas id="aw-3d" aria-hidden="true"></canvas><h1 class="aw-big"><span><i>All of the treat.</i></span><span><i>None of the mess.</i></span></h1>
+<div class="aw-meta"><p>A working trade reorder app and channel console for Diablo Sugar Free. Trade orders, Shopify, Amazon and eBay in one place, stock picked by best before date, and one delivery rule that the banner, basket and checkout always agree on. Move your mouse to turn the bar.</p><div class="n"><span class="k">Products, all sugar free or no added sugar</span><b>117</b></div><div class="n"><span class="k">Countries reached</span><b>126</b></div></div></section>
+<div class="aw-mq"><div>Milk Chocolate Bubble Bar<i>✶</i>Sugar Free Gummy Bears<i>✶</i>Cola Bottles<i>✶</i>Chocolate Chip Cookies<i>✶</i>Advent calendars<i>✶</i>Shopify<i>✶</i>Amazon<i>✶</i>ShipStation<i>✶</i>Holland &amp; Barrett<i>✶</i>Milk Chocolate Bubble Bar<i>✶</i>Sugar Free Gummy Bears<i>✶</i>Cola Bottles<i>✶</i>Chocolate Chip Cookies<i>✶</i>Advent calendars<i>✶</i>Shopify<i>✶</i>Amazon<i>✶</i>ShipStation<i>✶</i>Holland &amp; Barrett<i>✶</i></div></div>
+<section class="aw-day"><div class="aw-w"><div class="aw-clock"><small>One day of Diablo orders</small><b>07:30</b><div class="aw-bar"><i></i></div><em>Trade reorders arrive</em></div><div class="aw-steps"><div class="aw-st" data-t="07:30" data-n="Trade reorders arrive"><h3>Orders by email and phone</h3><p class="pain">Health shops and pharmacies reorder by email, phone and spreadsheet. Someone retypes every line, and mistakes reach the invoice.</p><p class="fixl">Trade customers reorder from an app with their own prices and terms. Nothing is retyped.</p></div><div class="aw-st" data-t="10:15" data-n="A pharmacy wants Gummy Bears"><h3>The short dated case</h3><p class="pain">The oldest lot gets picked because it is nearest the door. The shop gets four months of shelf life and sends it back.</p><p class="fixl">Lots are picked oldest first, but never below the customer's shelf rule. Short dated stock goes to promotions instead.</p></div><div class="aw-st" data-t="12:40" data-n="Amazon listings update"><h3>Flat files that bounce</h3><p class="pain">A bulk upload fails on one empty field and the error report arrives hours later.</p><p class="fixl">The file is checked before upload, problems are fixed in place, and Seller Central accepts it first time.</p></div><div class="aw-st" data-t="15:00" data-n="Free delivery changes"><h3>The banner that disagreed</h3><p class="pain">The threshold changes in one place but the banner still shows the old figure. A customer feels misled and writes a review.</p><p class="fixl">One rule feeds the banner, the basket, the checkout and the emails, so they can never disagree.</p></div><div class="aw-st" data-t="18:00" data-n="The weekly numbers"><h3>A Friday in Excel</h3><p class="pain">Sales, stock flags and what moved are pulled from five systems by hand every week.</p><p class="fixl">The numbers pack builds itself from live data, every channel, every Friday morning.</p></div></div></div></section>
+<section class="aw-try"><div class="aw-hd"><h2>Now run<br>the desk.</h2><p>This is not a picture. Reorder as a health shop on the phone and watch the order land on the console, picked from the right lot. Then change the free delivery figure and see every place update together.</p></div>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>EE</span></div><div class="view"><div class="pbn" id="pbn"></div>
+
+<div class="screen on" data-s="home">
+ <div class="sm">Trade account · Greenway Health, Islington</div><div class="ttl">Hi Priya</div>
+ <div class="hc"><div><b>14 days</b><span>Since your last order</span></div><div><b>£180</b><span>Free trade delivery from</span></div></div>
+ <div class="ln"><h5>Running low on your shelf <span class="pill a">2 lines</span></h5><p>Sugar Free Gummy Bears, Milk Chocolate Bubble Bar</p></div>
+ <button class="cta" data-go="ord">Reorder for my shop</button>
+</div>
+<div class="screen" data-s="ord">
+ <div class="sm">Cases of 12 · dates shown are what you receive</div><div class="ttl">Reorder</div>
+ <div id="cat"></div>
+ <div class="ln" style="margin-top:8px"><h5>Basket <b id="tot">£0.00</b></h5><p id="thr">Add £180.00 for free trade delivery</p></div>
+ <button class="cta" id="place">Place trade order</button>
+</div>
+<div class="screen" data-s="trk">
+ <div class="sm">From the London warehouse to your shop</div><div class="ttl">Tracking</div>
+ <div id="tk"><p class="sm" style="margin-top:12px">Place a trade order to follow it here.</p></div>
+</div>
+<div class="screen" data-s="me">
+ <div class="sm">Your trade account</div><div class="ttl">Account</div>
+ <div class="ln"><h5>Terms <b>30 days</b></h5><p>Invoices go to accounts@greenwayhealth.example</p></div>
+ <div class="ln"><h5>Shelf rule</h5><p>Never send stock with under 6 months left</p></div>
+</div>
+</div><div class="tabs"><button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H4z"/></svg>Home</button><button data-go="ord" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Reorder</button><button data-go="trk" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>Tracking</button><button data-go="me" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Account</button></div></div></div>
+<div class="console"><aside class="side"><div class="lg">Diablo Desk<small>All channels</small></div><button data-p="orders" class="on"><span>Channels</span></button><button data-p="dates" class=""><span>Stock and dates</span></button><button data-p="rule" class=""><span>One delivery rule</span></button><button data-p="amz" class=""><span>Amazon flat file</span></button><div class="live"><span class="kdot"></span>Live, linked to the app</div></aside>
+<div class="main"><div class="toast"></div>
+<div class="pane on" data-p="orders">
+ <div class="ph"><h2>Every channel, one place</h2><span>Trade, Shopify, Amazon, eBay and retail partners</span></div>
+ <div class="kpis"><div class="kpi"><b id="k1">1,486</b><span>Orders today, all channels</span></div><div class="kpi"><b id="k2">£38,920</b><span>Sales today</span></div><div class="kpi"><b id="k3">0</b><span>Orders sent short dated</span></div><div class="kpi"><b id="k4">3</b><span>Things needing a person</span></div></div>
+ <div class="grid2"><div class="card"><h3>By channel <em>live</em></h3><table class="t" id="ch"><tr><th>Channel</th><th>Orders</th><th>Sales</th></tr>
+ <tr><td>Trade accounts</td><td id="c1">212</td><td id="s1">£21,340</td></tr><tr><td>Shopify UK</td><td>604</td><td>£9,870</td></tr><tr><td>Amazon UK and EU</td><td>588</td><td>£6,410</td></tr><tr><td>eBay</td><td>82</td><td>£1,300</td></tr></table></div>
+ <div class="card"><h3>Live</h3><div class="feed" id="feed"><div><time>09:12</time><span>Amazon EU stock synced from the London warehouse, 117 products</span></div></div></div></div>
+</div>
+<div class="pane" data-p="dates">
+ <div class="ph"><h2>Stock and best before dates</h2><span>Picked oldest date first, never below a customer's shelf rule</span></div>
+ <div class="card"><table class="t" id="lots"><tr><th>Product</th><th>Lot</th><th>Best before</th><th>Cases</th><th></th></tr>
+ <tr><td>Sugar Free Gummy Bears</td><td>GB-2611</td><td>Apr 2027</td><td id="l1">46</td><td><span class="pill a">4 months left</span></td></tr>
+ <tr><td>Sugar Free Gummy Bears</td><td>GB-2702</td><td>Nov 2027</td><td id="l2">310</td><td><span class="pill g">11 months</span></td></tr>
+ <tr><td>Milk Chocolate Bubble Bar</td><td>MB-2609</td><td>Sep 2027</td><td id="l3">128</td><td><span class="pill g">9 months</span></td></tr>
+ <tr><td>Chocolate Chip Cookies</td><td>CC-2603</td><td>Feb 2027</td><td>64</td><td><button class="btn" id="promo">Move to a Shopify bundle</button></td></tr></table></div>
+ <p class="sm" style="margin-top:10px">Short dated lots go to promotions and Amazon outlet, not to trade customers who sell over months.</p>
+</div>
+<div class="pane" data-p="rule">
+ <div class="ph"><h2>One delivery rule, everywhere</h2><span>Change it once, banner, basket and checkout all agree</span></div>
+ <div class="card"><h3>Free UK delivery from</h3><div style="display:flex;gap:10px;align-items:center;margin:8px 0 14px"><span style="font-size:22px">£</span><input class="inp" id="thv" value="25" style="max-width:110px"><button class="btn" id="thset">Publish</button></div>
+ <table class="t" id="where"><tr><th>Where customers see it</th><th>Says</th><th>Matches</th></tr>
+ <tr><td>Site banner</td><td class="w1">Free UK Delivery on orders over £25</td><td><span class="pill g">yes</span></td></tr>
+ <tr><td>Basket</td><td class="w2">Free delivery applied over £25</td><td><span class="pill g">yes</span></td></tr>
+ <tr><td>Checkout shipping rate</td><td class="w3">£0.00 over £25</td><td><span class="pill g">yes</span></td></tr>
+ <tr><td>Delivery page and emails</td><td class="w4">Orders over £25 ship free</td><td><span class="pill g">yes</span></td></tr></table></div>
+</div>
+<div class="pane" data-p="amz">
+ <div class="ph"><h2>Amazon flat file check</h2><span>Errors caught before Seller Central rejects the upload</span></div>
+ <div class="card"><table class="t" id="ff"><tr><th>SKU</th><th>Problem</th><th>Fix</th></tr>
+ <tr><td>DB-SF-COLA-1KG</td><td>Allergen field empty</td><td>Copied from the product spec: none</td></tr>
+ <tr><td>DB-NAS-MILK-85</td><td>Bullet 3 over 255 characters</td><td>Shortened, meaning kept</td></tr>
+ <tr><td>DB-SF-ADV-CAL</td><td>Seasonal item without a launch date</td><td>Set to the Shopify launch date</td></tr></table>
+ <button class="btn" id="ffgo" style="margin-top:12px">Fix all and upload</button></div>
+</div></div></div>
+</section>
+<div class="aw-hint"><span>Tap Reorder and add Gummy Bears</span><span>Place the order, watch Tracking</span><span>Open One delivery rule, set £30, Publish</span><span>Fix the Amazon flat file</span></div></section>
+<section class="aw-ideas"><h2>What comes after the first year</h2><div class="aw-bento"><div class="aw-bx a"><span class="n">01</span><div><b>Trade app</b><p>Every stockist reorders with its own prices, terms and shelf rules.</p></div></div><div class="aw-bx b"><span class="n">02</span><div><b>Date aware stock</b><p>Best before dates drive picking, promotions and buying.</p></div></div><div class="aw-bx c"><span class="n">03</span><div><b>One catalogue</b><p>117 products, one source, pushed to Shopify, Amazon, eBay and retail partners.</p></div></div><div class="aw-bx d"><span class="n">04</span><div><b>Demand plan</b><p>Reorder points set by channel and season, advent calendars included.</p></div></div><div class="aw-bx e"><span class="n">05</span><div><b>Numbers pack</b><p>The weekly report written from live data, with what moved and why.</p></div></div></div></section>
+<section class="aw-yrs"><div class="aw-track"><div class="aw-pn"><span class="t">How we would work together</span><h2>Not a project.<br>A team for years.</h2><p>We start with the channel console and the delivery rule, then grow into trade ordering and planning. Same senior team every month, beside your e-commerce lead.</p></div><div class="aw-pn"><span class="t">Month one</span><div><b>M1</b><h4>See every channel</h4></div><p>Orders and stock from trade, Shopify, Amazon and eBay in one view.</p></div><div class="aw-pn"><span class="t">Months two to six</span><div><b>M6</b><h4>Dates and rules</h4></div><p>Best before picking, one delivery rule, flat file checks.</p></div><div class="aw-pn"><span class="t">Year one</span><div><b>Y1</b><h4>Trade app</h4></div><p>Stockists reorder themselves, invoices go straight to accounts.</p></div><div class="aw-pn"><span class="t">Years two and three</span><div><b>Y3</b><h4>Plan ahead</h4></div><p>Demand planning across 126 countries and every season.</p></div></div></section>
+<section class="aw-close"><h2>Built for<br>Diablo.</h2><div class="row"><div><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur. Our CTO is an IIT Roorkee engineer who writes the code himself, and we already run multi stage factory systems in production. Everything on this page is sample data. Tell us which screen would help most and we will build that first.</p><a href="mailto:quantgpttechnologies@gmail.com?subject=Diablo%20yes">Reply yes</a></div><div class="sig">Mohit Meena<br>Co-founder, The Beyond Horizon<br>QuantGPT Technologies Pvt. Ltd.<br>thebeyondhorizon.com</div></div></section>
+<footer class="aw-foot"><span>The Beyond Horizon · QuantGPT Technologies · Ajmer and Jaipur</span><span>Concept only. Sample data. Not affiliated.</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(n){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===n));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===n));$('.view').scrollTop=0}
+function pane(n){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===n));$$('.side button').forEach(b=>b.classList.toggle('on',b.dataset.p===n))}
+function feed(txt,cls){const f=$('#feed');if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+txt+'</span>';f.prepend(d);while(f.children.length>8)f.lastChild.remove()}
+function toast(m){const t=$('.toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+function pbn(m){const b=$('#pbn');b.innerHTML=m;b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),2800)}
+function flash(id,v){const e=document.getElementById(id);if(!e)return;e.textContent=v;const k=e.closest('.kpi');if(k){k.classList.remove('flash');void k.offsetWidth;k.classList.add('flash')}}
+function badge(p,n){const b=$('.side button[data-p="'+p+'"] .ct');if(b){b.textContent=n;b.style.display=n?'':'none'}}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('.side button[data-p]');if(p)pane(p.dataset.p)});
+
+const P=[['gb','Sugar Free Gummy Bears',14.40,'Nov 2027'],['mb','Milk Chocolate Bubble Bar',21.60,'Sep 2027'],['cb','Sugar Free Cola Bottles',14.40,'Oct 2027'],['cc','Chocolate Chip Cookies',18.00,'Aug 2027']];
+const S={q:{gb:6,mb:4,cb:0,cc:0},o:null,day:1486,sales:38920,need:3,thr:180};
+function cat(){$('#cat').innerHTML=P.map(p=>'<div class="ln"><h5>'+p[1]+' <b>£'+p[2].toFixed(2)+'</b></h5><p style="display:flex;justify-content:space-between;align-items:center">Best before '+p[3]+'<span><button class="btn q" data-k="'+p[0]+'" data-d="-1">−</button> <b id="q'+p[0]+'">'+S.q[p[0]]+'</b> <button class="btn q" data-k="'+p[0]+'" data-d="1">+</button></span></p></div>').join('');
+ $$('.q').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.q[k]=Math.max(0,S.q[k]+(+b.dataset.d));$('#q'+k).textContent=S.q[k];tot()});tot()}
+function tot(){const t=P.reduce((a,p)=>a+S.q[p[0]]*p[2],0);S.t=t;$('#tot').textContent='£'+t.toFixed(2);$('#thr').textContent=t>=S.thr?'Free trade delivery applied':'Add £'+(S.thr-t).toFixed(2)+' for free trade delivery'}
+cat();
+const STG=['Order received','Dates checked','Picked in London','Out for delivery'];
+function tk(){$('#tk').innerHTML=STG.map((s,i)=>'<div class="ln" style="opacity:'+(i<=S.o.st?1:.4)+'"><h5>'+s+(i<=S.o.st?' <span class="pill g">done</span>':'')+'</h5>'+(i===1&&S.o.st>=1?'<p>'+S.o.note+'</p>':'')+'</div>').join('')}
+$('#place').onclick=()=>{if(!S.t){toast('Add at least one case');return}
+ const id='TR-'+(40100+Math.floor(Math.random()*90));const gb=S.q.gb;
+ S.o={st:0,id,note:gb?'Gummy Bears from lot GB-2702, best before Nov 2027. Lot GB-2611 skipped, under your 6 month rule':'All lines over 6 months'};
+ S.day++;S.sales+=S.t;flash('k1',S.day.toLocaleString());flash('k2','£'+Math.round(S.sales).toLocaleString());flash('c1','213');flash('s1','£'+Math.round(21340+S.t).toLocaleString());
+ go('trk');tk();pbn('<b>Order '+id+' placed</b><br>£'+S.t.toFixed(2)+(S.t>=S.thr?', free delivery':''));feed('Greenway Health, Islington placed '+id+', £'+S.t.toFixed(2)+', terms 30 days');
+ const iv=setInterval(()=>{S.o.st++;tk();
+  if(S.o.st===1){feed(id+' dates checked. '+S.o.note);if(gb){$('#l2').textContent=310-gb;}}
+  if(S.o.st===2){feed(id+' picked in London, invoice sent to Xero');pbn('<b>Picked</b><br>Your Diablo order is packed')}
+  if(S.o.st>=3){feed(id+' handed to the courier, tracking sent to Priya');clearInterval(iv)}},1300)};
+$('#promo').onclick=()=>{$('#promo').outerHTML='<span class="pill g">Bundle live</span>';S.need--;flash('k4',S.need);feed('Chocolate Chip Cookies lot CC-2603 moved into a Shopify bundle, 64 cases, ends before Feb 2027');toast('Short dated stock sold online, not sent to trade')};
+$('#thset').onclick=()=>{const v=parseFloat($('#thv').value);if(!(v>0)){toast('Enter an amount in pounds');return}const s='£'+(v%1?v.toFixed(2):v);
+ $('.w1').textContent='Free UK Delivery on orders over '+s;$('.w2').textContent='Free delivery applied over '+s;$('.w3').textContent='£0.00 over '+s;$('.w4').textContent='Orders over '+s+' ship free';
+ $$('#where tr td:nth-child(2)').forEach(td=>{td.style.background='rgba(16,132,116,.12)';setTimeout(()=>td.style.background='',900)});
+ feed('Free delivery threshold set to '+s+'. Banner, basket, checkout and emails updated together');toast('One change, four places, no mismatch')};
+$('#ffgo').onclick=()=>{$('#ffgo').outerHTML='<span class="pill g">Uploaded, 0 errors</span>';S.need--;flash('k4',S.need);feed('Amazon flat file uploaded, 3 rows fixed before Seller Central saw them')};
+</script>
+<script>window.__AW={"lines": ["All of the treat.", "None of the mess."], "font": "800 100px sans-serif", "acc": "#108474", "light": "#fff7f2", "night": "#2a0f14"};
+(function(){
+const ld=document.getElementById('aw-ld'),lb=ld.querySelector('b');let c=0;
+const AW=window.__AW;
+const t=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(t);setTimeout(()=>{ld.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';ld.style.transform='translateY(-100%)';0},250)}lb.textContent=c},40);
+const cv=document.createElement('canvas'),x=cv.getContext('2d');let W,H,P=[],mouse={x:-999,y:-999},DPR=Math.min(2,devicePixelRatio||1);
+function targets(){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#fff';g.textBaseline='alphabetic';
+ const L=AW.lines;let fs=Math.min(W*(W<700?0.18:0.13),H*0.3);const F=s=>AW.font.replace('100px',s+'px');g.font=F(fs);let mw=Math.max(...L.map(l=>g.measureText(l).width));if(mw>W*0.92){fs*=W*0.92/mw;g.font=F(fs)}
+ L.forEach((l,i)=>g.fillText(l,W*0.04,H*0.16+fs*(i+1)*0.98));const d=g.getImageData(0,0,W,H).data,pts=[],step=Math.max(4,Math.round(W/300));
+ for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step)if(d[(yy*W+xx)*4+3]>128)pts.push([xx,yy]);return pts}
+function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}
+const ACC=AW.acc,LIGHT=AW.light;
+function startDust(){if(window.__dustReady)return;size();const T=targets();P=T.map(([tx,ty])=>({x:Math.random()*W,y:-Math.random()*H*0.6,tx,ty,vx:0,vy:0,s:Math.random()*1.4+0.8,g:Math.random()<.12}));
+ for(let i=0;i<260;i++)P.push({x:Math.random()*W,y:Math.random()*H,tx:null,vx:(Math.random()-.5)*.2,vy:Math.random()*.3+.05,s:Math.random()*1.2+.3,g:false});
+ window.__dustReady=true;loop()}
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});cv.addEventListener('mouseleave',()=>mouse.x=-999);
+cv.addEventListener('touchmove',e=>{const r=cv.getBoundingClientRect(),q=e.touches[0];mouse.x=q.clientX-r.left;mouse.y=q.clientY-r.top},{passive:true});
+function loop(){x.clearRect(0,0,W,H);for(const p of P){if(p.tx!==null){const dx=p.tx-p.x,dy=p.ty-p.y;p.vx=(p.vx+dx*0.012)*0.86;p.vy=(p.vy+dy*0.012)*0.86;const mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;if(md<9000){const f=(9000-md)/9000*3;p.vx+=mx/Math.sqrt(md+1)*f;p.vy+=my/Math.sqrt(md+1)*f}}else{if(p.y>H){p.y=-5;p.x=Math.random()*W}}
+ p.x+=p.vx;p.y+=p.vy;x.globalAlpha=p.g?1:(p.tx!==null?.92:.35);x.fillStyle=p.g?ACC:LIGHT;x.fillRect(p.x,p.y,p.s,p.s)}x.globalAlpha=1;requestAnimationFrame(loop)}
+addEventListener('resize',()=>{if(window.__dustReady){size();const T=targets();P.filter(p=>p.tx!==null).forEach((p,i)=>{const t=T[i%T.length];p.tx=t[0];p.ty=t[1]})}});
+if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const lenis=new Lenis({lerp:.1});window.__lenis=lenis;function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+const st=[...document.querySelectorAll('.aw-st')],ck=document.querySelector('.aw-clock b'),em=document.querySelector('.aw-clock em'),bi=document.querySelector('.aw-clock .aw-bar i');
+function act(s,i){st.forEach(z=>z.classList.remove('on'));s.classList.add('on');ck.textContent=s.dataset.t;em.textContent=s.dataset.n;bi.style.width=((i+1)/st.length*100)+'%'}
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
+ if(window.__lenis)window.__lenis.on('scroll',ScrollTrigger.update);
+ st.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:e=>{if(e.isActive)act(s,i)}}));
+ const tr=document.querySelector('.aw-track');if(innerWidth>900)gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.aw-yrs',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
+ gsap.utils.toArray('.aw-bx').forEach((b,i)=>gsap.from(b,{y:40,opacity:0,duration:.8,delay:(i%3)*.08,scrollTrigger:{trigger:b,start:'top 88%'}}));
+}else{st.forEach(s=>s.classList.add('on'))}
+if(st.length)act(st[0],0);
+const nav=document.querySelector('.aw-nav');nav.style.transition='opacity .4s';new IntersectionObserver(es=>es.forEach(en=>nav.style.opacity=en.isIntersecting?1:0),{threshold:.25}).observe(document.querySelector('.aw-hero'));
+})();
+
+setTimeout(()=>{const l=document.getElementById('aw-ld');if(l){l.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';l.style.transform='translateY(-100%)'}},1800);</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const host=document.getElementById('aw-3d');
+const R=new THREE.WebGLRenderer({canvas:host,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(38,1,.1,200);
+const mouse={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth*2-1;mouse.ty=e.clientY/innerHeight*2-1});
+function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+const C=window.__AW;const ACC=new THREE.Color(C.acc),LIGHT=new THREE.Color(C.light),NIGHT=new THREE.Color(C.night);
+let sy=0;addEventListener('scroll',()=>{sy=scrollY/innerHeight},{passive:true});
+const tick=(({THREE,scene,camera,mouse})=>{
+ camera.position.set(0,0,13);scene.add(new THREE.AmbientLight(0xffffff,.55));const k=new THREE.DirectionalLight(0xfff1e6,1.6);k.position.set(4,6,8);scene.add(k);
+ const r=new THREE.PointLight(0xdb6567,30,30);r.position.set(-4,-2,5);scene.add(r);
+ const bar=new THREE.Group();scene.add(bar);bar.position.set(5.2,.1,-2);bar.scale.setScalar(.78);bar.rotation.set(-.5,-.4,.35);
+ const choc=new THREE.MeshStandardMaterial({color:0x4a2318,roughness:.35,metalness:.05});
+ const base=new THREE.Mesh(new THREE.BoxGeometry(4.3,7.8,.25),choc);bar.add(base);
+ const sq=[];const g=new THREE.BoxGeometry(.95,.88,.32);
+ for(let y=0;y<8;y++)for(let x=0;x<4;x++){const m=new THREE.Mesh(g,choc);m.position.set(-1.55+x*1.03,-3.4+y*.97,.22);m.userData={b:.22,ph:x*.7+y*.4};bar.add(m);sq.push(m)}
+ const wrap=new THREE.Mesh(new THREE.BoxGeometry(4.5,3.2,.7),new THREE.MeshStandardMaterial({color:0x8e303a,roughness:.5}));wrap.position.set(0,-2.4,.05);bar.add(wrap);
+ const band=new THREE.Mesh(new THREE.BoxGeometry(4.52,.18,.72),new THREE.MeshStandardMaterial({color:0x108474,roughness:.4}));band.position.set(0,-1.2,.05);bar.add(band);
+ const cols=[0x108474,0xdb6567,0xe8803d,0x70bee8,0x8e303a];const bears=[];
+ function bear(c){const b=new THREE.Group();const mt=new THREE.MeshPhysicalMaterial({color:c,roughness:.15,transmission:.35,thickness:.6,clearcoat:1});
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.35,6,12),mt);b.add(body);const h=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),mt);h.position.y=.55;b.add(h);
+  [[-.2,.78],[.2,.78]].forEach(p=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),mt);e.position.set(p[0],p[1],0);b.add(e)});
+  [[-.3,.1],[.3,.1],[-.2,-.42],[.2,-.42]].forEach(p=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),mt);e.position.set(p[0],p[1],.05);b.add(e)});return b}
+ for(let i=0;i<16;i++){const b=bear(cols[i%5]);b.position.set(1+Math.random()*9,(Math.random()-.5)*9,-Math.random()*5);b.userData={s:.3+Math.random()*.6,o:Math.random()*6,x:b.position.x};b.rotation.set(Math.random()*3,Math.random()*3,0);scene.add(b);bears.push(b)}
+ return (t,sy)=>{sq.forEach(m=>{m.position.z=m.userData.b+Math.max(0,Math.sin(t*1.2+m.userData.ph))*.18*(1+sy*2)});
+  bears.forEach(b=>{const u=b.userData;b.position.y+=Math.sin(t*u.s+u.o)*.004;b.rotation.y+=.004*u.s;b.rotation.x+=.002;b.position.x=u.x+mouse.x*.6});
+  bar.rotation.y=-.4+mouse.x*.35+Math.sin(t*.3)*.08;bar.rotation.x=-.5-mouse.y*.2;camera.position.y=sy*2;camera.lookAt(1.2,sy*2,0)}
+})({THREE,scene,camera,R,mouse,ACC,LIGHT,NIGHT});
+const clock=new THREE.Clock();const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(){const t=clock.getElapsedTime();mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;tick&&tick(reduce?0:t,sy);R.render(scene,camera);requestAnimationFrame(loop)}
+loop();
+</script>
+</body></html>
