@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -305,7 +306,7 @@ body{background:var(--aw-night);color:var(--aw-cream);font-family:var(--aw-body)
 .aw-run .step.done b{background:var(--aw-org);color:var(--aw-night)}
 .aw-run .restart{color:var(--aw-org)}
 .aw-run .stage{max-width:1500px;padding-top:12px}
-.aw-run .con,.aw-run .scr{color:#10172a}.aw-nav.hide{opacity:0;transition:opacity .3s}.aw-nav{transition:opacity .3s}
+.aw-run .con,.aw-run .scr{color:#10172a}.aw-nav.hide{opacity:0;transition:opacity .3s}.aw-nav{transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1),background .3s,top .3s}.aw-nav.up{transform:translateY(-160%)}.aw-nav.solid{mix-blend-mode:normal;background:rgba(6,20,52,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);top:0;color:#f5f0e6;box-shadow:0 1px 0 rgba(255,255,255,.06)}
 .aw-run .coach{background:var(--aw-org);color:var(--aw-night)}
 .aw-run .coach b{color:var(--aw-night)}
 .aw-run .coach:before{border-top-color:var(--aw-org)}
@@ -330,7 +331,7 @@ body{background:var(--aw-night);color:var(--aw-cream);font-family:var(--aw-body)
 .aw-pn h4{font-family:var(--aw-disp);font-weight:400;font-size:46px;text-transform:uppercase;margin-top:10px}
 .aw-pn p{font-size:18px;line-height:1.55;max-width:40ch;opacity:.85}
 .aw-pn.i h2{font-family:var(--aw-disp);font-weight:400;font-size:clamp(52px,6vw,108px);line-height:.9;text-transform:uppercase}
-.aw-end{background:var(--aw-org);color:var(--aw-night);padding:12vh 4vw 6vh}
+.aw-end{background:var(--aw-org);color:var(--aw-night);padding:12vh 4vw 6vh;min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
 .aw-end h2{font-family:var(--aw-disp);font-weight:400;font-size:clamp(48px,7vw,130px);line-height:.88;text-transform:uppercase;max-width:14ch}
 .aw-end p{max-width:56ch;font-size:17px;line-height:1.6;margin-top:24px}
 .aw-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:10vh;font-size:12.5px;opacity:.75;border-top:1px solid #06153533;padding-top:16px}
@@ -338,7 +339,8 @@ body{background:var(--aw-night);color:var(--aw-cream);font-family:var(--aw-body)
  .aw-runhd{grid-template-columns:1fr}.aw-grid{grid-template-columns:1fr}.aw-bx.a,.aw-bx.b,.aw-bx.c,.aw-bx.d,.aw-bx.e{grid-column:span 1}
  .aw-yrs .track{flex-direction:column;width:auto;height:auto}.aw-pn,.aw-pn.i{width:auto;height:auto;min-height:56vh}.aw-meta{grid-template-columns:1fr 1fr}.aw-meta>div:first-child{grid-column:1/3}.aw-meta p{font-size:14px}.aw-mq div{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.aw-mq div{animation:none}}
-</style>
+
+html,html.lenis{scroll-behavior:auto!important}html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:hidden}</style>
 </head>
 <body>
 <div id="aw-ld"><span>Answering the first enquiry</span><b>0</b></div>
@@ -627,8 +629,9 @@ reset();
 
 
 (function(){
+if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);
 const ld=document.getElementById('aw-ld'),lb=ld.querySelector('b');let c=0;
-const t=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(t);setTimeout(()=>{ld.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';ld.style.transform='translateY(-100%)';(document.fonts?document.fonts.load('400 100px Anton'):Promise.resolve()).then(startDust,startDust)},250)}lb.textContent=c},40);
+const t=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(t);setTimeout(()=>{ld.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';ld.style.transform='translateY(-100%)';ld.style.pointerEvents='none';(document.fonts?document.fonts.load('400 100px Anton'):Promise.resolve()).then(startDust,startDust)},250)}lb.textContent=c},40);
 const cv=document.getElementById('aw-dust'),x=cv.getContext('2d');let W,H,P=[],mouse={x:-999,y:-999},DPR=Math.min(2,devicePixelRatio||1);
 let LINES=['FROM THE AD','TO A PAID SEAT.'];
 function targets(){LINES=W<700?['FROM','THE AD','TO A PAID','SEAT.']:['FROM THE AD','TO A PAID SEAT.'];const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#fff';g.textBaseline='alphabetic';
@@ -644,7 +647,7 @@ hero.addEventListener('touchmove',e=>{const r=cv.getBoundingClientRect(),tt=e.to
 function loop(){x.clearRect(0,0,W,H);for(const p of P){if(p.tx!==null){const dx=p.tx-p.x,dy=p.ty-p.y;p.vx=(p.vx+dx*0.012)*0.86;p.vy=(p.vy+dy*0.012)*0.86;const mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;if(md<9000){const f=(9000-md)/9000*3;p.vx+=mx/Math.sqrt(md+1)*f;p.vy+=my/Math.sqrt(md+1)*f}}else{if(p.y>H){p.y=-5;p.x=Math.random()*W}}
  p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.g?'#eaa23b':'rgba(245,240,230,'+(p.tx!==null?.94:.3)+')';x.fillRect(p.x,p.y,p.s,p.s)}requestAnimationFrame(loop)}
 addEventListener('resize',()=>{if(window.__dustReady){size();const T=targets();P.filter(p=>p.tx!==null).forEach((p,i)=>{const t=T[i%T.length];p.tx=t[0];p.ty=t[1]})}});
-if(window.Lenis){const lenis=new Lenis({lerp:.1});window.__lenis=lenis;function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+if(window.Lenis){const lenis=new Lenis({lerp:.1});window.__lenis=lenis;lenis.scrollTo(0,{immediate:true});function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
 const st=[...document.querySelectorAll('.aw-st')],ck=document.querySelector('.aw-clock b'),em=document.querySelector('.aw-clock em'),bi=document.querySelector('.aw-clock .bar i');
 function act(i){st.forEach(z=>z.classList.remove('on'));st[i].classList.add('on');ck.textContent=st[i].dataset.t;em.textContent=st[i].dataset.n;bi.style.width=((i+1)/st.length*100)+'%'}
 if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerWidth>900){gsap.registerPlugin(ScrollTrigger);
@@ -653,9 +656,12 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: redu
  const tr=document.querySelector('.aw-yrs .track');gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.aw-yrs',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
  gsap.utils.toArray('.aw-bx').forEach((b,i)=>gsap.from(b,{y:40,opacity:0,duration:.8,delay:(i%3)*.08,scrollTrigger:{trigger:b,start:'top 88%'}}));
  ScrollTrigger.create({trigger:'.aw-run .stage',start:'top 90px',end:'bottom 90px',toggleClass:{targets:'.aw-nav',className:'hide'}});
+ const rf=()=>ScrollTrigger.refresh();addEventListener('load',rf);if(document.fonts)document.fonts.ready.then(rf);const top0=()=>{if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true});window.scrollTo(0,0)};addEventListener('load',top0);addEventListener('pageshow',top0);setTimeout(rf,2500);
  gsap.from('.aw-runhd h2',{y:60,opacity:0,duration:1,scrollTrigger:{trigger:'.aw-run',start:'top 75%'}});
 }else{st.forEach(s=>s.classList.add('on'))}
 act(0);
+(function(){const nv=document.querySelector('.aw-nav');let ly=0;function upd(y){nv.classList.toggle('solid',y>innerHeight*.6);if(y>innerHeight*.6&&y>ly+4)nv.classList.add('up');else if(y<ly-4||y<innerHeight*.6)nv.classList.remove('up');ly=y}
+if(window.__lenis)window.__lenis.on('scroll',e=>upd(e.scroll));else addEventListener('scroll',()=>upd(scrollY),{passive:true})})();
 })();
 </script>
 </body></html>
