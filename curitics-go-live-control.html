@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Go-Live Control, a working prototype for Curitics Health</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/700.css">
-<style>:root{--bg:#F5F6FB;--ink:#0B1022;--acc:#5B3FD9;--disp:'Plus Jakarta Sans';--body:'Plus Jakarta Sans';--appbg:#FFFFFF;--appink:#0B1022;--cbg:#FFFFFF;--cink:#0B1022;--sbg:#F0EEFB}
+<meta name="robots" content="noindex,nofollow"><title>Go-Live Control, a working prototype for Curitics Health</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/700.css">
+<style>:root{--bg:#0B1022;--ink:#F5F6FB;--acc:#5B3FD9;--disp:'Anton';--body:'Plus Jakarta Sans';--appbg:#FFFFFF;--appink:#0B1022;--cbg:#FFFFFF;--cink:#0B1022;--sbg:#F0EEFB;--night:#0B1022;--flour:#F5F6FB;--gold:#8E7BFF;--mono:'IBM Plex Mono',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-font-smoothing:antialiased}
 body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
@@ -91,15 +91,80 @@ footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:
 @media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+html.lenis{height:auto}.console,.phone{--disp:var(--body)}.console .ph h2{font-weight:800}.lenis.lenis-smooth{scroll-behavior:auto}
+body{background:var(--night);color:var(--flour);overflow-x:hidden}
+.note{background:var(--flour);color:var(--night)}
+#ld{position:fixed;inset:0;background:var(--night);z-index:99;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;color:var(--flour)}
+#ld b{font-family:var(--disp);font-size:min(22vw,260px);line-height:.8;font-weight:400}#ld span{font-size:13px;opacity:.6;margin-bottom:2vw}
+.nav{position:fixed;top:30px;left:0;right:0;display:flex;justify-content:space-between;padding:14px 4vw;z-index:20;mix-blend-mode:difference;color:#fff;font-size:13px}
+.nav b{font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:.02em}
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%}
+.hero .meta{position:absolute;left:4vw;right:4vw;bottom:5vh;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3vw;font-size:14px;align-items:end;z-index:2}
+.hero .meta p{max-width:40ch;opacity:.8}.hero .meta .k{font-family:var(--mono);font-size:12px;opacity:.55;letter-spacing:.04em}
+.hero .meta .num b{display:block;font-family:var(--disp);font-size:56px;font-weight:400;line-height:1;color:var(--gold)}
+.mq{border-block:1px solid rgba(246,241,231,.14);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--night)}
+.mq div{display:inline-block;animation:mq 38s linear infinite;font-family:var(--disp);font-size:44px;letter-spacing:.02em;color:var(--flour)}
+.mq i{font-style:normal;color:var(--gold);margin:0 28px;font-size:28px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+.day{position:relative;background:var(--flour);color:var(--night)}
+.day .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.day .clock{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 4vw;border-right:1px solid rgba(0,0,0,.1)}
+.day .clock small{font-family:var(--mono);font-size:12px;letter-spacing:.06em;opacity:.6}
+.day .clock b{font-family:var(--disp);font-weight:400;font-size:min(17vw,230px);line-height:.85;letter-spacing:-.01em;display:block;margin:10px 0}
+.day .clock .silo{height:10px;background:rgba(0,0,0,.08);border-radius:6px;overflow:hidden;max-width:420px}.day .clock .silo i{display:block;height:100%;width:0;background:var(--gold)}
+.day .clock em{font-style:normal;font-size:15px;max-width:34ch;opacity:.75;margin-top:14px}
+.day .steps{padding:30vh 4vw 30vh}
+.day .st{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .4s}
+.day .st.on{opacity:1}
+.day .st h3{font-family:var(--disp);font-weight:400;font-size:clamp(34px,3.6vw,58px);line-height:1;text-transform:uppercase;margin-bottom:18px}
+.day .st .pain{font-size:17px;line-height:1.55;max-width:44ch}
+.day .st .fixl{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(200,150,46,.1);font-size:15px;max-width:46ch}
+.try{background:var(--night);padding:14vh 0 8vh}
+.try .hd{padding:0 4vw 6vh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end}
+.try .hd h2{font-family:var(--disp);font-weight:400;font-size:clamp(48px,6.4vw,110px);line-height:.9;text-transform:uppercase}
+.try .hd p{opacity:.75;max-width:44ch;font-size:16px}
+.try .hint span{border-color:rgba(246,241,231,.25)}
+.ideas{background:var(--flour);color:var(--night);padding:14vh 4vw}
+.ideas h2{font-family:var(--disp);font-weight:400;font-size:clamp(44px,5.6vw,96px);line-height:.92;text-transform:uppercase;max-width:16ch;margin-bottom:7vh}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bx{border-radius:22px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:#EDE5D4;transition:transform .3s}
+.bx:hover{transform:translateY(-4px)}
+.bx b{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase}
+.bx p{font-size:14.5px;opacity:.8;max-width:38ch}.bx .n{font-family:var(--mono);font-size:12px;opacity:.5}
+.bx.a{grid-column:span 3;background:var(--night);color:var(--flour)}.bx.b{grid-column:span 3;background:var(--gold);color:var(--night)}.bx.c{grid-column:span 2}.bx.d{grid-column:span 2}.bx.e{grid-column:span 2}
+.yrs{background:var(--night);overflow:hidden}
+.yrs .track{display:flex;height:100vh;width:max-content}
+.yrs .pn{width:72vw;height:100vh;padding:14vh 5vw;border-right:1px solid rgba(246,241,231,.12);display:flex;flex-direction:column;justify-content:space-between;flex:none}
+.yrs .pn:first-child{width:46vw}
+.yrs .pn .t{font-family:var(--mono);font-size:13px;opacity:.6}
+.yrs .pn b{font-family:var(--disp);font-weight:400;font-size:min(13vw,190px);line-height:.85;color:var(--gold);display:block}
+.yrs .pn h4{font-family:var(--disp);font-weight:400;font-size:44px;text-transform:uppercase;margin-top:10px}
+.yrs .pn p{font-size:18px;line-height:1.5;max-width:40ch;opacity:.85}
+.yrs .pn.i h2{font-family:var(--disp);font-weight:400;font-size:clamp(48px,5.6vw,100px);line-height:.9;text-transform:uppercase}
+.close{background:var(--gold);color:var(--night);padding:16vh 4vw 8vh}
+.close h2{font-family:var(--disp);font-weight:400;font-size:clamp(56px,9vw,170px);line-height:.86;text-transform:uppercase}
+.close .row{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;margin-top:8vh;align-items:end}
+.close p{font-size:18px;line-height:1.55;max-width:46ch}
+.close .sig{font-family:var(--mono);font-size:13px;line-height:1.8}
+footer{background:var(--night);color:var(--flour)}
+@media(max-width:900px){.day .wrap{grid-template-columns:1fr}.day .clock{position:relative;height:auto;padding:10vh 4vw}.try .hd,.close .row,.hero .meta{grid-template-columns:1fr}.bx.a,.bx.b,.bx.c,.bx.d,.bx.e{grid-column:span 6}.yrs .track{flex-direction:column;width:auto;height:auto}.yrs .pn,.yrs .pn:first-child{width:auto;height:auto;min-height:60vh}}
+@media(prefers-reduced-motion:reduce){.mq div{animation:none}}
+
 .ttl{font-weight:700;font-size:21px;margin:8px 0 2px}.sm{font-size:12.5px;opacity:.6}
-.st{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#F0EEFB;border-radius:12px;margin-top:8px;font-size:13px}
+.phone .st,.console .st{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#F0EEFB;border-radius:12px;margin-top:8px;font-size:13px}
 .cta{width:100%;background:#5B3FD9;color:#fff;border-radius:12px;padding:13px;font-weight:600;margin-top:12px}
 .banner{position:absolute;top:8px;left:10px;right:10px;background:#0B1022;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}.banner.on{opacity:1;transform:none}
 .big{font-size:34px;font-weight:700}
 </style></head><body>
+<div id="ld"><span>Checking eligibility files</span><b>0</b></div>
 <div class="note">Concept prepared for Curitics Health by The Beyond Horizon. Not affiliated. Sample data only.</div>
-<header class="top"><div class="brand">Curitics<small>Go-Live Control prototype</small></div><div class="by">Working prototype by The Beyond Horizon</div></header>
-<section class="hero"><div><div class="for">For Ankit Kumar Srivastav, VP of Operations</div><h1>Programs in days, not months, needs implementations that run like a launch desk.</h1></div><p>Curitics promises clients they can launch clinical programs in days. This prototype is the operations layer behind that promise: the client's program lead signs off steps from a phone, eligibility files are checked the moment they land, and ops sees every implementation's readiness live.</p></section>
+<nav class="nav"><b>CURITICS GO LIVE</b><span>For Ankit Kumar Srivastav, VP of Operations</span></nav>
+<section class="hero"><canvas id="dust" aria-label="PROGRAMS IN DAYS. GO LIVES TOO."></canvas>
+<div class="meta"><p>A launch desk for implementations. Client program leads sign off from a phone, eligibility files are checked the moment they arrive, and ops sees every client and its blocker on one board.</p><div class="num"><span class="k">Lives managed, public</span><b>2.2M</b></div><div class="num"><span class="k">Days to go live, sample</span><b>19</b></div></div></section>
+<div class="mq"><div>HEALTH PLANS<i>✶</i>MSO<i>✶</i>ACO<i>✶</i>ELIGIBILITY FILES<i>✶</i>EHR LINKS<i>✶</i>SIGN OFF<i>✶</i>READINESS<i>✶</i>GO LIVE<i>✶</i>HEALTH PLANS<i>✶</i>MSO<i>✶</i>ACO<i>✶</i>ELIGIBILITY FILES<i>✶</i>EHR LINKS<i>✶</i>SIGN OFF<i>✶</i>READINESS<i>✶</i>GO LIVE<i>✶</i></div></div>
+<section class="day"><div class="wrap"><div class="clock"><small>ONE CLIENT, ONE GO LIVE</small><b>WK 1</b><div class="silo"><i></i></div><em>Kickoff</em></div><div class="steps"><div class="st" data-t="WK 1" data-n="Kickoff"><h3>The promise</h3><p class="pain">The product builds a program in days. The client expects the same speed.</p><p class="fixl">A go live plan the client can see on a phone.</p></div><div class="st" data-t="WK 2" data-n="File rejected"><h3>The file</h3><p class="pain">The eligibility file changes format and a third of rows fail, with no reason given.</p><p class="fixl">Files checked on arrival, with the reason for every rejected row.</p></div><div class="st" data-t="WK 3" data-n="Waiting on sign off"><h3>The sign off</h3><p class="pain">Steps wait days for a client sign off buried in email.</p><p class="fixl">The program lead signs off from a phone.</p></div><div class="st" data-t="WK 4" data-n="Blocker"><h3>The blocker</h3><p class="pain">Ops chases five clients in five spreadsheets.</p><p class="fixl">One board with every implementation and its blocker.</p></div><div class="st" data-t="LIVE" data-n="Ready"><h3>Go live</h3><p class="pain">Readiness is a feeling, not a number.</p><p class="fixl">A readiness score from every step.</p></div></div></div></section>
+<section class="try"><div class="hd"><h2>Now sign off<br>a step.</h2><p>Approve as the client program lead and watch readiness move on the implementations board beside it.</p></div>
 <section class="stage">
 <div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>5G</span></div><div class="view">
 <div class="banner" id="bn"></div>
@@ -135,15 +200,15 @@ footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:
  <div class="card"><div class="big" id="rs">62%</div><div class="sm">Target 95% a week before go-live</div></div>
 </div>
 </div></div>
-</section>
-<div class="hint"><span>Approve the care plan template on the phone as the client</span><span>Upload the corrected eligibility file</span><span>Watch the feed check and readiness score in the console</span></div>
-<section class="story">
-<div class="row"><div><h4>What we saw</h4><p>Curitics tells clients they can build and change clinical workflows in days, with no code, and it already supports 2.2 million lives and 1,300 platform users. The product is fast. Implementations depend on things outside the product: client sign-offs, eligibility files that change format, EHR links and training. That is where days turn into weeks, and it lands on operations.</p></div><div><h4>What this prototype does</h4><ul><li>A client side app for sign-offs and file uploads</li><li>Feed checks the moment a file arrives</li><li>A readiness score per client from every go-live step</li><li>One board of every implementation and its blocker</li></ul></div><div><h4>Bigger ideas</h4><ul><li>Readiness benchmarks by client type, health plan, MSO or ACO</li><li>Auto mapping when a member ID format changes</li><li>A go-live playbook per program type</li><li>Weekly client reports written from the data</li></ul></div></div>
-<div class="years"><div class="yr"><b>Month 1</b><i>Surge pod</i><p>Engineers who help your Noida team on implementation tooling.</p></div><div class="yr"><b>Months 2 to 6</b><i>Launch desk</i><p>Feeds, sign-offs and readiness in one place.</p></div><div class="yr"><b>Year 1</b><i>Faster go-lives</i><p>More clients live per quarter with the same ops team.</p></div><div class="yr"><b>Years 2 and 3</b><i>Scale</i><p>Implementations stop being the bottleneck to growth.</p></div></div>
-<p class="ask">You already have a strong team in Noida. We would add flexible capacity on the operations tooling, for years, when the client pipeline grows faster than hiring.</p>
-</section>
-<footer><span>The Beyond Horizon · QuantGPT Technologies · Jaipur, India</span><span>thebeyondhorizon.com</span></footer>
-<script>
+</section><div class="hint"><span>Approve the care plan template on the phone as the client</span><span>Upload the corrected eligibility file</span><span>Watch the feed check and readiness score in the console</span></div></section>
+<section class="ideas"><h2>Where it can go</h2><div class="bento"><div class="bx a"><span class="n">01</span><div><b>Benchmarks</b><p style="margin-top:12px">Readiness benchmarks by client type.</p></div></div><div class="bx b"><span class="n">02</span><div><b>ID mapping</b><p style="margin-top:12px">Member ID changes mapped automatically.</p></div></div><div class="bx c"><span class="n">03</span><div><b>Training tracker</b><p style="margin-top:12px">Who is trained before go live.</p></div></div><div class="bx d"><span class="n">04</span><div><b>Client portal</b><p style="margin-top:12px">Every client sees its own plan.</p></div></div><div class="bx e"><span class="n">05</span><div><b>Capacity</b><p style="margin-top:12px">More clients live per ops person.</p></div></div></div></section>
+<section class="yrs"><div class="track"><div class="pn i"><span class="t">HOW WE WOULD WORK TOGETHER</span><h2>Extra capacity<br>on ops tooling.</h2><p>Beside your Noida team, for when the client pipeline grows faster than hiring. Same team every month.</p></div><div class="pn"><span class="t">Month one</span><div><b>M1</b><h4>File checks</h4></div><p>Eligibility checks with reasons per row.</p></div><div class="pn"><span class="t">Months two to six</span><div><b>M6</b><h4>Launch desk</h4></div><p>Sign offs and readiness across clients.</p></div><div class="pn"><span class="t">Year one</span><div><b>Y1</b><h4>Benchmarks</h4></div><p>Readiness learned by client type.</p></div><div class="pn"><span class="t">Years two and three</span><div><b>Y3</b><h4>Scale</h4></div><p>More clients live each quarter with the same team.</p></div></div></section>
+<section class="close"><h2>The product is fast.<br>Let go lives be too.</h2><div class="row"><p>We are The Beyond Horizon, an engineering team in India. Everything on this page is sample data.</p><div class="sig">Mohit<br>The Beyond Horizon<br>thebeyondhorizon.com</div></div></section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Ajmer and Jaipur</span><span>thebeyondhorizon.com</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>window.__AW={"lines": ["PROGRAMS IN DAYS.", "GO LIVES TOO."], "font": "400 {s}px Anton"};document.fonts.load('400 100px Anton').then(()=>{});
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
 const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
@@ -162,4 +227,29 @@ function bump(n){r=Math.min(100,r+n);$('#r1').style.width=r+'%';$('#rs').textCon
 $('#ap').onclick=()=>{$('#ap').outerHTML='<span class="pill g">Approved</span>';bump(14);feed('#fd','Sample Health Plan approved the care plan template');toast('Client sign-off received')};
 $('#upl').onclick=()=>{$('#upl').outerHTML='<span class="pill g">Checked</span>';$('#fr').innerHTML='<div class="st"><span>18,231 rows</span><span class="pill g">0 rejected</span></div>';row('#ft',['eligibility_dec_v2.csv','18,231','0','<span class="pill g">Clean</span>']);
  $('#s4').innerHTML='<span>Eligibility file, December</span><span class="pill g">Accepted</span>';$('#b1').innerHTML='<span class="pill g">None</span>';$('#ct-feeds').textContent='0';bump(21);feed('#fd','Eligibility v2 accepted, 0 rejected rows');toast('Feed clean, readiness up');banner('<b>Curitics</b><br>Your file is clean. You are '+r+'% ready for 15 Jan.');pane('all')};
+
+(function(){
+const ld=document.getElementById('ld'),lb=ld.querySelector('b');let c=0;const t=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(t);setTimeout(()=>{ld.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';ld.style.transform='translateY(-100%)';document.fonts.load(window.__AW.font.replace('{s}',100)).then(startDust)},250)}lb.textContent=c},40);
+const cv=document.getElementById('dust'),x=cv.getContext('2d');let W,H,P=[],mouse={x:-999,y:-999},DPR=Math.min(2,devicePixelRatio||1);
+function targets(){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#fff';g.textAlign='left';g.textBaseline='alphabetic';
+ const L=window.__AW.lines;let fs=Math.min(W*0.135,H*0.33);g.font=window.__AW.font.replace('{s}',fs);let mw=Math.max(...L.map(l=>g.measureText(l).width));if(mw>W*0.92){fs*=W*0.92/mw;g.font=window.__AW.font.replace('{s}',fs)}
+ L.forEach((l,i)=>g.fillText(l,W*0.04,H*0.16+fs*(i+1)*0.98));const d=g.getImageData(0,0,W,H).data,pts=[],step=Math.max(4,Math.round(W/300));
+ for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step)if(d[(yy*W+xx)*4+3]>128)pts.push([xx,yy]);return pts}
+function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}
+function startDust(){size();const T=targets();P=T.map(([tx,ty])=>({x:Math.random()*W,y:-Math.random()*H*0.6,tx,ty,vx:0,vy:0,s:Math.random()*1.4+0.8,g:Math.random()<.12}));
+ for(let i=0;i<260;i++)P.push({x:Math.random()*W,y:Math.random()*H,tx:null,vx:(Math.random()-.5)*.2,vy:Math.random()*.3+.05,s:Math.random()*1.2+.3,g:false});
+ window.__dustReady=true;loop()}
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});cv.addEventListener('mouseleave',()=>mouse.x=-999);
+function loop(){x.clearRect(0,0,W,H);for(const p of P){if(p.tx!==null){const dx=p.tx-p.x,dy=p.ty-p.y;p.vx=(p.vx+dx*0.012)*0.86;p.vy=(p.vy+dy*0.012)*0.86;const mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;if(md<9000){const f=(9000-md)/9000*3;p.vx+=mx/Math.sqrt(md+1)*f;p.vy+=my/Math.sqrt(md+1)*f}}else{if(p.y>H){p.y=-5;p.x=Math.random()*W}}
+ p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.g?getComputedStyle(document.body).getPropertyValue('--gold'):'rgba(246,241,231,'+(p.tx!==null?.92:.35)+')';x.fillRect(p.x,p.y,p.s,p.s)}requestAnimationFrame(loop)}
+addEventListener('resize',()=>{if(window.__dustReady){size();const T=targets();P.filter(p=>p.tx!==null).forEach((p,i)=>{const t=T[i%T.length];p.tx=t[0];p.ty=t[1]})}});
+if(window.Lenis){const lenis=new Lenis({lerp:.1});window.__lenis=lenis;function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
+ if(window.__lenis)window.__lenis.on('scroll',ScrollTrigger.update);
+ const st=[...document.querySelectorAll('.day .st')],ck=document.querySelector('.day .clock b'),em=document.querySelector('.day .clock em'),si=document.querySelector('.day .clock .silo i');
+ st.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:e=>{if(e.isActive){st.forEach(z=>z.classList.remove('on'));s.classList.add('on');ck.textContent=s.dataset.t;em.textContent=s.dataset.n;si.style.width=((i+1)/st.length*100)+'%'}}}));
+ const tr=document.querySelector('.yrs .track');if(innerWidth>900)gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.yrs',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
+ gsap.utils.toArray('.bx').forEach((b,i)=>gsap.from(b,{y:40,opacity:0,duration:.8,delay:(i%3)*.08,scrollTrigger:{trigger:b,start:'top 88%'}}));
+}else{document.querySelectorAll('.day .st').forEach(s=>s.classList.add('on'))}
+})();
 </script></body></html>
