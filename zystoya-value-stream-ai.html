@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Value Stream to AI, a working prototype for ZYSTOYA</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/700.css">
+<style>:root{--bg:#0D1412;--ink:#EEF4F1;--acc:#1F9D6E;--disp:'Anton';--body:'DM Sans';--appbg:#FFFFFF;--appink:#13201B;--cbg:#FFFFFF;--cink:#13201B;--sbg:#ECF2EF;--night:#0D1412;--flour:#EEF4F1;--gold:#34C48B;--mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--ink);color:var(--bg);font-size:12px;text-align:center;padding:7px 12px;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand small{font-family:var(--body);font-weight:500;font-size:12px;opacity:.55;margin-left:10px;letter-spacing:0}
+.by{font-size:12px;opacity:.6}
+.hero{padding:2vh 4vw 3vh;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:var(--dispw,700);font-size:clamp(34px,4.1vw,64px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+.hero p{font-size:16px;opacity:.75;max-width:46ch}
+.hero .for{font-size:13px;margin-bottom:12px;opacity:.6}
+.stage{display:grid;grid-template-columns:380px 1fr;gap:28px;padding:0 4vw 18px;align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0c0c0c;padding:12px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45),0 0 0 1.5px rgba(128,128,128,.35);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:41px;overflow:hidden;background:var(--appbg,#fff);color:var(--appink,#111);position:relative;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:#0c0c0c;border-radius:0 0 18px 18px;z-index:5}
+.sbar{height:44px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:12px;font-weight:600}
+.view{flex:1;overflow-y:auto;scrollbar-width:none;position:relative}
+.view::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 18px 24px;animation:fi .25s ease}
+.screen.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{flex:none;display:flex;justify-content:space-around;border-top:1px solid rgba(0,0,0,.08);padding:8px 6px 22px;background:var(--appbg,#fff)}
+.tabs button{font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:.45;padding:2px 8px}
+.tabs button.on{opacity:1;color:var(--acc)}
+.tabs svg{width:22px;height:22px}
+.console{background:var(--cbg,#fff);color:var(--cink,#111);border-radius:22px;min-height:780px;display:grid;grid-template-columns:200px 1fr;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.35);border:1px solid rgba(0,0,0,.06)}
+.side{background:var(--sbg,#f4f4f2);padding:20px 12px;display:flex;flex-direction:column;gap:2px}
+.side .lg{font-family:var(--disp);font-weight:700;font-size:15px;padding:4px 10px 18px}
+.side button{text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.side button.on{background:var(--cbg,#fff);opacity:1;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .ct{font-size:11px;background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-weight:600}
+.side .live{margin-top:auto;font-size:11.5px;opacity:.6;padding:10px;display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:inline-block;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.main{padding:22px 26px;overflow:hidden;position:relative}
+.pane{display:none}.pane.on{display:block;animation:fi .25s ease}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ph h2{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}
+.ph span{font-size:12.5px;opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--sbg,#f4f4f2);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--disp);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;opacity:.6}
+.kpi.flash{animation:fl .9s}
+@keyframes fl{0%{background:var(--acc);color:#fff}}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.card{background:var(--sbg,#f4f4f2);border-radius:14px;padding:14px}
+.card h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;opacity:.5;font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-weight:500;opacity:.5;font-size:11.5px;padding:6px 6px;border-bottom:1px solid rgba(0,0,0,.08)}
+.t td{padding:8px 6px;border-bottom:1px solid rgba(0,0,0,.05);font-variant-numeric:tabular-nums}
+.t tr.new td{animation:nw 2.2s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--acc) 28%,transparent)}}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(0,0,0,.07)}
+.pill.g{background:#dff5e8;color:#15703f}.pill.r{background:#fde4e4;color:#a12424}.pill.a{background:#fff1d6;color:#8a5a00}.pill.b{background:color-mix(in srgb,var(--acc) 18%,#fff);color:var(--acc)}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:hidden}
+.feed div{font-size:12.5px;padding:8px 10px;background:var(--cbg,#fff);border-radius:10px;display:flex;gap:8px;align-items:flex-start}
+.feed div.new{animation:nw 2.2s}
+.feed time{opacity:.45;font-size:11px;flex:none;width:38px}
+.bar{height:8px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .6s}
+.btn{background:var(--acc);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13px}
+.btn.gh{background:rgba(0,0,0,.07);color:inherit}
+.toast{position:absolute;right:22px;top:18px;background:var(--ink,#111);color:var(--bg,#fff);padding:10px 14px;border-radius:12px;font-size:12.5px;max-width:300px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transform:translateY(-12px);opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{transform:none;opacity:1}
+.hint{padding:0 4vw 6vh;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.hint span{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:30px;padding:6px 12px;opacity:.8}
+.story{padding:7vh 4vw;background:var(--ink);color:var(--bg)}
+.story .row{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-bottom:7vh}
+.story h4{font-family:var(--disp);font-size:13px;font-weight:600;opacity:.55;margin-bottom:12px;letter-spacing:.01em}
+.story p{font-size:16px;line-height:1.55;opacity:.92}
+.story ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.story li{font-size:15px;line-height:1.5;padding-left:16px;position:relative;opacity:.92}
+.story li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.yr{border-top:2px solid var(--acc);padding-top:14px}
+.yr b{font-family:var(--disp);font-size:28px;display:block;letter-spacing:-.02em}
+.yr i{font-style:normal;font-size:12px;opacity:.55;display:block;margin-bottom:8px}
+.yr p{font-size:14px}
+.story .ask{margin-top:7vh;font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;max-width:30ch}
+footer{padding:22px 4vw;font-size:12px;opacity:.55;display:flex;justify-content:space-between}
+@media(max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center}.console{width:100%;grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side .live,.side .lg{display:none}.hero{grid-template-columns:1fr}.story .row,.years{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.phone{transform:scale(.88);transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+html.lenis{height:auto}.console,.phone{--disp:var(--body)}.console .ph h2{font-weight:800}.lenis.lenis-smooth{scroll-behavior:auto}
+body{background:var(--night);color:var(--flour);overflow-x:hidden}
+.note{background:var(--flour);color:var(--night)}
+#ld{position:fixed;inset:0;background:var(--night);z-index:99;display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;color:var(--flour)}
+#ld b{font-family:var(--disp);font-size:min(22vw,260px);line-height:.8;font-weight:400}#ld span{font-size:13px;opacity:.6;margin-bottom:2vw}
+.nav{position:fixed;top:30px;left:0;right:0;display:flex;justify-content:space-between;padding:14px 4vw;z-index:20;mix-blend-mode:difference;color:#fff;font-size:13px}
+.nav b{font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:.02em}
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:2}#s3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}.hero .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--night) 88%,transparent) 0%,color-mix(in srgb,var(--night) 55%,transparent) 38%,transparent 66%),linear-gradient(0deg,color-mix(in srgb,var(--night) 80%,transparent) 0%,transparent 35%)}.hero .meta{z-index:3!important}
+.hero .meta{position:absolute;left:4vw;right:4vw;bottom:5vh;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3vw;font-size:14px;align-items:end;z-index:2}
+.hero .meta p{max-width:40ch;opacity:.8}.hero .meta .k{font-family:var(--mono);font-size:12px;opacity:.55;letter-spacing:.04em}
+.hero .meta .num b{display:block;font-family:var(--disp);font-size:56px;font-weight:400;line-height:1;color:var(--gold)}
+.mq{border-block:1px solid rgba(246,241,231,.14);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--night)}
+.mq div{display:inline-block;animation:mq 38s linear infinite;font-family:var(--disp);font-size:44px;letter-spacing:.02em;color:var(--flour)}
+.mq i{font-style:normal;color:var(--gold);margin:0 28px;font-size:28px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+.day{position:relative;background:var(--flour);color:var(--night)}
+.day .wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.day .clock{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 4vw;border-right:1px solid rgba(0,0,0,.1)}
+.day .clock small{font-family:var(--mono);font-size:12px;letter-spacing:.06em;opacity:.6}
+.day .clock b{font-family:var(--disp);font-weight:400;font-size:min(17vw,230px);line-height:.85;letter-spacing:-.01em;display:block;margin:10px 0}
+.day .clock .silo{height:10px;background:rgba(0,0,0,.08);border-radius:6px;overflow:hidden;max-width:420px}.day .clock .silo i{display:block;height:100%;width:0;background:var(--gold)}
+.day .clock em{font-style:normal;font-size:15px;max-width:34ch;opacity:.75;margin-top:14px}
+.day .steps{padding:30vh 4vw 30vh}
+.day .st{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .4s}
+.day .st.on{opacity:1}
+.day .st h3{font-family:var(--disp);font-weight:400;font-size:clamp(34px,3.6vw,58px);line-height:1;text-transform:uppercase;margin-bottom:18px}
+.day .st .pain{font-size:17px;line-height:1.55;max-width:44ch}
+.day .st .fixl{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(200,150,46,.1);font-size:15px;max-width:46ch}
+.try{background:var(--night);padding:14vh 0 8vh}
+.try .hd{padding:0 4vw 6vh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end}
+.try .hd h2{font-family:var(--disp);font-weight:400;font-size:clamp(48px,6.4vw,110px);line-height:.9;text-transform:uppercase}
+.try .hd p{opacity:.75;max-width:44ch;font-size:16px}
+.try .hint span{border-color:rgba(246,241,231,.25)}
+.ideas{background:var(--flour);color:var(--night);padding:14vh 4vw}
+.ideas h2{font-family:var(--disp);font-weight:400;font-size:clamp(44px,5.6vw,96px);line-height:.92;text-transform:uppercase;max-width:16ch;margin-bottom:7vh}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bx{border-radius:22px;padding:26px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:#EDE5D4;transition:transform .3s}
+.bx:hover{transform:translateY(-4px)}
+.bx b{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase}
+.bx p{font-size:14.5px;opacity:.8;max-width:38ch}.bx .n{font-family:var(--mono);font-size:12px;opacity:.5}
+.bx.a{grid-column:span 3;background:var(--night);color:var(--flour)}.bx.b{grid-column:span 3;background:var(--gold);color:var(--night)}.bx.c{grid-column:span 2}.bx.d{grid-column:span 2}.bx.e{grid-column:span 2}
+.yrs{background:var(--night);overflow:hidden}
+.yrs .track{display:flex;height:100vh;width:max-content}
+.yrs .pn{width:72vw;height:100vh;padding:14vh 5vw;border-right:1px solid rgba(246,241,231,.12);display:flex;flex-direction:column;justify-content:space-between;flex:none}
+.yrs .pn:first-child{width:46vw}
+.yrs .pn .t{font-family:var(--mono);font-size:13px;opacity:.6}
+.yrs .pn b{font-family:var(--disp);font-weight:400;font-size:min(13vw,190px);line-height:.85;color:var(--gold);display:block}
+.yrs .pn h4{font-family:var(--disp);font-weight:400;font-size:44px;text-transform:uppercase;margin-top:10px}
+.yrs .pn p{font-size:18px;line-height:1.5;max-width:40ch;opacity:.85}
+.yrs .pn.i h2{font-family:var(--disp);font-weight:400;font-size:clamp(48px,5.6vw,100px);line-height:.9;text-transform:uppercase}
+.close{background:var(--gold);color:var(--night);padding:16vh 4vw 8vh}
+.close h2{font-family:var(--disp);font-weight:400;font-size:clamp(56px,9vw,170px);line-height:.86;text-transform:uppercase}
+.close .row{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;margin-top:8vh;align-items:end}
+.close p{font-size:18px;line-height:1.55;max-width:46ch}
+.close .sig{font-family:var(--mono);font-size:13px;line-height:1.8}
+footer{background:var(--night);color:var(--flour)}
+@media(max-width:900px){.day .wrap{grid-template-columns:1fr}.day .clock{position:relative;height:auto;padding:10vh 4vw}.try .hd,.close .row,.hero .meta{grid-template-columns:1fr}.bx.a,.bx.b,.bx.c,.bx.d,.bx.e{grid-column:span 6}.yrs .track{flex-direction:column;width:auto;height:auto}.yrs .pn,.yrs .pn:first-child{width:auto;height:auto;min-height:60vh}}
+@media(prefers-reduced-motion:reduce){.mq div{animation:none}}
+
+.ttl{font-weight:800;font-size:21px;margin:8px 0 2px}.sm{font-size:12.5px;opacity:.62}
+.cd{background:#ECF2EF;border-radius:16px;padding:13px;margin-top:10px}.cd b{font-size:15px}
+.ln{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:12.5px;margin-top:6px}
+.cta{background:#13201B;color:#fff;border-radius:12px;padding:11px 14px;font-weight:700;margin-top:10px;font-size:13px;width:100%}
+.cta.y{background:#1F9D6E;color:#fff}
+.stp{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:9px}.stp i{width:10px;height:10px;border-radius:50%;background:#d6d9de}.stp.on i{background:#1F9D6E}
+.bar{height:7px;border-radius:9px;background:#e3e6ea;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#1F9D6E;transition:width .6s}
+.banner{position:absolute;top:8px;left:10px;right:10px;background:#13201B;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;z-index:6;opacity:0;transform:translateY(-20px);transition:.35s;pointer-events:none}.banner.on{opacity:1;transform:none}
+</style></head><body>
+<div id="ld"><span>Mapping the value stream</span><b>0</b></div>
+<div class="note">Concept prepared for ZYSTOYA by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<nav class="nav"><b>ZYSTOYA VALUE STREAM TO AI</b><span>For Tyla Miller, Founder, ZYSTOYA</span></nav>
+<section class="hero"><canvas id="s3d" aria-hidden="true"></canvas><div class="shade"></div><canvas id="dust" aria-label="MAP THE WASTE. SHIP THE AI."></canvas>
+<div class="meta"><p>A working cockpit for transformation work. The floor logs where time is lost, every step gets an AI score, the client approves a pilot, and realized benefits are tracked like a Six Sigma project.</p><div class="num"><span class="k">Lead time, sample</span><b>5.2 days</b></div><div class="num"><span class="k">Value added, sample</span><b>14%</b></div></div></section>
+<div class="mq"><div>VALUE STREAM<i>✶</i>LEAN<i>✶</i>SIX SIGMA<i>✶</i>AI SCORE<i>✶</i>PILOT<i>✶</i>REALIZED BENEFITS<i>✶</i>CHANGE<i>✶</i>STRATEGIC REALIZATION<i>✶</i>VALUE STREAM<i>✶</i>LEAN<i>✶</i>SIX SIGMA<i>✶</i>AI SCORE<i>✶</i>PILOT<i>✶</i>REALIZED BENEFITS<i>✶</i>CHANGE<i>✶</i>STRATEGIC REALIZATION<i>✶</i></div></div>
+<section class="day"><div class="wrap"><div class="clock"><small>ONE ENGAGEMENT, ONE QUARTER</small><b>WEEK 1</b><div class="silo"><i></i></div><em>Mapped</em></div><div class="steps"><div class="st" data-t="WEEK 1" data-n="Mapped"><h3>The map</h3><p class="pain">The value stream lives on a whiteboard photo.</p><p class="fixl">A living map with cycle and wait times.</p></div><div class="st" data-t="WEEK 3" data-n="Floor data"><h3>The truth</h3><p class="pain">Where time really goes is guessed in workshops.</p><p class="fixl">The floor logs delays from a phone in seconds.</p></div><div class="st" data-t="WEEK 5" data-n="Scored"><h3>The pick</h3><p class="pain">Every client wants AI, nobody knows where.</p><p class="fixl">Each step scored for automation value.</p></div><div class="st" data-t="WEEK 8" data-n="Pilot"><h3>The build</h3><p class="pain">The strategy stops when it needs engineers.</p><p class="fixl">A partner team builds the pilot in weeks.</p></div><div class="st" data-t="WEEK 12" data-n="Realized"><h3>The proof</h3><p class="pain">Benefits are claimed but rarely measured.</p><p class="fixl">Realized savings tracked like a project charter.</p></div></div></div></section>
+<section class="try"><div class="hd"><h2>Now remove<br>a bottleneck.</h2><p>Log a delay and approve the pilot as the process owner. Watch the value stream change in the cockpit.</p></div>
+<section class="stage">
+<div class="phone"><div class="notch"></div><div class="scr"><div class="sbar"><span>9:41</span><span>5G</span></div><div class="view">
+<div class="banner" id="bn"></div>
+<div class="screen on" data-s="lg">
+ <div class="sm">Sample insurer · claims intake</div><div class="ttl">Log what slowed you</div>
+ <div class="cd"><b>Step 3, document check</b><div class="ln"><span>Waiting for</span><b>Missing ID scan</b><span>Minutes lost</span><b>42</b><span>Happened today</span><b>9 times</b></div><button class="cta" id="lgb">Log it</button></div>
+</div>
+<div class="screen" data-s="ok"><div class="ttl">Proposed automation</div>
+ <div class="cd"><b>AI document check</b><div class="sm" style="margin-top:6px">Reads the claim pack, flags the missing ID before it reaches the queue. Estimated 6.1 hours saved a day.</div><button class="cta y" id="ap">Approve pilot</button></div></div>
+</div><nav class="tabs"><button data-go="lg" class=on><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Log</button><button data-go="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Approve</button></nav></div></div>
+<div class="console"><aside class="side"><div class="lg">Transformation Cockpit</div><button data-p="vs" class=on>Value stream</button><button data-p="ai">AI candidates<span class=ct id=ct-ai>4</span></button><button data-p="re">Realized</button><div class="live"><span class="dot"></span>Live, linked to the app</div></aside><div class="main"><div class="toast"></div>
+<div class="pane on" data-p="vs">
+ <div class="ph"><h2>Claims intake value stream</h2><span>Sample data</span></div>
+ <div class="kpis"><div class="kpi" id="k1"><b>5.2 days</b><span>Lead time</span></div><div class="kpi" id="k2"><b>14%</b><span>Value added time</span></div><div class="kpi" id="k3"><b>4</b><span>AI candidates</span></div><div class="kpi" id="k4"><b>$0</b><span>Realized this quarter</span></div></div>
+ <div class="card"><table class="t"><thead><tr><th>Step</th><th>Cycle</th><th>Wait</th><th>AI score</th></tr></thead><tbody>
+ <tr><td>Intake</td><td>8 min</td><td>4 h</td><td>61</td></tr><tr><td>Document check</td><td>22 min</td><td id="w3">1.6 days</td><td><span class="pill g">92</span></td></tr><tr><td>Assessment</td><td>40 min</td><td>2 days</td><td>48</td></tr></tbody></table></div>
+ <div class="card" style="margin-top:14px"><h3>Live</h3><div class="feed" id="fd"></div></div>
+</div>
+<div class="pane" data-p="ai"><div class="ph"><h2>AI candidates</h2></div><div class="card"><table class="t"><tr><td>Document check</td><td>92</td></tr><tr><td>Fraud pre screen</td><td>78</td></tr><tr><td>Customer updates</td><td>74</td></tr></table></div></div>
+<div class="pane" data-p="re"><div class="ph"><h2>Realized</h2><span>Benefits tracked like a Six Sigma project</span></div><div class="card"><table class="t"><tr><td>Hours saved</td><td id="hs">0</td></tr><tr><td>Defects avoided</td><td>0</td></tr></table></div></div>
+</div></div>
+</section><div class="hint"><span>Log a delay on the floor</span><span>Approve an automation</span><span>Watch the value stream change</span></div></section>
+<section class="ideas"><h2>Where ZYSTOYA can go</h2><div class="bento"><div class="bx a"><span class="n">01</span><div><b>Cockpit per client</b><p style="margin-top:12px">Every engagement runs on one live map.</p></div></div><div class="bx b"><span class="n">02</span><div><b>AI scoring</b><p style="margin-top:12px">A repeatable method to pick automation.</p></div></div><div class="bx c"><span class="n">03</span><div><b>Build partner</b><p style="margin-top:12px">Pilots shipped without hiring engineers.</p></div></div><div class="bx d"><span class="n">04</span><div><b>Benefit tracking</b><p style="margin-top:12px">Proof for every steering committee.</p></div></div><div class="bx e"><span class="n">05</span><div><b>Productized method</b><p style="margin-top:12px">Your playbook as software clients license.</p></div></div></div></section>
+<section class="yrs"><div class="track"><div class="pn i"><span class="t">HOW WE WOULD WORK TOGETHER</span><h2>You lead the strategy.<br>We build it.</h2><p>A senior engineering team in India behind your engagements, white label. Same team every month.</p></div><div class="pn"><span class="t">Month one</span><div><b>M1</b><h4>First pilot</h4></div><p>One automation for one client, shipped.</p></div><div class="pn"><span class="t">Months two to six</span><div><b>M6</b><h4>Cockpit</h4></div><p>The value stream cockpit for every engagement.</p></div><div class="pn"><span class="t">Year one</span><div><b>Y1</b><h4>Repeatable</h4></div><p>Pilots in weeks, not quarters.</p></div><div class="pn"><span class="t">Years two and three</span><div><b>Y3</b><h4>Product</h4></div><p>Your method as licensed software.</p></div></div></section>
+<section class="close"><h2>Strategy that reaches<br>the shop floor.</h2><div class="row"><p>We are The Beyond Horizon, a senior engineering team in India. Every client and number on this page is sample data.</p><div class="sig">Mohit<br>The Beyond Horizon<br>thebeyondhorizon.com</div></div></section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies · Ajmer and Jaipur</span><span>thebeyondhorizon.com</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>window.__AW={"lines": ["MAP THE WASTE.", "SHIP THE AI."], "font": "400 {s}px Anton", "scene": "flow", "sceneX": 0.27};document.fonts.load('400 100px Anton').then(()=>{});
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const bus={h:{},on(t,f){(this.h[t]=this.h[t]||[]).push(f)},emit(t,d){(this.h[t]||[]).forEach(f=>f(d))}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+function go(name){$$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.s===name));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));$('.view').scrollTop=0}
+function pane(name){$$('.pane').forEach(s=>s.classList.toggle('on',s.dataset.p===name));$$('.side button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===name))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);const p=e.target.closest('[data-p]');if(p&&p.closest('.side'))pane(p.dataset.p)});
+function feed(sel,html){const f=$(sel);if(!f)return;const d=document.createElement('div');d.className='new';d.innerHTML='<time>'+now()+'</time><span>'+html+'</span>';f.prepend(d);while(f.children.length>9)f.lastChild.remove()}
+function toast(t){const e=$('.toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function kpi(id,val){const e=document.getElementById(id);if(!e)return;e.querySelector('b').textContent=val;e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+function row(sel,cells,first=true){const tb=$(sel);const tr=document.createElement('tr');tr.className='new';tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('');first?tb.prepend(tr):tb.append(tr);return tr}
+const money=(n,c='$')=>c+Math.round(n).toLocaleString('en-US');
+function banner(t){const x=$('#bn');x.innerHTML=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),3800)}
+
+$('#lgb').onclick=()=>{$('#lgb').textContent='Logged';feed('#fd','Floor log, document check, missing ID, 42 minutes, 9 times today');toast('Delay logged against step 3');go('ok')};
+$('#ap').onclick=()=>{$('#ap').textContent='Pilot approved';$('#w3').textContent='0.4 days';kpi('k1','4.0 days');kpi('k2','19%');kpi('k4','$38k');feed('#fd','AI document check pilot approved, wait time down to 0.4 days');toast('Pilot approved, value stream updated');banner('<b>ZYSTOYA</b><br>Pilot live Monday. Benefits tracked weekly.')};
+
+(function(){
+const ld=document.getElementById('ld'),lb=ld.querySelector('b');let c=0;const t=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(t);setTimeout(()=>{ld.style.transition='transform .9s cubic-bezier(.7,0,.2,1)';ld.style.transform='translateY(-100%)';document.fonts.load(window.__AW.font.replace('{s}',100)).then(startDust)},250)}lb.textContent=c},40);
+const cv=document.getElementById('dust'),x=cv.getContext('2d');let W,H,P=[],mouse={x:-999,y:-999},DPR=Math.min(2,devicePixelRatio||1);
+function targets(){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#fff';g.textAlign='left';g.textBaseline='alphabetic';
+ const L=window.__AW.lines;let fs=Math.min(W*0.135,H*0.33);g.font=window.__AW.font.replace('{s}',fs);let mw=Math.max(...L.map(l=>g.measureText(l).width));const LIM=window.__AW.scene?0.56:0.92;if(mw>W*LIM){fs*=W*LIM/mw;g.font=window.__AW.font.replace('{s}',fs)}
+ L.forEach((l,i)=>g.fillText(l,W*0.04,H*0.16+fs*(i+1)*0.98));const d=g.getImageData(0,0,W,H).data,pts=[],step=Math.max(4,Math.round(W/300));
+ for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step)if(d[(yy*W+xx)*4+3]>128)pts.push([xx,yy]);return pts}
+function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}
+function startDust(){size();const T=targets();P=T.map(([tx,ty])=>({x:Math.random()*W,y:-Math.random()*H*0.6,tx,ty,vx:0,vy:0,s:Math.random()*1.4+0.8,g:Math.random()<.12}));
+ for(let i=0;i<260;i++)P.push({x:Math.random()*W,y:Math.random()*H,tx:null,vx:(Math.random()-.5)*.2,vy:Math.random()*.3+.05,s:Math.random()*1.2+.3,g:false});
+ window.__dustReady=true;loop()}
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});cv.addEventListener('mouseleave',()=>mouse.x=-999);
+function loop(){x.clearRect(0,0,W,H);for(const p of P){if(p.tx!==null){const dx=p.tx-p.x,dy=p.ty-p.y;p.vx=(p.vx+dx*0.012)*0.86;p.vy=(p.vy+dy*0.012)*0.86;const mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;if(md<9000){const f=(9000-md)/9000*3;p.vx+=mx/Math.sqrt(md+1)*f;p.vy+=my/Math.sqrt(md+1)*f}}else{if(p.y>H){p.y=-5;p.x=Math.random()*W}}
+ p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.g?getComputedStyle(document.body).getPropertyValue('--gold'):'rgba(246,241,231,'+(p.tx!==null?.92:.35)+')';x.fillRect(p.x,p.y,p.s,p.s)}requestAnimationFrame(loop)}
+addEventListener('resize',()=>{if(window.__dustReady){size();const T=targets();P.filter(p=>p.tx!==null).forEach((p,i)=>{const t=T[i%T.length];p.tx=t[0];p.ty=t[1]})}});
+if(window.Lenis){const lenis=new Lenis({lerp:.1});window.__lenis=lenis;function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
+ if(window.__lenis)window.__lenis.on('scroll',ScrollTrigger.update);
+ const st=[...document.querySelectorAll('.day .st')],ck=document.querySelector('.day .clock b'),em=document.querySelector('.day .clock em'),si=document.querySelector('.day .clock .silo i');
+ st.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:e=>{if(e.isActive){st.forEach(z=>z.classList.remove('on'));s.classList.add('on');ck.textContent=s.dataset.t;em.textContent=s.dataset.n;si.style.width=((i+1)/st.length*100)+'%'}}}));
+ const tr=document.querySelector('.yrs .track');if(innerWidth>900)gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.yrs',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
+ gsap.utils.toArray('.bx').forEach((b,i)=>gsap.from(b,{y:40,opacity:0,duration:.8,delay:(i%3)*.08,scrollTrigger:{trigger:b,start:'top 88%'}}));
+}else{document.querySelectorAll('.day .st').forEach(s=>s.classList.add('on'))}
+})();
+(function(){
+const AW=window.__AW||{};if(!AW.scene||!window.THREE)return;
+const T=THREE,cv=document.getElementById('s3d');if(!cv)return;
+const css=getComputedStyle(document.body);
+const C=k=>new T.Color((css.getPropertyValue('--'+k)||'#ffffff').trim());
+const gold=C('gold'),flour=C('flour'),night=C('night');
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputColorSpace=T.SRGBColorSpace;
+const S=new T.Scene();S.fog=new T.FogExp2(night.getHex(),0.028);
+const cam=new T.PerspectiveCamera(38,1,0.1,400);cam.position.set(0,6,26);
+const root=new T.Group();S.add(root);
+S.add(new T.HemisphereLight(flour.getHex(),night.getHex(),0.9));
+const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(8,14,10);S.add(key);
+const rim=new T.PointLight(gold.getHex(),40,60);rim.position.set(-8,6,-6);S.add(rim);
+const mouse={x:0,y:0,tx:0,ty:0};
+addEventListener('mousemove',e=>{mouse.tx=e.clientX/innerWidth*2-1;mouse.ty=e.clientY/innerHeight*2-1});
+function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t}
+function label(txt,col,size){const t=tex(512,128,(g,w,h)=>{g.font='600 64px "IBM Plex Mono",monospace';g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,h/2)});const s=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.scale.set(size*4,size,1);return s}
+function stars(n,r,size,col){const g=new T.BufferGeometry(),p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*r;p[i*3+1]=Math.random()*r*.5-2;p[i*3+2]=(Math.random()-.5)*r}g.setAttribute('position',new T.BufferAttribute(p,3));return new T.Points(g,new T.PointsMaterial({size:size,color:col,transparent:true,opacity:.7,depthWrite:false}))}
+const gs=()=>gold.getHex(),fs=()=>flour.getHex();
+const B={};
+/* LIGHTHOUSE: sea of light, tower, rotating beam, orders sailing in */
+B.lighthouse=()=>{
+ const sea=new T.BufferGeometry(),N=90,M=90,pos=new Float32Array(N*M*3);for(let i=0;i<N;i++)for(let j=0;j<M;j++){const k=(i*M+j)*3;pos[k]=(i-N/2)*.55;pos[k+1]=0;pos[k+2]=(j-M/2)*.55}
+ sea.setAttribute('position',new T.BufferAttribute(pos,3));const seaP=new T.Points(sea,new T.PointsMaterial({size:.11,color:gs(),transparent:true,opacity:.75}));seaP.position.y=-2;root.add(seaP);
+ const tower=new T.Group();const rock=new T.Mesh(new T.CylinderGeometry(3.2,4.2,1.6,24),new T.MeshStandardMaterial({color:0x2a2622,roughness:.9}));rock.position.y=-1.4;tower.add(rock);
+ for(let i=0;i<6;i++){const r0=1.5-i*.14,r1=1.5-(i+1)*.14;const m=new T.Mesh(new T.CylinderGeometry(r1,r0,1.5,32),new T.MeshStandardMaterial({color:i%2?gs():fs(),roughness:.45,metalness:.1}));m.position.y=i*1.5+.15;tower.add(m)}
+ const gal=new T.Mesh(new T.CylinderGeometry(1.25,1.25,.18,32),new T.MeshStandardMaterial({color:0x1b1b1b,metalness:.6,roughness:.3}));gal.position.y=8.95;tower.add(gal);
+ const lamp=new T.Mesh(new T.CylinderGeometry(.75,.75,1.1,24),new T.MeshStandardMaterial({color:0xfff1c4,emissive:0xffd98a,emissiveIntensity:2.2}));lamp.position.y=9.6;tower.add(lamp);
+ const cap=new T.Mesh(new T.ConeGeometry(1,1,24),new T.MeshStandardMaterial({color:0x1b1b1b,metalness:.6,roughness:.3}));cap.position.y=10.7;tower.add(cap);
+ const beam=new T.Mesh(new T.ConeGeometry(2.2,26,32,1,true),new T.MeshBasicMaterial({color:0xffe4a3,transparent:true,opacity:.1,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));beam.geometry.translate(0,-13,0);beam.rotation.z=Math.PI/2;const piv=new T.Group();piv.position.y=9.6;piv.add(beam);tower.add(piv);
+ const beam2=beam.clone();beam2.rotation.z=-Math.PI/2;piv.add(beam2);
+ const pl=new T.PointLight(0xffd98a,60,40);pl.position.y=9.6;tower.add(pl);tower.position.set(0,0,0);root.add(tower);
+ const items=[];const shapes=[new T.BoxGeometry(.9,.9,.9),new T.CylinderGeometry(.5,.5,.12,24),new T.TorusGeometry(.38,.1,10,24),new T.CylinderGeometry(.3,.22,.7,16)];
+ for(let i=0;i<34;i++){const m=new T.Mesh(shapes[i%4],new T.MeshStandardMaterial({color:i%3?fs():gs(),roughness:.35,metalness:.25}));const a=Math.random()*Math.PI*2,r=7+Math.random()*14;m.userData={a,r,s:.06+Math.random()*.1,y:Math.random()*3};root.add(m);items.push(m)}
+ root.add(stars(500,120,.08,fs()));cam.position.set(4,7,30);
+ return t=>{const p=sea.attributes.position.array;for(let i=0;i<N;i++)for(let j=0;j<M;j++){const k=(i*M+j)*3;p[k+1]=Math.sin(p[k]*.35+t*1.2)*.35+Math.cos(p[k+2]*.3+t*.9)*.35}sea.attributes.position.needsUpdate=true;
+  piv.rotation.y=t*.7;items.forEach(m=>{const u=m.userData;u.r-=u.s*.3;if(u.r<2.6)u.r=20;m.position.set(Math.cos(u.a+t*.05)*u.r,Math.sin(t+u.a)*.3+u.y*.2,Math.sin(u.a+t*.05)*u.r);m.rotation.x+=.01;m.rotation.y+=.013})}};
+/* TOWERS: residential society, lit windows, payments rising */
+B.towers=()=>{
+ const ground=new T.Mesh(new T.CircleGeometry(16,64),new T.MeshStandardMaterial({color:night.clone().offsetHSL(0,0,.05),roughness:1}));ground.rotation.x=-Math.PI/2;root.add(ground);
+ const grid=new T.PolarGridHelper(16,16,8,64,gold.getHex(),flour.getHex());grid.material.transparent=true;grid.material.opacity=.15;grid.position.y=.01;root.add(grid);
+ const spots=[[0,0,11],[-5,-2,8],[5,-1,9],[-3,5,7],[4,5,6],[-8,3,5],[8,3,6],[0,-7,5]];const wins=[];
+ spots.forEach(([x,z,h],n)=>{const t=tex(128,256,(g,w,hh)=>{g.fillStyle='#16181c';g.fillRect(0,0,w,hh);for(let r=0;r<16;r++)for(let c=0;c<5;c++){const on=Math.random()<.55;g.fillStyle=on?(Math.random()<.25?'#'+gold.getHexString():'#ffe7b8'):'#262a30';g.fillRect(8+c*24,8+r*15,16,9)}});t.wrapS=t.wrapT=T.RepeatWrapping;
+  const m=new T.Mesh(new T.BoxGeometry(2.6,h,2.6),[new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.9}),new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.9}),new T.MeshStandardMaterial({color:0x22252b}),new T.MeshStandardMaterial({color:0x22252b}),new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.9}),new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.9})]);m.position.set(x,h/2,z);root.add(m);wins.push([x,h,z]);
+  const roof=new T.Mesh(new T.BoxGeometry(2.8,.2,2.8),new T.MeshStandardMaterial({color:gs(),emissive:gs(),emissiveIntensity:.4}));roof.position.set(x,h+.1,z);root.add(roof)});
+ const gate=new T.Mesh(new T.TorusGeometry(2,.12,12,48,Math.PI),new T.MeshStandardMaterial({color:gs(),emissive:gs(),emissiveIntensity:.8}));gate.position.set(0,0,13);root.add(gate);
+ const ring=new T.Mesh(new T.TorusGeometry(10,.04,8,160),new T.MeshBasicMaterial({color:gs(),transparent:true,opacity:.6}));ring.rotation.x=Math.PI/2;ring.position.y=15;root.add(ring);
+ const pays=[];for(let i=0;i<60;i++){const s=new T.Mesh(new T.SphereGeometry(.12,10,10),new T.MeshBasicMaterial({color:i%4?0xffe7b8:gs()}));const w=wins[i%wins.length];s.userData={x:w[0]+(Math.random()-.5)*2,z:w[2]+(Math.random()-.5)*2,y:Math.random()*w[1],sp:.03+Math.random()*.05};root.add(s);pays.push(s)}
+ root.add(stars(400,120,.07,fs()));cam.position.set(0,12,32);
+ return t=>{pays.forEach(s=>{const u=s.userData;u.y+=u.sp;if(u.y>15){u.y=0}s.position.set(u.x*(1-u.y/30),u.y,u.z*(1-u.y/30))});ring.rotation.z=t*.2;root.rotation.y=t*.06}};
+/* SCAN: stacked test layers with a scanning beam */
+B.scan=()=>{
+ const names=AW.layers||['UI','API','SECURITY','PERFORMANCE'];const layers=[];
+ names.forEach((n,i)=>{const t=tex(512,320,(g,w,h)=>{g.fillStyle='rgba(255,255,255,0.04)';g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,0.35)';g.lineWidth=3;g.strokeRect(6,6,w-12,h-12);g.strokeStyle='rgba(255,255,255,0.12)';g.lineWidth=1;for(let x=0;x<w;x+=32){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=0;y<h;y+=32){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}g.fillStyle='rgba(255,255,255,.85)';g.font='600 30px "IBM Plex Mono",monospace';g.fillText(n,24,48);for(let k=0;k<7;k++){g.fillStyle='rgba(255,255,255,.18)';g.fillRect(24,80+k*30,120+Math.random()*300,12)}});
+  const m=new T.Mesh(new T.PlaneGeometry(12,7.5),new T.MeshBasicMaterial({map:t,transparent:true,side:T.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2.6;m.position.set(0,i*2.6-2,0);root.add(m);layers.push(m)});
+ const bugs=[];for(let i=0;i<46;i++){const L=layers[i%layers.length];const b=new T.Mesh(new T.OctahedronGeometry(.16),new T.MeshBasicMaterial({color:0xff4d4d}));b.userData={L,x:(Math.random()-.5)*10,z:(Math.random()-.5)*5.6,fixed:false};root.add(b);bugs.push(b)}
+ const beam=new T.Mesh(new T.PlaneGeometry(14,12),new T.MeshBasicMaterial({color:gs(),transparent:true,opacity:.22,blending:T.AdditiveBlending,side:T.DoubleSide,depthWrite:false}));beam.rotation.y=Math.PI/2;root.add(beam);
+ const edge=new T.Mesh(new T.BoxGeometry(.05,12,14),new T.MeshBasicMaterial({color:gs()}));root.add(edge);
+ const core=new T.Mesh(new T.IcosahedronGeometry(1.2,1),new T.MeshStandardMaterial({color:gs(),emissive:gs(),emissiveIntensity:.6,wireframe:true}));core.position.set(0,9,0);root.add(core);
+ root.add(stars(400,100,.07,fs()));cam.position.set(8,10,24);
+ return t=>{const x=((t*.25)%1)*14-7;beam.position.x=x;edge.position.set(x,4,0);if(x<-6.8)bugs.forEach(b=>{b.userData.fixed=false;b.material.color.set(0xff4d4d)});
+  bugs.forEach(b=>{const u=b.userData;const L=u.L;const v=new T.Vector3(u.x,0,u.z).applyEuler(L.rotation);b.position.copy(L.position).add(new T.Vector3(u.x,.35+Math.sin(t*3+u.x)*.08,u.z*.5));if(!u.fixed&&x>u.x){u.fixed=true;b.material.color.set(0x3ddc84)}b.rotation.y+=.04});core.rotation.y=t*.5;core.rotation.x=t*.3;root.rotation.y=Math.sin(t*.2)*.25}};
+/* NODES: one API core, four automation platforms, packets flowing */
+B.nodes=()=>{
+ const core=new T.Group();core.add(new T.Mesh(new T.IcosahedronGeometry(2,2),new T.MeshStandardMaterial({color:gs(),emissive:gs(),emissiveIntensity:.35,roughness:.3,metalness:.4,flatShading:true})));core.add(new T.Mesh(new T.IcosahedronGeometry(2.6,1),new T.MeshBasicMaterial({color:fs(),wireframe:true,transparent:true,opacity:.25})));root.add(core);
+ const plats=(AW.nodes||[['n8n',0xea4b71],['Zapier',0xff6a1a],['Make',0x8a3ffc],['Activepieces',0x6e8bff]]);const ends=[],packets=[];
+ plats.forEach(([n,col],i)=>{const a=i/plats.length*Math.PI*2;const p=new T.Vector3(Math.cos(a)*10,Math.sin(a*2)*2.5,Math.sin(a)*10);
+  const g=new T.Group();g.add(new T.Mesh(new T.SphereGeometry(1.1,32,32),new T.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.5,roughness:.25})));const halo=new T.Mesh(new T.TorusGeometry(1.7,.04,8,64),new T.MeshBasicMaterial({color:col}));halo.rotation.x=Math.PI/2;g.add(halo);const lb=label(n,'#'+new T.Color(col).getHexString(),.9);lb.position.y=2.1;g.add(lb);g.position.copy(p);root.add(g);
+  const mid=p.clone().multiplyScalar(.5).add(new T.Vector3(0,4,0));const curve=new T.QuadraticBezierCurve3(new T.Vector3(),mid,p);ends.push(curve);
+  root.add(new T.Mesh(new T.TubeGeometry(curve,60,.05,8,false),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.45})));
+  for(let k=0;k<6;k++){const m=new T.Mesh(new T.SphereGeometry(.16,10,10),new T.MeshBasicMaterial({color:0xffffff}));m.userData={c:curve,o:k/6,col};root.add(m);packets.push(m)}});
+ const sat=[];for(let i=0;i<80;i++){const m=new T.Mesh(new T.BoxGeometry(.18,.18,.18),new T.MeshBasicMaterial({color:fs(),transparent:true,opacity:.5}));m.userData={r:4+Math.random()*2,a:Math.random()*6.3,y:(Math.random()-.5)*4,s:.2+Math.random()*.4};root.add(m);sat.push(m)}
+ root.add(stars(500,120,.07,fs()));cam.position.set(0,9,30);
+ return t=>{core.rotation.y=t*.3;core.rotation.x=t*.15;packets.forEach(m=>{const u=m.userData;m.position.copy(u.c.getPoint((t*.25+u.o)%1))});sat.forEach(m=>{const u=m.userData;m.position.set(Math.cos(u.a+t*u.s)*u.r,u.y,Math.sin(u.a+t*u.s)*u.r)});root.rotation.y=t*.08}};
+/* PHI: phase space knot, local intelligence core */
+B.phi=()=>{
+ const kg=new T.TorusKnotGeometry(6,1.6,320,24,3,5);const knot=new T.Mesh(kg,new T.MeshBasicMaterial({color:gs(),wireframe:true,transparent:true,opacity:.16}));root.add(knot);
+ const curve=new T.Curve();curve.getPoint=function(u){const p=3,q=5,t=u*Math.PI*2*1;const r=6+1.6*Math.cos(q*t);return new T.Vector3(r*Math.cos(p*t),1.6*Math.sin(q*t)*1.0,r*Math.sin(p*t))};
+ const N=1400,g=new T.BufferGeometry(),pos=new Float32Array(N*3),off=new Float32Array(N);for(let i=0;i<N;i++)off[i]=Math.random();g.setAttribute('position',new T.BufferAttribute(pos,3));
+ const pts=new T.Points(g,new T.PointsMaterial({size:.12,color:fs(),transparent:true,opacity:.9,blending:T.AdditiveBlending,depthWrite:false}));root.add(pts);
+ const heart=new T.Mesh(new T.IcosahedronGeometry(2.2,4),new T.MeshPhysicalMaterial({color:fs(),emissive:gs(),emissiveIntensity:.5,roughness:.1,metalness:.1,iridescence:1,iridescenceIOR:1.6,clearcoat:1}));root.add(heart);
+ const halo=new T.Mesh(new T.TorusGeometry(3.4,.05,8,128),new T.MeshBasicMaterial({color:gs()}));root.add(halo);const halo2=halo.clone();halo2.rotation.x=Math.PI/2;root.add(halo2);
+ const phi=label('Φ','#'+flour.getHexString(),2.4);phi.scale.set(2.4,2.4*.25*4,1);phi.position.y=0;
+ const wings=[];for(let s of [-1,1]){const wg=new T.BufferGeometry(),M=500,wp=new Float32Array(M*3);for(let i=0;i<M;i++){const a=Math.random()*1.2,r=3+Math.random()*7;wp[i*3]=s*(Math.cos(a)*r);wp[i*3+1]=Math.sin(a)*r*.8-1;wp[i*3+2]=(Math.random()-.5)*1.5}wg.setAttribute('position',new T.BufferAttribute(wp,3));const w=new T.Points(wg,new T.PointsMaterial({size:.09,color:gs(),transparent:true,opacity:.55,depthWrite:false}));w.position.z=-4;root.add(w);wings.push(w)}
+ root.add(stars(600,140,.07,fs()));cam.position.set(0,4,30);
+ return t=>{for(let i=0;i<N;i++){const p=curve.getPoint((off[i]+t*.03)%1);pos[i*3]=p.x+(Math.random()-.5)*.15;pos[i*3+1]=p.y+(Math.random()-.5)*.15;pos[i*3+2]=p.z}g.attributes.position.needsUpdate=true;
+  knot.rotation.y=t*.1;pts.rotation.y=t*.1;heart.rotation.y=t*.4;heart.scale.setScalar(1+Math.sin(t*2)*.04);halo.rotation.z=t*.6;halo2.rotation.y=t*.5;wings.forEach((w,i)=>w.rotation.y=Math.sin(t*1.5)*.12*(i?1:-1))}};
+/* SURFACE: scenario planning, bars of a plan reshaping */
+B.surface=()=>{
+ const N=22,bars=[],geo=new T.BoxGeometry(.5,1,.5);geo.translate(0,.5,0);
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:gs(),roughness:.35,metalness:.2}));m.position.set((i-N/2)*.62,0,(j-N/2)*.62);m.userData={i,j};root.add(m);bars.push(m)}
+ const plane=new T.Mesh(new T.PlaneGeometry(15,15),new T.MeshBasicMaterial({color:fs(),transparent:true,opacity:.08,side:T.DoubleSide,depthWrite:false}));plane.rotation.x=-Math.PI/2;root.add(plane);
+ const edge=new T.LineSegments(new T.EdgesGeometry(new T.PlaneGeometry(15,15)),new T.LineBasicMaterial({color:fs(),transparent:true,opacity:.5}));edge.rotation.x=-Math.PI/2;root.add(edge);
+ const line=new T.Line(new T.BufferGeometry().setFromPoints(Array.from({length:60},(_,k)=>new T.Vector3(-8+k*.27,0,7.5))),new T.LineBasicMaterial({color:fs()}));root.add(line);
+ const c1=gold.clone(),c2=flour.clone();root.add(stars(400,120,.07,fs()));cam.position.set(14,14,20);
+ return t=>{const lvl=3+Math.sin(t*.6)*1.2;plane.position.y=lvl;edge.position.y=lvl;bars.forEach(m=>{const {i,j}=m.userData;const h=2+Math.sin(i*.35+t*.8)*1.4+Math.cos(j*.3-t*.6)*1.4+Math.sin((i+j)*.2+t)*.8;m.scale.y=Math.max(.2,h+1.5);m.material.color.copy(c1).lerp(c2,h>lvl-1.5?0.75:0)});
+  const p=line.geometry.attributes.position.array;for(let k=0;k<60;k++){p[k*3+1]=3+Math.sin(k*.2+t)*1.2+k*.03}line.geometry.attributes.position.needsUpdate=true;root.rotation.y=Math.sin(t*.15)*.4}};
+/* FLOW: value stream, stations, work items, some stations automated */
+B.flow=()=>{
+ const curve=new T.CatmullRomCurve3([new T.Vector3(-14,0,4),new T.Vector3(-7,0,-4),new T.Vector3(0,0,3),new T.Vector3(7,0,-4),new T.Vector3(14,0,3)]);
+ root.add(new T.Mesh(new T.TubeGeometry(curve,200,.35,12,false),new T.MeshStandardMaterial({color:0x2a2d33,roughness:.6})));
+ const st=[];for(let k=0;k<6;k++){const u=(k+.5)/6,p=curve.getPoint(u),ai=k%2===1;const g=new T.Group();g.add(new T.Mesh(new T.CylinderGeometry(1.3,1.5,1.2,32),new T.MeshStandardMaterial({color:ai?gs():0x3a3e45,emissive:ai?gs():0,emissiveIntensity:ai?.5:0,roughness:.4})));
+  const gear=new T.Group();const ring=new T.Mesh(new T.TorusGeometry(1.1,.14,8,32),new T.MeshStandardMaterial({color:fs(),metalness:.6,roughness:.3}));gear.add(ring);for(let q=0;q<10;q++){const tth=new T.Mesh(new T.BoxGeometry(.3,.3,.3),ring.material);tth.position.set(Math.cos(q/10*6.28)*1.3,Math.sin(q/10*6.28)*1.3,0);gear.add(tth)}gear.position.y=2.6;g.add(gear);
+  if(ai){const h=new T.Mesh(new T.SphereGeometry(.45,24,24),new T.MeshBasicMaterial({color:fs()}));h.position.y=4.3;g.add(h)}g.position.copy(p).add(new T.Vector3(0,.6,0));root.add(g);st.push({g,gear,ai})}
+ const items=[];for(let i=0;i<40;i++){const m=new T.Mesh(new T.BoxGeometry(.55,.55,.55),new T.MeshStandardMaterial({color:i%5?fs():gs(),roughness:.3,metalness:.2}));m.userData={o:i/40};root.add(m);items.push(m)}
+ const floor=new T.GridHelper(40,40,gold.getHex(),flour.getHex());floor.material.transparent=true;floor.material.opacity=.08;floor.position.y=-.4;root.add(floor);
+ root.add(stars(400,120,.07,fs()));cam.position.set(0,12,26);
+ return t=>{items.forEach(m=>{const u=(m.userData.o+t*.03)%1;m.position.copy(curve.getPoint(u)).add(new T.Vector3(0,.75,0));m.rotation.y=u*20});st.forEach((s,i)=>{s.gear.rotation.z=t*(s.ai?2:.6)*(i%2?1:-1)});root.rotation.y=Math.sin(t*.15)*.2}};
+/* RACKS: data centre aisle with blinking servers */
+B.racks=()=>{
+ const leds=[];const mat=new T.MeshStandardMaterial({color:0x15171b,roughness:.5,metalness:.5});
+ for(let side of [-1,1])for(let r=0;r<7;r++){const g=new T.Group();g.add(new T.Mesh(new T.BoxGeometry(2,6,2.2),mat));for(let u=0;u<14;u++){const sl=new T.Mesh(new T.BoxGeometry(1.8,.3,.04),new T.MeshStandardMaterial({color:0x22252b}));sl.position.set(0,-2.7+u*.4,1.11*-side);g.add(sl);for(let l=0;l<3;l++){const le=new T.Mesh(new T.BoxGeometry(.08,.08,.02),new T.MeshBasicMaterial({color:Math.random()<.2?gs():0x3ddc84}));le.position.set(.55+l*.14,-2.7+u*.4,1.14*-side);g.add(le);leds.push(le)}}g.position.set(side*3.2,3,(r-3)*2.5);root.add(g)}
+ const floor=new T.GridHelper(40,40,gold.getHex(),flour.getHex());floor.material.transparent=true;floor.material.opacity=.15;root.add(floor);
+ const pulses=[];for(let i=0;i<24;i++){const m=new T.Mesh(new T.BoxGeometry(.14,.05,1.2),new T.MeshBasicMaterial({color:gs()}));m.userData={x:(Math.random()-.5)*3,o:Math.random()};root.add(m);pulses.push(m)}
+ const cloud=new T.Mesh(new T.IcosahedronGeometry(1.6,2),new T.MeshStandardMaterial({color:gs(),emissive:gs(),emissiveIntensity:.5,wireframe:true}));cloud.position.set(0,10,-4);root.add(cloud);
+ root.add(stars(400,120,.07,fs()));cam.position.set(0,6.5,20);
+ return t=>{leds.forEach((l,i)=>{l.visible=Math.sin(t*6+i*1.7)>-.3});pulses.forEach(m=>{const u=(m.userData.o+t*.2)%1;m.position.set(m.userData.x,.05,9-u*24)});cloud.rotation.y=t*.4;root.rotation.y=Math.sin(t*.2)*.15}};
+/* BLOBS: iridescent beauty forms */
+B.blobs=()=>{
+ const blobs=[];const mk=(r,c,x,y,z)=>{const g=new T.IcosahedronGeometry(r,48);g.userData={base:g.attributes.position.array.slice()};const m=new T.Mesh(g,new T.MeshPhysicalMaterial({color:c,roughness:.12,metalness:.05,iridescence:1,iridescenceIOR:1.5,iridescenceThicknessRange:[100,800],clearcoat:1,sheen:1,sheenColor:new T.Color(0xffffff)}));m.position.set(x,y,z);root.add(m);blobs.push(m)};
+ mk(4.2,gs(),2,3,0);mk(1.8,fs(),-5,6,2);mk(1.2,gs(),7,7,-2);mk(.9,fs(),-2,0,4);
+ const pearls=[];for(let i=0;i<40;i++){const p=new T.Mesh(new T.SphereGeometry(.12+Math.random()*.15,16,16),new T.MeshPhysicalMaterial({color:0xffffff,roughness:.1,iridescence:1,clearcoat:1}));p.userData={a:Math.random()*6.3,r:6+Math.random()*4,y:Math.random()*8,s:.1+Math.random()*.2};root.add(p);pearls.push(p)}
+ const env=new T.PointLight(0xffffff,60,50);env.position.set(-6,10,8);S.add(env);const env2=new T.PointLight(gs(),80,50);env2.position.set(8,-2,6);S.add(env2);
+ cam.position.set(0,5,24);
+ return t=>{blobs.forEach((m,k)=>{const g=m.geometry,b=g.userData.base,p=g.attributes.position.array;for(let i=0;i<p.length;i+=3){const x=b[i],y=b[i+1],z=b[i+2];const n=1+.12*Math.sin(x*1.1+t*1.3+k)*Math.cos(y*1.3+t)+.06*Math.sin(z*2+t*2);p[i]=x*n;p[i+1]=y*n;p[i+2]=z*n}g.attributes.position.needsUpdate=true;g.computeVertexNormals();m.rotation.y=t*.15});pearls.forEach(p=>{const u=p.userData;p.position.set(Math.cos(u.a+t*u.s)*u.r,u.y+Math.sin(t+u.a),Math.sin(u.a+t*u.s)*u.r)})}};
+/* GLOBE: delivery from India to clients worldwide */
+B.globe=()=>{
+ const R0=6,N=2600,g=new T.BufferGeometry(),p=new Float32Array(N*3);for(let i=0;i<N;i++){const y=1-i/(N-1)*2,r=Math.sqrt(1-y*y),th=i*2.399963;p[i*3]=Math.cos(th)*r*R0;p[i*3+1]=y*R0;p[i*3+2]=Math.sin(th)*r*R0}g.setAttribute('position',new T.BufferAttribute(p,3));
+ const globe=new T.Group();globe.add(new T.Points(g,new T.PointsMaterial({size:.11,color:gs(),transparent:true,opacity:.95})));globe.add(new T.Mesh(new T.SphereGeometry(R0*.98,48,48),new T.MeshStandardMaterial({color:night.clone().offsetHSL(0,0,.08).getHex(),roughness:.8,transparent:true,opacity:.9})));
+ const ll=(la,lo)=>{const a=(90-la)*Math.PI/180,b=(lo+180)*Math.PI/180;return new T.Vector3(-R0*Math.sin(a)*Math.cos(b),R0*Math.cos(a),R0*Math.sin(a)*Math.sin(b))};
+ const home=ll(23,72.6);const hm=new T.Mesh(new T.SphereGeometry(.28,16,16),new T.MeshBasicMaterial({color:gs()}));hm.position.copy(home);globe.add(hm);
+ const dests=AW.cities||[[51.5,-0.1],[40.7,-74],[25.2,55.3],[1.35,103.8],[-33.9,151.2],[52.5,13.4],[37.8,-122.4],[43.7,-79.4]];const dots=[];
+ dests.forEach(([la,lo],i)=>{const d=ll(la,lo);const mid=home.clone().add(d).multiplyScalar(.5).normalize().multiplyScalar(R0*1.55);const c=new T.QuadraticBezierCurve3(home,mid,d);globe.add(new T.Mesh(new T.TubeGeometry(c,50,.05,6,false),new T.MeshBasicMaterial({color:fs(),transparent:true,opacity:.85})));
+  const e=new T.Mesh(new T.SphereGeometry(.16,12,12),new T.MeshBasicMaterial({color:fs()}));e.position.copy(d);globe.add(e);for(let k=0;k<3;k++){const m=new T.Mesh(new T.SphereGeometry(.12,10,10),new T.MeshBasicMaterial({color:0xffffff}));m.userData={c,o:k/3+i*.1};globe.add(m);dots.push(m)}});
+ globe.rotation.y=-1.2;root.add(globe);const ring=new T.Mesh(new T.TorusGeometry(8.5,.03,8,180),new T.MeshBasicMaterial({color:gs(),transparent:true,opacity:.5}));ring.rotation.x=Math.PI/2.3;root.add(ring);
+ root.add(stars(600,140,.07,fs()));cam.position.set(0,3,24);
+ return t=>{dots.forEach(m=>m.position.copy(m.userData.c.getPoint((m.userData.o+t*.2)%1)));globe.rotation.y=-1.2+t*.12;ring.rotation.z=t*.1}};
+const upd=(B[AW.scene]||B.nodes)();
+const off=AW.sceneX===undefined?0.28:AW.sceneX;
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.setViewOffset(w,h,-w*off,0,w,h)}
+size();addEventListener('resize',size);
+const base=cam.position.clone(),clock=new T.Clock();let vis=true;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+function loop(){requestAnimationFrame(loop);if(!vis)return;const t=clock.getElapsedTime();mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;
+ upd(t);root.rotation.x=mouse.y*.08;cam.position.x=base.x+mouse.x*4;cam.position.y=base.y-mouse.y*2;cam.lookAt(0,base.y*.35,0);R.render(S,cam)}
+loop();window.__sceneReady=true;
+})();
+</script></body></html>
