@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Magnify Dental Clinic · look closer, book faster · a working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0f4c4f;--teal2:#16676b;--sea:#bfe3df;--foam:#eef7f5;--sun:#ffcf3f;--ink:#0d2b2c;--mut:#557173;--line:#d3e6e3;--d:'Outfit',sans-serif;--s:'Source Serif 4',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--foam);-webkit-font-smoothing:antialiased}
+body{color:var(--ink);font:400 16px/1.6 var(--d);overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.note{position:sticky;top:0;z-index:40;background:var(--teal);color:#d9f0ec;font-size:12px;text-align:center;padding:6px 10px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;font-size:13px;color:var(--mut)}
+.top b{font-size:21px;color:var(--teal);font-weight:800}
+.lang{display:flex;background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:3px}
+.lang button{padding:5px 12px;border-radius:30px;font-size:13px;font-weight:600}
+.lang button.on{background:var(--teal);color:#fff}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.02}
+h1{font-size:clamp(42px,5vw,82px)}
+h1 em,h2 em{font-family:var(--s);font-weight:400;font-style:italic;letter-spacing:0}
+h2{font-size:clamp(32px,3.6vw,56px);margin-bottom:14px}
+p{color:#3d5a5c;max-width:48ch}
+.hero{display:grid;grid-template-columns:400px 1fr;gap:2vw;align-items:center;padding:0 4vw;min-height:calc(100vh - 100px)}
+.hero .lede{margin-top:16px;font-size:17px}
+.stage{position:relative}
+#lens3d{width:100%;height:calc(100vh - 130px);min-height:520px;cursor:none}
+.tip{position:absolute;right:2vw;top:6vh;width:300px;background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 24px 50px -30px rgba(15,76,79,.5)}
+.tip small{color:var(--mut);font-size:12.5px}
+.tip h3{font-size:26px;font-weight:800;margin:2px 0 6px}
+.tip p{font-size:14px}
+.tip .pr{margin-top:10px;font-size:13px;color:var(--teal2);font-weight:600}
+.hint{font-size:13px;color:var(--mut);margin-top:14px}
+section{padding:12vh 4vw}
+.bk{background:var(--teal);color:#eaf6f4}
+.bk p{color:#bfe0dc}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:30px;align-items:start}
+.old,.new{border-radius:22px;padding:24px}
+.old{background:#0b3a3c;border:1px dashed #3d7c7f}
+.old h3,.new h3{font-size:18px;margin-bottom:14px}
+.fake{background:#e9eef0;color:#556;border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+.fake.sel{display:flex;justify-content:space-between}
+.opts{background:#fff;color:#333;border-radius:8px;padding:6px 0;font-size:13.5px;margin:-4px 0 8px}
+.opts div{padding:4px 12px}
+.opts div:first-child{color:#999}
+.cap{font-size:13px;color:#9ccbc6;margin-top:10px}
+.new{background:#fff;color:var(--ink)}
+.new label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+.new input,.new select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.doc{border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:left;font-size:13.5px;line-height:1.3}
+.doc b{display:block;font-size:14.5px}
+.doc.on{border-color:var(--teal);background:#eef7f5}
+.times{display:flex;flex-wrap:wrap;gap:6px}
+.times button{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
+.times button.on{background:var(--sun);border-color:var(--sun);font-weight:700}
+.go{margin-top:16px;width:100%;background:var(--teal);color:#fff;border-radius:30px;padding:12px;font-weight:700}
+.ok{margin-top:12px;background:#e9fbf3;border-radius:12px;padding:12px;font-size:14px;display:none}
+.after{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:30px}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px}
+.step b{font-size:13px;color:var(--teal2)}
+.step h3{font-size:20px;margin:6px 0}
+.step p{font-size:14.5px}
+.foot{background:var(--sea);text-align:center}
+.foot p{margin:14px auto 0}
+.small{font-size:12px;color:var(--mut);margin-top:12px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}#lens3d{height:56vh;min-height:360px;cursor:auto}.tip{position:relative;right:auto;top:auto;width:auto;margin:0 0 20px}.bgrid,.after{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="note">Concept prepared for Magnify Dental Clinic by The Beyond Horizon. Not affiliated. Sample data only. Not medical advice.</div>
+<div class="top"><b>Magnify</b><div class="lang" id="lang"><button class="on" data-l="en">English</button><button data-l="tl">Tagalog</button></div></div>
+
+<div class="hero">
+  <div>
+    <h1 data-t="h1">Look closer at every tooth, <em>then book the dentist you want.</em></h1>
+    <p class="lede" data-t="lede">Your name is Magnify, so the site should let a patient look closer. Move the lens across the smile to see what each treatment does, then book with a real dentist and a real time, in English or Tagalog.</p>
+    <p class="hint" data-t="hint">Move your mouse or finger over the teeth.</p>
+  </div>
+  <div class="stage">
+    <div id="lens3d" aria-label="3D smile with a magnifying lens that shows each treatment"></div>
+    <div class="tip" id="tip"><small>Under the lens</small><h3>Tooth fillings</h3><p>A small cavity cleaned and sealed in one visit.</p><div class="pr">Book this, about 30 min (sample)</div></div>
+  </div>
+</div>
+
+<section class="bk">
+  <h2 data-t="h2a">The form on your homepage, <em>side by side</em></h2>
+  <p data-t="pa">Today the homepage form asks for an email, a date and a dentist, and the dentist list reads Option 1 to Option 4. There is no name and no phone number, so every request needs a reply before anyone is booked.</p>
+  <div class="bgrid">
+    <div class="old"><h3>On magnifydental.com today</h3>
+      <div class="fake">Your email address*</div>
+      <div class="fake sel"><span>Select your Dentist*</span><span>▾</span></div>
+      <div class="opts"><div>Select your Dentist*</div><div>Option 1</div><div>Option 2</div><div>Option 3</div><div>Option 4</div></div>
+      <div class="fake">Date</div>
+      <p class="cap">Copied from the live homepage form, 9 Dec.</p>
+    </div>
+    <div class="new"><h3 data-t="nh">Booking with Magnify</h3>
+      <label data-t="l1">Your name</label><input placeholder="Maria Santos (sample)">
+      <label data-t="l2">Mobile or WhatsApp</label><input placeholder="05X XXX XXXX">
+      <label data-t="l3">Dentist</label>
+      <div class="docs" id="docs"></div>
+      <label data-t="l4">Time today</label>
+      <div class="times" id="times"></div>
+      <button class="go" id="go" data-t="go">Book my free appointment</button>
+      <div class="ok" id="ok"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 data-t="h2b">After the visit</h2>
+  <p data-t="pb">Most of your patients come back for braces adjustments, cleanings and the rest of a treatment plan. The system remembers that for them.</p>
+  <div class="after">
+    <div class="step"><b>Same day</b><h3>WhatsApp confirmation</h3><p>Dentist, time and Aldana Centre directions on Al Maktoum Road, in the patient's language.</p></div>
+    <div class="step"><b>Day before</b><h3>Reminder</h3><p>One tap to confirm or move, so the chair is not empty.</p></div>
+    <div class="step"><b>Every 4 to 6 weeks</b><h3>Braces and cleaning recall</h3><p>The next visit is offered before the patient has to ask.</p></div>
+  </div>
+</section>
+
+<section class="foot">
+  <h2>Built for Magnify by The Beyond Horizon</h2>
+  <p>A small team with an IIT Roorkee CTO who writes the code. We would start with the booking form and reminders as a small paid pilot.</p>
+  <p class="small">Sample data only. Not medical advice. Dentist names and treatment times are samples, to be replaced with your own.</p>
+</section>
+
+<script>
+const TX={tl:{h1:'Tingnan nang mabuti ang bawat ngipin, <em>saka mag-book sa dentistang gusto mo.</em>',lede:'Magnify ang pangalan ninyo, kaya dapat makita ng pasyente nang mas malapitan. Ilipat ang lente sa ngiti para makita ang bawat treatment, saka mag-book sa totoong dentista at totoong oras.',hint:'Igalaw ang mouse o daliri sa ibabaw ng mga ngipin.',h2a:'Ang form sa homepage ninyo, <em>magkatabi</em>',pa:'Ngayon, email, petsa at dentista ang hinihingi ng form, at Option 1 hanggang Option 4 ang nakalista. Walang pangalan at walang numero ng telepono.',nh:'Mag-book sa Magnify',l1:'Pangalan mo',l2:'Mobile o WhatsApp',l3:'Dentista',l4:'Oras ngayong araw',go:'I-book ang libreng appointment',h2b:'Pagkatapos ng pagbisita',pb:'Bumabalik ang karamihan para sa braces adjustment, cleaning at ang natitirang treatment. Naaalala ito ng system para sa kanila.'}};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+let L='en';
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;document.querySelectorAll('#lang button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=(L==='tl'?TX.tl:EN)[e.dataset.t]||EN[e.dataset.t]});document.documentElement.lang=L==='tl'?'tl':'en'});
+const DOCS=[['Dentist A','General and fillings, English and Tagalog'],['Dentist B','Braces and aligners'],['Dentist C','Root canal and crowns'],['Dentist D','Kids dentistry']];
+let D=0,T=null;
+const de=document.getElementById('docs');
+DOCS.forEach((d,i)=>{const b=document.createElement('button');b.className='doc'+(i?'':' on');b.innerHTML='<b>'+d[0]+' (sample)</b>'+d[1];b.onclick=()=>{D=i;[...de.children].forEach(x=>x.classList.toggle('on',x===b));times()};de.appendChild(b)});
+function times(){const te=document.getElementById('times');te.innerHTML='';['5:00 pm','5:30 pm','6:30 pm','7:00 pm','8:00 pm','8:30 pm'].forEach((t,i)=>{if((i+D)%3===2)return;const b=document.createElement('button');b.textContent=t;if(T===t)b.className='on';b.onclick=()=>{T=t;times()};te.appendChild(b)})}
+times();
+document.getElementById('go').onclick=()=>{const o=document.getElementById('ok');o.style.display='block';o.innerHTML=L==='tl'?'Naka-book na. '+DOCS[D][0]+', '+(T||'5:00 pm')+'. May WhatsApp confirmation na ipinadala (sample).':'Booked with '+DOCS[D][0]+' at '+(T||'5:00 pm')+'. WhatsApp confirmation sent, reminder set for tomorrow (sample).'};
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const el=document.getElementById('lens3d');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;el.appendChild(R.domElement);
+const sc=new THREE.Scene();sc.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,.4,11);cam.lookAt(0,0,0);
+sc.add(new THREE.HemisphereLight(0xffffff,0xbfe3df,1));const dl=new THREE.DirectionalLight(0xffffff,1.5);dl.position.set(2,5,8);sc.add(dl);
+// one row of 10 front teeth on a gum band, facing camera
+const TR=[['Tooth fillings','A small cavity cleaned and sealed in one visit.','about 30 min',0xffffff],['Root canal treatment','The inside of the tooth cleaned, filled and sealed.','about 60 to 90 min',0xffb36b],['Crowns and bridges','A cap that restores a broken tooth to full shape.','two visits',0xe8d7a8],['Veneers','A thin shell that changes colour and shape of the front.','two visits',0xffffff],['Tooth whitening','Several shades lighter in one session.','about 60 min',0xffffff],['Braces','Brackets and a wire that move teeth over months.','adjust every 4 to 6 weeks',0xb9c2cc],['Scaling and polishing','Tartar removed, surfaces polished.','about 45 min',0xffffff],['Dental implants','A titanium root with a crown on top.','several visits',0x9aa3ad],['Hollywood smile','A full set of veneers designed as one smile.','planned case',0xffffff],['Kids dentistry','Gentle checkups and fluoride for children.','about 30 min',0xffffff]];
+const G=new THREE.Group();sc.add(G);
+const gum=new THREE.Mesh(new THREE.CapsuleGeometry(.5,8.4,8,24),new THREE.MeshStandardMaterial({color:0xe78fa0,roughness:.55}));gum.rotation.z=Math.PI/2;gum.position.set(0,1.05,-.25);gum.scale.set(1,1,.7);G.add(gum);
+const teeth=[];
+const widths=[.7,.78,.82,.9,1.02,1.02,.9,.82,.78,.7];let x=-widths.reduce((a,b)=>a+b+.06,0)/2;
+for(let i=0;i<10;i++){const w=widths[i],h=1.3+ (i>3&&i<6?.25:i>2&&i<7?.12:0);x+=w/2;
+ const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,.6,4,.24),new THREE.MeshPhysicalMaterial({color:0xf7f4ea,roughness:.3,clearcoat:.6}));
+ m.position.set(x,1.0-h/2,Math.cos((x/5)*Math.PI/2)*.3-.1);m.rotation.y=-x*.05;G.add(m);
+ // detail meshes per treatment, hidden until magnified
+ const tr=TR[i];let det=new THREE.Group();
+ if(i===0){const c=new THREE.Mesh(new THREE.SphereGeometry(.14,16,16),new THREE.MeshStandardMaterial({color:0xdfe7ea,metalness:.6,roughness:.3}));c.position.set(0,.1,.31);c.scale.z=.35;det.add(c)}
+ if(i===1){const c=new THREE.Mesh(new THREE.CylinderGeometry(.05,.02,h*1.3,10),new THREE.MeshBasicMaterial({color:0xff8a3d}));c.position.set(0,.2,.32);det.add(c)}
+ if(i===2){const c=new THREE.Mesh(new RoundedBoxGeometry(w*1.06,h*.7,.66,3,.24),new THREE.MeshPhysicalMaterial({color:0xfff6dc,roughness:.15,clearcoat:1}));c.position.y=-h*.15;det.add(c)}
+ if(i===3||i===8){const c=new THREE.Mesh(new RoundedBoxGeometry(w*1.02,h*1.02,.08,3,.03),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.03,clearcoat:1,emissive:0x202424}));c.position.z=.32;det.add(c)}
+ if(i===5){const c=new THREE.Mesh(new RoundedBoxGeometry(.22,.2,.1,2,.03),new THREE.MeshStandardMaterial({color:0xc6ccd4,metalness:.9,roughness:.2}));c.position.set(0,0,.33);det.add(c);const wre=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,w*1.3,8),new THREE.MeshStandardMaterial({color:0xd5d9e3,metalness:1,roughness:.2}));wre.rotation.z=Math.PI/2;wre.position.set(0,0,.36);det.add(wre)}
+ if(i===7){const sc2=new THREE.Mesh(new THREE.CylinderGeometry(.12,.06,1.1,14),new THREE.MeshStandardMaterial({color:0x9aa3ad,metalness:1,roughness:.25}));sc2.position.set(0,h/2+.4,.0);det.add(sc2);for(let k=0;k<5;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(.12-k*.012,.02,6,20),sc2.material);t.rotation.x=Math.PI/2;t.position.set(0,h/2+.05+k*.17,0);det.add(t)}}
+ if(i===4){m.userData.white=true}
+ det.visible=false;m.add(det);teeth.push({m,det,base:m.position.clone(),i});x+=w/2+.06}
+// lens
+const lens=new THREE.Group();sc.add(lens);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(1.05,.09,20,64),new THREE.MeshStandardMaterial({color:0x0f4c4f,metalness:.6,roughness:.3}));lens.add(rim);
+const glass=new THREE.Mesh(new THREE.CircleGeometry(1.02,64),new THREE.MeshPhysicalMaterial({color:0xe8fbff,roughness:0,transmission:0,transparent:true,opacity:.18,clearcoat:1}));lens.add(glass);
+const handle=new THREE.Mesh(new THREE.CapsuleGeometry(.13,1.4,8,16),new THREE.MeshStandardMaterial({color:0xffcf3f,roughness:.4}));handle.position.set(1.15,-1.15,0);handle.rotation.z=Math.PI/4;lens.add(handle);
+lens.position.set(0,.4,1.6);
+let tx=-2.5,ty=.4,auto=true,lastI=-1;const ndc=new THREE.Vector2();
+el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);auto=false;const v=new THREE.Vector3(ndc.x,ndc.y,.5).unproject(cam);const d=v.sub(cam.position).normalize();const t=(1.6-cam.position.z)/d.z;const p=cam.position.clone().add(d.multiplyScalar(t));tx=p.x;ty=p.y});
+const tip=document.getElementById('tip');
+function show(i){if(i===lastI)return;lastI=i;const t=TR[i];tip.innerHTML='<small>Under the lens</small><h3>'+t[0]+'</h3><p>'+t[1]+'</p><div class="pr">Book this, '+t[2]+' (sample)</div>'}
+const clk=new THREE.Clock();
+function frame(){const r=el.getBoundingClientRect();if(r.width>0){R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.position.z=r.width<700?25:15.5;cam.updateProjectionMatrix()}
+ const t=clk.getElapsedTime();if(auto){tx=Math.sin(t*.4)*3.4;ty=.45+Math.sin(t*.9)*.1}
+ lens.position.x+=(tx-lens.position.x)*.12;lens.position.y+=(ty-lens.position.y)*.12;lens.rotation.z=Math.sin(t*.7)*.05;
+ let best=-1,bd=9;teeth.forEach(o=>{const wp=new THREE.Vector3();o.m.getWorldPosition(wp);const d=Math.hypot(wp.x-lens.position.x,(wp.y-lens.position.y)*.6);if(d<bd){bd=d;best=o.i}});
+ teeth.forEach(o=>{const on=o.i===best&&bd<1.1;const s=on?1.28:1;o.m.scale.lerp(new THREE.Vector3(s,s,s),.15);o.m.position.z+=((on?o.base.z+.9:o.base.z)-o.m.position.z)*.15;o.det.visible=on;
+  if(o.m.userData.white)o.m.material.color.lerp(new THREE.Color(on?0xffffff:0xe7d9b0),.08);});
+ if(best>=0&&bd<1.1)show(best);
+ R.render(sc,cam);requestAnimationFrame(frame)}
+frame();
+</script>
+</body></html>
