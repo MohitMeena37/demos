@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Konouz atelier online · concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#122314;--g2:#1c3420;--g3:#284a2d;--c:#F1EFEA;--c2:#e5e0d6;--gold:#c8a45c;--gold2:#e7cf93;--ink:#0b150c;--mut:#8c9a8d;--line:rgba(241,239,234,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Lexend,system-ui,sans-serif;background:var(--g);color:var(--c);overflow-x:hidden;-webkit-font-smoothing:antialiased;font-weight:300}
+button{font:inherit;cursor:pointer}
+.serif{font-family:'Cormorant Garamond',serif}
+.ar{font-family:Amiri,serif}
+.concept{position:fixed;top:0;left:0;right:0;z-index:70;background:#081009;color:#b9c4ba;font-size:12px;text-align:center;padding:7px 12px;border-bottom:1px solid #1d2e1f}
+.concept b{color:#fff;font-weight:500}
+#loader{position:fixed;inset:0;z-index:200;background:var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+#loader.gone{transform:translateY(-100%)}
+#loader img{width:220px;opacity:0;animation:lfade 1.2s .2s forwards}
+#loader .ln{width:220px;height:1px;background:rgba(241,239,234,.2);position:relative;overflow:hidden}
+#loader .ln i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:lbar 1.6s .3s cubic-bezier(.6,0,.2,1) forwards}
+#loader small{font-size:12px;color:var(--mut);letter-spacing:.2em}
+@keyframes lfade{to{opacity:1}}@keyframes lbar{to{transform:scaleX(1)}}
+nav{position:fixed;top:31px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px 30px;transition:transform .35s,background .35s;background:rgba(18,35,20,.94)}
+nav.hide{transform:translateY(-150%)}nav.solid{background:rgba(18,35,20,.92);backdrop-filter:blur(10px)}
+nav img{height:20px;display:block}
+nav .links{display:flex;gap:24px;font-size:13px}
+nav .links a{color:var(--c);text-decoration:none;opacity:.85}
+.lang{border:1px solid var(--line);border-radius:99px;display:flex;overflow:hidden;font-size:12px}
+.lang button{background:none;border:0;color:var(--c);padding:7px 13px}
+.lang button.on{background:var(--c);color:var(--g)}
+
+/* HERO */
+#salon{position:relative;height:100vh;min-height:700px;background:radial-gradient(120% 90% at 30% 20%,#efe9de,#d9d1c2)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block}
+.hcopy{position:absolute;left:30px;top:120px;z-index:4;max-width:500px;color:var(--g);pointer-events:none}
+.hcopy .k{font-size:12px;letter-spacing:.18em;color:#6b5a32;margin-bottom:16px}
+.hcopy h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(40px,5vw,74px);line-height:.98}
+.hcopy h1 em{font-style:italic}
+.hcopy p{margin-top:18px;font-size:15px;line-height:1.7;color:#3b4a3c;max-width:400px}
+.hcopy .arline{font-family:Amiri,serif;font-size:22px;color:#6b5a32;margin-top:14px;direction:rtl;text-align:left}
+.stylesw{position:absolute;left:30px;bottom:34px;z-index:5;display:flex;background:rgba(18,35,20,.08);border:1px solid rgba(18,35,20,.15);border-radius:99px;padding:4px}
+.stylesw button{border:0;background:none;padding:12px 26px;border-radius:99px;color:var(--g);font-size:14px;font-weight:500;transition:.3s}
+.stylesw button.on{background:var(--g);color:var(--c)}
+.panel{position:absolute;right:26px;top:106px;bottom:26px;width:350px;z-index:5;background:rgba(18,35,20,.94);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 80px -30px rgba(18,35,20,.6)}
+.panel .sc{flex:1;overflow:auto;padding:22px}
+.panel h3{font-size:11px;letter-spacing:.16em;color:var(--mut);font-weight:500;margin:20px 0 10px}
+.panel h3:first-child{margin-top:0}
+.fab{display:flex;gap:9px;flex-wrap:wrap}
+.fab button{width:38px;height:38px;border-radius:50%;border:2px solid transparent;outline:1px solid rgba(255,255,255,.2);transition:.2s}
+.fab button.on{border-color:var(--gold);transform:scale(1.08)}
+.fabname{font-size:13px;margin-top:8px;color:var(--c2)}
+.pc{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pc small{display:block;color:var(--mut);font-size:12px}
+.cnt{display:flex;align-items:center;gap:10px}
+.cnt button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--c)}
+.cnt b{min-width:14px;text-align:center;font-weight:500}
+.tot{padding:18px 22px;background:#0d1b0f;border-top:1px solid var(--line)}
+.tot .l{font-size:12px;color:var(--mut)}
+.tot .n{font-size:26px;font-weight:400;margin:4px 0}
+.tot .s{font-size:12px;color:var(--mut)}
+.btn{display:block;width:100%;border:0;background:var(--gold);color:var(--g);font-weight:600;border-radius:12px;padding:14px;margin-top:12px;font-size:14px}
+.btn:hover{background:var(--gold2)}
+
+/* DRAWER */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;opacity:0;pointer-events:none;transition:.3s}.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--c);color:var(--g);z-index:91;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{padding:24px;border-bottom:1px solid #d8d2c5;display:flex;justify-content:space-between}
+.drawer h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px}
+.drawer header p{font-size:13px;color:#5d6a5e}
+.drawer .bd{padding:20px 24px;overflow:auto;flex:1}
+.x{background:none;border:0;font-size:28px;color:#5d6a5e}
+.lbl{font-size:12px;font-weight:500;color:#5d6a5e;margin:16px 0 7px}
+.shows{display:grid;gap:8px}
+.show{border:1px solid #d3ccbe;border-radius:12px;padding:12px;background:#fff;text-align:left;color:var(--g)}
+.show.on{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+.show b{display:block;font-weight:500}.show small{color:#6d786e;font-size:12px}
+.field{width:100%;border:1px solid #d3ccbe;border-radius:10px;padding:12px;font:inherit;background:#fff}
+.dbtn{background:var(--g);color:var(--c)}
+.done{display:none;text-align:center;padding:40px 20px}
+.done .ref{font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--g);margin:10px 0}
+.done p{font-size:14px;line-height:1.7;color:#3d4b3e}
+
+/* MARQUEE */
+.marq{background:var(--c);color:var(--g);overflow:hidden;white-space:nowrap;padding:20px 0;border-top:1px solid #d6cfc1}
+.marq .tr{display:inline-flex;gap:50px;animation:mq 42s linear infinite;font-family:'Cormorant Garamond',serif;font-size:clamp(24px,2.8vw,40px);font-style:italic}
+.marq span{display:inline-flex;align-items:center;gap:50px}.marq span:after{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* CONTACT (pinned) */
+#contact{position:relative;height:100vh;overflow:hidden;background:var(--c);color:var(--g)}
+#contact .flipbg{position:absolute;inset:0;background:radial-gradient(110% 90% at 70% 40%,#284a2d,#122314 60%,#081009);opacity:0}
+.cwrap{position:relative;height:100%;max-width:1260px;margin:0 auto;padding:0 30px;display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.ctxt{position:relative;height:360px}
+.ctxt .st{position:absolute;inset:0}
+.ctxt .k{font-size:12px;letter-spacing:.16em;color:#6b5a32;margin-bottom:16px}
+.ctxt h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(34px,3.8vw,56px);line-height:1.02}
+.ctxt p{margin-top:16px;font-size:15px;line-height:1.7;color:#435244;max-width:440px}
+.ctxt .st2{opacity:0;color:var(--c)}.ctxt .st2 .k{color:var(--gold2)}.ctxt .st2 p{color:#c9d2ca}
+.cstage{position:relative;height:580px}
+.browser{position:absolute;left:0;right:30px;top:20px;height:420px;background:#fff;border-radius:14px;box-shadow:0 40px 90px -40px rgba(18,35,20,.5);overflow:hidden}
+.browser .bar{height:36px;background:#eceae5;display:flex;align-items:center;gap:7px;padding:0 14px;font-size:11.5px;color:#7b857c}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#d6d1c8}
+.browser .bar span{margin-left:12px;background:#fff;border-radius:6px;padding:4px 12px}
+.bpage{padding:28px 34px;color:var(--g)}
+.bpage h4{font-weight:400;font-size:26px;line-height:1.2}
+.bpage .apply{display:inline-block;margin-top:10px;background:var(--g);color:var(--c);border-radius:8px;padding:8px 16px;font-size:13px}
+.bpage .flds{margin-top:20px;display:grid;gap:8px}
+.bpage .f{border:1px solid #dcd6ca;border-radius:8px;padding:10px;font-size:13px;height:38px;overflow:hidden}
+.bpage .f span{display:block;white-space:nowrap;clip-path:inset(0 100% 0 0)}
+.hl{position:absolute;border:2px solid #c0392b;border-radius:10px;opacity:0}
+.bounce{position:absolute;right:0;bottom:0;width:360px;background:#fff;border-radius:14px;box-shadow:0 30px 70px -20px rgba(0,0,0,.4);padding:16px 18px;font-size:13px;color:#202124;opacity:0;transform:translateY(30px)}
+.bounce .t{font-weight:600;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.bounce .t i{width:22px;height:22px;border-radius:50%;background:#d93025;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.bounce code{background:#f1f3f4;border-radius:4px;padding:1px 5px;font-size:12px}
+.askcard{position:absolute;left:4%;top:12%;width:320px;background:var(--c);color:var(--g);border-radius:18px;overflow:hidden;opacity:0;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.askcard .im{height:150px;background:linear-gradient(135deg,#e9e2d3,#cdbf9f);position:relative}
+.askcard .im svg{position:absolute;inset:0;width:100%;height:100%}
+.askcard .b{padding:14px 16px}
+.askcard .b h5{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500}
+.askcard .b small{color:#6b786c;font-size:12px}
+.askcard .b .q{margin-top:10px;background:#fff;border-radius:10px;padding:10px;font-size:12.5px;line-height:1.5}
+.askcard .b .s{margin-top:10px;background:var(--g);color:var(--c);border-radius:10px;padding:10px;text-align:center;font-size:13px;font-weight:500}
+.inbox{position:absolute;right:2%;top:16%;width:300px;opacity:0}
+.inbox .h{font-size:12px;letter-spacing:.14em;color:var(--gold2);margin-bottom:10px}
+.lead{background:rgba(241,239,234,.08);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px;font-size:13px;line-height:1.5;opacity:0;transform:translateX(30px)}
+.lead b{color:#fff;font-weight:500}.lead small{display:block;color:#9fb0a1;font-size:11.5px;margin-top:3px}
+.lead .tag{display:inline-block;font-size:10.5px;background:var(--gold);color:var(--g);border-radius:99px;padding:2px 8px;margin-bottom:5px;font-weight:600}
+
+/* WORKSHOP (horizontal) */
+#workshop{position:relative;background:var(--g);overflow:hidden}
+.ws-pin{height:100vh;display:flex;flex-direction:column;justify-content:center}
+.ws-head{max-width:1260px;width:100%;margin:0 auto 30px;padding:0 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.ws-head h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(34px,3.8vw,56px);line-height:1.02;max-width:620px}
+.ws-head p{max-width:330px;color:#b9c4ba;font-size:14px;line-height:1.7}
+.ws-track{display:flex;gap:20px;padding:0 30px;will-change:transform}
+.station{flex:none;width:min(36vw,470px);height:60vh;min-height:400px;border-radius:24px;background:var(--g2);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.station .ill{flex:1;position:relative;background:radial-gradient(90% 80% at 50% 40%,#2b4a2f,#16291a)}
+.station .ill svg{position:absolute;inset:0;width:100%;height:100%}
+.station .tx{padding:20px 24px 24px}
+.station .no{font-family:'Cormorant Garamond',serif;font-size:58px;color:var(--gold);line-height:.8;font-style:italic}
+.station h4{font-size:19px;font-weight:400;margin:10px 0 6px}
+.station p{font-size:13.5px;color:#b9c4ba;line-height:1.6}
+.station .phonebit{position:absolute;right:16px;top:16px;background:rgba(241,239,234,.95);color:var(--g);border-radius:14px;padding:9px 12px;font-size:11.5px;line-height:1.4;max-width:200px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.station .phonebit b{display:block;font-size:10px;letter-spacing:.1em;color:#6b5a32;margin-bottom:2px}
+@keyframes chisel{0%,100%{transform:translate(0,0) rotate(-20deg)}50%{transform:translate(-6px,8px) rotate(-26deg)}}
+@keyframes chip{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes shimmer{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+@keyframes stitch{to{stroke-dashoffset:-40}}
+@keyframes drive{0%{offset-distance:0%}100%{offset-distance:100%}}
+@keyframes saw{0%,100%{transform:translateX(0)}50%{transform:translateX(30px)}}
+@keyframes rise{0%{transform:translateY(20px);opacity:0}30%,80%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes spray{0%{opacity:0;transform:scale(.3)}40%{opacity:.8}100%{opacity:0;transform:scale(1.6)}}
+
+/* PLANNER */
+#planner{background:var(--c);color:var(--g);padding:120px 30px}
+.wrap{max-width:1260px;margin:0 auto}
+.secK{font-size:12px;letter-spacing:.16em;color:#6b5a32;margin-bottom:16px}
+.big{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(34px,3.8vw,56px);line-height:1.02;max-width:820px}
+.leadp{font-size:15.5px;line-height:1.7;color:#435244;max-width:620px;margin-top:16px}
+.pl{display:grid;grid-template-columns:260px 1fr;gap:28px;margin-top:44px}
+.pside{background:#fff;border-radius:18px;padding:20px;box-shadow:0 30px 60px -40px rgba(18,35,20,.4);align-self:start}
+.pside label{display:block;font-size:12px;color:#5d6a5e;margin:12px 0 6px}
+.pside input[type=range]{width:100%;accent-color:var(--g)}
+.pside .pv{font-weight:500;float:right;color:var(--g)}
+.pieces{display:grid;gap:7px;margin-top:14px}
+.pieces button{display:flex;justify-content:space-between;align-items:center;border:1px dashed #b9b29f;background:var(--c);border-radius:10px;padding:10px 12px;color:var(--g);font-size:13px}
+.pieces button:hover{border-style:solid}
+.room{position:relative;background:repeating-linear-gradient(90deg,#efe8db 0 40px,#ece4d5 40px 41px),#efe8db;border:10px solid #2b3a2c;border-radius:6px;margin:0 auto;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);touch-action:none}
+.room .dim{position:absolute;font-size:12px;color:#5d6a5e}
+.room .door{position:absolute;bottom:-10px;left:30px;width:70px;height:10px;background:var(--c)}
+.room .door:after{content:'';position:absolute;left:0;bottom:10px;width:70px;height:70px;border-top-right-radius:70px;border-top:1px dashed #9a937f;border-right:1px dashed #9a937f}
+.item{position:absolute;border-radius:6px;cursor:grab;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--g);box-shadow:0 6px 14px rgba(18,35,20,.25);user-select:none;transition:box-shadow .2s}
+.item.dragging{cursor:grabbing;box-shadow:0 14px 30px rgba(18,35,20,.4);z-index:5}
+.item.bad{outline:2px solid #c0392b}
+.item .rm{position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:var(--g);color:#fff;font-size:11px;display:grid;place-items:center;border:0}
+.pmsg{margin-top:14px;font-size:13.5px;color:#435244;min-height:20px;text-align:center}
+.pmsg b{color:#a1281b}
+
+/* EXPORT */
+#export{background:#0d1b0f;padding:120px 30px;position:relative;overflow:hidden}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:40px;align-items:center}
+.ex .secK{color:var(--gold2)}
+.exform{background:rgba(241,239,234,.05);border:1px solid var(--line);border-radius:20px;padding:24px}
+.exrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.exrow small{display:block;color:var(--mut);font-size:11.5px}
+.cur{display:flex;gap:6px;margin-bottom:12px}
+.cur button{border:1px solid var(--line);background:none;color:var(--c);border-radius:99px;padding:6px 12px;font-size:12px}
+.cur button.on{background:var(--c);color:var(--g)}
+.container{position:relative;height:200px;border:3px solid #6f8a72;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px) 0 0/22px 100%;overflow:hidden}
+.container .fill{position:absolute;left:0;top:0;bottom:0;display:flex;flex-wrap:wrap;align-content:flex-end;width:100%}
+.box{width:44px;height:40px;margin:2px;border-radius:3px;background:#b08a5c;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);animation:pop .4s}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.cinfo{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:#b9c4ba}
+.cinfo b{font-size:30px;font-weight:300;color:#fff;display:block}
+.exquote{margin-top:16px;font-size:14px;color:#e8ddc4}
+
+/* YEARS */
+#years{background:var(--c);color:var(--g);padding:120px 30px}
+.yrs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.yr{border-radius:22px;padding:28px;background:#fff;min-height:330px;position:relative;overflow:hidden;box-shadow:0 30px 60px -45px rgba(18,35,20,.5);transition:transform .4s}
+.yr:hover{transform:translateY(-6px)}
+.yr .y{font-family:'Cormorant Garamond',serif;font-size:72px;font-style:italic;color:var(--gold);line-height:.8}
+.yr h4{font-size:19px;font-weight:500;margin:18px 0 10px}
+.yr p{font-size:14px;color:#4d5b4e;line-height:1.7}
+.yr svg{position:absolute;right:-20px;bottom:-20px;width:150px;opacity:.14}
+
+#close{min-height:100vh;display:flex;align-items:center;background:var(--g);padding:120px 30px;position:relative;overflow:hidden}
+#close h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(40px,5vw,78px);line-height:1;max-width:980px}
+#close h2 em{color:var(--gold2)}
+#close p{color:#c9d2ca;font-size:16px;line-height:1.75;max-width:620px;margin-top:24px}
+#close .sig{margin-top:32px;font-size:14px;color:#b9c4ba;line-height:1.7}#close .sig b{color:#fff;font-weight:500}
+#close .orn{position:absolute;right:-6%;top:50%;transform:translateY(-50%);width:min(52vw,640px);opacity:.18}
+#close .orn path{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-dasharray:2400;stroke-dashoffset:2400}
+footer{padding:24px;text-align:center;font-size:12px;color:#7d8c7f;background:#081009}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,260%);visibility:hidden;background:var(--c);color:var(--g);border-radius:12px;padding:12px 16px;font-size:13.5px;z-index:95;box-shadow:0 20px 40px rgba(0,0,0,.35);transition:transform .4s;max-width:92vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+
+@media(max-width:900px){
+ nav{top:44px;padding:10px 16px}nav .links{display:none}
+ #salon{height:auto;min-height:0;padding-top:110px}
+ #stage{position:relative;height:52vh}
+ .hcopy{position:relative;left:auto;top:auto;padding:0 18px 10px}
+ .stylesw{position:relative;left:auto;bottom:auto;margin:0 18px 14px;width:max-content}
+ .panel{position:relative;right:auto;top:auto;bottom:auto;width:auto;margin:0 14px 20px}
+ .cwrap{grid-template-columns:1fr;align-content:center;gap:0}
+ .ctxt{height:200px}.ctxt p{display:none}
+ .cstage{height:440px}.browser{height:330px;right:0}.bounce{width:300px}.askcard{width:260px}.inbox{width:240px}
+ .ws-head{flex-direction:column;align-items:flex-start}
+ .station{width:80vw}
+ .pl,.ex,.yrs{grid-template-columns:1fr}
+ #planner,#export,#years{padding:90px 18px}
+}
+</style>
+</head>
+<body>
+<div id="loader"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOTEiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCAyOTEgNDAiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0zNi45ODQ3IDEuMDE5NTNIMjguMDU0TDcuMDY3OTMgMjEuNjAwOVYxLjAxOTUzSDBWMzguOTUzSDcuMDY3OTNWMjkuOTg3NUwxMy4yNDM2IDI0LjAyNTFMMjcuNjY2NyAzOC45NTNIMzcuMDQ1NkwxOC4zMzEzIDE5LjA5NDFMMzYuOTg0NyAxLjAxOTUzWiIgZmlsbD0iI0YxRUZFQSI+PC9wYXRoPjxwYXRoIGQ9Ik04MC40NzU2IDUuODg2MDFDNzguNTgyNSA0LjE4NDMyIDc2LjI3MTQgMi44NDgyMSA3My42MDc5IDEuOTEyNUM3MC45MzU3IDAuOTcyNDMzIDY3Ljk0NTggMC40OTgwNDcgNjQuNzIwOCAwLjQ5ODA0N0M2MS40OTU5IDAuNDk4MDQ3IDU4LjQ4NDIgMC45NzI0MzMgNTUuODIwNiAxLjkxMjVDNTMuMTY1OCAyLjg0ODIxIDUwLjg1OTIgNC4xODQzMiA0OC45NjYgNS44ODYwMUM0Ny4wNzcxIDcuNTgzMzYgNDUuNTg4NyA5LjY0MTk0IDQ0LjUzOTggMTIuMDA5NUM0My40OTUzIDE0LjM3MjcgNDIuOTY0NCAxNy4wMTg4IDQyLjk2NDQgMTkuODc4MkM0Mi45NjQ0IDIyLjczNzYgNDMuNDk1MyAyNS40MTg1IDQ0LjUzOTggMjcuODA3OUM0NS41ODQ0IDMwLjE5NzIgNDcuMDc3MSAzMi4yODE5IDQ4Ljk2NiAzNC4wMDUzQzUwLjg1OTIgMzUuNzI4OCA1My4xNjU4IDM3LjA5MSA1NS44MjA2IDM4LjA1MjhDNTguNDg0MiAzOS4wMTQ3IDYxLjQ3NDEgMzkuNTAyMSA2NC43MTY1IDM5LjUwMjFDNjcuOTU4OCAzOS41MDIxIDcwLjkzMTQgMzkuMDE0NyA3My41OTkyIDM4LjA1MjhDNzYuMjYyOCAzNy4wOTEgNzguNTczNyAzNS43MzMyIDgwLjQ2NjkgMzQuMDA5N0M4Mi4zNTU4IDMyLjI5MDYgODMuODQ0MiAzMC4yMDU5IDg0Ljg5MzEgMjcuODEyMkM4NS45NDE5IDI1LjQyMjkgODYuNDY4NiAyMi43NTA2IDg2LjQ2ODYgMTkuODgyNkM4Ni40Njg2IDE3LjAxNDUgODUuOTM3NiAxNC4zODE0IDg0Ljg5MzEgMTIuMDEzOUM4My44NDg2IDkuNjUwNjMgODIuMzYwMSA3LjU4NzcxIDgwLjQ3MTMgNS44OTAzN0w4MC40NzU2IDUuODg2MDFaTTc4LjI4NjUgMjUuNDM1OUM3Ny41NDIzIDI3LjA4MSA3Ni40OTc4IDI4LjUwNDIgNzUuMTkyMSAyOS42NjYyQzczLjg5MDggMzAuODI4MiA3Mi4zMjQgMzEuNzMzNSA3MC41Mzk2IDMyLjM1NTlDNjguNzY0IDMyLjk3ODIgNjYuODA1NSAzMy4yOTU5IDY0LjcyNTIgMzMuMjk1OUM2Mi42NDQ4IDMzLjI5NTkgNjAuNjg2NCAzMi45NzgyIDU4LjkxMDcgMzIuMzU1OUM1Ny4xMzA2IDMxLjcyOTIgNTUuNTU5NSAzMC44MjgyIDU0LjI0OTUgMjkuNjY2MkM1Mi45MzUyIDI4LjUwNDIgNTEuODkwNiAyNy4wODEgNTEuMTU1MSAyNS40MzE2QzUwLjQxNTMgMjMuNzg2NSA1MC4wNDEgMjEuOTE1IDUwLjA0MSAxOS44Njk1QzUwLjA0MSAxNy44MjQgNTAuNDE1MyAxNS45NjEzIDUxLjE1NTEgMTQuMzMzNkM1MS44OTUgMTIuNzA1OSA1Mi45MzUyIDExLjMwNDUgNTQuMjUzOSAxMC4xNzI5QzU1LjU2ODIgOS4wNDU2OCA1Ny4xMzUgOC4xNzUyNiA1OC45MTk0IDcuNTgzMzdDNjAuNjkwNyA2Ljk5NTgyIDYyLjY0NDggNi42OTU1MiA2NC43MjUyIDYuNjk1NTJDNjYuODA1NSA2LjY5NTUyIDY4Ljc1OTYgNi45OTU4MiA3MC41MzUzIDcuNTgzMzdDNzIuMzE5NyA4LjE3NTI2IDczLjg4MjEgOS4wNDU2OCA3NS4xODc4IDEwLjE3MjlDNzYuNDk3OCAxMS4zMDQ1IDc3LjUzNzkgMTIuNzAxNSA3OC4yODY1IDE0LjMyOTJDNzkuMDM1MSAxNS45NjEzIDc5LjQxMzcgMTcuODI0IDc5LjQxMzcgMTkuODY1MkM3OS40MTM3IDIxLjkwNjMgNzkuMDM1MSAyMy43ODIxIDc4LjI5MDggMjUuNDI3Mkw3OC4yODY1IDI1LjQzNTlaIiBmaWxsPSIjRjFFRkVBIj48L3BhdGg+PHBhdGggZD0iTTEzOC4wMiAzOC45NTNWMS4wMTk1M0gxMzAuOTUyVjEzLjkwNjNMMTA2LjM0MSAxLjAxOTUzSDk4Ljk3NzFWMzguOTUzSDEwNi4wNDVWOC4zNzkwNEwxMzAuOTUyIDIxLjM0NDFWMzguOTUzSDEzOC4wMloiIGZpbGw9IiNGMUVGRUEiPjwvcGF0aD48cGF0aCBkPSJNMTg4LjAyMiA1Ljg4NjAxQzE4Ni4xMjkgNC4xODQzMiAxODMuODE4IDIuODQ4MjEgMTgxLjE1NCAxLjkxMjVDMTc4LjQ4MiAwLjk3MjQzMyAxNzUuNDkyIDAuNDk4MDQ3IDE3Mi4yNjcgMC40OTgwNDdDMTY5LjA0MiAwLjQ5ODA0NyAxNjYuMDMxIDAuOTcyNDMzIDE2My4zNjcgMS45MTI1QzE2MC43MTIgMi44NDgyMSAxNTguNDA2IDQuMTg0MzIgMTU2LjUxMiA1Ljg4NjAxQzE1NC42MjQgNy41ODMzNiAxNTMuMTM1IDkuNjQxOTQgMTUyLjA5MSAxMi4wMDUyQzE1MS4wNDYgMTQuMzcyNyAxNTAuNTE1IDE3LjAxODggMTUwLjUxNSAxOS44NzM5QzE1MC41MTUgMjIuNzI4OSAxNTEuMDQ2IDI1LjQxNDIgMTUyLjA5MSAyNy44MDM1QzE1My4xMzUgMzAuMTkyOCAxNTQuNjI0IDMyLjI3NzUgMTU2LjUxNyAzNC4wMDFDMTU4LjQxIDM1LjcyNDQgMTYwLjcxNyAzNy4wODY3IDE2My4zNzEgMzguMDQ4NUMxNjYuMDM1IDM5LjAxMDMgMTY5LjAyNSAzOS40OTc4IDE3Mi4yNjcgMzkuNDk3OEMxNzUuNTEgMzkuNDk3OCAxNzguNDgyIDM5LjAxMDMgMTgxLjE1IDM4LjA0ODVDMTgzLjgxNCAzNy4wODY3IDE4Ni4xMjUgMzUuNzI4OCAxODguMDE4IDM0LjAwNTNDMTg5LjkwNyAzMi4yODYyIDE5MS4zOTUgMzAuMjAxNiAxOTIuNDQ0IDI3LjgwNzlDMTkzLjQ4OCAyNS40MTg1IDE5NC4wMTkgMjIuNzUwNiAxOTQuMDE5IDE5Ljg3ODJDMTk0LjAxOSAxNy4wMDU4IDE5My40ODggMTQuMzc3MSAxOTIuNDQ0IDEyLjAwOTVDMTkxLjM5OSA5LjY0NjMgMTg5LjkxMSA3LjU4MzM2IDE4OC4wMTggNS44ODYwMUgxODguMDIyWk0xODUuODI5IDI1LjQzNTlDMTg1LjA4NCAyNy4wODEgMTg0LjA0IDI4LjUwNDIgMTgyLjczNCAyOS42NjYyQzE4MS40MjkgMzAuODI4MiAxNzkuODY2IDMxLjczMzUgMTc4LjA4MiAzMi4zNTU5QzE3Ni4zMDYgMzIuOTc4MiAxNzQuMzQ4IDMzLjI5NTkgMTcyLjI2NyAzMy4yOTU5QzE3MC4xODcgMzMuMjk1OSAxNjguMjI4IDMyLjk3ODIgMTY2LjQ1MyAzMi4zNTU5QzE2NC42NzMgMzEuNzMzNSAxNjMuMTAyIDMwLjgyODIgMTYxLjc5MiAyOS42NjYyQzE2MC40NzcgMjguNTA0MiAxNTkuNDMzIDI3LjA4MSAxNTguNjk3IDI1LjQzMTZDMTU3Ljk1NyAyMy43ODY1IDE1Ny41ODMgMjEuOTE1IDE1Ny41ODMgMTkuODY5NUMxNTcuNTgzIDE3LjgyNCAxNTcuOTU3IDE1Ljk2MTMgMTU4LjY5NyAxNC4zMzM2QzE1OS40MzcgMTIuNzA1OSAxNjAuNDc3IDExLjMwNDUgMTYxLjc5NiAxMC4xNzI5QzE2My4xMSA5LjA0NTY4IDE2NC42ODEgOC4xNzUyNiAxNjYuNDYxIDcuNTgzMzdDMTY4LjIzMyA2Ljk5NTgyIDE3MC4xODcgNi42OTU1MiAxNzIuMjY3IDYuNjk1NTJDMTc0LjM0OCA2LjY5NTUyIDE3Ni4zMDIgNi45OTU4MiAxNzguMDczIDcuNTgzMzdDMTc5Ljg1NyA4LjE3NTI2IDE4MS40MiA5LjA0NTY4IDE4Mi43MjUgMTAuMTcyOUMxODQuMDM1IDExLjMwNDUgMTg1LjA3NiAxMi43MDE1IDE4NS44MjQgMTQuMzI5MkMxODYuNTczIDE1Ljk2MTMgMTg2Ljk1MSAxNy44MjQgMTg2Ljk1MSAxOS44NjUyQzE4Ni45NTEgMjEuOTA2MyAxODYuNTczIDIzLjc4MjEgMTg1LjgyNCAyNS40MjcyTDE4NS44MjkgMjUuNDM1OVoiIGZpbGw9IiNGMUVGRUEiPjwvcGF0aD48cGF0aCBkPSJNMjEwLjAwOSAzNC44OTI0QzIxMS41OTggMzYuMzM3MyAyMTMuNTY5IDM3LjQ2ODkgMjE1Ljg4IDM4LjI1NjZDMjE4LjE5NSAzOS4wNDg3IDIyMC44ODUgMzkuNDQ5MSAyMjMuODY2IDM5LjQ0OTFDMjI2Ljg0OCAzOS40NDkxIDIyOS41MzMgMzkuMDQ4NyAyMzEuODUzIDM4LjI1NjZDMjM0LjE1OSAzNy40Njg5IDIzNi4xMzUgMzYuMzM3MyAyMzcuNzI0IDM0Ljg5MjRDMjM5LjMwOCAzMy40NTE4IDI0MC41MzEgMzEuNzAyMyAyNDEuMzY2IDI5LjY4MjlDMjQyLjIwMiAyNy42NTkxIDI0Mi42MjQgMjUuMzc0MiAyNDIuNjI0IDIyLjg5NzhWMS4wMTk1M0gyMzUuNTU2VjIxLjk1MzRDMjM1LjU1NiAyMy43NDIyIDIzNS4zMDggMjUuMzU2OCAyMzQuODE2IDI2Ljc1MzlDMjM0LjMyIDI4LjE2NCAyMzMuNTY3IDI5LjM3ODIgMjMyLjU3OSAzMC4zNTc1QzIzMS41OTEgMzEuMzM2NyAyMzAuMzUxIDMyLjA4OTYgMjI4Ljg4OSAzMi41OTQ1QzIyNy40NDQgMzMuMDk1IDIyNS43NTUgMzMuMzQ3NCAyMjMuODcxIDMzLjM0NzRDMjIxLjk4NiAzMy4zNDc0IDIyMC4yNzYgMzMuMDk1IDIxOC44NCAzMi41OTQ1QzIxNy4zODYgMzIuMDg5NiAyMTYuMTUgMzEuMzM2NyAyMTUuMTYyIDMwLjM2MThDMjE0LjE3NCAyOS4zODI2IDIxMy40MjEgMjguMTcyNyAyMTIuOTI1IDI2Ljc1ODJDMjEyLjQzMyAyNS4zNjEyIDIxMi4xODUgMjMuNzQ2NSAyMTIuMTg1IDIxLjk1NzhWMS4wMjM4OUgyMDUuMTE3VjIyLjkwMjJDMjA1LjExNyAyNS4zODI5IDIwNS41MzkgMjcuNjY3OCAyMDYuMzc1IDI5LjY4NzJDMjA3LjIwNiAzMS43MDY2IDIwOC40MzQgMzMuNDU2MiAyMTAuMDE4IDM0Ljg5NjhMMjEwLjAwOSAzNC44OTI0WiIgZmlsbD0iI0YxRUZFQSI+PC9wYXRoPjxwYXRoIGQ9Ik0yOTAuMTUgMzMuMDQ3MUgyNjUuMzk5TDI2OS43NzcgMjcuNjAyNUwyOTAuOTQyIDEuMDE5NTNIMjU0LjI3NVY2LjkyNTQySDI3Ny45NjhMMjczLjcyOSAxMi4wOTE0TDI1Mi43NzggMzguOTUzSDI5MC4xNVYzMy4wNDcxWiIgZmlsbD0iI0YxRUZFQSI+PC9wYXRoPjwvc3ZnPg==" alt="Konouz"><div class="ln"><i></i></div><small>DAMIETTA · SINCE 1996</small></div>
+<div class="concept">Concept prepared for <b>Konouz Furniture</b> by <b>The Beyond Horizon</b>. Not affiliated. Sample prices and sample clients, everything on this page is clickable.</div>
+<nav id="nav"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOTEiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCAyOTEgNDAiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0zNi45ODQ3IDEuMDE5NTNIMjguMDU0TDcuMDY3OTMgMjEuNjAwOVYxLjAxOTUzSDBWMzguOTUzSDcuMDY3OTNWMjkuOTg3NUwxMy4yNDM2IDI0LjAyNTFMMjcuNjY2NyAzOC45NTNIMzcuMDQ1NkwxOC4zMzEzIDE5LjA5NDFMMzYuOTg0NyAxLjAxOTUzWiIgZmlsbD0iI0YxRUZFQSI+PC9wYXRoPjxwYXRoIGQ9Ik04MC40NzU2IDUuODg2MDFDNzguNTgyNSA0LjE4NDMyIDc2LjI3MTQgMi44NDgyMSA3My42MDc5IDEuOTEyNUM3MC45MzU3IDAuOTcyNDMzIDY3Ljk0NTggMC40OTgwNDcgNjQuNzIwOCAwLjQ5ODA0N0M2MS40OTU5IDAuNDk4MDQ3IDU4LjQ4NDIgMC45NzI0MzMgNTUuODIwNiAxLjkxMjVDNTMuMTY1OCAyLjg0ODIxIDUwLjg1OTIgNC4xODQzMiA0OC45NjYgNS44ODYwMUM0Ny4wNzcxIDcuNTgzMzYgNDUuNTg4NyA5LjY0MTk0IDQ0LjUzOTggMTIuMDA5NUM0My40OTUzIDE0LjM3MjcgNDIuOTY0NCAxNy4wMTg4IDQyLjk2NDQgMTkuODc4MkM0Mi45NjQ0IDIyLjczNzYgNDMuNDk1MyAyNS40MTg1IDQ0LjUzOTggMjcuODA3OUM0NS41ODQ0IDMwLjE5NzIgNDcuMDc3MSAzMi4yODE5IDQ4Ljk2NiAzNC4wMDUzQzUwLjg1OTIgMzUuNzI4OCA1My4xNjU4IDM3LjA5MSA1NS44MjA2IDM4LjA1MjhDNTguNDg0MiAzOS4wMTQ3IDYxLjQ3NDEgMzkuNTAyMSA2NC43MTY1IDM5LjUwMjFDNjcuOTU4OCAzOS41MDIxIDcwLjkzMTQgMzkuMDE0NyA3My41OTkyIDM4LjA1MjhDNzYuMjYyOCAzNy4wOTEgNzguNTczNyAzNS43MzMyIDgwLjQ2NjkgMzQuMDA5N0M4Mi4zNTU4IDMyLjI5MDYgODMuODQ0MiAzMC4yMDU5IDg0Ljg5MzEgMjcuODEyMkM4NS45NDE5IDI1LjQyMjkgODYuNDY4NiAyMi43NTA2IDg2LjQ2ODYgMTkuODgyNkM4Ni40Njg2IDE3LjAxNDUgODUuOTM3NiAxNC4zODE0IDg0Ljg5MzEgMTIuMDEzOUM4My44NDg2IDkuNjUwNjMgODIuMzYwMSA3LjU4NzcxIDgwLjQ3MTMgNS44OTAzN0w4MC40NzU2IDUuODg2MDFaTTc4LjI4NjUgMjUuNDM1OUM3Ny41NDIzIDI3LjA4MSA3Ni40OTc4IDI4LjUwNDIgNzUuMTkyMSAyOS42NjYyQzczLjg5MDggMzAuODI4MiA3Mi4zMjQgMzEuNzMzNSA3MC41Mzk2IDMyLjM1NTlDNjguNzY0IDMyLjk3ODIgNjYuODA1NSAzMy4yOTU5IDY0LjcyNTIgMzMuMjk1OUM2Mi42NDQ4IDMzLjI5NTkgNjAuNjg2NCAzMi45NzgyIDU4LjkxMDcgMzIuMzU1OUM1Ny4xMzA2IDMxLjcyOTIgNTUuNTU5NSAzMC44MjgyIDU0LjI0OTUgMjkuNjY2MkM1Mi45MzUyIDI4LjUwNDIgNTEuODkwNiAyNy4wODEgNTEuMTU1MSAyNS40MzE2QzUwLjQxNTMgMjMuNzg2NSA1MC4wNDEgMjEuOTE1IDUwLjA0MSAxOS44Njk1QzUwLjA0MSAxNy44MjQgNTAuNDE1MyAxNS45NjEzIDUxLjE1NTEgMTQuMzMzNkM1MS44OTUgMTIuNzA1OSA1Mi45MzUyIDExLjMwNDUgNTQuMjUzOSAxMC4xNzI5QzU1LjU2ODIgOS4wNDU2OCA1Ny4xMzUgOC4xNzUyNiA1OC45MTk0IDcuNTgzMzdDNjAuNjkwNyA2Ljk5NTgyIDYyLjY0NDggNi42OTU1MiA2NC43MjUyIDYuNjk1NTJDNjYuODA1NSA2LjY5NTUyIDY4Ljc1OTYgNi45OTU4MiA3MC41MzUzIDcuNTgzMzdDNzIuMzE5NyA4LjE3NTI2IDczLjg4MjEgOS4wNDU2OCA3NS4xODc4IDEwLjE3MjlDNzYuNDk3OCAxMS4zMDQ1IDc3LjUzNzkgMTIuNzAxNSA3OC4yODY1IDE0LjMyOTJDNzkuMDM1MSAxNS45NjEzIDc5LjQxMzcgMTcuODI0IDc5LjQxMzcgMTkuODY1MkM3OS40MTM3IDIxLjkwNjMgNzkuMDM1MSAyMy43ODIxIDc4LjI5MDggMjUuNDI3Mkw3OC4yODY1IDI1LjQzNTlaIiBmaWxsPSIjRjFFRkVBIj48L3BhdGg+PHBhdGggZD0iTTEzOC4wMiAzOC45NTNWMS4wMTk1M0gxMzAuOTUyVjEzLjkwNjNMMTA2LjM0MSAxLjAxOTUzSDk4Ljk3NzFWMzguOTUzSDEwNi4wNDVWOC4zNzkwNEwxMzAuOTUyIDIxLjM0NDFWMzguOTUzSDEzOC4wMloiIGZpbGw9IiNGMUVGRUEiPjwvcGF0aD48cGF0aCBkPSJNMTg4LjAyMiA1Ljg4NjAxQzE4Ni4xMjkgNC4xODQzMiAxODMuODE4IDIuODQ4MjEgMTgxLjE1NCAxLjkxMjVDMTc4LjQ4MiAwLjk3MjQzMyAxNzUuNDkyIDAuNDk4MDQ3IDE3Mi4yNjcgMC40OTgwNDdDMTY5LjA0MiAwLjQ5ODA0NyAxNjYuMDMxIDAuOTcyNDMzIDE2My4zNjcgMS45MTI1QzE2MC43MTIgMi44NDgyMSAxNTguNDA2IDQuMTg0MzIgMTU2LjUxMiA1Ljg4NjAxQzE1NC42MjQgNy41ODMzNiAxNTMuMTM1IDkuNjQxOTQgMTUyLjA5MSAxMi4wMDUyQzE1MS4wNDYgMTQuMzcyNyAxNTAuNTE1IDE3LjAxODggMTUwLjUxNSAxOS44NzM5QzE1MC41MTUgMjIuNzI4OSAxNTEuMDQ2IDI1LjQxNDIgMTUyLjA5MSAyNy44MDM1QzE1My4xMzUgMzAuMTkyOCAxNTQuNjI0IDMyLjI3NzUgMTU2LjUxNyAzNC4wMDFDMTU4LjQxIDM1LjcyNDQgMTYwLjcxNyAzNy4wODY3IDE2My4zNzEgMzguMDQ4NUMxNjYuMDM1IDM5LjAxMDMgMTY5LjAyNSAzOS40OTc4IDE3Mi4yNjcgMzkuNDk3OEMxNzUuNTEgMzkuNDk3OCAxNzguNDgyIDM5LjAxMDMgMTgxLjE1IDM4LjA0ODVDMTgzLjgxNCAzNy4wODY3IDE4Ni4xMjUgMzUuNzI4OCAxODguMDE4IDM0LjAwNTNDMTg5LjkwNyAzMi4yODYyIDE5MS4zOTUgMzAuMjAxNiAxOTIuNDQ0IDI3LjgwNzlDMTkzLjQ4OCAyNS40MTg1IDE5NC4wMTkgMjIuNzUwNiAxOTQuMDE5IDE5Ljg3ODJDMTk0LjAxOSAxNy4wMDU4IDE5My40ODggMTQuMzc3MSAxOTIuNDQ0IDEyLjAwOTVDMTkxLjM5OSA5LjY0NjMgMTg5LjkxMSA3LjU4MzM2IDE4OC4wMTggNS44ODYwMUgxODguMDIyWk0xODUuODI5IDI1LjQzNTlDMTg1LjA4NCAyNy4wODEgMTg0LjA0IDI4LjUwNDIgMTgyLjczNCAyOS42NjYyQzE4MS40MjkgMzAuODI4MiAxNzkuODY2IDMxLjczMzUgMTc4LjA4MiAzMi4zNTU5QzE3Ni4zMDYgMzIuOTc4MiAxNzQuMzQ4IDMzLjI5NTkgMTcyLjI2NyAzMy4yOTU5QzE3MC4xODcgMzMuMjk1OSAxNjguMjI4IDMyLjk3ODIgMTY2LjQ1MyAzMi4zNTU5QzE2NC42NzMgMzEuNzMzNSAxNjMuMTAyIDMwLjgyODIgMTYxLjc5MiAyOS42NjYyQzE2MC40NzcgMjguNTA0MiAxNTkuNDMzIDI3LjA4MSAxNTguNjk3IDI1LjQzMTZDMTU3Ljk1NyAyMy43ODY1IDE1Ny41ODMgMjEuOTE1IDE1Ny41ODMgMTkuODY5NUMxNTcuNTgzIDE3LjgyNCAxNTcuOTU3IDE1Ljk2MTMgMTU4LjY5NyAxNC4zMzM2QzE1OS40MzcgMTIuNzA1OSAxNjAuNDc3IDExLjMwNDUgMTYxLjc5NiAxMC4xNzI5QzE2My4xMSA5LjA0NTY4IDE2NC42ODEgOC4xNzUyNiAxNjYuNDYxIDcuNTgzMzdDMTY4LjIzMyA2Ljk5NTgyIDE3MC4xODcgNi42OTU1MiAxNzIuMjY3IDYuNjk1NTJDMTc0LjM0OCA2LjY5NTUyIDE3Ni4zMDIgNi45OTU4MiAxNzguMDczIDcuNTgzMzdDMTc5Ljg1NyA4LjE3NTI2IDE4MS40MiA5LjA0NTY4IDE4Mi43MjUgMTAuMTcyOUMxODQuMDM1IDExLjMwNDUgMTg1LjA3NiAxMi43MDE1IDE4NS44MjQgMTQuMzI5MkMxODYuNTczIDE1Ljk2MTMgMTg2Ljk1MSAxNy44MjQgMTg2Ljk1MSAxOS44NjUyQzE4Ni45NTEgMjEuOTA2MyAxODYuNTczIDIzLjc4MjEgMTg1LjgyNCAyNS40MjcyTDE4NS44MjkgMjUuNDM1OVoiIGZpbGw9IiNGMUVGRUEiPjwvcGF0aD48cGF0aCBkPSJNMjEwLjAwOSAzNC44OTI0QzIxMS41OTggMzYuMzM3MyAyMTMuNTY5IDM3LjQ2ODkgMjE1Ljg4IDM4LjI1NjZDMjE4LjE5NSAzOS4wNDg3IDIyMC44ODUgMzkuNDQ5MSAyMjMuODY2IDM5LjQ0OTFDMjI2Ljg0OCAzOS40NDkxIDIyOS41MzMgMzkuMDQ4NyAyMzEuODUzIDM4LjI1NjZDMjM0LjE1OSAzNy40Njg5IDIzNi4xMzUgMzYuMzM3MyAyMzcuNzI0IDM0Ljg5MjRDMjM5LjMwOCAzMy40NTE4IDI0MC41MzEgMzEuNzAyMyAyNDEuMzY2IDI5LjY4MjlDMjQyLjIwMiAyNy42NTkxIDI0Mi42MjQgMjUuMzc0MiAyNDIuNjI0IDIyLjg5NzhWMS4wMTk1M0gyMzUuNTU2VjIxLjk1MzRDMjM1LjU1NiAyMy43NDIyIDIzNS4zMDggMjUuMzU2OCAyMzQuODE2IDI2Ljc1MzlDMjM0LjMyIDI4LjE2NCAyMzMuNTY3IDI5LjM3ODIgMjMyLjU3OSAzMC4zNTc1QzIzMS41OTEgMzEuMzM2NyAyMzAuMzUxIDMyLjA4OTYgMjI4Ljg4OSAzMi41OTQ1QzIyNy40NDQgMzMuMDk1IDIyNS43NTUgMzMuMzQ3NCAyMjMuODcxIDMzLjM0NzRDMjIxLjk4NiAzMy4zNDc0IDIyMC4yNzYgMzMuMDk1IDIxOC44NCAzMi41OTQ1QzIxNy4zODYgMzIuMDg5NiAyMTYuMTUgMzEuMzM2NyAyMTUuMTYyIDMwLjM2MThDMjE0LjE3NCAyOS4zODI2IDIxMy40MjEgMjguMTcyNyAyMTIuOTI1IDI2Ljc1ODJDMjEyLjQzMyAyNS4zNjEyIDIxMi4xODUgMjMuNzQ2NSAyMTIuMTg1IDIxLjk1NzhWMS4wMjM4OUgyMDUuMTE3VjIyLjkwMjJDMjA1LjExNyAyNS4zODI5IDIwNS41MzkgMjcuNjY3OCAyMDYuMzc1IDI5LjY4NzJDMjA3LjIwNiAzMS43MDY2IDIwOC40MzQgMzMuNDU2MiAyMTAuMDE4IDM0Ljg5NjhMMjEwLjAwOSAzNC44OTI0WiIgZmlsbD0iI0YxRUZFQSI+PC9wYXRoPjxwYXRoIGQ9Ik0yOTAuMTUgMzMuMDQ3MUgyNjUuMzk5TDI2OS43NzcgMjcuNjAyNUwyOTAuOTQyIDEuMDE5NTNIMjU0LjI3NVY2LjkyNTQySDI3Ny45NjhMMjczLjcyOSAxMi4wOTE0TDI1Mi43NzggMzguOTUzSDI5MC4xNVYzMy4wNDcxWiIgZmlsbD0iI0YxRUZFQSI+PC9wYXRoPjwvc3ZnPg==" alt="Konouz"><div class="links"><a href="#salon">Your salon</a><a href="#contact">Asking</a><a href="#workshop">Workshop</a><a href="#planner">Room planner</a><a href="#export">Export</a></div><div class="lang"><button class="on" data-l="en">EN</button><button data-l="ar" class="ar">عربي</button></div></nav>
+
+<section id="salon">
+  <div id="stage"></div>
+  <div class="hcopy">
+    <div class="k" data-en="KONOUZ ATELIER, ONLINE" data-ar="أتيليه كنوز أونلاين">KONOUZ ATELIER, ONLINE</div>
+    <h1 data-en="Build your salon <em>before</em> you visit the showroom." data-ar="صمّم صالونك <em>قبل</em> زيارة المعرض.">Build your salon <em>before</em> you visit the showroom.</h1>
+    <p data-en="Switch between Modern and Classic, pick the fabric, add the pieces. The salon changes in front of you and so does the price. Then book a home measure, the way your process page promises." data-ar="اختار بين المودرن والكلاسيك، اختار القماش، وزوّد القطع. الصالون والسعر بيتغيروا قدامك. وبعدها احجز زيارة قياس في البيت.">Switch between Modern and Classic, pick the fabric, add the pieces. The salon changes in front of you and so does the price. Then book a home measure, the way your process page promises.</p>
+  </div>
+  <div class="stylesw" id="stylesw"><button class="on" data-s="modern">Modern</button><button data-s="classic">Classic</button></div>
+  <aside class="panel">
+    <div class="sc" data-lenis-prevent>
+      <h3>FABRIC</h3>
+      <div class="fab" id="fab"></div>
+      <div class="fabname" id="fabname"></div>
+      <h3>PIECES</h3>
+      <div id="pcs"></div>
+      <h3>WOOD</h3>
+      <div class="fab" id="wood"></div>
+      <div class="fabname" id="woodname"></div>
+    </div>
+    <div class="tot">
+      <div class="l">Ballpark for this salon, made in Damietta</div>
+      <div class="n" id="price">EGP 0</div>
+      <div class="s" id="psub"></div>
+      <button class="btn" id="book">Book a home measure</button>
+    </div>
+  </aside>
+</section>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer">
+  <header><div><h2>Book a home measure</h2><p>Our expert comes to measure, as step 02 of your process says</p></div><button class="x" id="dx">×</button></header>
+  <div class="bd" id="dbd">
+    <div class="lbl">Nearest showroom</div>
+    <div class="shows" id="shows">
+      <button class="show on"><b>Damietta</b><small>Al Shaarawy Square, Elsinaniah · Mon to Sat 10:00 to 19:00</small></button>
+      <button class="show"><b>Madinaty</b><small>East Hub, Gate 8 · open Sunday 12:00 to 17:00</small></button>
+      <button class="show"><b>New Cairo</b><small>Naguib Mahfouz Axis · open Sunday 12:00 to 17:00</small></button>
+    </div>
+    <div class="lbl">Your salon</div>
+    <div class="field" id="dspec" style="font-size:13px;line-height:1.6"></div>
+    <div class="lbl">Name</div><input class="field" id="dname" placeholder="Nour El Sayed">
+    <div class="lbl">Mobile</div><input class="field" placeholder="010 0000 0000">
+    <div class="lbl">Preferred day</div><input class="field" placeholder="Saturday morning">
+    <button class="btn dbtn" id="dok">Confirm my measure visit</button>
+  </div>
+  <div class="done" id="ddone"><div class="ref" id="dref">KZ-0000</div><p id="dtxt"></p><button class="btn dbtn" id="dclose" style="max-width:240px;margin:16px auto 0">Close</button></div>
+</aside>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section id="contact">
+  <div class="flipbg" id="cflip"></div>
+  <div class="cwrap">
+    <div class="ctxt">
+      <div class="st" id="cs1"><div class="k">WHAT HAPPENS WHEN A BUYER ASKS TODAY</div><h2>Nour loves the Aurora set. She presses Contact us.</h2><p>On konouzfurniture.com the Contact us page opens with "Become an Interior design specialist at Konouz, Apply now". The email shown there is info@konouzartfurniture.com, a domain that doesn't exist. So her question goes nowhere. Keep scrolling.</p></div>
+      <div class="st st2" id="cs2"><div class="k">THE SAME QUESTION, ON THE NEW SITE</div><h2>She asks from the piece itself. The right showroom answers before she's left the page.</h2><p>Every collection gets an Ask about this piece button. The question arrives with the piece, the fabric and the city, and goes to Damietta, Madinaty or New Cairo, whichever is closest to her.</p></div>
+    </div>
+    <div class="cstage">
+      <div class="browser" id="brw">
+        <div class="bar"><i></i><i></i><i></i><span>konouzfurniture.com/contact-us</span></div>
+        <div class="bpage">
+          <div style="font-size:12px;color:#7b857c;margin-bottom:8px">Contact us</div>
+          <h4 id="jobh">Become an Interior design specialist at Konouz</h4>
+          <span class="apply">Apply now</span>
+          <div class="flds">
+            <div class="f"><span id="cf1">Nour El Sayed</span></div>
+            <div class="f"><span id="cf2">nour.elsayed@gmail.com</span></div>
+            <div class="f" style="height:62px"><span id="cf3">Hello, is the Aurora salon available in sage, and what is the price?</span></div>
+          </div>
+        </div>
+        <div class="hl" id="hl" style="left:28px;top:70px;width:440px;height:78px"></div>
+      </div>
+      <div class="bounce" id="bnc"><div class="t"><i>!</i>Address not found</div>Your message wasn't delivered to <code>info@konouzartfurniture.com</code> because the domain konouzartfurniture.com couldn't be found.</div>
+      <div class="askcard" id="ask">
+        <div class="im"><svg viewBox="0 0 320 150"><rect x="60" y="62" width="200" height="50" rx="22" fill="#a9b59a"/><rect x="60" y="40" width="64" height="40" rx="18" fill="#b8c3aa"/><rect x="128" y="40" width="64" height="40" rx="18" fill="#b8c3aa"/><rect x="196" y="40" width="64" height="40" rx="18" fill="#b8c3aa"/><circle cx="90" cy="122" r="8" fill="#6b4a2c"/><circle cx="230" cy="122" r="8" fill="#6b4a2c"/></svg></div>
+        <div class="b"><small>Modern collection</small><h5>Aurora salon</h5><div class="q">Is it available in sage, and what's the price for 3 seats and 2 chairs? I'm in Nasr City.</div><div class="s">Ask about this piece</div></div>
+      </div>
+      <div class="inbox" id="inbx">
+        <div class="h">NEW CAIRO SHOWROOM</div>
+        <div class="lead" id="l1"><span class="tag">AURORA · SAGE</span><br><b>Nour El Sayed</b>, Nasr City<small>3 seats + 2 chairs. Routed to New Cairo, 9 km away</small></div>
+        <div class="lead" id="l2"><b>Reply sent on WhatsApp</b><small>Sage is in stock. Price for your set from EGP 148,000. Visit Friday?</small></div>
+        <div class="lead" id="l3"><b>Nour booked Friday 13:00</b><small>Sage swatch and Aurora sample on the floor for her</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workshop">
+  <div class="ws-pin">
+    <div class="ws-head"><h2>Thirty years of Damietta craft. Let the client watch their piece being made.</h2><p>Every custom order gets a link. Your workshop marks each station from a phone, with a photo, and the client follows along. Scroll through a classic armchair's journey.</p></div>
+    <div class="ws-track" id="wst"></div>
+  </div>
+</section>
+
+<section id="planner">
+  <div class="wrap">
+    <div class="secK">ROOM PLANNER</div>
+    <h2 class="big">Will it fit? Clients find out at home, not after delivery.</h2>
+    <p class="leadp">Set the room size, drop in the pieces, drag them around. Anything that hits a wall or blocks the door turns red. The plan goes to your designer with the measure booking.</p>
+    <div class="pl">
+      <div class="pside">
+        <label>Room width <span class="pv" id="rwv">5.0 m</span></label><input type="range" id="rw" min="3" max="8" step=".1" value="5">
+        <label>Room depth <span class="pv" id="rdv">4.0 m</span></label><input type="range" id="rd" min="3" max="7" step=".1" value="4">
+        <div class="pieces" id="padd"></div>
+      </div>
+      <div><div class="room" id="room"><div class="door"></div></div><div class="pmsg" id="pmsg">Drag the pieces. Tap × to remove one.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="export">
+  <div class="wrap">
+    <div class="ex">
+      <div>
+        <div class="secK">EXPORTS TO SEVEN COUNTRIES AND GROWING</div>
+        <h2 class="big" style="color:var(--c)">A buyer in Riyadh or Dubai fills a container from the site.</h2>
+        <p class="leadp" style="color:#b9c4ba">Your about page says Konouz exports to more than seven countries. Overseas buyers and hotel projects pick sets, see how much of a container they fill, and get a quote in their currency. Your export desk gets the full order, not a WhatsApp voice note.</p>
+        <div class="exquote" id="exq"></div>
+      </div>
+      <div class="exform">
+        <div class="cur" id="cur"><button class="on" data-c="USD">USD</button><button data-c="SAR">SAR</button><button data-c="AED">AED</button><button data-c="EUR">EUR</button></div>
+        <div id="exrows"></div>
+        <div style="margin-top:18px" class="container"><div class="fill" id="cfill"></div></div>
+        <div class="cinfo"><div><b id="cbm">0</b>CBM</div><div><b id="ctype">20 ft</b>container</div><div><b id="cpct">0%</b>full</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="years">
+  <div class="wrap">
+    <div class="secK">THE YEARS AHEAD</div>
+    <h2 class="big">From a family workshop in Damietta to a brand buyers find from anywhere.</h2>
+    <div class="yrs">
+      <div class="yr"><div class="y">2027</div><h4>The atelier goes online</h4><p>The salon builder with your real collections and prices, Ask about this piece routed to the nearest showroom, home measure booking and the workshop tracker for every custom order.</p><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#122314" stroke-width="3"/></svg></div>
+      <div class="yr"><div class="y">2028</div><h4>See it in your own room</h4><p>Clients point their phone at the living room and place the Aurora or the Arlena L shape in true size. Fewer returns, faster yes.</p><svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" fill="none" stroke="#122314" stroke-width="3"/></svg></div>
+      <div class="yr"><div class="y">2029</div><h4>The export desk runs itself</h4><p>Dealers abroad log in, reorder by container, track production in Damietta and shipping to their port. One system from workshop floor to their showroom.</p><svg viewBox="0 0 100 100"><path d="M10 80 L50 10 L90 80Z" fill="none" stroke="#122314" stroke-width="3"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <svg class="orn" viewBox="0 0 400 400" aria-hidden="true"><path d="M200 20 C260 80 340 90 380 200 C340 310 260 320 200 380 C140 320 60 310 20 200 C60 90 140 80 200 20Z M200 70 C240 120 300 130 330 200 C300 270 240 280 200 330 C160 280 100 270 70 200 C100 130 160 120 200 70Z M200 130 C220 160 250 170 270 200 C250 230 220 240 200 270 C180 240 150 230 130 200 C150 170 180 160 200 130Z"/></svg>
+  <div class="wrap">
+    <h2>Your craftsmen make furniture for <em>generations</em>. We'd like to be the team behind your screen for years.</h2>
+    <p>We're The Beyond Horizon, a software studio. Our CTO is an IIT Roorkee graduate who writes the code himself, with a team that ships production systems for factories and retailers. We'd build the online atelier, then keep growing it with you, from the showrooms to the export desk.</p>
+    <div class="sig"><b>Mohit Meena</b><br>Co-founder, The Beyond Horizon<br>thebeyondhorizon.com</div>
+  </div>
+</section>
+<footer>Concept by The Beyond Horizon for Konouz Furniture. Not affiliated with Konouz. Prices, names and orders are samples.</footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+gsap.registerPlugin(ScrollTrigger);
+history.scrollRestoration='manual';scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));
+const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+setTimeout(()=>document.getElementById('loader').classList.add('gone'),1900);
+function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3400)}
+const egp=n=>'EGP '+(Math.round(n/1000)*1000).toLocaleString('en-US');
+let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,nv=document.getElementById('nav');nv.classList.toggle('hide',y>ly&&y>200);nv.classList.toggle('solid',y>innerHeight*.7);ly=y},{passive:true});
+document.querySelectorAll('nav .links a').forEach(a=>a.onclick=e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'))});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b));const l=b.dataset.l;document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=e.dataset[l];e.classList.toggle('ar',l==='ar');e.style.direction=l==='ar'?'rtl':'ltr'});});
+document.getElementById('mq').innerHTML=[...Array(2)].flatMap(()=>['Aurora','Arlena L shape','Arcadia','Modern Classic','Bedroom','Dining Room','Salon','Youth Bedrooms','Hand carved','Made in Damietta']).map(x=>`<span>${x}</span>`).join('');
+
+/* ===== SALON STATE ===== */
+const FAB=[['Ivory boucle',0xe9e3d6],['Sage',0xa9b59a],['Champagne',0xd8c39a],['Dusty rose',0xcfa9a1],['Forest velvet',0x2f4a35],['Charcoal',0x4a4a4c]];
+const WOOD=[['Walnut',0x6b4a2c],['Gold leaf',0xc8a45c],['Ebony',0x2a211c],['Natural oak',0xb08a5c]];
+const PCS=[{k:'sofa',n:'Three seat sofa',p:62000,c:1,max:2},{k:'chair',n:'Armchair',p:24000,c:2,max:4},{k:'table',n:'Coffee table',p:16000,c:1,max:1},{k:'side',n:'Side table',p:7500,c:0,max:2}];
+const S={style:'modern',fab:1,wood:0};
+const fabEl=document.getElementById('fab'),woodEl=document.getElementById('wood');
+FAB.forEach((f,i)=>{const b=document.createElement('button');b.style.background='#'+f[1].toString(16).padStart(6,'0');b.title=f[0];b.onclick=()=>{S.fab=i;sync();rebuild()};fabEl.appendChild(b)});
+WOOD.forEach((f,i)=>{const b=document.createElement('button');b.style.background='#'+f[1].toString(16).padStart(6,'0');b.title=f[0];b.onclick=()=>{S.wood=i;sync();rebuild()};woodEl.appendChild(b)});
+const pcsEl=document.getElementById('pcs');
+function drawPcs(){pcsEl.innerHTML=PCS.map((p,i)=>`<div class="pc"><div>${p.n}<small>from ${egp(p.p*(S.style==='classic'?1.65:1))}</small></div><div class="cnt"><button data-i="${i}" data-d="-1">−</button><b>${p.c}</b><button data-i="${i}" data-d="1">+</button></div></div>`).join('');pcsEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=PCS[b.dataset.i];p.c=Math.max(0,Math.min(p.max,p.c+ +b.dataset.d));drawPcs();sync();rebuild()})}
+function total(){return PCS.reduce((a,p)=>a+p.c*p.p,0)*(S.style==='classic'?1.65:1)*(S.wood===1?1.12:1)}
+function sync(){[...fabEl.children].forEach((b,i)=>b.classList.toggle('on',i===S.fab));[...woodEl.children].forEach((b,i)=>b.classList.toggle('on',i===S.wood));document.getElementById('fabname').textContent=FAB[S.fab][0];document.getElementById('woodname').textContent=WOOD[S.wood][0]+(S.style==='modern'&&S.wood===1?' (best on Classic)':'');const t=total();document.getElementById('price').textContent=egp(t*.92)+' to '+egp(t*1.08).replace('EGP ','');document.getElementById('psub').textContent=`${S.style==='modern'?'Modern':'Classic'}, ${FAB[S.fab][0].toLowerCase()}, ${PCS.filter(p=>p.c).map(p=>p.c+' '+p.n.toLowerCase()).join(', ')||'no pieces yet'}`}
+document.querySelectorAll('#stylesw button').forEach(b=>b.onclick=()=>{S.style=b.dataset.s;if(S.style==='classic'&&S.wood===0)S.wood=1;if(S.style==='modern'&&S.wood===1)S.wood=0;document.querySelectorAll('#stylesw button').forEach(x=>x.classList.toggle('on',x===b));drawPcs();sync();rebuild()});
+
+/* ===== THREE SALON ===== */
+const stage=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(R.domElement);
+const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(34,1,.1,100);
+sc.add(new THREE.HemisphereLight(0xfff8ee,0xb8a98c,.9));
+const key=new THREE.DirectionalLight(0xfff0dc,1.8);key.position.set(-4,7,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6});key.shadow.radius=6;sc.add(key);
+const fillL=new THREE.PointLight(0xe7cf93,6,12);fillL.position.set(3,2.5,3);sc.add(fillL);
+function ctex(draw,w=512,h=512,rep=[1,1]){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep);t.colorSpace=THREE.SRGBColorSpace;return t}
+const rug=new THREE.Mesh(new THREE.CircleGeometry(2.6,64),new THREE.MeshStandardMaterial({map:ctex((g,w,h)=>{g.fillStyle='#8f8676';g.fillRect(0,0,w,h);for(let r=40;r<256;r+=26){g.strokeStyle=`rgba(241,239,234,${.08+(r%52?0:.08)})`;g.lineWidth=6;g.beginPath();g.arc(256,256,r,0,7);g.stroke()}}),roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.y=.005;rug.receiveShadow=true;sc.add(rug);
+const flr=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.18}));flr.rotation.x=-Math.PI/2;flr.receiveShadow=true;sc.add(flr);
+const back=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.MeshStandardMaterial({color:0xddd5c6,roughness:1}));back.position.set(0,10,-3.2);back.receiveShadow=true;sc.add(back);
+// wall masks like their modern cover
+const masks=new THREE.Group();[[-.9,2.4,.5,1.1],[-.3,2.6,.42,1.2],[.25,2.5,.46,.9],[.8,2.45,.5,1.05],[-.6,1.6,.42,.8],[.5,1.6,.45,.75]].forEach(([x,y,w,h],i)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,.06,4,.18),new THREE.MeshStandardMaterial({color:[0xb9ad99,0x8a6a4a,0xd8cfbf,0xa58a6a,0x6d5a4b,0xcfc3ad][i],roughness:.8}));m.position.set(x,y,-3.15);m.castShadow=true;masks.add(m)});sc.add(masks);
+let set=new THREE.Group();sc.add(set);
+const M=()=>({fab:new THREE.MeshStandardMaterial({color:FAB[S.fab][1],roughness:.95}),wood:new THREE.MeshStandardMaterial({color:WOOD[S.wood][1],roughness:S.wood===1?.3:.55,metalness:S.wood===1?.85:0}),gold:new THREE.MeshStandardMaterial({color:0xc8a45c,metalness:.9,roughness:.28})});
+function mesh(g,m){const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;return o}
+function modernSofa(m,w=2.4){const g=new THREE.Group();const n=3;const seg=w/n;for(let i=0;i<n;i++){const s=mesh(new RoundedBoxGeometry(seg-.02,.42,.95,5,.16),m.fab);s.position.set(-w/2+seg/2+i*seg,.27,0);g.add(s);const b=mesh(new RoundedBoxGeometry(seg-.04,.5,.32,5,.15),m.fab);b.position.set(-w/2+seg/2+i*seg,.7,-.34);b.rotation.x=-.08;g.add(b)}const arm=mesh(new THREE.CylinderGeometry(.24,.24,.95,32),m.fab);arm.rotation.x=Math.PI/2;arm.position.set(-w/2-.12,.42,0);g.add(arm);const cap=mesh(new THREE.CylinderGeometry(.18,.18,.02,32),m.wood);cap.rotation.z=Math.PI/2;cap.position.set(-w/2-.37,.42,0);cap.rotation.set(0,0,Math.PI/2);g.add(cap);const arm2=arm.clone();arm2.position.x=w/2+.12;g.add(arm2);return g}
+function modernChair(m){const g=new THREE.Group();const s=mesh(new RoundedBoxGeometry(.85,.42,.85,5,.16),m.fab);s.position.y=.27;g.add(s);const b=mesh(new RoundedBoxGeometry(.85,.55,.3,5,.14),m.fab);b.position.set(0,.68,-.3);g.add(b);return g}
+function modernTable(m){const g=new THREE.Group();const top=mesh(new THREE.CylinderGeometry(.7,.7,.06,64),new THREE.MeshStandardMaterial({color:0xd6c3a5,roughness:.6}));top.position.y=.46;g.add(top);[[0,.0],[2.1,0],[4.2,0]].forEach(([a])=>{const s=mesh(new THREE.SphereGeometry(.2,32,24),m.wood);s.position.set(Math.cos(a)*.38,.2,Math.sin(a)*.38);g.add(s)});return g}
+function cabriole(m,h=.42){const c=new THREE.CatmullRomCurve3([new THREE.Vector3(0,h,0),new THREE.Vector3(.05,h*.7,0),new THREE.Vector3(-.03,h*.3,0),new THREE.Vector3(.04,.02,0)]);const l=mesh(new THREE.TubeGeometry(c,20,.035,10),m);const foot=mesh(new THREE.SphereGeometry(.05,12,10),m);foot.position.set(.04,.03,0);const g=new THREE.Group();g.add(l,foot);return g}
+function arch(w,h){const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(-w/2,h*.6);s.bezierCurveTo(-w/2,h*1.05,-w*.15,h*.9,0,h);s.bezierCurveTo(w*.15,h*.9,w/2,h*1.05,w/2,h*.6);s.lineTo(w/2,0);s.lineTo(-w/2,0);return s}
+function classicPiece(m,w){const g=new THREE.Group();const frame=m.wood;
+ const seat=mesh(new RoundedBoxGeometry(w,.2,.8,4,.08),m.fab);seat.position.y=.5;g.add(seat);
+ const apron=mesh(new THREE.BoxGeometry(w+.08,.1,.86),frame);apron.position.y=.38;g.add(apron);
+ const bk=mesh(new THREE.ExtrudeGeometry(arch(w*.92,w>1.2?.75:.85),{depth:.1,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:3}),m.fab);bk.position.set(0,.6,-.42);g.add(bk);
+ const pts=arch(w*.98,w>1.2?.8:.9).getPoints(60).map(p=>new THREE.Vector3(p.x,p.y,0));const fr=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false),120,.035,8),frame);fr.position.set(0,.58,-.34);g.add(fr);
+ const crest=mesh(new THREE.TorusKnotGeometry(.07,.02,60,8,2,3),frame);crest.position.set(0,.58+(w>1.2?.8:.9)+.03,-.34);g.add(crest);
+ [[-1,1],[1,1],[-1,-1],[1,-1]].forEach(([sx,sz])=>{const l=cabriole(frame);l.position.set(sx*(w/2-.02),0,sz*.37);l.rotation.y=sx>0?Math.PI:0;g.add(l)});
+ [-1,1].forEach(sx=>{const a=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,.5,-.35),new THREE.Vector3(0,.78,-.2),new THREE.Vector3(0,.72,.2),new THREE.Vector3(0,.62,.36)]),30,.045,8),frame);a.position.x=sx*(w/2+.02);g.add(a);const pad=mesh(new RoundedBoxGeometry(.1,.08,.4,3,.03),m.fab);pad.position.set(sx*(w/2+.02),.77,0);g.add(pad)});
+ for(let i=0;i<Math.round(w*3);i++){const b=mesh(new THREE.SphereGeometry(.018,8,6),frame);b.position.set(-w*.38+i*(w*.76/Math.max(1,Math.round(w*3)-1)),.98,-.31);g.add(b)}
+ return g}
+function classicTable(m){const g=new THREE.Group();const top=mesh(new THREE.CylinderGeometry(.62,.62,.05,6),new THREE.MeshStandardMaterial({color:0xefece6,roughness:.25}));top.position.y=.47;g.add(top);const rim=mesh(new THREE.TorusGeometry(.62,.025,8,6),m.wood);rim.rotation.x=Math.PI/2;rim.rotation.z=Math.PI/6;rim.position.y=.47;g.add(rim);for(let i=0;i<3;i++){const l=cabriole(m.wood,.45);const a=i/3*Math.PI*2;l.position.set(Math.cos(a)*.42,0,Math.sin(a)*.42);l.rotation.y=-a;g.add(l)}return g}
+function side(m){const g=new THREE.Group();const t=mesh(new THREE.CylinderGeometry(.25,.25,.04,32),m.wood);t.position.y=.55;const s=mesh(new THREE.CylinderGeometry(.04,.12,.53,16),m.wood);s.position.y=.27;g.add(t,s);return g}
+function rebuild(){const old=set;set=new THREE.Group();const m=M();const C=S.style==='classic';const n={};PCS.forEach(p=>n[p.k]=p.c);
+ const sofaPos=[[0,0,-1.6,0],[-1.9,0,0,Math.PI/2]];for(let i=0;i<n.sofa;i++){const s=C?classicPiece(m,2.0):modernSofa(m);const[x,y,z,r]=sofaPos[i];s.position.set(x,y,z);s.rotation.y=r;set.add(s)}
+ const chairPos=[[1.7,.9,-.7],[1.7,.9,.75],[-.2,0,1.9],[1,0,1.9]];for(let i=0;i<n.chair;i++){const c=C?classicPiece(m,.82):modernChair(m);const[x,_,z]=chairPos[i];c.position.set(x,0,z);c.rotation.y=i<2?-Math.PI/2:Math.PI;set.add(c)}
+ if(n.table){const t=C?classicTable(m):modernTable(m);t.position.set(0,0,0);set.add(t)}
+ const sp=[[1.55,0,-1.7],[-1.55,0,-1.7]];for(let i=0;i<n.side;i++){const s=side(m);s.position.set(...sp[i]);set.add(s)}
+ set.scale.setScalar(.01);sc.add(set);gsap.to(set.scale,{x:1,y:1,z:1,duration:.7,ease:'back.out(1.4)'});
+ if(old){gsap.to(old.scale,{x:.01,y:.01,z:.01,duration:.3,onComplete:()=>{sc.remove(old);old.traverse(o=>o.geometry&&o.geometry.dispose())}})}}
+let yaw=.5,auto=true,drag=false,lx=0,mx=0,my=0;
+stage.addEventListener('pointerdown',e=>{drag=true;auto=false;lx=e.clientX});addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{if(drag){yaw-=(e.clientX-lx)*.005;yaw=Math.max(-.6,Math.min(1.3,yaw));lx=e.clientX}mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function rs(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+const clk=new THREE.Clock();let heroVis=true;new IntersectionObserver(e=>heroVis=e[0].isIntersecting).observe(stage);
+(function f(){const t=clk.getElapsedTime();if(heroVis){if(auto)yaw=.45+Math.sin(t*.18)*.3;const nar=innerWidth<900,r=nar?9:8.2,cx=nar?0:-.4;cam.position.set(Math.sin(yaw)*r+mx*.5+cx,3.3-my*.4,Math.cos(yaw)*r);cam.lookAt(cx+(nar?0:1.7),.55,0);R.render(sc,cam)}requestAnimationFrame(f)})();
+drawPcs();sync();rebuild();
+
+/* ===== BOOKING ===== */
+const veil=document.getElementById('veil'),dr=document.getElementById('drawer');
+document.querySelectorAll('.show').forEach(b=>b.onclick=()=>{document.querySelectorAll('.show').forEach(x=>x.classList.toggle('on',x===b))});
+function od(){document.getElementById('dspec').innerHTML=document.getElementById('psub').textContent+'<br><b>'+document.getElementById('price').textContent+'</b>';document.getElementById('dbd').style.display='block';document.getElementById('ddone').style.display='none';veil.classList.add('on');dr.classList.add('on')}
+function cd(){veil.classList.remove('on');dr.classList.remove('on')}
+document.getElementById('book').onclick=od;document.getElementById('dx').onclick=cd;veil.onclick=cd;document.getElementById('dclose').onclick=cd;
+document.getElementById('dok').onclick=()=>{const nm=(document.getElementById('dname').value||'Nour El Sayed').split(' ')[0];const sh=document.querySelector('.show.on b').textContent;document.getElementById('dref').textContent='KZ-'+(1200+Math.floor(Math.random()*800));document.getElementById('dtxt').innerHTML=`${nm}, the ${sh} showroom has your salon design. A measure expert will call to confirm the visit, and your WhatsApp gets the booking with a link to follow your order from the workshop.`;document.getElementById('dbd').style.display='none';document.getElementById('ddone').style.display='block'};
+
+/* ===== CONTACT PIN ===== */
+(()=>{const tl=gsap.timeline({defaults:{ease:'none'}});
+ tl.to('#hl',{opacity:1,duration:.4}).to('#jobh',{color:'#a1281b',duration:.3},'<').to({},{duration:.4})
+ .to('#cf1',{clipPath:'inset(0 0% 0 0)',duration:.6}).to('#cf2',{clipPath:'inset(0 0% 0 0)',duration:.6}).to('#cf3',{clipPath:'inset(0 0% 0 0)',duration:1})
+ .to('#bnc',{opacity:1,y:0,duration:.5,ease:'power2.out'}).to('#brw',{filter:'grayscale(1) blur(1px)',opacity:.55,duration:.6},'<').to({},{duration:1})
+ .to('#cflip',{opacity:1,duration:.8},'flip').to(['#brw','#bnc'],{opacity:0,y:40,duration:.5},'flip').to('#cs1',{opacity:0,y:-20,duration:.4},'flip').fromTo('#cs2',{opacity:0,y:20},{opacity:1,y:0,duration:.5},'flip+=.35')
+ .fromTo('#ask',{opacity:0,y:60,rotation:-4},{opacity:1,y:0,rotation:0,duration:.7,ease:'power2.out'},'flip+=.4')
+ .to('#inbx',{opacity:1,duration:.4},'+=.2').to('#ask',{x:-30,scale:.94,duration:.5},'<')
+ .to('#l1',{opacity:1,x:0,duration:.4}).to('#l2',{opacity:1,x:0,duration:.4},'+=.3').to('#l3',{opacity:1,x:0,duration:.4},'+=.3').to({},{duration:.6});
+ ScrollTrigger.create({trigger:'#contact',start:'top top',end:()=>'+='+innerHeight*3,pin:true,scrub:.6,animation:tl,anticipatePin:1})})();
+
+/* ===== WORKSHOP ===== */
+(()=>{const ST=[
+ {n:'Choosing the wood',t:'Beech and walnut picked by hand in the Damietta workshop, dried and checked for grain.',p:'Your wood is chosen. Photo of your boards added.',svg:`<g><rect x="60" y="150" width="280" height="22" rx="4" fill="#8a5d35"/><rect x="70" y="122" width="260" height="22" rx="4" fill="#9c6b3f"/><rect x="80" y="94" width="240" height="22" rx="4" fill="#b07b48"/>${[...Array(9)].map((_,i)=>`<path d="M${90+i*26} 98 q8 8 0 16" stroke="rgba(0,0,0,.2)" fill="none"/>`).join('')}<g style="animation:saw 1.2s ease-in-out infinite"><rect x="120" y="40" width="120" height="16" rx="3" fill="#c9c9cc"/><path d="M120 56 ${[...Array(12)].map((_,i)=>`l5 7 l5 -7`).join(' ')}" fill="#c9c9cc"/><rect x="232" y="34" width="34" height="28" rx="6" fill="#6b4a2c"/></g></g>`},
+ {n:'Building the frame',t:'Joints cut, glued and clamped. The frame is the part nobody sees and everybody feels.',p:'Frame built and checked square.',svg:`<g stroke="#d6b88a" stroke-width="10" fill="none" stroke-linecap="round"><path d="M110 200 V90 Q200 40 290 90 V200"/><path d="M110 150 H290"/><path d="M110 200 H290"/></g><g fill="#c8a45c"><circle cx="110" cy="150" r="7"/><circle cx="290" cy="150" r="7"/></g><rect x="185" y="80" width="30" height="130" fill="none" stroke="#e7cf93" stroke-dasharray="6 6" style="animation:stitch 1s linear infinite"/>`},
+ {n:'Hand carving',t:'The crest and the scrolls are carved by the same hands that have done it for decades.',p:'Carving in progress. Your crest has its first scroll.',svg:`<path d="M120 170 C140 110 180 100 200 70 C220 100 260 110 280 170 Z" fill="#b07b48"/><path d="M150 160 C165 130 185 125 200 100 C215 125 235 130 250 160" fill="none" stroke="#6b4a2c" stroke-width="4"/><circle cx="200" cy="120" r="10" fill="none" stroke="#6b4a2c" stroke-width="3"/><g style="transform-origin:250px 80px;animation:chisel .7s ease-in-out infinite"><rect x="240" y="40" width="12" height="70" rx="3" fill="#c9c9cc" transform="rotate(-20 246 75)"/><rect x="250" y="10" width="16" height="40" rx="5" fill="#6b4a2c" transform="rotate(-20 258 30)"/></g>${[...Array(6)].map((_,i)=>`<rect x="228" y="108" width="6" height="3" fill="#d6b88a" style="--dx:${20+i*8}px;--dy:${-10-i*6}px;animation:chip 1.4s ${i*.2}s infinite"/>`).join('')}`},
+ {n:'Gold leaf',t:'For the Classic line, the frame is gilded leaf by leaf, then burnished until it glows.',p:'Gold leaf applied. Burnishing tomorrow.',svg:`<defs><clipPath id="gc"><path d="M100 200 V100 Q200 30 300 100 V200 Z"/></clipPath><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="rgba(255,255,255,0)"/><stop offset=".5" stop-color="rgba(255,248,220,.9)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></linearGradient></defs><path d="M100 200 V100 Q200 30 300 100 V200 Z" fill="#c8a45c"/><g clip-path="url(#gc)"><rect x="100" y="30" width="90" height="180" fill="url(#gg)" style="animation:shimmer 2.2s ease-in-out infinite"/></g><path d="M130 190 V110 Q200 60 270 110 V190" fill="none" stroke="#a6843f" stroke-width="3"/>`},
+ {n:'Upholstery',t:'Foam, springs and your chosen fabric, tufted and stitched. Sage velvet, as Nour ordered.',p:'Upholstered in sage. Buttons go in today.',svg:`<rect x="90" y="80" width="220" height="120" rx="20" fill="#a9b59a"/>${[...Array(3)].map((_,r)=>[...Array(5)].map((_,c)=>`<circle cx="${120+c*40+(r%2)*20}" cy="${105+r*34}" r="5" fill="#7e8b70"/>`).join('')).join('')}<path d="M90 140 H310" stroke="#e7cf93" stroke-width="2" stroke-dasharray="8 6" style="animation:stitch .8s linear infinite"/>`},
+ {n:'Delivered to Cairo',t:'Wrapped in the workshop, driven from Damietta, set up in the client\'s salon and signed off with photos.',p:'On the road from Damietta. Arriving 14:00.',svg:`<path id="rt" d="M50 190 C120 120 200 210 270 140 S350 80 360 70" fill="none" stroke="#e7cf93" stroke-width="2" stroke-dasharray="6 7"/><circle cx="50" cy="190" r="7" fill="#c8a45c"/><text x="40" y="215" fill="#e7cf93" font-size="12" font-family="Lexend">Damietta</text><circle cx="360" cy="70" r="7" fill="#c8a45c"/><text x="318" y="55" fill="#e7cf93" font-size="12" font-family="Lexend">New Cairo</text><g style="offset-path:path('M50 190 C120 120 200 210 270 140 S350 80 360 70');animation:drive 5s linear infinite"><rect x="-16" y="-10" width="32" height="18" rx="3" fill="#f1efea"/><rect x="10" y="-6" width="10" height="12" rx="2" fill="#c8a45c"/></g>`},
+ ];
+ document.getElementById('wst').innerHTML=ST.map((s,i)=>`<div class="station"><div class="ill"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet">${s.svg}</svg><div class="phonebit"><b>CLIENT SEES</b>${s.p}</div></div><div class="tx"><div class="no">0${i+1}</div><h4>${s.n}</h4><p>${s.t}</p></div></div>`).join('');
+ const tr=document.getElementById('wst');const mm=gsap.matchMedia();
+ mm.add('(min-width:901px)',()=>{gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth+60),ease:'none',scrollTrigger:{trigger:'#workshop',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth+60),pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1}})});
+ mm.add('(max-width:900px)',()=>{tr.style.overflowX='auto';tr.setAttribute('data-lenis-prevent','')});})();
+
+/* ===== PLANNER ===== */
+(()=>{const room=document.getElementById('room'),msg=document.getElementById('pmsg');let W=5,D=4,scale=80;const items=[];
+ const LIB=[{n:'Aurora sofa',w:2.4,d:.95,c:'#a9b59a'},{n:'Armchair',w:.85,d:.85,c:'#b8c3aa'},{n:'Coffee table',w:1.2,d:1.2,c:'#d6c3a5',round:true},{n:'Arlena L shape',w:2.9,d:2.0,c:'#c9bfa8',L:true},{n:'TV unit',w:2.0,d:.45,c:'#6b4a2c'},{n:'Side table',w:.5,d:.5,c:'#8a6a4a',round:true}];
+ document.getElementById('padd').innerHTML=LIB.map((l,i)=>`<button data-i="${i}">${l.n}<span>${l.w} × ${l.d} m</span></button>`).join('');
+ document.querySelectorAll('#padd button').forEach(b=>b.onclick=()=>add(LIB[b.dataset.i]));
+ function size(){const avail=Math.min(room.parentElement.clientWidth-20,760);scale=Math.min(avail/W,520/D);room.style.width=W*scale+'px';room.style.height=D*scale+'px';items.forEach(place);check()}
+ function add(l,x,y){const e=document.createElement('div');e.className='item';e.style.background=l.c;if(l.round)e.style.borderRadius='50%';if(l.L)e.style.clipPath='polygon(0 0,100% 0,100% 45%,40% 45%,40% 100%,0 100%)';e.innerHTML=`<span style="pointer-events:none">${l.n}</span><button class="rm">×</button>`;const it={l,e,x:x??(W-l.w)/2,y:y??(D-l.d)/2};items.push(it);room.appendChild(e);place(it);
+  e.querySelector('.rm').onclick=ev=>{ev.stopPropagation();e.remove();items.splice(items.indexOf(it),1);check()};
+  e.addEventListener('pointerdown',ev=>{if(ev.target.classList.contains('rm'))return;e.setPointerCapture(ev.pointerId);e.classList.add('dragging');const sx=ev.clientX,sy=ev.clientY,ox=it.x,oy=it.y;const mv=m=>{it.x=ox+(m.clientX-sx)/scale;it.y=oy+(m.clientY-sy)/scale;place(it);check()};const up=()=>{e.classList.remove('dragging');e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up)};e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up)});check()}
+ function place(it){it.e.style.left=it.x*scale+'px';it.e.style.top=it.y*scale+'px';it.e.style.width=it.l.w*scale+'px';it.e.style.height=it.l.d*scale+'px'}
+ function check(){let bad=[];items.forEach(it=>{const out=it.x<0||it.y<0||it.x+it.l.w>W||it.y+it.l.d>D;const door=it.y+it.l.d>D-.9&&it.x<1.25&&it.x+it.l.w>.3;const ov=items.some(o=>o!==it&&it.x<o.x+o.l.w&&it.x+it.l.w>o.x&&it.y<o.y+o.l.d&&it.y+it.l.d>o.y);const b=out||door||ov;it.e.classList.toggle('bad',b);if(b)bad.push(it.l.n+(out?' hits a wall':door?' blocks the door':' overlaps'))});
+  const area=items.reduce((a,i)=>a+i.l.w*i.l.d,0);msg.innerHTML=bad.length?'<b>'+bad[0]+'</b>. Move it or pick a smaller size.':items.length?`Everything fits. Pieces cover ${Math.round(area/(W*D)*100)}% of the floor, a comfortable salon is under 45%.`:'Add pieces from the left.'}
+ const rw=document.getElementById('rw'),rd=document.getElementById('rd');rw.oninput=()=>{W=+rw.value;document.getElementById('rwv').textContent=W.toFixed(1)+' m';size()};rd.oninput=()=>{D=+rd.value;document.getElementById('rdv').textContent=D.toFixed(1)+' m';size()};
+ add(LIB[0],1.3,.2);add(LIB[1],.2,1.6);add(LIB[2],1.9,1.5);add(LIB[4],1.5,3.5);size();addEventListener('resize',size)})();
+
+/* ===== EXPORT ===== */
+(()=>{const RATE={USD:1,SAR:3.75,AED:3.67,EUR:.92},SYM={USD:'$',SAR:'SAR ',AED:'AED ',EUR:'€'};let cur='USD';
+ const L=[{n:'Modern salon set',s:'sofa, 2 chairs, table',cbm:4.2,usd:2900,q:4},{n:'Classic salon set',s:'hand carved, gold leaf',cbm:5.1,usd:5400,q:2},{n:'Bedroom set',s:'bed, wardrobe, dresser',cbm:6.8,usd:3600,q:1},{n:'Dining set',s:'table and 8 chairs',cbm:3.4,usd:2500,q:0}];
+ const rows=document.getElementById('exrows');
+ function draw(){rows.innerHTML=L.map((l,i)=>`<div class="exrow"><div>${l.n}<small>${l.s} · ${l.cbm} CBM</small></div><div class="cnt"><button data-i="${i}" data-d="-1">−</button><b>${l.q}</b><button data-i="${i}" data-d="1">+</button></div></div>`).join('');rows.querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=L[b.dataset.i];l.q=Math.max(0,Math.min(20,l.q+ +b.dataset.d));draw()});
+  const cbm=L.reduce((a,l)=>a+l.q*l.cbm,0),usd=L.reduce((a,l)=>a+l.q*l.usd,0);const cap=cbm>28?58:28;const pct=Math.min(100,Math.round(cbm/cap*100));
+  document.getElementById('cbm').textContent=cbm.toFixed(1);document.getElementById('ctype').textContent=cbm>58?'2 × 40 ft':cap===58?'40 ft':'20 ft';document.getElementById('cpct').textContent=pct+'%';
+  const f=document.getElementById('cfill');const nb=Math.round(pct/100*Math.floor(f.clientWidth/48)*4);f.innerHTML=[...Array(nb)].map(()=>'<div class="box"></div>').join('');
+  document.getElementById('exq').innerHTML=usd?`Ex works Damietta, about <b>${SYM[cur]}${Math.round(usd*RATE[cur]).toLocaleString('en-US')}</b>. ${pct<85?'Room for '+Math.floor((cap-cbm)/4.2)+' more modern sets in the same container.':'That container is nearly full.'}`:'Add sets to start a container.'}
+ document.querySelectorAll('#cur button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;document.querySelectorAll('#cur button').forEach(x=>x.classList.toggle('on',x===b));draw()});draw();addEventListener('resize',draw)})();
+
+/* ===== CLOSE ===== */
+gsap.to('#close .orn path',{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#close',start:'top 85%',end:'center center',scrub:.8}});
+gsap.utils.toArray('.yr').forEach((e,i)=>gsap.from(e,{y:60,opacity:0,duration:.9,delay:i*.12,ease:'power3.out',scrollTrigger:{trigger:'#years',start:'top 70%'}}));
+document.fonts.ready.then(()=>ScrollTrigger.refresh());addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+</body>
+</html>
