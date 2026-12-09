@@ -1,0 +1,253 @@
+// Mehrab Bay, the 3D room view.
+// The room photos are path-traced 360 pictures taken from 30 standpoints. Here each one is projected from its own standpoint
+// onto the flat's real geometry (exported from the same Blender scene), so the camera can move through the rooms with true
+// depth instead of fading from one picture to the next. Standing on a standpoint the picture is exactly that photo; between
+// standpoints every surface takes its colour from the photos that can see it (a visibility map per photo), the ones looking
+// along the same line as the camera first.
+// Coordinates are the page's: x east, y north, z up, the flat's floor at z = 0, standpoints 1.55 m above it.
+import * as THREE from './three.module.min.js';
+
+const EYE = 1.55, CS = 512;                       // visibility map: six 384 px faces per photo
+const R3 = window.R3 = { ready: false, err: null, stats: {} };
+let renderer, canvas, scene, camera, mesh, geom, mat, distMat, distScene, faceCam, BASE = '', NODES = {}, IDS = [];
+const PANO = new Map();                            // id -> { c, lo, hi, m, dist, used }
+const LIVE_HI = 4, LIVE_LO = 10;
+const FACES = [[[1, 0, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, 1]], [[0, 1, 0], [0, 0, 1]], [[0, -1, 0], [0, 0, 1]], [[0, 0, 1], [0, 1, 0]], [[0, 0, -1], [0, -1, 0]]];
+// The two inner openings get real doors: oak leaves 2.42 m high in the 2.45 m openings, swinging into the room as the camera comes near.
+// hinge: the jamb the leaf turns on; dir: along the closed leaf; out: the side it opens to; wall: the wall's thickness along out
+const DOORS = [
+  // bedroom: hung on the bedroom face, so it folds right back against the bedroom wall and leaves the way clear
+  { id: 'bed', hinge: [8.70, 4.307], dir: [0, 1], out: [1, 0], w: 1.086, wall: [8.44, 8.70], side: 1, max: 3.08, open: 0, v: 0 },
+  // bathroom: hung in the middle of the wall, opens square into the bathroom
+  { id: 'bath', hinge: [9.307, 3.20], dir: [1, 0], out: [0, -1], w: 0.986, wall: [3.10, 3.30], side: 0, max: 1.66, open: 0, v: 0 }
+];
+let lastT = 0, pmrem = null, oakTex = null, oakRough = null;
+const loader = new THREE.ImageBitmapLoader(); loader.setOptions({ imageOrientation: 'none', premultiplyAlpha: 'none' });
+const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blank.needsUpdate = true;
+const far = new THREE.DataTexture(new Uint16Array([0x7bff, 0, 0, 0x3c00]), 1, 1, THREE.RGBAFormat, THREE.HalfFloatType); far.needsUpdate = true;
+
+const VS = `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }`;
+const DIST_FS = `uniform vec3 uC; varying vec3 vP; void main(){ gl_FragColor = vec4(length(vP - uC), 0., 0., 1.); }`;
+const FS = `
+precision highp float; precision highp int;
+#define CS ${CS}.
+uniform sampler2D uT0, uT1, uT2, uM0, uM1, uM2, uD0, uD1, uD2;
+uniform vec3 uC0, uC1, uC2, uW, uHasM, uCam;
+uniform vec4 uCur, uDst; uniform float uTime, uAnim, uDbg;
+varying vec3 vP;
+vec2 equi(vec3 d){ d = normalize(d); return vec2(atan(d.x, d.y) * .15915494 + .5, acos(clamp(d.z, -1., 1.)) * .31830989); }
+float seen(sampler2D A, vec3 d){                       // distance to the first surface the photo sees in direction d
+  vec3 a = abs(d), F, U; int f;
+  if (a.x >= a.y && a.x >= a.z) f = d.x > 0. ? 0 : 1; else if (a.y >= a.z) f = d.y > 0. ? 2 : 3; else f = d.z > 0. ? 4 : 5;
+  if (f == 0) { F = vec3(1., 0., 0.); U = vec3(0., 0., 1.); } else if (f == 1) { F = vec3(-1., 0., 0.); U = vec3(0., 0., 1.); }
+  else if (f == 2) { F = vec3(0., 1., 0.); U = vec3(0., 0., 1.); } else if (f == 3) { F = vec3(0., -1., 0.); U = vec3(0., 0., 1.); }
+  else if (f == 4) { F = vec3(0., 0., 1.); U = vec3(0., 1., 0.); } else { F = vec3(0., 0., -1.); U = vec3(0., -1., 0.); }
+  vec3 R = cross(F, U); float z = dot(d, F);
+  vec2 q = clamp(.5 + .5 * vec2(dot(d, R), dot(d, U)) / z, .5 / CS, 1. - .5 / CS);
+  return textureLod(A, vec2((float(f - (f / 3) * 3) + q.x) / 3., (float(f / 3) + q.y) / 2.), 0.).r;
+}
+vec3 grab(sampler2D T, sampler2D M, float hasM, vec3 d, out float ok){
+  vec2 uv = equi(d), uvB = vec2(fract(uv.x + .5), uv.y);
+  vec2 dx = dFdx(uv), dy = dFdy(uv), dxB = dFdx(uvB), dyB = dFdy(uvB);
+  if (abs(dxB.x) < abs(dx.x)) dx.x = dxB.x; if (abs(dyB.x) < abs(dy.x)) dy.x = dyB.x;    // the photo's left and right ends meet: take the continuous slope
+  float gain = 1.;
+  if (hasM > .5 && uAnim > 0.) {                     // moving water and flames, fixed to their place in the room
+    float m = textureLod(M, uv, 0.).b; vec2 wp = vP.xy;
+    if (m > .75) {
+      vec2 n = vec2(sin(wp.x * 17. + uTime * 1.9) + .6 * sin(wp.y * 9.3 - uTime * 1.3 + wp.x * 4.), cos(wp.y * 15. + uTime * 1.6) + .6 * sin(wp.x * 8.1 + uTime * 1.1));
+      float cau = sin(wp.x * 23. + uTime * 1.3 + 2. * sin(wp.y * 11. + uTime * .7)) * sin(wp.y * 19. - uTime * 1.1 + 2. * sin(wp.x * 13. - uTime * .9));
+      uv += n * .0003 * uAnim; gain = 1. + (.045 * cau + .018 * n.x * n.y) * uAnim;
+    } else if (m > .25) {
+      uv.y += .0007 * sin(uTime * 9. + wp.x * 40. + wp.y * 27.) * uAnim;
+      gain = 1. + .17 * uAnim * sin(uTime * 13.1 + wp.x * 31.) * sin(uTime * 7.7 + wp.y * 23.);
+    }
+  }
+  ok = 1.;
+  return textureGrad(T, uv, dx, dy).rgb * gain;
+}
+float vis(sampler2D D, vec3 d){
+  float dist = length(d);
+  if (dist > 400.) return 1.;                              // the far sphere: every photo sees the sky
+  vec3 t1 = normalize(cross(d, abs(d.z) < .9 * dist ? vec3(0., 0., 1.) : vec3(1., 0., 0.))), t2 = normalize(cross(d, t1));
+  float e = dist * 1.6 / CS, s = seen(D, d);                // about one texel of the visibility map, at this distance
+  s = min(s, min(min(seen(D, d + t1 * e), seen(D, d - t1 * e)), min(seen(D, d + t2 * e), seen(D, d - t2 * e))));
+  return 1. - smoothstep(.015 + .006 * dist, .05 + .012 * dist, dist - s);
+}
+float ring(vec4 r){ if (r.w <= 0. || vP.z > .08) return 0.; float q = length(vP.xy - r.xy); return r.w * smoothstep(r.z - .035, r.z - .014, q) * (1. - smoothstep(r.z + .014, r.z + .035, q)); }
+void main(){
+  vec3 vd = normalize(vP - uCam), d0 = vP - uC0, d1 = vP - uC1, d2 = vP - uC2; float k;
+  vec3 c0 = grab(uT0, uM0, uHasM.x, d0, k), c1 = grab(uT1, uM1, uHasM.y, d1, k), c2 = grab(uT2, uM2, uHasM.z, d2, k);
+  float v0 = uW.x > 0. ? vis(uD0, d0) : 0., v1 = uW.y > 0. ? vis(uD1, d1) : 0., v2 = uW.z > 0. ? vis(uD2, d2) : 0.;
+  // a photo that looks at this point along nearly the camera's own line shows it as the camera would: it gets most weight
+  float a0 = pow(max(dot(normalize(d0), vd), 0.), 24.), a1 = pow(max(dot(normalize(d1), vd), 0.), 24.), a2 = pow(max(dot(normalize(d2), vd), 0.), 24.);
+  vec3 q = uW * (.02 + vec3(a0, a1, a2)) * vec3(v0, v1, v2);
+  float s = q.x + q.y + q.z;
+  vec3 col = s > 1e-5 ? (c0 * q.x + c1 * q.y + c2 * q.z) / s : (uW.x >= uW.y && uW.x >= uW.z ? c0 : uW.y >= uW.z ? c1 : c2);
+  col = mix(col, vec3(1.), .75 * max(ring(uCur), ring(uDst)));
+  if (uDbg > .5) { vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); col = (n * .5 + .5) * (.35 + .65 * clamp(dot(n, normalize(uCam - vP)) * (gl_FrontFacing ? 1. : -1.), 0., 1.)); col = pow(col, vec3(2.2)); }
+  gl_FragColor = vec4(col, 1.);
+  #include <colorspace_fragment>
+}`;
+
+R3.init = async function (opt) {
+  try {
+    BASE = opt.base || ''; NODES = opt.nodes; IDS = Object.keys(NODES);
+    canvas = document.createElement('canvas'); canvas.id = 'r3';
+    canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none';
+    opt.after.insertAdjacentElement('afterend', canvas);
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.keep });
+    renderer.setPixelRatio(1); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.autoClear = true;
+    if (!renderer.extensions.has('EXT_color_buffer_float') && !renderer.extensions.has('EXT_color_buffer_half_float')) throw new Error('no float render targets');
+    scene = new THREE.Scene(); distScene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(70, 1, .04, 3000);
+    faceCam = new THREE.PerspectiveCamera(90, 1, .02, 120);
+    const meta = await (await fetch(BASE + 'room/flat.json')).json();
+    // the model is stored as base64 text in a few .json pieces (the hosts serve no plain binary files, and an upload takes under 3.8 MB)
+    const parts = await Promise.all(Array.from({ length: meta.parts }, (_, i) => fetch(BASE + 'room/flat' + i + '.json').then(r => { if (!r.ok) throw new Error('model ' + r.status); return r.json(); })
+      .then(j => { const s = atob(j.d), a = new Uint8Array(s.length); for (let k = 0; k < s.length; k++) a[k] = s.charCodeAt(k); return a; })));
+    const buf = await new Blob(parts).arrayBuffer();
+    const Q = new Uint16Array(buf, 0, meta.nv * 3), I = new Uint32Array(buf.slice(meta.nv * 6, meta.nv * 6 + meta.nt * 12));
+    const pos = new Float32Array(meta.nv * 3);
+    for (let i = 0; i < meta.nv; i++) for (let j = 0; j < 3; j++) pos[i * 3 + j] = meta.lo[j] + Q[i * 3 + j] / 65535 * (meta.hi[j] - meta.lo[j]);
+    geom = new THREE.BufferGeometry(); geom.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geom.setIndex(new THREE.BufferAttribute(I, 1));
+    geom.computeBoundingSphere();
+    const u = { uCam: { value: new THREE.Vector3() }, uW: { value: new THREE.Vector3() }, uHasM: { value: new THREE.Vector3() }, uCur: { value: new THREE.Vector4() }, uDst: { value: new THREE.Vector4() }, uTime: { value: 0 }, uAnim: { value: 1 }, uDbg: { value: 0 } };
+    for (let i = 0; i < 3; i++) { u['uT' + i] = { value: blank }; u['uM' + i] = { value: blank }; u['uD' + i] = { value: far }; u['uC' + i] = { value: new THREE.Vector3() }; }
+    mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide });
+    mesh = new THREE.Mesh(geom, mat); mesh.frustumCulled = false; scene.add(mesh);
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), mat); sky.position.set(7, 5, EYE); sky.frustumCulled = false; scene.add(sky);   // sky, sea and town: far enough that only the direction matters
+    distMat = new THREE.ShaderMaterial({ uniforms: { uC: { value: new THREE.Vector3() } }, vertexShader: VS, fragmentShader: DIST_FS, side: THREE.DoubleSide });
+    const dm = new THREE.Mesh(geom, distMat); dm.frustumCulled = false; distScene.add(dm);
+    buildDoors();
+    for (const id of IDS) PANO.set(id, { id, c: new THREE.Vector3(NODES[id][0], NODES[id][1], EYE), lo: null, hi: null, m: null, dist: null, used: 0, loading: {} });
+    R3.ready = true; R3.tris = meta.nt;
+  } catch (e) { R3.err = String(e && e.stack || e); console.warn('R3 off:', e); }
+};
+
+function buildDoors() {
+  const tl = new THREE.TextureLoader();
+  oakTex = tl.load(BASE + 'room/oak.jpg', () => { R3.ver = (R3.ver || 0) + 1; }); oakTex.colorSpace = THREE.SRGBColorSpace; oakTex.wrapS = oakTex.wrapT = THREE.RepeatWrapping; oakTex.anisotropy = 8;
+  oakRough = tl.load(BASE + 'room/oak_r.jpg'); oakRough.wrapS = oakRough.wrapT = THREE.RepeatWrapping;
+  pmrem = new THREE.PMREMGenerator(renderer);
+  for (const D of DOORS) {
+    const oak = new THREE.MeshStandardMaterial({ map: oakTex, roughnessMap: oakRough, roughness: .62, metalness: 0, envMapIntensity: 1 });
+    const brass = new THREE.MeshStandardMaterial({ color: 0xc9a36a, metalness: 1, roughness: .32 });
+    const g = new THREE.Group(), leaf = new THREE.Group(); D.sg0 = -(Math.sign(D.dir[0] * D.out[1] - D.dir[1] * D.out[0]) || 1);   // the side of the pivot line the leaf sits on, closed
+    const H = 2.42, T = .045, z0 = .006;
+    // leaf: the box's long side lies along the group's +x from the hinge
+    const yo = D.side ? D.sg0 * T / 2 : 0; const lg = new THREE.BoxGeometry(D.w, T, H); lg.translate(D.w / 2, yo, z0 + H / 2);
+    const uv = lg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * D.w / 1.2, uv.getY(i) * H / 1.2);    // oak at about 1.2 m a repeat
+    const lm = new THREE.Mesh(lg, oak); leaf.add(lm);
+    // a slim shadow line where the leaf meets its face panels, and a brass lever each side
+    for (const sd of [-1, 1]) {
+      const rose = new THREE.Mesh(new THREE.CylinderGeometry(.026, .026, .012, 24), brass); rose.rotation.x = Math.PI / 2; rose.position.set(D.w - .075, yo + sd * (T / 2 + .006), 1.02); leaf.add(rose);
+      const lever = new THREE.Mesh(new THREE.BoxGeometry(.13, .016, .016), brass); lever.position.set(D.w - .075 - .055, yo + sd * (T / 2 + .045), 1.02); leaf.add(lever);
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .04, 12), brass); neck.rotation.x = Math.PI / 2; neck.position.set(D.w - .075, yo + sd * (T / 2 + .026), 1.02); leaf.add(neck);
+    }
+    leaf.position.set(D.hinge[0], D.hinge[1], 0); D.a0 = Math.atan2(D.dir[1], D.dir[0]); D.sg = Math.sign(D.dir[0] * D.out[1] - D.dir[1] * D.out[0]) || 1;
+    leaf.rotation.z = D.a0; g.add(leaf);
+    // oak linings on the jambs and the head, flush with both wall faces, and a thin trim round the opening on each side
+    const depth = D.wall[1] - D.wall[0], mid = (D.wall[0] + D.wall[1]) / 2, along = D.dir[0] !== 0 ? 0 : 1, across = 1 - along;
+    const a0 = D.hinge[along] - .007, a1 = a0 + D.w + .014;
+    const box = (cA, cX, cz, sA, sX, sz) => { const sz3 = [0, 0, sz], c = [0, 0, cz]; sz3[along] = sA; sz3[across] = sX; c[along] = cA; c[across] = cX;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(sz3[0], sz3[1], sz3[2]), oak); m.position.set(c[0], c[1], c[2]); g.add(m); };
+    box(a0 - .009, mid, 1.225, .018, depth + .004, 2.45); box(a1 + .009, mid, 1.225, .018, depth + .004, 2.45); box((a0 + a1) / 2, mid, 2.441, a1 - a0 + .036, depth + .004, .018);
+    for (const face of [D.wall[0] - .007, D.wall[1] + .007]) { box(a0 - .045, face, 1.24, .07, .014, 2.48); box(a1 + .045, face, 1.24, .07, .014, 2.48); box((a0 + a1) / 2, face, 2.48, a1 - a0 + .16, .014, .07); }
+    D.g = g; D.leaf = leaf; D.mats = [oak, brass]; D.env = null; D.c = new THREE.Vector3(D.hinge[0] + D.dir[0] * D.w / 2, D.hinge[1] + D.dir[1] * D.w / 2, 1.2);
+    scene.add(g);
+  }
+}
+function setPanos(pos, now, load) {                // the three nearest photos that are loaded, weighted by nearness, into the projection material
+  const near = [...PANO.values()].map(p => ({ p, d: p.c.distanceTo(pos) })).sort((a, b) => a.d - b.d);
+  if (load) { for (const n of near.slice(0, 2)) { want(n.p.id, 'hi'); want(n.p.id, 'm'); n.p.used = now; } for (const n of near.slice(0, 5)) { want(n.p.id, 'lo'); n.p.used = Math.max(n.p.used, now - 1); } }
+  const use = near.filter(n => n.p.hi || n.p.lo).slice(0, 3);
+  if (!use.length) return null;
+  const U = mat.uniforms, w = [0, 0, 0], hm = [0, 0, 0];
+  use.forEach((n, i) => {
+    n.p.used = now; U['uT' + i].value = n.p.hi || n.p.lo; U['uM' + i].value = n.p.m || blank; hm[i] = n.p.m ? 1 : 0;
+    U['uD' + i].value = distMap(n.p); U['uC' + i].value.copy(n.p.c); w[i] = 1 / Math.pow(n.d * n.d + .04, 2);
+  });
+  for (let i = use.length; i < 3; i++) { U['uT' + i].value = blank; U['uM' + i].value = blank; U['uD' + i].value = far; }
+  const sw = w[0] + w[1] + w[2]; U.uW.value.set(w[0] / sw, w[1] / sw, w[2] / sw); U.uHasM.value.set(hm[0], hm[1], hm[2]); U.uCam.value.copy(pos);
+  return use;
+}
+function doorEnv(D, now) {                         // light the door with the room around it: a small cube view of the projected photos from the doorway
+  if (D.env) return;
+  const use = setPanos(D.c, now, true); if (!use || use.some(n => !n.p.hi && !n.p.lo)) return;
+  for (const E of DOORS) E.g.visible = false;
+  mat.uniforms.uCur.value.set(0, 0, 0, 0); mat.uniforms.uDst.value.set(0, 0, 0, 0);
+  const rt = new THREE.WebGLCubeRenderTarget(128, { type: THREE.HalfFloatType }); const cc = new THREE.CubeCamera(.05, 2000, rt); cc.position.copy(D.c); cc.update(renderer, scene);
+  const env = pmrem.fromCubemap(rt.texture); rt.dispose();
+  for (const m of D.mats) { m.envMap = env.texture; m.needsUpdate = true; }
+  for (const E of DOORS) E.g.visible = true; D.env = env;
+}
+function tex(img, srgb) {
+  const t = new THREE.Texture(img); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  if (srgb) { t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); }
+  else { t.generateMipmaps = false; t.minFilter = THREE.NearestFilter; t.magFilter = THREE.NearestFilter; }
+  t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true; return t;
+}
+function want(id, kind) {
+  const p = PANO.get(id); if (!p || p[kind] || p.loading[kind]) return;
+  const url = BASE + (kind === 'hi' ? 'e/' : kind === 'lo' ? 'l/' : 'z/') + id + (kind === 'm' ? '.png' : '.jpg');
+  p.loading[kind] = true;
+  loader.load(url, img => { p[kind] = tex(img, kind !== 'm'); p.loading[kind] = false; p.used = Math.max(p.used, performance.now()); R3.dirty = true; R3.ver = (R3.ver || 0) + 1; trim(); }, undefined, () => { p.loading[kind] = false; });
+}
+function trim() {                                  // keep the graphics memory bounded: the photos used last stay, the rest are let go
+  for (const [kind, n] of [['hi', LIVE_HI], ['lo', LIVE_LO], ['m', LIVE_LO], ['dist', 8]]) {
+    const have = [...PANO.values()].filter(p => p[kind]).sort((a, b) => b.used - a.used);
+    for (const p of have.slice(n)) { p[kind].dispose(); p[kind] = null; }
+  }
+}
+function distMap(p) {                              // what this photo can see: distance to the first surface in every direction, six faces
+  if (p.dist) return p.dist.texture;
+  const rt = new THREE.WebGLRenderTarget(CS * 3, CS * 2, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, generateMipmaps: false });
+  const old = renderer.getClearColor(new THREE.Color()), oa = renderer.getClearAlpha();
+  renderer.setClearColor(new THREE.Color(5000, 0, 0), 1);
+  distMat.uniforms.uC.value.copy(p.c);
+  for (let f = 0; f < 6; f++) {
+    const [F, U] = FACES[f], col = f % 3, row = Math.floor(f / 3);
+    faceCam.position.copy(p.c); faceCam.up.set(U[0], U[1], U[2]); faceCam.lookAt(p.c.x + F[0], p.c.y + F[1], p.c.z + F[2]); faceCam.updateMatrixWorld();
+    rt.viewport.set(col * CS, row * CS, CS, CS); rt.scissor.set(col * CS, row * CS, CS, CS); rt.scissorTest = true;
+    renderer.setRenderTarget(rt); renderer.clear(); renderer.render(distScene, faceCam);
+  }
+  renderer.setRenderTarget(null); renderer.setClearColor(old, oa);
+  p.dist = rt; return rt.texture;
+}
+
+// st: { p:[x,y,z], yaw, pit, fov (vertical, radians), w, h, cur:[x,y,r,a], dst:[x,y,r,a], time, anim }
+R3.draw = function (st) {
+  if (!R3.ready) return false;
+  const t0 = performance.now();
+  if (canvas.style.display === 'none') canvas.style.display = '';
+  if (st.op != null && canvas.style.opacity !== String(st.op)) canvas.style.opacity = st.op;
+  if (canvas.width !== st.w || canvas.height !== st.h) renderer.setSize(st.w, st.h, false);
+  const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), cp = Math.cos(st.pit), sp = Math.sin(st.pit);
+  camera.position.set(st.p[0], st.p[1], st.p[2]); camera.up.set(-sy * sp, -cy * sp, cp);
+  camera.lookAt(st.p[0] + sy * cp, st.p[1] + cy * cp, st.p[2] + sp);
+  camera.fov = st.fov * 180 / Math.PI; camera.aspect = st.w / st.h; camera.updateProjectionMatrix();
+  // the three nearest photos that are loaded; weight falls off fast with distance, so on a standpoint only its own photo shows
+  const cam = camera.position.clone(), now = performance.now(), dt = Math.min(.1, (now - (lastT || now)) / 1000); lastT = now;
+  // doors: open when the camera is within reach of the doorway, close again once it has gone (a damped swing)
+  let moving = false;
+  for (const D of DOORS) {
+    if (!D.env) doorEnv(D, now);
+    const d = Math.hypot(cam.x - D.c.x, cam.y - D.c.y), want = d < 2.3 ? 1 : d > 2.8 ? 0 : D.target == null ? 0 : D.target; D.target = want;
+    const k = 22, c = 2 * Math.sqrt(k) * .92; D.v += (k * (want - D.open) - c * D.v) * dt; D.open += D.v * dt;
+    if (Math.abs(want - D.open) > .002 || Math.abs(D.v) > .002) moving = true; else { D.open = want; D.v = 0; }
+    D.leaf.rotation.z = D.a0 + D.sg * D.max * Math.max(-.02, Math.min(1.02, D.open));
+  }
+  R3.anim = moving;
+  const use = setPanos(cam, now, true);
+  if (!use) return false;
+  const U = mat.uniforms;
+  U.uDbg.value = st.dbg ? 1 : 0; U.uTime.value = st.time || 0; U.uAnim.value = st.anim == null ? 1 : st.anim;
+  if (st.cur) U.uCur.value.set(...st.cur); else U.uCur.value.set(0, 0, 0, 0);
+  if (st.dst) U.uDst.value.set(...st.dst); else U.uDst.value.set(0, 0, 0, 0);
+  renderer.render(scene, camera);
+  R3.stats = { doors: DOORS.map(D => D.id + ':' + D.open.toFixed(2)).join(' '), ms: +(performance.now() - t0).toFixed(1), photos: use.map(n => n.p.id + (n.p.hi ? '' : '(lo)')).join(' '), w: [...U.uW.value.toArray()].map(v => +v.toFixed(3)) };
+  R3.dirty = false;
+  return true;
+};
+R3.show = on => { if (canvas) canvas.style.display = on ? '' : 'none'; };
+R3.pending = () => [...PANO.values()].some(p => Object.values(p.loading).some(Boolean));
