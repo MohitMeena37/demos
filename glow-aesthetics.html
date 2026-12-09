@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Glow · four branches, one front desk · a working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--quartz:#f6e9ec;--ink:#2a1f2d;--gold:#c8a04a;--peach:#ffc9a8;--mut:#76626f;--line:#e5d2d7;--s:'Bodoni Moda',serif;--b:'Karla',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--quartz);-webkit-font-smoothing:antialiased}
+body{color:var(--ink);font:400 15.5px/1.6 var(--b);overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.note{position:sticky;top:0;z-index:40;background:var(--ink);color:#f6e9ec;font-size:12px;text-align:center;padding:6px 10px}
+.top{display:flex;justify-content:space-between;padding:16px 4vw;font-size:13px;color:var(--mut)}
+.top b{font-family:var(--s);font-weight:600;font-size:24px;color:var(--ink);font-style:italic}
+h1,h2,h4{font-family:var(--s);font-weight:400;line-height:1;letter-spacing:-.01em}
+h1{font-size:clamp(46px,5.8vw,98px)}
+h1 i,h2 i{color:var(--gold)}
+h2{font-size:clamp(38px,4.6vw,74px);margin-bottom:18px}
+p{color:#5b4a56;max-width:46ch}
+.desk{display:grid;grid-template-columns:380px 1fr 330px;gap:2vw;min-height:calc(100vh - 90px);padding:0 4vw 3vh;align-items:center}
+.desk .lede{font-size:17px;margin-top:18px}
+#t3d{width:100%;height:calc(100vh - 110px);min-height:520px}
+.ask{margin-top:20px}
+.ask h5{font-size:12.5px;color:var(--mut);font-weight:500;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1.5px solid var(--line);border-radius:30px;padding:8px 13px;font-size:13.5px;background:#fff}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.card{background:#fff;border-radius:24px;padding:20px;box-shadow:0 26px 50px -28px rgba(42,31,45,.45)}
+.card small{font-size:12px;color:var(--mut)}
+.card h4{font-size:30px;margin:4px 0 6px}
+.rows{display:grid;gap:6px;margin:12px 0;font-size:13.5px}
+.rows div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:7px}
+.rows span{color:var(--mut)}
+.alt{display:grid;gap:6px;margin-top:6px}
+.alt button{display:flex;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;font-size:13px}
+.alt button.on{border-color:var(--gold);background:#fbf3e3}
+.alt button em{font-style:normal;color:var(--mut)}
+.hold{width:100%;margin-top:12px;background:var(--gold);color:#fff;font-weight:700;border-radius:12px;padding:12px}
+.okm{font-size:12.5px;color:var(--ink);margin-top:8px;min-height:18px}
+/* numbers */
+.eight{background:var(--ink);color:#f6e9ec;padding:12vh 4vw;display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:center}
+.eight h2{color:#fff}.eight p{color:#cdb9c4}
+.grid8{display:grid;grid-template-columns:1fr 1fr;gap:8px;transition:.6s}
+.n{background:#3a2c3e;border-radius:12px;padding:11px 13px;font-size:13px;transition:.6s}
+.n b{display:block;font-size:15px;letter-spacing:.01em;direction:ltr}
+.n small{color:#cdb9c4}
+.n.bad b{color:#ffb4a8}
+.grid8.one .n{opacity:.25;transform:scale(.96)}
+.onebox{margin-top:10px;background:var(--gold);color:var(--ink);border-radius:14px;padding:14px 16px;display:none;justify-content:space-between;align-items:center}
+.grid8.one+.onebox{display:flex}
+.tg{margin-top:20px;display:inline-flex;border:1.5px solid #6f5c6b;border-radius:30px;padding:3px}
+.tg button{padding:8px 16px;border-radius:30px;font-size:13.5px;color:#cdb9c4}.tg button.on{background:#fff;color:var(--ink);font-weight:700}
+/* app */
+.app{padding:12vh 4vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.flow{display:grid;gap:10px}
+.fl{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:#fff;border-radius:16px;padding:14px}
+.fl b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--quartz);font-family:var(--s);font-size:20px;font-weight:400}
+.fl h4{font-size:20px;margin-bottom:2px}
+.fl p{font-size:13.5px}
+/* manager */
+.mgr{padding:12vh 4vw;background:#fff;display:grid;grid-template-columns:1fr 600px;gap:5vw;align-items:center}
+.tbl{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tr{display:grid;grid-template-columns:1.3fr repeat(3,1fr);font-size:13.5px;border-top:1px solid var(--line)}
+.tr:first-child{border-top:0;background:var(--quartz);font-weight:700;font-size:12.5px}
+.tr div{padding:11px 12px}
+.tr .hi{color:#b4473a;font-weight:700}.tr .lo{color:#9a7420;font-weight:700}
+.plan{padding:12vh 4vw}
+.plan .g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px}
+.plan .g div{border-top:1px solid var(--ink);padding-top:14px}
+.plan small{font-size:12px;color:var(--gold);font-weight:700}
+.plan h4{font-size:26px;margin:6px 0}
+.plan p{font-size:13.5px}
+.close{background:var(--gold);color:var(--ink);padding:13vh 4vw 8vh}
+.close h2{font-size:clamp(56px,8.5vw,140px)}.close h2 i{color:#fff}
+.close p{color:#3b2e24}
+.close .r{display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;align-items:end;margin-top:6vh}
+.close a{display:inline-block;margin-top:22px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px 26px}
+.sig{font-size:14px;line-height:1.75}
+footer{display:flex;justify-content:space-between;gap:20px;padding:16px 4vw;font-size:12px;color:var(--mut)}
+@media(max-width:1150px){.desk{grid-template-columns:1fr 1fr}.desk>div:first-child{grid-column:1/3}#t3d{height:460px;min-height:0}.eight,.app,.mgr{grid-template-columns:1fr}.plan .g{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.desk{grid-template-columns:1fr}.desk>div:first-child{grid-column:1}#t3d{height:380px}.plan .g{grid-template-columns:1fr}.close .r{grid-template-columns:1fr}.top span{display:none}.tr{font-size:12px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="note">Concept prepared for Glow Aesthetics by The Beyond Horizon. Not affiliated. Sample data only, not medical advice.</div>
+<div class="top"><b>Glow</b><span>A working concept for the Glow team, Al Barsha, BurJuman, Sahara Centre and Deira City Centre</span></div>
+
+<section class="desk">
+ <div>
+  <h1>Four branches. <i>One</i> front desk.</h1>
+  <p class="lede">Each branch is a tower of today's hours. Lit cubes are free times. Tell it what you want and the nearest free time across all four branches lights up.</p>
+  <div class="ask"><h5>What would you like?</h5><div class="chips" id="tx"></div></div>
+  <div class="ask"><h5>Where are you coming from?</h5><div class="chips" id="from"></div></div>
+ </div>
+ <canvas id="t3d" aria-label="3D towers of free times at Glow's four branches"></canvas>
+ <div class="card" id="card"></div>
+</section>
+
+<section class="eight">
+ <div><h2>Eight numbers on one page.</h2><p>Your homepage lists eight phone numbers across four branches, plus one WhatsApp. One of them is written as +9710565487001 with an extra zero, and another as +97156 8985301. A patient who messaged BurJuman last month and calls Deira today starts again from zero.</p>
+  <div class="tg"><button class="on" id="g1">As it is</button><button id="g2">One front desk</button></div></div>
+ <div><div class="grid8" id="grid8"></div><div class="onebox"><div><small style="color:#5a4520">Every number lands in one inbox, routed to the branch</small><b style="display:block;font-size:20px">Glow front desk</b></div><span>with history</span></div></div>
+</section>
+
+<section class="app">
+ <div><h2>Alongside your <i>app.</i></h2><p>You already have the Glow Aesthetics app on the App Store and Google Play. This does not replace it. It feeds it: every WhatsApp, call and website request becomes a booking the app already knows about.</p></div>
+ <div class="flow">
+  <div class="fl"><b>1</b><div><h4>Patient asks anywhere</h4><p>WhatsApp, any of the eight numbers, the website form or the app.</p></div></div>
+  <div class="fl"><b>2</b><div><h4>Routed to the right branch</h4><p>By treatment, the doctor who does it and the nearest free time.</p></div></div>
+  <div class="fl"><b>3</b><div><h4>Held and confirmed</h4><p>One message from Glow with branch, time and directions.</p></div></div>
+  <div class="fl"><b>4</b><div><h4>Same record everywhere</h4><p>Laser at Deira, HydraFacial at Al Barsha, one patient history.</p></div></div>
+ </div>
+</section>
+
+<section class="mgr">
+ <div><h2>Which branch is <i>busy</i>, which is waiting.</h2><p>With every request in one place, you see where demand is going unmet and where chairs sit empty, branch by branch, treatment by treatment.</p></div>
+ <div class="tbl" id="tbl"></div>
+</section>
+
+<section class="plan"><h2>A long term technical team.</h2><p>The same senior people every month, led by our IIT Roorkee CTO who writes the code himself.</p>
+ <div class="g">
+  <div><small>Month 1</small><h4>One front desk</h4><p>All eight numbers and WhatsApp in one inbox, routed by branch.</p></div>
+  <div><small>Month 2</small><h4>Nearest free time</h4><p>Live slots across four branches on the site and in chat.</p></div>
+  <div><small>Month 4</small><h4>Into your app</h4><p>Every request lands in the app patients already use.</p></div>
+  <div><small>Year 1</small><h4>Branch numbers</h4><p>Demand, empty chairs and repeat visits by branch and treatment.</p></div>
+ </div></section>
+
+<section class="close"><h2>Every request, <i>the right branch.</i></h2>
+ <div class="r"><div><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur. Our CTO is an IIT Roorkee engineer who writes the code himself, and we already run multi stage operations systems in production. Everything here is sample data. If you want this built, we start with a small paid pilot on your front desk.</p><a href="mailto:quantgpttechnologies@gmail.com?subject=Glow%20yes">Reply yes</a></div>
+ <div class="sig">Mohit Meena<br>Co-founder, The Beyond Horizon<br>QuantGPT Technologies Pvt. Ltd.<br>thebeyondhorizon.com</div></div></section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies</span><span>Concept only. Slots and figures are sample. Not medical advice. Not affiliated with Glow Aesthetics.</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+window.BR=[['Al Barsha','09:00 to 21:00',9,12,'+971 56 422 6965'],['BurJuman','10:00 to 22:00',10,12,'+971 56 898 5301'],['Sahara Centre, Sharjah','10:00 to 22:00',10,12,'+971 54 311 3878'],['Deira City Centre','10:00 to 22:00',10,12,'+971 54 333 9158']];
+const TX=['Laser Hair Removal','HydraFacial','Botox for Anti Aging','Skin Brightening IV Drip','PRP Hair Treatment','Dermatology'];
+const FROM=[['Al Barsha',[0,1,3,2]],['Bur Dubai',[1,3,0,2]],['Sharjah',[2,3,1,0]],['Deira',[3,1,2,0]]];
+let tx=0,fr=1;
+$('#tx').innerHTML=TX.map((t,i)=>'<button data-i="'+i+'"'+(i===tx?' class="on"':'')+'>'+t+'</button>').join('');
+$('#from').innerHTML=FROM.map((f,i)=>'<button data-i="'+i+'"'+(i===fr?' class="on"':'')+'>'+f[0]+'</button>').join('');
+// sample free hours per branch per treatment (seeded)
+function free(b,t){const s=[];for(let h=0;h<12;h++){const v=Math.sin((b+1)*13.1+(t+1)*7.7+h*3.3);s.push(v>.25)}return s}
+window.FREE=free;
+function best(){const order=FROM[fr][1];const now=17;let out=[];order.forEach((b,rank)=>{const f=free(b,tx);const open=BR[b][2];for(let h=0;h<12;h++){const hour=open+h;if(f[h]&&hour>=now){out.push({b,h,hour,rank});break}}});out.sort((a,b)=>(a.hour+a.rank*.6)-(b.hour+b.rank*.6));return out}
+let pick=0;
+function card(){const o=best();if(!o.length){$('#card').innerHTML='<h4>No time today</h4>';return}const c=o[Math.min(pick,o.length-1)];window.__light&&window.__light(c.b,c.h,tx);
+ $('#card').innerHTML='<small>Nearest free time, sample</small><h4>'+String(c.hour).padStart(2,'0')+':00 at '+BR[c.b][0]+'</h4><div class="rows"><div><span>Treatment</span><b>'+TX[tx]+'</b></div><div><span>Branch hours</span><b>'+BR[c.b][1]+'</b></div><div><span>From '+FROM[fr][0]+'</span><b>'+['closest','second closest','further','furthest'][c.rank]+'</b></div></div><small>Other branches today</small><div class="alt">'+o.map((x,i)=>'<button data-i="'+i+'" class="'+(i===Math.min(pick,o.length-1)?'on':'')+'"><span>'+BR[x.b][0]+'</span><em>'+String(x.hour).padStart(2,'0')+':00</em></button>').join('')+'</div><button class="hold" id="hold">Hold this time</button><div class="okm" id="okm"></div>';
+ $$('.alt button').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;card()});$('#hold').onclick=()=>{$('#okm').textContent='Held. One message from Glow with branch, time and directions.'}}
+$$('#tx button').forEach(b=>b.onclick=()=>{$$('#tx button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tx=+b.dataset.i;pick=0;card()});
+$$('#from button').forEach(b=>b.onclick=()=>{$$('#from button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fr=+b.dataset.i;pick=0;card()});
+setTimeout(card,300);
+const N=[['Main','+971 56 548 7001'],['Al Barsha','+971 56 422 6965'],['BurJuman','+971 56 898 5301'],['BurJuman','+971 56 508 8898'],['Sahara Centre','+971 54 311 3878'],['Sahara Centre','+971 54 311 4145'],['Deira','+971 54 333 9158'],['Deira','+971 54 333 9139']];
+$('#grid8').innerHTML=N.map(n=>'<div class="n"><small>'+n[0]+'</small><b>'+n[1]+'</b></div>').join('')+'<div class="n bad"><small>Footer link</small><b>+9710565487001</b></div><div class="n bad"><small>BurJuman hero link</small><b>+97156 8985301</b></div>';
+$('#g2').onclick=()=>{$('#grid8').classList.add('one');$('#g2').classList.add('on');$('#g1').classList.remove('on')};$('#g1').onclick=()=>{$('#grid8').classList.remove('one');$('#g1').classList.add('on');$('#g2').classList.remove('on')};
+const TB=[['Laser Hair Removal','hi','lo','hi'],['HydraFacial','lo','hi','lo'],['Botox','hi','hi','lo'],['IV Drip','lo','lo','hi']];
+$('#tbl').innerHTML='<div class="tr"><div>Today, sample</div><div>Al Barsha</div><div>BurJuman</div><div>Deira</div></div>'+TB.map(r=>'<div class="tr"><div>'+r[0]+'</div>'+r.slice(1).map(v=>'<div class="'+v+'">'+(v==='hi'?'turned away 4':'3 chairs empty')+'</div>').join('')+'</div>').join('');
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const cv=document.getElementById('t3d');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(1.75,devicePixelRatio||1));R.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);
+const k=new THREE.DirectionalLight(0xfff1e6,1.2);k.position.set(5,10,7);scene.add(k);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.MeshPhysicalMaterial({color:0xecd3da,roughness:.35,clearcoat:.6,transparent:true,opacity:.85}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+const BR=window.BR;const towers=[];
+const cubeG=new RoundedBoxGeometry(.9,.42,.9,3,.08);
+BR.forEach((b,i)=>{const g=new THREE.Group();const a=-Math.PI*.75+i*Math.PI*.5/1.5;g.position.set((i-1.5)*2.6,0,Math.abs(i-1.5)*-.8);scene.add(g);
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(.85,.95,.16,6),new THREE.MeshPhysicalMaterial({color:0x2a1f2d,roughness:.3,clearcoat:1}));base.position.y=.08;g.add(base);
+ const cubes=[];for(let h=0;h<12;h++){const m=new THREE.Mesh(cubeG,new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.25,transmission:.5,thickness:.5,clearcoat:1,emissive:0xffc9a8,emissiveIntensity:0}));m.position.y=.4+h*.48;g.add(m);cubes.push(m)}
+ // label
+ const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.fillStyle='#2a1f2d';x.font='italic 44px "Bodoni Moda", serif';x.textAlign='center';x.fillText(b[0].split(',')[0],256,62);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.scale.set(2.4,.45,1);s.position.y=6.4;g.add(s);
+ towers.push({g,cubes})});
+const marker=new THREE.Mesh(new THREE.TorusGeometry(.75,.04,12,48),new THREE.MeshBasicMaterial({color:0xc8a04a}));marker.rotation.x=Math.PI/2;scene.add(marker);
+const pl=new THREE.PointLight(0xffb98a,0,4);scene.add(pl);
+let tx=0,sel={b:1,h:3};
+function paint(){towers.forEach((t,b)=>{const f=window.FREE(b,tx);t.cubes.forEach((m,h)=>{const free=f[h];m.userData.free=free;m.material.color.set(free?0xfff8f2:0x3a2c3e);m.material.transmission=free?.35:0;m.material.roughness=free?.2:.5;m.material.emissiveIntensity=free?.18:0})})}
+window.__light=(b,h,t)=>{if(t!==tx){tx=t;paint()}sel={b,h}};paint();
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(scene,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(300,300),.3,.5,.92));comp.addPass(new OutputPass());
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const clock=new THREE.Clock();let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5});
+function loop(){const r=cv.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix();const t=reduce?0:clock.getElapsedTime();
+ towers.forEach((tw,b)=>tw.cubes.forEach((m,h)=>{const on=b===sel.b&&h===sel.h;const target=on?1.4+Math.sin(t*4)*.4:(m.userData.free?.25:0);m.material.emissiveIntensity+=(target-m.material.emissiveIntensity)*.1;m.material.emissive.set(on?0xffa36b:0xffc9a8);const sx=on?1.18:1;m.scale.lerp(new THREE.Vector3(sx,sx,sx),.1)}));
+ const tg=towers[sel.b];const wp=new THREE.Vector3();tg.cubes[sel.h].getWorldPosition(wp);marker.position.lerp(new THREE.Vector3(wp.x,wp.y,wp.z),.12);marker.rotation.z=t*1.5;pl.position.copy(marker.position).add(new THREE.Vector3(0,0,1));pl.intensity=6;
+ cam.position.set(Math.sin(mx*.5)*5,7.5,25);cam.lookAt(0,2.6,0);
+ R.render(scene,cam);requestAnimationFrame(loop)}
+loop();
+</script>
+</body></html>
