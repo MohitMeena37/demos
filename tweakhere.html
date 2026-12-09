@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TweakHere WhatsApp Panel, a concept</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css">
+<style>
+:root{--navy:#0b1650;--blue:#0b8ad4;--yel:#f9da0e;--wa:#25d366;--bg:#f4f6fa;--ink:#0b1650;--mute:#5b6585;--line:#dfe4ef;--red:#ef4444}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;letter-spacing:-1px;text-wrap:balance}
+button,input,textarea,select{font-family:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px)}
+.concept{font-size:11.5px;color:var(--mute);text-align:center;padding:8px;border-bottom:1px solid var(--line);background:#fff}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px max(4vw,18px);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mark{font-weight:800;font-size:18px}.mark i{font-style:normal;color:var(--blue)}
+.badge{font-size:12px;font-weight:600;background:var(--yel);color:var(--navy);padding:4px 10px;border-radius:20px}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;font-weight:600;font-size:15px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+.btn.w{background:var(--wa);border-color:var(--wa);color:#04210f}.btn.o{background:#fff;color:var(--navy)}
+#hero{background:var(--navy);color:#fff}
+.hg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:center;padding:40px max(4vw,18px)}
+@media(max-width:960px){.hg{grid-template-columns:minmax(0,1fr)}}
+#hero h1{font-size:clamp(38px,5vw,72px)}
+#hero h1 span{color:var(--yel)}
+#hero p{color:#c9d2f0;font-size:18px;max-width:44ch;margin:16px 0 0}
+#floor{width:100%;aspect-ratio:1.35/1;display:block;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#18256e,#0a1243)}
+.legend{display:flex;gap:14px;font-size:13px;color:#c9d2f0;margin-top:10px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.sec{padding:clamp(56px,8vw,100px) 0}
+.kick{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:10px}
+.intro{color:#3d4870;max-width:62ch;font-size:17px;margin:12px 0 0}
+.panelapp{display:grid;grid-template-columns:220px minmax(0,1fr) 340px;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;min-height:540px}
+@media(max-width:1000px){.panelapp{grid-template-columns:minmax(0,1fr)}}
+.side{background:#f8f9fc;border-right:1px solid var(--line);padding:14px}
+.side button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mute);cursor:pointer}
+.side button.on{background:#e6f2fb;color:var(--navy)}
+.main{padding:18px;border-right:1px solid var(--line)}
+.view{display:none}.view.on{display:block}
+.conv{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:12px;cursor:pointer}
+.conv:hover,.conv.on{background:#f1f5fb}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
+.conv small{display:block;color:var(--mute);font-size:12.5px}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:#e6f2fb;color:var(--blue)}
+.tag.r{background:#fdecec;color:var(--red)}.tag.g{background:#e8f8ef;color:#15803d}
+.phone{background:#e9e2d6;display:flex;flex-direction:column}
+.ph{background:#075e54;color:#fff;padding:12px 14px;font-weight:600;font-size:14px}
+.ph small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.chat{flex:1;padding:12px;overflow:auto;display:flex;flex-direction:column;gap:6px;max-height:420px}
+.b{max-width:85%;padding:8px 10px;border-radius:10px;font-size:13.5px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .25s both;white-space:pre-line}
+.b.in{background:#fff;align-self:flex-start}.b.out{background:#d9fdd3;align-self:flex-end}
+.b em{display:block;font-style:normal;font-size:10.5px;color:#667;text-align:right;margin-top:2px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.comp{display:flex;gap:6px;padding:10px;background:#f0f0f0}
+.comp input{flex:1;min-height:42px;border-radius:21px;border:0;padding:0 14px;font-size:14px}
+.qr{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 10px;background:#f0f0f0}
+.qr button{border:1px solid #cfd8e3;background:#fff;border-radius:16px;padding:5px 10px;font-size:12.5px;cursor:pointer}
+.rule{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.rule b{font-size:14px}.rule p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.tg{width:46px;height:26px;border-radius:13px;background:#cbd3e1;position:relative;cursor:pointer;border:0}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .25s}
+.tg.on{background:var(--wa)}.tg.on::after{left:23px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:#f8f9fc;border-radius:14px;padding:14px}.kpi b{display:block;font-size:28px}.kpi span{font-size:12.5px;color:var(--mute)}
+.tpl{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.tpl textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;margin-top:8px}
+.letter{max-width:760px;margin:auto;background:var(--navy);color:#fff;border-radius:22px;padding:clamp(28px,5vw,60px)}
+.letter h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:18px}.letter p{font-size:18px;line-height:1.6;color:#d3dbf5}
+.sig{font:600 50px Caveat,cursive;margin-top:10px}
+.fine{max-width:760px;margin:22px auto 60px;font-size:12.5px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="concept">A concept by The Beyond Horizon for TweakHere Technocrat. Not affiliated. Every plant, contact, order and message is sample data. No real WhatsApp message is sent.</div>
+<nav><span class="mark">TweakHere<i>.</i> WhatsApp Panel</span><span class="badge">Your site says coming soon. Here it is.</span></nav>
+<section id="hero"><div class="wrap hg">
+  <div>
+    <h1>Run the factory <span>from WhatsApp.</span></h1>
+    <p>Your production software and your WhatsApp Business API panel, joined. A machine stops, the supervisor knows in seconds. A dealer asks where his order is, the reply comes from the floor itself. Click a machine to break it.</p>
+    <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap"><button class="btn w" id="breakBtn">Break a machine</button><button class="btn o" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">Open the panel</button></div>
+  </div>
+  <div><canvas id="floor" aria-label="3D production floor with five machines. Click one to mark a breakdown."></canvas>
+  <div class="legend"><span><i style="background:#25d366"></i>running</span><span><i style="background:#f9da0e"></i>changeover</span><span><i style="background:#ef4444"></i>stopped, alert sent</span></div></div>
+</div></section>
+
+<section class="sec" id="app"><div class="wrap">
+  <div class="kick">The panel, working</div>
+  <h2>Inbox, automations and broadcasts, wired to the floor.</h2>
+  <p class="intro">Try it. Type <b>status WO-112</b> as the dealer, switch automations on and off, or break a machine above and watch the alert land.</p>
+  <div class="panelapp">
+    <div class="side" role="tablist"><button class="on" data-v="inbox">Inbox</button><button data-v="auto">Automations</button><button data-v="bc">Broadcasts</button><button data-v="stats">Insights</button></div>
+    <div class="main">
+      <div class="view on" id="inbox"><div id="convs"></div></div>
+      <div class="view" id="auto"><b>When this happens, send this</b><div id="rules"></div></div>
+      <div class="view" id="bc"><b>Broadcast to dealers</b>
+        <div class="tpl"><label for="seg" style="font-size:13px;color:var(--mute)">Send to</label><select id="seg" style="display:block;margin-top:6px;min-height:40px;border-radius:10px;border:1px solid var(--line);padding:0 10px"><option>All dealers, Rajasthan (sample, 214)</option><option>Dealers with open orders (sample, 38)</option></select>
+          <textarea id="bct">Namaste {{name}}, new price list for marble tiles is live from 15 Dec. Reply PRICE to get it as a PDF.</textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap"><button class="btn w" id="sendbc">Send broadcast</button><span id="bcs" style="font-size:13px;color:var(--mute)"></span></div></div></div>
+      <div class="view" id="stats"><div class="kpis"><div class="kpi"><span>Messages today</span><b id="s1">0</b></div><div class="kpi"><span>Replied by automation</span><b id="s2">0</b></div><div class="kpi"><span>Downtime alerts</span><b id="s3" style="color:var(--red)">0</b></div></div>
+        <p style="font-size:13px;color:var(--mute);margin-top:14px">Counts update as you use the panel.</p></div>
+    </div>
+    <div class="phone"><div class="ph" id="phh">Gupta Traders, dealer<small>+91 98XXX XX210 · sample</small></div><div class="chat" id="chat"></div>
+      <div class="qr" id="qr"></div>
+      <div class="comp"><input id="msg" placeholder="Type as the contact" aria-label="Message"><button class="btn w" id="send" style="min-height:42px;border-radius:21px">Send</button></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="letter">
+    <h2>We would like to build it with TweakHere.</h2>
+    <p>You have fifteen years of clients across manufacturing, trading and government in Jaipur, and a WhatsApp panel already promised on your site. We would build that panel and the factory side behind it, under the TweakHere name, and stay on as your engineering team on a monthly plan, for years. We already run a nine stage factory system in production.</p>
+    <p>The Beyond Horizon is a product engineering studio in Rajasthan working in Go, Next.js and Flutter, and our CTO is from IIT Roorkee.</p>
+    <div class="sig">Divyansh</div><div style="font-size:14px;color:#a7b3dd">The Beyond Horizon · contact@thebeyondhorizon.com</div>
+  </div>
+  <p class="fine">A concept made for TweakHere Technocrat by The Beyond Horizon. Not affiliated. The WhatsApp Business API panel marked coming soon, the production software and the industries come from tweakhere.com and Abhishek Agrawal's LinkedIn. The plant, machines, contacts, orders and messages are sample data.</p>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+const ST={msgs:0,auto:0,alerts:0};const stats=()=>{$('#s1').textContent=ST.msgs;$('#s2').textContent=ST.auto;$('#s3').textContent=ST.alerts};
+/* ---------- conversations ---------- */
+const C=[{id:'dealer',n:'Gupta Traders',r:'dealer',col:'#0b8ad4',ph:'+91 98XXX XX210',log:[['in','Bhai WO-112 ka maal kab tak niklega?'],['out','Type status WO-112 to get a live update from the floor.']]},
+ {id:'sup',n:'Ramesh, shift supervisor',r:'floor',col:'#f59e0b',ph:'+91 97XXX XX448',log:[['out','Good morning Ramesh. Line 2 started at 8:02, all 5 machines running.']]},
+ {id:'owner',n:'Owner, daily summary',r:'owner',col:'#0b1650',ph:'+91 99XXX XX001',log:[['out','Yesterday: 1,240 tiles cut, 2 changeovers, 18 min downtime. 3 orders dispatched.']]}];
+let cur='dealer';
+function convs(){$('#convs').innerHTML=C.map(c=>`<div class="conv ${c.id===cur?'on':''}" data-id="${c.id}" role="button" tabindex="0"><span class="av" style="background:${c.col}">${c.n[0]}</span><span><b style="font-size:14px">${esc(c.n)}</b><small>${esc(c.log[c.log.length-1][1].slice(0,60))}</small></span><span class="tag ${c.r==='floor'?'r':c.r==='owner'?'g':''}">${c.r}</span></div>`).join('');
+ document.querySelectorAll('.conv').forEach(e=>{const f=()=>{cur=e.dataset.id;convs();chat()};e.onclick=f;e.onkeydown=k=>{if(k.key==='Enter')f()}})}
+function chat(){const c=C.find(x=>x.id===cur);$('#phh').innerHTML=`${esc(c.n)}<small>${c.ph} · sample</small>`;$('#chat').innerHTML=c.log.map(m=>`<div class="b ${m[0]}">${esc(m[1])}<em>${m[2]||'9:4'+(m[1].length%9)+' am'}</em></div>`).join('');$('#chat').scrollTop=1e5;
+ const Q={dealer:['status WO-112','PRICE','talk to sales'],sup:['done M3','status line 2'],owner:['today','downtime']}[cur];$('#qr').innerHTML=Q.map(q=>`<button>${q}</button>`).join('');document.querySelectorAll('#qr button').forEach(b=>b.onclick=()=>{$('#msg').value=b.textContent;send()})}
+function push(id,dir,txt){const c=C.find(x=>x.id===id);c.log.push([dir,txt,now()]);ST.msgs++;stats();if(id===cur)chat();convs()}
+/* ---------- floor state ---------- */
+const MACH=[['M1','Block cutter'],['M2','Gang saw'],['M3','Polishing line'],['M4','Edge cutter'],['M5','Packing']];const state=[0,0,0,1,0];/*0 run 1 changeover 2 stopped*/
+const ORD={'WO-112':{item:'Marble tile 2x2, 1,800 pcs',stage:2,eta:'Fri 11 Dec'}};
+function reply(id,txt){const t=txt.trim().toLowerCase();
+ if(id==='dealer'){if(/status\s*wo-?112/.test(t)){const o=ORD['WO-112'];const st=MACH[o.stage];const blocked=state[o.stage]===2;return `WO-112 · ${o.item}\nNow at ${st[0]} ${st[1]}${blocked?' (machine stopped, team on it)':''}\nExpected dispatch ${blocked?'Sat 12 Dec':o.eta}`}
+  if(/price/.test(t))return 'Here is the new price list (PDF, sample). Valid from 15 Dec.';if(/sales|call/.test(t))return 'Connecting you to Anil from sales. He will call within 15 minutes.';return 'Thanks. Type status WO-112, PRICE or talk to sales.'}
+ if(id==='sup'){const m=t.match(/done\s*(m\d)/);if(m){const i=MACH.findIndex(x=>x[0].toLowerCase()===m[1]);if(i>=0){state[i]=0;return `${MACH[i][0]} marked running at ${now()}. Downtime logged.`}}if(/status/.test(t))return MACH.map((m,i)=>`${m[0]} ${['running','changeover','STOPPED'][state[i]]}`).join('\n');return 'Reply done M3 when a machine is back, or status line 2.'}
+ if(id==='owner'){if(/down/.test(t))return 'Downtime today: '+state.filter(s=>s===2).length+' machine stopped now. 18 min yesterday.';return 'Today so far: 640 tiles cut, WO-112 at polishing, 1 dispatch pending.'}}
+function send(){const v=$('#msg').value.trim();if(!v)return;$('#msg').value='';push(cur,'in',v);if(rules[0].on||cur!=='dealer'){setTimeout(()=>{push(cur,'out',reply(cur,v));ST.auto++;stats()},RM?0:650)}else{setTimeout(()=>push(cur,'out','(Auto reply is off. Waiting for a person.)'),400)}}
+$('#send').onclick=send;$('#msg').onkeydown=e=>{if(e.key==='Enter')send()};
+/* ---------- automations ---------- */
+const rules=[{n:'Dealer asks for order status',d:'Reply with the live stage and dispatch date from production',on:true},{n:'Machine stops',d:'Alert the shift supervisor and the owner within 10 seconds',on:true},{n:'Order dispatched',d:'Send the dealer the vehicle number and invoice PDF',on:true},{n:'Daily summary at 8 pm',d:'Output, downtime and dispatches to the owner',on:false}];
+function drawRules(){$('#rules').innerHTML=rules.map((r,i)=>`<div class="rule"><div><b>${r.n}</b><p>${r.d}</p></div><button class="tg ${r.on?'on':''}" data-i="${i}" aria-pressed="${r.on}" aria-label="${r.n}"></button></div>`).join('');document.querySelectorAll('.tg').forEach(b=>b.onclick=()=>{rules[+b.dataset.i].on=!rules[+b.dataset.i].on;drawRules()})}drawRules();
+document.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.side button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v))});
+$('#sendbc').onclick=()=>{const n=$('#seg').selectedIndex?38:214;let k=0;$('#bcs').textContent='Sending...';const t=setInterval(()=>{k=Math.min(n,k+Math.ceil(n/12));$('#bcs').textContent=`${k} of ${n} delivered (sample)`;if(k>=n){clearInterval(t);ST.msgs+=n;stats()}},RM?0:120)};
+convs();chat();stats();
+/* ---------- 3D floor ---------- */
+const cv=$('#floor');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(34,1.35,.1,100);cam.position.set(8,8.5,10);cam.lookAt(0,0,0);
+S.add(new THREE.HemisphereLight(0xdfe6ff,0x0b1650,1.2));const dl=new THREE.DirectionalLight(0xffffff,1.5);dl.position.set(5,10,6);S.add(dl);
+const fl=new THREE.Mesh(new THREE.BoxGeometry(14,.2,6),new THREE.MeshStandardMaterial({color:0x1a2463,roughness:.8}));fl.position.y=-.1;S.add(fl);
+const belt=new THREE.Mesh(new THREE.BoxGeometry(12.4,.18,1),new THREE.MeshStandardMaterial({color:0x2b347a,roughness:.5}));belt.position.set(0,.1,1.6);S.add(belt);
+const COLS=[0x25d366,0xf9da0e,0xef4444];const machines=[];
+MACH.forEach((m,i)=>{const g=new THREE.Group();g.position.set(-5+i*2.5,0,-.6);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.3+(i%2)*.4,1.6),new THREE.MeshStandardMaterial({color:0xc9d2e6,metalness:.4,roughness:.4}));body.position.y=(1.3+(i%2)*.4)/2;g.add(body);
+ const top=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.5,20),new THREE.MeshStandardMaterial({color:0x8794b8,metalness:.6,roughness:.3}));top.position.set(.3,body.position.y*2+.25,0);g.add(top);
+ const lamp=new THREE.Mesh(new THREE.SphereGeometry(.17,18,18),new THREE.MeshStandardMaterial({color:COLS[0],emissive:COLS[0],emissiveIntensity:1.4}));lamp.position.set(-.55,body.position.y*2+.2,.55);g.add(lamp);
+ const light=new THREE.PointLight(COLS[0],1.5,3);light.position.copy(lamp.position);g.add(light);
+ const spin=new THREE.Mesh(new THREE.TorusGeometry(.4,.07,8,24),new THREE.MeshStandardMaterial({color:0x0b8ad4,metalness:.5}));spin.position.set(0,body.position.y,.82);g.add(spin);
+ g.userData={i,lamp,light,spin,body};S.add(g);machines.push(g)});
+const boxes=[];for(let i=0;i<9;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.5,.32,.5),new THREE.MeshStandardMaterial({color:0xe8d8bd}));b.position.set(-6+i*1.4,.35,1.6);S.add(b);boxes.push(b)}
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+function breakM(i){if(state[i]===2){state[i]=0;return}state[i]=2;ST.alerts++;stats();
+ if(rules[1].on){setTimeout(()=>{push('sup','out',`ALERT ${MACH[i][0]} ${MACH[i][1]} stopped at ${now()}. Reply done ${MACH[i][0]} when it is back.`);push('owner','out',`${MACH[i][0]} ${MACH[i][1]} stopped. Supervisor Ramesh notified.`);ST.auto+=2;stats()},RM?0:500)}}
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();mv.x=((e.clientX-r.left)/r.width)*2-1;mv.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(mv,cam);const hit=ray.intersectObjects(machines,true)[0];if(hit){let o=hit.object;while(o&&!o.userData.lamp)o=o.parent;if(o)breakM(o.userData.i)}});
+$('#breakBtn').onclick=()=>{const i=state.findIndex(s=>s!==2);breakM(i<0?2:2)};
+function sz(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',sz);sz();
+function loop(n){const t=n/1000;machines.forEach(g=>{const s=state[g.userData.i];const c=COLS[s];g.userData.lamp.material.color.setHex(c);g.userData.lamp.material.emissive.setHex(c);g.userData.light.color.setHex(c);g.userData.light.intensity=s===2?(1.5+Math.sin(t*8)*1.2):1.5;if(s===0)g.userData.spin.rotation.z+=.08;g.userData.body.position.x=s===2?Math.sin(t*30)*.01:0});
+ const stopped=state.some(s=>s===2);if(!stopped)boxes.forEach(b=>{b.position.x+=.02;if(b.position.x>6.2)b.position.x=-6.2});
+ R.render(S,cam);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+window.__ready=true;
+}
+</script>
+</body>
+</html>
