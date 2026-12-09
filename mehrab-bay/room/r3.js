@@ -72,11 +72,14 @@ vec3 grab(sampler2D T, sampler2D M, float hasM, vec2 uv, vec4 g){
   }
   return textureGrad(T, uv, g.xy, g.zw).rgb * gain;
 }
-vec2 vis(sampler2D D, vec3 d){                          // x: does the photo see this point; y: how far it is from an edge in the photo
+vec2 vis(sampler2D D, vec3 d, float al){                // x: does the photo see this point; y: how far it is from an edge in the photo; al: how closely the camera looks along the photo's line
   float dist = length(d);
-  if (dist > 400.) return vec2(1.);                        // the far sphere: every photo sees the sky
+  if (dist > 400. || al > .99998) return vec2(1.);         // the far sphere, or the camera on the photo's own line: the photo saw exactly this
   vec3 t1 = normalize(cross(d, abs(d.z) < .9 * dist ? vec3(0., 0., 1.) : vec3(1., 0., 0.))), t2 = normalize(cross(d, t1));
-  float e = dist * 1.6 / CS;                               // about one texel of the visibility map, at this distance
+  // about one texel of the visibility map, at this distance. The wider test guards against a photo painting what it could not see
+  // from where it stood; when the camera looks along the photo's own line there is nothing to guard against, and the wide test
+  // would wrongly reject the ring of pixels round every outline (the black outlines Mohit saw standing on a spot, 9 Dec 16:45)
+  float e = dist * 1.6 / CS * (1. - smoothstep(.9995, .99998, al));
   float s0 = seen(D, d), sa = seen(D, d + t1 * e), sb = seen(D, d - t1 * e), sc = seen(D, d + t2 * e), sd = seen(D, d - t2 * e);
   float lo = min(s0, min(min(sa, sb), min(sc, sd))), hi = max(s0, max(max(sa, sb), max(sc, sd)));
   // near the outline of something in this photo (a chair's edge, a post) the photo's pixels mix front and back:
@@ -106,15 +109,15 @@ void main(){
   vec2 u0, u1, u2, u3; vec4 g0, g1, g2, g3;
   slope(d0, u0, g0); slope(d1, u1, g1); slope(d2, u2, g2); slope(d3, u3, g3);
   // a photo that looks at this point along nearly the camera's own line shows it as the camera would: it gets most weight
-  vec4 a = pow(max(vec4(dot(normalize(d0), vd), dot(normalize(d1), vd), dot(normalize(d2), vd), dot(normalize(d3), vd)), 0.), vec4(24.));
+  vec4 al = vec4(dot(normalize(d0), vd), dot(normalize(d1), vd), dot(normalize(d2), vd), dot(normalize(d3), vd)), a = pow(max(al, 0.), vec4(24.));
   vec4 r = uW * (.02 + a); float R = .97 * (r.x + r.y + r.z + r.w);
   // Photos are read in order of weight and the reading stops once those read see what the camera sees. Standing near a photo
   // that is the first one alone; between photos, or where something hides the floor, two to four.
   vec3 acc = vec3(0.); float s = 0., cover = 0., conf = 0.; vec2 v;
-  if (r.x > 0.) { v = vis(uD0, d0); conf = max(conf, v.x); cover += r.x * v.x; float q = r.x * v.x * v.y; if (q > 0.) { acc += grab(uT0, uM0, uHasM.x, u0, g0) * q; s += q; } }
-  if (cover < R && r.y > 0.) { v = vis(uD1, d1); conf = max(conf, v.x); cover += r.y * v.x; float q = r.y * v.x * v.y; if (q > 0.) { acc += grab(uT1, uM1, uHasM.y, u1, g1) * q; s += q; } }
-  if (cover < R && r.z > 0.) { v = vis(uD2, d2); conf = max(conf, v.x); cover += r.z * v.x; float q = r.z * v.x * v.y; if (q > 0.) { acc += grab(uT2, uM2, uHasM.z, u2, g2) * q; s += q; } }
-  if (cover < R && r.w > 0.) { v = vis(uD3, d3); conf = max(conf, v.x); cover += r.w * v.x; float q = r.w * v.x * v.y; if (q > 0.) { acc += grab(uT3, uM3, uHasM.w, u3, g3) * q; s += q; } }
+  if (r.x > 0.) { v = vis(uD0, d0, al.x); conf = max(conf, v.x); cover += r.x * v.x; float q = r.x * v.x * v.y; if (q > 0.) { acc += grab(uT0, uM0, uHasM.x, u0, g0) * q; s += q; } }
+  if (cover < R && r.y > 0.) { v = vis(uD1, d1, al.y); conf = max(conf, v.x); cover += r.y * v.x; float q = r.y * v.x * v.y; if (q > 0.) { acc += grab(uT1, uM1, uHasM.y, u1, g1) * q; s += q; } }
+  if (cover < R && r.z > 0.) { v = vis(uD2, d2, al.z); conf = max(conf, v.x); cover += r.z * v.x; float q = r.z * v.x * v.y; if (q > 0.) { acc += grab(uT2, uM2, uHasM.z, u2, g2) * q; s += q; } }
+  if (cover < R && r.w > 0.) { v = vis(uD3, d3, al.w); conf = max(conf, v.x); cover += r.w * v.x; float q = r.w * v.x * v.y; if (q > 0.) { acc += grab(uT3, uM3, uHasM.w, u3, g3) * q; s += q; } }
   vec3 col = s > 1e-6 ? acc / s : vec3(0.);
   if (conf < 1.) {                                   // a photo that really sees the point beats any guess: the guess only fills where none does
     vec3 f = r.x >= r.y && r.x >= r.z && r.x >= r.w ? fill(uT0, uD0, d0) : r.y >= r.z && r.y >= r.w ? fill(uT1, uD1, d1) : r.z >= r.w ? fill(uT2, uD2, d2) : fill(uT3, uD3, d3);
