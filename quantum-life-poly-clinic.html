@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Quantum · the glow lab, a working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pearl:#e9eef3;--ink:#101828;--vio:#7b61ff;--cy:#2ec5d3;--rose:#ff7aa8;--mut:#5d6b80;--line:#cfd8e3;--d:'Unbounded',sans-serif;--b:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--pearl);-webkit-font-smoothing:antialiased}
+body{color:var(--ink);font:400 15.5px/1.6 var(--b);overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--vio);outline-offset:3px}
+.note{position:sticky;top:0;z-index:40;background:var(--ink);color:#e9eef3;font-size:12px;text-align:center;padding:6px 10px}
+.top{display:flex;justify-content:space-between;padding:16px 4vw;font-size:13px;color:var(--mut)}
+.top b{font-family:var(--d);font-weight:500;font-size:17px;color:var(--ink);letter-spacing:.04em}
+h1,h2,h4{font-family:var(--d);font-weight:500;letter-spacing:-.03em;line-height:1.02}
+h1{font-size:clamp(34px,3.8vw,62px)}
+h2{font-size:clamp(30px,3.6vw,58px);margin-bottom:18px}
+.holo{background:linear-gradient(100deg,var(--vio),var(--cy) 50%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:#3c4a60;max-width:46ch}
+.lab{display:grid;grid-template-columns:360px 1fr 330px;gap:2vw;min-height:calc(100vh - 90px);padding:0 4vw 3vh;align-items:center}
+.lab .lede{font-size:17px;margin-top:18px}
+#s3d{width:100%;height:calc(100vh - 110px);min-height:520px}
+.tx{display:grid;gap:7px;margin-top:20px}
+.tx button{display:grid;grid-template-columns:1fr auto;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:600;font-size:14px;background:#fff;transition:.15s}
+.tx button small{font-weight:400;font-size:12px;color:var(--mut)}
+.tx button em{font-style:normal;font-size:11.5px;color:var(--mut);align-self:center}
+.tx button.on{border-color:var(--ink);background:var(--ink);color:#fff}.tx button.on small,.tx button.on em{color:#b9c3d3}
+.panel{background:#fff;border-radius:20px;padding:20px;box-shadow:0 24px 50px -28px rgba(16,24,40,.45)}
+.panel small{font-size:12px;color:var(--mut)}
+.panel h4{font-size:22px;margin:4px 0 8px}
+.depth{display:grid;gap:4px;margin:12px 0}
+.depth div{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:8px;font-size:13px;background:#f3f6f9;transition:.3s}
+.depth div.hit{background:var(--ink);color:#fff}
+.depth div i{font-style:normal;font-size:11.5px;opacity:.7}
+.sess{margin-top:8px}
+.sess input{width:100%;accent-color:var(--vio)}
+.sess .l{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.who{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:13.5px;display:flex;justify-content:space-between}
+.who span{color:var(--mut)}
+.bk{width:100%;margin-top:12px;background:linear-gradient(100deg,var(--vio),var(--cy));color:#fff;font-weight:600;border-radius:12px;padding:12px}
+.okm{font-size:12.5px;color:var(--vio);margin-top:8px;min-height:18px}
+.disc{font-size:11.5px;color:var(--mut);margin-top:6px}
+/* team */
+.team{background:var(--ink);color:#e9eef3;padding:12vh 4vw;display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:center}
+.team h2{color:#fff}.team p{color:#a9b5c8}
+.qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.qs button{border:1px solid #3a4660;border-radius:30px;padding:8px 14px;font-size:13.5px;color:#d3dbe8}
+.qs button.on{background:#fff;color:var(--ink);border-color:#fff}
+.ring{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.doc{border:1px solid #2a3550;border-radius:16px;padding:14px;transition:.35s;opacity:.45}
+.doc.on{opacity:1;border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 16px 40px -20px var(--cy)}
+.doc .av{width:44px;height:44px;border-radius:50%;margin-bottom:10px;background:linear-gradient(135deg,var(--vio),var(--cy))}
+.doc b{display:block;font-size:14px}
+.doc small{color:#a9b5c8;font-size:12px}
+.nums{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.nums span{font-size:13px;border:1px dashed #5b6a85;border-radius:10px;padding:8px 12px;color:#d3dbe8}
+/* app */
+.app{padding:12vh 4vw;display:grid;grid-template-columns:380px 1fr;gap:6vw;align-items:center}
+.phone{width:350px;border-radius:44px;background:var(--ink);padding:12px;box-shadow:0 40px 80px -30px rgba(16,24,40,.6)}
+.scr{background:#fff;border-radius:34px;padding:22px 18px;min-height:590px}
+.scr small{font-size:12px;color:var(--mut)}
+.scr h4{font-size:20px;margin:2px 0 14px}
+.ba{position:relative;height:190px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#f3d5c9,#e7b9a8)}
+.ba .af{position:absolute;inset:0;background:linear-gradient(135deg,#f9e6dd,#f1cfc1);clip-path:inset(0 0 0 50%)}
+.ba .tex{position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(160,80,60,.35) 0 3px,transparent 4px) 0 0/18px 18px,radial-gradient(circle at 70% 70%,rgba(160,80,60,.25) 0 2px,transparent 3px) 0 0/14px 14px;clip-path:inset(0 50% 0 0)}
+.ba input{position:absolute;inset:auto 10px 10px 10px;width:calc(100% - 20px);accent-color:var(--vio)}
+.ba .lb{position:absolute;top:10px;font-size:11px;background:rgba(16,24,40,.75);color:#fff;border-radius:20px;padding:2px 8px}
+.tl{display:grid;gap:6px;margin-top:12px}
+.tl div{display:flex;justify-content:space-between;background:#f3f6f9;border-radius:12px;padding:9px 12px;font-size:13px}
+.tl div i{font-style:normal;color:var(--mut);font-size:12px}
+.tl .nx{outline:1.5px solid var(--vio)}.tl .nx i{color:var(--vio)}
+.plan{padding:12vh 4vw;background:#fff}
+.plan .g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.plan .g div{border-radius:16px;padding:18px;background:var(--pearl)}
+.plan small{font-size:12px;color:var(--vio);font-weight:600}
+.plan h4{font-size:17px;margin:8px 0}
+.plan p{font-size:13.5px}
+.close{background:var(--ink);color:#fff;padding:13vh 4vw 8vh}
+.close h2{color:#fff;font-size:clamp(44px,6.6vw,110px)}
+.close p{color:#a9b5c8}
+.close .r{display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;align-items:end;margin-top:6vh}
+.close a{display:inline-block;margin-top:22px;background:linear-gradient(100deg,var(--vio),var(--cy));color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:14px 26px}
+.sig{font-size:14px;line-height:1.75;color:#cfd8e3}
+footer{display:flex;justify-content:space-between;gap:20px;padding:16px 4vw;font-size:12px;color:var(--mut)}
+@media(max-width:1150px){.lab{grid-template-columns:1fr 1fr}.lab>div:first-child{grid-column:1/3}#s3d{height:460px;min-height:0}.team,.app{grid-template-columns:1fr}.plan .g{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.lab{grid-template-columns:1fr}.lab>div:first-child{grid-column:1}#s3d{height:380px}.ring{grid-template-columns:1fr 1fr}.plan .g{grid-template-columns:1fr}.close .r{grid-template-columns:1fr}.top span{display:none}.phone{width:100%}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="note">Concept prepared for Quantum Life Poly Clinic by The Beyond Horizon. Not affiliated. Sample data only, not medical advice.</div>
+<div class="top"><b>QUANTUM</b><span>A working concept for The Quantum Clinics, Jumeirah</span></div>
+
+<section class="lab">
+ <div>
+  <h1>You engineer the glow. <span class="holo">Show the science.</span></h1>
+  <p class="lede">Your site promises the intersection of biotechnology and luxury. Here the skin opens up in 3D, and each treatment shows the layer it works on, how many sessions it takes and who on your team does it.</p>
+  <div class="tx" id="tx"></div>
+ </div>
+ <canvas id="s3d" aria-label="3D cross section of skin layers"></canvas>
+ <div class="panel" id="panel"></div>
+</section>
+
+<section class="team">
+ <div><h2>Six experts. One question to find yours.</h2><p>Your homepage introduces Dalya Sager, Dr Fariha Anwar, Dr Fernando Cabrera, Melina, Dr Hanadi Al Salama and Manal Hkouk. A visitor still has to guess which of them they need, and then pick a WhatsApp number.</p>
+  <div class="qs" id="qs"></div>
+  <div class="nums"><span>+971 56 537 3005 on WhatsApp</span><span>+971 50 274 5514 on WhatsApp</span><span>+971 4 272 1562 to call</span></div></div>
+ <div class="ring" id="ring"></div>
+</section>
+
+<section class="app">
+ <div class="phone"><div class="scr"><small>Patient app, sample</small><h4>Lina, skin plan</h4>
+  <div class="ba"><div class="tex"></div><div class="af"></div><span class="lb" style="left:10px">Week 0</span><span class="lb" style="right:10px">Week 12</span><input type="range" min="0" max="100" value="50" id="bar" aria-label="Compare before and after"></div>
+  <div class="tl"><div>Consultation, Dr Fariha Anwar<i>done</i></div><div>Chemical peel, session 1<i>done</i></div><div class="nx">Skin boosters, session 2<i>Sat 11:00</i></div><div>Chemical peel, session 2<i>Jan</i></div><div>Review and photos<i>Feb</i></div></div>
+  <p style="font-size:11.5px;margin-top:10px;color:var(--mut)">Illustration only. Not a real patient.</p></div></div>
+ <div><h2>Results patients can <span class="holo">see</span> building.</h2><p>Your before and after section shows other people's results. A patient app shows their own: photos taken at each visit, every session in their plan, the next one booked, and aftercare in their language.</p><p>Patients who can see progress come back for session three.</p></div>
+</section>
+
+<section class="plan"><h2>A long term technical team.</h2><p>The same senior people every month, led by our IIT Roorkee CTO who writes the code himself.</p>
+ <div class="g">
+  <div><small>Month 1</small><h4>The glow lab</h4><p>Every treatment explained by depth, sessions and specialist, in English and Arabic.</p></div>
+  <div><small>Month 2</small><h4>One door</h4><p>One question routes to the right expert, one WhatsApp, real slots.</p></div>
+  <div><small>Month 4</small><h4>Patient app</h4><p>Own photos, session plan, aftercare and reminders.</p></div>
+  <div><small>Year 1</small><h4>Courses that finish</h4><p>Multi session plans tracked so patients complete them and rebook.</p></div>
+ </div></section>
+
+<section class="close"><h2>Science you can see.</h2>
+ <div class="r"><div><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur. Our CTO is an IIT Roorkee engineer who writes the code himself, and we already run multi stage operations systems in production. Everything here is sample data. If you want this built, we start with a small paid pilot on your treatment pages.</p><a href="mailto:quantgpttechnologies@gmail.com?subject=Quantum%20yes">Reply yes</a></div>
+ <div class="sig">Mohit Meena<br>Co-founder, The Beyond Horizon<br>QuantGPT Technologies Pvt. Ltd.<br>thebeyondhorizon.com</div></div></section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies</span><span>Concept only. Sessions and layers are simplified illustrations. Not medical advice. Not affiliated with The Quantum Clinics.</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LAY=['Surface','Epidermis','Dermis','Fat layer','Muscle layer'];
+// treatments from their Face menu; depth index into LAY; sessions are sample
+window.TX=[['Facial','Surface clean and hydrate',0,'1, then monthly','Manal Hkouk','Beauty Therapist'],['Chemical Peels','Epidermis renewal',1,'3 to 4','Dr Fariha Anwar','Dermatologist'],['Pigmentation Treatments','Laser into the epidermis',1,'4 to 6','Dalya Sager','Laser Specialist'],['Skin Boosters','Hydration in the dermis',2,'2 to 3','Dr Fariha Anwar','Dermatologist'],['Acne Scar Treatment','Collagen remodelling in the dermis',2,'3 to 5','Dr Fariha Anwar','Dermatologist'],['Non-Surgical Facelift','Energy to the muscle layer',4,'1 to 2','Dr Hanadi Al Salama','General Practitioner']];
+let cur=3,ses=1;
+$('#tx').innerHTML=TX.map((t,i)=>'<button data-i="'+i+'"><span>'+t[0]+'<br><small>'+t[1]+'</small></span><em>'+LAY[t[2]]+'</em></button>').join('');
+function panel(){const t=TX[cur];$('#panel').innerHTML='<small>Works on</small><h4>'+LAY[t[2]]+'</h4><div class="depth">'+LAY.map((l,i)=>'<div class="'+(i===t[2]?'hit':'')+'">'+l+'<i>'+['0 mm','0.1 mm','1 to 2 mm','3 mm+','4 mm+'][i]+'</i></div>').join('')+'</div><small>Sessions, sample</small><div style="font-weight:600;margin-top:2px">'+t[3]+'</div><div class="sess"><input type="range" min="1" max="5" value="'+ses+'" id="ss" aria-label="Session"><div class="l"><span>Session 1</span><span id="sv">Session '+ses+'</span><span>5</span></div></div><div class="who"><span>Who you will see</span><b>'+t[4]+'</b></div><button class="bk" id="bk">Book with '+t[4].split(' ').slice(-1)[0]+'</button><div class="okm" id="okm"></div><div class="disc">Simplified illustration. Not medical advice.</div>';
+ $('#ss').oninput=e=>{ses=+e.target.value;$('#sv').textContent='Session '+ses;window.__ses&&window.__ses(ses)};$('#bk').onclick=()=>{$('#okm').textContent='Request sent. One WhatsApp confirms the time.'}}
+function pick(i){cur=i;$$('#tx button').forEach((b,j)=>b.classList.toggle('on',j===i));panel();window.__depth&&window.__depth(TX[i][2])}
+$$('#tx button').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(3);
+// team router
+const DOC=[['Dalya Sager','Laser Specialist'],['Dr Fariha Anwar','Dermatologist'],['Dr Fernando Cabrera','Plastic Surgeon'],['Melina','Permanent Makeup'],['Dr. Hanadi Al Salama','General Practitioner'],['Manal Hkouk','Beauty Therapist']];
+const Q=[['Acne or scars',1],['Unwanted hair',0],['Lines and lifting',4],['Brows and lips',3],['Surgery questions',2],['A glow facial',5]];
+$('#ring').innerHTML=DOC.map(d=>'<div class="doc"><div class="av"></div><b>'+d[0]+'</b><small>'+d[1]+'</small></div>').join('');
+$('#qs').innerHTML=Q.map((q,i)=>'<button data-i="'+i+'">'+q[0]+'</button>').join('');
+$$('#qs button').forEach(b=>b.onclick=()=>{$$('#qs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const k=Q[+b.dataset.i][1];$$('.doc').forEach((d,j)=>d.classList.toggle('on',j===k))});
+$('#bar').oninput=e=>{const v=e.target.value;$('.ba .af').style.clipPath='inset(0 0 0 '+v+'%)';$('.ba .tex').style.clipPath='inset(0 '+(100-v)+'% 0 0)'};
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const cv=document.getElementById('s3d');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(1.75,devicePixelRatio||1));R.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xffffff,0xc7d0dc,.6));const k=new THREE.DirectionalLight(0xffffff,1.6);k.position.set(4,8,6);scene.add(k);
+const block=new THREE.Group();scene.add(block);block.rotation.set(.38,-.62,0);
+const W=4.4,D=3.2;
+// layers top to bottom: [thickness, color, transmission]
+const L=[[.12,0xf6d9c9,.2],[.32,0xf2c2ad,.25],[1.0,0xec9fa0,.3],[1.0,0xf6dc8e,.2],[.7,0xb85a5a,.1]];
+let y=0;const slabs=[];
+L.forEach(([h,c,tr],i)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(W,h,D,2,Math.min(.04,h/3)),new THREE.MeshPhysicalMaterial({color:c,roughness:.45,transmission:tr,thickness:.6,clearcoat:i<2?.8:.2,emissive:c,emissiveIntensity:0}));y-=h/2;m.position.y=y;y-=h/2+.02;block.add(m);slabs.push(m)});
+const top=slabs[0].position.y+L[0][0]/2;
+// skin texture bumps on top
+const pores=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,8,6),new THREE.MeshStandardMaterial({color:0xefcbb8,roughness:.6}),260);const M4=new THREE.Matrix4();
+for(let i=0;i<260;i++){M4.compose(new THREE.Vector3((Math.random()-.5)*(W-.2),top,(Math.random()-.5)*(D-.2)),new THREE.Quaternion(),new THREE.Vector3(1,.35,1));pores.setMatrixAt(i,M4)}block.add(pores);
+// hair follicles
+for(let i=0;i<7;i++){const x=(Math.random()-.5)*(W-.6),z=(Math.random()-.5)*(D-.6);const f=new THREE.Mesh(new THREE.CylinderGeometry(.03,.06,1.5,8),new THREE.MeshStandardMaterial({color:0x8a5a44}));f.position.set(x,top-.7,z);f.rotation.z=.25;block.add(f);const h=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.6,6),new THREE.MeshStandardMaterial({color:0x2d1d16}));h.position.set(x+.08,top+.25,z);h.rotation.z=.25;block.add(h)}
+// collagen fibres in dermis
+const derY=slabs[2].position.y;const fib=[];
+for(let i=0;i<60;i++){const pts=[];const z=(Math.random()-.5)*(D-.3),x0=-W/2+.15;for(let j=0;j<=6;j++)pts.push(new THREE.Vector3(x0+j*(W-.3)/6,derY+(Math.random()-.5)*.7,z+(Math.random()-.5)*.2));const t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.014,5),new THREE.MeshStandardMaterial({color:0xfff1ea,emissive:0xff9ec0,emissiveIntensity:.3,transparent:true,opacity:.75}));t.visible=i<20;block.add(t);fib.push(t)}
+// fat cells
+const fatY=slabs[3].position.y;const fat=new THREE.InstancedMesh(new THREE.SphereGeometry(.17,14,12),new THREE.MeshPhysicalMaterial({color:0xffe7a3,roughness:.25,transmission:.4,thickness:.4,clearcoat:1}),70);
+let n=0;for(let i=0;i<10;i++)for(let j=0;j<7;j++){M4.compose(new THREE.Vector3(-W/2+.3+i*.42,fatY+(Math.random()-.5)*.5,-D/2+.3+j*.44),new THREE.Quaternion(),new THREE.Vector3(1,1,1).multiplyScalar(.9+Math.random()*.3));fat.setMatrixAt(n++,M4)}block.add(fat);
+// beam that drills to a depth
+const beam=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1,24,1,true),new THREE.MeshBasicMaterial({color:0x7b61ff,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));block.add(beam);
+const halo=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,1,32,1,true),new THREE.MeshBasicMaterial({color:0x2ec5d3,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));block.add(halo);
+const tip=new THREE.Mesh(new THREE.SphereGeometry(.12,16,16),new THREE.MeshBasicMaterial({color:0xffffff}));block.add(tip);const tl=new THREE.PointLight(0x7b61ff,6,2.5);tip.add(tl);
+const dev=new THREE.Mesh(new RoundedBoxGeometry(.5,1.1,.5,3,.12),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.2,clearcoat:1}));block.add(dev);
+const cy=[0,1,2,3,4].map(i=>i===0?top:slabs[i].position.y);
+let depth=2,ses=1,cur=top;window.__depth=d=>{depth=d};window.__ses=s=>{ses=s};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const clock=new THREE.Clock();let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function loop(){const r=cv.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix();const t=reduce?0:clock.getElapsedTime();
+ const target=cy[depth];cur+=(target-cur)*.06;const len=top+1.4-cur;beam.scale.y=len;beam.position.set(.3,cur+len/2,.4);halo.scale.y=len;halo.position.copy(beam.position);tip.position.set(.3,cur,.4);dev.position.set(.3,top+1.95,.4);
+ halo.material.opacity=.14+Math.sin(t*6)*.06;
+ slabs.forEach((s,i)=>{s.material.emissiveIntensity+=((i===depth?.35+Math.sin(t*3)*.1:0)-s.material.emissiveIntensity)*.1});
+ const show=20+ses*8;fib.forEach((f,i)=>f.visible=i<show);
+ block.rotation.y=-.62+mx*.5+Math.sin(t*.25)*.08;block.rotation.x=.38+my*.15;
+ cam.position.set(0,1.4,14.5);cam.lookAt(0,-1.5,0);
+ R.render(scene,cam);requestAnimationFrame(loop)}
+loop();
+</script>
+</body></html>
