@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TBH Energy</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A 3D scroll site by The Beyond Horizon, a software studio, told as an energy drink. Start at a vending machine, pick a can, go inside through the flap, build your own can, and come back out.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TBH Energy · The Beyond Horizon">
+<meta property="og:description" content="A 3D scroll site by The Beyond Horizon, a software studio, told as an energy drink. Start at a vending machine, pick a can, go inside through the flap, build your own can, and come back out.">
+<meta property="og:url" content="https://mohitmeena37.github.io/demos/tbh-energy/">
+<meta property="og:image" content="https://mohitmeena37.github.io/demos/tbh-energy/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,500;0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<style>
+/* Layout idea: one fixed 3D stage behind everything; tall chapters pin a screen of type over it and scroll drives the scene. Single dark theme by choice. */
+:root{
+  --glow:#c6ff2e; --hi:#d9ff45; --bg0:#2b5209; --bg1:#060b02; --ink:#f4f6ee; --mute:rgba(244,246,238,.64); --line:rgba(244,246,238,.18);
+  --display:"Anton","Arial Narrow",Impact,sans-serif; --caps:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
+  --gut:clamp(16px,3.2vw,44px); color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:auto}
+body{background:#050505;color:var(--ink);font-family:var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased;touch-action:pan-y}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#stage{position:fixed;inset:0;overflow:hidden;z-index:0}
+#bg{position:absolute;inset:-2px;background:radial-gradient(90% 75% at 50% 46%,var(--bg0) 0%,var(--bg1) 62%,#030303 100%)}
+#bg::after{content:"";position:absolute;left:50%;top:48%;width:min(70vw,900px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 38%,transparent),transparent 70%);filter:blur(30px);opacity:calc(.75*var(--amb,0))}
+#word{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) skewX(-8deg);font-family:var(--display);font-size:min(46vw,78vh);line-height:.8;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--glow) 55%,transparent);white-space:nowrap;user-select:none;will-change:opacity}
+#word b{font-weight:400;color:color-mix(in srgb,var(--glow) 16%,transparent);-webkit-text-stroke:0;position:absolute;inset:0}
+#word.small{font-size:min(27vw,56vh)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#dim{position:absolute;inset:0;background:#040404;opacity:0;pointer-events:none}
+/* inside the machine: its two cabinet light strips run down the edges of the screen */
+#leds{position:absolute;inset:0;pointer-events:none;opacity:0}
+#leds::before,#leds::after{content:"";position:absolute;top:9vh;bottom:9vh;width:3px;border-radius:3px;background:linear-gradient(transparent,color-mix(in srgb,var(--hi) 65%,#fff) 14%,color-mix(in srgb,var(--hi) 65%,#fff) 86%,transparent);box-shadow:0 0 16px 2px var(--glow),0 0 70px 10px color-mix(in srgb,var(--glow) 45%,transparent)}
+#leds::before{left:5px}#leds::after{right:5px}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.ch{position:relative;z-index:10;height:calc(var(--h)*1vh)}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;pointer-events:none}
+.pin a,.pin button{pointer-events:auto}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.rv:not(.on) a,.rv:not(.on) button,.rv:not(.on) input{pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--caps);font-weight:700;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--glow)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--glow);box-shadow:0 0 14px var(--glow)}
+.num{font-family:var(--display);font-size:clamp(64px,8vw,120px);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--glow);transform:skewX(-8deg);display:inline-block}
+h2.t{font-family:var(--caps);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(36px,4.6vw,70px);line-height:.92;margin:16px 0 14px;text-wrap:balance}
+h2.t em,h1 em{color:var(--glow);font-style:italic}
+p.lead{color:var(--mute);font-size:clamp(15px,1.15vw,17px);line-height:1.55;max-width:36ch}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true">
+  <div id="bg"></div>
+  <div id="word">TBH<b>TBH</b></div>
+  <canvas id="gl"></canvas>
+  <div id="leds"></div>
+  <div id="dim"></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+</div>
+
+<style>
+#loader{position:fixed;inset:0;z-index:60;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s ease,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .lz{font-family:var(--display);font-size:clamp(90px,16vw,200px);line-height:.8;transform:skewX(-8deg);color:transparent;-webkit-text-stroke:2px var(--glow);position:relative}
+#loader .lz i{position:absolute;inset:0;font-style:normal;color:var(--glow);-webkit-text-stroke:0;clip-path:inset(calc(100% - var(--p,0%)) 0 0 0);transition:clip-path .25s linear}
+#loader .bar{width:min(320px,60vw);height:2px;background:var(--line)}
+#loader .bar b{display:block;height:100%;width:var(--p,0%);background:var(--glow);transition:width .25s linear}
+#loader p{font-family:var(--caps);font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--mute)}
+</style>
+<div id="loader" role="status" aria-live="polite">
+  <div class="lz">TBH<i>TBH</i></div>
+  <div class="bar"><b></b></div>
+  <p><span id="loadMsg">Stocking the machine</span> · <span id="loadPct">0%</span></p>
+</div>
+
+<style>
+.nav{position:fixed;z-index:30;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--gut)}
+.nav::before{content:"";position:absolute;inset:0 0 -26px 0;background:linear-gradient(rgba(4,4,4,.82),transparent);z-index:-1;pointer-events:none}
+.logo{font-family:var(--display);font-size:30px;letter-spacing:.02em;transform:skewX(-8deg);color:var(--ink);text-decoration:none}
+.logo i{font-style:normal;color:var(--glow)}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,34px);list-style:none;padding:0}
+.nav a.l{font-family:var(--caps);font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-decoration:none;transition:color .2s}
+.nav a.l:hover,.nav a.l.cur{color:var(--ink)}
+.pill{font-family:var(--caps);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#060606;background:var(--glow);padding:9px 16px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+@media (max-width:860px),(max-aspect-ratio:4/5){.nav ul{display:none}}
+.navr{display:flex;align-items:center;gap:12px}
+.snd{font-family:var(--caps);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--ink);border-color:var(--glow)}
+.nav a.l{position:relative}
+.nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--glow);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a.l:hover::after,.nav a.l.cur::after{transform:scaleX(1)}
+.pill,.cta,.fbtn,.snd,.seg button,.sw button,.btn2{transition:transform .15s,background .2s,color .2s,border-color .2s}
+.pill:hover,.cta:hover,.btn2:hover{transform:translateY(-2px)}
+.pill:active,.cta:active,.fbtn:active,.seg button:active,.btn2:active,.snd:active{transform:scale(.96)}
+#dots{position:fixed;z-index:30;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+#dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--mute);background:transparent;padding:0;cursor:pointer;position:relative;transition:transform .2s,background .2s,border-color .2s}
+#dots button.cur{background:var(--glow);border-color:var(--glow);transform:scale(1.35)}
+#dots button::after{content:attr(aria-label);position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--caps);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--ink);background:rgba(6,6,6,.85);border:1px solid var(--line);padding:4px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+#dots button:hover::after,#dots button:focus-visible::after{opacity:1}
+@media (max-width:860px),(max-aspect-ratio:4/5){#dots{display:none}}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.1em .14em .1em 0;margin:-.1em -.14em -.1em 0}
+.wi{display:inline-block;transform:translateY(118%);transition:transform .75s cubic-bezier(.2,.75,.2,1);transition-delay:calc(var(--i)*55ms)}
+.rv.on .wi,.ready .vmc h1 .wi{transform:none}
+body:not(.ready) #vmL .eyebrow,body:not(.ready) #vmL p.lead,body:not(.ready) #vmL .pickrow,body:not(.ready) #vmL .scrollcue{opacity:0!important}
+.ready #vmL .eyebrow,.ready #vmL p.lead{animation:fadeUp .8s .55s backwards}.ready #vmL .pickrow,.ready #vmL .scrollcue{animation:fadeUp .8s 1.9s backwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
+.chip{position:relative}
+.chip::after{content:attr(aria-label);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--caps);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--ink);background:rgba(6,6,6,.9);border:1px solid var(--line);padding:4px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
+.chip:hover::after,.chip:focus-visible::after{opacity:1}
+.rail{position:fixed;z-index:30;left:var(--gut);right:var(--gut);bottom:14px;pointer-events:none}
+.rail .track{height:1px;background:var(--line)}
+.rail .track b{display:block;height:100%;background:var(--glow);transform-origin:left;transform:scaleX(0)}
+.rail .meta{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--caps);font-weight:700;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+@media (max-aspect-ratio:4/5){.rail .meta span:nth-child(2){display:none}}
+</style>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#top" data-go="top">TBH<i>.</i></a>
+  <ul>
+    <li><a class="l" href="#flavours" data-go="flavours">Flavours</a></li>
+    <li><a class="l" href="#line" data-go="line">The line</a></li>
+    <li><a class="l" href="#inside" data-go="inside">The stack</a></li>
+    <li><a class="l" href="#make" data-go="make">Make yours</a></li>
+    <li><a class="l" href="#find" data-go="find">Talk to us</a></li>
+  </ul>
+  <div class="navr"><button class="snd" id="snd" type="button" aria-pressed="false">Sound off</button><a class="pill" href="#find" data-go="find">Work with us</a></div>
+</nav>
+<div class="rail" aria-hidden="true">
+  <div class="track"><b id="railFill"></b></div>
+  <div class="meta"><span id="railNum">01 / 08</span><span id="railName">The machine</span><span id="railHint">Pick a flavour · Scroll to go inside</span></div>
+</div>
+
+<nav id="dots" aria-label="Chapters"></nav>
+<div id="cur" aria-hidden="true">Drag</div>
+<style>#cur{position:fixed;left:0;top:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .2s;font-family:var(--caps);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#060606;background:var(--glow);padding:7px 11px;border-radius:999px;will-change:transform}#cur.on{opacity:1}@media (pointer:coarse){#cur{display:none}}</style>
+<main>
+<style>
+.vmc .pin{display:flex;align-items:flex-end;padding:0 var(--gut) clamp(54px,8vh,78px)}
+#vmL{max-width:min(46vw,600px)}
+.vmc h1{font-family:var(--caps);font-style:italic;font-weight:800;font-size:clamp(38px,5.4vw,84px);line-height:.92;text-transform:uppercase;margin:14px 0 14px;text-wrap:balance;max-width:9ch}
+.pickrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.lbl2{font-family:var(--caps);font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:var(--mute);margin-right:6px}
+.pk{font-family:var(--caps);font-style:italic;font-weight:800;text-transform:uppercase;font-size:17px;letter-spacing:.04em;padding:9px 16px;border-radius:999px;border:2px solid var(--c);background:rgba(4,4,4,.35);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.pk[aria-pressed="true"],.pk:hover{background:var(--c);color:#060606}
+.pk:active{transform:scale(.96)}
+.scrollcue{font-family:var(--caps);font-weight:700;letter-spacing:.26em;font-size:12px;text-transform:uppercase;color:var(--mute)}
+.vmc .scrollcue{display:block;margin-top:18px}
+@media (max-aspect-ratio:4/5){#vmL{max-width:none}.vmc .pin{padding-bottom:44px}.vmc h1{font-size:33px;margin:8px 0 0;max-width:none}.vmc p.lead,.vmc .scrollcue,.pickrow .lbl2{display:none}.pickrow{margin-top:12px;gap:8px}.pk{font-size:14px;padding:7px 12px}}
+</style>
+<section class="ch vmc" id="top" data-ch="vm" data-name="The machine" style="--h:260">
+  <div class="pin">
+    <div id="vmL">
+      <span class="eyebrow">The Beyond Horizon · Software studio</span>
+      <h1>To be honest, we <em>ship.</em></h1>
+      <p class="lead">This machine sells one thing: a software studio, in a can. Pick a flavour, watch it drop, then scroll and follow it inside.</p>
+      <div class="pickrow" role="group" aria-label="Pick a flavour">
+        <span class="lbl2">Pick a flavour</span>
+        <button class="pk" type="button" style="--c:#b6f000" aria-pressed="false" data-f="0">Team Shock</button>
+        <button class="pk" type="button" style="--c:#f0142f" aria-pressed="false" data-f="1">AI Rush</button>
+        <button class="pk" type="button" style="--c:#ff4fae" aria-pressed="false" data-f="2">Factory Haze</button>
+      </div>
+      <span class="scrollcue">Scroll to go inside ↓</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.hero .pin{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--gut) clamp(54px,8vh,78px)}
+#heroL{max-width:min(38vw,430px)}
+#heroL h2{margin:12px 0 12px}
+.hero .right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.fl-name{font-family:var(--display);font-size:clamp(30px,3.6vw,56px);line-height:.95;transform:skewX(-8deg)}
+.fl-sub{font-family:var(--caps);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--mute)}
+.chips{display:flex;gap:10px}
+.chip{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--c);cursor:pointer;padding:0;transition:transform .2s,border-color .2s}
+.chip[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.12)}
+@media (max-aspect-ratio:4/5){.hero .pin{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:12px}#heroL{max-width:none}#heroL .num{font-size:54px}#heroL h2{font-size:32px;margin:6px 0 0}.hero .right{align-items:center;text-align:left;flex-direction:row;flex-wrap:wrap}.hero p.lead{display:none}.hero .scrollcue{display:none}}
+</style>
+<section class="ch hero" id="in" data-ch="hero" data-name="Inside the machine" style="--h:200">
+  <div class="pin">
+    <div id="heroL" class="rv" data-a="0" data-b=".82">
+      <span class="num">02</span>
+      <h2 class="t">Now you're <em>inside.</em></h2>
+      <p class="lead">Most studios show you the front of the machine. We would rather show you how it works. The can you picked is the studio, so keep scrolling and we will take it apart.</p>
+    </div>
+    <div class="right rv" id="heroR" data-a="0" data-b=".82">
+      <div class="fl-sub" id="flSub">Your engineering team</div>
+      <div class="fl-name" id="flName">TEAM SHOCK</div>
+      <div class="chips" role="group" aria-label="Change the flavour">
+        <button class="chip" type="button" style="--c:#b6f000" aria-pressed="true" aria-label="Team Shock" data-f="0"></button>
+        <button class="chip" type="button" style="--c:#f0142f" aria-pressed="false" aria-label="AI Rush" data-f="1"></button>
+        <button class="chip" type="button" style="--c:#ff4fae" aria-pressed="false" aria-label="Factory Haze" data-f="2"></button>
+      </div>
+      <div class="scrollcue">Scroll ↓</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cold .box{position:absolute;left:clamp(16px,6vw,96px);top:50%;transform:translateY(-50%);max-width:440px}
+.stats{display:grid;grid-template-columns:repeat(3,auto);gap:26px;margin-top:26px;justify-content:start}
+.stats dt{font-family:var(--display);font-size:clamp(30px,2.8vw,42px);line-height:1;transform:skewX(-8deg)}
+.stats dd{font-family:var(--caps);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--mute);margin-top:6px;max-width:21ch;line-height:1.35}
+@media (max-aspect-ratio:4/5){.cold .box{top:auto;bottom:64px;transform:none;left:var(--gut);right:var(--gut)}.cold .num{font-size:54px}.cold p.lead{display:none}.stats{margin-top:12px;gap:20px}}
+</style>
+<section class="ch cold" id="cold" data-ch="cold" data-name="Served cold" style="--h:230">
+  <div class="pin">
+    <div class="box">
+      <div class="rv" data-a=".08" data-b=".96">
+        <span class="num">03</span>
+        <h2 class="t">Systems, not <em>slide decks.</em></h2>
+        <p class="lead">We build and ship production software. Nothing on this page is a video or a picture of a can. It is live 3D drawn by our code, down to each water droplet.</p>
+      </div>
+      <dl class="stats rv" data-a=".3" data-b=".96">
+        <div><dt><span data-count="3">3</span></dt><dd>Things we sell</dd></div>
+        <div><dt><span data-count="9">9</span></dt><dd>Stages in one live factory system</dd></div>
+        <div><dt>0</dt><dd>Slide decks</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+.flv .head{position:absolute;left:var(--gut);top:clamp(84px,13vh,130px);max-width:min(30vw,430px)}
+.flv .head h2{font-size:clamp(26px,3.2vw,50px)}
+.flv .card{position:absolute;left:var(--gut);bottom:clamp(64px,11vh,110px);max-width:400px}
+.flv .card h3{font-family:var(--display);font-size:clamp(44px,5.4vw,88px);line-height:.9;transform:skewX(-8deg);transform-origin:left bottom;color:var(--glow)}
+.flv .card .sub{font-family:var(--caps);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--mute);margin:12px 0 8px}
+.flv .card .svc{font-family:var(--caps);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(20px,2vw,30px);line-height:1;margin-bottom:10px}
+.flv .tags{position:absolute;right:var(--gut);bottom:clamp(64px,11vh,110px);width:min(320px,30vw);text-align:right}
+.tags .lbl{font-family:var(--caps);font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:var(--mute)}
+.tags ul{list-style:none;padding:0;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.tags li{font-family:var(--caps);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(15px,1.3vw,19px);padding:7px 14px;border:2px solid var(--glow);border-radius:999px}
+.tags .for{margin-top:14px;color:var(--mute);font-size:14px;line-height:1.45}
+.flv .pips{position:absolute;right:var(--gut);top:clamp(84px,13vh,130px);display:flex;gap:8px;align-items:center;font-family:var(--caps);font-weight:700;letter-spacing:.22em;font-size:12px;color:var(--mute);text-transform:uppercase}
+.pips i{width:26px;height:3px;background:var(--line);border-radius:2px;transition:background .3s}
+.pips i.on{background:var(--glow)}
+@media (max-aspect-ratio:4/5){.flv .head .num{font-size:54px}.flv .head h2{display:none}.flv .card{bottom:112px;right:var(--gut)}.flv .card h3{font-size:42px}.flv .card p.lead{font-size:14px}.flv .tags{left:var(--gut);right:var(--gut);width:auto;bottom:50px;text-align:left}.tags .lbl,.tags .for{display:none}.tags ul{margin:0;justify-content:flex-start;gap:6px}.tags li{font-size:13px;padding:5px 10px}}
+</style>
+<section class="ch flv" id="flavours" data-ch="flv" data-name="Three flavours" style="--h:480">
+  <div class="pin">
+    <div class="head rv" data-a="0" data-b="1"><span class="num">04</span><h2 class="t">Three flavours. <em>Three things we do.</em></h2></div>
+    <div class="pips rv" data-a="0" data-b="1" aria-hidden="true"><span id="pipTxt">1 of 3</span><i class="on"></i><i></i><i></i></div>
+    <div class="card rv" data-fl="0" data-a="0" data-b=".27"><h3></h3><div class="sub"></div><div class="svc"></div><p class="lead"></p></div>
+    <div class="card rv" data-fl="1" data-a=".4" data-b=".6"><h3></h3><div class="sub"></div><div class="svc"></div><p class="lead"></p></div>
+    <div class="card rv" data-fl="2" data-a=".74" data-b="1"><h3></h3><div class="sub"></div><div class="svc"></div><p class="lead"></p></div>
+    <div class="tags rv" data-a="0" data-b="1">
+      <span class="lbl">What's in this one</span>
+      <ul id="tagList"></ul>
+      <p class="for" id="tagFor"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.line .head{position:absolute;left:var(--gut);top:clamp(84px,13vh,130px);max-width:min(350px,36vw)}
+@media (max-width:1000px){.line .head p.lead{display:none}}
+.line .head h2{font-size:clamp(30px,3.6vw,56px)}
+.line .note{position:absolute;right:var(--gut);top:clamp(84px,13vh,130px);max-width:min(280px,30vw);text-align:right;font-family:var(--caps);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px;line-height:1.6;color:var(--mute)}
+.gate{position:absolute;left:0;top:0;will-change:transform}
+.gate > div{transform-origin:50% 100%;text-align:center;white-space:nowrap;translate:-50% -100%}
+.gate i{display:block;font-style:normal;font-family:var(--caps);font-weight:700;letter-spacing:.24em;font-size:11px;color:var(--mute)}
+.gate b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(20px,2.1vw,32px);line-height:1.05;text-transform:uppercase;color:var(--glow);transform:skewX(-8deg)}
+.gate span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+@media (max-aspect-ratio:4/5){.line .head{top:74px;max-width:none}.line .head .num{font-size:54px}.line .head p.lead{display:none}.line .note{left:var(--gut);right:var(--gut);top:auto;bottom:52px;max-width:none;text-align:left}.gate span{display:none}.gate b{font-size:17px}}
+</style>
+<section class="ch line" id="line" data-ch="line" data-name="How it runs" style="--h:320">
+  <div class="pin">
+    <div class="head rv" data-a="0" data-b="1"><span class="num">05</span><h2 class="t">From brief to <em>shipped.</em></h2><p class="lead">One line, running every month. A website, an app and a factory system all pass through the same four stations.</p></div>
+    <div class="note rv" data-a=".3" data-b="1">Sold as a monthly retainer, so the line keeps moving.</div>
+    <div class="gate" data-g="0"><div class="rv" data-a=".02" data-b="1"><i>01</i><b>Brief</b><span>You tell us the problem</span></div></div>
+    <div class="gate" data-g="1"><div class="rv" data-a=".06" data-b="1"><i>02</i><b>Design</b><span>Screens before code</span></div></div>
+    <div class="gate" data-g="2"><div class="rv" data-a=".1" data-b="1"><i>03</i><b>Build</b><span>Go, Next.js, Flutter</span></div></div>
+    <div class="gate" data-g="3"><div class="rv" data-a=".14" data-b="1"><i>04</i><b>Ship</b><span>Live, then looked after</span></div></div>
+  </div>
+</section>
+
+<style>
+.ins .head{position:absolute;left:var(--gut);bottom:clamp(64px,11vh,110px);width:min(25vw,360px)}
+.ins .head h2{margin:10px 0 0;font-size:clamp(28px,3.3vw,52px)}
+.call{position:absolute;left:0;top:0;width:min(34vw,420px);padding-left:18px;will-change:transform}
+.call::before{content:"";position:absolute;right:100%;top:11px;height:1px;width:var(--w,0px);background:linear-gradient(90deg,var(--glow),var(--line))}
+.call::after{content:"";position:absolute;right:calc(100% + var(--w,0px) - 4px);top:7px;width:9px;height:9px;border-radius:50%;background:var(--glow);box-shadow:0 0 12px var(--glow)}
+.call b{display:block;font-family:var(--caps);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(20px,1.9vw,28px);line-height:1}
+.call span{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:5px;max-width:34ch}
+@media (max-aspect-ratio:4/5){.ins .head{left:var(--gut);right:var(--gut);width:auto;top:74px;bottom:auto}.ins .head .num{font-size:54px}.ins .head h2{font-size:30px}
+  .call{position:static;width:auto;padding:0;transform:none!important}.call::before,.call::after{display:none}.call span{display:none}.call b{font-size:15px}
+  .ins .calls{position:absolute;left:var(--gut);right:var(--gut);bottom:54px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}}
+</style>
+<section class="ch ins" id="inside" data-ch="ins" data-name="What's inside" style="--h:320">
+  <div class="pin">
+    <div class="head rv" data-a=".04" data-b="1"><span class="num">06</span><h2 class="t">Nothing to hide <em>inside.</em></h2></div>
+    <div class="calls">
+      <div class="call rv" data-part="top" data-a=".5" data-b="1"><b>Next.js · Tailwind · shadcn</b><span>The lid. The part people touch: fast pages and clean screens.</span></div>
+      <div class="call rv" data-part="body" data-a=".56" data-b="1"><b>Flutter</b><span>The sleeve. One build that wraps the same engine for iPhone and Android.</span></div>
+      <div class="call rv" data-part="liquid" data-a=".62" data-b="1"><b>Go, with Gin and GORM</b><span>The drink itself. The engine that does the real work and stays quick under load.</span></div>
+      <div class="call rv" data-part="base" data-a=".68" data-b="1"><b>PostgreSQL · Redis · NATS</b><span>The base. What everything stands on, hosted on Hetzner.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.facts{position:relative;z-index:10;padding:0 0 16vh}
+.facts .in{padding:12vh var(--gut) 0;display:flex;flex-direction:column;align-items:flex-start;gap:26px}
+.shipped{max-width:430px}
+.shipped h3{font-family:var(--caps);font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:var(--glow)}
+.shipped ul{list-style:none;padding:0;margin-top:10px}
+.shipped li{font-family:var(--caps);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(20px,2vw,28px);line-height:1.15;padding:8px 0;border-bottom:1px solid var(--line)}
+.tick{overflow:hidden;border-block:1px solid var(--line);background:rgba(4,4,4,.55);padding:12px 0}
+.tick div{display:flex;gap:38px;width:max-content;animation:tick 26s linear infinite;font-family:var(--display);font-size:clamp(22px,2.6vw,38px);text-transform:uppercase;transform:skewX(-8deg);white-space:nowrap}
+.tick span:nth-child(even){color:var(--glow)}
+@keyframes tick{to{transform:skewX(-8deg) translateX(-50%)}}
+.label{width:min(430px,100%);background:#f4f6ee;color:#0a0a0a;padding:20px 22px 18px;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.label h2{font-family:var(--display);font-size:44px;line-height:1;text-transform:uppercase}
+.label .per{font-family:var(--caps);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;border-bottom:10px solid #0a0a0a;padding:6px 0 10px}
+.label table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.label td{padding:7px 0;border-bottom:1px solid #0a0a0a}
+.label td:last-child{text-align:right;font-weight:600;padding-left:14px}
+.label td:first-child{white-space:nowrap;vertical-align:top}
+.label tr.sub td:first-child{padding-left:16px;color:#333}
+.label tr.big td{border-bottom:5px solid #0a0a0a;font-weight:600}
+.label small{display:block;margin-top:10px;font-size:12px;color:#444;line-height:1.4}
+</style>
+<section class="facts" id="facts" data-ch="facts" data-name="The numbers">
+  <div class="tick" aria-hidden="true"><div><span>Production systems</span><span>Not slide decks</span><span>Go</span><span>Next.js</span><span>Flutter</span><span>PostgreSQL</span><span>Bottled in Ajmer</span><span>To be honest</span><span>Production systems</span><span>Not slide decks</span><span>Go</span><span>Next.js</span><span>Flutter</span><span>PostgreSQL</span><span>Bottled in Ajmer</span><span>To be honest</span></div></div>
+  <div class="in"><div class="label">
+    <h2>TBH facts</h2>
+    <div class="per">Per project</div>
+    <table>
+      <tr class="big"><td>Backend</td><td>Go · Gin · GORM</td></tr>
+      <tr><td>Web</td><td>Next.js · Tailwind · shadcn</td></tr>
+      <tr><td>Mobile</td><td>Flutter</td></tr>
+      <tr><td>Data</td><td>PostgreSQL · Redis</td></tr>
+      <tr><td>Messaging</td><td>NATS JetStream</td></tr>
+      <tr><td>Hosting</td><td>Hetzner</td></tr>
+      <tr><td>CTO</td><td>IIT Roorkee, still writes code</td></tr>
+      <tr><td>Slide decks</td><td>0</td></tr>
+      <tr><td>Taurine</td><td>0 mg</td></tr>
+    </table>
+    <small>The drink is made up. The stack is what we ship with. Bottled in Ajmer, Rajasthan.</small>
+  </div>
+  <div class="shipped"><h3>Shipped and live</h3><ul><li>A nine-stage factory system</li><li>An AI point-of-sale for cafés</li><li>A marketplace with its own CRM</li><li>Sites for a clinic, a café and food brands</li></ul></div>
+  </div>
+</section>
+
+<style>
+.cfg .wrap{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);width:min(410px,42vw)}
+.cfg .panel{pointer-events:auto;cursor:auto}
+.cfg .panel:not(.on){pointer-events:none}
+.cfg .panel h2{margin:8px 0 8px}
+.cfg .row{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:12px;margin-top:11px}
+.cfg .row > span,.cfg .row > label{font-family:var(--caps);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--mute)}
+.cfg input[type=text]{width:100%;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-family:var(--caps);font-style:italic;font-weight:800;font-size:20px;text-transform:uppercase;padding:7px 12px}
+.cfg input[type=text]:focus{outline:2px solid var(--glow);outline-offset:1px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:27px;height:27px;border-radius:50%;border:2px solid var(--line);background:var(--c);cursor:pointer;padding:0}
+.sw button[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.14)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font-family:var(--caps);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--glow);border-color:var(--glow);color:#060606}
+.cfg input[type=range]{width:100%;accent-color:var(--glow)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty output{font-family:var(--caps);font-weight:700;font-size:13px;letter-spacing:.08em;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:8.5ch;text-align:right}
+.ticket{margin-top:14px;padding:11px 14px;border:1px dashed var(--line);border-radius:10px;background:rgba(0,0,0,.4);display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+.ticket dt{font-family:var(--caps);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--mute)}
+.ticket dd{font-family:var(--display);font-size:26px;line-height:1.1;transform:skewX(-8deg);transform-origin:left;font-variant-numeric:tabular-nums}
+.ticket small{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:4px}
+.cfg .acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn1{font-family:var(--caps);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:#060606;background:var(--glow);border:0;border-radius:999px;padding:11px 20px;cursor:pointer;transition:transform .15s}
+.btn1:hover{transform:translateY(-2px)}.btn1:active{transform:scale(.96)}
+.btn2{font-family:var(--caps);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer}
+#cfgMsg{font-size:13px;color:var(--mute);margin-top:8px;min-height:2.7em;line-height:1.35}
+@media (max-height:760px){.cfg .panel .num,.cfg .panel p.lead{display:none}.cfg .row{margin-top:8px}.ticket{margin-top:10px}}
+@media (max-height:680px){.cfg .panel h2{font-size:34px;margin:0 0 2px}.cfg .row{margin-top:6px}.cfg input[type=text]{font-size:17px;padding:5px 10px}.seg button{padding:4px 10px;font-size:12px}.sw button{width:23px;height:23px}.ticket{margin-top:8px;padding:7px 12px}.ticket dd{font-size:21px}.ticket small{display:none}.cfg .acts{margin-top:8px}.btn1,.btn2{padding:8px 16px;font-size:13px}#cfgMsg{min-height:1.3em;margin-top:6px}}
+@media (max-aspect-ratio:4/5){.cfg .wrap{top:auto;bottom:46px;transform:none;right:var(--gut);width:auto}.cfg .panel .num,.cfg .panel p.lead,.cfg .row.opt,.cfg .acts .btn2{display:none}.cfg .panel h2{font-size:28px;margin:0 0 2px}.cfg .row{margin-top:8px}.ticket{margin-top:8px;padding:8px 10px}.ticket dd{font-size:20px}#cfgMsg{min-height:1.4em}}
+</style>
+<section class="ch cfg" id="make" data-ch="cfg" data-name="Make it yours" style="--h:280">
+  <div class="pin">
+    <div class="wrap"><div class="panel rv" data-a=".04" data-b="1">
+      <span class="num">07</span>
+      <h2 class="t">Make it <em>yours.</em></h2>
+      <p class="lead">This is a working configurator, the kind manufacturers ask us for. Pick, watch the price move, send the order.</p>
+      <div class="row"><label for="cfgName">Name</label><input type="text" id="cfgName" maxlength="14" value="Your brand" autocomplete="off" spellcheck="false"></div>
+      <div class="row"><span id="lCol">Colour</span><div class="sw" id="cfgCols" role="group" aria-labelledby="lCol"></div></div>
+      <div class="row opt"><span id="lFruit">Fruit</span><div class="seg" id="cfgFruit" role="group" aria-labelledby="lFruit"><button type="button" data-v="0" aria-pressed="true">Lime</button><button type="button" data-v="1" aria-pressed="false">Pomegranate</button><button type="button" data-v="2" aria-pressed="false">Lychee</button></div></div>
+      <div class="row"><span id="lSize">Size</span><div class="seg" id="cfgSize" role="group" aria-labelledby="lSize"><button type="button" data-v="250" aria-pressed="true">250 ml</button><button type="button" data-v="330" aria-pressed="false">330 ml</button><button type="button" data-v="500" aria-pressed="false">500 ml</button></div></div>
+      <div class="row opt"><span id="lFin">Finish</span><div class="seg" id="cfgFin" role="group" aria-labelledby="lFin"><button type="button" data-v="1" aria-pressed="true">Ice cold</button><button type="button" data-v="0" aria-pressed="false">Dry</button></div></div>
+      <div class="row opt"><label for="cfgQty">Quantity</label><div class="qty"><input type="range" id="cfgQty" min="1000" max="50000" step="1000" value="5000"><output id="cfgQtyOut" for="cfgQty">5,000 cans</output></div></div>
+      <dl class="ticket"><div><dt>Per can</dt><dd id="cfgUnit">$0.36</dd></div><div><dt>Order total</dt><dd id="cfgTotal">$1,800</dd></div><small id="cfgRule">Sample price rule: size, colour and volume change the price.</small></dl>
+      <div class="acts"><button type="button" class="btn1" id="cfgSend">Send to production</button><button type="button" class="btn2" id="cfgCopy">Copy spec</button></div>
+      <div id="cfgMsg" role="status"></div>
+    </div></div>
+  </div>
+</section>
+
+<style>
+.out .col{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);width:min(40vw,500px)}
+.out .col h2{margin:10px 0 14px}
+.out .pick{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:20px}
+.out .btns{display:flex;gap:10px;flex-wrap:wrap}
+.fbtn{font-family:var(--caps);font-style:italic;font-weight:800;text-transform:uppercase;font-size:17px;letter-spacing:.04em;padding:9px 16px;border-radius:999px;border:2px solid var(--c);background:rgba(4,4,4,.35);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.fbtn[aria-pressed="true"],.fbtn:hover{background:var(--c);color:#060606}
+.cta{display:inline-block;font-family:var(--caps);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:15px;color:#060606;background:var(--ink);border:0;border-radius:999px;padding:14px 26px;cursor:pointer;text-decoration:none}
+#ctaMsg{font-size:14px;color:var(--mute);min-height:2.8em;line-height:1.4;max-width:40ch}
+footer{position:relative;z-index:10;padding:26px var(--gut) 54px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;border-top:1px solid var(--line);background:rgba(4,4,4,.82);font-size:13px;color:var(--mute);line-height:1.5}
+footer b{color:var(--ink);font-weight:600}
+@media (max-height:680px){.out .col h2{font-size:34px;margin:6px 0 8px}.out .pick{margin-top:12px;gap:10px}.fbtn{font-size:15px;padding:7px 13px}.cta{padding:11px 20px}}
+@media (max-aspect-ratio:4/5){.out .col{left:var(--gut);right:var(--gut);width:auto;top:auto;bottom:48px;transform:none}.out .num{display:none}.out .col h2{font-size:29px;margin:0 0 6px}.out .o2 p.lead,.out .pick .lbl2{display:none}.out .pick{margin-top:10px;gap:10px}.fbtn{font-size:14px;padding:7px 12px}.cta{padding:11px 20px;font-size:14px}#ctaMsg{font-size:13px;min-height:2.8em}}
+</style>
+<section class="ch out" id="find" data-ch="out" data-name="Back outside" style="--h:420">
+  <div class="pin">
+    <div class="col"><div class="o1 rv" data-a=".2" data-b=".47">
+      <span class="num">08</span>
+      <h2 class="t">It was never a <em>vending machine.</em></h2>
+      <p class="lead">Look at the sign. It is stocked with your can now.</p>
+    </div></div>
+    <div class="col"><div class="o2 rv" data-a=".68" data-b="1">
+      <h2 class="t">It's your product. <em>We're what's inside it.</em></h2>
+      <p class="lead">The order you built just landed in a system like this one. That system is the part we build.</p>
+      <div class="pick">
+        <span class="lbl2">What do you need inside?</span>
+        <div class="btns" role="group" aria-label="What you need">
+          <button class="fbtn" type="button" style="--c:#b6f000" data-f="0" aria-pressed="false">An engineering team</button>
+          <button class="fbtn" type="button" style="--c:#f0142f" data-f="1" aria-pressed="false">AI in the product</button>
+          <button class="fbtn" type="button" style="--c:#ff4fae" data-f="2" aria-pressed="false">A factory system</button>
+        </div>
+        <a class="cta" id="cta" href="https://thebeyondhorizon.com" target="_blank" rel="noopener">Talk to The Beyond Horizon</a>
+        <div id="ctaMsg" role="status">The drink is a concept. The studio is real: thebeyondhorizon.com</div>
+      </div>
+    </div></div>
+  </div>
+</section>
+</main>
+<footer>
+  <span><b>TBH Energy is not a real drink.</b> The Beyond Horizon is a real software studio in Ajmer, Rajasthan, part of QuantGPT Technologies.</span>
+  <span>Designed and built by <b>The Beyond Horizon</b> · three.js · Scanned fruit and studio light from Poly Haven (CC0)</span>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
