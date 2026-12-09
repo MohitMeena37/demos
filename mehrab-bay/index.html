@@ -979,6 +979,7 @@ function restOn(){rest=true;let best=null,bs=1e9;const fresh=performance.now()-l
 function go(gx,gy,o={}){if(!NAVD)return Promise.resolve(null);halt();const r=route(gx,gy);if(!r)return Promise.resolve(null);if(r.len<.04)return Promise.resolve(true);      // null: no way there; false: stopped on the way; true: arrived
   const T=Math.min(o.face?4.8:2.6,Math.max(.6,.45+r.len/(o.slow?1.4:o.face?3:3.2)));vf=vs=0;rest=false;
   for(const id of IDS){const n=NODES[id];if(Math.abs(n[0]-gx)+Math.abs(n[1]-gy)<.02){loadTex(id,2).catch(()=>{});break}}      // the full-size photo of the place being walked to, ready for arrival
+  if(window.R3&&R3.ahead)R3.ahead([[gx,gy]]);
   return new Promise(res=>{path={...r,t:0,T,res,face:!!o.face,end:o.end};dst.x=gx;dst.y=gy})}
 const near=(a,b)=>{let d=(b-a)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return a+d};
 function along(s){const c=path.cum;let i=1;while(i<c.length-1&&c[i]<s)i++;const a=path.pts[i-1],b=path.pts[i],l=c[i]-c[i-1]||1,f=Math.max(0,Math.min(1,(s-c[i-1])/l));return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
@@ -996,11 +997,12 @@ function buildTour(){const sv=[P[0],P[1]],pts=[],si=[];
   SCR.pts=pts;SCR.cum=cum;SCR.len=cum[cum.length-1];SCR.stopS=si.map(i=>cum[i]);SCR.bar=$('#scrl')}
 function tourAt(s){const c=SCR.cum,p=SCR.pts;s=Math.max(0,Math.min(SCR.len,s));let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m]<s)lo=m;else hi=m}const l=c[hi]-c[lo]||1,f=(s-c[lo])/l;return[p[lo][0]+(p[hi][0]-p[lo][0])*f,p[lo][1]+(p[hi][1]-p[lo][1])*f]}
 function tourNear(x,y){let best=0,bd=1e9;for(let i=0;i<SCR.pts.length-1;i++){const a=SCR.pts[i],b=SCR.pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1,f=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l2)),d=Math.hypot(x-a[0]-dx*f,y-a[1]-dy*f);if(d<bd-1e-6){bd=d;best=SCR.cum[i]+f*Math.sqrt(l2)}}return best}
-function startScroll(){if(SCR.on)return true;if(!NAVD)return false;if(!SCR.pts)buildTour();halt();SCR.on=true;rest=false;const s=tourNear(P[0],P[1]),q=tourAt(s);SCR.sC=SCR.sT=s;SCR.off=[P[0]-q[0],P[1]-q[1]];return true}
+function startScroll(){if(SCR.on)return true;if(!NAVD)return false;if(!SCR.pts)buildTour();halt();SCR.on=true;SCR.hj=-1;rest=false;const s=tourNear(P[0],P[1]),q=tourAt(s);SCR.sC=SCR.sT=s;SCR.off=[P[0]-q[0],P[1]-q[1]];return true}
 function scrollStep(dt){const now=performance.now();
   if(now-SCR.lastW>700){let b=SCR.stopS[0];for(const v of SCR.stopS)if(Math.abs(v-SCR.sT)<Math.abs(b-SCR.sT))b=v;SCR.sT+=(b-SCR.sT)*Math.min(1,dt*3)}      // quiet wheel: settle on the nearest standpoint, where the picture is exactly its photo
   const prev=SCR.sC;SCR.sC+=(SCR.sT-SCR.sC)*Math.min(1,dt*3.2);if(Math.abs(SCR.sT-SCR.sC)<5e-4)SCR.sC=SCR.sT;
   const g=Math.min(1,dt*4);SCR.off[0]-=SCR.off[0]*g;SCR.off[1]-=SCR.off[1]*g;
+  {const S=SCR.stopS;let j=0;while(j<S.length-1&&S[j+1]<=SCR.sT+.01)j++;if(window.R3&&R3.ahead&&SCR.hj!==j){SCR.hj=j;R3.ahead([tourAt(S[j]),tourAt(S[Math.min(S.length-1,j+1)]),tourAt(S[Math.max(0,j-1)])])}}      // the stops around the one being walked to: their photos load ahead
   const p=tourAt(SCR.sC),x=p[0]+SCR.off[0],y=p[1]+SCR.off[1];mdx=x-P[0];mdy=y-P[1];const l=Math.hypot(mdx,mdy);if(l>1e-5){hd[0]=mdx/l;hd[1]=mdy/l;lastMoveT=now;idle=0}P[0]=x;P[1]=y;
   const v=Math.abs(SCR.sC-prev)/Math.max(dt,1e-3);
   /* where to look: leaving a stop the camera keeps that stop's view, on the way it looks where it is going, arriving it turns to the next stop's view.
