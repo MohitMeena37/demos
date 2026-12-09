@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Volmint UMS with an AI copilot, a concept</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css">
+<style>
+:root{--navy:#001054;--blue:#2d7cfd;--amber:#e08a12;--red:#e5484d;--grn:#16a34a;--bg:#f3f6fc;--ink:#0a1440;--mute:#5a6488;--line:#dde3f0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;letter-spacing:-1px;text-wrap:balance}
+button,input{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px)}
+.concept{font-size:11.5px;color:var(--mute);text-align:center;padding:8px;background:#fff;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px max(4vw,18px);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mark{font-weight:800;font-size:18px}.mark i{font-style:normal;color:var(--blue)}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;font-weight:600;font-size:15px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.btn.o{background:#fff;color:var(--navy);border-color:var(--line)}
+#hero{background:var(--navy);color:#fff;position:relative}
+.hg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:center;padding:40px max(4vw,18px);max-width:1340px;margin:0 auto}
+@media(max-width:960px){.hg{grid-template-columns:minmax(0,1fr)}}
+#hero h1{font-size:clamp(34px,4.2vw,58px)}
+#hero p{color:#c3cdf2;font-size:18px;max-width:44ch;margin:16px 0 0}
+#campus{width:100%;aspect-ratio:1.3/1;display:block}
+.ask{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.ask input{flex:1 1 260px;min-height:50px;border-radius:12px;border:1px solid #2a3a85;background:#0a1a6e;color:#fff;padding:0 14px;font-size:15px}
+.ask input::placeholder{color:#8f9bd0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid #2a3a85;background:transparent;color:#c3cdf2;border-radius:18px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:34px}
+.answer{margin-top:14px;background:#0a1a6e;border:1px solid #2a3a85;border-radius:14px;padding:14px;font-size:15px;min-height:70px;color:#e6ebff}
+.answer b{color:#fff}
+.sec{padding:clamp(56px,8vw,100px) 0}
+.kick{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:10px}
+.intro{color:#3a4570;max-width:62ch;font-size:17px;margin:12px 0 0}
+.dash{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px;margin-top:28px}
+@media(max-width:900px){.dash{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #edf0f7}th{font-size:12.5px;color:var(--mute);font-weight:600}
+tr.sel{background:#eef4ff}
+.risk{font-size:12px;font-weight:600;padding:3px 9px;border-radius:12px}
+.risk.h{background:#fdecec;color:var(--red)}.risk.m{background:#fff4e0;color:#b45309}.risk.l{background:#e8f6ee;color:var(--grn)}
+.why{font-size:14px;color:#3a4570}.why li{margin:6px 0}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.done{font-size:13px;color:var(--grn);font-weight:600;min-height:20px;margin-top:8px}
+.tabs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.tab{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:14px}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pane{display:none}.pane.on{display:block}
+.grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:800px){.grade{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:#fffdf6;border:1px solid #efe6c8;border-radius:12px;padding:14px;font-size:14px;line-height:1.7;min-height:220px}
+.mk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;font-size:14px}
+.mk b{float:right}
+.letter{max-width:760px;margin:auto;background:var(--navy);color:#fff;border-radius:22px;padding:clamp(28px,5vw,60px)}
+.letter h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:18px}.letter p{font-size:18px;line-height:1.6;color:#cfd7f5}
+.sig{font:600 50px Caveat,cursive;margin-top:10px}
+.fine{max-width:760px;margin:22px auto 60px;font-size:12.5px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="concept">A concept by The Beyond Horizon for Volmint Technologies. Not affiliated. The university, students, marks and answers are sample data.</div>
+<nav><span class="mark">Volmint<i>.</i> UMS + AI</span><button class="btn" style="min-height:38px" onclick="document.getElementById('q').focus()">Ask the campus</button></nav>
+<section id="hero"><div class="hg">
+  <div>
+    <h1>Ask the university a question. Get an answer, then an action.</h1>
+    <p>Your University Management System already holds attendance, fees, marks and admissions. An AI copilot inside it lets a registrar ask in plain words and act on the answer. The campus lights up with what it finds.</p>
+    <div class="ask"><input id="q" placeholder="Which students might drop out this semester?" aria-label="Ask a question"><button class="btn" id="go">Ask</button></div>
+    <div class="chips"><button class="chip">Which students might drop out?</button><button class="chip">Which department has the most fee dues?</button><button class="chip">Where is attendance falling?</button></div>
+    <div class="answer" id="ans">Ask anything about the campus. Sample data from a fictional university.</div>
+  </div>
+  <canvas id="campus" aria-label="3D campus where each building is a department and lights up based on the answer"></canvas>
+</div></section>
+
+<section class="sec" id="dash"><div class="wrap">
+  <div class="kick">From answer to action</div>
+  <h2>The students the copilot flagged, and why.</h2>
+  <p class="intro">Every flag comes with its reasons from your own data, and one click to act: a counsellor call, a WhatsApp to the parent, or a fee plan.</p>
+  <div class="dash">
+    <div class="card"><table><thead><tr><th>Student</th><th>Programme</th><th>Attendance</th><th>Fees</th><th>Risk</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="card"><b id="sn">Pick a student</b><ul class="why" id="why"></ul><div class="act"><button class="btn" id="a1">Book counsellor call</button><button class="btn o" id="a2">WhatsApp parent</button><button class="btn o" id="a3">Offer fee plan</button></div><div class="done" id="dn"></div></div>
+  </div>
+  <div class="tabs"><button class="tab on" data-p="g">AI answer sheet checking</button><button class="tab" data-p="d">Admissions counsellor</button></div>
+  <div class="card pane on" id="g" style="margin-top:12px"><div class="grade">
+    <div><b style="font-size:14px">Scanned answer, B.Tech CSE, DBMS, Q3 (sample)</b><div class="sheet">Normalization is the process of organising data to reduce redundancy. 1NF removes repeating groups, 2NF removes partial dependency on a composite key, and 3NF removes transitive dependency. Example: a student table storing department head name should move it to a department table.</div></div>
+    <div><b style="font-size:14px">Copilot's suggested marks, out of 10</b><div id="mks"></div><div class="act"><button class="btn" id="acc">Accept marks</button><button class="btn o" id="adj">Adjust</button></div><div class="done" id="gd"></div></div>
+  </div></div>
+  <div class="card pane" id="d" style="margin-top:12px"><b style="font-size:14px">A prospective student asks, on WhatsApp, at 11 pm (sample)</b>
+    <div style="display:grid;gap:8px;margin-top:10px;font-size:14px" id="dc"></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="letter">
+    <h2>We would like to put AI inside Volmint's products.</h2>
+    <p>You have the University Management System, the LMS and universities already running on them. We would build the copilot, the answer sheet checking and the admissions assistant inside your products, working with your team, on a monthly plan, for years. Every university you serve becomes an upsell.</p>
+    <p>The Beyond Horizon is a product engineering studio in Rajasthan that builds AI into products, working in Go, Next.js and Flutter, and our CTO is from IIT Roorkee.</p>
+    <div class="sig">Divyansh</div><div style="font-size:14px;color:#a3afdf">The Beyond Horizon · contact@thebeyondhorizon.com</div>
+  </div>
+  <p class="fine">A concept made for Volmint Technologies by The Beyond Horizon. Not affiliated. The University Management System, LMS and education focus come from volmint.com. The university, departments, students, marks and answers here are sample data.</p>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEPT=[['Engineering',[-2.6,0,-1],1.9],['Management',[1.2,0,-2.2],1.4],['Medical',[3.2,0,.6],2.3],['Law',[-3.4,0,2],1.1],['Pharmacy',[0,0,2.4],1.2],['Library',[-.6,0,-.2],1]];
+const DATA={drop:{Engineering:.8,Management:.3,Medical:.15,Law:.55,Pharmacy:.4,Library:0},fees:{Engineering:.5,Management:.9,Medical:.35,Law:.2,Pharmacy:.6,Library:0},att:{Engineering:.7,Management:.25,Medical:.1,Law:.85,Pharmacy:.3,Library:0}};
+const ANS={drop:'<b>38 students</b> look likely to drop out this semester, 21 of them in Engineering. Common signs: attendance under 60 percent for 4 weeks, two missed fee instalments, and no LMS logins since October. The list is below.',
+ fees:'<b>Management has ₹41.6 lakh</b> in dues across 112 students, the highest of any department. 64 percent of it is from second years. A fee plan offer recovered 70 percent last term in Pharmacy.',
+ att:'<b>Law attendance fell from 81 to 63 percent</b> in six weeks, mostly in Monday and Friday lectures. Engineering is next at 68 percent. Two faculty changes in Law line up with the drop.'};
+/* 3D campus */
+const cv=$('#campus');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(34,1.3,.1,100);cam.position.set(9,8,10);cam.lookAt(0,.6,0);
+S.add(new THREE.HemisphereLight(0xdfe7ff,0x001054,1.2));const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(6,10,4);S.add(dl);
+const ground=new THREE.Mesh(new THREE.CylinderGeometry(6.5,6.8,.3,64),new THREE.MeshStandardMaterial({color:0x0d2080,roughness:.9}));ground.position.y=-.15;S.add(ground);
+const lawn=new THREE.Mesh(new THREE.CircleGeometry(1.6,40),new THREE.MeshStandardMaterial({color:0x1f7a4a}));lawn.rotation.x=-Math.PI/2;lawn.position.set(.6,.01,.2);S.add(lawn);
+const bld=DEPT.map(([n,p,h])=>{const g=new THREE.Group();g.position.set(...p);
+ const m=new THREE.Mesh(new THREE.BoxGeometry(1.5,h,1.1),new THREE.MeshStandardMaterial({color:0xdfe6f7,roughness:.5,emissive:0x2d7cfd,emissiveIntensity:0}));m.position.y=h/2;g.add(m);
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(1.6,.12,1.2),new THREE.MeshStandardMaterial({color:0x2d7cfd}));roof.position.y=h+.06;g.add(roof);
+ for(let r=0;r<Math.floor(h/.45);r++)for(let c=0;c<3;c++){const w=new THREE.Mesh(new THREE.PlaneGeometry(.26,.2),new THREE.MeshBasicMaterial({color:0x9fb8ff}));w.position.set(-.45+c*.45,.35+r*.42,.56);g.add(w)}
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.08,.5,1,24,1,true),new THREE.MeshBasicMaterial({color:0xe5484d,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));beam.position.y=h+.6;g.add(beam);
+ S.add(g);return{g,m,beam,h,n}});
+const tgt={};DEPT.forEach(d=>tgt[d[0]]=0);let kind=null;
+function sz(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',sz);sz();
+const cur={};DEPT.forEach(d=>cur[d[0]]=0);
+function loop(n){const t=n/1000;bld.forEach(b=>{cur[b.n]+=(tgt[b.n]-cur[b.n])*(RM?1:.06);const v=cur[b.n];const col=v>.6?0xe5484d:v>.35?0xe08a12:0x2d7cfd;b.m.material.emissive.setHex(col);b.m.material.emissiveIntensity=v*.9;b.beam.material.color.setHex(col);b.beam.material.opacity=v*.5;b.beam.scale.y=.4+v*3;b.beam.position.y=b.h+(.4+v*3)/2});
+ S.rotation.y=t*.08;R.render(S,cam);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function classify(q){q=q.toLowerCase();if(/fee|due|pay/.test(q))return'fees';if(/attend|absent|falling/.test(q))return'att';return'drop'}
+function ask(q){if(!q.trim())q='Which students might drop out?';kind=classify(q);$('#ans').innerHTML='<span style="opacity:.7">Reading attendance, fees, marks and LMS logs...</span>';
+ DEPT.forEach(d=>tgt[d[0]]=0);setTimeout(()=>{$('#ans').innerHTML=ANS[kind];DEPT.forEach(d=>tgt[d[0]]=DATA[kind][d[0]])},RM?0:700)}
+$('#go').onclick=()=>ask($('#q').value);$('#q').onkeydown=e=>{if(e.key==='Enter')ask($('#q').value)};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('#q').value=c.textContent;ask(c.textContent)});
+setTimeout(()=>ask('Which students might drop out this semester?'),1400);
+/* table */
+const ST=[['Aarav Sharma','B.Tech CSE, Sem 3','54%','2 instalments due','h',['Attendance under 60 percent for 5 weeks','No LMS login since 18 Oct','Second fee instalment missed']],['Simran Kaur','LLB, Sem 1','58%','Paid','h',['Absent every Monday and Friday since Oct','Mid term marks fell from 72 to 41']],['Rohit Verma','B.Tech ME, Sem 5','63%','1 instalment due','m',['Attendance dipping in labs','Fee plan request not answered']],['Neha Gupta','BBA, Sem 3','71%','3 instalments due','m',['Fees overdue 90 days','Attendance steady']],['Kabir Jain','B.Pharm, Sem 1','66%','Paid','l',['Late joiner, settling in','Marks above average']]];
+const tb=$('#tb');tb.innerHTML=ST.map((s,i)=>`<tr data-i="${i}" tabindex="0" style="cursor:pointer"><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td><span class="risk ${s[4]}">${{h:'High',m:'Medium',l:'Low'}[s[4]]}</span></td></tr>`).join('');
+let sel=0;function pick(i){sel=i;tb.querySelectorAll('tr').forEach((r,k)=>r.classList.toggle('sel',k===i));$('#sn').textContent=ST[i][0]+' · '+ST[i][1];$('#why').innerHTML=ST[i][5].map(x=>`<li>${esc(x)}</li>`).join('');$('#dn').textContent=''}
+tb.querySelectorAll('tr').forEach(r=>{r.onclick=()=>pick(+r.dataset.i);r.onkeydown=e=>{if(e.key==='Enter')pick(+r.dataset.i)}});pick(0);
+$('#a1').onclick=()=>$('#dn').textContent='Counsellor call booked for tomorrow 11 am, added to the student and counsellor calendars (sample).';
+$('#a2').onclick=()=>$('#dn').textContent='WhatsApp sent to the parent in Hindi with attendance and a callback link (sample).';
+$('#a3').onclick=()=>$('#dn').textContent='Fee plan of 3 monthly parts offered on the student portal (sample).';
+/* grading */
+const MK=[['Defines normalization correctly',2,2],['1NF explained',2,2],['2NF explained with partial dependency',2,2],['3NF explained with transitive dependency',2,2],['Relevant example given',2,1.5]];
+$('#mks').innerHTML=MK.map(m=>`<div class="mk">${m[0]}<b>${m[2]} / ${m[1]}</b></div>`).join('')+`<div class="mk" style="background:#eef4ff"><span>Total</span><b>9.5 / 10</b></div><p style="font-size:12.5px;color:var(--mute);margin:8px 0 0">The example names the dependency but does not show the split tables, so 1.5 of 2.</p>`;
+$('#acc').onclick=()=>$('#gd').textContent='Marks saved. 41 more sheets in this bundle, about 6 minutes for the examiner to review (sample).';
+$('#adj').onclick=()=>$('#gd').textContent='Examiner can change any line. Changes train the rubric for the next sheet.';
+/* admissions */
+const DC=[['in','Is B.Tech CSE still open for 2027? What is the fee?'],['out','Yes, admissions for 2027 are open till 30 June. B.Tech CSE fee is ₹1.45 lakh a year (sample). Would you like the scholarship criteria?'],['in','Yes, I got 82 percent in 12th'],['out','With 82 percent you qualify for the 25 percent merit scholarship (sample). I can book a campus visit or a call with the admissions team. Which works?'],['in','Call tomorrow evening'],['out','Done. Priya from admissions will call you tomorrow at 6 pm. Your enquiry is saved in Volmint UMS.']];
+$('#dc').innerHTML=DC.map(m=>`<div style="justify-self:${m[0]==='in'?'start':'end'};max-width:80%;background:${m[0]==='in'?'#fff':'#d9fdd3'};border:1px solid var(--line);border-radius:12px;padding:8px 12px">${esc(m[1])}</div>`).join('');
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+window.__ready=true;
+}
+</script>
+</body>
+</html>
