@@ -967,7 +967,7 @@ function route(gx,gy){let sx=P[0],sy=P[1];if(!walkable(sx,sy)){const s=nearestWa
 function halt(){SCR.on=false;if(path){const r=path.res;path=null;r(false)}}
 /* Standing still, the picture is only as good as the photo it comes from, so a walk always ends on a standpoint:
    the one that lies the way the walker was going, if there is one within reach, else simply the nearest. */
-let rest=true,mdx=0,mdy=0;const hd=[0,1];          // hd: the direction of the last movement
+let rest=true,mdx=0,mdy=0,turnTo=null;const hd=[0,1];          // hd: the direction of the last movement
 function restOn(){rest=true;let best=null,bs=1e9;const fresh=performance.now()-lastMoveT<700;
   for(const id of IDS){if(!ready(id)&&!TX.hi[id])continue;const n=NODES[id],dx=n[0]-P[0],dy=n[1]-P[1],d=Math.hypot(dx,dy);if(d>1.7)continue;if(d<.015)return;
     const a=fresh?(dx*hd[0]+dy*hd[1])/d:0,sc=d-Math.max(0,a)*Math.min(1,d/.35)*.95;if(sc<bs&&(d<.85||a>.55)&&clearLine(P[0],P[1],n[0],n[1])){bs=sc;best=id}}
@@ -976,7 +976,7 @@ function restOn(){rest=true;let best=null,bs=1e9;const fresh=performance.now()-l
   const n=NODES[best],d=Math.hypot(n[0]-P[0],n[1]-P[1]);vf=vs=0;loadTex(best).catch(()=>{});
   path={pts:[[P[0],P[1]],[n[0],n[1]]],cum:[0,d],len:d,t:0,T:.26+d*.5,res:()=>{},ease:1};dst.x=n[0];dst.y=n[1]}
 /* walk to a spot. face: turn to look where the walk leads (used when the spot was picked on the plan, not in the view) */
-function go(gx,gy,o={}){if(!NAVD)return Promise.resolve(null);halt();const r=route(gx,gy);if(!r)return Promise.resolve(null);if(r.len<.04)return Promise.resolve(true);      // null: no way there; false: stopped on the way; true: arrived
+function go(gx,gy,o={}){if(!NAVD)return Promise.resolve(null);halt();turnTo=null;const r=route(gx,gy);if(!r)return Promise.resolve(null);if(r.len<.04)return Promise.resolve(true);      // null: no way there; false: stopped on the way; true: arrived
   const T=Math.min(o.face?4.8:2.6,Math.max(.6,.45+r.len/(o.slow?1.4:o.face?3:3.2)));vf=vs=0;rest=false;
   for(const id of IDS){const n=NODES[id];if(Math.abs(n[0]-gx)+Math.abs(n[1]-gy)<.02){loadTex(id,2).catch(()=>{});break}}      // the full-size photo of the place being walked to, ready for arrival
   if(window.R3&&R3.ahead)R3.ahead([[gx,gy]]);
@@ -986,7 +986,7 @@ function along(s){const c=path.cum;let i=1;while(i<c.length-1&&c[i]<s)i++;const 
 /* ---------- scroll tour (v8): the wheel walks one route through every room and comes to rest on photo standpoints ---------- */
 const TOURSTOPS=['door','view','west','art','kitchen','entry','cook','hall','b1','bath','bath2','b1','b3','b2','t3','t2','t1','tw'];
 const TOURYAW=[205,350,162,35,105,15,2,60,48,97,251,43,255,348,215,270,340,110].map(v=>v*Math.PI/180);      // where each stop looks: the room at its best, chosen from each photo's open views
-const SCR={on:false,pts:null,cum:null,len:0,stopS:[],sT:0,sC:0,vC:0,lastW:0,off:[0,0],bar:null,dragAt:0};
+const SCR={on:false,pts:null,cum:null,len:0,stopS:[],sT:0,sC:0,vC:0,lastW:0,off:[0,0],bar:null,dragAt:0,yo:0,yoAt:0};
 const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 function chaikin(p,it){for(let k=0;k<it;k++){if(p.length<3)break;const o=[p[0]];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];o.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]])}o.push(p[p.length-1]);p=o}return p}
 function buildTour(){const sv=[P[0],P[1]],pts=[],si=[];
@@ -997,7 +997,7 @@ function buildTour(){const sv=[P[0],P[1]],pts=[],si=[];
   SCR.pts=pts;SCR.cum=cum;SCR.len=cum[cum.length-1];SCR.stopS=si.map(i=>cum[i]);SCR.bar=$('#scrl')}
 function tourAt(s){const c=SCR.cum,p=SCR.pts;s=Math.max(0,Math.min(SCR.len,s));let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m]<s)lo=m;else hi=m}const l=c[hi]-c[lo]||1,f=(s-c[lo])/l;return[p[lo][0]+(p[hi][0]-p[lo][0])*f,p[lo][1]+(p[hi][1]-p[lo][1])*f]}
 function tourNear(x,y){let best=0,bd=1e9;for(let i=0;i<SCR.pts.length-1;i++){const a=SCR.pts[i],b=SCR.pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1,f=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l2)),d=Math.hypot(x-a[0]-dx*f,y-a[1]-dy*f);if(d<bd-1e-6){bd=d;best=SCR.cum[i]+f*Math.sqrt(l2)}}return best}
-function startScroll(){if(SCR.on)return true;if(!NAVD)return false;if(!SCR.pts)buildTour();halt();SCR.on=true;SCR.hj=-1;SCR.vC=0;rest=false;const s=tourNear(P[0],P[1]),q=tourAt(s);SCR.sC=SCR.sT=s;SCR.off=[P[0]-q[0],P[1]-q[1]];return true}
+function startScroll(){if(SCR.on)return true;if(!NAVD)return false;if(!SCR.pts)buildTour();halt();turnTo=null;SCR.on=true;SCR.hj=-1;SCR.vC=0;rest=false;const s=tourNear(P[0],P[1]),q=tourAt(s);SCR.sC=SCR.sT=s;SCR.off=[P[0]-q[0],P[1]-q[1]];return true}
 function scrollStep(dt){const now=performance.now();
   if(now-SCR.lastW>700){let b=SCR.stopS[0];for(const v of SCR.stopS)if(Math.abs(v-SCR.sT)<Math.abs(b-SCR.sT))b=v;SCR.sT+=(b-SCR.sT)*Math.min(1,dt*3)}      // quiet wheel: settle on the nearest standpoint, where the picture is exactly its photo
   /* a critically damped spring, not a plain ease: the walking speed never jumps when another wheel notch arrives, so the walk glides */
@@ -1012,7 +1012,8 @@ function scrollStep(dt){const now=performance.now();
     const f=Math.max(0,Math.min(1,(SCR.sC-S[i])/Math.max(1e-3,S[i+1]-S[i]))),q=tourAt(Math.min(SCR.len,SCR.sC+1.1)),dx=q[0]-p[0],dy=q[1]-p[1];
     const ya=dx*dx+dy*dy>.01?Math.atan2(dx,dy):TOURYAW[i+1],w0=1-sstep(0,.32,f),w1=sstep(.58,1,f),wp=Math.max(0,1-w0-w1);
     const cx=w0*Math.cos(TOURYAW[i])+w1*Math.cos(TOURYAW[i+1])+wp*Math.cos(ya),sx=w0*Math.sin(TOURYAW[i])+w1*Math.sin(TOURYAW[i+1])+wp*Math.sin(ya);
-    const ty=near(yaw,Math.atan2(sx,cx));yaw+=(ty-yaw)*Math.min(1,dt*(v>.05?3.2:2.2));pit+=(-.05-pit)*Math.min(1,dt*2)}
+    const ty0=Math.atan2(sx,cx);if(SCR.yoAt<SCR.dragAt){SCR.yo=near(0,yaw-ty0);SCR.yoAt=now}SCR.yo*=1-Math.min(1,dt*.3);      // a look the visitor chose by dragging is kept, relative to the way, and fades over a few seconds
+    const ty=near(yaw,ty0+SCR.yo);yaw+=(ty-yaw)*Math.min(1,dt*(v>.05?3.2:2.2));pit+=(-.05-pit)*Math.min(1,dt*2)}
   if(SCR.bar){SCR.bar.firstChild.style.width=(SCR.sC/(SCR.len||1)*100).toFixed(2)+'%';SCR.bar.classList.toggle('on',now-SCR.lastW<1800||v>.05)}}
 function r3d(t){if(!window.R3||!R3.ready||QS.get('r3')==='0')return false;return R3.draw({p:[P[0],P[1],EYE],yaw,pit,fov,w:pc.width,h:pc.height,cur:[ptr.x,ptr.y,.27,ptr.a],dst:[dst.x,dst.y,.2*(1+.1*Math.sin(t/240)),dst.a*.9],time:(t/1000)%600,anim:RM?0:1,op:pc.style.opacity})}
 function stepMove(dt){
@@ -1020,7 +1021,8 @@ function stepMove(dt){
     if(path.face&&!drag){const q=along(Math.min(path.len,s+.9)),dx=q[0]-p[0],dy=q[1]-p[1];
       if(dx*dx+dy*dy>.01){const ty=near(yaw,Math.atan2(dx,dy)),g=Math.min(1,dt*4.5)*Math.min(1,(1-k)*6+.15);yaw+=(ty-yaw)*g;pit+=(-.04-pit)*Math.min(1,dt*3)}
       else if(path.end!=null){yaw+=(near(yaw,path.end)-yaw)*Math.min(1,dt*4)}}
-    if(k>=1){const r=path.res,was=path.ease;path=null;rest=!!was;r(true)}return}
+    if(k>=1){const r=path.res,was=path.ease;if(path.end!=null)turnTo=path.end;path=null;rest=!!was;r(true)}return}
+  if(turnTo!=null){if(drag)turnTo=null;else{const d=near(yaw,turnTo)-yaw;yaw+=d*Math.min(1,dt*3);pit+=(-.04-pit)*Math.min(1,dt*3);if(Math.abs(d)<.004)turnTo=null}}      // finish turning to the view chosen for where the walk ended
   if(!NAVD)return;
   const f=(keys.has('ArrowUp')||keys.has('w')?1:0)-(keys.has('ArrowDown')||keys.has('s')?1:0),s=(keys.has('d')?1:0)-(keys.has('a')?1:0),tr=(keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0),k=Math.min(1,dt*8);
   vt+=(tr*1.55-vt)*Math.min(1,dt*9);
@@ -1174,7 +1176,8 @@ async function jump(id){if(!NODES[id])return false;const n=NODES[id];halt();busy
   P=[n[0],n[1]];for(const k in LW)delete LW[k];lastKey='';await wait(60);pc.style.opacity=1;await wait(210);pc.style.transition='';busy=false;return true}
 /* go to a named place: on foot when there is a way, otherwise the dip */
 async function goNode(id,o={}){const n=NODES[id];if(!n)return false;if(!W3OK)return walk(id,true);if(busy)return false;
-  if(!NAVD||!ready(id)&&!TX.hi[id])return jump(id);const r=await go(n[0],n[1],{face:true,...o});return r===null?jump(id):r}
+  if(!NAVD||!ready(id)&&!TX.hi[id])return jump(id);const ti=TOURSTOPS.indexOf(id);if(o.end==null&&ti>=0)o={...o,end:TOURYAW[ti]};      // arriving by a room button: face that room's chosen view, not the last stretch of corridor
+  const r=await go(n[0],n[1],{face:true,...o});return r===null?jump(id):r}
 function clickDir(e){const r=pc.getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*2-1,sy=-((e.clientY-r.top)/r.height*2-1),f=Math.tan(fov/2);let x=sx*f*r.width/r.height,y=sy*f,z=-1;
   const cp=Math.cos(pit),sp=Math.sin(pit),z1=y*sp+z*cp,cy=Math.cos(yaw),sn=Math.sin(yaw),x2=x*cy-z1*sn,z2=x*sn+z1*cy;return Math.atan2(x2,-z2)}
 /* guided tour */
