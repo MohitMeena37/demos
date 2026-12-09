@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From desk to dock</title>
+<meta name="description" content="A concept by The Beyond Horizon for ExportDocuments.co.uk. The invoice fills the declaration, seals the container and boards the ship.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-display/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-display/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-stencil-display/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css">
+<style>
+/* VOICE  calm, exact, a well run quay at first light
+   IDEA   the invoice becomes the shipment. desk to dock in one gesture
+   PICTURE a 3D quay, a container, a crane and a paper invoice that seals itself inside
+   COLOUR fog white, harbour ink, container red, crane yellow, customs green
+   TYPE   Big Shoulders Display for heads, Stencil for container marks, Barlow for text */
+:root{--fog:#e8eef0;--fog2:#d6e0e3;--ink:#0c1a20;--mute:#4f6168;--red:#d23f25;--yel:#f3b300;--grn:#11825a;--paper:#ffffff;--line:#c3cfd3;--deep:#0d2a31}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--fog);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;cursor:default}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:.98;margin:0;text-wrap:balance;letter-spacing:.2px}
+h2{font-size:clamp(40px,6vw,84px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.lab{font-size:13px;color:var(--mute)}
+.btn{font:600 16px Barlow,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}.btn.o{background:transparent;color:var(--ink)}
+.btn:focus-visible,input:focus-visible,.chip:focus-visible,.cl:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.stencil{font-family:"Big Shoulders Stencil Display","Big Shoulders Display",sans-serif;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#loader{position:fixed;inset:0;background:var(--deep);color:#fff;z-index:50;display:grid;place-items:center;transition:opacity .7s}
+#loader .bx{width:min(340px,80vw)}#loader .track{height:10px;border:2px solid #fff;border-radius:3px;margin-top:10px;overflow:hidden}
+#loader .track i{display:block;height:100%;width:0;background:var(--yel);transition:width .25s}
+#loader.gone{opacity:0;pointer-events:none}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,18px);pointer-events:none}
+nav.top>*{pointer-events:auto}
+nav.top.solid{background:rgba(232,238,240,.88);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.mark{font:800 20px "Big Shoulders Display";letter-spacing:.5px}.mark b{color:var(--red)}
+.rail{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rail a{font:600 13px Barlow;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(6px)}
+.rail a.on{background:var(--ink);color:#fff}
+@media(max-width:760px){.rail{display:none}}
+</style>
+<div id="loader"><div class="bx"><div class="stencil" style="font-size:28px">Loading the quay</div><div class="track"><i id="lb"></i></div><div class="lab" style="color:#9fb6bd;margin-top:8px" id="lt">Cranes 0%</div></div></div>
+<nav class="top"><span class="mark">ExportDocuments <b>Autopilot</b></span>
+  <div class="rail" id="rail"><a href="#dock">Desk to dock</a><a href="#code">The code</a><a href="#january">January</a><a href="#belt">Shop orders</a><a href="#yard">Forwarders</a><a href="#route">The years</a></div></nav>
+
+<style>
+#dock{position:relative;height:100svh;min-height:640px;overflow:hidden;background:linear-gradient(#cfe0e6,#eef3f4 60%)}
+#dock canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#dock::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(236,242,243,.85) 0,rgba(236,242,243,.55) 28%,rgba(236,242,243,0) 44%);pointer-events:none;z-index:1}
+@media(max-width:860px){#dock::after{display:none}}
+.hcopy{position:absolute;left:max(4vw,18px);top:96px;width:min(540px,44vw);z-index:3}
+.hcopy{transition:opacity .5s,transform .5s}.hcopy.away{opacity:0;transform:translateY(-24px);pointer-events:none}
+.hcopy h1{font-size:clamp(46px,6.2vw,96px)}
+.hcopy p{font-size:18px;color:var(--mute);margin:16px 0 22px;max-width:40ch}
+.drop{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.drop label{font:600 14px Barlow;color:var(--ink);border-bottom:2px dashed var(--ink);cursor:pointer;padding:4px 0}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+#fname{font-size:13px;color:var(--mute);width:100%}
+.decl{position:absolute;left:max(4vw,18px);top:92px;width:min(420px,40vw);z-index:3;background:rgba(255,255,255,.94);border-radius:14px;box-shadow:0 24px 60px rgba(12,26,32,.22);overflow:hidden;transform:translateY(20px);opacity:0;transition:.6s;pointer-events:none}
+.decl.show{transform:none;opacity:1;pointer-events:auto}
+.decl header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--ink);color:#fff}
+.decl header b{font:800 20px "Big Shoulders Display"}
+#clock{font:800 22px "Big Shoulders Display";color:var(--yel)}
+.st4{display:grid;grid-template-columns:repeat(4,1fr);font:600 12px Barlow;border-bottom:1px solid var(--line)}
+.st4 span{padding:8px 6px;text-align:center;color:#94a3a8;position:relative}
+.st4 span.on{color:var(--ink)}.st4 span.ok{color:var(--grn)}
+.st4 span.on::after,.st4 span.ok::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:3px;background:currentColor;border-radius:3px}
+.fl{display:grid;grid-template-columns:7.5em 1fr;gap:8px;padding:7px 16px;font-size:14px;border-bottom:1px solid #edf1f2}
+.fl i{font-style:normal;color:var(--mute)}.fl b{font-weight:600;min-height:1.4em;overflow-wrap:anywhere}
+.fl b.flash{animation:fx .7s}@keyframes fx{from{background:#fff1bd}to{background:transparent}}
+.decl footer{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.seal{font:800 15px "Big Shoulders Stencil Display";color:var(--grn);border:2.5px solid var(--grn);border-radius:6px;padding:3px 10px;transform:rotate(-5deg) scale(1.6);opacity:0;transition:.35s cubic-bezier(.3,1.6,.5,1)}
+.seal.on{opacity:1;transform:rotate(-5deg) scale(1)}
+.cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font:600 13px Barlow;color:var(--mute);z-index:3}
+@media(max-width:860px){
+ #dock{height:auto;min-height:0;padding-top:84px}
+ #dock canvas{position:relative;height:56vh}
+ .hcopy{position:relative;top:0;left:0;width:auto;padding:0 18px 10px}
+ .decl{position:relative;left:auto;top:auto;width:auto;margin:-40px 14px 24px}
+ .hcopy.away{opacity:1;transform:none;pointer-events:auto}
+ .cue{display:none}}
+</style>
+<section id="dock">
+  <canvas id="c1" aria-label="A 3D quay with a container, a crane and a ship"></canvas>
+  <div class="hcopy">
+    <h1>The answers are already on the invoice.</h1>
+    <p>So the customer stops typing. They drop the invoice they already have, Autopilot fills all four steps, picks the commodity code, seals it and sends it to the ship.</p>
+    <div class="drop">
+      <button class="btn" id="go">Drop the sample invoice</button>
+      <label for="file">or drop your own</label><input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.csv,.xlsx">
+      <span id="fname"></span>
+    </div>
+  </div>
+  <div class="decl" id="decl" aria-live="polite">
+    <header><b>Export declaration</b><span id="clock">0.0s</span></header>
+    <div class="st4" id="st4"><span>Address</span><span>Order</span><span>Product</span><span>Summary</span></div>
+    <div id="fields"></div>
+    <footer><span class="seal" id="seal">Ready to submit</span><span style="display:flex;gap:8px"><button class="btn o" id="again" style="min-height:40px;font-size:14px">Run it again</button><button class="btn o" id="back" style="min-height:40px;font-size:14px">Back</button></span></footer><div class="lab" style="padding:0 16px 12px">Sample invoice, sample company</div>
+  </div>
+  <div class="cue">Scroll to walk the quay</div>
+</section>
+
+<style>
+.sec{padding:clamp(70px,10vw,140px) 0}
+.kick{font:600 15px Barlow;color:var(--red);margin-bottom:12px}
+.intro{max-width:58ch;font-size:19px;color:var(--mute);margin:18px 0 0}
+#code{background:var(--fog)}
+.lockwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;margin-top:44px;align-items:start}
+@media(max-width:900px){.lockwrap{grid-template-columns:minmax(0,1fr)}}
+.ask{display:flex;gap:10px;flex-wrap:wrap}
+.ask input{flex:1 1 260px;font:500 18px Barlow;min-height:54px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+.chip{font:600 14px Barlow;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.lock{background:var(--deep);border-radius:18px;padding:26px 22px 22px;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 30px 60px rgba(13,42,49,.3)}
+.dials{display:flex;gap:6px;justify-content:center;align-items:center}
+.dial{width:clamp(30px,5.6vw,60px);height:clamp(48px,8vw,86px);border-radius:8px;background:linear-gradient(#0a1c21,#1b3c44 50%,#0a1c21);overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.dial .reel{position:absolute;left:0;right:0;top:0;transition:transform 1.4s cubic-bezier(.2,.9,.2,1)}
+.dial .reel div{height:clamp(48px,8vw,86px);display:grid;place-items:center;font:800 clamp(30px,5vw,56px) "Big Shoulders Stencil Display"}
+.dial::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 30%,transparent 70%,rgba(0,0,0,.45));pointer-events:none}
+.gap{width:10px}
+.lockfoot{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.lockfoot .what{font:600 18px Barlow}
+.conf{font:800 30px "Big Shoulders Display";color:var(--yel)}
+.miss{margin-top:18px}
+.mr{display:grid;grid-template-columns:7.6em 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateX(-10px);transition:.5s}
+.mr.in{opacity:1;transform:none}
+.mr code{font:800 19px "Big Shoulders Stencil Display";color:var(--ink)}
+.mr .rej{font:800 13px "Big Shoulders Stencil Display";color:var(--red);border:2px solid var(--red);border-radius:5px;padding:2px 8px;transform:rotate(-4deg)}
+.why h3{font-size:34px;margin-bottom:10px}
+.why p{color:var(--mute);margin:0 0 14px}
+</style>
+<section class="sec" id="code">
+  <div class="wrap">
+    <div class="kick">The step that goes wrong</div>
+    <h2>A code that is almost right is still wrong.</h2>
+    <p class="intro">The commodity code is where a first time exporter gets lost. Autopilot reads the product line, turns the lock to the right code and shows the lookalikes it rejected, with the reason.</p>
+    <div class="lockwrap">
+      <div>
+        <div class="ask"><input id="q" value="soy wax pillar candles" aria-label="Describe the product"><button class="btn" id="find">Turn the lock</button></div>
+        <div class="chips" id="chips"></div>
+        <div class="lock">
+          <div class="dials" id="dials"></div>
+          <div class="lockfoot"><span class="what" id="what"></span><span><span class="lab" style="color:#9fb6bd">Match </span><span class="conf" id="conf">0%</span></span></div>
+        </div>
+        <p class="lab" style="margin-top:10px">Codes and match scores in this demo are illustrative.</p>
+      </div>
+      <div class="why">
+        <h3>Rejected lookalikes</h3>
+        <p>Close in wording, different product. This is how a nearly right code slips through when someone picks from a long list at the end of the day.</p>
+        <div class="miss" id="miss"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#january{background:var(--deep);color:#fff}
+#january .intro{color:#a9c0c6}
+.jan{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px;margin-top:48px;align-items:center}
+@media(max-width:900px){.jan{grid-template-columns:minmax(0,1fr)}}
+.cal{perspective:900px;width:min(300px,70vw);margin:auto}
+.cal .top{background:var(--red);border-radius:14px 14px 0 0;padding:12px;text-align:center;font:800 26px "Big Shoulders Display"}
+.cal .pg{background:#fff;color:var(--ink);border-radius:0 0 14px 14px;height:220px;display:grid;place-items:center;position:relative;overflow:hidden}
+.cal .num{font:800 150px/1 "Big Shoulders Display"}
+.cal .flip{position:absolute;inset:0;background:#fff;display:grid;place-items:center;transform-origin:top;font:800 150px/1 "Big Shoulders Display";backface-visibility:hidden}
+.cal.go .flip{animation:flip 1.1s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes flip{to{transform:rotateX(-110deg);opacity:0}}
+.scan{position:relative;border-radius:14px;background:#0a2026;padding:8px 0;overflow:hidden}
+.scan .beam{position:absolute;left:0;right:0;height:2px;background:var(--yel);box-shadow:0 0 22px 4px rgba(243,179,0,.6);top:0}
+.cr{display:grid;grid-template-columns:7.6em 1fr auto;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.07)}
+.cr code{font:800 19px "Big Shoulders Stencil Display"}
+.cr .s{font:600 13px Barlow;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#a9c0c6}
+.cr .s.ok{background:rgba(17,130,90,.25);color:#6fe0ae}.cr .s.bad{background:rgba(210,63,37,.25);color:#ff9b86}
+</style>
+<section class="sec" id="january">
+  <div class="wrap">
+    <div class="kick" style="color:var(--yel)">Every new year</div>
+    <h2>January changes codes. Your customers find out at the border.</h2>
+    <p class="intro">The UK tariff is revised at the start of each year. Autopilot rechecks every code a customer has ever saved on the night it changes, and sends one email with the fix before the first January shipment.</p>
+    <div class="jan">
+      <div class="cal" id="cal"><div class="top">January</div><div class="pg"><span class="num">1</span><div class="flip">31</div></div></div>
+      <div><div class="scan" id="scanbox"><div class="beam" id="beam"></div><div id="saved"></div></div>
+        <p class="lab" style="color:#86a0a7;margin-top:10px">Saved codes and flags are sample data for one customer.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#belt{background:var(--fog2);overflow:hidden}
+.beltbox{margin-top:50px;position:relative;height:300px}
+.rollers{position:absolute;left:-5vw;right:-5vw;bottom:60px;height:26px;border-radius:13px;background:repeating-linear-gradient(90deg,#33474e 0 22px,#2a3c42 22px 26px);animation:roll .6s linear infinite}
+@keyframes roll{to{background-position:26px 0}}
+.gate{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);width:150px;height:230px;border:10px solid var(--yel);border-bottom:0;border-radius:14px 14px 0 0;z-index:2;pointer-events:none}
+.gate span{position:absolute;top:-42px;left:50%;transform:translateX(-50%);font:800 22px "Big Shoulders Display";white-space:nowrap;background:var(--ink);color:#fff;padding:4px 12px;border-radius:8px}
+.parcel{position:absolute;bottom:86px;width:118px;height:92px;border-radius:6px;background:#c59a63;box-shadow:inset 0 -12px 0 rgba(0,0,0,.08);z-index:1}
+.parcel::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;transform:translateX(-50%);background:rgba(255,255,255,.35)}
+.parcel .src{position:absolute;left:8px;top:8px;font:600 12px Barlow;background:#fff;border-radius:4px;padding:2px 6px}
+.parcel .dst{position:absolute;left:8px;bottom:8px;font:600 12px Barlow;color:#3d2a10}
+.parcel .tag{position:absolute;right:-24px;top:-30px;width:92px;background:#fff;border-radius:6px;padding:6px 8px;font:600 11px Barlow;box-shadow:0 8px 18px rgba(0,0,0,.15);transform:scale(0) rotate(8deg);transform-origin:bottom left;transition:.4s cubic-bezier(.3,1.6,.5,1)}
+.parcel .tag b{display:block;font:800 14px "Big Shoulders Stencil Display";color:var(--grn)}
+.parcel.tagged .tag{transform:scale(1) rotate(8deg)}
+.counts{display:flex;gap:40px;flex-wrap:wrap;margin-top:8px}
+.counts div{font:800 56px "Big Shoulders Display"}.counts small{display:block;font:500 15px Barlow;color:var(--mute)}
+</style>
+<section class="sec" id="belt">
+  <div class="wrap">
+    <div class="kick">Connected once</div>
+    <h2>Orders arrive from the shop. The paperwork is already waiting.</h2>
+    <p class="intro">Link Shopify, Amazon, eBay or Xero one time. Every export order rolls through Autopilot and comes out with a draft declaration attached. The customer opens the site to approve, not to type.</p>
+  </div>
+  <div class="beltbox" id="beltbox"><div class="rollers"></div><div class="gate"><span>Autopilot</span></div></div>
+  <div class="wrap"><div class="counts"><div><span id="n1">0</span><small>export orders today</small></div><div><span id="n2">0</span><small>drafts ready to approve</small></div><div>0<small>fields typed by hand</small></div></div>
+  <p class="lab">Orders and destinations are simulated.</p></div>
+</section>
+
+<style>
+#yard{background:var(--fog);position:relative}
+.yardgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;margin-top:44px;align-items:stretch}
+@media(max-width:900px){.yardgrid{grid-template-columns:minmax(0,1fr)}}
+#c2{width:100%;height:460px;display:block;border-radius:18px;background:linear-gradient(#d9e5e8,#eef3f4)}
+.cls{display:flex;flex-direction:column;gap:8px}
+.cl{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;background:#fff;border:2px solid transparent;cursor:pointer;text-align:left;font:500 16px Barlow;color:var(--ink);min-height:54px}
+.cl.on{border-color:var(--ink)}
+.cl i{width:14px;height:14px;border-radius:3px}
+.cl small{font:600 13px Barlow;color:var(--mute)}
+.cl .flag{color:var(--red)}
+.plan{margin-top:16px;padding:16px;border-radius:12px;background:var(--ink);color:#fff}
+.plan b{font:800 24px "Big Shoulders Display";color:var(--yel)}
+</style>
+<section class="sec" id="yard">
+  <div class="wrap">
+    <div class="kick">The account that pays every month</div>
+    <h2>One login for a forwarder. Every client on one quay.</h2>
+    <p class="intro">3PLs and forwarders file for dozens of shippers. Give them a desk where each client is a stack, bulk upload is one drop, and a red box means a code needs a look before HMRC sees it.</p>
+    <div class="yardgrid">
+      <div><div class="cls" id="cls"></div>
+        <div class="plan"><b>Monthly desk plan</b><div style="font-size:15px;color:#c7d6da;margin-top:4px">Sits next to the £29.50 document. Forwarders pay for the desk, not per form, and they stay because their whole client list lives here.</div></div>
+        <p class="lab">Client names and volumes are sample data.</p></div>
+      <canvas id="c2" aria-label="A 3D container yard, one stack per client"></canvas>
+    </div>
+  </div>
+</section>
+
+<style>
+#route{background:var(--deep);color:#fff;position:relative}
+#route .intro{color:#a9c0c6}
+.map{position:relative;margin-top:40px}
+.map svg{width:100%;height:auto;display:block}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:860px){.stops{grid-template-columns:minmax(0,1fr)}}
+.stop{background:#0a2026;border-radius:16px;padding:20px;border-top:5px solid var(--yel);opacity:.35;transform:translateY(16px);transition:.6s}
+.stop.in{opacity:1;transform:none}
+.stop .y{font:800 46px "Big Shoulders Display";color:var(--yel)}
+.stop h3{font-size:28px;margin:2px 0 10px}
+.stop ul{margin:0;padding-left:18px;color:#c7d6da}.stop li{margin:5px 0}
+</style>
+<section class="sec" id="route">
+  <div class="wrap">
+    <div class="kick" style="color:var(--yel)">Years, not a project</div>
+    <h2>Felixstowe first. Then every border your group already knows.</h2>
+    <p class="intro">The form is the first port. The business that owns UK export paperwork is the one that fills it, checks it and keeps the proof, for sellers and forwarders, and then does the same across Europe from the group's Dutch home.</p>
+    <div class="map">
+      <svg viewBox="0 0 1200 360" id="sea" aria-label="A shipping lane from Felixstowe to Rotterdam and onward">
+        <defs><pattern id="wv" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 Q10 4 20 10 T40 10" fill="none" stroke="#123a43" stroke-width="2"/></pattern></defs>
+        <rect width="1200" height="360" fill="url(#wv)"/>
+        <path d="M0 60 C140 40 210 120 260 210 C300 280 250 330 120 360 L0 360Z" fill="#153d46"/>
+        <path d="M640 0 C700 80 720 150 700 220 C690 270 760 320 900 360 L1200 360 L1200 0Z" fill="#153d46"/>
+        <path id="lane" d="M250 200 C400 150 520 130 700 160 C860 185 980 120 1140 70" fill="none" stroke="#f3b300" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 12"/>
+        <path id="laneMask" d="M250 200 C400 150 520 130 700 160 C860 185 980 120 1140 70" fill="none" stroke="#0d2a31" stroke-width="9"/>
+        <g font-family="Big Shoulders Display" font-weight="800" fill="#fff">
+          <circle cx="250" cy="200" r="11" fill="#d23f25"/><text x="150" y="245" font-size="30">Felixstowe</text>
+          <circle cx="700" cy="160" r="11" fill="#d23f25"/><text x="720" y="215" font-size="30">Rotterdam</text>
+          <circle cx="1140" cy="70" r="11" fill="#d23f25"/><text x="980" y="40" font-size="30">Every border</text>
+        </g>
+        <g id="ship"><rect x="-22" y="-8" width="44" height="14" rx="4" fill="#fff"/><rect x="-14" y="-18" width="12" height="10" fill="#d23f25"/><rect x="0" y="-18" width="12" height="10" fill="#f3b300"/></g>
+      </svg>
+    </div>
+    <div class="stops">
+      <div class="stop"><div class="y">2027</div><h3>Autopilot</h3><ul><li>Invoice drop fills all four steps</li><li>Code lock and the January watch</li><li>Shopify, Amazon, eBay and Xero drafts</li><li>Yearly export report for every customer</li></ul></div>
+      <div class="stop"><div class="y">2028</div><h3>The forwarder quay</h3><ul><li>Multi client desk and bulk upload</li><li>Monthly plans beside per document</li><li>Open API for warehouses and carriers</li><li>Proof of export vault for audits</li></ul></div>
+      <div class="stop"><div class="y">2029</div><h3>Every border</h3><ul><li>The same engine for EU declarations</li><li>Duty and landed cost at the shop checkout</li><li>Compliance score per customer</li><li>Partner portal for customs advisers</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#close{background:var(--fog);padding:clamp(80px,10vw,140px) 0}
+.letter{max-width:760px;margin:auto;background:#fff;border-radius:6px;padding:clamp(28px,5vw,60px);box-shadow:0 40px 80px rgba(12,26,32,.14);position:relative}
+.letter::before{content:"";position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(transparent 0 31px,#eef2f3 31px 32px);pointer-events:none;opacity:.6}
+.letter h2{font-size:clamp(36px,5vw,60px);margin-bottom:18px;position:relative}
+.letter p{position:relative;font-size:18px}
+.sig{font:600 46px Caveat,cursive;color:var(--ink);margin-top:10px;position:relative}
+.stampbig{position:absolute;right:30px;top:30px;font:800 18px "Big Shoulders Stencil Display";color:var(--grn);border:3px solid var(--grn);border-radius:8px;padding:6px 12px;transform:rotate(8deg)}
+.fine{max-width:760px;margin:22px auto 0;font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:600px){.stampbig{position:relative;right:auto;top:auto;display:inline-block;margin-bottom:14px}}
+</style>
+<section id="close">
+  <div class="wrap">
+    <div class="letter">
+      <span class="stampbig">Cleared for years</span>
+      <h2>We would like to be the team that builds this with you.</h2>
+      <p>Autopilot is the first version. The forwarder quay, the API, the proof vault and the EU engine come after it, one release at a time, for years. That needs a team shipping on it every month and knowing the product as well as you do.</p>
+      <p>That is what The Beyond Horizon does. We are a product engineering studio in India, our CTO is from IIT Roorkee, and we work as the long term tech team for the companies we build with.</p>
+      <div class="sig">Divyansh</div>
+      <div class="lab" style="position:relative">The Beyond Horizon · contact@thebeyondhorizon.com</div>
+    </div>
+    <p class="fine">A concept made for ExportDocuments.co.uk. Not affiliated with it or with Pincvision. Every company, order, code score and figure on this page is sample data.</p>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+gsap.registerPlugin(ScrollTrigger);
+
+/* loader */
+let lp=0;const lt=setInterval(()=>{lp=Math.min(100,lp+9+Math.random()*14);$('#lb').style.width=lp+'%';$('#lt').textContent='Cranes '+Math.round(lp)+'%';if(lp>=100){clearInterval(lt);setTimeout(()=>$('#loader').classList.add('gone'),250)}},110);
+
+/* textures */
+function boxTex(col,code){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,512,256);
+ for(let i=0;i<512;i+=16){x.fillStyle='rgba(0,0,0,.13)';x.fillRect(i,0,5,256);x.fillStyle='rgba(255,255,255,.08)';x.fillRect(i+6,0,3,256)}
+ x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,512,10);x.fillRect(0,246,512,10);
+ if(code){x.fillStyle='#fff';x.font='800 34px "Big Shoulders Stencil Display", Impact';x.fillText(code,24,56)}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+function paperTex(scan){const c=paperTex.c||(paperTex.c=document.createElement('canvas'));c.width=420;c.height=594;const x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,420,594);x.fillStyle='#0c1a20';x.font='800 30px "Big Shoulders Display", Impact';x.fillText('INVOICE',28,52);
+ x.font='600 15px Barlow, sans-serif';x.fillText('Wickford Candle Co.',28,86);x.fillStyle='#4f6168';x.font='14px Barlow, sans-serif';
+ ['Unit 4, Hove Business Park','BN3 7EE  United Kingdom','','Ship to  Nordlys Interior AS','Kongens gate 12, Oslo, Norway','','Invoice INV 20417   DAP','9 Dec 2026'].forEach((l,i)=>x.fillText(l,28,112+i*20));
+ x.strokeStyle='#d6e0e3';x.beginPath();x.moveTo(28,290);x.lineTo(392,290);x.stroke();
+ x.fillStyle='#0c1a20';[['Soy wax pillar candles','240','1,920.00'],['Scented tin candles 200 g','180','1,170.00']].forEach((r,i)=>{x.fillText(r[0],28,320+i*28);x.fillText(r[1],250,320+i*28);x.fillText('£'+r[2],310,320+i*28)});
+ x.font='600 16px Barlow, sans-serif';x.fillText('Total  £3,090.00',250,400);x.fillStyle='#4f6168';x.font='14px Barlow, sans-serif';x.fillText('6 cartons, gross 96.4 kg',28,440);
+ x.fillStyle='#d23f25';x.font='600 13px Barlow, sans-serif';x.fillText('Sample invoice',28,560);
+ if(scan>0&&scan<1){const y=scan*594;const g=x.createLinearGradient(0,y-60,0,y);g.addColorStop(0,'rgba(243,179,0,0)');g.addColorStop(1,'rgba(243,179,0,.45)');x.fillStyle=g;x.fillRect(0,y-60,420,60);x.fillStyle='#f3b300';x.fillRect(0,y,420,4)}
+ if(paperTex.t){paperTex.t.needsUpdate=true;return paperTex.t}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return paperTex.t=t}
+
+/* ---------- scene 1: the quay ---------- */
+const c1=$('#c1');const r1=new THREE.WebGLRenderer({canvas:c1,antialias:true});r1.setPixelRatio(Math.min(devicePixelRatio,2));r1.shadowMap.enabled=true;r1.shadowMap.type=THREE.PCFSoftShadowMap;r1.outputColorSpace=THREE.SRGBColorSpace;r1.toneMapping=THREE.ACESFilmicToneMapping;r1.toneMappingExposure=1.05;
+const s1=new THREE.Scene();s1.background=new THREE.Color('#d9e6ea');s1.fog=new THREE.Fog('#d9e6ea',60,170);
+const cam=new THREE.PerspectiveCamera(36,1,.1,400);
+s1.add(new THREE.HemisphereLight('#f3f7f8','#6b7f86',1.1));
+const sun=new THREE.DirectionalLight('#fff4e0',2.2);sun.position.set(30,46,26);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-50,right:50,top:50,bottom:-50,far:150});s1.add(sun);
+const M=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const B=(w,h,d,mat,x,y,z,p=s1)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m};
+/* water and quay */
+const water=new THREE.Mesh(new THREE.PlaneGeometry(400,400,80,80),new THREE.MeshStandardMaterial({color:'#2d5b63',roughness:.35,metalness:.2}));water.rotation.x=-Math.PI/2;water.position.y=-2.2;water.receiveShadow=true;s1.add(water);
+B(140,4,40,M('#a9b4b6',.95),0,-2,14);
+for(let i=-60;i<=60;i+=4)B(.25,.08,40,M('#8f9b9e'),i,.05,14);
+B(140,.3,.6,M('#f3b300',.6),0,.15,-5.6);
+/* ship */
+const ship=new THREE.Group();s1.add(ship);ship.position.set(0,0,-19);
+B(70,7,15,M('#24343a',.6,.3),0,-2.5,0,ship);B(70,.6,15.2,M('#d23f25',.7),0,-5.2,0,ship);
+B(9,12,13,M('#eef3f4',.7),-28,7,0,ship);B(9,1.4,13.4,M('#0c1a20',.4),-28,11.2,0,ship);
+const cols=['#d23f25','#2f6f8f','#11825a','#c8cfd1','#f3b300','#7a4a8c','#2f6f8f','#d23f25'];
+const boxGeo=new THREE.BoxGeometry(6.06,2.59,2.44);
+const mats=cols.map((c,i)=>new THREE.MeshStandardMaterial({map:boxTex(c,i%3?'':'BHXU '+(310000+i*731)),roughness:.75,metalness:.15}));
+const slots=[];
+for(let bx=-3;bx<=4;bx++)for(let bz=-2;bz<=2;bz++){const h=bx===0&&bz===2?2:1+((bx*7+bz*13+40)%4);for(let k=0;k<h;k++){const m=new THREE.Mesh(boxGeo,mats[(bx*3+bz*5+k*2+40)%mats.length]);m.position.set(bx*6.3,1+1.3+k*2.6,bz*2.55);m.castShadow=m.receiveShadow=true;ship.add(m)}if(bx===0&&bz===2)slots.push(new THREE.Vector3(0,1+1.3+h*2.6,bz*2.55))}
+/* crane */
+const yel=M('#f3b300',.55,.2);const crane=new THREE.Group();s1.add(crane);
+[[-9,-1],[9,-1],[-9,-4.6],[9,-4.6]].forEach(([x,z])=>B(1,30,1,yel,x,15,z,crane));
+B(19,1.2,1.2,yel,0,22,-1,crane);B(19,1.2,1.2,yel,0,22,-4.6,crane);B(19,1.4,1.4,yel,0,30,-2.8,crane);[-9,9].forEach(x=>B(1,1,4.6,yel,x,22,-2.8,crane));
+const boomL=B(1.1,1.4,46,yel,-1.8,29,-12,crane),boomR=B(1.1,1.4,46,yel,1.8,29,-12,crane);
+B(8,4,5,M('#eef3f4',.6),0,32.6,6,crane);
+for(let z=6;z>-34;z-=4){const t=B(.25,.25,5.4,yel,0,28.3,z,crane);t.rotation.x=.75}
+const trolley=B(5,1.4,3,M('#0c1a20',.5),0,27.6,2.5,crane);
+const cable=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1,6),M('#222',.5,.6));s1.add(cable);
+const spreader=B(6.2,.5,2.6,M('#0c1a20',.5),0,20,2.5);
+/* hero container with doors */
+const hero=new THREE.Group();s1.add(hero);hero.position.set(0,1.3,2.5);
+const heroMat=new THREE.MeshStandardMaterial({map:boxTex('#d23f25','BHXU 202701 4'),roughness:.7,metalness:.15});
+const shell=new THREE.Mesh(boxGeo,heroMat);shell.castShadow=shell.receiveShadow=true;hero.add(shell);
+const doorMat=M('#b83620',.7,.15);const pivots=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(-3.04,0,s*1.22);hero.add(p);const d=new THREE.Mesh(new THREE.BoxGeometry(.08,2.5,1.2),doorMat);d.position.set(0,0,-s*.6);d.castShadow=true;p.add(d);
+ for(let i=-1;i<=1;i+=2){const bar=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,2.4,6),M('#ddd',.4,.8));bar.position.set(-.07,0,-s*.6+i*.28);p.add(bar)}return p});
+const sealMat=new THREE.MeshStandardMaterial({color:'#d23f25',emissive:'#000',roughness:.4});const seal=new THREE.Mesh(new THREE.BoxGeometry(.1,.3,.16),sealMat);seal.position.set(-3.12,-.2,0);hero.add(seal);
+const glow=new THREE.PointLight('#11d48a',0,6);glow.position.set(-3.6,0,0);hero.add(glow);
+/* paper */
+const paper=new THREE.Mesh(new THREE.PlaneGeometry(2.1,2.97),new THREE.MeshStandardMaterial({map:paperTex(0),roughness:.9,side:THREE.DoubleSide}));paper.castShadow=true;s1.add(paper);
+const PAPER0={p:new THREE.Vector3(1.4,5.4,11.5),r:new THREE.Euler(-.12,-.42,.05)};
+function resetPaper(){paper.position.copy(PAPER0.p);paper.rotation.copy(PAPER0.r);paper.scale.set(1.6,1.6,1.6);paper.visible=true}
+resetPaper();
+/* bollards and props */
+for(let x=-40;x<=40;x+=10){const b=new THREE.Mesh(new THREE.CylinderGeometry(.35,.45,.9,12),M('#2a3a40',.5,.4));b.position.set(x,.45,-4.8);b.castShadow=true;s1.add(b)}
+[[16,4,'#7a4a8c'],[16,4,'#2f6f8f',1],[22.5,6,'#f3b300'],[29,3,'#c8cfd1']].forEach(([x,z,c,k])=>{const m=new THREE.Mesh(boxGeo,new THREE.MeshStandardMaterial({map:boxTex(c),roughness:.75}));m.position.set(x,1.3+(k?2.6:0),z);m.castShadow=m.receiveShadow=true;s1.add(m)});
+
+const camBase={p:new THREE.Vector3(-14,10.5,33),t:new THREE.Vector3(-3,6.8,-3)};
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const look=new THREE.Vector3();
+function size1(){const w=c1.clientWidth,h=c1.clientHeight;r1.setSize(w,h,false);cam.aspect=w/h;const narrow=w<860;cam.fov=narrow?52:38;camBase.t.x=narrow?1:-3;camBase.p.x=narrow?0:-14;cam.updateProjectionMatrix()}
+let vis1=true;new IntersectionObserver(e=>vis1=e[0].isIntersecting).observe(c1);
+const ro1=new ResizeObserver(size1);ro1.observe(c1);size1();
+const state={scroll:0,scan:0};
+function frame1(t){
+ if(vis1){const k=state.scroll;
+  cam.position.set(camBase.p.x+mx*2.2-k*6,camBase.p.y-my*1.2+k*10,camBase.p.z-k*4);
+  look.copy(camBase.t);look.y+=k*6;look.z-=k*6;cam.lookAt(look);
+  const tt=t*.001;water.position.y=-2.2+Math.sin(tt*.8)*.05;
+  if(paper.userData.idle!==false){paper.position.y=PAPER0.p.y+Math.sin(tt*1.4)*.12;paper.rotation.z=PAPER0.r.z+Math.sin(tt)*.03}
+  cable.position.set(trolley.position.x,(trolley.position.y+spreader.position.y)/2,trolley.position.z);cable.scale.y=Math.max(.1,trolley.position.y-spreader.position.y);
+  r1.render(s1,cam)}
+ requestAnimationFrame(frame1)}
+requestAnimationFrame(frame1);
+ScrollTrigger.create({trigger:'#dock',start:'top top',end:'bottom top',scrub:true,onUpdate:s=>state.scroll=s.progress});
+
+/* declaration fill */
+const F=[[0,'Exporter','Wickford Candle Co.'],[0,'Consignee','Nordlys Interiør AS, Oslo'],[1,'Invoice','INV 20417, DAP'],[1,'Value','£3,090.00'],[1,'Packages','6 cartons, 96.4 kg'],[2,'Goods','Soy wax candles, 420 pcs'],[2,'Code','3406 00 00'],[3,'Origin','United Kingdom'],[3,'Check','All fields complete']];
+const st4=[...document.querySelectorAll('#st4 span')];
+const blank=()=>{$('#fields').innerHTML=F.map((f,i)=>`<div class="fl"><i>${f[1]}</i><b id="v${i}"></b></div>`).join('');st4.forEach(s=>s.className='');$('#clock').textContent='0.0s';$('#seal').classList.remove('on')};
+blank();
+let tl,clk;
+function run(){
+ $('#decl').classList.add('show');$('.hcopy').classList.add('away');blank();if(tl)tl.kill();clearInterval(clk);
+ hero.position.set(0,1.3,2.5);pivots.forEach(p=>p.rotation.y=0);sealMat.color.set('#d23f25');sealMat.emissive.set('#000');glow.intensity=0;trolley.position.set(0,27.6,2.5);spreader.position.set(0,20,2.5);resetPaper();paper.userData.idle=false;
+ const t0=performance.now();clk=setInterval(()=>$('#clock').textContent=((performance.now()-t0)/1000).toFixed(1)+'s',100);
+ tl=gsap.timeline({defaults:{ease:'power2.inOut'}});
+ tl.to(state,{scan:1,duration:1.6,ease:'none',onUpdate:()=>paperTex(state.scan),onComplete:()=>{state.scan=0;paperTex(0)}});
+ F.forEach((f,i)=>tl.call(()=>{const v=$('#v'+i);v.textContent=f[2];v.classList.add('flash');st4.forEach((s,k)=>s.className=k<f[0]?'ok':k===f[0]?'on':'')},null,.3+i*.2));
+ tl.call(()=>st4.forEach(s=>s.className='ok'),null,2.2);
+ pivots.forEach((p,i)=>tl.to(p.rotation,{y:(i?-1:1)*1.9,duration:.9},2.0));
+ tl.to(paper.rotation,{x:0,y:-Math.PI/2,z:0,duration:1},2.2).to(paper.scale,{x:.55,y:.55,z:.55,duration:1},2.2)
+   .to(paper.position,{x:-6,y:1.4,z:2.5,duration:1,ease:'power3.inOut'},2.2).to(paper.position,{x:-1.5,duration:.6,ease:'power2.in'},3.2).set(paper,{visible:false},3.8);
+ pivots.forEach(p=>tl.to(p.rotation,{y:0,duration:.7,ease:'power3.in'},3.8));
+ tl.call(()=>{sealMat.color.set('#11825a');sealMat.emissive.set('#0a5a3c');glow.intensity=6;$('#seal').classList.add('on');clearInterval(clk)},null,4.5);
+ tl.to(spreader.position,{y:2.85,duration:1.2},4.6).to(hero.position,{y:10,duration:1.6},5.9).to(spreader.position,{y:11.55,duration:1.6},5.9);
+ const slot=slots[0].clone().add(ship.position);
+ tl.to([trolley.position,spreader.position,hero.position],{z:slot.z,duration:2.6,ease:'power1.inOut'},7.6);
+ tl.to(hero.position,{y:slot.y,duration:1.3},10.2).to(spreader.position,{y:slot.y+1.55,duration:1.3},10.2).to(spreader.position,{y:20,duration:1.2},11.6);
+ tl.to(glow,{intensity:0,duration:1},11.6);
+}
+$('#go').addEventListener('click',run);$('#again').addEventListener('click',run);$('#back').addEventListener('click',()=>{$('#decl').classList.remove('show');$('.hcopy').classList.remove('away')});
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;$('#fname').textContent=`Got ${f.name}. This demo reads the sample invoice, the real version reads yours.`;run()});
+
+
+/* ---------- the code lock ---------- */
+const CODES=[{k:['candle','wax','soy','pillar'],n:'Candles',c:'34060000',m:96,x:[['3404 90 00','Artificial waxes','A wax, not a finished candle'],['3307 49 00','Room perfuming preparations','A scent product, not a candle']]},
+ {k:['shirt','tee','t-shirt','tshirt','cotton'],n:'T shirts, knitted, of cotton',c:'61091000',m:94,x:[['6105 10 00','Mens shirts, knitted, cotton','Has a collar and opening, a tee does not'],['6206 30 00','Womens blouses, cotton','Woven, not knitted']]},
+ {k:['collar','dog','leash','harness','pet'],n:'Saddlery and harness for animals',c:'42010000',m:91,x:[['4202 91 10','Bags with leather outer','A carry bag, not an animal article'],['6307 90 98','Other made up textile articles','Only if the collar is fabric, not leather']]}];
+const dials=$('#dials');dials.innerHTML=[0,1,2,3,4,5,6,7].map(i=>`${i===4||i===6?'<span class="gap"></span>':''}<div class="dial"><div class="reel">${Array.from({length:30},(_,j)=>`<div>${j%10}</div>`).join('')}</div></div>`).join('');
+$('#chips').innerHTML=['soy wax pillar candles','cotton t shirts','leather dog collars'].map(t=>`<button class="chip">${t}</button>`).join('');
+let spins=0;
+function turn(){const q=$('#q').value.toLowerCase();const m=CODES.find(d=>d.k.some(k=>q.includes(k)));spins++;
+ const reels=[...document.querySelectorAll('.reel')];const h=reels[0].firstElementChild.offsetHeight;
+ if(!m){$('#what').textContent='Not sure yet. Autopilot would ask two short questions about material and use.';$('#conf').textContent='?';$('#miss').innerHTML='';return}
+ reels.forEach((r,i)=>{const d=+m.c[i];const row=(spins%2?20:10)+d;r.style.transitionDuration=(RM?0:1.1+i*.12)+'s';r.style.transform=`translateY(${-row*h}px)`});
+ $('#what').textContent=m.n;gsap.fromTo('#conf',{innerText:0},{innerText:m.m,duration:1.6,snap:{innerText:1},onUpdate(){$('#conf').textContent=Math.round(this.targets()[0].innerText)+'%'}});
+ $('#miss').innerHTML=m.x.map(x=>`<div class="mr"><code>${x[0]}</code><div><b>${esc(x[1])}</b><div class="lab">${esc(x[2])}</div></div><span class="rej">Rejected</span></div>`).join('');
+ [...document.querySelectorAll('.mr')].forEach((e,i)=>setTimeout(()=>e.classList.add('in'),1400+i*260))}
+$('#find').addEventListener('click',turn);$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')turn()});
+$('#chips').addEventListener('click',e=>{if(e.target.matches('.chip')){$('#q').value=e.target.textContent;turn()}});
+ScrollTrigger.create({trigger:'#code .lock',start:'top 80%',once:true,onEnter:turn});
+
+/* ---------- January ---------- */
+const SAVED=[['3406 00 00','Candles',1],['3307 49 00','Reed diffusers',1],['6912 00 50','Stoneware candle jars',0],['4819 20 00','Gift boxes',1],['3405 90 90','Wax polish',1]];
+$('#saved').innerHTML=SAVED.map((s,i)=>`<div class="cr"><code>${s[0]}</code><span>${s[1]}</span><span class="s" id="s${i}">Waiting</span></div>`).join('');
+ScrollTrigger.create({trigger:'#january .jan',start:'top 70%',once:true,onEnter:()=>{$('#cal').classList.add('go');
+ const box=$('#scanbox');gsap.fromTo('#beam',{y:0},{y:box.offsetHeight-2,duration:2.6,ease:'none',delay:.6});
+ SAVED.forEach((s,i)=>setTimeout(()=>{const e=$('#s'+i);e.className='s '+(s[2]?'ok':'bad');e.textContent=s[2]?'Still valid':'Changed, fix emailed'},900+i*480))}});
+
+/* ---------- conveyor ---------- */
+const OR=[['Shopify','Hamburg'],['Amazon','Dublin'],['Xero','Toronto'],['eBay','Lyon'],['Shopify','Oslo'],['Shopify','Sydney'],['Amazon','Milan'],['Xero','Zurich']];
+const bb=$('#beltbox');let oi=0,n1=0,n2=0,beltOn=false;
+function parcel(){const o=OR[oi++%OR.length];const p=document.createElement('div');p.className='parcel';p.innerHTML=`<span class="src">${o[0]}</span><span class="dst">to ${o[1]}</span><div class="tag"><b>3406 00 00</b>Draft ready</div>`;bb.appendChild(p);
+ const W=bb.offsetWidth;n1++;$('#n1').textContent=n1;
+ gsap.fromTo(p,{x:-140},{x:W+40,duration:RM?.01:7.5,ease:'none',onUpdate(){if(!p.classList.contains('tagged')&&gsap.getProperty(p,'x')>W/2-20){p.classList.add('tagged');n2++;$('#n2').textContent=n2}},onComplete:()=>p.remove()})}
+ScrollTrigger.create({trigger:'#belt',start:'top 75%',end:'bottom top',onToggle:s=>{beltOn=s.isActive}});
+setInterval(()=>{if(beltOn&&!document.hidden)parcel()},1900);
+
+/* ---------- scene 2: the yard ---------- */
+const CL=[['Harbour Freight Ltd',22,0,'#2f6f8f'],['Pennine 3PL',16,0,'#11825a'],['Kestrel Logistics',13,2,'#7a4a8c'],['Atlas Fulfilment',10,0,'#c8a400'],['Greenway Exports',8,1,'#2f8f86'],['Solent Shipping',5,0,'#556b74']];
+$('#cls').innerHTML=CL.map((c,i)=>`<button class="cl" data-i="${i}"><i style="background:${c[3]}"></i><span>${c[0]}<br><small>${c[1]*9} declarations this month</small></span><small class="${c[2]?'flag':''}">${c[2]?c[2]+' to review':'All clear'}</small></button>`).join('');
+const c2=$('#c2');const r2=new THREE.WebGLRenderer({canvas:c2,antialias:true,alpha:true});r2.setPixelRatio(Math.min(devicePixelRatio,2));r2.outputColorSpace=THREE.SRGBColorSpace;r2.shadowMap.enabled=true;
+const s2=new THREE.Scene();const cam2=new THREE.PerspectiveCamera(34,1,.1,300);
+s2.add(new THREE.HemisphereLight('#f3f7f8','#6b7f86',1.2));const sun2=new THREE.DirectionalLight('#fff4e0',2);sun2.position.set(20,40,20);sun2.castShadow=true;sun2.shadow.mapSize.set(1024,1024);Object.assign(sun2.shadow.camera,{left:-40,right:40,top:40,bottom:-40});s2.add(sun2);
+const g2=new THREE.Mesh(new THREE.PlaneGeometry(120,120),M('#b9c4c6',.95));g2.rotation.x=-Math.PI/2;g2.receiveShadow=true;s2.add(g2);
+for(let i=0;i<7;i++){const l=new THREE.Mesh(new THREE.PlaneGeometry(52,.15),new THREE.MeshBasicMaterial({color:'#f3b300'}));l.rotation.x=-Math.PI/2;l.position.set(2,.01,-19.25+i*6.5);s2.add(l)}
+const rows=CL.map((c,ri)=>{const g=new THREE.Group();s2.add(g);g.position.z=-16+ri*6.5;const mat=new THREE.MeshStandardMaterial({map:boxTex(c[3]),roughness:.75});const red=new THREE.MeshStandardMaterial({map:boxTex('#d23f25'),roughness:.7,emissive:'#3a0b04'});
+ let placed=0;for(let s=0;placed<c[1];s++){const hgt=Math.min(3,c[1]-placed);for(let k=0;k<hgt;k++){const isRed=placed>=c[1]-c[2];const m=new THREE.Mesh(boxGeo,isRed?red:mat);m.position.set(-20+s*6.5,1.3+k*2.6,0);m.castShadow=m.receiveShadow=true;m.userData.row=ri;g.add(m);placed++}}
+ return g});
+let sel=-1;const ray=new THREE.Raycaster(),pt=new THREE.Vector2();
+function pick(i){sel=i;document.querySelectorAll('.cl').forEach((b,k)=>b.classList.toggle('on',k===i));rows.forEach((g,k)=>gsap.to(g.position,{y:k===i?1.4:0,duration:.5,ease:'back.out(2)'}))}
+$('#cls').addEventListener('click',e=>{const b=e.target.closest('.cl');if(b)pick(+b.dataset.i)});
+c2.addEventListener('click',e=>{const r=c2.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pt,cam2);const h=ray.intersectObjects(rows,true)[0];if(h)pick(h.object.userData.row)});
+function size2(){const w=c2.clientWidth,h=c2.clientHeight;r2.setSize(w,h,false);cam2.aspect=w/h;cam2.updateProjectionMatrix()}
+const ro2=new ResizeObserver(size2);ro2.observe(c2);size2();
+let vis2=false;new IntersectionObserver(e=>vis2=e[0].isIntersecting).observe(c2);
+function frame2(t){if(vis2){const a=Math.sin(t*.00012)*.28;const R=c2.clientWidth<520?104:86;cam2.position.set(Math.sin(a)*R*.62+2,R*.5,Math.cos(a)*R*.62+4);cam2.lookAt(2,0,-1);r2.render(s2,cam2)}requestAnimationFrame(frame2)}
+requestAnimationFrame(frame2);pick(2);
+
+/* ---------- route ---------- */
+const lane=$('#laneMask');const L=lane.getTotalLength();lane.style.strokeDasharray=L;lane.style.strokeDashoffset=0;
+const realLane=$('#lane');const shipG=$('#ship');
+const stops=[...document.querySelectorAll('.stop')];
+ScrollTrigger.create({trigger:'#route .map',start:'top 75%',end:'bottom 35%',scrub:RM?false:.6,onUpdate:s=>{const p=s.progress;lane.style.strokeDashoffset=-L*p;const P=realLane.getPointAtLength(L*p);shipG.setAttribute('transform',`translate(${P.x},${P.y-12})`);stops.forEach((e,i)=>e.classList.toggle('in',p>=i*.45))}});
+shipG.setAttribute('transform','translate(250,188)');
+
+/* nav rail */
+const ids=['dock','code','january','belt','yard','route'];const links=[...document.querySelectorAll('#rail a')];
+ids.forEach((id,i)=>ScrollTrigger.create({trigger:'#'+id,start:'top 50%',end:'bottom 50%',onToggle:s=>{if(s.isActive)links.forEach((l,k)=>l.classList.toggle('on',k===i))}}));
+document.fonts&&document.fonts.ready.then(()=>{paperTex(0);mats.forEach(()=>{})});
+ScrollTrigger.create({start:120,onToggle:s=>document.querySelector('nav.top').classList.toggle('solid',s.isActive)});
+window.__ready=true;
+}
+</script>
+</body>
+</html>
