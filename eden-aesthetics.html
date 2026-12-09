@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>EDEN 360, grown in one place · a working concept for EDEN AESTHETICS Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#0c1712;--moss:#14261d;--leaf:#79c9a1;--gold:#d9c693;--petal:#ecc8c0;--ink:#eef0e8;--dim:#93a399;--serif:'Cormorant Garamond',serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--forest);-webkit-font-smoothing:antialiased}
+body{color:var(--ink);font:15px/1.6 var(--sans);overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#g{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 72% 50%,transparent 20%,rgba(12,23,18,.55) 60%,rgba(12,23,18,.9))}
+.note{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--ink);color:#1a2a21;font-size:12px;text-align:center;padding:6px 10px}
+.mark{position:fixed;top:30px;left:0;right:0;z-index:20;display:flex;justify-content:space-between;padding:18px 5vw;pointer-events:none;font-size:12.5px;color:var(--dim)}
+.mark b{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--ink);letter-spacing:.2em}
+main{position:relative;z-index:2}
+section{min-height:100vh;padding:130px 5vw 80px;display:flex;align-items:center}
+.col{max-width:500px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1}
+h1{font-size:clamp(60px,8.5vw,140px);letter-spacing:-.01em}
+h1 i,h2 i{color:var(--gold)}
+h2{font-size:clamp(44px,5.6vw,92px);margin-bottom:24px}
+p{color:#c8d2c9;max-width:46ch}
+p+p{margin-top:12px}
+.lede{font-size:18px;margin-top:28px;max-width:44ch}
+.small{font-size:13px;color:var(--dim);margin-top:18px}
+/* 56 doors */
+.doors{display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;align-items:center;width:100%}
+.wall{display:flex;flex-wrap:wrap;gap:5px;perspective:900px}
+.wall span{font-size:11.5px;padding:5px 9px;border:1px solid rgba(217,198,147,.25);border-radius:30px;color:#d6dccf;background:rgba(12,23,18,.7);transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .9s}
+.wall span.dup{border-color:var(--petal);color:var(--petal)}
+.wall.fold span{opacity:0;transform:translateY(40px) rotateX(70deg) scale(.6)}
+.wall.fold span.keep{opacity:1;transform:none}
+.tally{display:flex;gap:34px;margin-top:26px}
+.tally b{font-family:var(--serif);font-size:58px;font-weight:400;display:block;line-height:1}
+.tally span{font-size:12px;color:var(--dim)}
+/* concierge */
+.conc{display:grid;grid-template-columns:1fr 440px;gap:5vw;align-items:center;width:100%}
+.card{background:rgba(20,38,29,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(217,198,147,.28);border-radius:28px 28px 28px 4px;padding:26px}
+.q{font-family:var(--serif);font-size:28px;line-height:1.1;margin-bottom:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid rgba(238,240,232,.25);border-radius:30px;padding:9px 15px;font-size:13.5px;transition:.2s}
+.opts button:hover{border-color:var(--gold);color:var(--gold)}
+.step{font-size:12px;color:var(--dim);margin-bottom:10px;display:flex;justify-content:space-between}
+.step i{font-style:normal;display:flex;gap:4px}.step i em{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.15)}.step i em.on{background:var(--gold)}
+.res h4{font-family:var(--serif);font-size:32px;font-weight:400;line-height:1.05}
+.res .who{margin-top:14px;display:grid;gap:8px}
+.res .who div{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.1);padding-top:9px;font-size:13.5px}
+.res .who span{color:var(--dim)}
+.res .slots{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.res .slots button{border:1px solid rgba(121,201,161,.5);border-radius:12px;padding:8px 10px;font-size:12.5px;text-align:left}
+.res .slots button b{display:block;font-weight:600}
+.res .slots button.on{background:var(--leaf);color:#0c1712;border-color:var(--leaf)}
+.res .done{margin-top:16px;font-size:13.5px;color:var(--leaf);min-height:22px}
+.restart{margin-top:10px;font-size:12px;color:var(--dim);text-decoration:underline}
+/* year */
+.year{display:grid;grid-template-columns:420px 1fr 340px;gap:3vw;align-items:center;width:100%;min-height:100vh}
+#yearwrap{height:420vh;position:relative;z-index:2;display:block;padding:0}
+#yearpin{position:sticky;top:0;height:100vh;padding:120px 5vw 60px;display:flex;align-items:center}
+.month{font-family:var(--serif);font-size:120px;line-height:.9}
+.month small{font-family:var(--sans);font-size:13px;color:var(--dim);display:block;letter-spacing:.04em}
+.ev{margin-top:18px;min-height:120px}
+.ev h4{font-family:var(--serif);font-size:30px;font-weight:400;line-height:1.05}
+.ev p{margin-top:8px;font-size:14px}
+.age{background:rgba(20,38,29,.82);border:1px solid rgba(217,198,147,.28);border-radius:24px;padding:20px;backdrop-filter:blur(10px)}
+.age h5{font-size:12px;color:var(--dim);font-weight:500;margin-bottom:6px}
+.ring{position:relative;width:170px;height:170px;margin:4px auto 10px}
+.ring svg{transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font-family:var(--serif);font-size:56px;font-weight:400;line-height:1;display:block}
+.ring span{font-size:11.5px;color:var(--dim)}
+.inc{display:grid;gap:7px;margin-top:8px}
+.inc div{display:flex;gap:9px;font-size:13px;align-items:center;color:#c8d2c9;transition:.4s}
+.inc div i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.3);flex:none;transition:.4s}
+.inc div.on{color:var(--ink)}.inc div.on i{background:var(--leaf);border-color:var(--leaf);box-shadow:0 0 10px var(--leaf)}
+.disc{font-size:11.5px;color:var(--dim);margin-top:12px}
+/* clinic */
+.clinic{display:grid;grid-template-columns:1fr 520px;gap:5vw;align-items:center;width:100%}
+.due{background:rgba(238,240,232,.96);color:#1a2a21;border-radius:22px;padding:22px}
+.due h3{font-family:var(--serif);font-size:30px;display:flex;justify-content:space-between;align-items:baseline}
+.due h3 span{font:500 12.5px var(--sans);color:#5b6b61}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #d9ddd3;font-size:13.5px}
+.row small{display:block;color:#5b6b61;font-size:12px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:20px;background:#e8efe6;color:#2d5a43}
+.tag.late{background:#f6e1dc;color:#9a3b2b}
+.send{font-size:12.5px;font-weight:600;border:1px solid #1a2a21;border-radius:20px;padding:6px 12px;color:#1a2a21}
+.send.ok{background:#1a2a21;color:var(--ink)}
+.sum{display:flex;gap:30px;margin-top:16px;padding-top:14px;border-top:1px solid #d9ddd3}
+.sum b{font-family:var(--serif);font-size:38px;font-weight:400;display:block;line-height:1}
+.sum span{font-size:12px;color:#5b6b61}
+/* seasons */
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px}
+.seasons div{border-left:1px solid var(--gold);padding-left:14px}
+.seasons small{font-size:12px;color:var(--gold)}
+.seasons h4{font-family:var(--serif);font-size:28px;font-weight:400;line-height:1.05;margin:6px 0}
+.seasons p{font-size:13.5px}
+.close{background:linear-gradient(180deg,transparent,rgba(12,23,18,.95) 35%);flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.close h2{font-size:clamp(64px,10vw,170px)}
+.close .row2{display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;width:100%;align-items:end;margin-top:6vh}
+.close a{display:inline-block;margin-top:22px;background:var(--gold);color:#0c1712;text-decoration:none;font-weight:600;border-radius:40px;padding:15px 28px}
+.sig{font-size:14px;line-height:1.75;color:#c8d2c9}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;gap:20px;padding:18px 5vw;font-size:12px;color:var(--dim);background:var(--forest)}
+@media(max-width:1000px){.doors,.conc,.clinic{grid-template-columns:1fr}.year{grid-template-columns:1fr;gap:16px}.seasons{grid-template-columns:1fr 1fr}.close .row2{grid-template-columns:1fr}.month{font-size:80px}.age{display:none}#yearpin{align-items:flex-end}}
+@media(max-width:620px){.seasons{grid-template-columns:1fr}.mark span{display:none}.veil{background:rgba(12,23,18,.55)}}
+@media(prefers-reduced-motion:reduce){.wall span{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="note">Concept prepared for EDEN AESTHETICS Clinic by The Beyond Horizon. Not affiliated. Sample data only, not medical advice.</div>
+<div class="mark"><b>EDEN 360</b><span>A working concept for the EDEN AESTHETICS team</span></div>
+<canvas id="g" aria-hidden="true"></canvas><div class="veil"></div>
+<main>
+<section id="s0"><div class="col">
+ <h1>A year,<br><i>grown</i> in<br>one place.</h1>
+ <p class="lede">EDEN 360 promises a biological age, a deeper look at health and a 12 month roadmap. This is what that year could look like for your patient, and for your team, when it lives somewhere they can both see.</p>
+ <p class="small">Scroll. The garden grows with the year.</p>
+</div></section>
+
+<section id="s1"><div class="doors">
+ <div class="col">
+  <h2>56 doors<br>before the <i>first</i> one.</h2>
+  <p>Your Book Online page lists 9 doctors and 47 treatments in one long column. Some are free, some are a private consultation, some are AED 500 redeemable. FaceYoga, Microneedling and ZOOM Whitening each appear twice.</p>
+  <p>Next to it sit three numbers, +971 4 577 4796 on the WhatsApp button, +971 55 687 5874 under the list and another on your ads. A patient who came for longevity has to find their own way in.</p>
+  <div class="tally"><div><b>56</b><span>choices on one page</span></div><div><b>3</b><span>price labels</span></div><div><b>3</b><span>numbers to call</span></div></div>
+ </div>
+ <div class="wall" id="wall"></div>
+</div></section>
+
+<section id="s2"><div class="conc">
+ <div class="col">
+  <h2>One door,<br><i>three</i> questions.</h2>
+  <p>The patient answers what they want, not where it sits in your menu. The right doctor, the right consultation and the real price come back, with times they can hold. Try it.</p>
+  <p class="small">Doctors and services are taken from your own booking page. Times are sample.</p>
+ </div>
+ <div class="card" id="cc"></div>
+</div></section>
+</main>
+
+<div id="yearwrap"><div id="yearpin"><div class="year">
+ <div>
+  <div class="month" id="mo">0<small id="mol">Month, sample patient Layla, 46</small></div>
+  <div class="ev" id="ev"></div>
+ </div>
+ <div></div>
+ <div class="age">
+  <h5>Biological age, sample</h5>
+  <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="76" stroke="rgba(255,255,255,.1)" stroke-width="6" fill="none"/><circle id="arc" cx="85" cy="85" r="76" stroke="#79c9a1" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="80"/></svg><div><div><b id="ba">49</b><span>vs 46 in years</span></div></div></div>
+  <h5>Included in the 12 months, ticked as used</h5>
+  <div class="inc" id="inc">
+   <div data-m="0"><i></i>Biological age test</div>
+   <div data-m="1"><i></i>Blood panel and hormone review</div>
+   <div data-m="1"><i></i>Personal roadmap with the doctor</div>
+   <div data-m="3"><i></i>Three month review</div>
+   <div data-m="6"><i></i>Six month re-test</div>
+   <div data-m="12"><i></i>Year end biological age</div>
+  </div>
+  <p class="disc">Illustration of a plan, not medical advice. Exact inclusions are set by your doctors.</p>
+ </div>
+</div></div></div>
+
+<main>
+<section id="s4"><div class="clinic">
+ <div class="col">
+  <h2>Your team sees<br>who is <i>due.</i></h2>
+  <p>Your FAQ says the 12 month plan is not unlimited care and asks patients to confirm what is included with the team. The team needs that answer in one place too, with every re-test, review and empty month in sight.</p>
+  <p>Tap send. The patient gets a WhatsApp from one EDEN number with the slot already held.</p>
+ </div>
+ <div class="due"><h3>Due this week <span>EDEN 360 members, sample</span></h3><div id="rows"></div>
+  <div class="sum"><div><b id="booked">0</b><span>re-tests booked</span></div><div><b id="quiet">2</b><span>members quiet 60+ days</span></div><div><b>1</b><span>number they hear from</span></div></div></div>
+</div></section>
+
+<section id="s5"><div style="max-width:1100px;width:100%">
+ <h2>Seasons, <i>not</i> a project.</h2>
+ <p>The same senior team every month, led by our IIT Roorkee CTO who writes the code himself. We grow it with you.</p>
+ <div class="seasons">
+  <div><small>Month 1</small><h4>One door</h4><p>The three question booking on your site and WhatsApp, across every doctor and treatment.</p></div>
+  <div><small>Month 3</small><h4>The member year</h4><p>EDEN 360 patients see their plan, results and what is still included, in English and Arabic.</p></div>
+  <div><small>Month 6</small><h4>Due lists</h4><p>Re-tests, reviews and quiet members surfaced for the team, sent from one number.</p></div>
+  <div><small>Year 1</small><h4>Across EDEN</h4><p>Face, skin, surgery, dental and longevity on one patient record, so a dental patient can be offered EDEN 360 at the right moment.</p></div>
+ </div>
+</div></section>
+
+<section class="close"><h2>Every visit,<br><i>one garden.</i></h2>
+ <div class="row2"><div><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur. Our CTO is an IIT Roorkee engineer who writes the code himself, and we already run multi stage operations systems in production. Everything here is sample data. If you want this built, we start with a small paid pilot on EDEN 360.</p><a href="mailto:quantgpttechnologies@gmail.com?subject=EDEN%20yes">Reply yes</a></div>
+ <div class="sig">Mohit Meena<br>Co-founder, The Beyond Horizon<br>QuantGPT Technologies Pvt. Ltd.<br>thebeyondhorizon.com</div></div></section>
+</main>
+<footer><span>The Beyond Horizon · QuantGPT Technologies</span><span>Concept only. Sample patients and results. Not medical advice. Not affiliated with EDEN AESTHETICS Clinic.</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+history.scrollRestoration='manual';addEventListener('pageshow',()=>scrollTo(0,0));
+const lenis=new Lenis({lerp:.09});(function r(t){lenis.raf(t);requestAnimationFrame(r)})(0);
+gsap.registerPlugin(ScrollTrigger);lenis.on('scroll',ScrollTrigger.update);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// 56 doors, titles from their booking page
+const D=['Dr. Farshad','Dr. Ahmad','Dr. Ehsan','Dr. Sara','Dr. Elena','Dr. Fernando','Dr. Alireza','Dr. Delaram','Dr. Zaid Atta','Cosmetic Injectables','Soprano Titanium','Primelase HR','Endolift','Fotona 4D','Skin Care','BBL Hero','Pico Laser','Dental Services','ONDA Body','Peptides Therapy','Sclerotherapy','IV Drips','Teeth Cleaning + ZOOM','PrimeX Cellulite','PRP, Meso, Microneedling','Morpheus8 Pro','PrimeX UltraWave','Thread Lift','Stem Cells, Exosomes','Plastic Surgery','DNA Genetics','SMP Hair Loss','Hands Rejuvenation','Nose Correction','NanoFractional RF','Buttock Filler','HIFU','Linfopress','AED 250 Voucher','FaceYoga, Myofascial','Botox 1 Area','Face HA Filler','PRP Face or Hair','HIFU Face Lift','Tattoo Removal','RF Diamond Lift','Fotona LipLase','Oligoscan','Microneedling','FaceYoga','Zoom Whitening + Cleaning','Laser Hair, Soprano','Consultation, Dr. Ehsan','Endolift Laser','Skin Boosters','Biological Age'];
+const dup=new Set(['FaceYoga','Microneedling','Zoom Whitening + Cleaning','FaceYoga, Myofascial','PRP, Meso, Microneedling','Teeth Cleaning + ZOOM']);
+$('#wall').innerHTML=D.slice(0,56).map((d,i)=>'<span class="'+(dup.has(d)?'dup ':'')+(i===55?'keep':'')+'" style="transition-delay:'+(i*12)+'ms">'+d+'</span>').join('');
+ScrollTrigger.create({trigger:'#s1',start:'top -30%',end:'bottom 10%',onEnter:()=>$('#wall').classList.add('fold'),onLeaveBack:()=>$('#wall').classList.remove('fold'),onEnterBack:()=>$('#wall').classList.add('fold')});
+setTimeout(()=>{const k=$('#wall .keep');k.textContent='One door';k.style.borderColor='#d9c693';k.style.color='#d9c693'},50);
+// concierge
+const Q=[{q:'What brings you to EDEN?',o:['Longevity and energy','My face','My skin','My smile','My body shape']},{q:'What matters most?',o:['Natural, nobody can tell','A clear plan over months','Fast, before an event']},{q:'Have you visited us before?',o:['First time','Yes, I am a patient']}];
+const R={'Longevity and energy':['EDEN 360 Longevity consultation','Dr. Ehsan','Regenerative medicine, peptides, exosomes','AED 500, redeemable'],'My face':['Facial aesthetics consultation','Dr. Farshad','Advanced injections and liftings','Private consultation'],'My skin':['Skin and laser assessment','Dr. Elena','Facial rejuvenation','Free consultation'],'My smile':['Smile consultation','Dr. Delaram','Veneers, whitening, implants','Private consultation'],'My body shape':['Body contouring assessment','Dr. Fernando','Plastic, reconstructive and aesthetic','AED 500, redeemable']};
+let ans=[];
+function drawC(){const c=$('#cc');const n=ans.length;const dots='<i>'+[0,1,2].map(i=>'<em class="'+(i<=n?'on':'')+'"></em>').join('')+'</i>';
+ if(n<3){const q=Q[n];c.innerHTML='<div class="step"><span>Question '+(n+1)+' of 3</span>'+dots+'</div><div class="q">'+q.q+'</div><div class="opts">'+q.o.map(o=>'<button>'+o+'</button>').join('')+'</div>';$$('#cc .opts button').forEach(b=>b.onclick=()=>{ans.push(b.textContent);drawC()});return}
+ const r=R[ans[0]];const fast=ans[1].startsWith('Fast');const days=fast?['Thu 11:30','Thu 16:00','Fri 10:15']:['Sat 12:00','Mon 17:30','Tue 11:00'];
+ c.innerHTML='<div class="step"><span>Your way in</span>'+dots+'</div><div class="res"><h4>'+r[0]+'</h4><div class="who"><div><span>Doctor</span><b>'+r[1]+'</b></div><div><span>Focus</span><b>'+r[2]+'</b></div><div><span>Price shown up front</span><b>'+r[3]+'</b></div>'+(ans[2]==='First time'?'<div><span>First visit</span><b>Arrive 15 minutes early, valet included</b></div>':'<div><span>Your file</span><b>Last visit notes already with the doctor</b></div>')+'</div><div class="slots">'+days.map(d=>'<button><b>'+d.split(' ')[0]+'</b>'+d.split(' ')[1]+'</button>').join('')+'</div><div class="done" id="dn"></div><button class="restart" id="rs">Start again</button></div>';
+ $$('.slots button').forEach(b=>b.onclick=()=>{$$('.slots button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#dn').textContent='Held. Confirmation sent on WhatsApp from one EDEN number.'});$('#rs').onclick=()=>{ans=[];drawC()}}
+drawC();
+// year
+const EV=[[0,'Biological age test','Layla is 46. Her first result reads 49. The garden starts with one stem.',49],[1,'Bloods, hormones and the roadmap','Panel and review with the doctor. Three priorities set for the year: sleep, strength, metabolic markers.',49],[2,'Nothing booked','Last year this is where members went quiet. Now the team sees an empty month and sends one message.',49],[3,'Three month review','Sleep logged, peptides plan reviewed. A skin booster booked from the same record.',48],[6,'Six month re-test','Biological age re-measured. The number moves and she can see it move.',47],[9,'Her sister books','Referred from inside the member view. The garden grows a second branch.',47],[12,'Year end','A new reading, a new roadmap, and the renewal is a yes before anyone asks.',46]];
+const evAt=m=>{let e=EV[0];EV.forEach(x=>{if(x[0]<=m)e=x});return e};
+let lastM=-1;window.__year=0;
+ScrollTrigger.create({trigger:'#yearwrap',start:'top top',end:'bottom bottom',onUpdate:s=>{const m=Math.min(12,Math.floor(s.progress*13));window.__year=s.progress;if(m===lastM)return;lastM=m;
+ $('#mo').firstChild.nodeValue=m;const e=evAt(m);$('#ev').innerHTML='<h4>'+e[1]+'</h4><p>'+e[2]+'</p>';$('#ba').textContent=e[3];$('#arc').style.strokeDashoffset=String(477.5*(1-(60-e[3])/20));
+ $$('#inc div').forEach(d=>d.classList.toggle('on',+d.dataset.m<=m))}});
+// clinic rows
+const ROWS=[['Hessa A.','Six month re-test','due Thu','',''],['Daniel K.','Three month review','4 days late','late',''],['Mariam S.','Year end, renewal','due Sat','',''],['Olga P.','No visit since month 2','62 days quiet','late','']];
+$('#rows').innerHTML=ROWS.map((r,i)=>'<div class="row"><div><b>'+r[0]+'</b><small>'+r[1]+'</small></div><span class="tag '+r[3]+'">'+r[2]+'</span><button class="send" data-i="'+i+'">Send</button></div>').join('');
+let bk=0;$$('.send').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;b.classList.add('ok');b.textContent='Sent';bk++;$('#booked').textContent=bk;if(+b.dataset.i===3)$('#quiet').textContent='1'});
+document.fonts.ready.then(()=>ScrollTrigger.refresh());
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const cv=document.getElementById('g');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(1.75,devicePixelRatio||1));R.setSize(innerWidth,innerHeight);R.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0c1712);scene.fog=new THREE.FogExp2(0x0c1712,.06);
+const cam=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);
+scene.add(new THREE.HemisphereLight(0xcfe8d8,0x0c1712,.6));const key=new THREE.DirectionalLight(0xfff0d0,1.2);key.position.set(3,6,4);scene.add(key);
+const rnd=(a=>()=>(a=(a*16807)%2147483647)/2147483647)(11);
+const mob=innerWidth<760;const root=new THREE.Group();root.position.set(mob?0:.3,-1.9,0);scene.add(root);
+// ground: a disc of moss with soft rings
+const ground=new THREE.Mesh(new THREE.CircleGeometry(4.2,96),new THREE.MeshStandardMaterial({color:0x14261d,roughness:1}));ground.rotation.x=-Math.PI/2;root.add(ground);
+for(let i=1;i<=12;i++){const r=new THREE.Mesh(new THREE.RingGeometry(.25*i+.6,.25*i+.605,128),new THREE.MeshBasicMaterial({color:0xd9c693,transparent:true,opacity:.12}));r.rotation.x=-Math.PI/2;r.position.y=.005;root.add(r)}
+// tree, grown from curves; each branch carries a birth time in months
+const bark=new THREE.MeshStandardMaterial({color:0x3d5a47,roughness:.7,metalness:.1,emissive:0x1d3a28});
+const branches=[];
+function grow(start,dir,len,rad,depth,born){const pts=[start.clone()];let p=start.clone(),d=dir.clone();const seg=8;
+ for(let i=0;i<seg;i++){d.add(new THREE.Vector3((rnd()-.5)*.35,.06,(rnd()-.5)*.35)).normalize();p=p.clone().add(d.clone().multiplyScalar(len/seg));pts.push(p)}
+ const curve=new THREE.CatmullRomCurve3(pts);const geo=new THREE.TubeGeometry(curve,40,rad,8,false);
+ // taper by scaling radius along u
+ const pos=geo.attributes.position;const tmp=new THREE.Vector3();for(let i=0;i<pos.count;i++){const u=Math.floor(i/9)/40;const c=curve.getPoint(Math.min(1,u));tmp.fromBufferAttribute(pos,i).sub(c).multiplyScalar(1-u*.7).add(c);pos.setXYZ(i,tmp.x,tmp.y,tmp.z)}
+ const m=new THREE.Mesh(geo,bark);m.geometry.setDrawRange(0,0);root.add(m);const b={m,curve,born,dur:depth>2?1.6:2.4,count:geo.index.count};branches.push(b);
+ if(depth<4){const kids=depth<2?3:2;for(let k=0;k<kids;k++){const u=.45+rnd()*.5;const s=curve.getPoint(u);const nd=curve.getTangent(u).add(new THREE.Vector3((rnd()-.5)*1.6,.3,(rnd()-.5)*1.6)).normalize();grow(s,nd,len*.66,rad*.62,depth+1,born+(depth===0?.8+k*1.1:1+rnd()*2))}}
+ return b}
+grow(new THREE.Vector3(0,0,0),new THREE.Vector3(0,1,0),3.1,.2,0,0);
+// leaves and buds on outer branches
+const leafGeo=new THREE.SphereGeometry(.1,10,8);leafGeo.scale(1,.35,1.8);
+const leafMat=new THREE.MeshStandardMaterial({color:0x79c9a1,emissive:0x1f5a3f,emissiveIntensity:.6,roughness:.5});
+const budMat=new THREE.MeshBasicMaterial({color:0xffe7b0});const petalMat=new THREE.MeshBasicMaterial({color:0xf3b9ae});
+const leaves=[];branches.forEach(b=>{if(b.dur>2)return;for(let i=0;i<22;i++){const u=.3+rnd()*.7;const p=b.curve.getPoint(u);const l=new THREE.Mesh(leafGeo,leafMat);l.position.copy(p).add(new THREE.Vector3((rnd()-.5)*.2,(rnd()-.3)*.15,(rnd()-.5)*.2));l.rotation.set(rnd()*3,rnd()*6,rnd()*3);l.scale.setScalar(0);root.add(l);leaves.push({l,t:b.born+b.dur*u+.3,s:.7+rnd()*.7})}});
+// visit buds: one per event month, glowing
+const EVM=[0,1,3,6,9,12];const buds=[];
+EVM.forEach((m,i)=>{const b=branches[Math.min(branches.length-1,3+i*4)];const p=b.curve.getPoint(.95);const s=new THREE.Mesh(new THREE.SphereGeometry(.09,16,16),i===4?petalMat:budMat);s.position.copy(p);s.scale.setScalar(0);root.add(s);const L=new THREE.PointLight(i===4?0xf3b9ae:0xffd88a,0,1.6);s.add(L);buds.push({s,L,m,t:Math.max(m,b.born+b.dur)})});
+// pollen
+const PN=700,pg=new THREE.BufferGeometry(),pa=new Float32Array(PN*3),sp=[];for(let i=0;i<PN;i++){const r=Math.sqrt(rnd())*5,a=rnd()*6.28;pa.set([Math.cos(a)*r,rnd()*5,Math.sin(a)*r],i*3);sp.push(.002+rnd()*.004)}
+pg.setAttribute('position',new THREE.BufferAttribute(pa,3));const pollen=new THREE.Points(pg,new THREE.PointsMaterial({color:0xd9c693,size:.025,transparent:true,opacity:.7}));root.add(pollen);
+// glass dome edge, the "clinic" around the garden
+const dome=new THREE.Mesh(new THREE.SphereGeometry(4.3,48,24,0,Math.PI*2,0,Math.PI/2),new THREE.MeshBasicMaterial({color:0xd9c693,wireframe:true,transparent:true,opacity:.025}));root.add(dome);
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(scene,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.5,.5,.45));comp.addPass(new OutputPass());
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight)});
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const clock=new THREE.Clock();let shown=0;
+const yw=document.getElementById('yearwrap');
+function months(){const y=scrollY,h=innerHeight;const top=yw.offsetTop,bot=top+yw.offsetHeight-h;
+ if(y<top){return 1.5+Math.min(1,y/(top||1))*2.5} // before the year: a seedling growing to month 2.5
+ if(y>bot)return 12.5;return 4+((y-top)/(bot-top))*8.5}
+function loop(){const t=reduce?0:clock.getElapsedTime();const target=months();shown+=(target-shown)*.06;
+ branches.forEach(b=>{const k=THREE.MathUtils.clamp((shown-b.born)/b.dur,0,1);b.m.geometry.setDrawRange(0,Math.floor(b.count*k/3)*3)});
+ leaves.forEach(o=>{const k=THREE.MathUtils.clamp((shown-o.t)/.8,0,1);o.l.scale.setScalar(k*o.s*(1+Math.sin(t*2+o.t)*.04))});
+ buds.forEach(o=>{const k=THREE.MathUtils.clamp((shown-o.t-.2)/.6,0,1);o.s.scale.setScalar(k*(1+Math.sin(t*3+o.m)*.12));o.L.intensity=k*1.2});
+ const a=pg.attributes.position.array;for(let i=0;i<PN;i++){a[i*3+1]+=sp[i];if(a[i*3+1]>5)a[i*3+1]=0}pg.attributes.position.needsUpdate=true;
+ root.rotation.y=t*.06+shown*.18;
+ const r=mob?13:11;cam.position.set(Math.sin(mx*.6)*r*.2-(mob?0:1.6),3.4+shown*.1-my*.6,r);cam.lookAt(mob?0:-.2,1.5+shown*.07,0);
+ comp.render();requestAnimationFrame(loop)}
+loop();
+</script>
+</body></html>
