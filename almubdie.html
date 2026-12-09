@@ -4,279 +4,536 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Al Mubdie One · a working store, counter and repair desk</title>
+<title>Al Mubdie Scooters, one price in every branch · concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0f14;--panel:#121821;--line:#223041;--ink:#e8eef5;--mute:#8ea0b4;--acc:#2de2a6;--acc2:#ffb84d;--bad:#ff6b6b;--r:14px}
+:root{--g:#1F7A5E;--g2:#2fb487;--gl:#ddeee6;--ink:#0d110e;--char:#151b17;--paper:#f6f8f6;--line:rgba(255,255,255,.12);--mute:#93a198;--warn:#f0a43a;--bad:#e5604f}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-a{color:inherit}
-.banner{background:#1a2230;color:var(--mute);font-size:12.5px;text-align:center;padding:8px 12px;border-bottom:1px solid var(--line)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header.hero{padding:64px 0 40px}
-.kicker{color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px}
-h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:12px 0 16px;letter-spacing:-.02em}
-h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em;margin-bottom:10px}
-.lede{color:var(--mute);font-size:17px;max-width:720px}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
-.stat b{display:block;font-size:28px;color:var(--ink)}
-.stat span{color:var(--mute);font-size:13px}
-section{padding:48px 0;border-top:1px solid var(--line)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.card h3{font-size:16px;margin-bottom:6px}
-.card .p{color:var(--mute);font-size:14px}
-.card .fix{margin-top:10px;font-size:14px;color:var(--acc)}
-.card .fix:before{content:"Fix: ";font-weight:700}
-.notpic{display:inline-block;background:var(--acc);color:#04140e;font-weight:800;padding:4px 10px;border-radius:99px;font-size:12px;margin-bottom:10px}
-.stage{display:grid;grid-template-columns:340px 1fr;gap:22px;margin-top:22px;align-items:start}
-@media(max-width:900px){.stage{grid-template-columns:1fr}}
-.phone{background:#05080c;border:10px solid #1c2633;border-radius:38px;height:660px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.sb{display:flex;justify-content:space-between;font-size:12px;color:#cfd8e3;padding:8px 18px 4px}
-.ptabs{display:flex;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line)}
-.ptabs button,.ctabs button{flex:1;background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:7px 6px;font-size:12.5px;cursor:pointer}
-.ptabs button.on,.ctabs button.on{background:var(--acc);color:#04140e;border-color:var(--acc);font-weight:700}
-.pbody{flex:1;overflow:auto;padding:12px}
-.console{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-height:660px;display:flex;flex-direction:column}
-.cbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0e141c;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
-.dot{width:10px;height:10px;border-radius:50%;background:#2b3746}
-.url{margin-left:8px;background:#151d28;border:1px solid var(--line);border-radius:8px;padding:4px 10px;flex:1}
-.ctabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.ctabs button{flex:0 1 auto;padding:7px 12px}
-.cbody{padding:16px;flex:1;overflow:auto}
-.prod{background:#0f151d;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
-.prod .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.prod h4{font-size:14.5px}
-.price{font-weight:800;font-size:18px}
-.tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
-.tag.ok{color:var(--acc);border-color:#1f5a47}
-.tag.low{color:var(--acc2);border-color:#6a4b1c}
-.tag.no{color:var(--bad);border-color:#5d2626}
-.stock{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.btn{background:var(--acc);color:#04140e;border:0;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-select,input{background:#0f151d;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 10px;font-size:13.5px}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
-th{color:var(--mute);font-weight:600;font-size:12.5px}
-.flash{animation:fl 1.6s ease}
-@keyframes fl{0%{background:rgba(45,226,166,.28)}100%{background:transparent}}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#0f1a16;border:1px solid #1f5a47;color:var(--acc);padding:10px 16px;border-radius:12px;font-size:14px;transition:.35s;z-index:9}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.concept{position:fixed;left:0;right:0;top:0;z-index:60;background:#070a08;color:#b9c6bd;font-size:12px;text-align:center;padding:7px 12px;border-bottom:1px solid #1d2620}
+.concept b{color:#fff;font-weight:600}
+nav{position:fixed;top:31px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;transition:transform .35s,background .35s}
+nav.hide{transform:translateY(-140%)}
+nav.solid{background:rgba(13,17,14,.9);backdrop-filter:blur(10px)}
+.brand{font-family:'Space Grotesk';font-weight:700;font-size:18px;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--g);display:grid;place-items:center;font-style:normal;font-size:15px}
+nav .links{display:flex;gap:22px;font-size:13px;font-weight:500;color:#dfe8e2}
+nav .links a{color:inherit;text-decoration:none}
+@media(max-width:860px){nav .links{display:none}}
+nav .wa{font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:8px 16px;color:#fff;text-decoration:none}
+
+/* HERO */
+#ride{position:relative;height:100vh;min-height:700px}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block}
+#stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(13,17,14,.92) 0%,rgba(13,17,14,.55) 32%,rgba(13,17,14,0) 55%)}
+.hero-copy{position:absolute;left:28px;top:120px;max-width:500px;z-index:5;pointer-events:none}
+.kick{font-size:13px;color:#8fe0bf;font-weight:600;margin-bottom:14px}
+h1{font-family:'Space Grotesk';font-weight:500;font-size:clamp(34px,4.6vw,62px);line-height:1.02;letter-spacing:-.02em}
+.hero-copy p{margin-top:16px;color:#cfdbd3;font-size:15px;line-height:1.6;max-width:430px}
+.panel{position:absolute;right:24px;top:104px;bottom:24px;width:370px;z-index:6;background:rgba(13,17,14,.84);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:900px){.panel{position:relative;right:auto;top:auto;bottom:auto;width:auto;margin:0 16px}.hero-copy{position:relative;left:auto;top:auto;padding:120px 20px 20px}#ride{height:auto}#stage{position:relative;height:340px}}
+.panel .scroll{overflow:auto;padding:20px 20px 10px;flex:1}
+.panel h3{font-size:12px;font-weight:600;color:var(--mute);margin:16px 0 9px;text-transform:uppercase;letter-spacing:.06em}
+.panel h3:first-child{margin-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{background:transparent;border:1px solid var(--line);color:#e8efe9;border-radius:11px;padding:8px 11px;font-size:13px;display:flex;align-items:center;gap:7px;text-align:left}
+.opt.on{border-color:var(--g2);background:rgba(47,180,135,.12)}
+.opt small{color:var(--mute);font-size:11.5px}
+.sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+.price-box{padding:16px 20px;border-top:1px solid var(--line);background:rgba(31,122,94,.12)}
+.price-box .lbl{font-size:12px;color:var(--mute)}
+.price-box .big{font-family:'Space Grotesk';font-size:32px;font-weight:700;margin:2px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.chip{font-size:12px;border-radius:99px;padding:4px 10px;border:1px solid var(--line)}
+.chip.ok{border-color:#2c6e57;color:#8fe0bf}.chip.low{border-color:#6e5326;color:#f3c47b}.chip.no{border-color:#6a2c25;color:#f19a8f}
+.cta{width:100%;background:var(--g);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:700;font-size:14.5px}
+.cta:hover{background:#238a6a}
+.hint{position:absolute;left:28px;bottom:26px;z-index:5;font-size:12px;color:#9fb0a5}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(5,8,6,.7);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.sheet{background:var(--char);border:1px solid var(--line);border-radius:18px;max-width:420px;width:100%;padding:22px;position:relative}
+.sheet h4{font-family:'Space Grotesk';font-size:22px;margin-bottom:4px}
+.sheet .x{position:absolute;right:14px;top:10px;background:none;border:0;color:#fff;font-size:24px}
+.sheet label{display:block;font-size:12px;color:var(--mute);margin:12px 0 5px}
+.sheet select,.sheet input{width:100%;background:#0f1411;border:1px solid var(--line);border-radius:10px;color:#fff;padding:10px}
+.done{display:none;text-align:center;padding:8px 0}
+.code{font-family:'Space Grotesk';font-size:30px;color:#8fe0bf;margin:8px 0}
+
+/* SECTIONS */
+section{position:relative}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.sec-head{padding:110px 0 36px;max-width:760px}
+.sec-head .k{font-size:12.5px;font-weight:600;color:#8fe0bf;margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em}
+h2{font-family:'Space Grotesk';font-weight:500;font-size:clamp(28px,3.6vw,46px);line-height:1.08;letter-spacing:-.015em}
+.sec-head p{margin-top:16px;color:#b8c6bd;font-size:16px;line-height:1.65}
+.light{background:var(--paper);color:var(--ink)}
+.light .sec-head p{color:#4a524c}.light .sec-head .k{color:var(--g)}
+
+/* three prices story */
+#three{height:300vh}
+#three .pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:40px;padding:90px 24px 30px;max-width:1160px;margin:0 auto}
+@media(max-width:900px){#three .pin{grid-template-columns:1fr;gap:10px;padding-top:80px}}
+.story h2{font-size:clamp(26px,3vw,40px)}
+.story p{margin-top:14px;color:#b8c6bd;line-height:1.65}
+.story .tag{display:inline-block;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:#2a1f12;color:#f3c47b;margin-bottom:14px}
+.story .tag.good{background:#12291f;color:#8fe0bf}
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.scr{background:#121814;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:300px;display:flex;flex-direction:column;gap:8px;transition:transform .5s,border-color .5s}
+.scr .t{font-size:11.5px;color:var(--mute)}
+.scr .m{font-size:13px;font-weight:600}
+.scr .p{font-family:'Space Grotesk';font-size:26px;font-weight:700;transition:color .4s}
+.scr .bub{background:#1e2a23;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45}
+.scr .bub.me{background:#0f5d47;align-self:flex-end}
+.scr.bad .p{color:#f19a8f}
+.scr.good{border-color:#2c6e57}
+.scr.good .p{color:#8fe0bf}
+.found{margin-top:22px;background:#191510;border:1px solid #4e3a1c;border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.55;color:#eadbc3}
+.found b{color:#f3c47b}
+
+/* map */
+#branches .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding-bottom:110px;align-items:center}
+@media(max-width:900px){#branches .grid{grid-template-columns:1fr}}
+.map{position:relative;background:#e7efe9;border-radius:22px;aspect-ratio:1.25;overflow:hidden;border:1px solid #d3ded6}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin-b{position:absolute;transform:translate(-50%,-100%);cursor:pointer;text-align:center}
+.pin-b .dot{width:18px;height:18px;border-radius:50%;background:var(--g);border:3px solid #fff;margin:0 auto;box-shadow:0 0 0 0 rgba(31,122,94,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(31,122,94,0)}100%{box-shadow:0 0 0 0 rgba(31,122,94,0)}}
+.pin-b .nm{background:#fff;color:var(--ink);font-size:12px;font-weight:700;padding:5px 9px;border-radius:9px;margin-bottom:6px;box-shadow:0 6px 16px rgba(0,0,0,.12);white-space:nowrap}
+.pin-b.on .nm{background:var(--g);color:#fff}
+.pickcard{background:#fff;border:1px solid #d3ded6;border-radius:18px;padding:20px;color:var(--ink)}
+.pickcard select{width:100%;padding:10px;border-radius:10px;border:1px solid #cfd9d2;margin:8px 0 14px;font:inherit}
+.row-s{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #e6ece8;font-size:14px}
+.row-s b{font-family:'Space Grotesk'}
+.bar{height:6px;border-radius:9px;background:#e6ece8;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);transition:width .5s}
+.small{font-size:12.5px;color:#6b756e;margin-top:10px;line-height:1.5}
+
+/* day */
+#day{height:420vh}
+#day .pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:center;max-width:1160px;margin:0 auto;padding:80px 24px 20px}
+@media(max-width:900px){#day .pin{grid-template-columns:1fr}}
+.clock{font-family:'Space Grotesk';font-size:64px;font-weight:700;color:#8fe0bf;line-height:1}
+.day-step{font-size:22px;font-family:'Space Grotesk';margin-top:12px;min-height:60px}
+.day-sub{color:#b8c6bd;line-height:1.6;margin-top:8px;min-height:50px}
+.counters{display:flex;gap:28px;margin-top:26px}
+.counters b{font-family:'Space Grotesk';font-size:34px;display:block}
+.counters span{font-size:12.5px;color:var(--mute)}
+.phone{width:320px;height:620px;border-radius:40px;background:#0a0f0c;border:10px solid #1c2520;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.ph-top{background:#12201a;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:13px}
+.ph-top i{width:32px;height:32px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-style:normal;font-weight:700}
+.ph-body{flex:1;padding:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:#0b1410}
+.msg{max-width:84%;padding:9px 11px;border-radius:12px;font-size:12.8px;line-height:1.45;background:#1e2c25;opacity:0;transform:translateY(10px);transition:.4s}
+.msg.me{background:#0f5d47;align-self:flex-end}
+.msg.show{opacity:1;transform:none}
+.msg small{display:block;color:#9fb5a9;font-size:10.5px;margin-top:3px}
+
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-bottom:110px}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,1fr)}}
+.col{background:#121814;border:1px solid var(--line);border-radius:16px;padding:12px;min-height:280px}
+.col h5{font-size:12.5px;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between}
+.card{background:#1a221d;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;cursor:pointer;font-size:13px;transition:.25s}
+.card:hover{border-color:var(--g2)}
+.card b{display:block;font-size:13.5px}
+.card span{color:var(--mute);font-size:12px}
+.card .src{font-size:11px;padding:2px 7px;border-radius:99px;background:#12291f;color:#8fe0bf;display:inline-block;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);z-index:90;background:#0f1d17;border:1px solid #2c6e57;color:#bfeedd;padding:11px 16px;border-radius:12px;font-size:14px;transition:.35s;max-width:92vw}
 .toast.show{transform:translateX(-50%) translateY(0)}
-.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--mute);cursor:pointer}
-.step.on{border-color:var(--acc);color:var(--acc)}
-.wa{background:#0b141a;border-radius:12px;padding:10px}
-.bub{max-width:86%;padding:8px 10px;border-radius:10px;margin:6px 0;font-size:13px}
-.bub.in{background:#1f2c34}
-.bub.out{background:#005c4b;margin-left:auto}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:#0f151d;border:1px solid var(--line);border-radius:12px;padding:12px}
-.kpi b{font-size:22px;display:block}
-.kpi span{color:var(--mute);font-size:12.5px}
-.bars .b{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
-.bars .b i{display:block;height:10px;background:var(--acc);border-radius:6px}
-.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
-.road .card b{color:var(--acc);font-size:13px}
-.cta{background:linear-gradient(135deg,#102018,#121821);border:1px solid #1f5a47;border-radius:18px;padding:28px;margin-top:10px}
-footer{color:var(--mute);font-size:12.5px;padding:28px 0 40px;border-top:1px solid var(--line)}
-.muted{color:var(--mute)}
-.qr{width:120px;height:120px;background:
-repeating-linear-gradient(90deg,#e8eef5 0 6px,transparent 6px 12px),repeating-linear-gradient(0deg,#e8eef5 0 6px,transparent 6px 14px);opacity:.85;border-radius:6px;margin:8px auto}
+
+/* warranty */
+#warranty{height:300vh}
+#warranty .pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;max-width:1160px;margin:0 auto;padding:80px 24px 20px}
+@media(max-width:900px){#warranty .pin{grid-template-columns:1fr}}
+.scanner{position:relative;background:#121814;border:1px solid var(--line);border-radius:22px;padding:22px;min-height:420px}
+.qr{width:150px;height:150px;margin:6px auto 14px;background:#fff;border-radius:12px;padding:10px;position:relative;overflow:hidden}
+.qr canvas{width:100%;height:100%}
+.beam{position:absolute;left:0;right:0;height:3px;background:#2fb487;box-shadow:0 0 18px #2fb487;top:0}
+.rec{opacity:0;transform:translateY(14px);transition:.5s;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.rec.show{opacity:1;transform:none}
+.rec .r{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;color:#cfdbd3}
+.rec .r b{color:#fff}
+.okpill{display:inline-block;background:#12291f;color:#8fe0bf;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600}
+
+/* years */
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:110px}
+@media(max-width:900px){.years{grid-template-columns:1fr 1fr}}
+.yr{background:#fff;border:1px solid #d3ded6;border-radius:18px;padding:20px;color:var(--ink)}
+.yr .y{font-family:'Space Grotesk';font-size:30px;color:var(--g);font-weight:700}
+.yr h4{font-size:16px;margin:8px 0}
+.yr p{font-size:13.5px;color:#4a524c;line-height:1.55}
+.yr .viz{margin-top:14px;background:var(--paper);border-radius:12px;padding:10px;font-size:12.5px;color:#2b332d;font-weight:600}
+
+#close{padding:120px 0 90px;text-align:left}
+#close h2{max-width:820px}
+#close p{color:#b8c6bd;max-width:680px;margin-top:18px;line-height:1.7}
+.sig{margin-top:28px;font-size:14px;color:#dfe8e2}
+.sig b{display:block;font-size:16px}
+.btns{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.btns a{text-decoration:none;font-weight:700;border-radius:12px;padding:13px 18px;font-size:14.5px}
+.btns .p{background:var(--g);color:#fff}.btns .s{border:1px solid var(--line);color:#fff}
+footer{border-top:1px solid var(--line);padding:26px 24px 40px;color:var(--mute);font-size:12.5px;text-align:center}
 </style>
 </head>
 <body>
-<div class="banner">Concept prepared for Al Mubdie Scooters by The Beyond Horizon. Not affiliated. Sample data and sample prices only.</div>
+<div class="concept">Concept prepared for <b>Al Mubdie Scooters</b> by <b>The Beyond Horizon</b>. Not affiliated. Store prices read from your public site on 9 Dec; stock, names and bookings are samples. Everything on this page is clickable.</div>
 
-<div class="wrap">
-<header class="hero">
-  <div class="kicker">Al Mubdie One</div>
-  <h1>One price. Live stock in every branch.<br>One system behind your store.</h1>
-  <p class="lede">Today a customer can see one price on your website, another at a branch counter and a third on WhatsApp. Your reviews mention it. Below is a working system that fixes that, built on top of the Shopify store you already have. Click through it.</p>
-  <div class="stats">
-    <div class="stat"><b>3</b><span>branches: Sharjah, Dubai, Abu Dhabi</span></div>
-    <div class="stat"><b>42</b><span>models on your store today</span></div>
-    <div class="stat"><b>108K</b><span>people following your Facebook page</span></div>
-    <div class="stat"><b>1</b><span>price list we would give you</span></div>
+<nav id="nav">
+  <div class="brand"><i>⚡</i>Al Mubdie</div>
+  <div class="links"><a href="#ride">Ride it</a><a href="#three">One price</a><a href="#branches">Branches</a><a href="#day">A day</a><a href="#board">Team</a><a href="#warranty">Warranty</a><a href="#years">Next</a></div>
+  <a class="wa" href="#branches">Sharjah · Dubai · Abu Dhabi</a>
+</nav>
+
+<section id="ride">
+  <div id="stage"></div>
+  <div class="hero-copy">
+    <div class="kick">Three branches. One store. One price.</div>
+    <h1>Pick your scooter. See the same price everywhere. Collect it today.</h1>
+    <p>Choose a model and a colour. The scooter on your screen changes with it, and so does what each branch has on the floor right now. Reserve it, and the branch you picked has it waiting.</p>
   </div>
-</header>
-
-<section>
-  <h2>What we saw from the outside</h2>
-  <p class="muted">Everything here comes from your public store, pages and reviews.</p>
-  <div class="cards">
-    <div class="card"><h3>Different prices in different places</h3><p class="p">Both reviews on your Facebook page compare the branch price with the online price. Prices live in the store, in posts, at three counters and in WhatsApp chats.</p><p class="fix">one price list. Change it once and the store, every counter and the WhatsApp desk update together.</p></div>
-    <div class="card"><h3>No branch stock online</h3><p class="p">Your store offers free pickup at any branch, but a customer can't see which branch actually has the scooter, so they call or drive over.</p><p class="fix">live stock per branch on every product page, with "reserve for pickup".</p></div>
-    <div class="card"><h3>Counters are not connected</h3><p class="p">A sale at the Dubai counter doesn't change what Sharjah or the website shows, so the same last unit can be sold twice.</p><p class="fix">a counter app for each branch. Every sale updates stock everywhere in seconds.</p></div>
-    <div class="card"><h3>Orders spread across WhatsApp</h3><p class="p">Customers message to ask prices and order, and those chats don't become orders anyone can track.</p><p class="fix">a WhatsApp order desk where a chat becomes an order with one tap.</p></div>
-    <div class="card"><h3>Repairs with no booking</h3><p class="p">Your repair page lists three addresses but has no way to book a slot.</p><p class="fix">online repair booking by branch and time.</p></div>
-    <div class="card"><h3>Warranty by photos and order numbers</h3><p class="p">Claims go through email or WhatsApp with an order number and photos, checked by hand.</p><p class="fix">a QR on every scooter. Scan it and the warranty, service history and claim open at once.</p></div>
-  </div>
-</section>
-
-<section id="demo">
-  <span class="notpic">This is not a picture</span>
-  <h2>Run a day at Al Mubdie</h2>
-  <p class="muted">The phone is your customer. The screen beside it is your branches and your office. Follow the steps, or click anywhere you like.</p>
-  <div class="steps" id="steps">
-    <span class="step on" data-s="1">1. Customer checks a scooter</span>
-    <span class="step" data-s="2">2. Reserve at Dubai</span>
-    <span class="step" data-s="3">3. Dubai counter sells it</span>
-    <span class="step" data-s="4">4. Change one price</span>
-    <span class="step" data-s="5">5. WhatsApp order</span>
-    <span class="step" data-s="6">6. Scan for warranty</span>
-  </div>
-
-  <div class="stage">
-    <div class="phone">
-      <div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div>
-      <div class="ptabs">
-        <button class="on" data-p="shop">Store</button>
-        <button data-p="wa">WhatsApp</button>
-        <button data-p="repair">Repair</button>
-      </div>
-      <div class="pbody" id="pbody"></div>
+  <div class="panel">
+    <div class="scroll">
+      <h3>Model</h3><div class="opts" id="o-model"></div>
+      <h3>Colour</h3><div class="opts" id="o-col"></div>
+      <h3>Add</h3><div class="opts" id="o-add"></div>
     </div>
-
-    <div class="console">
-      <div class="cbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url" id="curl">one.almubdie.ae / counter</span></div>
-      <div class="ctabs">
-        <button class="on" data-c="counter">Branch counter</button>
-        <button data-c="prices">Price list</button>
-        <button data-c="desk">WhatsApp desk</button>
-        <button data-c="service">Repairs and warranty</button>
-        <button data-c="owner">Owner view</button>
-      </div>
-      <div class="cbody" id="cbody"></div>
+    <div class="price-box">
+      <div class="lbl">Price on the store, at every counter and on WhatsApp</div>
+      <div class="big" id="price">AED 0</div>
+      <div class="chips" id="stockChips"></div>
+      <button class="cta" id="reserveBtn">Reserve for pickup</button>
     </div>
   </div>
+  <div class="hint">Drag to turn the scooter. Every change rebuilds it.</div>
 </section>
 
-<section>
-  <h2>Where it goes after that</h2>
-  <p class="muted">Built in phases, on your Shopify store, and you own the system and the data.</p>
-  <div class="road">
-    <div class="card"><b>Phase 1</b><h3>One price list, live branch stock, counter app</h3><p class="p">The core of everything above: the store, three counters and you, all reading the same prices and stock.</p></div>
-    <div class="card"><b>Phase 2</b><h3>WhatsApp order desk</h3><p class="p">Every chat that asks for a price or orders becomes a tracked order, assigned to a branch.</p></div>
-    <div class="card"><b>Phase 3</b><h3>Scooter QR, repairs, warranty, owner dashboard</h3><p class="p">Each scooter gets a record from sale to every service visit. Claims take a scan, not a photo hunt.</p></div>
-    <div class="card"><b>After that</b><h3>Your tech team, every month</h3><p class="p">New branches, spare parts stock, a loyalty programme for riders, rentals or a trade in scheme, whenever you are ready.</p></div>
+<div class="modal" id="modal">
+  <div class="sheet">
+    <button class="x" id="mx">×</button>
+    <div id="form">
+      <h4>Hold it at a branch</h4>
+      <div class="small" style="color:#9fb0a5" id="mSum"></div>
+      <label>Branch</label><select id="mBranch"></select>
+      <label>Your name</label><input id="mName" value="Omar">
+      <label>WhatsApp</label><input value="+971 50 xxx xxxx">
+      <button class="cta" style="margin-top:16px" id="mGo">Reserve, pay at the counter</button>
+    </div>
+    <div class="done" id="mDone">
+      <div class="small" style="color:#9fb0a5">Held for 24 hours</div>
+      <div class="code" id="mCode">AM-0000</div>
+      <div id="mWhere" style="color:#cfdbd3;font-size:14px;line-height:1.6"></div>
+      <button class="cta" style="margin-top:16px" onclick="location.hash='board';document.getElementById('modal').classList.remove('show')">See it land at the branch</button>
+    </div>
   </div>
-</section>
-
-<section>
-  <div class="cta">
-    <h2>Built for Al Mubdie Scooters</h2>
-    <p class="lede">We are The Beyond Horizon, a software studio in India. Our CTO is an IIT Roorkee graduate who works on the builds himself. We built ordering for Mai Cafe in Milwaukee and a B2B ordering system for Aekshea Foods in Austria. Your version would use your real models, prices and branches.</p>
-    <p style="margin-top:16px"><a class="btn" href="https://wa.me/917597392744?text=Yes%2C%20let%27s%20start%20Al%20Mubdie%20One">Reply yes on WhatsApp</a> &nbsp; <a class="btn ghost" href="mailto:contact@thebeyondhorizon.com?subject=Al%20Mubdie%20One">Email us</a></p>
-    <p class="muted" style="margin-top:14px">Mohit Meena, Co-founder, The Beyond Horizon</p>
-  </div>
-</section>
 </div>
 
-<footer><div class="wrap">The Beyond Horizon · QuantGPT Technologies · Ajmer and Jaipur, India<br>Concept only. Sample data and sample prices. Not affiliated with Al Mubdie Scooters.</div></footer>
+<section id="three">
+  <div class="pin">
+    <div class="story">
+      <span class="tag" id="sTag">Today</span>
+      <h2 id="sH">Omar likes the Kugoo F3 Pro Max at 10pm. He sees three prices before he buys.</h2>
+      <p id="sP">AED 2,999 on the website. A different number when he calls the Al Quoz counter. A third one in the WhatsApp reply the next morning. Your Facebook reviews say the same thing: the branch price and the online price don't match. Keep scrolling.</p>
+      <div class="found"><b>We found this on your store today.</b> The Wind Horse W3 shows a "was" price of AED 1,255 and a sale price of AED 1,295, so the "sale" costs more than the old price. The W2B has the same problem (AED 1,355 to 1,375). Prices are being typed in more than one place.</div>
+    </div>
+    <div class="screens">
+      <div class="scr bad" id="s1"><div class="t">almubdiescooters.com</div><div class="m">Kugoo F3 Pro Max</div><div class="p" data-a="2,999">AED 2,999</div><div class="bub">Free pickup at any branch</div><div class="bub" style="opacity:.7">Which branch has it? Not shown</div></div>
+      <div class="scr bad" id="s2"><div class="t">Phone, Al Quoz counter</div><div class="m">Kugoo F3 Pro Max</div><div class="p" data-a="3,150">AED 3,150</div><div class="bub">"Online price is different, sir. This is the showroom price."</div></div>
+      <div class="scr bad" id="s3"><div class="t">WhatsApp, next morning</div><div class="m">Kugoo F3 Pro Max</div><div class="p" data-a="3,050">AED 3,050</div><div class="bub me">price of F3 pro max?</div><div class="bub">3050 with delivery boss</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="branches" class="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="k">Which branch has it</div>
+      <h2>Your store promises free pickup at any branch. Now it shows which branch actually has the scooter.</h2>
+      <p>Pick a model. Every counter sale, every reservation and every WhatsApp order changes these numbers within seconds, so nobody drives to Al Quoz for a scooter that sold an hour ago.</p>
+    </div>
+    <div class="grid">
+      <div class="map" id="map">
+        <svg viewBox="0 0 500 400"><path d="M40 330 C 90 300 130 290 170 250 C 210 210 250 190 290 150 C 320 120 360 90 420 60 L 470 40 L 480 120 C 450 170 430 220 420 280 C 400 330 350 360 250 370 C 160 378 90 370 40 330 Z" fill="#d7e5dc"/><path d="M40 330 C 90 300 130 290 170 250 C 210 210 250 190 290 150 C 320 120 360 90 420 60" fill="none" stroke="#9cc0ab" stroke-width="3" stroke-dasharray="6 7"/><text x="60" y="80" fill="#7f9a8a" font-size="14" font-family="Inter">Arabian Gulf</text></svg>
+      </div>
+      <div class="pickcard">
+        <b style="font-family:'Space Grotesk';font-size:18px">Live stock</b>
+        <select id="mapModel"></select>
+        <div id="mapRows"></div>
+        <div class="small">Branch addresses from your stores page: Jabal Tarek St, Industrial Area 6 (Sharjah) · Al Waha St, Al Quoz 3 (Dubai) · Hamdan Bin Mohammed St, Al Hisn (Abu Dhabi). Stock numbers are samples.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="day">
+  <div class="pin">
+    <div>
+      <div class="sec-head" style="padding:0 0 18px"><div class="k">One day at Al Mubdie</div><h2>Scroll through a Thursday. Every customer hears from you before they think of calling.</h2></div>
+      <div class="clock" id="clock">09:00</div>
+      <div class="day-step" id="dStep">Sharjah opens.</div>
+      <div class="day-sub" id="dSub">Every counter starts the day with the same prices and the same live stock.</div>
+      <div class="counters"><div><b id="cUp">0</b><span>WhatsApp updates sent</span></div><div><b id="cCalls">0</b><span>"is it ready?" calls</span></div><div><b id="cSold">0</b><span>scooters out the door</span></div></div>
+    </div>
+    <div class="phone"><div class="ph-top"><i>AM</i><div><b>Al Mubdie Scooters</b><div style="font-size:11px;color:#9fb5a9">business account</div></div></div><div class="ph-body" id="phBody"></div></div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap">
+    <div class="sec-head"><div class="k">The team side</div><h2>Every order, from the website, WhatsApp or the counter, on one board. Click a card to move it and the customer hears about it.</h2><p>Your reservation from the top of the page is here too, if you made one.</p></div>
+    <div class="board" id="boardEl"></div>
+  </div>
+</section>
+
+<section id="warranty">
+  <div class="pin">
+    <div class="story">
+      <span class="tag good">Repairs and warranty</span>
+      <h2>Today a warranty claim means an order number, photos and a WhatsApp chat. Tomorrow it means one scan.</h2>
+      <p>Every scooter gets a QR sticker under the deck when it leaves a branch. Scroll and watch the counter scan it: the model, where it was sold, the warranty you actually give (battery and motor, as your policy says), and every service visit so far.</p>
+      <p style="margin-top:12px">Your repair page lists three addresses and no booking. Here the customer picks a branch and a time, and the bench knows what's coming.</p>
+    </div>
+    <div class="scanner">
+      <div style="text-align:center;font-size:12.5px;color:var(--mute)">Counter scanner · Al Quoz</div>
+      <div class="qr"><canvas id="qr" width="130" height="130"></canvas><div class="beam" id="beam"></div></div>
+      <div class="rec" id="rec1"><div class="r"><span>Scooter</span><b>Kugoo F3 Pro Max</b></div><div class="r"><span>Sold</span><b>Al Quoz · 14 Mar 2026 · #10417</b></div></div>
+      <div class="rec" id="rec2"><div class="r"><span>Warranty</span><span class="okpill">Battery and motor, active to 14 Mar 2027</span></div><div class="r"><span>Last service</span><b>Brake check · 2 Jun 2026</b></div></div>
+      <div class="rec" id="rec3"><div class="r"><span>Repair booked</span><b>Sat 11:00 · battery not charging</b></div><div class="r"><span>Customer told</span><b>WhatsApp sent · claim WC-2291</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="years" class="light">
+  <div class="wrap">
+    <div class="sec-head"><div class="k">Where this goes</div><h2>Three branches and 108,000 people following you on Facebook. A store that works like a fourth branch that never closes.</h2><p>This is the first year. Here's what we'd keep building with you.</p></div>
+    <div class="years">
+      <div class="yr"><div class="y">2027</div><h4>One price, live stock, one board</h4><p>The store, three counters and WhatsApp on one price list. Live stock per branch, reservations, the order board, repair booking and QR warranty.</p><div class="viz">F3 Pro Max · AED 2,999 · everywhere</div></div>
+      <div class="yr"><div class="y">2028</div><h4>Riders come back</h4><p>A rider app with their scooter, warranty and service reminders. Parts and accessories reordered in two taps. Trade in the old scooter towards the new one.</p><div class="viz">Service due in 12 days · book</div></div>
+      <div class="yr"><div class="y">2029</div><h4>Fleets and delivery riders</h4><p>Delivery companies and campuses rent or buy in bulk. One dashboard for their fleet, with service schedules your bench runs.</p><div class="viz">Fleet of 40 · 3 due for service</div></div>
+      <div class="yr"><div class="y">Next</div><h4>The fourth branch, on data</h4><p>See which models sell in which emirate and where searches come from before you sign the next lease.</p><div class="viz">Ajman searches +38% this quarter</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap">
+    <h2>You said yes. So we built it instead of describing it again. We'd like to be the team behind your screens for years.</h2>
+    <p>We're The Beyond Horizon, a software studio. Our CTO is an IIT Roorkee graduate and writes the code himself, with a team that ships production systems for factories, retailers and service businesses. We'd build this on top of the Shopify store you already have, then keep improving it with you every month.</p>
+    <div class="btns"><a class="p" href="#ride">Try the scooter again</a><a class="s" href="https://thebeyondhorizon.com" target="_blank" rel="noopener">thebeyondhorizon.com</a></div>
+    <div class="sig"><b>Mohit Meena</b>Co-founder, The Beyond Horizon · thebeyondhorizon.com</div>
+  </div>
+</section>
+<footer>Concept by The Beyond Horizon for Al Mubdie Scooters. Not affiliated with Al Mubdie Scooters. Store prices from almubdiescooters.com on 9 Dec 2026; stock, names, orders and bookings are samples.</footer>
 <div class="toast" id="toast"></div>
 
-<script>
-const BR=["Sharjah","Dubai","Abu Dhabi"];
-const S={
- prods:[
-  {id:"g2",name:"KuKirin G2 (sample)",price:2399,stock:{Sharjah:3,Dubai:1,"Abu Dhabi":0}},
-  {id:"g4",name:"KuKirin G4 (sample)",price:3599,stock:{Sharjah:0,Dubai:2,"Abu Dhabi":4}},
-  {id:"g2m",name:"KuKirin G2 Master (sample)",price:4299,stock:{Sharjah:2,Dubai:0,"Abu Dhabi":1}}
- ],
- res:[],sales:[],orders:[{id:"WA-1042",from:"+971 50 *** 1180",msg:"Price of G4? Delivery to Al Nahda Sharjah tomorrow?",status:"new"}],
- repairs:[],branch:"Dubai",phone:"shop",con:"counter",chat:[{t:"in",m:"Hi, how much is the G4 and can you deliver to Al Nahda Sharjah tomorrow?"}],scanned:false
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- DATA (prices from almubdiescooters.com, 9 Dec) ---------- */
+const MODELS={
+ g2:{n:'Kugoo G2 Pro',p:1995,deck:1.0,wheel:0.26,stem:1.05,seat:false},
+ f3:{n:'Kugoo F3 Pro Max',p:2999,deck:1.08,wheel:0.3,stem:1.12,seat:false},
+ g5:{n:'Kugoo G5 Plus',p:3650,deck:1.15,wheel:0.33,stem:1.15,seat:true}
 };
-const aed=n=>"AED "+n.toLocaleString();
-const P=id=>S.prods.find(p=>p.id===id);
-function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2400)}
-function tag(n){return n==0?'<span class="tag no">0</span>':n<=1?'<span class="tag low">'+n+'</span>':'<span class="tag ok">'+n+'</span>'}
+const COLS={black:{n:'Stealth black',c:0x1c1f1d},green:{n:'Mubdie green',c:0x1F7A5E},white:{n:'Arctic white',c:0xe9ecea},grey:{n:'Titan grey',c:0x6b7270}};
+const ADDS={lock:{n:'U-lock',p:85},helmet:{n:'Helmet',p:149},care:{n:'1-year care',p:199}};
+const BR=['Sharjah','Dubai','Abu Dhabi'];
+const STOCK={g2:{Sharjah:4,Dubai:2,'Abu Dhabi':0},f3:{Sharjah:1,Dubai:3,'Abu Dhabi':2},g5:{Sharjah:0,Dubai:1,'Abu Dhabi':3}};
+const st={model:'f3',col:'green',adds:new Set()};
+const aed=n=>'AED '+n.toLocaleString('en-US');
+const toastEl=document.getElementById('toast');
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.classList.remove('show'),2600)}
+window.toast=toast;
 
-function renderPhone(){
- const b=document.getElementById("pbody");
- document.querySelectorAll(".ptabs button").forEach(x=>x.classList.toggle("on",x.dataset.p===S.phone));
- if(S.phone==="shop"){
-  b.innerHTML='<div class="muted" style="font-size:12px;margin-bottom:8px">almubdiescooters.com · same price in store, at every branch and on WhatsApp</div>'+
-  S.prods.map(p=>'<div class="prod" id="pp-'+p.id+'"><div class="row"><h4>'+p.name+'</h4><span class="price">'+aed(p.price)+'</span></div>'+
-  '<div class="stock">'+BR.map(br=>'<span class="tag '+(p.stock[br]==0?'no':p.stock[br]<=1?'low':'ok')+'">'+br+': '+p.stock[br]+'</span>').join("")+'</div>'+
-  '<div style="display:flex;gap:6px;margin-top:10px"><select id="sel-'+p.id+'">'+BR.map(br=>'<option'+(p.stock[br]==0?' disabled':'')+(br==="Dubai"?' selected':'')+'>'+br+'</option>').join("")+'</select>'+
-  '<button class="btn" onclick="reserve(\''+p.id+'\')">Reserve for pickup</button></div></div>').join("")+
-  (S.res.length?'<div class="card" style="padding:12px"><b>Your reservations</b>'+S.res.map(r=>'<div class="muted" style="font-size:13px;margin-top:6px">'+r.code+' · '+P(r.id).name+' · '+r.br+' · '+(r.done?'collected':'held for 24 hours')+'</div>').join("")+'</div>':'');
- }else if(S.phone==="wa"){
-  b.innerHTML='<div class="wa"><div class="muted" style="font-size:12px;margin-bottom:6px">Al Mubdie Scooters · business account</div>'+
-  S.chat.map(c=>'<div class="bub '+c.t+'">'+c.m+'</div>').join("")+'</div><p class="muted" style="font-size:12px;margin-top:8px">The reply comes from the WhatsApp desk on the right, with the same price as the store.</p>';
- }else{
-  b.innerHTML='<div class="card" style="padding:12px"><b>Book a repair</b><div style="display:grid;gap:8px;margin-top:10px">'+
-  '<select id="rb">'+BR.map(x=>'<option>'+x+'</option>').join("")+'</select>'+
-  '<select id="rs"><option>Tomorrow 10:00</option><option>Tomorrow 13:00</option><option>Tomorrow 17:00</option></select>'+
-  '<select id="rp"><option>Battery not charging</option><option>Brake check</option><option>Puncture</option><option>Motor noise</option></select>'+
-  '<button class="btn" onclick="bookRepair()">Book slot</button></div></div>'+
-  (S.repairs.length?'<div class="card" style="padding:12px;margin-top:10px"><b>Your bookings</b>'+S.repairs.map(r=>'<div class="muted" style="font-size:13px;margin-top:6px">'+r.code+' · '+r.br+' · '+r.slot+' · '+r.problem+'</div>').join("")+'</div>':'')+
-  '<div class="card" style="padding:12px;margin-top:10px;text-align:center"><b>Your scooter QR</b><div class="qr"></div><div class="muted" style="font-size:12px">Under the deck. The branch scans it at the counter.</div></div>';
- }
+/* ---------- PANEL ---------- */
+function group(id,obj,key,render,multi){
+ const el=document.getElementById(id);el.innerHTML='';
+ Object.entries(obj).forEach(([k,v])=>{const b=document.createElement('button');
+  b.className='opt'+((multi?st.adds.has(k):st[key]===k)?' on':'');b.innerHTML=render(k,v);
+  b.onclick=()=>{if(multi){st.adds.has(k)?st.adds.delete(k):st.adds.add(k);b.classList.toggle('on')}else{st[key]=k;[...el.children].forEach(c=>c.classList.remove('on'));b.classList.add('on')}update()};
+  el.appendChild(b)});
+}
+const hex=c=>'#'+c.toString(16).padStart(6,'0');
+group('o-model',MODELS,'model',(k,v)=>`${v.n}<small>${aed(v.p)}</small>`);
+group('o-col',COLS,'col',(k,v)=>`<span class="sw" style="background:${hex(v.c)}"></span>${v.n}`);
+group('o-add',ADDS,'adds',(k,v)=>`${v.n}<small>+${v.p}</small>`,true);
+function total(){let t=MODELS[st.model].p;st.adds.forEach(k=>t+=ADDS[k].p);return t}
+function chip(br,n){return `<span class="chip ${n==0?'no':n<=1?'low':'ok'}">${br} · ${n==0?'none':n+' on floor'}</span>`}
+function update(){
+ document.getElementById('price').textContent=aed(total());
+ document.getElementById('stockChips').innerHTML=BR.map(b=>chip(b,STOCK[st.model][b])).join('');
+ build();renderMap();
 }
 
-function renderConsole(){
- const b=document.getElementById("cbody"),u=document.getElementById("curl");
- document.querySelectorAll(".ctabs button").forEach(x=>x.classList.toggle("on",x.dataset.c===S.con));
- if(S.con==="counter"){
-  u.textContent="one.almubdie.ae / counter / "+S.branch.toLowerCase().replace(" ","-");
-  const pend=S.res.filter(r=>r.br===S.branch&&!r.done);
-  b.innerHTML='<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><b>Counter:</b><select onchange="S.branch=this.value;renderConsole()">'+BR.map(x=>'<option'+(x===S.branch?' selected':'')+'>'+x+'</option>').join("")+'</select><span class="muted" style="font-size:13px">Prices come from the one list. Staff can\'t type a different price.</span></div>'+
-  '<h3 style="font-size:15px;margin:6px 0">Reservations to hand over</h3>'+
-  (pend.length?'<table><tr><th>Code</th><th>Scooter</th><th>Price</th><th></th></tr>'+pend.map(r=>'<tr class="flash"><td>'+r.code+'</td><td>'+P(r.id).name+'</td><td>'+aed(P(r.id).price)+'</td><td><button class="btn" onclick="handover(\''+r.code+'\')">Hand over and charge</button></td></tr>').join("")+'</table>':'<p class="muted">None yet. Reserve a scooter on the phone at '+S.branch+'.</p>')+
-  '<h3 style="font-size:15px;margin:18px 0 6px">Walk in sale</h3><table><tr><th>Scooter</th><th>Price</th><th>'+S.branch+'</th><th></th></tr>'+
-  S.prods.map(p=>'<tr id="cr-'+p.id+'"><td>'+p.name+'</td><td>'+aed(p.price)+'</td><td>'+tag(p.stock[S.branch])+'</td><td><button class="btn ghost" '+(p.stock[S.branch]==0?'disabled':'')+' onclick="walkin(\''+p.id+'\')">Sell one</button></td></tr>').join("")+'</table>';
- }else if(S.con==="prices"){
-  u.textContent="one.almubdie.ae / price-list";
-  b.innerHTML='<p class="muted" style="margin-bottom:10px">One list for the store, all three counters and the WhatsApp desk. Change a price and watch the phone.</p><table><tr><th>Scooter</th><th>Price (AED)</th><th>Goes to</th></tr>'+
-  S.prods.map(p=>'<tr><td>'+p.name+'</td><td><input type="number" value="'+p.price+'" style="width:110px" onchange="setPrice(\''+p.id+'\',this.value)"></td><td class="muted">Store · Sharjah · Dubai · Abu Dhabi · WhatsApp</td></tr>').join("")+'</table>';
- }else if(S.con==="desk"){
-  u.textContent="one.almubdie.ae / whatsapp-desk";
-  b.innerHTML='<table><tr><th>Chat</th><th>Message</th><th>Status</th><th></th></tr>'+S.orders.map(o=>'<tr class="'+(o.status==="new"?"flash":"")+'"><td>'+o.id+'<div class="muted" style="font-size:12px">'+o.from+'</div></td><td>'+o.msg+'</td><td>'+(o.status==="new"?'<span class="tag low">new</span>':'<span class="tag ok">order made</span>')+'</td><td>'+(o.status==="new"?'<button class="btn" onclick="makeOrder(\''+o.id+'\')">Quote and make order</button>':'')+'</td></tr>').join("")+'</table><p class="muted" style="margin-top:10px;font-size:13px">The quote uses the one price list and reserves stock at the nearest branch that has it.</p>';
- }else if(S.con==="service"){
-  u.textContent="one.almubdie.ae / repairs";
-  b.innerHTML='<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" onclick="scan()">Scan scooter QR</button><span class="muted" style="font-size:13px;align-self:center">Simulates the counter scanner.</span></div>'+
-  (S.scanned?'<div class="card flash"><b>KuKirin G4 · serial KG4-2611-0381 (sample)</b><div class="muted" style="font-size:13px;margin-top:6px">Sold at Dubai, 14 Mar 2026 · order #10417</div><div style="margin-top:8px"><span class="tag ok">Warranty active: battery and motor, until 14 Mar 2027</span></div><div class="muted" style="font-size:13px;margin-top:8px">Service history: brake check, 2 Jun 2026 (Dubai)</div><button class="btn" style="margin-top:10px" onclick="toast(\'Warranty claim opened. Customer gets a WhatsApp update.\')">Open warranty claim</button></div>':'')+
-  '<h3 style="font-size:15px;margin:14px 0 6px">Repair bookings</h3>'+(S.repairs.length?'<table><tr><th>Code</th><th>Branch</th><th>Slot</th><th>Problem</th></tr>'+S.repairs.map(r=>'<tr class="flash"><td>'+r.code+'</td><td>'+r.br+'</td><td>'+r.slot+'</td><td>'+r.problem+'</td></tr>').join("")+'</table>':'<p class="muted">None yet. Book one from the phone\'s Repair tab.</p>');
- }else{
-  u.textContent="one.almubdie.ae / owner";
-  const rev=S.sales.reduce((a,s)=>a+s.amt,0);
-  const by=BR.map(br=>({br,v:S.sales.filter(s=>s.br===br).reduce((a,s)=>a+s.amt,0)}));
-  const max=Math.max(1,...by.map(x=>x.v));
-  const low=[];S.prods.forEach(p=>BR.forEach(br=>{if(p.stock[br]<=1)low.push(p.name+' at '+br+': '+p.stock[br])}));
-  b.innerHTML='<div class="kpis"><div class="kpi"><b>'+aed(rev)+'</b><span>sales today</span></div><div class="kpi"><b>'+S.sales.length+'</b><span>scooters sold</span></div><div class="kpi"><b>'+S.res.filter(r=>!r.done).length+'</b><span>reserved for pickup</span></div><div class="kpi"><b>'+S.repairs.length+'</b><span>repairs booked</span></div></div>'+
-  '<h3 style="font-size:15px;margin-bottom:6px">Sales by branch</h3><div class="bars">'+by.map(x=>'<div class="b"><span style="width:80px">'+x.br+'</span><i style="width:'+(x.v/max*70+2)+'%"></i><span class="muted">'+aed(x.v)+'</span></div>').join("")+'</div>'+
-  '<h3 style="font-size:15px;margin:14px 0 6px">Low stock, move or reorder</h3>'+(low.length?low.map(l=>'<div class="muted" style="font-size:13px">• '+l+'</div>').join(""):'<p class="muted">All good.</p>');
- }
+/* ---------- THREE SCOOTER ---------- */
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0d110e);scene.fog=new THREE.Fog(0x0d110e,9,22);
+const cam=new THREE.PerspectiveCamera(34,1,0.1,100);
+scene.add(new THREE.HemisphereLight(0xe8fff4,0x14201a,0.6));
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(4,7,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4});scene.add(key);
+const rim=new THREE.PointLight(0x2fb487,18,12);rim.position.set(-3,2.5,-2);scene.add(rim);
+const fill=new THREE.PointLight(0xffffff,6,10);fill.position.set(3,1.5,3);scene.add(fill);
+// floor with soft grid
+const gc=document.createElement('canvas');gc.width=gc.height=512;const gx=gc.getContext('2d');gx.fillStyle='#101612';gx.fillRect(0,0,512,512);gx.strokeStyle='rgba(47,180,135,.12)';for(let i=0;i<=512;i+=32){gx.beginPath();gx.moveTo(i,0);gx.lineTo(i,512);gx.stroke();gx.beginPath();gx.moveTo(0,i);gx.lineTo(512,i);gx.stroke()}
+const gt=new THREE.CanvasTexture(gc);gt.wrapS=gt.wrapT=THREE.RepeatWrapping;gt.repeat.set(6,6);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({map:gt,roughness:.85}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const ring=new THREE.Mesh(new THREE.RingGeometry(1.9,1.95,96),new THREE.MeshBasicMaterial({color:0x2fb487,transparent:true,opacity:.5}));ring.rotation.x=-Math.PI/2;ring.position.y=.002;scene.add(ring);
+
+let rig=new THREE.Group();scene.add(rig);
+function wheel(r,mat,tire){const g=new THREE.Group();
+ const t=new THREE.Mesh(new THREE.TorusGeometry(r*0.9,r*0.2,20,48),tire);t.castShadow=true;g.add(t);
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(r*0.45,r*0.45,r*0.5,28),mat);hub.rotation.x=Math.PI/2;g.add(hub);
+ for(let i=0;i<6;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(r*0.08,r*1.25,r*0.12),mat);s.rotation.z=i*Math.PI/6;g.add(s)}
+ return g}
+function build(){
+ scene.remove(rig);rig=new THREE.Group();
+ const M=MODELS[st.model],col=COLS[st.col].c;
+ const body=new THREE.MeshPhysicalMaterial({color:col,metalness:.55,roughness:.32,clearcoat:1,clearcoatRoughness:.15});
+ const dark=new THREE.MeshStandardMaterial({color:0x111412,metalness:.4,roughness:.5});
+ const alu=new THREE.MeshStandardMaterial({color:0xb9c2bd,metalness:.9,roughness:.25});
+ const tire=new THREE.MeshStandardMaterial({color:0x0b0c0b,roughness:.9});
+ const r=M.wheel,L=1.6*M.deck;
+ // deck
+ const deck=new THREE.Mesh(new THREE.BoxGeometry(L,0.09,0.36),body);deck.position.set(0,r+0.08,0);deck.castShadow=true;rig.add(deck);
+ const grip=new THREE.Mesh(new THREE.BoxGeometry(L*0.9,0.012,0.3),new THREE.MeshStandardMaterial({color:0x1a1d1b,roughness:1}));grip.position.set(0,r+0.13,0);rig.add(grip);
+ const strip=new THREE.Mesh(new THREE.BoxGeometry(L*0.92,0.02,0.02),new THREE.MeshBasicMaterial({color:0x2fb487}));strip.position.set(0,r+0.05,0.19);rig.add(strip);
+ // wheels
+ const fw=wheel(r,alu,tire);fw.position.set(L/2+0.18,r,0);rig.add(fw);
+ const rw=wheel(r,alu,tire);rw.position.set(-L/2-0.08,r,0);rig.add(rw);
+ rig.userData.w=[fw,rw];
+ // rear fender
+ const fender=new THREE.Mesh(new THREE.TorusGeometry(r*1.15,0.03,8,24,Math.PI*0.75),body);fender.position.copy(rw.position);fender.rotation.z=Math.PI*0.15;rig.add(fender);
+ // stem
+ const h=1.15*M.stem;const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.055,h,20),body);
+ stem.position.set(L/2+0.08,r+0.12+h/2,0);stem.rotation.z=-0.17;stem.castShadow=true;rig.add(stem);
+ const fork=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,r*1.4,12),alu);fork.position.set(L/2+0.15,r*1.2,0);fork.rotation.z=-0.17;rig.add(fork);
+ const top=new THREE.Vector3(L/2+0.08+Math.sin(0.17)*h/2,r+0.12+h,0);
+ const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,0.62,14),dark);bar.rotation.x=Math.PI/2;bar.position.copy(top);rig.add(bar);
+ [-1,1].forEach(s=>{const gp=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.14,14),new THREE.MeshStandardMaterial({color:0x222,roughness:1}));gp.rotation.x=Math.PI/2;gp.position.set(top.x,top.y,s*0.26);rig.add(gp)});
+ const disp=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.02,0.14),new THREE.MeshBasicMaterial({color:0x2fb487}));disp.position.set(top.x-0.02,top.y+0.04,0);rig.add(disp);
+ const lamp=new THREE.Mesh(new THREE.SphereGeometry(0.05,16,16),new THREE.MeshBasicMaterial({color:0xfff7d6}));lamp.position.set(top.x+0.06,top.y-0.25,0);rig.add(lamp);
+ if(M.seat){const post=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.55,12),alu);post.position.set(-L/2+0.35,r+0.4,0);rig.add(post);
+  const seat=new THREE.Mesh(new THREE.BoxGeometry(0.38,0.07,0.22),dark);seat.position.set(-L/2+0.35,r+0.7,0);rig.add(seat)}
+ if(st.adds.has('helmet')){const hm=new THREE.Mesh(new THREE.SphereGeometry(0.17,24,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0xf4f6f4,clearcoat:1,roughness:.3}));hm.position.set(-0.2,r+0.14,-0.02);hm.castShadow=true;rig.add(hm)}
+ if(st.adds.has('lock')){const lk=new THREE.Mesh(new THREE.TorusGeometry(0.11,0.02,10,30,Math.PI),new THREE.MeshStandardMaterial({color:0xf0a43a,metalness:.6,roughness:.35}));lk.position.set(0.35,r+0.24,0.05);rig.add(lk)}
+ rig.traverse(o=>{if(o.isMesh)o.castShadow=true});
+ rig.position.x=-0.15;scene.add(rig);
 }
+let ang=0.6,drag=false,lx=0,auto=true;
+renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;auto=false});
+addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{if(drag){ang+=(e.clientX-lx)*0.008;lx=e.clientX}});
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const wide=w>900;cam.position.set(0.6,1.7,wide?6.4:7.2);cam.lookAt(0,0.62,0);
+ if(wide)cam.setViewOffset(w,h,-w*0.06,-h*0.02,w,h);else cam.clearViewOffset()}
+addEventListener('resize',resize);resize();
+const clock=new THREE.Clock();
+(function loop(){const t=clock.getElapsedTime();if(auto)ang+=0.0035;rig.rotation.y=ang;rig.position.y=Math.sin(t*1.4)*0.012;
+ (rig.userData.w||[]).forEach(w=>w.rotation.z=-t*1.6);ring.material.opacity=.35+Math.sin(t*2)*.15;renderer.render(scene,cam);requestAnimationFrame(loop)})();
 
-function reserve(id){const br=document.getElementById("sel-"+id).value,p=P(id);if(p.stock[br]<=0)return toast("None at "+br+". Pick another branch.");
- p.stock[br]--;const code="AM-"+(4100+S.res.length+1);S.res.push({code,id,br,done:false});S.branch=br;S.con="counter";
- toast(code+" reserved at "+br+". The "+br+" counter sees it now.");markStep(3);renderAll();}
-function handover(code){const r=S.res.find(x=>x.code===code);r.done=true;S.sales.push({br:r.br,amt:P(r.id).price});toast("Charged "+aed(P(r.id).price)+". Stock, store and owner view updated.");markStep(4);renderAll();}
-function walkin(id){const p=P(id);if(p.stock[S.branch]<=0)return;p.stock[S.branch]--;S.sales.push({br:S.branch,amt:p.price});toast("Sold at "+S.branch+". The store now shows "+p.stock[S.branch]+" there.");renderAll();flashPhone(id);}
-function setPrice(id,v){const p=P(id);p.price=Math.max(0,parseInt(v)||p.price);toast("New price live on the store, all 3 counters and WhatsApp.");S.phone="shop";markStep(5);renderAll();flashPhone(id);}
-function makeOrder(id){const o=S.orders.find(x=>x.id===id),p=P("g4");o.status="done";
- const br=BR.find(b=>p.stock[b]>0&&b==="Sharjah")||BR.find(b=>p.stock[b]>0);
- if(br){p.stock[br]--;S.res.push({code:"AM-"+(4100+S.res.length+1),id:"g4",br,done:false});}
- S.chat.push({t:"out",m:"Hello, the KuKirin G4 is "+aed(p.price)+", the same price as our store and branches. Reserved for you"+(br?" at our "+br+" branch":"")+". Delivery to Al Nahda tomorrow is possible. Reply YES to confirm."});
- S.phone="wa";toast("Order made from the chat and stock reserved.");markStep(6);renderAll();}
-function bookRepair(){const br=document.getElementById("rb").value,slot=document.getElementById("rs").value,problem=document.getElementById("rp").value;
- S.repairs.push({code:"RP-"+(220+S.repairs.length+1),br,slot,problem});S.con="service";toast("Repair booked at "+br+", "+slot+".");renderAll();}
-function scan(){S.scanned=true;renderConsole();toast("Scooter found: warranty and history in one screen.");}
-function flashPhone(id){const e=document.getElementById("pp-"+id);if(e){e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash")}}
-function markStep(n){document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",+s.dataset.s===n))}
-function renderAll(){renderPhone();renderConsole()}
+/* ---------- RESERVE ---------- */
+const modal=document.getElementById('modal');
+let resCount=0;const orders=[
+ {id:'AM-4102',who:'Fatima · Kugoo G2 Pro',src:'Website',br:'Sharjah',col:0},
+ {id:'WA-1188',who:'Rahul · F3 Pro Max',src:'WhatsApp',br:'Dubai',col:1},
+ {id:'CT-0931',who:'Walk in · G5 Plus',src:'Counter',br:'Abu Dhabi',col:2},
+ {id:'AM-4099',who:'Saeed · F3 Pro Max',src:'Website',br:'Dubai',col:3}];
+document.getElementById('reserveBtn').onclick=()=>{
+ document.getElementById('mSum').textContent=MODELS[st.model].n+', '+COLS[st.col].n.toLowerCase()+' · '+aed(total());
+ document.getElementById('mBranch').innerHTML=BR.map(b=>`<option ${STOCK[st.model][b]==0?'disabled':''}>${b}${STOCK[st.model][b]==0?' (none on floor)':''}</option>`).join('');
+ document.getElementById('form').style.display='block';document.getElementById('mDone').style.display='none';modal.classList.add('show')};
+document.getElementById('mx').onclick=()=>modal.classList.remove('show');
+document.getElementById('mGo').onclick=()=>{
+ const br=document.getElementById('mBranch').value.replace(/ \(.*/,'');if(STOCK[st.model][br]==0)return;
+ STOCK[st.model][br]--;const code='AM-'+(4120+(++resCount));
+ orders.unshift({id:code,who:document.getElementById('mName').value+' · '+MODELS[st.model].n,src:'Website',br,col:0,mine:true});
+ document.getElementById('mCode').textContent=code;
+ document.getElementById('mWhere').innerHTML=`${MODELS[st.model].n} held at <b>${br}</b>. ${br} now shows ${STOCK[st.model][br]} on the floor, on the store and at every counter. A WhatsApp confirmation goes out from your real number.`;
+ document.getElementById('form').style.display='none';document.getElementById('mDone').style.display='block';update();renderBoard()};
 
-document.querySelectorAll(".ptabs button").forEach(b=>b.onclick=()=>{S.phone=b.dataset.p;renderPhone()});
-document.querySelectorAll(".ctabs button").forEach(b=>b.onclick=()=>{S.con=b.dataset.c;renderConsole()});
-document.querySelectorAll(".step").forEach(s=>s.onclick=()=>{const n=+s.dataset.s;markStep(n);
- if(n===1){S.phone="shop";S.con="counter"}if(n===2){S.phone="shop";toast("Pick Dubai and press Reserve for pickup on the phone.")}
- if(n===3){S.con="counter";S.branch="Dubai"}if(n===4){S.con="prices";toast("Change a price on the right, then look at the phone.")}
- if(n===5){S.phone="wa";S.con="desk"}if(n===6){S.phone="repair";S.con="service"}renderAll();
- document.getElementById("demo").scrollIntoView({behavior:"smooth"});});
-renderAll();
+/* ---------- MAP ---------- */
+const PINS={Sharjah:[63,42],Dubai:[52,55],'Abu Dhabi':[24,78]};
+const mapEl=document.getElementById('map');
+BR.forEach(b=>{const d=document.createElement('div');d.className='pin-b';d.dataset.b=b;d.style.left=PINS[b][0]+'%';d.style.top=PINS[b][1]+'%';
+ d.innerHTML=`<div class="nm">${b} · <span></span></div><div class="dot"></div>`;d.onclick=()=>toast(b+': '+STOCK[mapModel.value][b]+' '+MODELS[mapModel.value].n+' on the floor right now.');mapEl.appendChild(d)});
+const mapModel=document.getElementById('mapModel');
+mapModel.innerHTML=Object.entries(MODELS).map(([k,v])=>`<option value="${k}">${v.n} · ${aed(v.p)}</option>`).join('');
+mapModel.value=st.model;mapModel.onchange=renderMap;
+function renderMap(){const m=mapModel.value;const mx=Math.max(1,...BR.map(b=>STOCK[m][b]));
+ document.getElementById('mapRows').innerHTML=BR.map(b=>`<div class="row-s"><div style="flex:1">${b}<div class="bar"><i style="width:${STOCK[m][b]/mx*100}%"></i></div></div><b style="margin-left:14px">${STOCK[m][b]==0?'none':STOCK[m][b]+' on floor'}</b></div>`).join('')+`<div class="row-s"><span>Price, every branch</span><b>${aed(MODELS[m].p)}</b></div>`;
+ document.querySelectorAll('.pin-b').forEach(p=>{const n=STOCK[m][p.dataset.b];p.querySelector('span').textContent=n==0?'none':n;p.classList.toggle('on',n>0)})}
+
+/* ---------- BOARD ---------- */
+const COLSB=['New','Reserved','Ready at branch','Out the door'];
+const MSG=['','is reserved at','is ready for you at','was collected from'];
+function renderBoard(){const el=document.getElementById('boardEl');
+ el.innerHTML=COLSB.map((c,i)=>`<div class="col"><h5>${c}<span>${orders.filter(o=>o.col===i).length}</span></h5>${orders.filter(o=>o.col===i).map(o=>`<div class="card" data-id="${o.id}" ${o.mine?'style="border-color:#2fb487"':''}><b>${o.id}${o.mine?' · yours':''}</b><span>${o.who}<br>${o.br}</span><div class="src">${o.src}</div></div>`).join('')}</div>`).join('');
+ el.querySelectorAll('.card').forEach(c=>c.onclick=()=>{const o=orders.find(x=>x.id===c.dataset.id);if(o.col>=3)return toast(o.id+' is done.');o.col++;
+  toast('WhatsApp to '+o.who.split(' · ')[0]+': your '+o.who.split(' · ')[1]+' '+MSG[o.col]+' '+o.br+'.');renderBoard()})}
+
+/* ---------- QR ---------- */
+const qc=document.getElementById('qr').getContext('2d');let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+qc.fillStyle='#fff';qc.fillRect(0,0,130,130);qc.fillStyle='#0d110e';
+for(let y=0;y<13;y++)for(let x=0;x<13;x++){if(rnd()>.52)qc.fillRect(x*10,y*10,10,10)}
+[[0,0],[90,0],[0,90]].forEach(([x,y])=>{qc.fillRect(x,y,40,40);qc.fillStyle='#fff';qc.fillRect(x+6,y+6,28,28);qc.fillStyle='#0d110e';qc.fillRect(x+12,y+12,16,16)});
+
+update();renderBoard();
+
+/* ---------- SCROLL ---------- */
+const lenis=new Lenis({lerp:.1});function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+gsap.registerPlugin(ScrollTrigger);lenis.on('scroll',ScrollTrigger.update);
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'),{offset:-60})});
+let lastY=0;lenis.on('scroll',({scroll})=>{const n=document.getElementById('nav');n.classList.toggle('solid',scroll>40);n.classList.toggle('hide',scroll>lastY&&scroll>400);lastY=scroll});
+
+// three prices
+const s=['s1','s2','s3'].map(id=>document.getElementById(id));
+ScrollTrigger.create({trigger:'#three',start:'top top',end:'bottom bottom',onUpdate:self=>{
+ const p=self.progress,after=p>0.5;
+ s.forEach((e,i)=>{e.classList.toggle('bad',!after);e.classList.toggle('good',after);e.style.transform=`translateY(${after?0:(i-1)*14}px) rotate(${after?0:(i-1)*1.2}deg)`;e.querySelector('.p').textContent='AED '+(after?'2,999':e.querySelector('.p').dataset.a)});
+ s[1].querySelector('.bub').textContent=after?'"AED 2,999, same as the website. One is on the floor here, want me to hold it?"':'"Online price is different, sir. This is the showroom price."';
+ s[2].querySelectorAll('.bub')[1].textContent=after?'AED 2,999, same as the store. 3 at Al Quoz. Reserved for you: AM-4121':'3050 with delivery boss';
+ s[0].querySelectorAll('.bub')[1].textContent=after?'Sharjah 1 · Dubai 3 · Abu Dhabi 2':'Which branch has it? Not shown';
+ document.getElementById('sTag').textContent=after?'With one price list':'Today';document.getElementById('sTag').className='tag'+(after?' good':'');
+ document.getElementById('sH').textContent=after?'Same Omar, same night. One price on the website, at the counter and on WhatsApp.':'Omar likes the Kugoo F3 Pro Max at 10pm. He sees three prices before he buys.';
+ document.getElementById('sP').textContent=after?'Change a price once and the store, all three counters and the WhatsApp desk show it within seconds. Staff can’t type a different number at the till. Omar reserves at Al Quoz and walks in to a scooter that is waiting for him.':'AED 2,999 on the website. A different number when he calls the Al Quoz counter. A third one in the WhatsApp reply the next morning. Your Facebook reviews say the same thing: the branch price and the online price don’t match. Keep scrolling.';
+}});
+
+// day
+const DAY=[
+ ['09:00','Sharjah opens.','Every counter starts the day with the same prices and the same live stock.',null],
+ ['10:12','Fatima reserves a G2 Pro on the website.','Sharjah sees it before she has closed the tab.',{me:false,t:'Hi Fatima, your Kugoo G2 Pro is held at Sharjah until 10:12 tomorrow. Code AM-4102. Pay at the counter.'}],
+ ['11:30','A WhatsApp asks the price of the F3 Pro Max.','The desk answers from the one price list and reserves stock at the nearest branch.',{me:true,t:'price of F3 pro max? deliver to al nahda?'}],
+ ['11:31','',null,{me:false,t:'AED 2,999, same as our store. Reserved at Al Quoz, delivery to Al Nahda tomorrow 4 to 6pm. Reply YES to confirm.'}],
+ ['13:05','Fatima collects her scooter.','The counter scans it out. A QR warranty sticker goes under the deck.',{me:false,t:'Thanks Fatima. Your G2 Pro warranty is active: battery and motor until Dec 2027. Scan the sticker under the deck anytime.'}],
+ ['16:40','A rider books a repair in Abu Dhabi.','The bench sees the problem and the scooter history before he arrives.',{me:false,t:'Repair booked: Abu Dhabi, Sat 11:00, battery not charging. We’ll message you when it’s ready.'}],
+ ['20:55','The owner checks one screen.','Sales by branch, what to move between branches, and what to reorder.',{me:false,t:'Today: 7 scooters out, 3 reserved, 2 repairs. Move 1 F3 Pro Max from Abu Dhabi to Sharjah.'}]];
+const ph=document.getElementById('phBody');let shown=-1;
+ScrollTrigger.create({trigger:'#day',start:'top top',end:'bottom bottom',onUpdate:self=>{
+ const i=Math.min(DAY.length-1,Math.floor(self.progress*DAY.length));if(i===shown)return;shown=i;
+ const d=DAY[i];document.getElementById('clock').textContent=d[0];if(d[1])document.getElementById('dStep').textContent=d[1];if(d[2])document.getElementById('dSub').textContent=d[2];
+ ph.innerHTML='';DAY.slice(0,i+1).forEach(x=>{if(!x[3])return;const m=document.createElement('div');m.className='msg'+(x[3].me?' me':'');m.innerHTML=x[3].t+'<small>'+x[0]+'</small>';ph.appendChild(m);requestAnimationFrame(()=>m.classList.add('show'))});
+ const ups=DAY.slice(0,i+1).filter(x=>x[3]&&!x[3].me).length;
+ document.getElementById('cUp').textContent=ups*6;document.getElementById('cCalls').textContent=0;document.getElementById('cSold').textContent=i>=4?Math.min(7,i+1):0;
+}});
+
+// warranty scan
+const beam=document.getElementById('beam');
+ScrollTrigger.create({trigger:'#warranty',start:'top top',end:'bottom bottom',onUpdate:self=>{
+ const p=self.progress;beam.style.top=(Math.min(1,p*3)%1*140)+'px';beam.style.opacity=p<0.34?1:0;
+ ['rec1','rec2','rec3'].forEach((id,i)=>document.getElementById(id).classList.toggle('show',p>0.3+i*0.2))}});
+
+// fade-ins
+gsap.utils.toArray('.sec-head,.yr,.pickcard,.col').forEach(el=>gsap.from(el,{y:30,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%'}}));
 </script>
 </body>
 </html>
