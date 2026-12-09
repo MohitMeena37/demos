@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Caramel Cottage · concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cm:#c2852f;--cm2:#e3c795;--ch:#2b1810;--ch2:#4a2c1c;--cr:#fff8ee;--pk:#f4c7c3;--mut:#8a6f5a;--ln:rgba(43,24,16,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Urbanist,system-ui,sans-serif;background:var(--cr);color:var(--ch);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.ye{font-family:'Yeseva One',serif;font-weight:400}
+.concept{position:fixed;top:0;left:0;right:0;z-index:70;background:var(--ch);color:#d9c0a6;font-size:12px;text-align:center;padding:7px 12px}.concept b{color:#fff}
+#loader{position:fixed;inset:0;z-index:200;background:var(--cm);display:grid;place-items:center;transition:opacity .8s,visibility .8s}#loader.gone{opacity:0;visibility:hidden}
+#loader .ye{font-size:52px;color:var(--cr);animation:dr 1.2s ease-in-out infinite}@keyframes dr{50%{transform:translateY(8px)}}
+nav{position:fixed;top:31px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px 26px;transition:transform .35s,background .35s}
+nav.hide{transform:translateY(-150%)}nav.solid{background:rgba(255,248,238,.93);backdrop-filter:blur(10px)}
+.lg{font-family:'Yeseva One';font-size:26px;color:var(--ch)}.lg small{display:block;font-family:Urbanist;font-size:10.5px;font-weight:700;letter-spacing:.24em;color:var(--cm)}
+.nb{background:var(--ch);color:var(--cr);border:0;border-radius:99px;padding:10px 16px;font-weight:700;font-size:13.5px}
+
+#studio{position:relative;height:100vh;min-height:760px;background:radial-gradient(55% 65% at 50% 58%,#fde9cc,var(--cr) 72%);overflow:hidden}
+#stage{position:absolute;inset:0}#stage canvas{display:block}
+.hc{position:absolute;left:26px;top:120px;max-width:340px;z-index:4}
+.hc .eb{font-size:13px;font-weight:800;color:var(--cm)}
+.hc h1{font-family:'Yeseva One';font-size:clamp(44px,5vw,80px);line-height:1;margin-top:10px}
+.hc p{color:var(--mut);font-size:16px;line-height:1.6;margin-top:14px}
+.panel{position:absolute;right:26px;top:110px;bottom:30px;z-index:4;width:340px;background:#fff;border-radius:26px;padding:20px;box-shadow:0 30px 70px -30px rgba(43,24,16,.35);display:flex;flex-direction:column;overflow:auto}
+.panel h4{font-size:12.5px;font-weight:800;color:var(--mut);margin-top:14px}.panel h4:first-child{margin-top:0}
+.ch{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ch button{border:1.5px solid var(--ln);background:#fff;border-radius:12px;padding:8px 11px;font-weight:700;font-size:13px;text-align:left}
+.ch button small{display:block;font-weight:600;color:var(--mut);font-size:11.5px}
+.ch button.on{border-color:var(--ch);background:var(--ch);color:var(--cr)}.ch button.on small{color:var(--cm2)}
+.panel input{width:100%;border:1.5px solid var(--ln);border-radius:12px;padding:10px;font:inherit;margin-top:8px}
+.offer{margin-top:14px;background:#fdecd0;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.45;display:none}
+.offer.on{display:block}
+.offer b{color:var(--cm)}
+.tot{margin-top:auto;padding-top:14px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center}
+.tot .ye{font-size:30px}
+.tot small{display:block;color:var(--mut);font-size:12px}
+.tot button{background:var(--cm);color:#fff;border:0;border-radius:14px;padding:13px 16px;font-weight:800}
+.badge{position:absolute;left:26px;bottom:30px;z-index:4;background:var(--ch);color:var(--cr);border-radius:18px;padding:14px 18px;max-width:330px;font-size:14px;line-height:1.5}
+.badge b{color:var(--cm2)}
+
+/* LIVE pinned */
+#live{position:relative;height:100vh;background:var(--ch);color:var(--cr);overflow:hidden}
+.lw{height:100%;max-width:1240px;margin:0 auto;padding:0 26px;display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.k{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--cm)}
+.h2{font-family:'Yeseva One';font-size:clamp(36px,4.2vw,64px);line-height:1.02;margin-top:8px}
+.lp{font-size:16px;line-height:1.7;margin-top:12px;max-width:520px;color:var(--mut)}
+#live .lp{color:#d9c0a6}
+.phone{width:min(360px,100%);margin:0 auto;background:#120a06;border-radius:40px;padding:14px;box-shadow:0 40px 80px -30px #000}
+.scr{background:var(--cr);color:var(--ch);border-radius:28px;padding:18px;min-height:520px;position:relative;overflow:hidden}
+.scr .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.scr .top span{background:#e6f5ea;color:#22703a;border-radius:99px;padding:4px 9px;font-size:11.5px}
+.scr h5{font-family:'Yeseva One';font-size:24px;margin-top:12px}
+.scr .cam{margin-top:12px;height:170px;border-radius:18px;background:linear-gradient(160deg,#3a2216,#6a4026);position:relative;overflow:hidden;display:grid;place-items:center}
+.scr .cam svg{width:70%}
+.scr .cam .rec{position:absolute;top:10px;left:10px;background:#e23b3b;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px}
+.steps{margin-top:14px;display:grid;gap:8px}
+.st{display:flex;gap:10px;align-items:center;font-size:14px;opacity:.35;transition:.3s}
+.st i{width:26px;height:26px;border-radius:50%;border:2px solid var(--cm);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:var(--cm)}
+.st.on{opacity:1}.st.on i{background:var(--cm);color:#fff}
+.st small{display:block;color:var(--mut);font-size:12px}
+
+/* OUTLETS */
+#outlets{padding:120px 26px;background:var(--cr)}
+.wrap{max-width:1240px;margin:0 auto}
+.og{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:40px}
+.ot{background:#fff;border-radius:22px;padding:18px;border:1.5px solid transparent;cursor:pointer;transition:.25s;display:flex;flex-direction:column;min-height:230px}
+.ot.on{border-color:var(--ch);transform:translateY(-6px)}
+.ot .n{font-family:'Yeseva One';font-size:30px;color:var(--cm)}
+.ot b{font-size:19px;margin-top:6px}.ot small{color:var(--mut);font-size:12.5px;margin-top:2px}
+.ot .sl{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px}.ot .sl span{font-size:11.5px;font-weight:700;background:var(--cr);border-radius:8px;padding:4px 7px}
+.ot .km{font-size:12px;font-weight:800;color:#22703a;margin-top:8px}
+.near{margin-top:16px;display:flex;gap:12px;align-items:center;font-size:14.5px;color:var(--mut)}
+.near button{background:var(--ch);color:var(--cr);border:0;border-radius:12px;padding:11px 16px;font-weight:700}
+
+/* OFFERS */
+#offers{padding:120px 26px;background:var(--pk)}
+.ofg{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px;align-items:center}
+.scale{background:#fff;border-radius:30px;padding:26px;text-align:center}
+.scale svg{width:100%;max-width:420px}
+.rule{background:var(--ch);color:var(--cr);border-radius:26px;padding:24px}
+.rule .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+.rule .row:last-of-type{border:0}
+.rule .ye{font-size:34px;color:var(--cm2)}
+.rule .sw{display:flex;gap:6px;margin-top:14px}.rule .sw button{flex:1;border:1.5px solid rgba(255,255,255,.2);background:none;color:var(--cr);border-radius:12px;padding:10px 0;font-weight:700}.rule .sw button.on{background:var(--cm);border-color:var(--cm)}
+
+#years{padding:120px 26px;background:var(--cr)}
+.yrs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.yr{border-radius:28px;padding:26px;min-height:250px;background:#fff}
+.yr:nth-child(2){background:var(--cm);color:#fff}.yr:nth-child(3){background:var(--ch);color:var(--cr)}
+.yr .y{font-family:'Yeseva One';font-size:54px;line-height:1}
+.yr h4{font-size:18px;margin:10px 0 8px}
+.yr p{font-size:14.5px;line-height:1.65;opacity:.88}
+#close{min-height:90vh;display:flex;align-items:center;padding:120px 26px;background:var(--ch);color:var(--cr)}
+#close h2{font-family:'Yeseva One';font-size:clamp(38px,5vw,80px);line-height:1.02;max-width:980px}
+#close p{color:#d9c0a6;font-size:16px;line-height:1.7;max-width:620px;margin-top:22px}
+#close .sig{margin-top:28px;font-size:14px;line-height:1.7;color:#d9c0a6}#close .sig b{color:#fff}
+footer{padding:22px;text-align:center;font-size:12px;color:#a08670;background:#1a0e08}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,260%);visibility:hidden;background:var(--ch);color:#fff;border-radius:14px;padding:12px 16px;font-size:13.5px;z-index:95;transition:transform .4s;max-width:92vw}.toast.on{transform:translate(-50%,0);visibility:visible}
+
+@media(max-width:900px){
+ nav{top:44px;padding:10px 14px}
+ #studio{height:auto;min-height:0;padding-top:110px}#stage{position:relative;height:46vh}
+ .hc{position:relative;left:auto;top:auto;padding:0 18px}.panel{position:relative;right:auto;top:auto;bottom:auto;width:auto;margin:14px}.badge{position:relative;left:auto;bottom:auto;margin:0 14px 24px}
+ #live{height:auto;padding:90px 0}.lw{grid-template-columns:1fr}
+ .og{grid-template-columns:1fr 1fr}.ofg,.yrs{grid-template-columns:1fr}#outlets,#offers,#years{padding:84px 18px}
+}
+</style>
+</head>
+<body>
+<div id="loader"><div class="ye">Caramel Cottage</div></div>
+<div class="concept">Concept prepared for <b>Caramel Cottage</b> by <b>The Beyond Horizon</b>. Not affiliated. Sample orders, menu prices from your outlet site, everything on this page is clickable.</div>
+<nav id="nav"><div class="lg">Caramel Cottage<small>LIVE CAKE STUDIO</small></div><button class="nb" id="nb">Find my nearest cottage</button></nav>
+
+<section id="studio">
+  <div id="stage"></div>
+  <div class="hc">
+    <div class="eb">Free home delivery</div>
+    <h1>Build your cake. Watch it being made.</h1>
+    <p>Choose the tiers, the flavour and the words. Pay online, pick the nearest cottage, and follow your cake live from the studio to your door.</p>
+  </div>
+  <div class="badge" id="badge"><b>Christmas offer</b> Buy 1 kg, get 1 kg free, applied automatically at checkout.</div>
+  <aside class="panel">
+    <h4>Tiers</h4><div class="ch" id="tiers"><button class="on" data-t="1">1 tier<small>1 kg</small></button><button data-t="2">2 tier<small>2.5 kg</small></button><button data-t="3">3 tier<small>4 kg</small></button></div>
+    <h4>Flavour</h4><div class="ch" id="flav"></div>
+    <h4>Words on the cake</h4><input id="msg" value="Happy Birthday Ammu">
+    <h4>Deliver from</h4><div class="ch" id="from"><button class="on">Mannarkkad</button><button>Manjeri</button><button>Pollachi</button></div>
+    <div class="offer" id="offer"></div>
+    <div class="tot"><div><small id="tsub">1 kg, free home delivery</small><div class="ye" id="tp">₹999</div></div><button id="pay">Pay and order</button></div>
+  </aside>
+</section>
+
+<section id="live">
+  <div class="lw">
+    <div>
+      <div class="k">THE LIVE CAKE STUDIO, ON THE PHONE</div>
+      <h2 class="h2">Live cake studio is your name. Let customers watch.</h2>
+      <p class="lp">Scroll and follow one order from the moment it is paid. Each stage updates on the customer's phone, with a photo of their cake before it leaves the studio. No more calls asking where the cake is.</p>
+    </div>
+    <div class="phone"><div class="scr">
+      <div class="top">Order CC 2417<span id="lst">Paid</span></div>
+      <h5 id="lname">Caramel Choco, 1 tier</h5>
+      <div class="cam"><span class="rec">LIVE</span><svg viewBox="0 0 200 140" id="camsvg"></svg></div>
+      <div class="steps" id="steps"></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="outlets">
+  <div class="wrap">
+    <div class="k">FIVE COTTAGES</div>
+    <h2 class="h2">Order from the nearest cottage, with a real delivery slot.</h2>
+    <p class="lp">Your outlet page already finds the nearest cottage. Here that cottage also takes the order, with the slots it still has free today.</p>
+    <div class="og" id="og"></div>
+    <div class="near"><button id="nearB">Use my location</button><span id="nearT">Tap to find the closest cottage to you</span></div>
+  </div>
+</section>
+
+<section id="offers">
+  <div class="wrap">
+    <div class="k" style="color:var(--ch)">OFFERS THAT APPLY THEMSELVES</div>
+    <h2 class="h2">Buy one, get one, worked out by the cart.</h2>
+    <p class="lp" style="color:#6b4a3a">Your buy one get one posts bring the crowd. Here the cart knows the rule. Add a kilo and the free kilo appears, with the saving shown before payment.</p>
+    <div class="ofg">
+      <div class="scale"><svg viewBox="0 0 400 260" id="scsvg"></svg></div>
+      <div class="rule"><div class="row"><span>Caramel Cake, 1 kg</span><span>₹999</span></div><div class="row"><span id="fl">Free cake, 1 kg</span><span id="fv">₹0</span></div><div class="row"><span>You save</span><span class="ye" id="sv">₹999</span></div><div class="sw" id="osw"><button class="on">Buy 1 get 1</button><button>Weekend 10%</button><button>No offer</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="years">
+  <div class="wrap">
+    <div class="k">THE YEARS AHEAD</div>
+    <h2 class="h2">From five cottages to the cake Kerala orders online.</h2>
+    <div class="yrs">
+      <div class="yr"><div class="y">2027</div><h4>Order and pay online</h4><p>Cake builder, nearest cottage, delivery slots, offers that apply themselves and the live studio tracker.</p></div>
+      <div class="yr"><div class="y">2028</div><h4>Every cottage on one screen</h4><p>Orders flow to the right studio, the team sees what to bake by the hour, and you see sales by outlet.</p></div>
+      <div class="yr"><div class="y">2029</div><h4>Birthdays that come back</h4><p>The system remembers every birthday it baked for, and reminds the customer a week before next year.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap">
+    <h2>Five cottages across Kerala and Tamil Nadu. We'd like to be your tech team for years.</h2>
+    <p>We're The Beyond Horizon, a software studio. Our CTO is an IIT Roorkee graduate who writes the code himself, with a team that ships production systems for retailers, cafes and factories. We'd start with online ordering and the live tracker, then keep growing it with you.</p>
+    <div class="sig"><b>Mohit Meena</b><br>Co-founder, The Beyond Horizon<br>thebeyondhorizon.com</div>
+  </div>
+</section>
+<footer>Concept by The Beyond Horizon for Caramel Cottage. Not affiliated. Menu names and 1 kg prices from caramel-cottage.vercel.app, tier prices, slots and orders are samples.</footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+gsap.registerPlugin(ScrollTrigger);
+history.scrollRestoration='manual';scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));
+const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+setTimeout(()=>document.getElementById('loader').classList.add('gone'),1200);
+function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3300)}
+let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,n=document.getElementById('nav');n.classList.toggle('hide',y>ly&&y>200);n.classList.toggle('solid',y>80);ly=y},{passive:true});
+document.getElementById('nb').onclick=()=>lenis.scrollTo('#outlets');
+const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+
+const MENU=[['Caramel Cake',999,0xd9a35a,0xf3d9a8],['Caramel Choco',1100,0x5a3220,0xd9a35a],['Caramel White Choco',1100,0xf1e4cc,0xd9a35a],['Triple Layer Choco Fudge',1200,0x3b1f12,0x5a3220],['Red Velvet Cheese Cake',1200,0xa8263a,0xfff3e6],['Belgian Chocolate',1300,0x2b1810,0x6a4026]];
+const KG={1:1,2:2.5,3:4};let tiers=1,fl=0;
+
+/* ===== HERO 3D cake builder ===== */
+const stage=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;stage.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(30,1,.1,100);
+S.add(new THREE.AmbientLight(0xffffff,.45));const kl=new THREE.DirectionalLight(0xfff2e0,2);kl.position.set(3,8,5);kl.castShadow=true;kl.shadow.mapSize.set(1024,1024);S.add(kl);
+const cake=new THREE.Group();S.add(cake);
+const stand=new THREE.Group();cake.add(stand);
+const plate=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,.08,64),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.15,clearcoat:1}));plate.receiveShadow=true;stand.add(plate);
+const stem=new THREE.Mesh(new THREE.CylinderGeometry(.25,.5,.9,32),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.15,clearcoat:1}));stem.position.y=-.48;stand.add(stem);
+const baseD=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.2,.08,48),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.15,clearcoat:1}));baseD.position.y=-.94;stand.add(baseD);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.15}));floor.rotation.x=-Math.PI/2;floor.position.y=-.98;floor.receiveShadow=true;S.add(floor);
+const tierG=new THREE.Group();cake.add(tierG);
+const R0=[1.75,1.3,.9],H=.85;
+function drip(r,col,y){const g=new THREE.Group();const m=new THREE.MeshPhysicalMaterial({color:col,roughness:.2,clearcoat:1});const top=new THREE.Mesh(new THREE.CylinderGeometry(r+.03,r+.03,.1,64),m);top.position.y=y;g.add(top);
+ for(let i=0;i<22;i++){const a=i/22*Math.PI*2;const len=.15+Math.random()*.35;const d=new THREE.Mesh(new THREE.CapsuleGeometry(.07,len,4,8),m);d.position.set(Math.cos(a)*(r+.02),y-len/2,Math.sin(a)*(r+.02));g.add(d)}return g}
+function build(){tierG.clear();const f=MENU[fl];let y=.04;
+ for(let i=0;i<tiers;i++){const r=R0[3-tiers+i]||R0[i];const rr=[R0[0],R0[1],R0[2]][i+(3-tiers)]; const rad=tiers===1?1.5:tiers===2?[1.6,1.1][i]:[1.75,1.3,.9][i];
+  const sponge=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,H,64),new THREE.MeshPhysicalMaterial({color:f[3],roughness:.55,sheen:.4}));sponge.position.y=y+H/2;sponge.castShadow=true;tierG.add(sponge);
+  tierG.add(drip(rad,f[2],y+H));
+  for(let k=0;k<14;k++){const a=k/14*Math.PI*2;const b=new THREE.Mesh(new THREE.SphereGeometry(.09,12,8),new THREE.MeshPhysicalMaterial({color:0xfff6e6,roughness:.4}));b.position.set(Math.cos(a)*(rad-.12),y+H+.1,Math.sin(a)*(rad-.12));tierG.add(b)}
+  y+=H+.05}
+ // topper: caramel swirl + cherry
+ const sw=new THREE.Mesh(new THREE.TorusKnotGeometry(.18,.07,64,8,2,3),new THREE.MeshPhysicalMaterial({color:0xc2852f,roughness:.2,clearcoat:1}));sw.position.y=y+.25;sw.rotation.x=Math.PI/2;tierG.add(sw);
+ const ch=new THREE.Mesh(new THREE.SphereGeometry(.13,20,14),new THREE.MeshPhysicalMaterial({color:0xb3122a,roughness:.1,clearcoat:1}));ch.position.y=y+.48;tierG.add(ch);
+ tierG.children.forEach((m,i)=>gsap.from(m.position,{y:m.position.y+4,duration:.6,delay:i*.004,ease:'bounce.out'}));
+ cake.userData.h=y}
+build();
+function price(){const f=MENU[fl];const kg=KG[tiers];const p=f[1]*kg;const off=tiers===1;document.getElementById('tp').textContent=inr(p);document.getElementById('tsub').textContent=`${kg} kg, free home delivery`;const o=document.getElementById('offer');o.classList.toggle('on',off);o.innerHTML=off?`<b>Buy 1 kg get 1 kg free</b> applied. A second 1 kg ${f[0]} worth ${inr(f[1])} is added to your order.`:''}
+document.getElementById('flav').innerHTML=MENU.map((m,i)=>`<button class="${i?'':'on'}" data-i="${i}">${m[0]}<small>${inr(m[1])} per kg</small></button>`).join('');
+document.querySelectorAll('#flav button').forEach(b=>b.onclick=()=>{fl=+b.dataset.i;document.querySelectorAll('#flav button').forEach(x=>x.classList.toggle('on',x===b));build();price()});
+document.querySelectorAll('#tiers button').forEach(b=>b.onclick=()=>{tiers=+b.dataset.t;document.querySelectorAll('#tiers button').forEach(x=>x.classList.toggle('on',x===b));build();price()});
+document.querySelectorAll('#from button').forEach(b=>b.onclick=()=>document.querySelectorAll('#from button').forEach(x=>x.classList.toggle('on',x===b)));
+document.getElementById('pay').onclick=()=>toast(`Paid. ${MENU[fl][0]}, ${tiers} tier, "${document.getElementById('msg').value}". Follow it live from ${document.querySelector('#from .on').textContent}.`);
+price();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function rs(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height);C.aspect=r.width/r.height;C.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+const ck=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+(function f(){const t=ck.getElapsedTime();if(vis){const nar=innerWidth<900;cake.rotation.y=t*.25+mx*.6;const h=cake.userData.h||1;C.position.set(nar?0:-.3,2.6+h*.6-my*.6,nar?11:14);C.lookAt(nar?0:-.3,h*.45,0);R.render(S,C)}requestAnimationFrame(f)})();
+
+/* ===== LIVE pinned ===== */
+(()=>{const STG=[['Paid','Order CC 2417, Mannarkkad cottage'],['Sponge in the oven','Baked fresh for this order'],['Caramel going on','Layering and drip'],['Writing your words','Happy Birthday Ammu'],['Photo sent to you','Approve or ask for a change'],['Out for delivery','Free home delivery, 25 min'],['Delivered','Enjoy, and tag us']];
+ document.getElementById('steps').innerHTML=STG.map((s,i)=>`<div class="st"><i>${i+1}</i><div>${s[0]}<small>${s[1]}</small></div></div>`).join('');
+ const cam=document.getElementById('camsvg');
+ function camDraw(k){let s='<ellipse cx="100" cy="122" rx="80" ry="10" fill="#00000040"/>';
+  if(k>=1)s+='<rect x="45" y="72" width="110" height="46" rx="8" fill="#f3d9a8"/>';
+  if(k>=2)s+='<path d="M45 76 Q100 60 155 76 V84 q-6 14 -10 0 q-6 18 -12 0 q-6 12 -12 0 q-6 20 -12 0 q-6 12 -12 0 q-6 16 -12 0 q-6 12 -12 0 q-6 18 -12 0 V76Z" fill="#c2852f"/>';
+  if(k>=3)s+='<text x="100" y="102" text-anchor="middle" font-family="Yeseva One" font-size="11" fill="#5a3220">Happy Birthday Ammu</text>';
+  if(k>=4)s+='<circle cx="100" cy="62" r="6" fill="#b3122a"/><rect x="20" y="10" width="40" height="28" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="40" cy="24" r="7" fill="none" stroke="#fff" stroke-width="2"/>';
+  if(k>=5)s+='<g fill="#fff8ee"><rect x="130" y="20" width="44" height="22" rx="4"/><circle cx="140" cy="44" r="5"/><circle cx="164" cy="44" r="5"/></g>';
+  cam.innerHTML=s}
+ const o={k:0};function upd(){const k=Math.min(6,Math.floor(o.k));document.querySelectorAll('.st').forEach((e,i)=>e.classList.toggle('on',i<=k));document.getElementById('lst').textContent=STG[k][0];camDraw(k)}
+ const mm=gsap.matchMedia();
+ mm.add('(min-width:901px)',()=>gsap.to(o,{k:6.99,ease:'none',onUpdate:upd,scrollTrigger:{trigger:'#live',start:'top top',end:()=>'+='+innerHeight*2,pin:true,scrub:.5,anticipatePin:1}}));
+ mm.add('(max-width:900px)',()=>gsap.to(o,{k:6.99,ease:'none',onUpdate:upd,scrollTrigger:{trigger:'#live',start:'top 70%',end:'bottom 40%',scrub:.5}}));upd()})();
+
+/* ===== OUTLETS ===== */
+(()=>{const O=[['01','Mannarkkad','A&B Tower, near MES HSS, Kunthipuzha',[10.9929,76.4569]],['02','Ramanattukara','Kozhikode',[11.1781,75.8656]],['03','Puthanathani','Malappuram',[10.9379,76.0046]],['04','Manjeri','Malappuram',[11.1207,76.1088]],['05','Pollachi','Coimbatore, Tamil Nadu',[10.6556,77.0167]]];
+ const SL=['4 pm','5 pm','6:30 pm','8 pm'];
+ document.getElementById('og').innerHTML=O.map((o,i)=>`<div class="ot" data-i="${i}"><div class="n">${o[0]}</div><b>${o[1]}</b><small>${o[2]}</small><div class="km"></div><div class="sl">${SL.filter((_,k)=>(k+i)%4!==1).map(s=>`<span>${s}</span>`).join('')}</div></div>`).join('');
+ const cards=[...document.querySelectorAll('.ot')];
+ cards.forEach(c=>c.onclick=()=>{cards.forEach(x=>x.classList.toggle('on',x===c));toast(`${O[+c.dataset.i][1]} cottage selected. Next free delivery slot ${c.querySelector('.sl span').textContent}.`)});
+ document.getElementById('nearB').onclick=()=>{const me=[11.05,76.07];const d=O.map(o=>Math.hypot(o[3][0]-me[0],(o[3][1]-me[1])*.98)*111);const i=d.indexOf(Math.min(...d));cards.forEach((c,j)=>{c.querySelector('.km').textContent=d[j].toFixed(0)+' km away';c.classList.toggle('on',j===i)});document.getElementById('nearT').textContent=`Nearest is ${O[i][1]}, ${d[i].toFixed(0)} km. Sample location used for this demo.`}})();
+
+/* ===== OFFERS ===== */
+(()=>{const sv=document.getElementById('scsvg');let mode=0;
+ function draw(){const free=mode===0;const tilt=free?0:mode===1?-4:-8;sv.innerHTML=`<g transform="rotate(${tilt} 200 70)"><rect x="40" y="66" width="320" height="8" rx="4" fill="#2b1810"/><path d="M70 74 L50 130 H130 L110 74" fill="none" stroke="#2b1810" stroke-width="3"/><path d="M290 74 L270 130 H350 L330 74" fill="none" stroke="#2b1810" stroke-width="3"/>
+  <g transform="translate(90 96)"><rect x="-34" y="0" width="68" height="34" rx="6" fill="#f3d9a8"/><path d="M-34 4 Q0 -8 34 4 V10 q-5 10 -9 0 q-5 12 -9 0 q-5 8 -9 0 q-5 12 -9 0 q-5 8 -9 0 q-5 10 -9 0 q-5 8 -9 0Z" fill="#c2852f"/></g>
+  ${free?`<g transform="translate(310 96)"><rect x="-34" y="0" width="68" height="34" rx="6" fill="#f3d9a8"/><path d="M-34 4 Q0 -8 34 4 V10 q-5 10 -9 0 q-5 12 -9 0 q-5 8 -9 0 q-5 12 -9 0 q-5 8 -9 0 q-5 10 -9 0 q-5 8 -9 0Z" fill="#c2852f"/><text x="0" y="-12" text-anchor="middle" font-family="Urbanist" font-weight="800" font-size="14" fill="#b3122a">FREE</text></g>`:''}</g>
+  <path d="M200 74 V230" stroke="#2b1810" stroke-width="6"/><rect x="140" y="226" width="120" height="14" rx="7" fill="#2b1810"/>`;
+  const fv=document.getElementById('fv'),fl=document.getElementById('fl'),svv=document.getElementById('sv');
+  if(mode===0){fl.textContent='Free cake, 1 kg';fv.textContent='₹0';svv.textContent='₹999'}else if(mode===1){fl.textContent='Weekend 10%';fv.textContent='minus ₹100';svv.textContent='₹100'}else{fl.textContent='No offer today';fv.textContent='';svv.textContent='₹0'}
+  gsap.from(sv.querySelector('g'),{rotate:tilt-6,transformOrigin:'200px 70px',duration:.8,ease:'elastic.out(1,.4)'})}
+ document.querySelectorAll('#osw button').forEach((b,i)=>b.onclick=()=>{mode=i;document.querySelectorAll('#osw button').forEach(x=>x.classList.toggle('on',x===b));draw()});draw()})();
+
+gsap.utils.toArray('.yr').forEach((e,i)=>gsap.from(e,{y:60,opacity:0,duration:.9,delay:i*.1,ease:'power3.out',scrollTrigger:{trigger:'#years',start:'top 70%'}}));
+document.fonts.ready.then(()=>ScrollTrigger.refresh());addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+</body>
+</html>
