@@ -986,7 +986,7 @@ function along(s){const c=path.cum;let i=1;while(i<c.length-1&&c[i]<s)i++;const 
 /* ---------- scroll tour (v8): the wheel walks one route through every room and comes to rest on photo standpoints ---------- */
 const TOURSTOPS=['door','view','west','art','kitchen','entry','cook','hall','b1','bath','bath2','b1','b3','b2','t3','t2','t1','tw'];
 const TOURYAW=[205,350,162,35,105,15,2,60,48,97,251,43,255,348,215,270,340,110].map(v=>v*Math.PI/180);      // where each stop looks: the room at its best, chosen from each photo's open views
-const SCR={on:false,pts:null,cum:null,len:0,stopS:[],sT:0,sC:0,lastW:0,off:[0,0],bar:null,dragAt:0};
+const SCR={on:false,pts:null,cum:null,len:0,stopS:[],sT:0,sC:0,vC:0,lastW:0,off:[0,0],bar:null,dragAt:0};
 const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 function chaikin(p,it){for(let k=0;k<it;k++){if(p.length<3)break;const o=[p[0]];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];o.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]])}o.push(p[p.length-1]);p=o}return p}
 function buildTour(){const sv=[P[0],P[1]],pts=[],si=[];
@@ -997,10 +997,11 @@ function buildTour(){const sv=[P[0],P[1]],pts=[],si=[];
   SCR.pts=pts;SCR.cum=cum;SCR.len=cum[cum.length-1];SCR.stopS=si.map(i=>cum[i]);SCR.bar=$('#scrl')}
 function tourAt(s){const c=SCR.cum,p=SCR.pts;s=Math.max(0,Math.min(SCR.len,s));let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m]<s)lo=m;else hi=m}const l=c[hi]-c[lo]||1,f=(s-c[lo])/l;return[p[lo][0]+(p[hi][0]-p[lo][0])*f,p[lo][1]+(p[hi][1]-p[lo][1])*f]}
 function tourNear(x,y){let best=0,bd=1e9;for(let i=0;i<SCR.pts.length-1;i++){const a=SCR.pts[i],b=SCR.pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1,f=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l2)),d=Math.hypot(x-a[0]-dx*f,y-a[1]-dy*f);if(d<bd-1e-6){bd=d;best=SCR.cum[i]+f*Math.sqrt(l2)}}return best}
-function startScroll(){if(SCR.on)return true;if(!NAVD)return false;if(!SCR.pts)buildTour();halt();SCR.on=true;SCR.hj=-1;rest=false;const s=tourNear(P[0],P[1]),q=tourAt(s);SCR.sC=SCR.sT=s;SCR.off=[P[0]-q[0],P[1]-q[1]];return true}
+function startScroll(){if(SCR.on)return true;if(!NAVD)return false;if(!SCR.pts)buildTour();halt();SCR.on=true;SCR.hj=-1;SCR.vC=0;rest=false;const s=tourNear(P[0],P[1]),q=tourAt(s);SCR.sC=SCR.sT=s;SCR.off=[P[0]-q[0],P[1]-q[1]];return true}
 function scrollStep(dt){const now=performance.now();
   if(now-SCR.lastW>700){let b=SCR.stopS[0];for(const v of SCR.stopS)if(Math.abs(v-SCR.sT)<Math.abs(b-SCR.sT))b=v;SCR.sT+=(b-SCR.sT)*Math.min(1,dt*3)}      // quiet wheel: settle on the nearest standpoint, where the picture is exactly its photo
-  const prev=SCR.sC;SCR.sC+=(SCR.sT-SCR.sC)*Math.min(1,dt*3.2);if(Math.abs(SCR.sT-SCR.sC)<5e-4)SCR.sC=SCR.sT;
+  /* a critically damped spring, not a plain ease: the walking speed never jumps when another wheel notch arrives, so the walk glides */
+  const prev=SCR.sC;{const k=30,c=2*Math.sqrt(k);SCR.vC+=((SCR.sT-SCR.sC)*k-SCR.vC*c)*dt;SCR.vC=Math.max(-2.4,Math.min(2.4,SCR.vC));SCR.sC+=SCR.vC*dt;if(Math.abs(SCR.sT-SCR.sC)<5e-4&&Math.abs(SCR.vC)<.02){SCR.sC=SCR.sT;SCR.vC=0}}
   const g=Math.min(1,dt*4);SCR.off[0]-=SCR.off[0]*g;SCR.off[1]-=SCR.off[1]*g;
   {const S=SCR.stopS;let j=0;while(j<S.length-1&&S[j+1]<=SCR.sT+.01)j++;if(window.R3&&R3.ahead&&SCR.hj!==j){SCR.hj=j;R3.ahead([tourAt(S[j]),tourAt(S[Math.min(S.length-1,j+1)]),tourAt(S[Math.max(0,j-1)])])}}      // the stops around the one being walked to: their photos load ahead
   const p=tourAt(SCR.sC),x=p[0]+SCR.off[0],y=p[1]+SCR.off[1];mdx=x-P[0];mdy=y-P[1];const l=Math.hypot(mdx,mdy);if(l>1e-5){hd[0]=mdx/l;hd[1]=mdy/l;lastMoveT=now;idle=0}P[0]=x;P[1]=y;
