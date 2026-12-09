@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Paramount Zone · the licence builder, a working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef2f4;--ink:#0f1c3f;--teal:#0e7c7b;--gold:#c9a227;--stamp:#c2362b;--mut:#5d6a80;--line:#cfd7de;--d:'Syne',sans-serif;--b:'IBM Plex Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-font-smoothing:antialiased}
+body{color:var(--ink);font:15px/1.6 var(--b);overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.note{position:sticky;top:0;z-index:40;background:var(--ink);color:#e6ecf2;font-size:12px;text-align:center;padding:6px 10px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;font-size:13px;color:var(--mut)}
+nav b{font-family:var(--d);font-size:19px;color:var(--ink);font-weight:700}
+nav b span{color:var(--teal)}
+h1,h2,h3,h4{font-family:var(--d);font-weight:700;letter-spacing:-.02em;line-height:.95}
+h1{font-size:clamp(44px,5.4vw,92px)}
+h2{font-size:clamp(40px,5vw,80px);margin-bottom:22px}
+p{color:#33405c;max-width:48ch}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 100px);align-items:center;padding:0 5vw 6vh;gap:3vw}
+.hero p{font-size:18px;margin-top:26px}
+.hero .stampline{margin-top:26px;display:inline-flex;gap:10px;align-items:center;font-size:13px;color:var(--stamp);border:1.5px solid var(--stamp);border-radius:6px;padding:6px 12px;transform:rotate(-1.5deg)}
+#h3d{width:100%;height:76vh;min-height:460px}
+.leak{background:var(--ink);color:#e6ecf2;padding:14vh 5vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.leak h2{color:#fff}.leak p{color:#b8c4d6}
+.form{background:#fff;color:var(--ink);border-radius:14px;padding:22px;max-width:430px;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.form small{color:var(--mut);font-size:12px}
+.form h4{font-size:22px;margin:4px 0 14px}
+.fld{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;color:var(--mut);margin-bottom:8px}
+.fake{width:100%;background:var(--ink);color:#fff;border-radius:8px;padding:11px;font-weight:600;margin-top:6px}
+.void{margin-top:14px;border:1.5px dashed var(--stamp);border-radius:10px;padding:14px;text-align:center;color:var(--stamp);font-size:14px;opacity:0;transition:.5s}
+.void.on{opacity:1}
+.leak .nums{display:flex;gap:36px;margin-top:26px}
+.leak .nums b{display:block;font-family:var(--d);font-size:56px;line-height:1;color:var(--gold)}
+.leak .nums span{font-size:12.5px;color:#9fb0c8}
+/* builder */
+.build{padding:14vh 5vw 10vh;display:grid;grid-template-columns:420px 1fr 300px;gap:3vw;align-items:start}
+.build .intro{grid-column:1/4;display:flex;justify-content:space-between;align-items:end;gap:4vw;margin-bottom:10px}
+.build .intro p{max-width:52ch}
+.ctl{display:grid;gap:20px}
+.grp h5{font:600 12.5px var(--b);color:var(--mut);margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;font-size:13.5px;background:#fff;transition:.15s;text-align:left}
+.seg button small{display:block;font-size:11.5px;color:var(--mut)}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:#fff}.seg button.on small{color:#b8c4d6}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);font-size:18px;line-height:1}
+.step b{font-family:var(--d);font-size:30px;min-width:30px;text-align:center}
+.step span{font-size:13px;color:var(--mut)}
+#b3d{width:100%;height:620px;position:sticky;top:60px}
+.bill{position:sticky;top:80px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.bill h5{font:600 12.5px var(--b);color:var(--mut)}
+.total{font-family:var(--d);font-size:54px;font-weight:800;line-height:1;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.total small{font-size:18px;color:var(--mut);font-weight:600}
+.lines{margin-top:14px;display:grid;gap:7px;font-size:13px}
+.lines div{display:flex;justify-content:space-between;gap:10px}
+.lines div span:last-child{font-variant-numeric:tabular-nums;font-weight:500}
+.lines .s{color:var(--mut)}
+.hold{width:100%;margin-top:16px;background:var(--teal);color:#fff;font-weight:600;border-radius:10px;padding:12px}
+.ok{font-size:12.5px;color:var(--teal);margin-top:10px;min-height:18px}
+.days{margin-top:12px;font-size:13px;border-top:1px solid var(--line);padding-top:10px}
+/* journey */
+#jwrap{height:380vh;position:relative}
+#jpin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:380px 1fr;gap:3vw;padding:80px 5vw 40px;align-items:center;background:linear-gradient(#e3e9ed,#eef2f4)}
+#j3d{width:100%;height:80vh}
+.jstat{font-family:var(--d);font-size:15px;color:var(--mut)}
+.jstat b{display:block;font-size:64px;color:var(--ink);line-height:1;margin:8px 0}
+.jlist{margin-top:18px;display:grid;gap:4px}
+.jlist div{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut);transition:.3s}
+.jlist div i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line);flex:none;transition:.3s}
+.jlist div.done{color:var(--ink)}.jlist div.done i{background:var(--teal);border-color:var(--teal)}
+.jlist div.now{color:var(--ink);font-weight:600}.jlist div.now i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px rgba(201,162,39,.2)}
+.wa{margin-top:18px;background:#fff;border-radius:12px 12px 12px 2px;padding:10px 12px;font-size:13.5px;max-width:340px;box-shadow:0 10px 30px -12px rgba(15,28,63,.3)}
+.wa small{display:block;color:var(--mut);font-size:11.5px;margin-top:4px}
+/* team */
+.team{padding:14vh 5vw;display:grid;grid-template-columns:1fr 600px;gap:5vw;align-items:center}
+.board{background:var(--ink);color:#e6ecf2;border-radius:18px;padding:20px}
+.board h4{font-size:22px;color:#fff;display:flex;justify-content:space-between;align-items:baseline}
+.board h4 span{font:500 12.5px var(--b);color:#9fb0c8}
+.lead{display:grid;grid-template-columns:1.2fr 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13.5px}
+.lead small{display:block;color:#9fb0c8;font-size:12px}
+.lead .amt{font-family:var(--d);font-size:20px;color:var(--gold);text-align:right}
+.lead button{font-size:12px;border:1px solid #9fb0c8;border-radius:20px;padding:5px 11px}
+.lead button.on{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600}
+.filter{display:flex;gap:6px;margin:12px 0 4px}
+.filter button{font-size:12px;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:5px 11px;color:#b8c4d6}
+.filter button.on{background:#fff;color:var(--ink)}
+.road{padding:12vh 5vw}
+.road .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border-top:2px solid var(--ink)}
+.road .grid div{padding:18px 18px 0 0}
+.road small{font:600 12px var(--b);color:var(--teal)}
+.road h4{font-size:26px;margin:8px 0}
+.road p{font-size:14px}
+.close{background:var(--teal);color:#fff;padding:14vh 5vw 8vh}
+.close h2{color:#fff;font-size:clamp(56px,9vw,150px)}
+.close p{color:#d9f0ee}
+.close .r{display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;align-items:end;margin-top:8vh}
+.close a{display:inline-block;margin-top:22px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;border-radius:10px;padding:14px 26px}
+.sig{font-size:14px;line-height:1.75;color:#d9f0ee}
+footer{display:flex;justify-content:space-between;gap:20px;padding:16px 5vw;font-size:12px;color:var(--mut)}
+@media(max-width:1100px){.build{grid-template-columns:1fr 1fr}.build .intro{grid-column:1/3;flex-direction:column;align-items:flex-start}#b3d{grid-column:1/3;grid-row:2;height:420px;position:relative;top:0}.team{grid-template-columns:1fr}.road .grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero,.leak{grid-template-columns:1fr}#h3d{height:52vh;min-height:320px}.build{grid-template-columns:1fr}.build .intro,#b3d{grid-column:1}.bill{position:relative;top:0}#jpin{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:70px}#j3d{height:48vh}.jlist{display:none}.road .grid{grid-template-columns:1fr}.close .r{grid-template-columns:1fr}nav span{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="note">Concept prepared for Paramount Zone by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<nav><b>Paramount <span>Zone</span></b><span>A working concept for the Paramount Zone team, Rolex Tower, Sheikh Zayed Road</span></nav>
+
+<section class="hero">
+ <div>
+  <h1>Show them the licence before they show you their number.</h1>
+  <p>A cost calculator that answers on the spot, a licence they watch being built, and a journey they can follow from name approval to bank account. Built on your own three packages.</p>
+  <div class="stampline">Scroll to build one</div>
+ </div>
+ <canvas id="h3d" aria-hidden="true"></canvas>
+</section>
+
+<section class="leak">
+ <div>
+  <h2>A calculator that never calculates.</h2>
+  <p>Your homepage cost calculator asks for the business activity, premises, owners, visas and jurisdiction. Step 2 of 2 asks for name, phone, email and nationality, then ends in Submit. No figure appears on screen.</p>
+  <p>You have been running ads for months. Every founder who reaches that button has already decided to spend. The number they wanted goes to whoever answers first.</p>
+  <div class="nums"><div><b>2</b><span>steps</span></div><div><b>0</b><span>prices shown</span></div><div><b>3</b><span>numbers across site and ads</span></div></div>
+ </div>
+ <div class="form" id="form"><small>Cost Calculator · Step 2 Of 2</small><h4>Your details</h4>
+  <div class="fld">Name</div><div class="fld">Phone</div><div class="fld">Email</div><div class="fld">Nationality</div>
+  <button class="fake" id="fake">Submit</button>
+  <div class="void" id="void">Thank you. The founder still has no number, and opens the next ad.</div></div>
+</section>
+
+<section class="build" id="build">
+ <div class="intro"><h2>Now the licence<br>builds itself.</h2><p>Pick the jurisdiction, activities and visas. The licence grows in 3D and the price moves with every choice. Base prices are your published packages, extras are sample figures your team would set.</p></div>
+ <div class="ctl">
+  <div class="grp"><h5>Where</h5><div class="seg" id="jur">
+   <button data-k="fz" class="on">UAE Freezone<small>from AED 8,888, 1 visa</small></button>
+   <button data-k="dfz">Dubai Freezone<small>from AED 14,500, 3 activities</small></button>
+   <button data-k="ml">Dubai Mainland<small>from AED 18,900, 1 visa</small></button></div></div>
+  <div class="grp"><h5>Business activities</h5><div class="seg" id="act">
+   <button class="on">General Trading</button><button>E-commerce</button><button>IT Consultancy</button><button>Digital Marketing</button><button>Food Trading</button><button>Management Consultancy</button><button>Event Management</button><button>Perfumes and Cosmetics Trading</button></div></div>
+  <div class="grp"><h5>Visas</h5><div class="step"><button id="vm" aria-label="Fewer visas">−</button><b id="vn">1</b><button id="vp" aria-label="More visas">+</button><span>investor and employee visas</span></div></div>
+  <div class="grp"><h5>Office</h5><div class="seg" id="off"><button class="on" data-o="0">Flexi desk<small>included</small></button><button data-o="12000">Private office<small>sample AED 12,000 a year</small></button></div></div>
+ </div>
+ <canvas id="b3d" aria-label="3D trade licence that changes with your choices"></canvas>
+ <div class="bill"><h5>Your estimate, live</h5><div class="total" id="tot">8,888 <small>AED</small></div>
+  <div class="lines" id="lines"></div>
+  <div class="days" id="days"></div>
+  <button class="hold" id="hold">Save this estimate and talk on WhatsApp</button><div class="ok" id="ok"></div></div>
+</section>
+
+<div id="jwrap"><div id="jpin">
+ <div><div class="jstat">Client room, sample founder<b id="jday">Day 1</b><span id="jtxt">Trade name reserved</span></div>
+  <div class="jlist" id="jlist"></div>
+  <div class="wa" id="wa">Your trade name is approved. Next, we sign the MOA. Nothing needed from you today.<small>Paramount Zone, one number</small></div></div>
+ <canvas id="j3d" aria-hidden="true"></canvas>
+</div></div>
+
+<section class="team">
+ <div><h2>Your team sees what they chose.</h2><p>Every enquiry arrives with the estimate the founder built, so the first call starts at the right package, not at "how can I help you". The highest value founders get the fastest reply.</p></div>
+ <div class="board"><h4>Today's enquiries <span>from the builder, sample</span></h4>
+  <div class="filter"><button class="on" data-f="all">All</button><button data-f="ml">Mainland</button><button data-f="big">AED 20,000 plus</button></div>
+  <div id="leads"></div></div>
+</section>
+
+<section class="road"><h2>A long term team, not a website job.</h2><p>The same senior people every month, led by our IIT Roorkee CTO who writes the code himself.</p>
+ <div class="grid">
+  <div><small>Month 1</small><h4>The live builder</h4><p>Your packages and extras, priced on screen, saved to WhatsApp with the estimate attached.</p></div>
+  <div><small>Month 2</small><h4>Client room</h4><p>Every founder follows their licence, visas and Emirates ID stage by stage, without calling.</p></div>
+  <div><small>Month 4</small><h4>Renewals and VAT</h4><p>Licence renewals, corporate tax and VAT deadlines tracked for every company you formed.</p></div>
+  <div><small>Year 1</small><h4>Arabic and Saudi</h4><p>The same builder in Arabic, and your Saudi incorporation on the same record.</p></div>
+ </div></section>
+
+<section class="close"><h2>Show the number. Win the founder.</h2>
+ <div class="r"><div><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur. Our CTO is an IIT Roorkee engineer who writes the code himself, and we already run multi stage operations systems in production. Everything here is sample data. If you want this built, we start with a small paid pilot on your cost calculator.</p><a href="mailto:quantgpttechnologies@gmail.com?subject=Paramount%20yes">Reply yes</a></div>
+ <div class="sig">Mohit Meena<br>Co-founder, The Beyond Horizon<br>QuantGPT Technologies Pvt. Ltd.<br>thebeyondhorizon.com</div></div></section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies</span><span>Concept only. Extras and timings are sample figures. Not affiliated with Paramount Zone.</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+history.scrollRestoration='manual';addEventListener('pageshow',()=>scrollTo(0,0));
+const lenis=new Lenis({lerp:.1});(function r(t){lenis.raf(t);requestAnimationFrame(r)})(0);gsap.registerPlugin(ScrollTrigger);lenis.on('scroll',ScrollTrigger.update);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#fake').onclick=()=>$('#void').classList.add('on');
+ScrollTrigger.create({trigger:'.leak',start:'top 30%',onEnter:()=>setTimeout(()=>$('#void').classList.add('on'),900)});
+// pricing state
+const JUR={fz:{n:'UAE Freezone',base:8888,acts:1,visas:1,days:7},dfz:{n:'Dubai Freezone',base:14500,acts:3,visas:0,days:10},ml:{n:'Dubai Mainland',base:18900,acts:99,visas:1,days:14}};
+window.ST={j:'fz',acts:['General Trading'],visas:1,office:0};
+const fmt=n=>n.toLocaleString('en-US');
+function price(){const s=ST,J=JUR[s.j];const L=[[J.n+' package',J.base]];const xa=Math.max(0,s.acts.length-J.acts);if(xa)L.push(['Extra activities x'+xa+', sample',xa*1000]);const xv=Math.max(0,s.visas-J.visas);if(xv)L.push(['Extra visas x'+xv+', sample',xv*3750]);if(s.office)L.push(['Private office, sample',s.office]);return L}
+function draw(){const L=price();const tot=L.reduce((a,b)=>a+b[1],0);const cur=+($('#tot').dataset.v||8888);const o={v:cur};gsap.to(o,{v:tot,duration:.6,ease:'power2.out',onUpdate:()=>{$('#tot').innerHTML=fmt(Math.round(o.v))+' <small>AED</small>'}});$('#tot').dataset.v=tot;
+ $('#lines').innerHTML=L.map((l,i)=>'<div class="'+(i?'s':'')+'"><span>'+l[0]+'</span><span>'+fmt(l[1])+'</span></div>').join('');
+ const J=JUR[ST.j];$('#days').innerHTML='Licence in about <b>'+J.days+' working days</b>, visas after, sample timing';window.__lic&&window.__lic(ST)}
+$$('#jur button').forEach(b=>b.onclick=()=>{$$('#jur button').forEach(x=>x.classList.remove('on'));b.classList.add('on');ST.j=b.dataset.k;draw()});
+$$('#act button').forEach(b=>b.onclick=()=>{const t=b.textContent;if(b.classList.contains('on')){if(ST.acts.length<2)return;b.classList.remove('on');ST.acts=ST.acts.filter(a=>a!==t)}else{if(ST.acts.length>=6)return;b.classList.add('on');ST.acts.push(t)}draw()});
+$('#vp').onclick=()=>{if(ST.visas<6){ST.visas++;$('#vn').textContent=ST.visas;draw()}};$('#vm').onclick=()=>{if(ST.visas>0){ST.visas--;$('#vn').textContent=ST.visas;draw()}};
+$$('#off button').forEach(b=>b.onclick=()=>{$$('#off button').forEach(x=>x.classList.remove('on'));b.classList.add('on');ST.office=+b.dataset.o;draw()});
+$('#hold').onclick=()=>{$('#ok').textContent='Saved. Your estimate is attached to the WhatsApp chat, a consultant replies with it open.'};
+setTimeout(draw,60);
+// journey
+const JS=[['Day 1','Trade name reserved','Your trade name is approved. Next, we sign the MOA. Nothing needed from you today.'],['Day 2','Initial approval','Initial approval is in. Please sign the MOA we sent, it takes two minutes.'],['Day 4','MOA signed','MOA signed and filed. Licence is with the authority now.'],['Day 7','Trade licence issued','Your licence is issued. PDF is in your client room.'],['Day 8','Establishment card','Establishment card done. Visa applications start tomorrow.'],['Day 12','Visa medical','Medical booked for Thursday 10:00 near your hotel. Bring your passport.'],['Day 15','Emirates ID','Biometrics done. Emirates ID usually follows within days.'],['Day 21','Bank account','Bank account opened. Your company is ready to trade.']];
+$('#jlist').innerHTML=JS.map(j=>'<div><i></i>'+j[1]+'</div>').join('');
+let lastJ=-1;window.__jp=0;
+ScrollTrigger.create({trigger:'#jwrap',start:'top top',end:'bottom bottom',onUpdate:s=>{window.__jp=s.progress;const k=Math.min(7,Math.floor(s.progress*8));if(k===lastJ)return;lastJ=k;$('#jday').textContent=JS[k][0];$('#jtxt').textContent=JS[k][1];$('#wa').firstChild.nodeValue=JS[k][2];$$('#jlist div').forEach((d,i)=>{d.className=i<k?'done':i===k?'now':''})}});
+// leads
+const LEADS=[['Founder from India','Mainland, General Trading, 3 visas',27650,'ml'],['Founder from UK','UAE Freezone, E-commerce, 1 visa',8888,'fz'],['Founder from Egypt','Dubai Freezone, 4 activities, 2 visas, office',35000,'dfz'],['Founder from Jordan','Mainland, Food Trading, 2 visas',22650,'ml'],['Founder from Nigeria','UAE Freezone, IT Consultancy, 2 visas',12638,'fz']];
+let fl='all';function drawL(){$('#leads').innerHTML=LEADS.filter(l=>fl==='all'||(fl==='ml'&&l[3]==='ml')||(fl==='big'&&l[2]>=20000)).sort((a,b)=>b[2]-a[2]).map((l,i)=>'<div class="lead"><div><b>'+l[0]+'</b><small>'+l[1]+'</small></div><div class="amt">AED '+fmt(l[2])+'</div><button data-i="'+i+'">Reply</button></div>').join('');$$('.lead button').forEach(b=>b.onclick=()=>{b.classList.add('on');b.textContent='Replied'})}
+$$('.filter button').forEach(b=>b.onclick=()=>{$$('.filter button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fl=b.dataset.f;drawL()});drawL();
+document.fonts.ready.then(()=>ScrollTrigger.refresh());
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function makeRenderer(cv){const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(1.75,devicePixelRatio||1));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;const fit=()=>{const r=cv.getBoundingClientRect();R.setSize(r.width,r.height,false);return r};return{R,fit}}
+function env(R,scene){const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture}
+// licence face texture, drawn on canvas
+function licTex(st,jur){const c=document.createElement('canvas');c.width=1024;c.height=640;const x=c.getContext('2d');
+ const col={fz:'#0e7c7b',dfz:'#1f4fa0',ml:'#7a1f2b'}[jur||'fz'];
+ const g=x.createLinearGradient(0,0,1024,640);g.addColorStop(0,'#f7f9fa');g.addColorStop(1,'#e4eaee');x.fillStyle=g;x.fillRect(0,0,1024,640);
+ x.fillStyle=col;x.fillRect(0,0,1024,96);x.fillStyle='#fff';x.font='700 40px Syne, sans-serif';x.fillText('TRADE LICENCE',44,62);x.font='500 24px IBM Plex Sans, sans-serif';x.textAlign='right';x.fillText({fz:'UAE FREEZONE',dfz:'DUBAI FREEZONE',ml:'DUBAI MAINLAND'}[jur||'fz'],980,60);x.textAlign='left';
+ x.strokeStyle='rgba(15,28,63,.08)';for(let i=0;i<40;i++){x.beginPath();x.arc(820,380,20+i*9,0,Math.PI*2);x.stroke()}
+ x.fillStyle='#5d6a80';x.font='500 22px IBM Plex Sans';x.fillText('Company',44,150);x.fillText('Activities',44,250);x.fillText('Visas',44,470);x.fillText('Licence no.',560,560);
+ x.fillStyle='#0f1c3f';x.font='700 38px Syne';x.fillText('Your Company LLC',44,195);
+ x.font='500 24px IBM Plex Sans';(st?.acts||['General Trading']).slice(0,6).forEach((a,i)=>x.fillText('· '+a,44+(i>2?260:0),290+(i%3)*36));
+ x.font='700 34px Syne';x.fillText(String(st?.visas??1),44,515);x.font='500 24px IBM Plex Sans';x.fillText('SAMPLE 000'+(st?.acts?.length||1)+'47',560,598);
+ x.strokeStyle='#c2362b';x.lineWidth=5;x.globalAlpha=.85;x.beginPath();x.arc(860,470,74,0,Math.PI*2);x.stroke();x.beginPath();x.arc(860,470,60,0,Math.PI*2);x.stroke();x.fillStyle='#c2362b';x.font='700 22px Syne';x.textAlign='center';x.fillText('SAMPLE',860,478);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+function licenceMesh(){const geo=new RoundedBoxGeometry(3.2,2,.06,4,.08);const side=new THREE.MeshPhysicalMaterial({color:0xd9e1e6,roughness:.35,metalness:.2,clearcoat:1});
+ const face=new THREE.MeshPhysicalMaterial({map:licTex(),roughness:.32,clearcoat:1,clearcoatRoughness:.15,iridescence:.35,iridescenceIOR:1.4});
+ const m=new THREE.Mesh(geo,[side,side,side,side,face,side]);return{m,face}}
+// visa cards
+function visaMesh(i){const c=document.createElement('canvas');c.width=512;c.height=320;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,512,320);x.fillStyle='#c9a227';x.fillRect(0,0,512,56);x.fillStyle='#0f1c3f';x.font='700 30px Syne';x.fillText('RESIDENCE VISA',24,38);x.fillStyle='#cfd7de';x.fillRect(24,90,120,150);x.fillStyle='#0f1c3f';x.font='500 24px IBM Plex Sans';x.fillText('Holder '+(i+1)+', sample',170,130);x.fillText('2 years',170,170);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ const s=new THREE.MeshStandardMaterial({color:0xe9edf0,roughness:.5});return new THREE.Mesh(new RoundedBoxGeometry(1.3,.82,.03,3,.04),[s,s,s,s,new THREE.MeshStandardMaterial({map:t,roughness:.45}),s])}
+
+// HERO: licence floating above a stylised Rolex Tower
+{const cv=document.getElementById('h3d');const {R,fit}=makeRenderer(cv);const scene=new THREE.Scene();env(R,scene);const cam=new THREE.PerspectiveCamera(34,1,.1,100);cam.position.set(0,1.2,9);
+ const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(4,6,5);scene.add(key);
+ const {m}=licenceMesh();m.position.set(0,.9,0);scene.add(m);
+ // tower: tapered bronze glass with ribs
+ const tg=new THREE.Group();tg.position.set(1.6,-3.6,-3);scene.add(tg);
+ const gm=new THREE.MeshPhysicalMaterial({color:0x3a4a63,metalness:.6,roughness:.15,clearcoat:1});
+ const body=new THREE.Mesh(new THREE.BoxGeometry(1.2,6,1.2),gm);body.position.y=3;tg.add(body);
+ const cap=new THREE.Mesh(new THREE.ConeGeometry(.86,1.1,4),new THREE.MeshPhysicalMaterial({color:0xc9a227,metalness:.9,roughness:.25}));cap.rotation.y=Math.PI/4;cap.position.y=6.55;tg.add(cap);
+ for(let i=0;i<20;i++){const r=new THREE.Mesh(new THREE.BoxGeometry(1.24,.02,1.24),new THREE.MeshBasicMaterial({color:0xc9a227}));r.position.y=.3+i*.29;tg.add(r)}
+ const sh=new THREE.Mesh(new THREE.CircleGeometry(1.6,48),new THREE.MeshBasicMaterial({color:0x0f1c3f,transparent:true,opacity:.08}));sh.rotation.x=-Math.PI/2;sh.position.y=-1;scene.add(sh);
+ const vis=[0,1,2].map(i=>{const v=visaMesh(i);v.position.set(-1.4+i*.2,-.35-i*.05,.2+i*.04);v.rotation.set(-.2,.3,-.15+i*.12);scene.add(v);return v});
+ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const clock=new THREE.Clock();function loop(){const r=fit();cam.aspect=r.width/r.height;cam.updateProjectionMatrix();const t=reduce?0:clock.getElapsedTime();const sp=Math.min(1,scrollY/innerHeight);
+  m.rotation.set(-.25+my*.3+Math.sin(t*.7)*.05,-.35+mx*.6+sp*1.2,Math.sin(t*.5)*.04);m.position.y=.9+Math.sin(t)*.08;
+  vis.forEach((v,i)=>{v.position.y=-.35-i*.05+Math.sin(t*1.2+i)*.05;v.rotation.z=-.15+i*.12+Math.sin(t+i)*.03});
+  tg.rotation.y=t*.05;R.render(scene,cam);requestAnimationFrame(loop)}loop()}
+
+// BUILDER: licence with stacked activity plates and fanning visas
+{const cv=document.getElementById('b3d');const {R,fit}=makeRenderer(cv);const scene=new THREE.Scene();env(R,scene);const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,3.4,9.8);cam.lookAt(0,-.4,0);
+ const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(3,7,4);scene.add(key);
+ const L=licenceMesh();const lic=L.m;lic.rotation.x=-Math.PI/2+.5;lic.position.y=1.2;scene.add(lic);
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.7,.18,64),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.4,clearcoat:.6}));base.position.y=-1.2;scene.add(base);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2.65,.025,8,96),new THREE.MeshBasicMaterial({color:0x0e7c7b}));ring.rotation.x=Math.PI/2;ring.position.y=-1.1;scene.add(ring);
+ const plates=[];const pcol=[0x0e7c7b,0x1f4fa0,0xc9a227,0x7a1f2b,0x3a8f5c,0x5d6a80];
+ for(let i=0;i<6;i++){const p=new THREE.Mesh(new RoundedBoxGeometry(2.2,.14,1.3,3,.05),new THREE.MeshPhysicalMaterial({color:pcol[i],roughness:.3,clearcoat:1}));p.position.set(0,-1.02+i*.17,0);p.scale.setScalar(.001);scene.add(p);plates.push(p)}
+ const visas=[];for(let i=0;i<6;i++){const v=visaMesh(i);v.scale.setScalar(.001);scene.add(v);visas.push(v)}
+ const office=new THREE.Mesh(new THREE.BoxGeometry(.9,1.4,.9),new THREE.MeshPhysicalMaterial({color:0x9fb0c8,metalness:.5,roughness:.2,transmission:.3,clearcoat:1}));office.position.set(1.9,-.4,-.9);office.scale.setScalar(.001);scene.add(office);
+ let S={j:'fz',acts:['General Trading'],visas:1,office:0};let spin=0;
+ window.__lic=st=>{S=JSON.parse(JSON.stringify(st));L.face.map.dispose();L.face.map=licTex(S,S.j);L.face.needsUpdate=true;spin=1;ring.material.color.set({fz:0x0e7c7b,dfz:0x1f4fa0,ml:0x7a1f2b}[S.j])};
+ const clock=new THREE.Clock();function loop(){const r=fit();cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix();const t=reduce?0:clock.getElapsedTime();
+  const n=S.acts.length;plates.forEach((p,i)=>{const s=i<n?1:.001;p.scale.lerp(new THREE.Vector3(s,s,s),.12);p.rotation.y=Math.sin(t*.4+i)*.05});
+  const top=-1.02+n*.17+.9;lic.position.y+=(top+Math.sin(t)*.06-lic.position.y)*.1;spin*=.94;lic.rotation.z=spin*Math.PI*2*.25+Math.sin(t*.5)*.05;
+  visas.forEach((v,i)=>{const on=i<S.visas;const s=on?1:.001;v.scale.lerp(new THREE.Vector3(s,s,s),.12);const a=-.9+i*.36;v.position.lerp(new THREE.Vector3(Math.sin(a)*1.9,-.5+Math.cos(a)*.3,Math.cos(a)*1.4+.3),.1);v.rotation.set(-.15,-a*.7,0)});
+  const os=S.office?1:.001;office.scale.lerp(new THREE.Vector3(os,os,os),.1);office.rotation.y=t*.3;
+  R.render(scene,cam);requestAnimationFrame(loop)}loop()}
+
+// JOURNEY: licence travels along a road of eight stops
+{const cv=document.getElementById('j3d');const {R,fit}=makeRenderer(cv);const scene=new THREE.Scene();env(R,scene);const cam=new THREE.PerspectiveCamera(36,1,.1,200);
+ const key=new THREE.DirectionalLight(0xffffff,1.3);key.position.set(5,10,6);scene.add(key);
+ const pts=[];for(let i=0;i<8;i++){const a=i*.85;pts.push(new THREE.Vector3(Math.sin(a)*4.5,0,-i*3.2+Math.cos(a)*1.2))}
+ const curve=new THREE.CatmullRomCurve3(pts);
+ const road=new THREE.Mesh(new THREE.TubeGeometry(curve,300,.12,10,false),new THREE.MeshStandardMaterial({color:0xcfd7de,roughness:.6}));scene.add(road);
+ const prog=new THREE.Mesh(new THREE.TubeGeometry(curve,300,.14,10,false),new THREE.MeshBasicMaterial({color:0x0e7c7b}));scene.add(prog);const pc=prog.geometry.index.count;
+ const labels=['Name','Approval','MOA','Licence','Est. card','Medical','Emirates ID','Bank'];
+ const stops=pts.map((p,i)=>{const g=new THREE.Group();g.position.copy(p);scene.add(g);
+  const h=.6+((i*37)%5)*.25;const b=new THREE.Mesh(new RoundedBoxGeometry(1,h,1,3,.08),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.35,clearcoat:.8}));b.position.set(1.1,h/2,0);g.add(b);
+  const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle='#0f1c3f';x.font='600 34px IBM Plex Sans';x.textAlign='center';x.fillText(labels[i],128,44);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true}));sp.scale.set(1.8,.45,1);sp.position.set(1.1,h+.45,0);g.add(sp);
+  const pad=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.06,32),new THREE.MeshStandardMaterial({color:0xcfd7de}));pad.position.y=.03;g.add(pad);
+  return{g,pad}});
+ const lic=new THREE.Group();scene.add(lic);const card=licenceMesh().m;card.scale.setScalar(.5);card.rotation.x=-Math.PI/2+.3;card.position.y=.75;lic.add(card);
+ const glow=new THREE.PointLight(0xc9a227,3,3);glow.position.y=1;lic.add(glow);
+ let u=0;const clock=new THREE.Clock();function loop(){const r=fit();cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix();const t=reduce?0:clock.getElapsedTime();
+  const target=Math.min(1,(window.__jp||0)*1.07);u+=(target-u)*.08;const p=curve.getPoint(u);lic.position.lerp(p,.3);card.rotation.z=Math.sin(t*1.5)*.1;card.position.y=.75+Math.sin(t*2)*.06;
+  prog.geometry.setDrawRange(0,Math.floor(pc*u/3)*3);
+  stops.forEach((s,i)=>{const done=u>=i/7-.01;s.pad.material.color.set(done?0x0e7c7b:0xcfd7de)});
+  const ahead=curve.getPoint(Math.min(1,u+.08));cam.position.lerp(new THREE.Vector3(p.x-6,7.5,p.z+8),.06);cam.lookAt(ahead.x*.5+p.x*.5,0,ahead.z*.5+p.z*.5);
+  R.render(scene,cam);requestAnimationFrame(loop)}loop()}
+</script>
+</body></html>
