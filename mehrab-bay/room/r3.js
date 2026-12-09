@@ -7,7 +7,7 @@
 // Coordinates are the page's: x east, y north, z up, the flat's floor at z = 0, standpoints 1.55 m above it.
 import * as THREE from './three.module.min.js';
 
-const EYE = 1.55, CS = 512;                       // visibility map: six 384 px faces per photo
+const EYE = 1.55, CS = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.deviceMemory || 8) <= 4 ? 512 : 1024;   // visibility map: six faces of CS px per photo
 const R3 = window.R3 = { ready: false, err: null, stats: {} };
 let renderer, canvas, scene, camera, mesh, geom, mat, distMat, distScene, faceCam, BASE = '', NODES = {}, IDS = [];
 const PANO = new Map();                            // id -> { c, lo, hi, m, dist, used }
@@ -36,8 +36,8 @@ const DIST_FS = `uniform vec3 uC; varying vec3 vP; void main(){ gl_FragColor = v
 const FS = `
 precision highp float; precision highp int;
 #define CS ${CS}.
-uniform sampler2D uT0, uT1, uT2, uM0, uM1, uM2, uD0, uD1, uD2;
-uniform vec3 uC0, uC1, uC2, uW, uHasM, uCam;
+uniform sampler2D uT0, uT1, uT2, uT3, uM0, uM1, uM2, uM3, uD0, uD1, uD2, uD3;
+uniform vec3 uC0, uC1, uC2, uC3, uCam; uniform vec4 uW, uHasM;
 uniform vec4 uCur, uDst; uniform float uTime, uAnim, uDbg;
 varying vec3 vP;
 vec2 equi(vec3 d){ d = normalize(d); return vec2(atan(d.x, d.y) * .15915494 + .5, acos(clamp(d.z, -1., 1.)) * .31830989); }
@@ -70,24 +70,49 @@ vec3 grab(sampler2D T, sampler2D M, float hasM, vec3 d, out float ok){
   ok = 1.;
   return textureGrad(T, uv, dx, dy).rgb * gain;
 }
-float vis(sampler2D D, vec3 d){
+vec2 vis(sampler2D D, vec3 d){                          // x: does the photo see this point; y: how far it is from an edge in the photo
   float dist = length(d);
-  if (dist > 400.) return 1.;                              // the far sphere: every photo sees the sky
+  if (dist > 400.) return vec2(1.);                        // the far sphere: every photo sees the sky
   vec3 t1 = normalize(cross(d, abs(d.z) < .9 * dist ? vec3(0., 0., 1.) : vec3(1., 0., 0.))), t2 = normalize(cross(d, t1));
-  float e = dist * 1.6 / CS, s = seen(D, d);                // about one texel of the visibility map, at this distance
-  s = min(s, min(min(seen(D, d + t1 * e), seen(D, d - t1 * e)), min(seen(D, d + t2 * e), seen(D, d - t2 * e))));
-  return 1. - smoothstep(.015 + .006 * dist, .05 + .012 * dist, dist - s);
+  float e = dist * 1.6 / CS;                               // about one texel of the visibility map, at this distance
+  float s0 = seen(D, d), sa = seen(D, d + t1 * e), sb = seen(D, d - t1 * e), sc = seen(D, d + t2 * e), sd = seen(D, d - t2 * e);
+  float lo = min(s0, min(min(sa, sb), min(sc, sd))), hi = max(s0, max(max(sa, sb), max(sc, sd)));
+  // near the outline of something in this photo (a chair's edge, a post) the photo's pixels mix front and back:
+  // it hands most of the weight to photos that see the point clearly
+  return vec2(1. - smoothstep(.015 + .006 * dist, .05 + .012 * dist, dist - lo), 1. - .6 * smoothstep(.04, .2, (hi - lo) / max(lo, .1)));
+}
+vec3 fill(sampler2D T, sampler2D D, vec3 d){             // a point no photo saw (it hid behind something in all of them):
+  float dist = length(d); vec3 n = d / dist;               // an average of the same surface just around it in the nearest photo
+  vec3 t1 = normalize(cross(n, abs(n.z) < .9 ? vec3(0., 0., 1.) : vec3(1., 0., 0.))), t2 = cross(n, t1);
+  vec3 acc = vec3(0.), fd = n; float ws = 0., far = -1.;
+  for (int r = 1; r <= 5; r++) {
+    float rad = .012 * float(r * r);
+    for (int k = 0; k < 8; k++) {
+      float a = float(k) * .7853982 + float(r) * .39;
+      vec3 q = normalize(n + (t1 * cos(a) + t2 * sin(a)) * rad);
+      float sq = seen(D, q), dq = sq / max(dot(q, n), .2);   // the surface seen there, measured along the hidden point's line
+      if (sq > dist * .9) { float w = exp(-abs(dq - dist) / (.05 * dist)) / float(r); acc += textureLod(T, equi(q), .5).rgb * w; ws += w; }
+      if (sq > far) { far = sq; fd = q; }
+    }
+    if (ws > 1.5) break;
+  }
+  return ws > 1e-4 ? acc / ws : textureLod(T, equi(fd), .5).rgb;
 }
 float ring(vec4 r){ if (r.w <= 0. || vP.z > .08) return 0.; float q = length(vP.xy - r.xy); return r.w * smoothstep(r.z - .035, r.z - .014, q) * (1. - smoothstep(r.z + .014, r.z + .035, q)); }
 void main(){
-  vec3 vd = normalize(vP - uCam), d0 = vP - uC0, d1 = vP - uC1, d2 = vP - uC2; float k;
-  vec3 c0 = grab(uT0, uM0, uHasM.x, d0, k), c1 = grab(uT1, uM1, uHasM.y, d1, k), c2 = grab(uT2, uM2, uHasM.z, d2, k);
-  float v0 = uW.x > 0. ? vis(uD0, d0) : 0., v1 = uW.y > 0. ? vis(uD1, d1) : 0., v2 = uW.z > 0. ? vis(uD2, d2) : 0.;
+  vec3 vd = normalize(vP - uCam), d0 = vP - uC0, d1 = vP - uC1, d2 = vP - uC2, d3 = vP - uC3; float k;
+  vec3 c0 = grab(uT0, uM0, uHasM.x, d0, k), c1 = grab(uT1, uM1, uHasM.y, d1, k), c2 = grab(uT2, uM2, uHasM.z, d2, k), c3 = grab(uT3, uM3, uHasM.w, d3, k);
+  vec2 v0 = uW.x > 0. ? vis(uD0, d0) : vec2(0.), v1 = uW.y > 0. ? vis(uD1, d1) : vec2(0.), v2 = uW.z > 0. ? vis(uD2, d2) : vec2(0.), v3 = uW.w > 0. ? vis(uD3, d3) : vec2(0.);
   // a photo that looks at this point along nearly the camera's own line shows it as the camera would: it gets most weight
-  float a0 = pow(max(dot(normalize(d0), vd), 0.), 24.), a1 = pow(max(dot(normalize(d1), vd), 0.), 24.), a2 = pow(max(dot(normalize(d2), vd), 0.), 24.);
-  vec3 q = uW * (.02 + vec3(a0, a1, a2)) * vec3(v0, v1, v2);
-  float s = q.x + q.y + q.z;
-  vec3 col = s > 1e-5 ? (c0 * q.x + c1 * q.y + c2 * q.z) / s : (uW.x >= uW.y && uW.x >= uW.z ? c0 : uW.y >= uW.z ? c1 : c2);
+  vec4 a = pow(max(vec4(dot(normalize(d0), vd), dot(normalize(d1), vd), dot(normalize(d2), vd), dot(normalize(d3), vd)), 0.), vec4(24.));
+  vec4 r = uW * (.02 + a), sv = r * vec4(v0.x, v1.x, v2.x, v3.x), q = sv * vec4(v0.y, v1.y, v2.y, v3.y);
+  // a photo that really sees the point beats any guess, even from the side: the guess (fill) only takes over where none of the four does
+  float s = q.x + q.y + q.z + q.w, conf = max(max(v0.x, v1.x), max(v2.x, v3.x));
+  vec3 col = s > 1e-6 ? (c0 * q.x + c1 * q.y + c2 * q.z + c3 * q.w) / s : c0;
+  if (conf < 1.) {
+    vec3 f = r.x >= r.y && r.x >= r.z && r.x >= r.w ? fill(uT0, uD0, d0) : r.y >= r.z && r.y >= r.w ? fill(uT1, uD1, d1) : r.z >= r.w ? fill(uT2, uD2, d2) : fill(uT3, uD3, d3);
+    col = mix(f, col, conf);
+  }
   col = mix(col, vec3(1.), .75 * max(ring(uCur), ring(uDst)));
   if (uDbg > .5) { vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); col = (n * .5 + .5) * (.35 + .65 * clamp(dot(n, normalize(uCam - vP)) * (gl_FrontFacing ? 1. : -1.), 0., 1.)); col = pow(col, vec3(2.2)); }
   gl_FragColor = vec4(col, 1.);
@@ -116,15 +141,19 @@ R3.init = async function (opt) {
     for (let i = 0; i < meta.nv; i++) for (let j = 0; j < 3; j++) pos[i * 3 + j] = meta.lo[j] + Q[i * 3 + j] / 65535 * (meta.hi[j] - meta.lo[j]);
     geom = new THREE.BufferGeometry(); geom.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geom.setIndex(new THREE.BufferAttribute(I, 1));
     geom.computeBoundingSphere();
-    const u = { uCam: { value: new THREE.Vector3() }, uW: { value: new THREE.Vector3() }, uHasM: { value: new THREE.Vector3() }, uCur: { value: new THREE.Vector4() }, uDst: { value: new THREE.Vector4() }, uTime: { value: 0 }, uAnim: { value: 1 }, uDbg: { value: 0 } };
-    for (let i = 0; i < 3; i++) { u['uT' + i] = { value: blank }; u['uM' + i] = { value: blank }; u['uD' + i] = { value: far }; u['uC' + i] = { value: new THREE.Vector3() }; }
+    const u = { uCam: { value: new THREE.Vector3() }, uW: { value: new THREE.Vector4() }, uHasM: { value: new THREE.Vector4() }, uCur: { value: new THREE.Vector4() }, uDst: { value: new THREE.Vector4() }, uTime: { value: 0 }, uAnim: { value: 1 }, uDbg: { value: 0 } };
+    for (let i = 0; i < 4; i++) { u['uT' + i] = { value: blank }; u['uM' + i] = { value: blank }; u['uD' + i] = { value: far }; u['uC' + i] = { value: new THREE.Vector3() }; }
     mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide });
     mesh = new THREE.Mesh(geom, mat); mesh.frustumCulled = false; scene.add(mesh);
     const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), mat); sky.position.set(7, 5, EYE); sky.frustumCulled = false; scene.add(sky);   // sky, sea and town: far enough that only the direction matters
-    distMat = new THREE.ShaderMaterial({ uniforms: { uC: { value: new THREE.Vector3() } }, vertexShader: VS, fragmentShader: DIST_FS, side: THREE.DoubleSide });
+    distMat = new THREE.ShaderMaterial({ uniforms: { uC: { value: new THREE.Vector3() } }, vertexShader: VS, fragmentShader: DIST_FS, side: THREE.DoubleSide,
+      depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MinEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor });   // the nearest surface wins by MIN blending: no depth buffer per photo
     const dm = new THREE.Mesh(geom, distMat); dm.frustumCulled = false; distScene.add(dm);
     buildDoors();
-    for (const id of IDS) PANO.set(id, { id, c: new THREE.Vector3(NODES[id][0], NODES[id][1], EYE), lo: null, hi: null, m: null, dist: null, used: 0, loading: {} });
+    let SEE = null;
+    try { const r = await fetch(BASE + 'room/see.json'); if (r.ok) SEE = await r.json(); } catch (e) {}
+    const unb64 = b => { const t = atob(b), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); return new Uint16Array(a.buffer); };
+    for (const id of IDS) PANO.set(id, { id, c: new THREE.Vector3(NODES[id][0], NODES[id][1], EYE), lo: null, hi: null, m: null, dist: null, used: 0, loading: {}, see: SEE && SEE[id] ? unb64(SEE[id]) : null });
     const warm = () => { try { renderer.compile(scene, camera); renderer.compile(distScene, faceCam); } catch (e) {} };
     if (renderer.compileAsync) await Promise.race([renderer.compileAsync(scene, camera).catch(warm), new Promise(r => setTimeout(r, 4000))]); else warm();
     R3.ready = true; R3.tris = meta.nt;
@@ -168,26 +197,43 @@ function buildDoors() {
     scene.add(g);
   }
 }
+function clearAt(p, x, y) {                        // can this photo see the point (x, y) at eye height: 1 or 0
+  if (!p.see) return 1;
+  const dx = x - p.c.x, dy = y - p.c.y, L = Math.hypot(dx, dy);
+  if (L < .35) return 1;
+  return p.see[((Math.floor((Math.atan2(dx, dy) / (2 * Math.PI) + .5) * 720)) % 720 + 720) % 720] >= L * 100 - 25 ? 1 : 0;
+}
+const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 function nearestPano(v) { let b = null, bd = 1e9; for (const p of PANO.values()) { const d = p.c.distanceTo(v); if (d < bd) { bd = d; b = p; } } return b; }
 function setPanos(pos, now, load) {                // the three nearest photos that are ready, weighted by nearness, into the projection material
-  const near = [...PANO.values()].map(p => ({ p, d: p.c.distanceTo(pos) })).sort((a, b) => a.d - b.d);
+  // Which photos: the nearest always; the others by how much of the space around the camera they can see. Sixteen points on a
+  // 1.5 m ring (those the nearest photo sees, so not behind a wall): a photo in the same room sees nearly all of them, one looking
+  // in through a doorway about half. Photos through doorways only paint smears; photos in the room fill what the nearest cannot see.
+  const all = [...PANO.values()].map(p => ({ p, d: p.c.distanceTo(pos), f: 1 })).sort((a, b) => a.d - b.d), n0 = all[0].p, ring = [];
+  for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, x = pos.x + 1.5 * Math.sin(a), y = pos.y + 1.5 * Math.cos(a); if (clearAt(n0, x, y)) ring.push([x, y]); }
+  for (const n of all) {
+    if (n.p === n0 || !ring.length) continue;
+    let c = 0; for (const q of ring) c += clearAt(n.p, q[0], q[1]);
+    n.f = sstep(.55, .95, c / ring.length);
+  }
+  const near = all.filter(n => n.f > 0).map(n => (n.s = n.f / Math.pow(n.d * n.d + .04, 2), n)).sort((a, b) => b.s - a.s);
   if (load) {
     if (load !== 'lo') for (const n of near.slice(0, 2)) { want(n.p.id, 'hi'); want(n.p.id, 'm'); n.p.used = now; }
     for (const n of near.slice(0, 5)) { want(n.p.id, 'lo'); n.p.used = Math.max(n.p.used, now - 1); }
     // the places the visitor is about to reach (the next and previous stops, a clicked destination): their photos load ahead
     if (load !== 'lo') for (const h of HINT) { const q = nearestPano(h); if (q) { want(q.id, 'lo'); want(q.id, 'hi'); want(q.id, 'm'); q.used = Math.max(q.used, now - 2); } }
   }
-  const use = near.filter(n => (n.p.hi || n.p.lo) && n.p.dist).slice(0, 3);
+  const use = near.filter(n => (n.p.hi || n.p.lo) && n.p.dist).slice(0, 4);
   if (!use.length) return null;
-  const U = mat.uniforms, w = [0, 0, 0], hm = [0, 0, 0];
+  const U = mat.uniforms, w = [0, 0, 0, 0], hm = [0, 0, 0, 0];
   use.forEach((n, i) => {
     if (!n.p.since) n.p.since = now;               // a photo that has just become ready fades in over a third of a second
     n.p.used = now; U['uT' + i].value = n.p.hi || n.p.lo; U['uM' + i].value = n.p.m || blank; hm[i] = n.p.m ? 1 : 0;
     U['uD' + i].value = n.p.dist.texture; U['uC' + i].value.copy(n.p.c);
-    w[i] = Math.min(1, .002 + (now - n.p.since) / 350) / Math.pow(n.d * n.d + .04, 2);
+    w[i] = Math.min(1, .002 + (now - n.p.since) / 350) * n.s;
   });
-  for (let i = use.length; i < 3; i++) { U['uT' + i].value = blank; U['uM' + i].value = blank; U['uD' + i].value = far; }
-  const sw = w[0] + w[1] + w[2]; U.uW.value.set(w[0] / sw, w[1] / sw, w[2] / sw); U.uHasM.value.set(hm[0], hm[1], hm[2]); U.uCam.value.copy(pos);
+  for (let i = use.length; i < 4; i++) { U['uT' + i].value = blank; U['uM' + i].value = blank; U['uD' + i].value = far; }
+  const sw = w[0] + w[1] + w[2] + w[3]; U.uW.value.set(w[0] / sw, w[1] / sw, w[2] / sw, w[3] / sw); U.uHasM.value.set(hm[0], hm[1], hm[2], hm[3]); U.uCam.value.copy(pos);
   return use;
 }
 function doorEnv(D, now) {                         // light the door with the room around it: a small cube view of the projected photos from the doorway
@@ -252,35 +298,35 @@ function runJob(cam) {                             // one piece of work this fra
   for (const j of JOBS) { if (!j.ok()) continue; const d = j.p.c.distanceTo(cam) + (j.kind === 'hi' ? .6 : 0); if (d < bd) { bd = d; best = j; } }
   let dp = null, dd = 1e9;                         // a photo with a picture but no visibility map yet, among those trim() will keep
   const pics = [...PANO.values()].filter(p => p.hi || p.lo).sort((a, b) => b.used - a.used).slice(0, LIVE_DIST);
-  for (const p of pics) if (!p.dist) { const d = p.c.distanceTo(cam); if (d < dd) { dd = d; dp = p; } }
-  if (dp && (!best || dd <= bd)) { distMap(dp); trim(); return true; }
+  for (const p of pics) if (!p.dist) { const d = p.c.distanceTo(cam) - (p.distRT ? 100 : 0); if (d < dd) { dd = d; dp = p; } }   // a map already begun goes first
+  if (dp && (!best || dd <= bd)) { if (distStep(dp)) trim(); return true; }
   if (best) { if (best.step()) { JOBS.splice(JOBS.indexOf(best), 1); trim(); } return true; }
   return false;
 }
 function free(t) { if (t.userData && t.userData.gl) renderer.getContext().deleteTexture(t.userData.gl); else t.dispose(); }
 function trim() {                                  // keep the graphics memory bounded: the photos used last stay, the rest are let go
-  for (const p of PANO.values()) if (p.dist && !p.hi && !p.lo && !p.loading.hi && !p.loading.lo) { p.dist.dispose(); p.dist = null; }   // a map without its photo is no use
+  for (const p of PANO.values()) if ((p.dist || p.distRT) && !p.hi && !p.lo && !p.loading.hi && !p.loading.lo) { if (p.dist) p.dist.dispose(); if (p.distRT) p.distRT.dispose(); p.dist = p.distRT = null; }   // a map without its photo is no use
   for (const [kind, n] of [['hi', LIVE_HI], ['lo', LIVE_LO], ['m', LIVE_LO], ['dist', LIVE_DIST]]) {
     const have = [...PANO.values()].filter(p => p[kind]).sort((a, b) => b.used - a.used);
     for (const p of have.slice(n)) { if (kind === 'dist') p.dist.dispose(); else free(p[kind]); p[kind] = null; }
   }
   for (const p of PANO.values()) if (!p.dist || !(p.hi || p.lo)) p.since = 0;
 }
-function distMap(p) {                              // what this photo can see: distance to the first surface in every direction, six faces
-  if (p.dist) return p.dist.texture;
-  const rt = new THREE.WebGLRenderTarget(CS * 3, CS * 2, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true, generateMipmaps: false });
-  const old = renderer.getClearColor(new THREE.Color()), oa = renderer.getClearAlpha();
+function distStep(p) {                              // what this photo can see: distance to the first surface in every direction,
+  if (p.dist) return true;                         // six faces, one face a frame; true when the map is whole
+  if (!p.distRT) { p.distRT = new THREE.WebGLRenderTarget(CS * 3, CS * 2, { type: THREE.HalfFloatType, format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, generateMipmaps: false }); p.distF = 0; }
+  const rt = p.distRT, f = p.distF, old = renderer.getClearColor(new THREE.Color()), oa = renderer.getClearAlpha();
   renderer.setClearColor(new THREE.Color(5000, 0, 0), 1);
   distMat.uniforms.uC.value.copy(p.c);
-  for (let f = 0; f < 6; f++) {
-    const [F, U] = FACES[f], col = f % 3, row = Math.floor(f / 3);
-    faceCam.position.copy(p.c); faceCam.up.set(U[0], U[1], U[2]); faceCam.lookAt(p.c.x + F[0], p.c.y + F[1], p.c.z + F[2]); faceCam.updateMatrixWorld();
-    rt.viewport.set(col * CS, row * CS, CS, CS); rt.scissor.set(col * CS, row * CS, CS, CS); rt.scissorTest = true;
-    renderer.setRenderTarget(rt); renderer.clear(); renderer.render(distScene, faceCam);
-  }
+  const [F, U] = FACES[f], col = f % 3, row = Math.floor(f / 3);
+  faceCam.position.copy(p.c); faceCam.up.set(U[0], U[1], U[2]); faceCam.lookAt(p.c.x + F[0], p.c.y + F[1], p.c.z + F[2]); faceCam.updateMatrixWorld();
+  rt.viewport.set(col * CS, row * CS, CS, CS); rt.scissor.set(col * CS, row * CS, CS, CS); rt.scissorTest = true;
+  renderer.setRenderTarget(rt); renderer.clear(); renderer.render(distScene, faceCam);
   renderer.setRenderTarget(null); renderer.setClearColor(old, oa);
-  p.dist = rt; return rt.texture;
+  if (++p.distF < 6) return false;
+  p.dist = rt; p.distRT = null; return true;
 }
+function distMap(p) { while (!distStep(p)); return p.dist.texture; }
 
 // st: { p:[x,y,z], yaw, pit, fov (vertical, radians), w, h, cur:[x,y,r,a], dst:[x,y,r,a], time, anim }
 R3.draw = function (st) {
