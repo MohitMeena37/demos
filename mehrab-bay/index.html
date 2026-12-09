@@ -175,10 +175,10 @@ body.nopins .pin,body.nopins #pinCard{display:none}
 <p id="hint" class="glass lb">Drag to turn the tower. Choose a floor to go inside.</p>
 
 <section id="tour" class="load" role="dialog" aria-modal="true" aria-label="Walk through the residence">
-  <canvas id="pc"></canvas><div id="scrl"><i></i></div><div id="hsw"></div><div id="pins"></div><div id="pinCard" class="glass"><b></b><span></span></div>
+  <canvas id="pc"></canvas><div id="hsw"></div><div id="pins"></div><div id="pinCard" class="glass"><b></b><span></span></div>
   <div id="tTop"><div class="brand">MEHRAB<span id="tLv"></span></div><div class="hd"><button class="pill glass snd" aria-pressed="false">Sound off</button><button class="pill glass" id="back">&#8592; Back to tower</button></div></div>
   <div id="rooms" class="glass" role="group" aria-label="Jump to a room"></div>
-  <div id="tCard" class="glass"><div class="lb" id="tK"></div><h2 id="tR"></h2><p id="tD"></p><p class="lb how"><span class="h2d">Drag to look around. Tap a ring or the plan to move.</span><span class="h3d">Scroll to walk through the home. Drag to look, click the floor to walk there.</span><span class="h3t">Drag to look. Tap the floor to walk there.</span></p><div class="acts"><button id="auto" aria-pressed="false">Guided tour</button><button id="pinT" aria-pressed="true">Details</button><a id="enq2" target="_blank" rel="noopener">Enquire</a></div></div>
+  <div id="tCard" class="glass"><div class="lb" id="tK"></div><h2 id="tR"></h2><p id="tD"></p><p class="lb how"><span class="h2d">Drag to look around. Tap a ring or the plan to move.</span><span class="h3d">Click the floor to walk there. Drag to look around.</span><span class="h3t">Drag to look. Tap the floor to walk there.</span></p><div class="acts"><button id="auto" aria-pressed="false">Guided tour</button><button id="pinT" aria-pressed="true">Details</button><a id="enq2" target="_blank" rel="noopener">Enquire</a></div></div>
   <div id="map" class="glass"><button id="mapX" aria-pressed="false">Plan</button><div class="mw"><img src="map.jpg" alt="Floor plan of the residence" draggable="false"><div id="cone"></div></div></div>
   <p id="how3" class="glass lb" aria-hidden="true"><span class="h3d">Click the floor to walk there<i></i><b>&#8593;</b><b>&#8595;</b> walk<i></i><b>&#8592;</b><b>&#8594;</b> turn</span><span class="h3t">Tap the floor to walk there. Drag to look around.</span></p>
   <p id="tLoad" class="lb">Opening the door</p>
@@ -977,7 +977,7 @@ function restOn(){rest=true;let best=null,bs=1e9;const fresh=performance.now()-l
   path={pts:[[P[0],P[1]],[n[0],n[1]]],cum:[0,d],len:d,t:0,T:.26+d*.5,res:()=>{},ease:1};dst.x=n[0];dst.y=n[1]}
 /* walk to a spot. face: turn to look where the walk leads (used when the spot was picked on the plan, not in the view) */
 function go(gx,gy,o={}){if(!NAVD)return Promise.resolve(null);halt();turnTo=null;const r=route(gx,gy);if(!r)return Promise.resolve(null);if(r.len<.04)return Promise.resolve(true);      // null: no way there; false: stopped on the way; true: arrived
-  const T=Math.min(o.face?4.8:2.6,Math.max(.6,.45+r.len/(o.slow?1.4:o.face?3:3.2)));vf=vs=0;rest=false;
+  const T=Math.min(o.face?3.4:2.2,Math.max(.7,.5+r.len/(o.slow?1.4:4.2)));vf=vs=0;rest=false;
   for(const id of IDS){const n=NODES[id];if(Math.abs(n[0]-gx)+Math.abs(n[1]-gy)<.02){loadTex(id,2).catch(()=>{});break}}      // the full-size photo of the place being walked to, ready for arrival
   if(window.R3&&R3.ahead)R3.ahead([[gx,gy]]);
   return new Promise(res=>{path={...r,t:0,T,res,face:!!o.face,end:o.end};dst.x=gx;dst.y=gy})}
@@ -1078,7 +1078,9 @@ function setRoom(id){const n=NODES[id];cur=id;if(n[2]===room)return;room=n[2];zo
 function aimAt(cx,cy){const r=pc.getBoundingClientRect(),u=(cx-r.left)/r.width,v=1-(cy-r.top)/r.height;if(!cam3||u<0||u>1||v<0||v>1)return null;
   const d=W3.pick(u,v);if(!d||d>40)return null;const c=cam3,nx=(u*2-1)*c.tx,ny=(v*2-1)*c.ty,h=[0,1,2].map(i=>c.p[i]+(c.fw[i]+c.ri[i]*nx+c.up[i]*ny)*d);
   if(h[2]>2.2)return null;const g=nearestWalk(h[0],h[1],h[2]<.15?.45:1.25);return g&&{x:g[0],y:g[1]}}
-function spotFor(a){let b=null,bd=2.2;for(const id of navSrc(a.x,a.y)){if(!ready(id)&&!TX.hi[id])continue;const n=NODES[id],d=Math.hypot(n[0]-a.x,n[1]-a.y);if(d<bd){bd=d;b=n}}return b}
+function spotFor(a){let b=null,bd=2.2;for(const id of navSrc(a.x,a.y)){if(!ready(id)&&!TX.hi[id])continue;const n=NODES[id],d=Math.hypot(n[0]-a.x,n[1]-a.y);if(d<bd){bd=d;b=n}}
+  if(!b&&W3OK){bd=3.5;for(const id of IDS){const n=NODES[id],d=Math.hypot(n[0]-a.x,n[1]-a.y);if(d<bd&&clearLine(a.x,a.y,n[0],n[1])){bd=d;b=n}}}      // (v8.5) every walk ends on a photo spot, where the picture is the photo itself
+  return b}
 function point(){hover.d=false;const a=aimAt(hover.x,hover.y),b=a&&spotFor(a),ok=b&&Math.hypot(b[0]-P[0],b[1]-P[1])>.08;
   if(ok){if(!ptr.on&&ptr.a<.02){ptr.x=b[0];ptr.y=b[1]}ptr.tx=b[0];ptr.ty=b[1];ptr.on=1}else ptr.on=0;pc.style.cursor=ok?'pointer':'';
   clearTimeout(point.t);if(ok)point.t=setTimeout(()=>{if(!ptr.on||ptr.tx!==b[0]||ptr.ty!==b[1]||path)return;const id=IDS.find(k=>NODES[k]===b);if(id&&!tex[id])loadTex(id).catch(()=>{}).then(()=>trim([cur,id,...Object.keys(LW)]))},380)}
@@ -1108,7 +1110,9 @@ function frame3(t,dt){
   if(!busy){if(SCR.on)scrollStep(dt);else stepMove(dt)}
   ptr.a+=((ptr.on&&!path&&!drag&&!auto?1:0)-ptr.a)*Math.min(1,dt*14);if(ptr.a<.004)ptr.a=0;
   if(ptr.on){const g=Math.min(1,dt*16);ptr.x+=(ptr.tx-ptr.x)*g;ptr.y+=(ptr.ty-ptr.y)*g;if(Math.abs(ptr.tx-ptr.x)+Math.abs(ptr.ty-ptr.y)<.004){ptr.x=ptr.tx;ptr.y=ptr.ty}const dx=ptr.x-P[0],dy=ptr.y-P[1],l=Math.hypot(dx,dy)||1;ptr.dx=dx/l;ptr.dy=dy/l}dst.a+=((path?1:0)-dst.a)*Math.min(1,dt*9);if(dst.a<.004)dst.a=0;
-  size();const L=layers(dt);if(!L.length)return;if(L[0].id!==cur||!room)setRoom(L[0].id);
+  /* (v8.5) the room named in the panel is the room of the nearest photo spot: in the 3D view the old picture layers are not kept up to date
+     (they named the living room while the visitor stood in the bedroom) */
+  size();const L=layers(dt);if(!L.length)return;{let nid=L[0].id;if(W3OK&&window.R3&&R3.ready){let bd=1e9;for(const id of IDS){const n=NODES[id],d=(n[0]-P[0])**2+(n[1]-P[1])**2;if(d<bd){bd=d;nid=id}}}if(nid!==cur||!room)setRoom(nid)}
   const key=[P[0].toFixed(4),P[1].toFixed(4),yaw.toFixed(5),pit.toFixed(5),fov.toFixed(4),pc.width,pc.height,texV,L.map(l=>l.id+l.w.toFixed(3)+(l.dep?1:0)).join(),ptr.a.toFixed(3),ptr.x.toFixed(3),ptr.y.toFixed(3),dst.a.toFixed(3),dst.a>0?Math.round(t/40):0,busy?1:0,auto?1:0,pinOn?1:0,L[0].msk&&!hold?Math.round(t/33):0,spd>0?Math.round(t/16):0,window.R3?(R3.ver||0)+'/'+(R3.anim?Math.round(t/16):0):0].join();
   const drew=key!==lastKey;
   if(drew){lastKey=key;
@@ -1200,13 +1204,12 @@ pc.addEventListener('pointerup',e=>{pc.classList.remove('drag');if(!drag)return;
   if(W3OK&&NAVD){const a=aimAt(e.clientX,e.clientY),b=a&&spotFor(a);if(a){ptr.on=0;go(b?b[0]:a.x,b?b[1]:a.y)}return}
   const a=clickDir(e);let best=null,bd=.62;for(const to of NB[cur]){let d=Math.abs(near(a,dirOf(to).y)-a);if(d<bd){bd=d;best=to}}if(best)W3OK?jump(best):walk(best,true)});
 pc.addEventListener('pointercancel',()=>{drag=null;pc.classList.remove('drag')});
-pc.addEventListener('wheel',e=>{e.preventDefault();if(busy)return;stopAuto();if(e.ctrlKey||!W3OK||!startScroll()){fov=Math.max(.7,Math.min(1.8,fov+e.deltaY*.0012));idle=0;return}
-  const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?600:1);SCR.sT=Math.max(0,Math.min(SCR.len,SCR.sT+dy*.009));SCR.lastW=performance.now();idle=0;ptr.on=0},{passive:false});
+/* (v8.5) the scroll walk is gone, at Mohit's request: the wheel zooms, as before, and never so far in that the photo goes soft */
+pc.addEventListener('wheel',e=>{e.preventDefault();if(busy)return;stopAuto();const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?600:1);fov=Math.max(W3OK?1:.7,Math.min(W3OK?1.5:1.8,fov+dy*.0012));idle=0},{passive:false});
 el.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b){stopAuto();goNode(b.dataset.to)}});
 function step(back){let best=null,bd=.9;const h=back?yaw+Math.PI:yaw;for(const to of NB[cur]){const d=Math.abs(near(h,dirOf(to).y)-h);if(d<bd){bd=d;best=to}}if(best)W3OK?jump(best):walk(best,!back)}
 addEventListener('keydown',e=>{if(!on)return;if(e.key==='Escape'){e.preventDefault();return leave()}const k=e.key.length===1?e.key.toLowerCase():e.key;
   if(e.target.closest&&e.target.closest('a')||e.ctrlKey||e.metaKey||e.altKey)return;const s=.045;
-  if((k==='PageDown'||k==='PageUp'||k===' '&&!(e.target.closest&&e.target.closest('button')))&&W3OK&&!busy){e.preventDefault();stopAuto();if(!startScroll())return;const t=SCR.sT,st=SCR.stopS,nx=k==='PageUp'?[...st].reverse().find(v=>v<t-.05):st.find(v=>v>t+.05);if(nx!=null)SCR.sT=nx;SCR.lastW=performance.now()-300;return}
   if(W3OK&&NAVD){if(MOVE.has(k)){const first=!keys.has(k);if(first){stopAuto();halt();kt[k]=e.timeStamp}keys.add(k);idle=0;ptr.on=0;e.preventDefault();
       if(first&&!busy){const f=k==='ArrowUp'||k==='w'?1:k==='ArrowDown'||k==='s'?-1:0,sd=k==='d'?1:k==='a'?-1:0;if(f||sd){const sy=Math.sin(yaw),cy=Math.cos(yaw);stepDir(sy*f+cy*sd,cy*f-sy*sd)}}return}}
   else if(k==='ArrowLeft'||k==='a'){stopAuto();vy=-s;idle=0}else if(k==='ArrowRight'||k==='d'){stopAuto();vy=s;idle=0}
