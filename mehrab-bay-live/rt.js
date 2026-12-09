@@ -17,16 +17,18 @@ const RT = (window.RT = { ready: false, frames: 0 });
 // ---------- loading with progress
 const prog = { want: 0, got: 0 };
 function bar() { const p = prog.want ? prog.got / prog.want : 0; $('#bar i').style.width = (100 * Math.min(1, p)).toFixed(1) + '%'; }
+const GZ = (n) => (meta && meta.files && meta.files[n]) || n + ((meta && meta.gzsuffix) || '');   // a host that serves no binary files gets them as base64 text (meta.files)
 let PIECES = {};   // big files travel as 3 MB pieces (the GitHub upload limit) and are joined here
 async function fetchBytes(url, approx) {
+  let out;
   if (PIECES[url]) {
     const parts = await Promise.all(Array.from({ length: PIECES[url] }, (_, i) => fetchRaw(url + '.' + i, approx / PIECES[url])));
-    const n = parts.reduce((a, p) => a + p.length, 0), out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
-    return url.endsWith('.gz') ? gunzip(out) : out;
-  }
-  const out = await fetchRaw(url, approx);
-  return url.endsWith('.gz') ? gunzip(out) : out;
+    const n = parts.reduce((a, p) => a + p.length, 0); out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+  } else out = await fetchRaw(url, approx);
+  if (url.endsWith('.b64.txt')) out = unb64(out);
+  return /\.gz(\.bin|\.b64\.txt)?$/.test(url) ? gunzip(out) : out;
 }
+function unb64(bytes) { const s = atob(new TextDecoder().decode(bytes).trim()), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
 async function gunzip(b) { return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }
 async function fetchRaw(url, approx) {
   prog.want += approx; bar();
@@ -72,7 +74,9 @@ const ENVU = {
   uDetail: { value: 0.55 },
   uSO: { value: 1.6 },
   uLmGain: { value: new THREE.Vector3(...(Q.has('lmgain') ? Q.get('lmgain').split(',').map(Number) : [0.685, 0.528, 0.403])) },
+  tLights: { value: null }, uNL: { value: 0 },   // the flat's lamps, for relief: see rtRelief
 };
+ENVU.uRBMin = { value: ENVU.uBoxMin.value }; ENVU.uRBMax = { value: ENVU.uBoxMax.value };   // the same room boxes, under names the relief code can use before the probes exist
 const VPARS = /* glsl */`
 attribute vec3 ob; attribute vec3 obn; attribute vec4 obq;
 varying vec3 vOb; varying vec3 vObN; varying vec4 vQ; varying vec3 vWPos;`;
@@ -130,7 +134,109 @@ vec3 rtRgb2Hsv( vec3 c ) {
 vec3 rtHsv2Rgb( vec3 c ) {
   vec3 p = abs( fract( c.xxx + vec3( 1.0, 2.0 / 3.0, 1.0 / 3.0 ) ) * 6.0 - 3.0 );
   return c.z * mix( vec3( 1.0 ), clamp( p - 1.0, 0.0, 1.0 ), c.y );
-}`;
+}
+float rtTH = 0.0; float rtTR = 0.5;
+// bump from a height that changes per pixel (Mikkelsen), with the pixel's true size, so relief is as deep near as far
+vec3 rtBumpN( vec3 pos, vec3 n, vec2 dH, float fd ) {
+  vec3 sx = dFdx( pos ), sy = dFdy( pos );
+  vec3 r1 = cross( sy, n ), r2 = cross( n, sx );
+  float det = dot( sx, r1 ) * fd;
+  vec3 g = sign( det ) * ( dH.x * r1 + dH.y * r2 );
+  return normalize( abs( det ) * n - g );
+}
+#ifdef TRAV
+uniform vec3 uTc0; uniform vec3 uTc1; uniform float uTRough;
+uvec3 rtPcg( uvec3 v ) {
+  v = v * 1664525u + 1013904223u;
+  v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+  v ^= v >> 16u;
+  v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+  return v;
+}
+vec3 rtGrad( vec3 c ) { return vec3( rtPcg( uvec3( ivec3( c ) + 65536 ) ) ) * ( 2.0 / 4294967295.0 ) - 1.0; }
+float rtNoise( vec3 p ) {   // gradient noise, about -1..1
+  vec3 i = floor( p ), f = p - i, u = f * f * f * ( f * ( f * 6.0 - 15.0 ) + 10.0 );
+  float a = dot( rtGrad( i ), f ), b = dot( rtGrad( i + vec3( 1, 0, 0 ) ), f - vec3( 1, 0, 0 ) );
+  float c = dot( rtGrad( i + vec3( 0, 1, 0 ) ), f - vec3( 0, 1, 0 ) ), d = dot( rtGrad( i + vec3( 1, 1, 0 ) ), f - vec3( 1, 1, 0 ) );
+  float e = dot( rtGrad( i + vec3( 0, 0, 1 ) ), f - vec3( 0, 0, 1 ) ), g = dot( rtGrad( i + vec3( 1, 0, 1 ) ), f - vec3( 1, 0, 1 ) );
+  float h = dot( rtGrad( i + vec3( 0, 1, 1 ) ), f - vec3( 0, 1, 1 ) ), k = dot( rtGrad( i + vec3( 1, 1, 1 ) ), f - vec3( 1, 1, 1 ) );
+  return mix( mix( mix( a, b, u.x ), mix( c, d, u.x ), u.y ), mix( mix( e, g, u.x ), mix( h, k, u.x ), u.y ), u.z ) * 1.4;
+}
+// fractal noise that leaves out octaves finer than a pixel: they would only shimmer (px: one pixel in p's units)
+float rtFbm( vec3 p, int oct, float px ) {
+  float s = 0.0, a = 0.5, n = 0.0;
+  for ( int i = 0; i < 8; i ++ ) {
+    if ( i >= oct ) break;
+    float fade = 1.0 - smoothstep( 0.25, 0.5, px );
+    if ( fade > 0.0 ) s += a * fade * rtNoise( p );
+    n += a; p *= 2.03; px *= 2.03; a *= 0.55;
+  }
+  return s / n;
+}
+// vein-cut travertine: level layers of cream to beige with soft-edged seams, finer stripes and fibres inside each layer, grain, and
+// open pores gathered in some layers. Drawn per pixel from the position, so it stays sharp up close; every detail fades out once it
+// is smaller than a pixel, so nothing shimmers from across the room.
+float rtFade( float px ) { return 1.0 - smoothstep( 0.25, 0.5, px ); }
+vec3 rtTrav( vec3 nW ) {
+  vec3 p = vec3( vWPos.x, - vWPos.z, vWPos.y );                     // flat-local metres, height last
+  float fp = max( length( dFdx( vWPos ) ), length( dFdy( vWPos ) ) ) + 1e-5;
+  if ( abs( nW.y ) > 0.7 ) p = vec3( p.y, p.z, p.x );               // floors and counters: the layers run along the room
+  float w = rtFbm( p * vec3( 0.3, 0.3, 0.8 ), 3, fp * 0.8 );
+  float zz = p.z + 0.05 * w;
+  float t = 0.5 + 0.5 * rtFbm( vec3( p.x * 0.12, p.y * 0.12, zz * 7.0 ), 5, fp * 7.0 );
+  float tN = t * 6.0, fr = fract( tN ), e = 0.07 + fwidth( tN ) * 0.5;
+  float t2 = ( floor( tN ) + smoothstep( 0.5 - e, 0.5 + e, fr ) ) / 6.0;
+  vec3 col = mix( uTc0, uTc1, clamp( ( t2 - 0.15 ) / 0.7, 0.0, 1.0 ) );
+  float gy = smoothstep( 0.55, 0.75, 0.5 + 0.5 * rtNoise( vec3( p.x * 0.2, p.y * 0.2, zz * 4.9 + 5.0 ) ) );
+  col = col * ( 1.0 - 0.12 * gy ) + 0.12 * gy * vec3( 0.78, 0.75, 0.70 );
+  float f1 = rtFade( fp * 45.0 ), f2 = rtFade( fp * 120.0 ), f3 = rtFade( fp * 220.0 );
+  float b2 = f1 > 0.0 ? rtNoise( vec3( p.x, p.y, zz * 45.0 ) ) * f1 : 0.0;
+  float fib = f2 > 0.0 ? rtNoise( vec3( p.x * 4.0, p.y * 4.0, zz * 120.0 ) ) * f2 : 0.0;
+  float gr = f3 > 0.0 ? rtNoise( p * vec3( 70.0, 70.0, 220.0 ) ) * f3 : 0.0;
+  float mot = rtNoise( p * vec3( 2.5, 2.5, 4.0 ) + 1.7 );                   // soft clouding inside a layer
+  col *= ( 1.0 + 0.04 * b2 ) * ( 1.0 + 0.025 * fib ) * ( 1.0 + 0.035 * gr ) * ( 1.0 + 0.07 * mot );
+  float seam = ( 1.0 - smoothstep( 0.0, 2.0 * e, abs( fr - 0.5 ) ) ) * min( 1.0, 0.14 / ( 2.0 * e ) );
+  float pfade = 1.0 - smoothstep( 0.006, 0.016, fp ), pore = 0.0;
+  if ( pfade > 0.0 ) {
+    float dens = smoothstep( 0.0, 0.6, rtNoise( vec3( p.x * 0.3, p.y * 0.3, zz * 9.0 + 2.0 ) ) );
+    float pn = rtNoise( vec3( p.x * 14.0, p.y * 14.0, zz * 55.0 ) + 7.3 ) + 0.35 * rtNoise( vec3( p.x * 38.0, p.y * 38.0, zz * 150.0 ) - 3.1 );
+    float th = - 0.80 + 0.15 * dens;
+    pore = ( 1.0 - smoothstep( th - 0.05, th + 0.05, pn ) ) * pfade;
+  }
+  col *= mix( 1.0, 0.985, 1.0 - pfade );                              // pores too small to see still darken the stone a little
+  col *= 1.0 - pore * ( 1.0 - 0.68 * vec3( 1.0, 0.95, 0.88 ) );
+  rtTH = - pore - 0.3 * seam + 0.06 * fib + 0.05 * b2;
+  rtTR = clamp( uTRough + 0.25 * pore, 0.08, 1.0 );
+  return col;
+}
+#endif
+#ifdef RT_RELIEF
+// Relief that answers the room's real lamps. The light maps hold each surface's light for a flat surface; here the share that comes
+// straight from nearby lamps is re-aimed through the detailed normal, so plaster, stone and fabric show their texture the way the
+// lamps rake across it. A soft light from above stands for the rest of the room, so relief never vanishes where no lamp reaches.
+uniform highp sampler2D tLights; uniform int uNL; uniform vec3 uRBMin[ 3 ]; uniform vec3 uRBMax[ 3 ]; uniform float uRel;
+float rtRelief( vec3 nD, vec3 nG ) {
+  if ( dot( nD, nG ) > 0.99999 ) return 1.0;
+  int room = 3;
+  for ( int i = 0; i < 3; i ++ ) if ( all( greaterThan( vWPos, uRBMin[ i ] - 0.05 ) ) && all( lessThan( vWPos, uRBMax[ i ] + 0.05 ) ) ) { room = i; break; }
+  float a = 0.0, b = 0.0;
+  for ( int i = 0; i < 64; i ++ ) {
+    if ( i >= uNL ) break;
+    vec4 P = texelFetch( tLights, ivec2( i, 0 ), 0 );
+    if ( int( P.w + 0.5 ) != room ) continue;
+    vec3 L = P.xyz - vWPos; float d2 = dot( L, L );
+    if ( d2 > 25.0 ) continue;
+    vec4 D = texelFetch( tLights, ivec2( i, 1 ), 0 ), W = texelFetch( tLights, ivec2( i, 2 ), 0 );
+    L *= inversesqrt( max( d2, 1e-6 ) );
+    float s = D.w < - 1.5 ? 1.0 : smoothstep( D.w, W.y, dot( - L, D.xyz ) );
+    float ng = dot( nG, L );
+    float w = W.x * s / max( d2, 0.05 ) * smoothstep( 0.0, 0.12, ng );
+    a += w * max( dot( nD, L ), 0.0 ); b += w * max( ng, 0.0 );
+  }
+  a += 5.0 * ( 0.5 + 0.5 * nD.y ); b += 5.0 * ( 0.5 + 0.5 * nG.y );
+  return clamp( a / b, 0.3, 2.6 );
+}
+#endif`;
 const MAPF = /* glsl */`
 #ifdef DBG_LM
   diffuseColor.rgb = vec3( 1.0 );
@@ -143,12 +249,18 @@ const MAPF = /* glsl */`
     diffuseColor.rgb *= c;
   }
 #endif
+#ifdef TRAV
+  diffuseColor.rgb *= rtTrav( inverseTransformDirection( normalize( vNormal ), viewMatrix ) );
+#endif
 #ifdef DBG_LM
   diffuseColor.rgb = vec3( 1.0 );
 #endif`;
 const RGHF = /* glsl */`
 #ifdef BOX_RMAP
   roughnessFactor = clamp( rtBoxTex( tRgh ).r * uRMA.x + uRMA.y, 0.04, 1.0 );
+#endif
+#ifdef TRAV
+  roughnessFactor = rtTR;
 #endif`;
 const NRMF = /* glsl */`
 #ifdef BOX_NMAP
@@ -156,6 +268,9 @@ const NRMF = /* glsl */`
     vec3 d = rtQrot( vQ, rtThree( rtNormalDelta() ) );
     normal = normalize( normal + ( viewMatrix * vec4( d, 0.0 ) ).xyz );
   }
+#endif
+#ifdef TRAV
+  normal = rtBumpN( - vViewPosition, normal, vec2( dFdx( rtTH ), dFdy( rtTH ) ) * 0.0012, faceDirection );
 #endif
   {   // no glitter: where the normal changes faster than a pixel can show, the surface reads as rougher (specular anti-aliasing)
     vec3 rtFw = fwidth( normal );
@@ -170,8 +285,12 @@ float rtSO = 1.0;
     #ifdef DBG_ALB
       lightMapIrradiance = vec3( PI );
     #endif
-    vec3 rtUp = normalize( viewMatrix[ 1 ].xyz );
-    float rtD = max( 1.0 + uDetail * ( dot( normal, rtUp ) - dot( geometryNormal, rtUp ) ), 0.0 );
+    #ifdef RT_RELIEF
+      float rtD = mix( 1.0, rtRelief( inverseTransformDirection( normal, viewMatrix ), inverseTransformDirection( nonPerturbedNormal, viewMatrix ) ), uRel );
+    #else
+      vec3 rtUp = normalize( viewMatrix[ 1 ].xyz );
+      float rtD = max( 1.0 + uDetail * ( dot( normal, rtUp ) - dot( nonPerturbedNormal, rtUp ) ), 0.0 );   // (geometryNormal is the bent normal in three r172)
+    #endif
     irradiance += lightMapIrradiance * rtD;
     rtSO = metalnessFactor > 0.5 ? 1.0 : clamp( dot( lightMapIrradiance, vec3( 0.2126, 0.7152, 0.0722 ) ) * uSO, 0.12, 1.0 );
   #elif defined( USE_ENVMAP ) && defined( STANDARD ) && defined( ENVMAP_TYPE_CUBE_UV )
@@ -272,6 +391,145 @@ function glassMaterial(f0, tint) {
   });
 }
 
+// ---------- stone drawn per pixel: the two travertines (the Blender colours, ramp ends; roughness)
+const TRAVS = { trav: [[0.66, 0.60, 0.50], [0.93, 0.89, 0.81], 0.42], travw: [[0.62, 0.55, 0.45], [0.90, 0.85, 0.76], 0.5] };
+const NSTR = { linenw: 0.35 };   // the towels: the linen bumps are made for a sofa, too coarse for a folded towel
+// how far each material's texture answers the lamps (1 = fully): soft cloth less than plaster or stone, or it reads as rock
+const RELIEF = { wall_p: 0.75, linen: 0.3, linenw: 0.1, boucle: 0.45, rug_d: 0.5, taupe: 0.45, rust: 0.45, olivef: 0.45, oak: 0.6, oakd: 0.6, ceil_t: 0.6, deck: 0.7, floor: 0.7, floor_d: 0.7, trav: 0.85, travw: 0.85 };
+
+// ---------- the pool and the bathroom mirror see the real flat: it is drawn again from the eye mirrored in them
+const TIMEU = { value: 3.7 };
+function waterMaterial() {
+  const m = new THREE.ShaderMaterial({
+    uniforms: { tRefl: { value: null }, uTM: { value: new THREE.Matrix4() }, uTime: TIMEU, uPool: { value: new THREE.Vector4(0.6, 13.4, -12.45, -10.4) }, uFloor: { value: -1.25 },
+      uLamp: { value: [2.0, 4.5, 7.0, 9.5, 12.0].map((x) => W3(x, 10.6, -0.6)) } },
+    vertexShader: /* glsl */`varying vec3 vW; void main() { vec4 w = modelMatrix * vec4( position, 1.0 ); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: /* glsl */`uniform sampler2D tRefl; uniform mat4 uTM; uniform float uTime; uniform vec4 uPool; uniform float uFloor; uniform vec3 uLamp[ 5 ];
+      varying vec3 vW;
+      // one small wind wave: its slope; dropped once it is finer than the pixels can show, so the far water never glitters
+      vec2 rtWave( vec2 x, vec2 dir, float lambda, float steep, float px, float seed ) {
+        float fade = 1.0 - smoothstep( 0.2, 0.45, px / lambda );
+        if ( fade <= 0.0 ) return vec2( 0.0 );
+        float k = 6.2831853 / lambda, w = sqrt( 9.81 * k + 7.4e-5 * k * k * k );
+        return dir * ( steep * fade * cos( k * dot( dir, x ) - w * uTime * 0.6 + seed ) );
+      }
+      void main() {
+        vec3 V = normalize( vW - cameraPosition );
+        float px = length( fwidth( vW.xz ) ) + 1e-5;
+        vec2 x = vW.xz, g = vec2( 0.0 );
+        g += rtWave( x, vec2( 0.960, 0.280 ), 1.90, 0.010, px, 0.0 );
+        g += rtWave( x, vec2( 0.853, -0.522 ), 0.93, 0.009, px, 1.7 );
+        g += rtWave( x, vec2( 0.361, 0.933 ), 0.57, 0.009, px, 4.1 );
+        g += rtWave( x, vec2( -0.588, 0.809 ), 0.34, 0.008, px, 2.3 );
+        g += rtWave( x, vec2( 0.171, -0.985 ), 0.21, 0.007, px, 5.9 );
+        g += rtWave( x, vec2( 0.701, 0.713 ), 0.13, 0.006, px, 3.3 );
+        g += rtWave( x, vec2( -0.970, -0.243 ), 0.083, 0.005, px, 0.9 );
+        vec3 N = normalize( vec3( - g.x, 1.0, - g.y ) );
+        float F = 0.02 + 0.98 * pow( 1.0 - clamp( dot( - V, N ), 0.0, 1.0 ), 5.0 );
+        vec4 tc = uTM * vec4( vW, 1.0 );
+        vec3 refl = texture2D( tRefl, tc.xy / tc.w + g * 0.35 ).rgb;
+        // under the surface: follow the bent ray to the pool's floor or wall
+        vec3 T = refract( V, N, 0.75 );
+        float t = ( uFloor - vW.y ) / min( T.y, - 1e-3 );
+        t = min( t, T.x > 0.0 ? ( uPool.y - vW.x ) / T.x : ( uPool.x - vW.x ) / min( T.x, - 1e-5 ) );
+        t = min( t, T.z > 0.0 ? ( uPool.w - vW.z ) / T.z : ( uPool.z - vW.z ) / min( T.z, - 1e-5 ) );
+        vec3 H = vW + T * t;
+        vec2 tuv = abs( H.y - uFloor ) < 0.004 ? H.xz : ( min( abs( H.x - uPool.x ), abs( H.x - uPool.y ) ) < 0.004 ? H.zy : H.xy );
+        vec2 f = abs( fract( tuv / 0.25 + 0.5 ) - 0.5 ) * 0.25;   // metres to the nearest tile joint
+        vec2 aa = fwidth( tuv ) * 0.75 + 1e-5;
+        vec2 jj = 1.0 - smoothstep( 0.0018 - aa, 0.0018 + aa, f );
+        float joint = max( jj.x, jj.y ) * clamp( 0.004 / max( aa.x, aa.y ), 0.0, 1.0 );
+        float lit = 0.0;
+        for ( int i = 0; i < 5; i ++ ) { vec3 L = uLamp[ i ] - H; lit += 1.0 / ( dot( L, L ) + 0.3 ); }
+        vec3 alb = mix( vec3( 0.10, 0.55, 0.58 ), vec3( 0.05, 0.30, 0.33 ), joint * 0.8 );
+        float edge = min( min( abs( H.x - uPool.x ), abs( H.x - uPool.y ) ), min( abs( H.z - uPool.z ), abs( H.z - uPool.w ) ) );
+        float corner = ( abs( H.y - uFloor ) < 0.004 ? smoothstep( 0.0, 0.35, edge ) : smoothstep( 0.0, 0.35, H.y - uFloor ) ) * 0.35 + 0.65;
+        vec3 under = alb * vec3( 0.5, 1.0, 0.95 ) * ( 0.4 + 0.25 * lit ) * 0.9 * corner;
+        under *= exp( - vec3( 0.45, 0.06, 0.05 ) * t );                 // water takes the red out first
+        under += vec3( 0.004, 0.05, 0.05 ) * ( 1.0 - exp( - 0.8 * t ) ); // lamp light scattered in the water itself
+        gl_FragColor = vec4( mix( under, refl, F ), 1.0 );
+      }`,
+  });
+  m.userData.planar = { scale: 0.6, samples: 2 }; m.userData.noProbe = true; return m;
+}
+function mirrorMaterial() {
+  const m = new THREE.ShaderMaterial({
+    uniforms: { tRefl: { value: null }, uTM: { value: new THREE.Matrix4() }, uN: { value: new THREE.Vector3(0, 0, 1) } },
+    vertexShader: /* glsl */`varying vec3 vW; varying vec3 vNw; void main() { vec4 w = modelMatrix * vec4( position, 1.0 ); vW = w.xyz; vNw = normalize( mat3( modelMatrix ) * normal ); gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: /* glsl */`uniform sampler2D tRefl; uniform mat4 uTM; uniform vec3 uN; varying vec3 vW; varying vec3 vNw;
+      void main() {
+        vec4 tc = uTM * vec4( vW, 1.0 );
+        vec3 c = texture2D( tRefl, tc.xy / tc.w ).rgb * vec3( 0.84, 0.85, 0.84 );   // silvered glass keeps about 85%
+        gl_FragColor = vec4( abs( dot( normalize( vNw ), uN ) ) > 0.9 ? c : vec3( 0.03 ), 1.0 );   // the thin edges: dark
+      }`,
+    side: THREE.DoubleSide,
+  });
+  m.userData.planar = { scale: 0.75, samples: 4 }; m.userData.noProbe = true; return m;
+}
+const planars = [];
+function addPlanar(mesh, k) {
+  const mat = mesh.material[k], g = mesh.geometry, pos = g.attributes.position, idx = g.index.array, gr = g.groups.find((x) => x.materialIndex === k);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), cr = new THREE.Vector3(), n = new THREE.Vector3(), p = new THREE.Vector3(), box = new THREE.Box3();
+  let best = 0;
+  for (let i = gr.start; i < gr.start + gr.count; i += 3) {   // the plane of the biggest triangle; the box of them all
+    a.fromBufferAttribute(pos, idx[i]); b.fromBufferAttribute(pos, idx[i + 1]); c.fromBufferAttribute(pos, idx[i + 2]);
+    box.expandByPoint(a); box.expandByPoint(b); box.expandByPoint(c);
+    cr.crossVectors(b.clone().sub(a), c.clone().sub(a)); const ar = cr.length();
+    if (ar > best) { best = ar; n.copy(cr).normalize(); p.copy(a); }
+  }
+  const o = mat.userData.planar;
+  const rt = new THREE.WebGLRenderTarget(16, 16, { type: THREE.HalfFloatType, samples: o.samples });
+  const P = { mat, n, p, box, rt, scale: o.scale, cam: new THREE.PerspectiveCamera(), tm: mat.uniforms.uTM.value };
+  mat.uniforms.tRefl.value = rt.texture;
+  if (mat.uniforms.uN) mat.uniforms.uN.value.copy(n);
+  if (mat.uniforms.uPool) { mat.uniforms.uPool.value.set(box.min.x, box.max.x, box.min.z, box.max.z); mat.uniforms.uFloor.value = box.max.y - 1.2; }
+  planars.push(P);
+}
+const PL = { fr: new THREE.Frustum(), pv: new THREE.Matrix4(), n: new THREE.Vector3(), v: new THREE.Vector3(), t: new THREE.Vector3(), la: new THREE.Vector3(), rot: new THREE.Matrix4(), plane: new THREE.Plane(), cp: new THREE.Vector4(), q: new THREE.Vector4() };
+function updatePlanars() {
+  if (!planars.length) return;
+  camera.updateMatrixWorld(); PL.pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); PL.fr.setFromProjectionMatrix(PL.pv);
+  const cpos = camera.position;
+  for (const P of planars) {
+    if (!PL.fr.intersectsBox(P.box)) continue;
+    const n = PL.n.copy(P.n); if (n.dot(PL.v.subVectors(cpos, P.p)) < 0) n.negate();
+    // the eye mirrored in the plane (as three.js's Reflector does)
+    PL.v.subVectors(P.p, cpos).reflect(n).negate().add(P.p);
+    PL.rot.extractRotation(camera.matrixWorld);
+    PL.la.set(0, 0, -1).applyMatrix4(PL.rot).add(cpos);
+    PL.t.subVectors(P.p, PL.la).reflect(n).negate().add(P.p);
+    const vc = P.cam; vc.position.copy(PL.v); vc.up.set(0, 1, 0).applyMatrix4(PL.rot).reflect(n); vc.lookAt(PL.t);
+    vc.far = camera.far; vc.updateMatrixWorld(); vc.projectionMatrix.copy(camera.projectionMatrix);
+    P.tm.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1); P.tm.multiply(vc.projectionMatrix); P.tm.multiply(vc.matrixWorldInverse);
+    // only what lies in front of the mirror: the near plane is tilted onto it (Lengyel's oblique projection)
+    PL.plane.setFromNormalAndCoplanarPoint(n, P.p).applyMatrix4(vc.matrixWorldInverse);
+    PL.cp.set(PL.plane.normal.x, PL.plane.normal.y, PL.plane.normal.z, PL.plane.constant);
+    const e = vc.projectionMatrix.elements;
+    PL.q.set((Math.sign(PL.cp.x) + e[8]) / e[0], (Math.sign(PL.cp.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]);
+    PL.cp.multiplyScalar(2 / PL.cp.dot(PL.q));
+    e[2] = PL.cp.x; e[6] = PL.cp.y; e[10] = PL.cp.z + 1; e[14] = PL.cp.w;
+    const w = Math.max(16, Math.round(canvas.width * P.scale)), h = Math.max(16, Math.round(canvas.height * P.scale));
+    if (P.rt.width !== w || P.rt.height !== h) P.rt.setSize(w, h);
+    P.mat.visible = false; ring.visible = false;
+    const prev = renderer.getRenderTarget();
+    renderer.setRenderTarget(P.rt); renderer.clear(); renderer.render(scene, vc); renderer.setRenderTarget(prev);
+    P.mat.visible = true; ring.visible = true;
+  }
+}
+
+// the lamps for relief (rtRelief): row 0 place and room, row 1 aim and outer cone (-2 = all round), row 2 strength and inner cone
+function lightTable(L) {
+  if (!L || !L.length) return;
+  const N = Math.min(64, L.length), d = new Float32Array(64 * 3 * 4);
+  L.slice(0, N).forEach((l, i) => {
+    const p = W3(l.p[0], l.p[1], l.p[2]); d.set([p.x, p.y, p.z, l.room], i * 4);
+    if (l.dir) { const v = W3(l.dir[0], l.dir[1], l.dir[2]); d.set([v.x, v.y, v.z, l.cout], (64 + i) * 4); } else d.set([0, -1, 0, -2], (64 + i) * 4);
+    d.set([l.w, l.cin ?? 1, 0, 0], (128 + i) * 4);
+  });
+  const t = new THREE.DataTexture(d, 64, 3, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true;
+  ENVU.tLights.value = t; ENVU.uNL.value = N;
+}
+
 // ---------- light maps: RGBM (sqrt), range 64, rows bottom first; decoded in the shader, so they stay 4 bytes a texel on the card
 async function lightMap(url, size, approx) {
   const b = await fetchBytes(url, approx);
@@ -293,8 +551,8 @@ function tiling(name, srgb) {
 }
 async function build() {
   $('#status').textContent = 'Loading the rooms…';
-  const geoP = fetchBytes('geo.bin.gz', 2.2e6);
-  const lmA = lightMap('lm_A.rgbm.gz', meta.lm.A, 6e6), lmB = lightMap('lm_B.rgbm.gz', meta.lm.B, 2e6);
+  const geoP = fetchBytes(GZ('geo.bin.gz'), 2.2e6);
+  const lmA = lightMap(GZ('lm_A.rgbm.gz'), meta.lm.A, 6e6), lmB = lightMap(GZ('lm_B.rgbm.gz'), meta.lm.B, 2e6);
   const albA = loadTex('alb_A.jpg', true, 1.5e6), albB = loadTex('alb_B.jpg', true, 0.6e6);
   const navP = loadNav();
   const buf = (await geoP).buffer;
@@ -320,6 +578,7 @@ async function build() {
   }
   await Promise.all(matJobs);
   for (const x of [...meshes, ...glassMeshes]) scene.add(x);
+  for (const mesh of [...meshes, ...glassMeshes]) mesh.material.forEach((mt, k) => { if (mt.userData.planar) addPlanar(mesh, k); });
   // water and glass that sit in the big meshes become separate draws with the glass shader
   for (const mesh of meshes) mesh.material.forEach((mt, k) => { if (mt.userData.glass) { mesh.material[k] = mt; } });
   navGrid = await navP;
@@ -332,17 +591,19 @@ async function build() {
 }
 async function material(d, meshName, lm, alb) {
   if (d.kind === 'glass') { const m = glassMaterial(Q.has('f0') ? +Q.get('f0') : 0.015, [1, 1, 1]); m.userData.glass = true; return m; }   // panes are boxes (two faces each); the photos show a faint reflection
+  if (d.transmission && !Q.has('oldpool')) { const m = waterMaterial(); m.name = d.name; return m; }
   if (d.transmission) {
     const m = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(0.01, 0.03, 0.03, THREE.LinearSRGBColorSpace), roughness: 0.04, metalness: 0, emissive: new THREE.Color().setRGB(...(Q.has('pool') ? Q.get('pool').split(',').map(Number) : [0.03, 0.42, 0.42]), THREE.LinearSRGBColorSpace), side: THREE.DoubleSide });
     m.name = d.name; m.userData.water = true; patch(m, {}, {}, 'water'); return m;
   }
+  if (d.name === 'mirror' && !Q.has('oldmirror')) { const m = mirrorMaterial(); m.name = d.name; return m; }
   const p = { color: new THREE.Color().setRGB(...(d.color || [0.8, 0.8, 0.8]), THREE.LinearSRGBColorSpace), roughness: d.rough ?? 0.5, metalness: d.metal ?? 0, side: THREE.DoubleSide };
   if (lm) { p.lightMap = lm; p.lightMapIntensity = Math.PI; }
   if (d.emit) p.emissive = new THREE.Color().setRGB(...d.emit, THREE.LinearSRGBColorSpace);
   const defines = {}, uniforms = {}; let key = d.kind;
   if (d.kind === 'tex' && d.proj === 'box') {
     uniforms.uScale = { value: d.scale || 1 }; uniforms.uHSV = { value: new THREE.Vector3(...(d.hsv || [0.5, 1, 1])) };
-    uniforms.uRMA = { value: new THREE.Vector2(d.rmul ?? 1, d.radd ?? 0) }; uniforms.uNStr = { value: d.nstr ?? 1 };
+    uniforms.uRMA = { value: new THREE.Vector2(d.rmul ?? 1, d.radd ?? 0) }; uniforms.uNStr = { value: (d.nstr ?? 1) * (NSTR[d.name] ?? 1) };
     uniforms.uDetail = { value: 0.45 * Math.min(d.nstr ?? 1, 3) };
     const [a, r, n] = await Promise.all([tiling(d.map_web, true), tiling(d.rmap_web, false), tiling(d.nmap_web, false)]);
     if (a) { defines.BOX_MAP = 1; uniforms.tAlb = { value: a }; p.color.setRGB(1, 1, 1); key += 'M'; }
@@ -355,7 +616,12 @@ async function material(d, meshName, lm, alb) {
     if (r) { p.roughnessMap = r; p.roughness = 1; if (d.metal_map) { p.metalnessMap = r; p.metalness = 1; } }
     if (n) { p.normalMap = n; p.normalScale = new THREE.Vector2(d.nstr ?? 1, d.nstr ?? 1); }
     key += 'uv';
+  } else if (TRAVS[d.name] && !Q.has('oldtrav')) {
+    const [c0, c1, r] = TRAVS[d.name];
+    defines.TRAV = 1; uniforms.uTc0 = { value: new THREE.Vector3(...c0) }; uniforms.uTc1 = { value: new THREE.Vector3(...c1) }; uniforms.uTRough = { value: r };
+    p.color.setRGB(1, 1, 1); key += 'T';
   } else if (d.kind === 'atlas' && alb) { p.map = alb; p.color.setRGB(1, 1, 1); key += 'A'; }
+  if ((defines.BOX_NMAP || defines.TRAV || p.normalMap) && !Q.has('norelief')) { defines.RT_RELIEF = 1; uniforms.uRel = { value: RELIEF[d.name] ?? 1.0 }; key += 'X'; }
   const m = new THREE.MeshStandardMaterial(p);
   m.name = d.name || ''; patch(m, uniforms, defines, key + (lm ? 'L' : ''));
   if (/^(fire|fire2|flamelet)$/.test(m.name)) FLAMES.push(m);
@@ -379,7 +645,7 @@ let plantRoot = null;
 async function plants() {
   try {
     const gl = new GLTFLoader();
-    const bytes = await fetchBytes('plants.glb.gz', 5e6);
+    const bytes = await fetchBytes(GZ('plants.glb.gz'), 5e6);
     const g = await gl.parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length), '');
     const root = g.scene; root.position.set(-0.35, -31.8, -3.4); root.updateMatrixWorld(true);
     const box = new THREE.Box3();
@@ -408,7 +674,7 @@ function captureProbe() {
   for (const g of glassMeshes) g.visible = false;
   if (plantRoot) plantRoot.visible = false;
   const hidden = [];
-  for (const mesh of meshes) mesh.material.forEach((m) => { if (m.userData.glass) { hidden.push([m, m.visible]); m.visible = false; } });
+  for (const mesh of meshes) mesh.material.forEach((m) => { if (m.userData.glass || m.userData.noProbe) { hidden.push([m, m.visible]); m.visible = false; } });
   const pm = new THREE.PMREMGenerator(renderer);
   PROBES.forEach((pr, i) => {
     const cam = new THREE.CubeCamera(0.05, 300, cubeRTs[i]); cam.position.copy(ENVU.uProbe.value[i]);
@@ -433,7 +699,7 @@ function captureProbe() {
 // ---------- post: MSAA HDR target, bloom on lamps and flames, filmic tone, the photos' grade
 let composer, bloom, grade, lut3d = null;
 async function loadLut() {
-  let b; try { b = await fetchBytes('agx.bin', 700e3); } catch (e) { console.warn('no colour table, plain curve', e); grade.uniforms.uN.value = 0; return; }
+  let b; try { b = await fetchBytes(GZ('agx.bin'), 700e3); } catch (e) { console.warn('no colour table, plain curve', e); grade.uniforms.uN.value = 0; return; }
   const N = 49, u = new Uint16Array(b.buffer, b.byteOffset, N * N * N * 3), f = new Float32Array(N * N * N * 4);
   for (let i = 0; i < N * N * N; i++) { f[i * 4] = u[i * 3] / 65535; f[i * 4 + 1] = u[i * 3 + 1] / 65535; f[i * 4 + 2] = u[i * 3 + 2] / 65535; f[i * 4 + 3] = 1; }
   const t = new THREE.Data3DTexture(f, N, N, N); t.format = THREE.RGBAFormat; t.type = THREE.FloatType; t.internalFormat = 'RGBA16F';
@@ -677,7 +943,7 @@ function frame(now) {
   if (raw < 0.5) adapt(raw);
   const moving = step(dt);
   if (FLAMES.length && !Q.has('still')) { flicker(now / 1000); dirty = Math.max(dirty, 1); }
-  if (moving || dirty > 0 || Q.has('always')) { composer.render(dt); RT.frames++; dirty = Math.max(0, dirty - 1); }
+  if (moving || dirty > 0 || Q.has('always')) { TIMEU.value = Q.has('still') ? 3.7 : now / 1000; updatePlanars(); composer.render(dt); RT.frames++; dirty = Math.max(0, dirty - 1); }
   if (Q.has('fps')) { fpsN++; fpsT += dt; if (fpsT > 0.5) { $('#fps').textContent = (fpsN / fpsT).toFixed(0) + ' fps'; fpsN = 0; fpsT = 0; } }
 }
 async function main() {
@@ -688,16 +954,17 @@ async function main() {
   scene.add(ring);
   $('#status').textContent = 'Lighting the rooms…';
   setProbes(meta.probes || PROBES);
+  lightTable(meta.lights);
   const st = Q.get('at'); const s = st ? st.split(',').map(Number) : (meta.start || [4.4, 7.05, 0, -0.06]);
   place(s[0], s[1], s[2] || 0, s[3] ?? -0.06);
   captureProbe();
   renderer.compile(scene, camera);
   buttons();
-  step(0); composer.render(0);
+  step(0); updatePlanars(); composer.render(0);
   RT.ready = true; RT.place = place; RT.walkTo = (x, y, yaw) => { const p = W3(x, y); return walkTo(p.x, p.z, yaw); };
-  RT.render = () => { step(0); composer.render(0); return true; };
+  RT.render = () => { step(0); updatePlanars(); composer.render(0); return true; };
   RT.hide = (names) => { for (const mesh of meshes) mesh.material.forEach((m) => { if (names.includes(m.name)) m.visible = false; }); return true; };
-  RT.renderAt = (x, y, h, yaw, pitch, fov) => { const p = W3(x, y, h); camera.position.copy(p); camera.rotation.set(pitch, yaw, 0); camera.fov = fov; camera.updateProjectionMatrix(); composer.render(0); return true; };
+  RT.renderAt = (x, y, h, yaw, pitch, fov) => { const p = W3(x, y, h); camera.position.copy(p); camera.rotation.set(pitch, yaw, 0); camera.fov = fov; camera.updateProjectionMatrix(); updatePlanars(); composer.render(0); return true; };
   RT.cam = cam; RT.camera = camera; RT.renderer = renderer; RT.scene = scene; RT.ENVU = ENVU; RT.setProbes = setProbes; RT.captureProbe = captureProbe; RT.grade = grade; RT.bloom = bloom;
   $('#load').classList.add('done');
   requestAnimationFrame(frame);
