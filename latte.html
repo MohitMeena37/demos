@@ -68,6 +68,50 @@ nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:
   </div>
 </section>
 
+
+<section id="tool" style="position:relative;z-index:2;background:#1a1410;padding:clamp(70px,9vw,120px) max(4vw,18px)">
+<style>
+#tool .w{max-width:1180px;margin:auto}
+#tool .k{font-size:14px;font-weight:500;color:var(--red);margin-bottom:10px}
+#tool h2{font-size:clamp(34px,4.6vw,62px)}
+#tool .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;margin-top:26px}
+@media(max-width:900px){#tool .grid{grid-template-columns:minmax(0,1fr)}}
+#tool .p{background:#241c16;border:1px solid #3a2c22;border-radius:18px;padding:20px}
+#tool input,#tool select{width:100%;min-height:48px;border-radius:12px;border:1px solid #4a3a2e;background:#120d0a;color:var(--milk);padding:0 14px;font:500 16px "Space Grotesk"}
+#tool label{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+#tool .b{min-height:50px;padding:0 20px;border-radius:12px;font:700 16px "Space Grotesk";border:0;background:var(--red);color:#fff;cursor:pointer;margin-top:14px}
+#tool .b.g{background:var(--grn);color:#062814}#tool .b.o{background:transparent;border:1.5px solid #4a3a2e;color:var(--milk)}
+#tool .dial{display:flex;align-items:center;gap:18px}
+#tool .dial b{font-size:72px;line-height:1;letter-spacing:-3px}
+#tool .f{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid #3a2c22;font-size:14px;animation:fi .35s both}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+#tool .n{width:26px;height:26px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:12px;font-weight:700}
+#tool .imp{font-size:12px;font-weight:700;color:#ffb3aa}
+#tool .tiers{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#tool .tier{border:1.5px solid #4a3a2e;border-radius:12px;padding:10px 14px;cursor:pointer;background:transparent;color:var(--milk);font:600 14px "Space Grotesk"}
+#tool .tier.on{border-color:var(--red);background:rgba(255,68,51,.12)}
+</style>
+<div class="w">
+  <div class="k">The real tool, not a picture of it</div>
+  <h2>Run a teardown on any local business site.</h2>
+  <p style="color:#d9cfc4;max-width:60ch;font-size:18px">Type a site, pick the trade, and the engine drafts the findings a reviewer would sharpen. The report ends with the rebuild offer. Findings here are generated from sample rules, not a live crawl.</p>
+  <div class="grid">
+    <div class="p">
+      <label for="turl">Website</label><input id="turl" value="summitpools.example">
+      <label for="trade">Trade</label><select id="trade"><option>Pool builder</option><option>Landscaper</option><option>Kitchen and bath remodeler</option><option>Custom home builder</option><option>Foundation repair</option></select>
+      <div class="tiers"><button class="tier" data-t="Core $49">Core $49</button><button class="tier on" data-t="Pro $149">Pro $149</button><button class="tier" data-t="Plus $249">Plus $249</button></div>
+      <button class="b" id="trun">Run teardown</button>
+      <p style="font-size:13px;color:var(--mute);margin-top:14px" id="tstat">Under 12 hours, at least 5 findings, or a full refund.</p>
+    </div>
+    <div class="p">
+      <div class="dial"><b id="tsc" style="color:var(--red)">–</b><div><div style="font-size:13px;color:var(--mute)">Conversion score</div><div id="tsite" style="font-weight:700"></div></div></div>
+      <div id="tf" style="margin-top:12px"></div>
+      <div id="toffer" style="display:none;margin-top:16px;background:#120d0a;border:1px solid #2c5a3d;border-radius:14px;padding:14px"><b style="color:var(--grn)">Fix all of it with latte.</b><div style="font-size:14px;color:#d9cfc4;margin-top:4px">A rebuild built for trust, more calls and more booked work. Monthly results page included.</div><button class="b g" id="tbook" style="margin-top:10px">Book a latte. call</button><div id="tbk" style="font-size:13px;color:var(--grn);margin-top:8px"></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
 <section id="close">
   <div class="letter">
     <h2>We would like to be the engineering team behind latte. and TeardownHQ.</h2>
@@ -200,6 +244,19 @@ function frame(now){
  R.render(S,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 window.__ready=true;
+}
+</script>
+
+<script>
+{
+const $=q=>document.querySelector(q);const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tier='Pro $149';document.querySelectorAll('#tool .tier').forEach(b=>b.onclick=()=>{tier=b.dataset.t;document.querySelectorAll('#tool .tier').forEach(x=>x.classList.toggle('on',x===b))});
+const BANK={'Pool builder':['No photos of finished pools above the fold','Financing is not mentioned anywhere','Quote form asks 11 questions before a price range','No reviews or years in business near the call button'],'Landscaper':['Headline names no area or service','Gallery has no before and after','Phone number only in the footer','No seasonal offer for spring booking'],'Kitchen and bath remodeler':['No price ranges, every visitor must call','Project photos load slowly on a phone','No showroom or visit booking','License and insurance not shown'],'Custom home builder':['Plans and lots are buried in a PDF','No timeline from contract to keys','Contact form goes to a generic inbox','No testimonials from recent builds'],'Foundation repair':['No free inspection offer above the fold','Warranty terms are hard to find','Emergency line is not clickable on mobile','No photos of real repairs']};
+const COMMON=['Page takes about 5 seconds on 4G','No schema for local search or AI answers','Footer copyright is out of date'];
+$('#trun').onclick=()=>{const u=($('#turl').value||'your-site.example').trim().slice(0,60);const tr=$('#trade').value;const list=[...BANK[tr],...COMMON].slice(0,tier.startsWith('Core')?5:tier.startsWith('Pro')?6:7);
+ let h=0;for(const ch of u)h=(h*31+ch.charCodeAt(0))%997;const sc=28+h%24;$('#tsite').textContent=u+' · '+tr;$('#tsc').textContent=sc;$('#tf').innerHTML='';$('#toffer').style.display='none';$('#tstat').textContent='Engine drafted '+list.length+' findings. A reviewer sharpens them, report in your inbox under 12 hours ('+tier+').';
+ list.forEach((f,i)=>setTimeout(()=>{$('#tf').insertAdjacentHTML('beforeend',`<div class="f"><span class="n">${i+1}</span><span>${esc(f)}</span><span class="imp">${i<2?'Critical':i<4?'High':'Medium'}</span></div>`);if(i===list.length-1)$('#toffer').style.display='block'},i*260))};
+$('#tbook').onclick=()=>$('#tbk').textContent='Call request sent to latte. with the teardown attached (sample).';
 }
 </script>
 </body>

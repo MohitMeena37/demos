@@ -69,6 +69,7 @@ nav.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-cont
   <h1>You see every order up to the factory gate. Then it goes dark.</h1>
   <p class="intro">Your DMS tracks secondary sales from retailer to dealer to distributor, and your SFA runs the reps. For the battery, cycle and machine makers you serve, the slowest question is still the same one. When does my order ship? Run one order through and switch the floor on.</p>
   <div class="ctrl"><button class="btn" id="run">Place a retailer order</button><div class="tog" id="tog" role="switch" aria-checked="false" tabindex="0"><i></i><span>Connect the factory floor</span></div></div>
+  <canvas id="line3d" aria-label="3D line from a retailer shop through distributor, factory stations and dispatch, with the order box travelling along it" style="width:100%;aspect-ratio:3.4/1;display:block;margin-top:26px;border-radius:22px;background:linear-gradient(#eef2f7,#e2e8f0)"></canvas>
   <div class="chain"><div class="track" id="track">
     <svg viewBox="0 0 980 200" preserveAspectRatio="none"><line x1="40" y1="78" x2="470" y2="78" stroke="#0D89C8" stroke-width="4"/><line id="fl" x1="470" y1="78" x2="950" y2="78" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="8 8"/></svg>
     <div class="zone" style="left:30px;color:#0D89C8">CRM Landing DMS and SFA</div><div class="zone" style="left:490px;color:#f08a24">Factory floor</div>
@@ -161,10 +162,10 @@ function setFloor(v){floor=v;tog.classList.toggle('on',v);tog.setAttribute('aria
 tog.addEventListener('click',()=>setFloor(!floor));tog.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();setFloor(!floor)}});
 const msg=t=>$('#msgs').insertAdjacentHTML('beforeend',`<div class="bub">${t}</div>`);
 const D=['Fri 11 Dec','Fri 11 Dec','Thu 10 Dec','Thu 10 Dec','Thu 10 Dec','Thu 10 Dec'];
-async function run(){if(running)return;running=true;$('#msgs').innerHTML='';document.querySelectorAll('.node').forEach(n=>n.classList.remove('done'));$('#eta').textContent='Ask the plant';$('#eta').classList.add('unk');$('#etas').textContent='No stage data in the CRM';
+async function run(){if(running)return;running=true;window.__stage=-1;$('#msgs').innerHTML='';document.querySelectorAll('.node').forEach(n=>n.classList.remove('done'));$('#eta').textContent='Ask the plant';$('#eta').classList.add('unk');$('#etas').textContent='No stage data in the CRM';
  const w=ms=>new Promise(r=>setTimeout(r,RM?0:ms));const tok=$('#tok');
  const last=floor?N.length-1:3;
- for(let i=0;i<=last;i++){tok.style.left=(N[i][2]/980*100)+'%';await w(650);$('#n'+i).classList.add('done');
+ for(let i=0;i<=last;i++){window.__stage=i;tok.style.left=(N[i][2]/980*100)+'%';await w(650);$('#n'+i).classList.add('done');
   if(i===0)msg('Order SO-48213 received, 40 bicycles, 26 inch.');
   if(i===3&&!floor){msg('Your order is with the manufacturer. We will update you soon.');$('#etas').textContent='The rep calls the plant and waits for a callback';break}
   if(i>=4){$('#eta').classList.remove('unk');$('#eta').textContent=D[i-4];$('#etas').textContent=`At ${N[i][0].toLowerCase()} now, synced from the station tablet`}
@@ -184,6 +185,31 @@ function draw(){S.forEach((s,i)=>{$('#s'+i).innerHTML=jobs.filter(j=>j.st===i).m
 function step(){jobs.forEach(j=>{if(Math.random()<.45){j.st++;j.age=0}else j.age++});done+=jobs.filter(j=>j.st>5).length;jobs=jobs.filter(j=>j.st<=5);if(Math.random()<.7)add();draw()}
 draw();let vis=false;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('#board'));setInterval(()=>{if(vis&&!document.hidden)step()},1400);
 window.__ready=true;
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const cv=document.getElementById('line3d');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(30,3.4,.1,200);cam.position.set(0,10,23);cam.lookAt(0,0,0);
+S.add(new THREE.HemisphereLight(0xffffff,0xcbd5e1,1.4));const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(6,12,8);S.add(dl);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,14),new THREE.MeshStandardMaterial({color:0xe2e8f0,roughness:1}));ground.rotation.x=-Math.PI/2;S.add(ground);
+const X=i=>-15+i*3.33;const BLUE=0x0D89C8,ORG=0xf08a24;
+const mk=(w,h,d,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:c,roughness:.6}));m.position.y=h/2;return m};
+const st=[];
+/* 0 retailer shop,1 dealer,2 distributor warehouse,3 manufacturer office, 4-8 stations, 9 dispatch */
+const shapes=[[1.6,1.2,1.4,0x9cc9e8],[1.8,1.4,1.4,0x7bb6df],[2.4,1.8,1.8,0x5aa2d6],[2,2.4,1.6,BLUE],[1.6,1.3,1.6,0xf6b26b],[1.6,1.6,1.6,0xf4a24c],[1.8,1.2,1.6,ORG],[1.4,1.4,1.4,0xe07b12],[1.6,1,1.6,0xd46c08],[2.2,1.3,1.2,0x334155]];
+shapes.forEach((s,i)=>{const g=new THREE.Group();g.position.set(X(i),0,0);const b=mk(s[0],s[1],s[2],s[3]);g.add(b);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.16,12,12),new THREE.MeshBasicMaterial({color:0x94a3b8}));lamp.position.set(0,s[1]+.35,0);g.add(lamp);g.userData={lamp,b,base:s[3],fac:i>=4};S.add(g);st.push(g)});
+const wall=new THREE.Mesh(new THREE.BoxGeometry(.12,3.2,4),new THREE.MeshStandardMaterial({color:0x94a3b8,transparent:true,opacity:.5}));wall.position.set((X(3)+X(4))/2,1.6,0);S.add(wall);
+const road=new THREE.Mesh(new THREE.BoxGeometry(33,.04,.7),new THREE.MeshStandardMaterial({color:0xcbd5e1}));road.position.set(0,.02,1.9);S.add(road);
+const box=mk(.6,.5,.6,0xc8a46e);box.position.set(X(0),.25,1.9);S.add(box);
+let tx=X(0);function sz(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.z=w<700?44:23}addEventListener('resize',sz);sz();
+function loop(n){const t=n/1000;const stg=window.__stage==null?-1:window.__stage;const floorOn=document.getElementById('tog').classList.contains('on');
+ st.forEach((g,i)=>{const dark=g.userData.fac&&!floorOn;g.userData.b.material.color.setHex(dark?0xcbd5e1:g.userData.base);g.userData.lamp.material.color.setHex(i<=stg?(i>=4?ORG:BLUE):0x94a3b8);g.userData.b.material.transparent=dark;g.userData.b.material.opacity=dark?.45:1});
+ wall.material.opacity=floorOn?.12:.6;
+ if(stg>=0)tx=X(stg);box.position.x+=(tx-box.position.x)*.08;box.position.y=.25+Math.abs(Math.sin(t*6))*.05*(Math.abs(tx-box.position.x)>.05?1:0);
+ cam.position.x=Math.sin(t*.15)*1.5;cam.lookAt(0,.6,0);R.render(S,cam);requestAnimationFrame(loop)}requestAnimationFrame(loop);
 }
 </script>
 </body>

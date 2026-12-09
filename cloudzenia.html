@@ -56,6 +56,38 @@ nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:
   <div class="cap g" data-c="4"><div class="k">With an engineering team behind you</div><h2>We rewrite it. You run it.</h2><p>The monolith splits into small services, each sized for what it does. CloudZenia keeps the platform, the security and the bill. We write the application code.</p></div>
   <div class="cap" data-c="5"><div class="k">The next three years</div><h2>Every client's city, live, on one screen.</h2><p>A cost and health cockpit for all 250 plus accounts, sold as a monthly plan, with Bedrock agents that explain the bill before anyone asks.</p></div>
 </div></section>
+
+<section id="cockpit" style="position:relative;z-index:2;background:#0a0f0d;padding:clamp(70px,9vw,120px) max(4vw,18px);border-top:1px solid #1d2622">
+<style>
+#cockpit .w{max-width:1220px;margin:auto}#cockpit h2{font-size:clamp(32px,4.4vw,58px)}
+#cockpit .g{display:grid;grid-template-columns:260px minmax(0,1fr) 320px;gap:14px;margin-top:26px}
+@media(max-width:1000px){#cockpit .g{grid-template-columns:minmax(0,1fr)}}
+#cockpit .p{background:#111816;border:1px solid #1f2a26;border-radius:16px;padding:16px}
+#cockpit .acc{display:block;width:100%;text-align:left;background:transparent;border:1px solid #1f2a26;color:var(--txt);border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer;font:600 14px "Plus Jakarta Sans"}
+#cockpit .acc.on{border-color:var(--org);background:rgba(255,138,0,.08)}
+#cockpit .acc small{display:block;color:var(--mute);font-weight:400}
+#cockpit table{width:100%;border-collapse:collapse;font-size:14px}#cockpit td,#cockpit th{padding:9px 6px;border-bottom:1px solid #1f2a26;text-align:left}#cockpit th{color:var(--mute);font-size:12px;font-weight:600}
+#cockpit .ap{border:1px solid var(--org);background:transparent;color:var(--org);border-radius:8px;padding:5px 10px;font:600 12px "Plus Jakarta Sans";cursor:pointer}
+#cockpit .ap:disabled{border-color:#2a3a33;color:var(--grn);cursor:default}
+#cockpit .big{font-size:44px;font-weight:800;line-height:1;letter-spacing:-1px}
+#cockpit .ask{display:flex;gap:6px;margin-top:10px}#cockpit .ask input{flex:1;min-height:42px;border-radius:10px;border:1px solid #2a3a33;background:#0a0f0d;color:var(--txt);padding:0 10px;font:14px "Plus Jakarta Sans"}
+#cockpit .ask button{border:0;background:var(--org);color:#1a0d00;border-radius:10px;padding:0 14px;font:700 14px "Plus Jakarta Sans";cursor:pointer}
+</style>
+<div class="w">
+  <div style="font-size:14px;font-weight:600;color:var(--org);margin-bottom:10px">The cockpit, working</div>
+  <h2>Pick a client. Apply a saving. Ask why the bill moved.</h2>
+  <p style="color:#d3d8d4;max-width:60ch;font-size:17px">What CloudZenia would sell monthly on top of every engagement. Sample accounts, sample numbers.</p>
+  <div class="g">
+    <div class="p"><b style="font-size:14px">Client accounts</b><div id="accs"></div></div>
+    <div class="p"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b id="aname"></b><span style="font-size:13px;color:var(--mute)">recommendations</span></div>
+      <table><thead><tr><th>Finding</th><th>Saves a month</th><th></th></tr></thead><tbody id="recs"></tbody></table></div>
+    <div class="p"><div style="font-size:13px;color:var(--mute)">This month's bill</div><div class="big" id="bill">$0</div><div style="font-size:13px;color:var(--grn);margin-top:4px" id="saved"></div>
+      <div style="font-size:13px;color:var(--mute);margin-top:18px">Ask the bill, Bedrock agent</div>
+      <div class="ask"><input id="q" value="Why did the bill go up in November?" aria-label="Question"><button id="qa">Ask</button></div>
+      <div id="ans" style="font-size:14px;color:#d3d8d4;margin-top:10px;min-height:80px"></div></div>
+  </div>
+</div></section>
+
 <section id="close">
   <div class="letter">
     <h2>We would like to be the application team behind CloudZenia.</h2>
@@ -143,6 +175,23 @@ function frame(now){const c=now/1000,t=st.t,m=st.m;
  city.position.x=0;
  R.render(S,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);window.__ready=true;
+}
+</script>
+
+<script>
+{
+const $=q=>document.querySelector(q);
+const A=[{n:'Fintech, Dubai',b:84200,r:[['Idle EC2 in staging, nights and weekends',6800],['RDS r6g.4xlarge at 18 percent CPU, rightsize',4100],['NAT traffic to S3, add a gateway endpoint',3900],['Unattached EBS volumes, 42 TB',2600],['Savings plan on steady compute',5200]],why:'November rose 14 percent. 61 percent of the rise is NAT Gateway data processing after the new analytics job started pulling from S3 through the NAT. A gateway endpoint removes most of it.'},
+ {n:'E-commerce, Riyadh',b:46300,r:[['Black Friday Auto Scaling left at peak size',5400],['CloudFront not caching product images',2100],['Old snapshots, 380 kept beyond policy',1300],['Graviton for API fleet',2900]],why:'Black Friday scaled the fleet to 3 times normal and it never scaled back. Reset the minimum size and the bill returns to October levels.'},
+ {n:'Health SaaS, Bengaluru',b:22900,r:[['Dev environments running 24 hours',3100],['OpenSearch cluster oversized for log volume',1900],['CloudWatch logs kept forever',800]],why:'Log retention is set to never expire across 140 log groups. Storage grew 9 percent this month alone.'}];
+let cur=0;const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function draw(){const a=A[cur];$('#accs').innerHTML=A.map((x,i)=>`<button class="acc ${i===cur?'on':''}" data-i="${i}">${x.n}<small>${fmt(x.b-(x.sv||0))} this month</small></button>`).join('');
+ document.querySelectorAll('#cockpit .acc').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;$('#ans').textContent='';draw()});
+ $('#aname').textContent=a.n;$('#recs').innerHTML=a.r.map((r,i)=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td><button class="ap" data-i="${i}" ${a.done&&a.done[i]?'disabled':''}>${a.done&&a.done[i]?'Applied':'Apply'}</button></td></tr>`).join('');
+ document.querySelectorAll('#cockpit .ap').forEach(b=>b.onclick=()=>{a.done=a.done||{};a.done[+b.dataset.i]=true;a.sv=(a.sv||0)+a.r[+b.dataset.i][1];draw()});
+ $('#bill').textContent=fmt(a.b-(a.sv||0));$('#saved').textContent=a.sv?'saving '+fmt(a.sv)+' a month':''}
+$('#qa').onclick=()=>{$('#ans').textContent='Reading Cost Explorer and CloudTrail...';setTimeout(()=>$('#ans').textContent=A[cur].why,700)};
+draw();
 }
 </script>
 </body>

@@ -54,6 +54,38 @@ nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:
   <div class="cap c" data-c="3"><div class="k">Across the whole rack</div><h2>The same customers. A different company.</h2><p>Not more servers. More from every account you already have, billed every month.</p></div>
   <div class="cap g" data-c="4"><div class="k">The next three years</div><h2>The small business stack for Andhra and beyond.</h2><p>Hosting, CRM, site and payments under one login, sold in Telugu and English, through agencies on your reseller plans.</p></div>
 </div></section>
+
+<section id="wc" style="position:relative;z-index:2;background:#f3f6fb;color:#07162f;padding:clamp(70px,9vw,120px) max(4vw,18px)">
+<style>
+#wc .w{max-width:1220px;margin:auto}#wc h2{font-size:clamp(32px,4.4vw,58px)}
+#wc .g{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;margin-top:26px}
+@media(max-width:900px){#wc .g{grid-template-columns:minmax(0,1fr)}}
+#wc .ph{background:#e9e2d6;border-radius:24px;border:8px solid #07162f;overflow:hidden}
+#wc .hd{background:#075e54;color:#fff;padding:10px 12px;font-size:14px;font-weight:600}
+#wc .chat{padding:10px;min-height:340px;display:flex;flex-direction:column;gap:6px}
+#wc .bb{max-width:85%;padding:8px 10px;border-radius:10px;font-size:13.5px;background:#fff;animation:pp .25s both}#wc .bb.o{background:#d9fdd3;align-self:flex-end}
+@keyframes pp{from{opacity:0;transform:translateY(6px)}}
+#wc .p{background:#fff;border:1px solid #dfe5f0;border-radius:18px;padding:18px}
+#wc table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}#wc td,#wc th{padding:9px 6px;border-bottom:1px solid #eef1f7;text-align:left}#wc th{color:#64748b;font-size:12px}
+#wc .pill{display:inline-block;width:auto;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:10px;background:#fff4e0;color:#b45309}#wc .pill.g{background:#e8f6ee;color:#15803d}
+#wc .bt{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#0b5ed7;color:#fff;font:600 15px Manrope;cursor:pointer;margin-top:10px}
+#wc .bt.w{background:#25d366;color:#04210f}
+</style>
+<div class="w">
+  <div style="font-size:14px;font-weight:600;color:#0b5ed7;margin-bottom:10px">The WebyCare layer, working</div>
+  <h2>A WhatsApp order becomes an invoice and a UPI payment, inside WebyCare.</h2>
+  <p style="color:#475569;max-width:60ch;font-size:17px">Press play for a sample customer of Sri Lakshmi Textiles ordering on WhatsApp. Everything lands in WebyCare's existing clients, invoices and payments.</p>
+  <div class="g">
+    <div class="ph"><div class="hd">Sri Lakshmi Textiles, WhatsApp</div><div class="chat" id="wch"></div></div>
+    <div class="p"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>WebyCare · Invoices</b><button class="bt w" id="wplay" style="margin:0">Play an order</button></div>
+      <table><thead><tr><th>Invoice</th><th>Client</th><th>Amount</th><th>Status</th></tr></thead><tbody id="inv"><tr><td>INV-1041</td><td>Ravi Stores</td><td>₹6,200</td><td><span class="pill g">Paid</span></td></tr></tbody></table>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px">
+        <div style="background:#f3f6fb;border-radius:12px;padding:12px"><div style="font-size:12px;color:#64748b">Orders on WhatsApp today</div><b style="font-size:28px" id="o1">0</b></div>
+        <div style="background:#f3f6fb;border-radius:12px;padding:12px"><div style="font-size:12px;color:#64748b">Paid by UPI</div><b style="font-size:28px" id="o2">₹0</b></div>
+        <div style="background:#f3f6fb;border-radius:12px;padding:12px"><div style="font-size:12px;color:#64748b">Typed by staff</div><b style="font-size:28px">0</b></div></div></div>
+  </div>
+</div></section>
+
 <section id="close"><div class="letter">
   <h2>We would like to be the team that builds the layers on top.</h2>
   <p>You run the servers, the support and the customers. We build WebyCare's next modules, the WhatsApp and payment layer, and the sites your customers ask for, as your engineering team on a monthly plan, for years.</p>
@@ -127,6 +159,18 @@ function frame(now){const c=now/1000,t=st.t,m=st.m;
  cam.position.set(Math.sin(ang)*dist+(m?0:-2.6*(1-vis)),lerp(.6,1.2,pull)+vis*4.5,Math.cos(ang)*dist);cam.lookAt(m?0:-2.6*(1-vis),m?-.6:-.4-vis*.6,-vis*6);
  R.render(S,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);window.__ready=true;
+}
+</script>
+
+<script>
+{
+const $=q=>document.querySelector(q);let n=1042,orders=0,paid=0,busy=false;
+const STEPS=[['i','Namaste, 20 metre cotton fabric, the blue print from your catalog, and 10 metre white lining'],['o','Got it. Blue print cotton 20 m at ₹180 and white lining 10 m at ₹90. Total ₹4,500, GST included. Shall I confirm?'],['i','Yes, deliver to Benz Circle shop'],['o','Order confirmed. Pay here by UPI: upi://pay (sample link). Invoice INV-'],['i','Paid ✅'],['o','Payment received, thank you. Dispatch today by 6 pm. Invoice PDF attached.']];
+$('#wplay').onclick=async()=>{if(busy)return;busy=true;$('#wch').innerHTML='';const id='INV-'+(n++);const w=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:ms));
+ for(const [d,t] of STEPS){await w(700);$('#wch').insertAdjacentHTML('beforeend',`<div class="bb ${d==='o'?'o':''}">${d==='o'&&t.endsWith('INV-')?t+id.slice(4):t}</div>`);
+  if(t.startsWith('Order confirmed')){orders++;$('#o1').textContent=orders;$('#inv').insertAdjacentHTML('afterbegin',`<tr id="${id}"><td>${id}</td><td>Benz Circle shop</td><td>₹4,500</td><td><span class="pill">Sent</span></td></tr>`)}
+  if(t.startsWith('Paid')){paid+=4500;$('#o2').textContent='₹'+paid.toLocaleString('en-IN');document.getElementById(id).lastElementChild.innerHTML='<span class="pill g">Paid by UPI</span>'}}
+ busy=false};
 }
 </script>
 </body>

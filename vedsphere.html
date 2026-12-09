@@ -66,6 +66,7 @@ nav.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-cont
   <h1>Every migration you sell starts with an audit. Make the audit a product.</h1>
   <p class="intro">You audit the old CPQ setup, prune the technical debt and quote a fixed price. Today that audit is senior hours before a deal is even signed. An X-ray that reads the org and sorts every rule does the first pass in minutes, so your architects only judge the hard parts.</p>
   <div class="go"><button class="btn" id="scan">X-ray the sample org</button><button class="btn o" id="reset">Reset</button><span class="lab">Acme Instruments, legacy CPQ since 2019, sample</span></div>
+  <canvas id="xr3d" aria-label="3D view of the legacy CPQ config as blocks that fly into three bins as the X-ray sorts them" style="width:100%;aspect-ratio:3/1;display:block;margin-top:24px;border-radius:18px;background:radial-gradient(ellipse at 50% 40%,#152741,#0a1322)"></canvas>
   <div class="xr">
     <div class="heap" id="heap"><div class="beam"></div><h3>Legacy CPQ config</h3><div class="lab">what the X-ray reads</div><div class="chips" id="chips"></div></div>
     <div class="lanes">
@@ -141,10 +142,10 @@ const C=[['Product catalog, 412 SKUs',0,'Product Catalog Management'],['Price bo
 const chips=$('#chips');
 function paint(){chips.innerHTML=C.map((c,i)=>`<span class="chip" id="ch${i}">${c[0]}</span>`).join('');[0,1,2].forEach(k=>{$('#l'+k).innerHTML='';$('#c'+k).textContent=0});['sc','wk','pr','ar'].forEach(k=>$('#'+k).textContent='–')}
 paint();let busy=false;
-async function scan(){if(busy)return;busy=true;paint();$('#heap').classList.add('scan');const w=ms=>new Promise(r=>setTimeout(r,RM?0:ms));const n=[0,0,0];
- for(let i=0;i<C.length;i++){await w(260);const c=C[i];$('#ch'+i).classList.add('gone');n[c[1]]++;$('#c'+c[1]).textContent=n[c[1]];$('#l'+c[1]).insertAdjacentHTML('afterbegin',`<div class="it">${c[0]}<em>${c[2]}</em></div>`);const L=$('#l'+c[1]);while(L.children.length>5)L.lastElementChild.remove()}
+async function scan(){if(busy)return;busy=true;paint();window.__vsr&&window.__vsr();$('#heap').classList.add('scan');const w=ms=>new Promise(r=>setTimeout(r,RM?0:ms));const n=[0,0,0];
+ for(let i=0;i<C.length;i++){await w(260);const c=C[i];window.__vs&&window.__vs(i,c[1]);$('#ch'+i).classList.add('gone');n[c[1]]++;$('#c'+c[1]).textContent=n[c[1]];$('#l'+c[1]).insertAdjacentHTML('afterbegin',`<div class="it">${c[0]}<em>${c[2]}</em></div>`);const L=$('#l'+c[1]);while(L.children.length>5)L.lastElementChild.remove()}
  $('#heap').classList.remove('scan');$('#sc').textContent='62 / 100';$('#wk').textContent='9 weeks';$('#pr').textContent='$38k to 46k';$('#ar').textContent='2 items';busy=false}
-$('#scan').addEventListener('click',scan);$('#reset').addEventListener('click',()=>{if(!busy)paint()});setTimeout(scan,1300);
+$('#scan').addEventListener('click',scan);$('#reset').addEventListener('click',()=>{if(!busy){paint();window.__vsr&&window.__vsr()}});setTimeout(scan,1300);
 
 /* drift */
 const A=[['14 quotes with manual price overrides','Sales, last 30 days'],['3 new price rules with no description','Added by an admin, not in the design'],['Approval skipped on 2 deals over 20% discount','Flow edited in October'],['Invoice total differs from NetSuite on 1 order','Billing sync check']];
@@ -153,6 +154,26 @@ const mo=$('#months');mo.innerHTML=Array.from({length:24},()=>'<div></div>').joi
 function drift(){const s=+$('#ms').value;$('#msv').textContent=s;[...mo.children].forEach((d,i)=>{const m=i+1;let h=m<=s?96-Math.max(0,m-4)*5:Math.min(94,(96-Math.max(0,s-4)*5)+(m-s)*9);h=Math.max(24,h);d.style.height=h+'%';d.className=h>78?'':h>58?'w':'r'})}
 $('#ms').addEventListener('input',drift);drift();
 window.__ready=true;
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const cv=document.getElementById('xr3d');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(32,3,.1,100);cam.position.set(1,5,15);cam.lookAt(1,1.2,0);
+S.add(new THREE.HemisphereLight(0xdfe7ff,0x0a1322,1.2));const dl=new THREE.DirectionalLight(0xffffff,1.3);dl.position.set(4,8,6);S.add(dl);
+const LC=[0x3ccf91,0x5b7bd6,0xef6461];const BX=[2.5,5.5,8.5];
+const bins=LC.map((c,k)=>{const g=new THREE.Group();g.position.set(BX[k],0,0);const base=new THREE.Mesh(new THREE.BoxGeometry(2.4,.15,2.4),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35}));g.add(base);const frame=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.4,2.4,2.4)),new THREE.LineBasicMaterial({color:c,transparent:true,opacity:.6}));frame.position.y=1.2;g.add(frame);S.add(g);return{g,n:0}});
+const N=16;let cubes=[];let rnd=3;const rr=()=>{rnd=(rnd*16807)%2147483647;return rnd/2147483647};
+function reset(){cubes.forEach(c=>S.remove(c.m));cubes=[];bins.forEach(b=>b.n=0);for(let i=0;i<N;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.6,.6,.6),new THREE.MeshStandardMaterial({color:0x8a95b0,roughness:.4,metalness:.3,emissive:0x5b7bd6,emissiveIntensity:.05}));const p=new THREE.Vector3(-6+(rr()-.5)*4.5,.4+rr()*2.6,(rr()-.5)*3);m.position.copy(p);m.rotation.set(rr()*3,rr()*3,rr()*3);S.add(m);cubes.push({m,home:p,t:null,spin:.01+rr()*.02})}}
+reset();window.__vsr=reset;
+const plane=new THREE.Mesh(new THREE.PlaneGeometry(6,4),new THREE.MeshBasicMaterial({color:0xe08a3c,transparent:true,opacity:0,side:THREE.DoubleSide}));plane.rotation.y=Math.PI/2;plane.position.set(-9,1.8,0);S.add(plane);let scanT=-1;
+window.__vs=(i,lane)=>{const c=cubes[i];if(!c)return;if(scanT<0)scanT=0;const b=bins[lane];const k=b.n++;c.t=new THREE.Vector3(BX[lane]-.7+(k%3)*.7,.45+Math.floor(k/9)*.7,-.7+Math.floor((k%9)/3)*.7);c.m.material.color.setHex(LC[lane]);c.m.material.emissive.setHex(LC[lane]);c.m.material.emissiveIntensity=.4};
+function sz(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.z=w<700?30:17}addEventListener('resize',sz);sz();
+function loop(n){const t=n/1000;cubes.forEach(c=>{if(c.t){c.m.position.lerp(c.t,.08);c.m.rotation.x*=.9;c.m.rotation.y*=.9;c.m.rotation.z*=.9}else{c.m.rotation.x+=c.spin;c.m.rotation.y+=c.spin*.7;c.m.position.y=c.home.y+Math.sin(t+c.home.x)*.08}});
+ if(scanT>=0){scanT+=.006;plane.material.opacity=scanT<1?.25:0;plane.position.x=-9+scanT*6;if(scanT>=1)scanT=-1}
+ R.render(S,cam);requestAnimationFrame(loop)}requestAnimationFrame(loop);
 }
 </script>
 </body>
