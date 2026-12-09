@@ -79,6 +79,39 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 .close h2{margin:0 auto}.close p{max-width:660px;margin:18px auto 0;color:#b9c3d3;line-height:1.7}
 footer{text-align:center;color:#5d6a80;font-size:12px;padding:24px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);z-index:60;background:#111a2b;border:1px solid var(--gold);padding:12px 16px;border-radius:14px;font-size:14px;transition:.4s;max-width:92vw}.toast.on{transform:translate(-50%,0)}
+
+/* ===== scroll scenes ===== */
+.pinwrap{position:relative}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+#journey{height:420vh}
+#journey .pin{padding:0 5vw;gap:3vw}
+.jl{width:330px;flex:none}
+.jl .k{margin-bottom:16px}
+.jl h2{font-size:clamp(28px,3vw,42px);margin-bottom:22px}
+.js{display:grid;gap:4px}
+.js div{padding:12px 14px;border-left:2px solid #1d2840;color:#5f6d85;font-size:14px;transition:.4s}
+.js div b{display:block;font-size:15px;color:#8592a8;transition:.4s}
+.js div.on{border-color:var(--gold);color:#c7d0de;background:linear-gradient(90deg,rgba(201,164,92,.12),transparent)}
+.js div.on b{color:var(--gold2)}
+.jstage{flex:1;height:82vh;position:relative}
+.jstage svg{width:100%;height:100%}
+.jclock{position:absolute;right:0;top:4%;font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);letter-spacing:.12em}
+.jclock b{font-size:46px;color:var(--tx);font-weight:500;display:block;letter-spacing:0}
+@media(max-width:900px){#journey .pin{flex-direction:column;justify-content:center;padding-top:80px}.jl{width:auto}.jl h2,.js{display:none}.jstage{width:100%;height:60vh}}
+.band{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;background:#0a1020}
+.band .tr{display:inline-block;font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,54px);color:#2a3550;will-change:transform}
+.band .tr em{color:var(--gold);font-style:italic;margin:0 .5em}
+#matchwrap{height:300vh}
+#matchwrap .pin{display:block;padding:90px 6vw 0;max-width:1280px;margin:0 auto}
+.auto-pin{height:240vh}
+.auto-pin .pin{display:block;padding:120px 6vw 0;max-width:1280px;margin:0 auto}
+.queue{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;min-height:40px}
+.queue i{width:14px;height:14px;border-radius:4px;background:var(--bad);transition:transform .8s cubic-bezier(.6,0,.2,1),background .5s,opacity .8s}
+.queue.done i{background:var(--ok)}
+.rep{height:3px;background:#1a2438;border-radius:3px;margin-top:16px;overflow:hidden}.rep i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bad),var(--gold),var(--ok))}
+.roadsvg{width:100%;height:120px;margin-top:30px}
+.rd{opacity:0;transform:translateY(30px)}
+.w{display:inline-block;overflow:hidden;vertical-align:top}.w>span{display:inline-block}
 </style></head><body>
 <div class="concept">Concept built for <b>IBPHOME Group</b> by <b>The Beyond Horizon</b>. Not affiliated. Leads, agents, properties and numbers are samples.</div>
 <nav><div class="logo">IBP<span>HOME</span></div><span class="chip">Apimo stays your CRM · <b>nothing to replace</b></span></nav>
@@ -91,9 +124,32 @@ footer{text-align:center;color:#5d6a80;font-size:12px;padding:24px}
  </div>
 </div>
 
+<section id="journey" class="pinwrap" style="max-width:none;padding:0"><div class="pin">
+  <div class="jl"><div class="k">One lead, one minute</div><h2>Scroll, and follow a Russian buyer from Property Finder to Elena's phone.</h2>
+   <div class="js" id="jsteps"><div><b>Enquiry arrives</b>Property Finder, 22:14, Russian</div><div><b>Apimo checks for her</b>Same phone as a contact from 6 November</div><div><b>Merged, not duplicated</b>One record, full history kept</div><div><b>Qualified</b>Golden Visa, AED 2M+, off plan</div><div><b>Assigned to Elena</b>Speaks Russian, covers Dubai Hills</div><div><b>Answered in Russian</b>Within a minute, day or night</div></div></div>
+  <div class="jstage"><div class="jclock">TIME SINCE ENQUIRY<b id="jt">00:00</b></div>
+   <svg viewBox="0 0 1000 600" id="jsvg">
+    <defs><radialGradient id="gcore"><stop offset="0" stop-color="#f0d79b" stop-opacity=".35"/><stop offset="1" stop-color="#f0d79b" stop-opacity="0"/></radialGradient></defs>
+    <path id="p1" d="M170 130 C 330 130, 380 300, 500 300" fill="none" stroke="#24304a" stroke-width="2" stroke-dasharray="6 8"/>
+    <path id="p2" d="M500 300 C 640 300, 700 150, 850 150" fill="none" stroke="#24304a" stroke-width="2" stroke-dasharray="6 8"/>
+    <g id="src"><rect x="20" y="92" width="170" height="76" rx="14" fill="#0e1524" stroke="#2a3550"/><text x="38" y="124" fill="#e9edf5" font-size="16" font-weight="600">Property Finder</text><text x="38" y="148" fill="#8592a8" font-size="13">New enquiry · Russian</text></g>
+    <circle cx="500" cy="300" r="150" fill="url(#gcore)" id="glow"/>
+    <circle cx="500" cy="300" r="78" fill="#0e1524" stroke="#c9a45c" stroke-width="2"/>
+    <circle id="ring" cx="500" cy="300" r="92" fill="none" stroke="#f0d79b" stroke-width="5" stroke-linecap="round" transform="rotate(-90 500 300)" stroke-dasharray="578" stroke-dashoffset="578"/>
+    <text x="500" y="292" text-anchor="middle" fill="#f0d79b" font-size="22" font-family="Cormorant Garamond" font-weight="600">Apimo</text>
+    <text x="500" y="320" text-anchor="middle" fill="#8592a8" font-size="13" id="coreT">waiting</text>
+    <g id="dup" opacity="0"><rect x="400" y="20" width="200" height="70" rx="12" fill="#1a1216" stroke="#ff7b72"/><text x="416" y="48" fill="#ffb4ad" font-size="14" font-weight="600">Existing contact</text><text x="416" y="70" fill="#8592a8" font-size="12.5">Anna K. · since 6 Nov · same phone</text></g>
+    <g id="agent" opacity=".25"><circle cx="880" cy="150" r="34" fill="#f0d79b"/><text x="880" y="157" text-anchor="middle" fill="#141008" font-size="20" font-weight="700">E</text><text x="880" y="212" text-anchor="middle" fill="#e9edf5" font-size="15" font-weight="600">Elena</text><text x="880" y="232" text-anchor="middle" fill="#8592a8" font-size="12.5">Russian · Dubai Hills</text></g>
+    <g id="phone" opacity="0" transform="translate(690 300)"><rect width="270" height="270" rx="26" fill="#0b141a" stroke="#2a3550"/><rect width="270" height="44" rx="22" fill="#1f2c34"/><text x="20" y="28" fill="#e9edf5" font-size="13" font-weight="600">Anna K. · WhatsApp</text>
+     <foreignObject x="14" y="58" width="242" height="200"><div xmlns="http://www.w3.org/1999/xhtml" id="jmsg" style="background:#005c4b;color:#e9edf5;border-radius:10px;padding:10px;font:13px/1.5 Inter,sans-serif;min-height:20px"></div></foreignObject></g>
+    <circle id="dot" r="11" fill="#f0d79b" cx="170" cy="130"/><circle id="dot2" r="11" fill="#ff7b72" cx="500" cy="55" opacity="0"/>
+   </svg></div>
+</div></section>
+<div class="band"><div class="tr" id="band">Apimo stays at the centre <em>·</em> every channel in <em>·</em> duplicates merged <em>·</em> the right agent, in the buyer's language <em>·</em> nobody waits until morning <em>·</em> you own the code and the data <em>·</em> Apimo stays at the centre <em>·</em> every channel in <em>·</em> duplicates merged <em>·</em></div></div>
+
 <section>
   <div class="k">Priorities 1, 2 and 3 · intake, qualification, follow up</div>
-  <h2>Send a lead in. Watch what happens in the next minute.</h2>
+  <h2>Now send one in yourself.</h2>
   <p class="sub">Pick where the enquiry comes from and the buyer's language. The automation checks Apimo for the same person, qualifies the enquiry, assigns the agent who speaks the language and covers the area, and answers on WhatsApp.</p>
   <span class="your">From your brief: keep Apimo at the centre, lead intake from portals, website, social, email and WhatsApp, de-duplication, auto assignment, multilingual follow up.</span>
   <div class="console">
@@ -107,9 +163,9 @@ footer{text-align:center;color:#5d6a80;font-size:12px;padding:24px}
   </div>
 </section>
 
-<section>
+<section id="matchwrap" class="pinwrap" style="max-width:none;padding:0"><div class="pin">
   <div class="k">Priority 4 · buyer to property matching</div>
-  <h2>Buyers matched to the right units, including off plan, before they ask twice.</h2>
+  <h2>Scroll to raise her budget. Watch the matches re-rank.</h2>
   <div class="match">
     <div class="card"><h4>Buyer profile · from Apimo</h4>
       <label>Budget, AED <b id="bVal" style="color:var(--gold2)">2.0M</b></label><input type="range" id="bud" min="0.8" max="12" step="0.1" value="2">
@@ -118,7 +174,7 @@ footer{text-align:center;color:#5d6a80;font-size:12px;padding:24px}
       <div class="alert"><button id="sendAlert">Send matches on WhatsApp</button><span class="mute">in the buyer's language</span></div></div>
     <div class="props" id="props"></div>
   </div>
-</section>
+</div></section>
 
 <section>
   <div class="k">Priority 5 · agents, conversion, reports</div>
@@ -129,15 +185,17 @@ footer{text-align:center;color:#5d6a80;font-size:12px;padding:24px}
   </div>
 </section>
 
-<section>
+<section class="pinwrap auto-pin" style="max-width:none;padding:0"><div class="pin" id="autopin">
   <div class="k">Priority 6 · your existing automations</div>
-  <h2>The tools you already pay for, watched and fixed, not duplicated.</h2>
-  <div class="card auto" style="margin-top:30px;max-width:900px" id="auto"></div>
-</section>
+  <h2 id="autoH">03:12. The Instagram connection breaks. Nobody notices.</h2>
+  <div class="card auto" style="margin-top:26px;max-width:900px" id="auto"></div>
+  <div style="max-width:900px"><div class="queue" id="queue"></div><div class="rep"><i id="repbar"></i></div><p class="mute" style="margin-top:10px" id="autoP">Leads from last night's Instagram ads, not reaching Apimo: <b id="qn" style="color:var(--bad)">0</b></p></div>
+</div></section>
 
 <section>
   <div class="k">How we'd grow it</div>
   <h2>Start with the 4 week pilot. Then we stay as your systems team.</h2>
+  <svg class="roadsvg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path id="roadline" d="M0 60 C 200 10, 400 110, 600 60 S 1000 10, 1200 60" fill="none" stroke="#c9a45c" stroke-width="3"/></svg>
   <div class="road">
     <div class="rd"><b>Pilot</b><h4>All leads into Apimo</h4><p>Every channel feeding Apimo, de-duplicated and auto assigned, as in our proposal.</p></div>
     <div class="rd"><b>2027</b><h4>Follow up and matching</h4><p>Multilingual WhatsApp, email and SMS, buyer matching with off plan developer stock, reports.</p></div>
@@ -239,5 +297,71 @@ $('rng').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('rng').querySele
 const AUT=[['Portal leads to Apimo','synced 2 min ago',1],['Website form to Apimo','synced 5 min ago',1],['Email campaign, new launches','last run 09:00, 1,840 sent',1],['Instagram lead ads to Apimo','failing since 03:12, token expired',0],['Viewing reminders','last run 10:30',1]];
 function rAuto(){$('auto').innerHTML=AUT.map((a,i)=>`<div class="a"><span class="dot ${a[2]?'':'bad'}"></span><div><b>${a[0]}</b><div class="mute">${a[1]}</div></div>${a[2]?'<span class="mute">healthy</span>':`<button class="fix" data-i="${i}">Fix now</button>`}</div>`).join('');
  $('auto').querySelectorAll('.fix').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;AUT[i][1]='reconnected just now, 23 missed leads recovered into Apimo';AUT[i][2]=1;rAuto();toast('Instagram connection renewed. 23 leads from the night recovered and assigned.')})}
-rAuto();
-</script></body></html>
+rAuto();window.rAuto=rAuto;window.AUT=AUT;
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+addEventListener('load',()=>{
+gsap.registerPlugin(ScrollTrigger,Flip);
+const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+/* split headings */
+document.querySelectorAll('h1,h2').forEach(h=>{if(h.closest('#journey')||h.id)return;const html=h.innerHTML;const tmp=document.createElement('div');tmp.innerHTML=html;
+ h.innerHTML=[...tmp.childNodes].map(n=>n.nodeType===3?n.textContent.split(/(\s+)/).map(w=>w.trim()?`<span class="w"><span>${w}</span></span>`:w).join(''):`<span class="w"><span>${n.outerHTML}</span></span>`).join('');
+ gsap.from(h.querySelectorAll('.w>span'),{yPercent:110,duration:1,ease:'power4.out',stagger:.035,scrollTrigger:{trigger:h,start:'top 85%'}})});
+/* hero exit */
+gsap.to('#flow',{scale:1.6,opacity:.15,filter:'blur(8px)',ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hc',{y:-120,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'20% top',end:'bottom top',scrub:true}});
+/* band */
+gsap.to('#band',{xPercent:-40,ease:'none',scrollTrigger:{trigger:'.band',start:'top bottom',end:'bottom top',scrub:true}});
+/* journey */
+const p1=document.getElementById('p1'),p2=document.getElementById('p2'),L1=p1.getTotalLength(),L2=p2.getTotalLength();
+const dot=document.getElementById('dot'),dot2=document.getElementById('dot2'),ring=document.getElementById('ring');
+const msg='Здравствуйте, Анна. Спасибо за интерес к Dubai Hills. Я подобрала 3 объекта под Golden Visa. Удобно созвониться завтра в 11:00? Елена, IBPHOME';
+const steps=[...document.querySelectorAll('#jsteps div')];
+ScrollTrigger.create({trigger:'#journey',start:'top top',end:'bottom bottom',onUpdate:self=>{const p=self.progress;
+ const a=sm(0,.18,p);const pt=p1.getPointAtLength(a*L1);
+ const b=sm(.62,.78,p);
+ if(b>0){const q=p2.getPointAtLength(b*L2);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y)}else{dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y)}
+ p1.setAttribute('stroke',a>0?'#c9a45c':'#24304a');p2.setAttribute('stroke',b>0?'#c9a45c':'#24304a');
+ const d=sm(.2,.3,p),m=sm(.32,.44,p);document.getElementById('dup').setAttribute('opacity',d*(1-m));
+ dot2.setAttribute('opacity',d>0&&m<1?1:0);dot2.setAttribute('cy',55+m*245);
+ const r=sm(.46,.6,p);ring.setAttribute('stroke-dashoffset',578-578*.82*r);
+ document.getElementById('coreT').textContent=p<.18?'waiting':p<.32?'checking contacts':p<.46?'merged · 1 record':p<.62?'score '+Math.round(82*r):'assigned';
+ document.getElementById('agent').setAttribute('opacity',.25+.75*sm(.7,.78,p));
+ const ph=sm(.78,.84,p);document.getElementById('phone').setAttribute('opacity',ph);
+ const ty=sm(.84,.98,p);document.getElementById('jmsg').textContent=msg.slice(0,Math.round(msg.length*ty));
+ const secs=Math.round(38*sm(.05,.98,p));document.getElementById('jt').textContent='00:'+String(secs).padStart(2,'0');
+ const si=p<.15?0:p<.3?1:p<.45?2:p<.62?3:p<.8?4:5;steps.forEach((s,i)=>s.classList.toggle('on',i<=si));
+ document.getElementById('glow').setAttribute('r',150+Math.sin(p*40)*8*(p>.18&&p<.62?1:0));
+}});
+/* matching driven by scroll */
+let lastKey='';const budEl=document.getElementById('bud');
+ScrollTrigger.create({trigger:'#matchwrap',start:'top top',end:'bottom bottom',onUpdate:self=>{const v=(0.9+self.progress*2.6).toFixed(1);if(budEl.value===v)return;budEl.value=v;
+ const st=Flip.getState('#props .pc');budEl.dispatchEvent(new Event('input'));const key=[...document.querySelectorAll('#props h5')].map(h=>h.textContent).join('|');
+ if(key!==lastKey){lastKey=key;gsap.from('#props .pc',{y:40,opacity:0,rotateX:-20,duration:.6,stagger:.08,ease:'power3.out'})}}});
+/* agents count up */
+ScrollTrigger.create({trigger:'#agents',start:'top 80%',once:true,onEnter:()=>{document.querySelectorAll('#agents .ag:not(.h) span:not(.av)').forEach(el=>{const v=+el.textContent;if(isNaN(v))return;const o={v:0};gsap.to(o,{v,duration:1.4,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)})});
+ gsap.from('#agents .mbar i',{width:0,duration:1.4,stagger:.1,ease:'power3.out'});gsap.from('#spark i',{height:0,duration:1,stagger:.06,ease:'back.out(1.6)'})}});
+/* automation scene */
+const q=document.getElementById('queue');q.innerHTML='<i></i>'.repeat(23);const qi=[...q.children];
+ScrollTrigger.create({trigger:'.auto-pin',start:'top top',end:'bottom bottom',onUpdate:self=>{const p=self.progress;
+ const n=Math.round(23*sm(.05,.4,p));const dn=p>.72;qi.forEach((e,i)=>{e.style.opacity=dn?0:(i<n?1:0)});document.getElementById('qn').textContent=n;
+ const fx=sm(.45,.7,p);document.getElementById('repbar').style.width=(fx*100)+'%';
+ const done=p>.72;q.classList.toggle('done',done);qi.forEach((e,i)=>e.style.transform=done?`translate(${300+i*4}px,-${60+i%5*10}px) scale(.4)`:'none');
+ if(done&&AUT[3][2]===0){AUT[3][1]='reconnected automatically, 23 missed leads recovered into Apimo';AUT[3][2]=1;rAuto()}
+ if(!done&&AUT[3][2]===1&&p<.7){AUT[3][1]='failing since 03:12, token expired';AUT[3][2]=0;rAuto()}
+ document.getElementById('autoH').textContent=p<.45?'03:12. The Instagram connection breaks. Nobody notices.':p<.72?'03:13. Our monitor catches it and renews the token.':'07:00. Your team starts the day with all 23 leads in Apimo.';
+ document.getElementById('autoP').firstChild.textContent=done?'Recovered and assigned before anyone came in: ':'Leads from last night\'s Instagram ads, not reaching Apimo: ';}});
+/* road */
+const rl=document.getElementById('roadline'),RL=rl.getTotalLength();rl.style.strokeDasharray=RL;rl.style.strokeDashoffset=RL;
+gsap.to(rl,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:rl,start:'top 85%',end:'top 35%',scrub:true}});
+gsap.to('.rd',{opacity:1,y:0,stagger:.15,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.road',start:'top 80%'}});
+/* cards tilt */
+document.querySelectorAll('.card,.pc').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();gsap.to(c,{rotateY:(e.clientX-r.left-r.width/2)/r.width*6,rotateX:-(e.clientY-r.top-r.height/2)/r.height*6,transformPerspective:900,duration:.4})});c.addEventListener('pointerleave',()=>gsap.to(c,{rotateX:0,rotateY:0,duration:.6}))});
+ScrollTrigger.refresh();});
+</script>
+</body></html>
