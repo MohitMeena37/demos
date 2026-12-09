@@ -8,7 +8,7 @@
 import * as THREE from './three.module.min.js';
 
 const EYE = 1.55, CS = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.deviceMemory || 8) <= 4 ? 512 : 1024;   // visibility map: six faces of CS px per photo
-const R3 = window.R3 = { ready: false, err: null, stats: {} };
+const R3 = window.R3 = { scale: 1, ready: false, err: null, stats: {} };
 let renderer, canvas, scene, camera, mesh, geom, mat, distMat, distScene, faceCam, BASE = '', NODES = {}, IDS = [];
 const PANO = new Map();                            // id -> { c, lo, hi, m, dist, used }
 // graphics memory: a phone or a small machine keeps fewer photos at once
@@ -51,10 +51,13 @@ float seen(sampler2D A, vec3 d){                       // distance to the first 
   vec2 q = clamp(.5 + .5 * vec2(dot(d, R), dot(d, U)) / z, .5 / CS, 1. - .5 / CS);
   return textureLod(A, vec2((float(f - (f / 3) * 3) + q.x) / 3., (float(f / 3) + q.y) / 2.), 0.).r;
 }
-vec3 grab(sampler2D T, sampler2D M, float hasM, vec3 d, out float ok){
-  vec2 uv = equi(d), uvB = vec2(fract(uv.x + .5), uv.y);
+void slope(vec3 d, out vec2 uv, out vec4 g){             // where a direction falls in a photo, and how fast that changes across the screen
+  uv = equi(d); vec2 uvB = vec2(fract(uv.x + .5), uv.y);
   vec2 dx = dFdx(uv), dy = dFdy(uv), dxB = dFdx(uvB), dyB = dFdy(uvB);
   if (abs(dxB.x) < abs(dx.x)) dx.x = dxB.x; if (abs(dyB.x) < abs(dy.x)) dy.x = dyB.x;    // the photo's left and right ends meet: take the continuous slope
+  g = vec4(dx, dy);
+}
+vec3 grab(sampler2D T, sampler2D M, float hasM, vec2 uv, vec4 g){
   float gain = 1.;
   if (hasM > .5 && uAnim > 0.) {                     // moving water and flames, fixed to their place in the room
     float m = textureLod(M, uv, 0.).b; vec2 wp = vP.xy;
@@ -67,8 +70,7 @@ vec3 grab(sampler2D T, sampler2D M, float hasM, vec3 d, out float ok){
       gain = 1. + .17 * uAnim * sin(uTime * 13.1 + wp.x * 31.) * sin(uTime * 7.7 + wp.y * 23.);
     }
   }
-  ok = 1.;
-  return textureGrad(T, uv, dx, dy).rgb * gain;
+  return textureGrad(T, uv, g.xy, g.zw).rgb * gain;
 }
 vec2 vis(sampler2D D, vec3 d){                          // x: does the photo see this point; y: how far it is from an edge in the photo
   float dist = length(d);
@@ -85,33 +87,38 @@ vec3 fill(sampler2D T, sampler2D D, vec3 d){             // a point no photo saw
   float dist = length(d); vec3 n = d / dist;               // an average of the same surface just around it in the nearest photo
   vec3 t1 = normalize(cross(n, abs(n.z) < .9 ? vec3(0., 0., 1.) : vec3(1., 0., 0.))), t2 = cross(n, t1);
   vec3 acc = vec3(0.), fd = n; float ws = 0., far = -1.;
-  for (int r = 1; r <= 5; r++) {
-    float rad = .012 * float(r * r);
-    for (int k = 0; k < 8; k++) {
-      float a = float(k) * .7853982 + float(r) * .39;
+  for (int r = 1; r <= 4; r++) {
+    float rad = .015 * float(r * r);
+    for (int k = 0; k < 6; k++) {
+      float a = float(k) * 1.0471976 + float(r) * .52;
       vec3 q = normalize(n + (t1 * cos(a) + t2 * sin(a)) * rad);
       float sq = seen(D, q), dq = sq / max(dot(q, n), .2);   // the surface seen there, measured along the hidden point's line
       if (sq > dist * .9) { float w = exp(-abs(dq - dist) / (.05 * dist)) / float(r); acc += textureLod(T, equi(q), .5).rgb * w; ws += w; }
       if (sq > far) { far = sq; fd = q; }
     }
-    if (ws > 1.5) break;
+    if (ws > 1.) break;
   }
   return ws > 1e-4 ? acc / ws : textureLod(T, equi(fd), .5).rgb;
 }
 float ring(vec4 r){ if (r.w <= 0. || vP.z > .08) return 0.; float q = length(vP.xy - r.xy); return r.w * smoothstep(r.z - .035, r.z - .014, q) * (1. - smoothstep(r.z + .014, r.z + .035, q)); }
 void main(){
-  vec3 vd = normalize(vP - uCam), d0 = vP - uC0, d1 = vP - uC1, d2 = vP - uC2, d3 = vP - uC3; float k;
-  vec3 c0 = grab(uT0, uM0, uHasM.x, d0, k), c1 = grab(uT1, uM1, uHasM.y, d1, k), c2 = grab(uT2, uM2, uHasM.z, d2, k), c3 = grab(uT3, uM3, uHasM.w, d3, k);
-  vec2 v0 = uW.x > 0. ? vis(uD0, d0) : vec2(0.), v1 = uW.y > 0. ? vis(uD1, d1) : vec2(0.), v2 = uW.z > 0. ? vis(uD2, d2) : vec2(0.), v3 = uW.w > 0. ? vis(uD3, d3) : vec2(0.);
+  vec3 vd = normalize(vP - uCam), d0 = vP - uC0, d1 = vP - uC1, d2 = vP - uC2, d3 = vP - uC3;
+  vec2 u0, u1, u2, u3; vec4 g0, g1, g2, g3;
+  slope(d0, u0, g0); slope(d1, u1, g1); slope(d2, u2, g2); slope(d3, u3, g3);
   // a photo that looks at this point along nearly the camera's own line shows it as the camera would: it gets most weight
   vec4 a = pow(max(vec4(dot(normalize(d0), vd), dot(normalize(d1), vd), dot(normalize(d2), vd), dot(normalize(d3), vd)), 0.), vec4(24.));
-  vec4 r = uW * (.02 + a), sv = r * vec4(v0.x, v1.x, v2.x, v3.x), q = sv * vec4(v0.y, v1.y, v2.y, v3.y);
-  // a photo that really sees the point beats any guess, even from the side: the guess (fill) only takes over where none of the four does
-  float s = q.x + q.y + q.z + q.w, conf = max(max(v0.x, v1.x), max(v2.x, v3.x));
-  vec3 col = s > 1e-6 ? (c0 * q.x + c1 * q.y + c2 * q.z + c3 * q.w) / s : c0;
-  if (conf < 1.) {
+  vec4 r = uW * (.02 + a); float R = .97 * (r.x + r.y + r.z + r.w);
+  // Photos are read in order of weight and the reading stops once those read see what the camera sees. Standing near a photo
+  // that is the first one alone; between photos, or where something hides the floor, two to four.
+  vec3 acc = vec3(0.); float s = 0., cover = 0., conf = 0.; vec2 v;
+  if (r.x > 0.) { v = vis(uD0, d0); conf = max(conf, v.x); cover += r.x * v.x; float q = r.x * v.x * v.y; if (q > 0.) { acc += grab(uT0, uM0, uHasM.x, u0, g0) * q; s += q; } }
+  if (cover < R && r.y > 0.) { v = vis(uD1, d1); conf = max(conf, v.x); cover += r.y * v.x; float q = r.y * v.x * v.y; if (q > 0.) { acc += grab(uT1, uM1, uHasM.y, u1, g1) * q; s += q; } }
+  if (cover < R && r.z > 0.) { v = vis(uD2, d2); conf = max(conf, v.x); cover += r.z * v.x; float q = r.z * v.x * v.y; if (q > 0.) { acc += grab(uT2, uM2, uHasM.z, u2, g2) * q; s += q; } }
+  if (cover < R && r.w > 0.) { v = vis(uD3, d3); conf = max(conf, v.x); cover += r.w * v.x; float q = r.w * v.x * v.y; if (q > 0.) { acc += grab(uT3, uM3, uHasM.w, u3, g3) * q; s += q; } }
+  vec3 col = s > 1e-6 ? acc / s : vec3(0.);
+  if (conf < 1.) {                                   // a photo that really sees the point beats any guess: the guess only fills where none does
     vec3 f = r.x >= r.y && r.x >= r.z && r.x >= r.w ? fill(uT0, uD0, d0) : r.y >= r.z && r.y >= r.w ? fill(uT1, uD1, d1) : r.z >= r.w ? fill(uT2, uD2, d2) : fill(uT3, uD3, d3);
-    col = mix(f, col, conf);
+    col = s > 1e-6 ? mix(f, col, conf) : f;
   }
   col = mix(col, vec3(1.), .75 * max(ring(uCur), ring(uDst)));
   if (uDbg > .5) { vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); col = (n * .5 + .5) * (.35 + .65 * clamp(dot(n, normalize(uCam - vP)) * (gl_FrontFacing ? 1. : -1.), 0., 1.)); col = pow(col, vec3(2.2)); }
@@ -223,7 +230,9 @@ function setPanos(pos, now, load) {                // the three nearest photos t
     // the places the visitor is about to reach (the next and previous stops, a clicked destination): their photos load ahead
     if (load !== 'lo') for (const h of HINT) { const q = nearestPano(h); if (q) { want(q.id, 'lo'); want(q.id, 'hi'); want(q.id, 'm'); q.used = Math.max(q.used, now - 2); } }
   }
-  const use = near.filter(n => (n.p.hi || n.p.lo) && n.p.dist).slice(0, 4);
+  let use = near.filter(n => (n.p.hi || n.p.lo) && n.p.dist).slice(0, 4);
+  // nothing ready in this room yet (a fast walk through a doorway): the nearest ready photos from anywhere, rather than no picture
+  if (!use.length) use = all.filter(n => (n.p.hi || n.p.lo) && n.p.dist).slice(0, 2).map(n => (n.s = 1 / Math.pow(n.d * n.d + .04, 2), n));
   if (!use.length) return null;
   const U = mat.uniforms, w = [0, 0, 0, 0], hm = [0, 0, 0, 0];
   use.forEach((n, i) => {
@@ -334,7 +343,13 @@ R3.draw = function (st) {
   const t0 = performance.now();
   if (canvas.style.display === 'none') canvas.style.display = '';
   if (st.op != null && canvas.style.opacity !== String(st.op)) canvas.style.opacity = st.op;
-  if (canvas.width !== st.w || canvas.height !== st.h) renderer.setSize(st.w, st.h, false);
+  // Resolution follows the frame rate. Frames slower than 24 ms on average (under about 42 a second) lower the drawing size
+  // in steps down to half; quick frames raise it back. A strong graphics card stays at full size.
+  const tn = performance.now(), fd = tn - (R3.lastT || tn); R3.lastT = tn;
+  if (fd > 0 && fd < 250) { R3.ema = R3.ema == null ? fd : R3.ema * .92 + fd * .08; R3.n = (R3.n || 0) + 1; }
+  if (R3.n > 40) { R3.n = 0; const sc0 = R3.scale; if (R3.ema > 24 && R3.scale > .5) R3.scale = Math.max(.5, R3.scale * .85); else if (R3.ema < 13 && R3.scale < 1) R3.scale = Math.min(1, R3.scale / .9); if (sc0 !== R3.scale) R3.ema = null; }
+  const pw = Math.round(st.w * R3.scale), ph = Math.round(st.h * R3.scale);
+  if (canvas.width !== pw || canvas.height !== ph) renderer.setSize(pw, ph, false);
   const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), cp = Math.cos(st.pit), sp = Math.sin(st.pit);
   camera.position.set(st.p[0], st.p[1], st.p[2]); camera.up.set(-sy * sp, -cy * sp, cp);
   camera.lookAt(st.p[0] + sy * cp, st.p[1] + cy * cp, st.p[2] + sp);
