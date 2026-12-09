@@ -70,7 +70,7 @@ body.soft .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rg
 /* ---------- tour ---------- */
 #tour{position:fixed;inset:0;z-index:20;background:#17130f;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
 #tour.on{opacity:1;visibility:visible;transition:opacity .6s}
-#pc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#pc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab} #scrl{position:absolute;left:50%;bottom:16px;width:min(300px,56vw);height:2px;transform:translateX(-50%);background:rgba(255,255,255,.16);border-radius:1px;opacity:0;transition:opacity .6s;pointer-events:none;z-index:3} #scrl.on{opacity:1} #scrl i{display:block;height:100%;width:0;background:#eadcbf;border-radius:1px}
 #pc.drag{cursor:grabbing}#pc{transition:opacity .2s}
 .hs{position:absolute;z-index:1;left:0;top:0;width:74px;height:74px;margin:-37px 0 0 -37px}
 .hs i{position:absolute;inset:0;border-radius:50%;border:1.5px solid #fff;background:rgba(255,255,255,.14);box-shadow:0 6px 24px rgba(0,0,0,.35);transition:background .25s,border-color .25s}
@@ -175,10 +175,10 @@ body.nopins .pin,body.nopins #pinCard{display:none}
 <p id="hint" class="glass lb">Drag to turn the tower. Choose a floor to go inside.</p>
 
 <section id="tour" class="load" role="dialog" aria-modal="true" aria-label="Walk through the residence">
-  <canvas id="pc"></canvas><div id="hsw"></div><div id="pins"></div><div id="pinCard" class="glass"><b></b><span></span></div>
+  <canvas id="pc"></canvas><div id="scrl"><i></i></div><div id="hsw"></div><div id="pins"></div><div id="pinCard" class="glass"><b></b><span></span></div>
   <div id="tTop"><div class="brand">MEHRAB<span id="tLv"></span></div><div class="hd"><button class="pill glass snd" aria-pressed="false">Sound off</button><button class="pill glass" id="back">&#8592; Back to tower</button></div></div>
   <div id="rooms" class="glass" role="group" aria-label="Jump to a room"></div>
-  <div id="tCard" class="glass"><div class="lb" id="tK"></div><h2 id="tR"></h2><p id="tD"></p><p class="lb how"><span class="h2d">Drag to look around. Tap a ring or the plan to move.</span><span class="h3d">Drag to look. Click the floor to walk there, or walk with the arrow keys.</span><span class="h3t">Drag to look. Tap the floor to walk there.</span></p><div class="acts"><button id="auto" aria-pressed="false">Guided tour</button><button id="pinT" aria-pressed="true">Details</button><a id="enq2" target="_blank" rel="noopener">Enquire</a></div></div>
+  <div id="tCard" class="glass"><div class="lb" id="tK"></div><h2 id="tR"></h2><p id="tD"></p><p class="lb how"><span class="h2d">Drag to look around. Tap a ring or the plan to move.</span><span class="h3d">Scroll to walk through the home. Drag to look, click the floor to walk there.</span><span class="h3t">Drag to look. Tap the floor to walk there.</span></p><div class="acts"><button id="auto" aria-pressed="false">Guided tour</button><button id="pinT" aria-pressed="true">Details</button><a id="enq2" target="_blank" rel="noopener">Enquire</a></div></div>
   <div id="map" class="glass"><button id="mapX" aria-pressed="false">Plan</button><div class="mw"><img src="map.jpg" alt="Floor plan of the residence" draggable="false"><div id="cone"></div></div></div>
   <p id="how3" class="glass lb" aria-hidden="true"><span class="h3d">Click the floor to walk there<i></i><b>&#8593;</b><b>&#8595;</b> walk<i></i><b>&#8592;</b><b>&#8594;</b> turn</span><span class="h3t">Tap the floor to walk there. Drag to look around.</span></p>
   <p id="tLoad" class="lb">Opening the door</p>
@@ -867,7 +867,7 @@ const PINS=[
 const ROUTE=[['door',-2.4],['pass',-1.9],['hall',-.8],['kitchen',2.3],['art',.8],['west',1.2],['view',0],['door',.3],['t1',0],['tw',-.9],['t1',1.2],['t2',-.5],['t3',3.14],['b2',3.1],['b3',-2.2],['b2',-2.4],['b1',1.3],['bath',1.75],['bath2',-2.66]];
 const ROOMS=[["Living", "view"], ["Kitchen", "kitchen"], ["Terrace", "t1"], ["Bedroom", "b2"], ["Bathroom", "bath"]];
 const NAV={"x0":-0.4,"y1":12.6,"cs":0.05,"w":296,"h":260,"names":["entry","kitchen","hall","west","view","door","pass","cook","art","t2","tw","b3","bath2","t1","t3","b1","b2","bath","x00","x01","x02","x03","x04","x05","x06","x07","x08","x09","x10","x11"],"live":["entry","kitchen","hall","west","view","door","pass","cook","art","t2","tw","b3","t1","t3","b1","b2","x00","x01","x02","x03","x04","x05","x06","x07","x08","x09","x10"]};
-const NB={};for(const k in NODES)NB[k]=[];for(const [a,b] of LINKS){NB[a].push(b);NB[b].push(a)}
+const NB={};for(const k in NODES)NB[k]=[];for(const [a,b] of LINKS){NB[a].push(b);NB[b].push(a)}window.__NODES=NODES;
 const IDS=Object.keys(NODES),NAMED=IDS.filter(k=>!NODES[k][4]);
 const EYE=1.55,D2R=Math.PI/180,pc=$('#pc'),hsw=$('#hsw'),pinw=$('#pins'),card=$('#pinCard'),el=$('#tour');
 let gl,loc={},ok=false,tex={},order=[],W3OK=false;
@@ -964,7 +964,7 @@ function route(gx,gy){let sx=P[0],sy=P[1];if(!walkable(sx,sy)){const s=nearestWa
   let R=out;for(let k=0;k<2;k++){const n=[R[0]];for(let a=1;a<R.length-1;a++){const p=R[a-1],c=R[a],q=R[a+1],lp=Math.hypot(p[0]-c[0],p[1]-c[1]),lq=Math.hypot(q[0]-c[0],q[1]-c[1]),cu=Math.min(.25,.45/Math.max(lp,1e-3)),cv=Math.min(.25,.45/Math.max(lq,1e-3));
       const u=[c[0]+(p[0]-c[0])*cu,c[1]+(p[1]-c[1])*cu],v=[c[0]+(q[0]-c[0])*cv,c[1]+(q[1]-c[1])*cv];if(clearLine(u[0],u[1],v[0],v[1]))n.push(u,v);else n.push(c)}n.push(R[R.length-1]);R=n}
   const cum=[0];for(let a=1;a<R.length;a++)cum.push(cum[a-1]+Math.hypot(R[a][0]-R[a-1][0],R[a][1]-R[a-1][1]));return{pts:R,cum,len:cum[cum.length-1]}}
-function halt(){if(path){const r=path.res;path=null;r(false)}}
+function halt(){SCR.on=false;if(path){const r=path.res;path=null;r(false)}}
 /* Standing still, the picture is only as good as the photo it comes from, so a walk always ends on a standpoint:
    the one that lies the way the walker was going, if there is one within reach, else simply the nearest. */
 let rest=true,mdx=0,mdy=0;const hd=[0,1];          // hd: the direction of the last movement
@@ -977,11 +977,41 @@ function restOn(){rest=true;let best=null,bs=1e9;const fresh=performance.now()-l
   path={pts:[[P[0],P[1]],[n[0],n[1]]],cum:[0,d],len:d,t:0,T:.26+d*.5,res:()=>{},ease:1};dst.x=n[0];dst.y=n[1]}
 /* walk to a spot. face: turn to look where the walk leads (used when the spot was picked on the plan, not in the view) */
 function go(gx,gy,o={}){if(!NAVD)return Promise.resolve(null);halt();const r=route(gx,gy);if(!r)return Promise.resolve(null);if(r.len<.04)return Promise.resolve(true);      // null: no way there; false: stopped on the way; true: arrived
-  const T=Math.min(o.face?4.8:2.2,Math.max(.55,.36+r.len/(o.slow?1.5:o.face?3.4:4)));vf=vs=0;rest=false;
+  const T=Math.min(o.face?4.8:2.6,Math.max(.6,.45+r.len/(o.slow?1.4:o.face?3:3.2)));vf=vs=0;rest=false;
   for(const id of IDS){const n=NODES[id];if(Math.abs(n[0]-gx)+Math.abs(n[1]-gy)<.02){loadTex(id,2).catch(()=>{});break}}      // the full-size photo of the place being walked to, ready for arrival
   return new Promise(res=>{path={...r,t:0,T,res,face:!!o.face,end:o.end};dst.x=gx;dst.y=gy})}
 const near=(a,b)=>{let d=(b-a)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return a+d};
 function along(s){const c=path.cum;let i=1;while(i<c.length-1&&c[i]<s)i++;const a=path.pts[i-1],b=path.pts[i],l=c[i]-c[i-1]||1,f=Math.max(0,Math.min(1,(s-c[i-1])/l));return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+/* ---------- scroll tour (v8): the wheel walks one route through every room and comes to rest on photo standpoints ---------- */
+const TOURSTOPS=['door','view','west','art','kitchen','entry','cook','hall','b1','bath','bath2','b1','b3','b2','t3','t2','t1','tw'];
+const TOURYAW=[205,350,162,35,105,15,2,60,48,97,251,43,255,348,215,270,340,110].map(v=>v*Math.PI/180);      // where each stop looks: the room at its best, chosen from each photo's open views
+const SCR={on:false,pts:null,cum:null,len:0,stopS:[],sT:0,sC:0,lastW:0,off:[0,0],bar:null,dragAt:0};
+const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+function chaikin(p,it){for(let k=0;k<it;k++){if(p.length<3)break;const o=[p[0]];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];o.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]])}o.push(p[p.length-1]);p=o}return p}
+function buildTour(){const sv=[P[0],P[1]],pts=[],si=[];
+  for(let i=0;i<TOURSTOPS.length;i++){const n=NODES[TOURSTOPS[i]];if(!i){pts.push([n[0],n[1]]);si.push(0);continue}
+    const a=NODES[TOURSTOPS[i-1]];P[0]=a[0];P[1]=a[1];const r=route(n[0],n[1]);const seg=r&&r.pts?r.pts.map(q=>[q[0],q[1]]):[[a[0],a[1]],[n[0],n[1]]];
+    let sm=chaikin(seg,2);if(!sm.every(q=>walkable(q[0],q[1])))sm=seg;for(let j=1;j<sm.length;j++)pts.push(sm[j]);si.push(pts.length-1)}
+  P[0]=sv[0];P[1]=sv[1];const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  SCR.pts=pts;SCR.cum=cum;SCR.len=cum[cum.length-1];SCR.stopS=si.map(i=>cum[i]);SCR.bar=$('#scrl')}
+function tourAt(s){const c=SCR.cum,p=SCR.pts;s=Math.max(0,Math.min(SCR.len,s));let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m]<s)lo=m;else hi=m}const l=c[hi]-c[lo]||1,f=(s-c[lo])/l;return[p[lo][0]+(p[hi][0]-p[lo][0])*f,p[lo][1]+(p[hi][1]-p[lo][1])*f]}
+function tourNear(x,y){let best=0,bd=1e9;for(let i=0;i<SCR.pts.length-1;i++){const a=SCR.pts[i],b=SCR.pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy||1,f=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l2)),d=Math.hypot(x-a[0]-dx*f,y-a[1]-dy*f);if(d<bd-1e-6){bd=d;best=SCR.cum[i]+f*Math.sqrt(l2)}}return best}
+function startScroll(){if(SCR.on)return true;if(!NAVD)return false;if(!SCR.pts)buildTour();halt();SCR.on=true;rest=false;const s=tourNear(P[0],P[1]),q=tourAt(s);SCR.sC=SCR.sT=s;SCR.off=[P[0]-q[0],P[1]-q[1]];return true}
+function scrollStep(dt){const now=performance.now();
+  if(now-SCR.lastW>700){let b=SCR.stopS[0];for(const v of SCR.stopS)if(Math.abs(v-SCR.sT)<Math.abs(b-SCR.sT))b=v;SCR.sT+=(b-SCR.sT)*Math.min(1,dt*3)}      // quiet wheel: settle on the nearest standpoint, where the picture is exactly its photo
+  const prev=SCR.sC;SCR.sC+=(SCR.sT-SCR.sC)*Math.min(1,dt*3.2);if(Math.abs(SCR.sT-SCR.sC)<5e-4)SCR.sC=SCR.sT;
+  const g=Math.min(1,dt*4);SCR.off[0]-=SCR.off[0]*g;SCR.off[1]-=SCR.off[1]*g;
+  const p=tourAt(SCR.sC),x=p[0]+SCR.off[0],y=p[1]+SCR.off[1];mdx=x-P[0];mdy=y-P[1];const l=Math.hypot(mdx,mdy);if(l>1e-5){hd[0]=mdx/l;hd[1]=mdy/l;lastMoveT=now;idle=0}P[0]=x;P[1]=y;
+  const v=Math.abs(SCR.sC-prev)/Math.max(dt,1e-3);
+  /* where to look: leaving a stop the camera keeps that stop's view, on the way it looks where it is going, arriving it turns to the next stop's view.
+     A drag by the visitor since the last scroll wins until they scroll again. */
+  if(!drag&&SCR.dragAt<SCR.lastW){const S=SCR.stopS;let i=0;while(i<S.length-2&&S[i+1]<=SCR.sC)i++;
+    const f=Math.max(0,Math.min(1,(SCR.sC-S[i])/Math.max(1e-3,S[i+1]-S[i]))),q=tourAt(Math.min(SCR.len,SCR.sC+1.1)),dx=q[0]-p[0],dy=q[1]-p[1];
+    const ya=dx*dx+dy*dy>.01?Math.atan2(dx,dy):TOURYAW[i+1],w0=1-sstep(0,.32,f),w1=sstep(.58,1,f),wp=Math.max(0,1-w0-w1);
+    const cx=w0*Math.cos(TOURYAW[i])+w1*Math.cos(TOURYAW[i+1])+wp*Math.cos(ya),sx=w0*Math.sin(TOURYAW[i])+w1*Math.sin(TOURYAW[i+1])+wp*Math.sin(ya);
+    const ty=near(yaw,Math.atan2(sx,cx));yaw+=(ty-yaw)*Math.min(1,dt*(v>.05?3.2:2.2));pit+=(-.05-pit)*Math.min(1,dt*2)}
+  if(SCR.bar){SCR.bar.firstChild.style.width=(SCR.sC/(SCR.len||1)*100).toFixed(2)+'%';SCR.bar.classList.toggle('on',now-SCR.lastW<1800||v>.05)}}
+function r3d(t){if(!window.R3||!R3.ready||QS.get('r3')==='0')return false;return R3.draw({p:[P[0],P[1],EYE],yaw,pit,fov,w:pc.width,h:pc.height,cur:[ptr.x,ptr.y,.27,ptr.a],dst:[dst.x,dst.y,.2*(1+.1*Math.sin(t/240)),dst.a*.9],time:(t/1000)%600,anim:RM?0:1,op:pc.style.opacity})}
 function stepMove(dt){
   if(path){const nowT=performance.now();path.t=Math.min(1,path.t+Math.min(.25,(nowT-(path.at||nowT-dt*1000))/1000)/path.T);path.at=nowT;const k=path.t,e=path.ease?1-(1-k)**3:k*k*k*(k*(k*6-15)+10),s=e*path.len,p=along(s);mdx=p[0]-P[0];mdy=p[1]-P[1];{const l=Math.hypot(mdx,mdy);if(l>1e-4){hd[0]=mdx/l;hd[1]=mdy/l}}P[0]=p[0];P[1]=p[1];lastMoveT=performance.now();idle=0;
     if(path.face&&!drag){const q=along(Math.min(path.len,s+.9)),dx=q[0]-p[0],dy=q[1]-p[1];
@@ -1070,11 +1100,11 @@ function frame3(t,dt){
      must not be mistaken for a slow graphics chip, or the picture would be made coarser for nothing */
   {const tk=t-lastTick;lastTick=t;if(!drewPrev&&tk>3&&tk<120)beat+=(tk-beat)*.08}
   if(!drag&&!busy&&!auto){yaw+=vy;pit=clampP(pit+vp);vy*=.92;vp*=.92;if(Math.abs(vy)<2e-5)vy=0;if(Math.abs(vp)<2e-5)vp=0;idle+=dt;if(idle>8&&!RM&&!path)yaw+=dt*.02}
-  if(!busy)stepMove(dt);
+  if(!busy){if(SCR.on)scrollStep(dt);else stepMove(dt)}
   ptr.a+=((ptr.on&&!path&&!drag&&!auto?1:0)-ptr.a)*Math.min(1,dt*14);if(ptr.a<.004)ptr.a=0;
   if(ptr.on){const g=Math.min(1,dt*16);ptr.x+=(ptr.tx-ptr.x)*g;ptr.y+=(ptr.ty-ptr.y)*g;if(Math.abs(ptr.tx-ptr.x)+Math.abs(ptr.ty-ptr.y)<.004){ptr.x=ptr.tx;ptr.y=ptr.ty}const dx=ptr.x-P[0],dy=ptr.y-P[1],l=Math.hypot(dx,dy)||1;ptr.dx=dx/l;ptr.dy=dy/l}dst.a+=((path?1:0)-dst.a)*Math.min(1,dt*9);if(dst.a<.004)dst.a=0;
   size();const L=layers(dt);if(!L.length)return;if(L[0].id!==cur||!room)setRoom(L[0].id);
-  const key=[P[0].toFixed(4),P[1].toFixed(4),yaw.toFixed(5),pit.toFixed(5),fov.toFixed(4),pc.width,pc.height,texV,L.map(l=>l.id+l.w.toFixed(3)+(l.dep?1:0)).join(),ptr.a.toFixed(3),ptr.x.toFixed(3),ptr.y.toFixed(3),dst.a.toFixed(3),dst.a>0?Math.round(t/40):0,busy?1:0,auto?1:0,pinOn?1:0,L[0].msk&&!hold?Math.round(t/33):0,spd>0?Math.round(t/16):0].join();
+  const key=[P[0].toFixed(4),P[1].toFixed(4),yaw.toFixed(5),pit.toFixed(5),fov.toFixed(4),pc.width,pc.height,texV,L.map(l=>l.id+l.w.toFixed(3)+(l.dep?1:0)).join(),ptr.a.toFixed(3),ptr.x.toFixed(3),ptr.y.toFixed(3),dst.a.toFixed(3),dst.a>0?Math.round(t/40):0,busy?1:0,auto?1:0,pinOn?1:0,L[0].msk&&!hold?Math.round(t/33):0,spd>0?Math.round(t/16):0,window.R3?(R3.ver||0)+'/'+(R3.anim?Math.round(t/16):0):0].join();
   const drew=key!==lastKey;
   if(drew){lastKey=key;
     /* Frame time is measured only between two frames drawn one straight after the other. A slow machine steps down a ladder and
@@ -1092,7 +1122,7 @@ function frame3(t,dt){
     /* speed, eased, sets the smear; its centre is where the direction of travel meets the screen (far off to one side when sidestepping, which gives a level smear) */
     const sp=dt>0&&performance.now()-lastMoveT<120?Math.hypot(mdx,mdy)/dt:0;spd+=(Math.min(sp,4)-spd)*Math.min(1,dt*7);if(spd<.03)spd=0;
     const c3=cam3,fz=hd[0]*c3.fw[0]+hd[1]*c3.fw[1],fd=Math.abs(fz)<.06?(fz<0?-.06:.06):fz,ctr=[.5+.5*(hd[0]*c3.ri[0]+hd[1]*c3.ri[1])/fd/c3.tx,.5+.5*(hd[0]*c3.up[0]+hd[1]*c3.up[1])/fd/c3.ty];
-    W3.draw(cam3,L,{mx:flat?[2,1]:WMODE&&L.length>1?[1,MXO]:[0,0],blur:RM||NOBLUR?0:Math.min(.045,spd*.016),ctr,time:(t/1000)%600,anim:1,tm:RM?0:(t%1000)/1000,cur:[ptr.x,ptr.y,.27,ptr.a],dst:[dst.x,dst.y,.2*(1+.1*Math.sin(t/240)),flat?0:dst.a*.9],dir:[ptr.dx,ptr.dy]},pc.width,pc.height);place3();
+    if(!r3d(t))W3.draw(cam3,L,{mx:flat?[2,1]:WMODE&&L.length>1?[1,MXO]:[0,0],blur:RM||NOBLUR?0:Math.min(.045,spd*.016),ctr,time:(t/1000)%600,anim:1,tm:RM?0:(t%1000)/1000,cur:[ptr.x,ptr.y,.27,ptr.a],dst:[dst.x,dst.y,.2*(1+.1*Math.sin(t/240)),flat?0:dst.a*.9],dir:[ptr.dx,ptr.dy]},pc.width,pc.height);place3();
     if(hover&&!moving()&&idle<4&&camKey!==(camKey=key.split(',').slice(0,8).join()))hover.d=true}
   if(hover&&hover.d&&!drag&&!path&&!busy&&!auto&&NAVD)point();
   drewPrev=drew;wantHi()}
@@ -1158,17 +1188,19 @@ $('#auto').addEventListener('click',runAuto);
 $('#pinT').addEventListener('click',e=>{const on=document.body.classList.toggle('nopins');e.currentTarget.setAttribute('aria-pressed',!on)});
 pinw.addEventListener('click',e=>{const b=e.target.closest('.pin');if(!b)return;$$('.pin.on').forEach(x=>x.classList.remove('on'));if(pinOn===b){pinOn=null;card.classList.remove('on');return}pinOn=b;b.classList.add('on');card.querySelector('b').textContent=b._p.t;card.querySelector('span').textContent=b._p.d;lastKey=''});
 pc.addEventListener('pointerdown',e=>{stopAuto();if(pinOn){pinOn.classList.remove('on');pinOn=null;card.classList.remove('on')}if(busy)return;drag={x:e.clientX,y:e.clientY};moved=false;pc.setPointerCapture(e.pointerId);pc.classList.add('drag');vy=vp=0;idle=0});
-pc.addEventListener('pointermove',e=>{if(!drag){if(W3OK&&e.pointerType!=='touch')hover={x:e.clientX,y:e.clientY,d:true};return}const k=fov/pc.clientHeight,dx=(e.clientX-drag.x)*k,dy=(e.clientY-drag.y)*k;if(Math.abs(dx)+Math.abs(dy)>.006)moved=true;yaw-=dx;pit=clampP(pit+dy);vy=-dx;vp=dy;drag.x=e.clientX;drag.y=e.clientY;idle=0});
+pc.addEventListener('pointermove',e=>{if(!drag){if(W3OK&&e.pointerType!=='touch')hover={x:e.clientX,y:e.clientY,d:true};return}const k=fov/pc.clientHeight,dx=(e.clientX-drag.x)*k,dy=(e.clientY-drag.y)*k;if(Math.abs(dx)+Math.abs(dy)>.006)moved=true;yaw-=dx;SCR.dragAt=performance.now();pit=clampP(pit+dy);vy=-dx;vp=dy;drag.x=e.clientX;drag.y=e.clientY;idle=0});
 pc.addEventListener('pointerleave',()=>{hover=null;ptr.on=0});
 pc.addEventListener('pointerup',e=>{pc.classList.remove('drag');if(!drag)return;drag=null;if(moved||busy)return;
   if(W3OK&&NAVD){const a=aimAt(e.clientX,e.clientY),b=a&&spotFor(a);if(a){ptr.on=0;go(b?b[0]:a.x,b?b[1]:a.y)}return}
   const a=clickDir(e);let best=null,bd=.62;for(const to of NB[cur]){let d=Math.abs(near(a,dirOf(to).y)-a);if(d<bd){bd=d;best=to}}if(best)W3OK?jump(best):walk(best,true)});
 pc.addEventListener('pointercancel',()=>{drag=null;pc.classList.remove('drag')});
-pc.addEventListener('wheel',e=>{e.preventDefault();if(busy)return;stopAuto();fov=Math.max(.7,Math.min(1.8,fov+e.deltaY*.0012));idle=0},{passive:false});
+pc.addEventListener('wheel',e=>{e.preventDefault();if(busy)return;stopAuto();if(e.ctrlKey||!W3OK||!startScroll()){fov=Math.max(.7,Math.min(1.8,fov+e.deltaY*.0012));idle=0;return}
+  const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?600:1);SCR.sT=Math.max(0,Math.min(SCR.len,SCR.sT+dy*.009));SCR.lastW=performance.now();idle=0;ptr.on=0},{passive:false});
 el.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b){stopAuto();goNode(b.dataset.to)}});
 function step(back){let best=null,bd=.9;const h=back?yaw+Math.PI:yaw;for(const to of NB[cur]){const d=Math.abs(near(h,dirOf(to).y)-h);if(d<bd){bd=d;best=to}}if(best)W3OK?jump(best):walk(best,!back)}
 addEventListener('keydown',e=>{if(!on)return;if(e.key==='Escape'){e.preventDefault();return leave()}const k=e.key.length===1?e.key.toLowerCase():e.key;
   if(e.target.closest&&e.target.closest('a')||e.ctrlKey||e.metaKey||e.altKey)return;const s=.045;
+  if((k==='PageDown'||k==='PageUp'||k===' '&&!(e.target.closest&&e.target.closest('button')))&&W3OK&&!busy){e.preventDefault();stopAuto();if(!startScroll())return;const t=SCR.sT,st=SCR.stopS,nx=k==='PageUp'?[...st].reverse().find(v=>v<t-.05):st.find(v=>v>t+.05);if(nx!=null)SCR.sT=nx;SCR.lastW=performance.now()-300;return}
   if(W3OK&&NAVD){if(MOVE.has(k)){const first=!keys.has(k);if(first){stopAuto();halt();kt[k]=e.timeStamp}keys.add(k);idle=0;ptr.on=0;e.preventDefault();
       if(first&&!busy){const f=k==='ArrowUp'||k==='w'?1:k==='ArrowDown'||k==='s'?-1:0,sd=k==='d'?1:k==='a'?-1:0;if(f||sd){const sy=Math.sin(yaw),cy=Math.cos(yaw);stepDir(sy*f+cy*sd,cy*f-sy*sd)}}return}}
   else if(k==='ArrowLeft'||k==='a'){stopAuto();vy=-s;idle=0}else if(k==='ArrowRight'||k==='d'){stopAuto();vy=s;idle=0}
@@ -1221,6 +1253,10 @@ async function loadKey(n){const m=KEYS[n];if(!m)return false;try{
   for(let d=2;d<=NK/2;d++)for(const j of new Set([d,NK-d]))await loadKey(kname(j));
   fly.loadOut()})();
 window.__d={bars,layFilm,band,zoomMs,zoomLens,RESTFOV,LANDFOV,TW3,tour,enter,leave,turn,animTo,F,floorAt,fly,V,flyPose,setZoom,resetView,get pos(){return pos},set pos(v){pos=v;dirty=true},get cam(){return cam},redraw(){dirty=true}};
+</script>
+<script type="module">
+if(new URLSearchParams(location.search).get('r3')!=='0'){let started=false;const go=async()=>{if(started||!window.__NODES)return;started=true;try{await import('./room/r3.js');await window.R3.init({nodes:window.__NODES,base:'',after:document.getElementById('pc')})}catch(e){console.warn('3D room view off',e)}};
+  if(document.readyState==='complete')setTimeout(go,1200);else addEventListener('load',()=>setTimeout(go,1200));addEventListener('pointerdown',()=>setTimeout(go,50),{once:true})}
 </script>
 </body>
 </html>
