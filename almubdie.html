@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Al Mubdie One · a working store, counter and repair desk</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121821;--line:#223041;--ink:#e8eef5;--mute:#8ea0b4;--acc:#2de2a6;--acc2:#ffb84d;--bad:#ff6b6b;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}
+.banner{background:#1a2230;color:var(--mute);font-size:12.5px;text-align:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.hero{padding:64px 0 40px}
+.kicker{color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:12px 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em;margin-bottom:10px}
+.lede{color:var(--mute);font-size:17px;max-width:720px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+.stat b{display:block;font-size:28px;color:var(--ink)}
+.stat span{color:var(--mute);font-size:13px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font-size:16px;margin-bottom:6px}
+.card .p{color:var(--mute);font-size:14px}
+.card .fix{margin-top:10px;font-size:14px;color:var(--acc)}
+.card .fix:before{content:"Fix: ";font-weight:700}
+.notpic{display:inline-block;background:var(--acc);color:#04140e;font-weight:800;padding:4px 10px;border-radius:99px;font-size:12px;margin-bottom:10px}
+.stage{display:grid;grid-template-columns:340px 1fr;gap:22px;margin-top:22px;align-items:start}
+@media(max-width:900px){.stage{grid-template-columns:1fr}}
+.phone{background:#05080c;border:10px solid #1c2633;border-radius:38px;height:660px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.sb{display:flex;justify-content:space-between;font-size:12px;color:#cfd8e3;padding:8px 18px 4px}
+.ptabs{display:flex;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line)}
+.ptabs button,.ctabs button{flex:1;background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:7px 6px;font-size:12.5px;cursor:pointer}
+.ptabs button.on,.ctabs button.on{background:var(--acc);color:#04140e;border-color:var(--acc);font-weight:700}
+.pbody{flex:1;overflow:auto;padding:12px}
+.console{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-height:660px;display:flex;flex-direction:column}
+.cbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0e141c;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:50%;background:#2b3746}
+.url{margin-left:8px;background:#151d28;border:1px solid var(--line);border-radius:8px;padding:4px 10px;flex:1}
+.ctabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctabs button{flex:0 1 auto;padding:7px 12px}
+.cbody{padding:16px;flex:1;overflow:auto}
+.prod{background:#0f151d;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.prod .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prod h4{font-size:14.5px}
+.price{font-weight:800;font-size:18px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tag.ok{color:var(--acc);border-color:#1f5a47}
+.tag.low{color:var(--acc2);border-color:#6a4b1c}
+.tag.no{color:var(--bad);border-color:#5d2626}
+.stock{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.btn{background:var(--acc);color:#04140e;border:0;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13.5px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input{background:#0f151d;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 10px;font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:12.5px}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%{background:rgba(45,226,166,.28)}100%{background:transparent}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#0f1a16;border:1px solid #1f5a47;color:var(--acc);padding:10px 16px;border-radius:12px;font-size:14px;transition:.35s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--mute);cursor:pointer}
+.step.on{border-color:var(--acc);color:var(--acc)}
+.wa{background:#0b141a;border-radius:12px;padding:10px}
+.bub{max-width:86%;padding:8px 10px;border-radius:10px;margin:6px 0;font-size:13px}
+.bub.in{background:#1f2c34}
+.bub.out{background:#005c4b;margin-left:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#0f151d;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{font-size:22px;display:block}
+.kpi span{color:var(--mute);font-size:12.5px}
+.bars .b{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.bars .b i{display:block;height:10px;background:var(--acc);border-radius:6px}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.road .card b{color:var(--acc);font-size:13px}
+.cta{background:linear-gradient(135deg,#102018,#121821);border:1px solid #1f5a47;border-radius:18px;padding:28px;margin-top:10px}
+footer{color:var(--mute);font-size:12.5px;padding:28px 0 40px;border-top:1px solid var(--line)}
+.muted{color:var(--mute)}
+.qr{width:120px;height:120px;background:
+repeating-linear-gradient(90deg,#e8eef5 0 6px,transparent 6px 12px),repeating-linear-gradient(0deg,#e8eef5 0 6px,transparent 6px 14px);opacity:.85;border-radius:6px;margin:8px auto}
+</style>
+</head>
+<body>
+<div class="banner">Concept prepared for Al Mubdie Scooters by The Beyond Horizon. Not affiliated. Sample data and sample prices only.</div>
+
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Al Mubdie One</div>
+  <h1>One price. Live stock in every branch.<br>One system behind your store.</h1>
+  <p class="lede">Today a customer can see one price on your website, another at a branch counter and a third on WhatsApp. Your reviews mention it. Below is a working system that fixes that, built on top of the Shopify store you already have. Click through it.</p>
+  <div class="stats">
+    <div class="stat"><b>3</b><span>branches: Sharjah, Dubai, Abu Dhabi</span></div>
+    <div class="stat"><b>42</b><span>models on your store today</span></div>
+    <div class="stat"><b>108K</b><span>people following your Facebook page</span></div>
+    <div class="stat"><b>1</b><span>price list we would give you</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>What we saw from the outside</h2>
+  <p class="muted">Everything here comes from your public store, pages and reviews.</p>
+  <div class="cards">
+    <div class="card"><h3>Different prices in different places</h3><p class="p">Both reviews on your Facebook page compare the branch price with the online price. Prices live in the store, in posts, at three counters and in WhatsApp chats.</p><p class="fix">one price list. Change it once and the store, every counter and the WhatsApp desk update together.</p></div>
+    <div class="card"><h3>No branch stock online</h3><p class="p">Your store offers free pickup at any branch, but a customer can't see which branch actually has the scooter, so they call or drive over.</p><p class="fix">live stock per branch on every product page, with "reserve for pickup".</p></div>
+    <div class="card"><h3>Counters are not connected</h3><p class="p">A sale at the Dubai counter doesn't change what Sharjah or the website shows, so the same last unit can be sold twice.</p><p class="fix">a counter app for each branch. Every sale updates stock everywhere in seconds.</p></div>
+    <div class="card"><h3>Orders spread across WhatsApp</h3><p class="p">Customers message to ask prices and order, and those chats don't become orders anyone can track.</p><p class="fix">a WhatsApp order desk where a chat becomes an order with one tap.</p></div>
+    <div class="card"><h3>Repairs with no booking</h3><p class="p">Your repair page lists three addresses but has no way to book a slot.</p><p class="fix">online repair booking by branch and time.</p></div>
+    <div class="card"><h3>Warranty by photos and order numbers</h3><p class="p">Claims go through email or WhatsApp with an order number and photos, checked by hand.</p><p class="fix">a QR on every scooter. Scan it and the warranty, service history and claim open at once.</p></div>
+  </div>
+</section>
+
+<section id="demo">
+  <span class="notpic">This is not a picture</span>
+  <h2>Run a day at Al Mubdie</h2>
+  <p class="muted">The phone is your customer. The screen beside it is your branches and your office. Follow the steps, or click anywhere you like.</p>
+  <div class="steps" id="steps">
+    <span class="step on" data-s="1">1. Customer checks a scooter</span>
+    <span class="step" data-s="2">2. Reserve at Dubai</span>
+    <span class="step" data-s="3">3. Dubai counter sells it</span>
+    <span class="step" data-s="4">4. Change one price</span>
+    <span class="step" data-s="5">5. WhatsApp order</span>
+    <span class="step" data-s="6">6. Scan for warranty</span>
+  </div>
+
+  <div class="stage">
+    <div class="phone">
+      <div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div>
+      <div class="ptabs">
+        <button class="on" data-p="shop">Store</button>
+        <button data-p="wa">WhatsApp</button>
+        <button data-p="repair">Repair</button>
+      </div>
+      <div class="pbody" id="pbody"></div>
+    </div>
+
+    <div class="console">
+      <div class="cbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url" id="curl">one.almubdie.ae / counter</span></div>
+      <div class="ctabs">
+        <button class="on" data-c="counter">Branch counter</button>
+        <button data-c="prices">Price list</button>
+        <button data-c="desk">WhatsApp desk</button>
+        <button data-c="service">Repairs and warranty</button>
+        <button data-c="owner">Owner view</button>
+      </div>
+      <div class="cbody" id="cbody"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Where it goes after that</h2>
+  <p class="muted">Built in phases, on your Shopify store, and you own the system and the data.</p>
+  <div class="road">
+    <div class="card"><b>Phase 1</b><h3>One price list, live branch stock, counter app</h3><p class="p">The core of everything above: the store, three counters and you, all reading the same prices and stock.</p></div>
+    <div class="card"><b>Phase 2</b><h3>WhatsApp order desk</h3><p class="p">Every chat that asks for a price or orders becomes a tracked order, assigned to a branch.</p></div>
+    <div class="card"><b>Phase 3</b><h3>Scooter QR, repairs, warranty, owner dashboard</h3><p class="p">Each scooter gets a record from sale to every service visit. Claims take a scan, not a photo hunt.</p></div>
+    <div class="card"><b>After that</b><h3>Your tech team, every month</h3><p class="p">New branches, spare parts stock, a loyalty programme for riders, rentals or a trade in scheme, whenever you are ready.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="cta">
+    <h2>Built for Al Mubdie Scooters</h2>
+    <p class="lede">We are The Beyond Horizon, a software studio in India. Our CTO is an IIT Roorkee graduate who works on the builds himself. We built ordering for Mai Cafe in Milwaukee and a B2B ordering system for Aekshea Foods in Austria. Your version would use your real models, prices and branches.</p>
+    <p style="margin-top:16px"><a class="btn" href="https://wa.me/917597392744?text=Yes%2C%20let%27s%20start%20Al%20Mubdie%20One">Reply yes on WhatsApp</a> &nbsp; <a class="btn ghost" href="mailto:contact@thebeyondhorizon.com?subject=Al%20Mubdie%20One">Email us</a></p>
+    <p class="muted" style="margin-top:14px">Mohit Meena, Co-founder, The Beyond Horizon</p>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">The Beyond Horizon · QuantGPT Technologies · Ajmer and Jaipur, India<br>Concept only. Sample data and sample prices. Not affiliated with Al Mubdie Scooters.</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const BR=["Sharjah","Dubai","Abu Dhabi"];
+const S={
+ prods:[
+  {id:"g2",name:"KuKirin G2 (sample)",price:2399,stock:{Sharjah:3,Dubai:1,"Abu Dhabi":0}},
+  {id:"g4",name:"KuKirin G4 (sample)",price:3599,stock:{Sharjah:0,Dubai:2,"Abu Dhabi":4}},
+  {id:"g2m",name:"KuKirin G2 Master (sample)",price:4299,stock:{Sharjah:2,Dubai:0,"Abu Dhabi":1}}
+ ],
+ res:[],sales:[],orders:[{id:"WA-1042",from:"+971 50 *** 1180",msg:"Price of G4? Delivery to Al Nahda Sharjah tomorrow?",status:"new"}],
+ repairs:[],branch:"Dubai",phone:"shop",con:"counter",chat:[{t:"in",m:"Hi, how much is the G4 and can you deliver to Al Nahda Sharjah tomorrow?"}],scanned:false
+};
+const aed=n=>"AED "+n.toLocaleString();
+const P=id=>S.prods.find(p=>p.id===id);
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2400)}
+function tag(n){return n==0?'<span class="tag no">0</span>':n<=1?'<span class="tag low">'+n+'</span>':'<span class="tag ok">'+n+'</span>'}
+
+function renderPhone(){
+ const b=document.getElementById("pbody");
+ document.querySelectorAll(".ptabs button").forEach(x=>x.classList.toggle("on",x.dataset.p===S.phone));
+ if(S.phone==="shop"){
+  b.innerHTML='<div class="muted" style="font-size:12px;margin-bottom:8px">almubdiescooters.com · same price in store, at every branch and on WhatsApp</div>'+
+  S.prods.map(p=>'<div class="prod" id="pp-'+p.id+'"><div class="row"><h4>'+p.name+'</h4><span class="price">'+aed(p.price)+'</span></div>'+
+  '<div class="stock">'+BR.map(br=>'<span class="tag '+(p.stock[br]==0?'no':p.stock[br]<=1?'low':'ok')+'">'+br+': '+p.stock[br]+'</span>').join("")+'</div>'+
+  '<div style="display:flex;gap:6px;margin-top:10px"><select id="sel-'+p.id+'">'+BR.map(br=>'<option'+(p.stock[br]==0?' disabled':'')+(br==="Dubai"?' selected':'')+'>'+br+'</option>').join("")+'</select>'+
+  '<button class="btn" onclick="reserve(\''+p.id+'\')">Reserve for pickup</button></div></div>').join("")+
+  (S.res.length?'<div class="card" style="padding:12px"><b>Your reservations</b>'+S.res.map(r=>'<div class="muted" style="font-size:13px;margin-top:6px">'+r.code+' · '+P(r.id).name+' · '+r.br+' · '+(r.done?'collected':'held for 24 hours')+'</div>').join("")+'</div>':'');
+ }else if(S.phone==="wa"){
+  b.innerHTML='<div class="wa"><div class="muted" style="font-size:12px;margin-bottom:6px">Al Mubdie Scooters · business account</div>'+
+  S.chat.map(c=>'<div class="bub '+c.t+'">'+c.m+'</div>').join("")+'</div><p class="muted" style="font-size:12px;margin-top:8px">The reply comes from the WhatsApp desk on the right, with the same price as the store.</p>';
+ }else{
+  b.innerHTML='<div class="card" style="padding:12px"><b>Book a repair</b><div style="display:grid;gap:8px;margin-top:10px">'+
+  '<select id="rb">'+BR.map(x=>'<option>'+x+'</option>').join("")+'</select>'+
+  '<select id="rs"><option>Tomorrow 10:00</option><option>Tomorrow 13:00</option><option>Tomorrow 17:00</option></select>'+
+  '<select id="rp"><option>Battery not charging</option><option>Brake check</option><option>Puncture</option><option>Motor noise</option></select>'+
+  '<button class="btn" onclick="bookRepair()">Book slot</button></div></div>'+
+  (S.repairs.length?'<div class="card" style="padding:12px;margin-top:10px"><b>Your bookings</b>'+S.repairs.map(r=>'<div class="muted" style="font-size:13px;margin-top:6px">'+r.code+' · '+r.br+' · '+r.slot+' · '+r.problem+'</div>').join("")+'</div>':'')+
+  '<div class="card" style="padding:12px;margin-top:10px;text-align:center"><b>Your scooter QR</b><div class="qr"></div><div class="muted" style="font-size:12px">Under the deck. The branch scans it at the counter.</div></div>';
+ }
+}
+
+function renderConsole(){
+ const b=document.getElementById("cbody"),u=document.getElementById("curl");
+ document.querySelectorAll(".ctabs button").forEach(x=>x.classList.toggle("on",x.dataset.c===S.con));
+ if(S.con==="counter"){
+  u.textContent="one.almubdie.ae / counter / "+S.branch.toLowerCase().replace(" ","-");
+  const pend=S.res.filter(r=>r.br===S.branch&&!r.done);
+  b.innerHTML='<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><b>Counter:</b><select onchange="S.branch=this.value;renderConsole()">'+BR.map(x=>'<option'+(x===S.branch?' selected':'')+'>'+x+'</option>').join("")+'</select><span class="muted" style="font-size:13px">Prices come from the one list. Staff can\'t type a different price.</span></div>'+
+  '<h3 style="font-size:15px;margin:6px 0">Reservations to hand over</h3>'+
+  (pend.length?'<table><tr><th>Code</th><th>Scooter</th><th>Price</th><th></th></tr>'+pend.map(r=>'<tr class="flash"><td>'+r.code+'</td><td>'+P(r.id).name+'</td><td>'+aed(P(r.id).price)+'</td><td><button class="btn" onclick="handover(\''+r.code+'\')">Hand over and charge</button></td></tr>').join("")+'</table>':'<p class="muted">None yet. Reserve a scooter on the phone at '+S.branch+'.</p>')+
+  '<h3 style="font-size:15px;margin:18px 0 6px">Walk in sale</h3><table><tr><th>Scooter</th><th>Price</th><th>'+S.branch+'</th><th></th></tr>'+
+  S.prods.map(p=>'<tr id="cr-'+p.id+'"><td>'+p.name+'</td><td>'+aed(p.price)+'</td><td>'+tag(p.stock[S.branch])+'</td><td><button class="btn ghost" '+(p.stock[S.branch]==0?'disabled':'')+' onclick="walkin(\''+p.id+'\')">Sell one</button></td></tr>').join("")+'</table>';
+ }else if(S.con==="prices"){
+  u.textContent="one.almubdie.ae / price-list";
+  b.innerHTML='<p class="muted" style="margin-bottom:10px">One list for the store, all three counters and the WhatsApp desk. Change a price and watch the phone.</p><table><tr><th>Scooter</th><th>Price (AED)</th><th>Goes to</th></tr>'+
+  S.prods.map(p=>'<tr><td>'+p.name+'</td><td><input type="number" value="'+p.price+'" style="width:110px" onchange="setPrice(\''+p.id+'\',this.value)"></td><td class="muted">Store · Sharjah · Dubai · Abu Dhabi · WhatsApp</td></tr>').join("")+'</table>';
+ }else if(S.con==="desk"){
+  u.textContent="one.almubdie.ae / whatsapp-desk";
+  b.innerHTML='<table><tr><th>Chat</th><th>Message</th><th>Status</th><th></th></tr>'+S.orders.map(o=>'<tr class="'+(o.status==="new"?"flash":"")+'"><td>'+o.id+'<div class="muted" style="font-size:12px">'+o.from+'</div></td><td>'+o.msg+'</td><td>'+(o.status==="new"?'<span class="tag low">new</span>':'<span class="tag ok">order made</span>')+'</td><td>'+(o.status==="new"?'<button class="btn" onclick="makeOrder(\''+o.id+'\')">Quote and make order</button>':'')+'</td></tr>').join("")+'</table><p class="muted" style="margin-top:10px;font-size:13px">The quote uses the one price list and reserves stock at the nearest branch that has it.</p>';
+ }else if(S.con==="service"){
+  u.textContent="one.almubdie.ae / repairs";
+  b.innerHTML='<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" onclick="scan()">Scan scooter QR</button><span class="muted" style="font-size:13px;align-self:center">Simulates the counter scanner.</span></div>'+
+  (S.scanned?'<div class="card flash"><b>KuKirin G4 · serial KG4-2611-0381 (sample)</b><div class="muted" style="font-size:13px;margin-top:6px">Sold at Dubai, 14 Mar 2026 · order #10417</div><div style="margin-top:8px"><span class="tag ok">Warranty active: battery and motor, until 14 Mar 2027</span></div><div class="muted" style="font-size:13px;margin-top:8px">Service history: brake check, 2 Jun 2026 (Dubai)</div><button class="btn" style="margin-top:10px" onclick="toast(\'Warranty claim opened. Customer gets a WhatsApp update.\')">Open warranty claim</button></div>':'')+
+  '<h3 style="font-size:15px;margin:14px 0 6px">Repair bookings</h3>'+(S.repairs.length?'<table><tr><th>Code</th><th>Branch</th><th>Slot</th><th>Problem</th></tr>'+S.repairs.map(r=>'<tr class="flash"><td>'+r.code+'</td><td>'+r.br+'</td><td>'+r.slot+'</td><td>'+r.problem+'</td></tr>').join("")+'</table>':'<p class="muted">None yet. Book one from the phone\'s Repair tab.</p>');
+ }else{
+  u.textContent="one.almubdie.ae / owner";
+  const rev=S.sales.reduce((a,s)=>a+s.amt,0);
+  const by=BR.map(br=>({br,v:S.sales.filter(s=>s.br===br).reduce((a,s)=>a+s.amt,0)}));
+  const max=Math.max(1,...by.map(x=>x.v));
+  const low=[];S.prods.forEach(p=>BR.forEach(br=>{if(p.stock[br]<=1)low.push(p.name+' at '+br+': '+p.stock[br])}));
+  b.innerHTML='<div class="kpis"><div class="kpi"><b>'+aed(rev)+'</b><span>sales today</span></div><div class="kpi"><b>'+S.sales.length+'</b><span>scooters sold</span></div><div class="kpi"><b>'+S.res.filter(r=>!r.done).length+'</b><span>reserved for pickup</span></div><div class="kpi"><b>'+S.repairs.length+'</b><span>repairs booked</span></div></div>'+
+  '<h3 style="font-size:15px;margin-bottom:6px">Sales by branch</h3><div class="bars">'+by.map(x=>'<div class="b"><span style="width:80px">'+x.br+'</span><i style="width:'+(x.v/max*70+2)+'%"></i><span class="muted">'+aed(x.v)+'</span></div>').join("")+'</div>'+
+  '<h3 style="font-size:15px;margin:14px 0 6px">Low stock, move or reorder</h3>'+(low.length?low.map(l=>'<div class="muted" style="font-size:13px">• '+l+'</div>').join(""):'<p class="muted">All good.</p>');
+ }
+}
+
+function reserve(id){const br=document.getElementById("sel-"+id).value,p=P(id);if(p.stock[br]<=0)return toast("None at "+br+". Pick another branch.");
+ p.stock[br]--;const code="AM-"+(4100+S.res.length+1);S.res.push({code,id,br,done:false});S.branch=br;S.con="counter";
+ toast(code+" reserved at "+br+". The "+br+" counter sees it now.");markStep(3);renderAll();}
+function handover(code){const r=S.res.find(x=>x.code===code);r.done=true;S.sales.push({br:r.br,amt:P(r.id).price});toast("Charged "+aed(P(r.id).price)+". Stock, store and owner view updated.");markStep(4);renderAll();}
+function walkin(id){const p=P(id);if(p.stock[S.branch]<=0)return;p.stock[S.branch]--;S.sales.push({br:S.branch,amt:p.price});toast("Sold at "+S.branch+". The store now shows "+p.stock[S.branch]+" there.");renderAll();flashPhone(id);}
+function setPrice(id,v){const p=P(id);p.price=Math.max(0,parseInt(v)||p.price);toast("New price live on the store, all 3 counters and WhatsApp.");S.phone="shop";markStep(5);renderAll();flashPhone(id);}
+function makeOrder(id){const o=S.orders.find(x=>x.id===id),p=P("g4");o.status="done";
+ const br=BR.find(b=>p.stock[b]>0&&b==="Sharjah")||BR.find(b=>p.stock[b]>0);
+ if(br){p.stock[br]--;S.res.push({code:"AM-"+(4100+S.res.length+1),id:"g4",br,done:false});}
+ S.chat.push({t:"out",m:"Hello, the KuKirin G4 is "+aed(p.price)+", the same price as our store and branches. Reserved for you"+(br?" at our "+br+" branch":"")+". Delivery to Al Nahda tomorrow is possible. Reply YES to confirm."});
+ S.phone="wa";toast("Order made from the chat and stock reserved.");markStep(6);renderAll();}
+function bookRepair(){const br=document.getElementById("rb").value,slot=document.getElementById("rs").value,problem=document.getElementById("rp").value;
+ S.repairs.push({code:"RP-"+(220+S.repairs.length+1),br,slot,problem});S.con="service";toast("Repair booked at "+br+", "+slot+".");renderAll();}
+function scan(){S.scanned=true;renderConsole();toast("Scooter found: warranty and history in one screen.");}
+function flashPhone(id){const e=document.getElementById("pp-"+id);if(e){e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash")}}
+function markStep(n){document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",+s.dataset.s===n))}
+function renderAll(){renderPhone();renderConsole()}
+
+document.querySelectorAll(".ptabs button").forEach(b=>b.onclick=()=>{S.phone=b.dataset.p;renderPhone()});
+document.querySelectorAll(".ctabs button").forEach(b=>b.onclick=()=>{S.con=b.dataset.c;renderConsole()});
+document.querySelectorAll(".step").forEach(s=>s.onclick=()=>{const n=+s.dataset.s;markStep(n);
+ if(n===1){S.phone="shop";S.con="counter"}if(n===2){S.phone="shop";toast("Pick Dubai and press Reserve for pickup on the phone.")}
+ if(n===3){S.con="counter";S.branch="Dubai"}if(n===4){S.con="prices";toast("Change a price on the right, then look at the phone.")}
+ if(n===5){S.phone="wa";S.con="desk"}if(n===6){S.phone="repair";S.con="service"}renderAll();
+ document.getElementById("demo").scrollIntoView({behavior:"smooth"});});
+renderAll();
+</script>
+</body>
+</html>
