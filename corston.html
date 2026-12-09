@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Corston · the plate builder · a working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,500&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--plaster:#e8e2d9;--ink:#23201c;--brass:#a4824a;--mut:#6f685f;--line:#d3cabd;--s:'Cormorant',serif;--b:'Public Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--plaster);-webkit-font-smoothing:antialiased}
+body{color:var(--ink);font:300 15.5px/1.65 var(--b);overflow-x:hidden}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.note{position:sticky;top:0;z-index:40;background:var(--ink);color:#e8e2d9;font-size:12px;text-align:center;padding:6px 10px}
+.top{display:flex;justify-content:space-between;padding:18px 4vw;font-size:13px;color:var(--mut)}
+.top b{font-family:var(--s);font-weight:500;font-size:24px;letter-spacing:.08em;color:var(--ink)}
+h1,h2,h4{font-family:var(--s);font-weight:500;line-height:1;letter-spacing:-.005em}
+h1{font-size:clamp(48px,6vw,104px)}
+h2{font-size:clamp(40px,4.8vw,78px);margin-bottom:18px}
+h1 i,h2 i{color:var(--brass)}
+p{color:#4f4942;max-width:46ch}
+.build{display:grid;grid-template-columns:340px 1fr 320px;gap:2vw;min-height:calc(100vh - 90px);padding:0 4vw 3vh;align-items:center}
+.build .lede{font-size:16.5px;margin-top:18px}
+#p3d{width:100%;height:calc(100vh - 110px);min-height:540px;cursor:pointer}
+.opt h5{font-size:12px;font-weight:500;color:var(--mut);margin:16px 0 7px;letter-spacing:.02em}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);padding:8px 12px;font-size:13px;background:#f3efe8}
+.seg button.on{background:var(--ink);color:#f3efe8;border-color:var(--ink)}
+.sw{display:flex;gap:8px}
+.sw button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);box-shadow:inset 0 0 0 3px #f3efe8}
+.sw button.on{outline:1.5px solid var(--ink);outline-offset:2px}
+.eng{width:100%;border:1px solid var(--line);background:#f3efe8;padding:9px 11px;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase}
+.bask{background:#f3efe8;border:1px solid var(--line);padding:20px}
+.bask small{font-size:12px;color:var(--mut)}
+.bask h4{font-size:26px;margin:4px 0 12px}
+.ln{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;font-size:13.5px}
+.ln span{color:var(--mut)}
+.pr{font-family:var(--s);font-size:44px;margin-top:6px}
+.add{width:100%;margin-top:12px;background:var(--ink);color:#f3efe8;padding:12px;font-weight:500;letter-spacing:.04em}
+.add2{width:100%;margin-top:8px;border:1px solid var(--ink);padding:11px;font-weight:500}
+.okm{font-size:12.5px;color:#5b4a26;margin-top:8px;min-height:18px}
+.hint{font-size:12.5px;color:var(--mut);margin-top:14px}
+/* schedule */
+.sched{background:#2a2622;color:#e8e2d9;padding:12vh 4vw;display:grid;grid-template-columns:1fr 640px;gap:5vw;align-items:center}
+.sched h2{color:#f3efe8}.sched p{color:#bdb3a6}
+.tbl{background:#34302b;padding:16px}
+.tr{display:grid;grid-template-columns:1fr 1.4fr .5fr .7fr;gap:10px;padding:9px 0;border-top:1px solid #4a443d;font-size:13.5px;align-items:center}
+.tr:first-child{border-top:0;color:#bdb3a6;font-size:12px}
+.tr b{font-weight:500}
+.sum{display:flex;justify-content:space-between;align-items:end;margin-top:12px;padding-top:12px;border-top:1px solid #4a443d}
+.sum b{font-family:var(--s);font-size:40px;font-weight:500;color:#e3c68f}
+.sum button{border:1px solid #e3c68f;color:#e3c68f;padding:9px 14px;font-size:13px}
+/* team */
+.team{padding:12vh 4vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.cols{display:grid;gap:10px}
+.cols div{background:#f3efe8;border:1px solid var(--line);padding:16px}
+.cols b{font-family:var(--s);font-size:24px;font-weight:500;display:block;margin-bottom:4px}
+.cols p{font-size:14px}
+.plan{padding:10vh 4vw 12vh}
+.plan .g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.plan .g div{border-top:1px solid var(--ink);padding-top:14px}
+.plan small{font-size:12px;color:var(--brass);font-weight:600}
+.plan h4{font-size:26px;margin:6px 0}
+.plan p{font-size:13.5px}
+.close{background:var(--ink);color:#f3efe8;padding:13vh 4vw 8vh}
+.close h2{color:#f3efe8;font-size:clamp(54px,8vw,130px)}.close h2 i{color:#e3c68f}
+.close p{color:#bdb3a6}
+.close .r{display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;align-items:end;margin-top:6vh}
+.close a{display:inline-block;margin-top:22px;background:#e3c68f;color:var(--ink);text-decoration:none;font-weight:500;padding:14px 26px;letter-spacing:.03em}
+.sig{font-size:14px;line-height:1.75;color:#d9d0c3}
+footer{display:flex;justify-content:space-between;gap:20px;padding:16px 4vw;font-size:12px;color:var(--mut)}
+@media(max-width:1150px){.build{grid-template-columns:1fr 1fr}.build>div:first-child{grid-column:1/3}#p3d{height:480px;min-height:0}.sched,.team{grid-template-columns:1fr}.plan .g{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.build{grid-template-columns:1fr}.build>div:first-child{grid-column:1}#p3d{height:400px}.plan .g{grid-template-columns:1fr}.close .r{grid-template-columns:1fr}.top span{display:none}.tr{grid-template-columns:1fr 1fr .6fr}.tr>*:nth-child(2){display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="note">Concept prepared for Corston by The Beyond Horizon. Not affiliated. Prices from corston.com, everything else sample.</div>
+<div class="top"><b>CORSTON</b><span>A working concept for the Corston team</span></div>
+
+<section class="build">
+ <div>
+  <h1>One plate, <i>built</i> on the wall.</h1>
+  <p class="lede">Today every gang count and finish of the Two Way Toggle Switch is its own product. Here it is one builder: pick the gangs, the finish and the wall, flick the toggles, and the right product lands in the basket.</p>
+  <div class="opt">
+   <h5>Gangs</h5><div class="seg" id="g"><button data-v="1" class="on">1G</button><button data-v="2">2G</button><button data-v="3">3G</button><button data-v="4">4G</button></div>
+   <h5>Finish</h5><div class="seg" id="f"><button data-v="0" class="on">Antique Brass</button><button data-v="1">Bronze</button><button data-v="2">Polished Nickel</button></div>
+   <h5>Plate</h5><div class="seg" id="k"><button data-v="0" class="on">Metal</button><button data-v="1">Clear</button><button data-v="2">Paintable</button></div>
+   <h5>Wall colour</h5><div class="sw" id="w"></div>
+   <h5>Engraving, optional</h5><input class="eng" id="e" maxlength="14" placeholder="e.g. HALL, LAMPS">
+  </div>
+  <p class="hint">Tap a toggle on the plate to switch the room light.</p>
+ </div>
+ <canvas id="p3d" aria-label="3D toggle switch plate on a painted wall"></canvas>
+ <div class="bask"><small>Your plate</small><h4 id="ttl">1G Two Way Toggle Switch</h4>
+  <div class="ln"><span>Finish</span><b id="lf">Antique Brass</b></div><div class="ln"><span>Plate</span><b id="lk">Metal</b></div><div class="ln"><span>Style</span><b id="ls">Regular</b></div>
+  <div class="pr" id="pr">£30.10</div>
+  <button class="add" id="add">Add to basket</button><button class="add2" id="room">Add to a room schedule</button><div class="okm" id="okm"></div></div>
+</section>
+
+<section class="sched">
+ <div><h2>Room by room, <i>for the trade.</i></h2><p>Designers and architects order a house, not a switch. A schedule groups plates by room, keeps finishes consistent, and goes to the client or to checkout in one step.</p></div>
+ <div class="tbl"><div class="tr"><div>Room</div><div>Item</div><div>Qty</div><div>Total</div></div><div id="rows"></div>
+  <div class="sum"><div><small style="color:#bdb3a6;font-size:12px">Project total, sample rooms</small><br><b id="pt">£0</b></div><button id="share">Share with client</button></div></div>
+</section>
+
+<section class="team">
+ <div><h2>You advertised for a Shopify developer. <i>Hire a team.</i></h2><p>Your Backend Developer (Shopify) role covers custom apps, integrations and automations from checkout to fulfilment. A single hire takes months to find and covers one skill. We work as your long term engineering team: the same senior people every month, led by our IIT Roorkee CTO who writes the code himself.</p></div>
+ <div class="cols">
+  <div><b>Shopify, the hard parts</b><p>Bundled products like this builder, trade pricing, multi region stores and checkout extensions.</p></div>
+  <div><b>Systems behind the store</b><p>Stock across showrooms and warehouse, project quotes, order status for trade customers.</p></div>
+  <div><b>3D and visual</b><p>Plates, handles and lighting shown in finish and in context, built into product pages.</p></div>
+  <div><b>One team, every month</b><p>Design, front end, backend and DevOps under one retainer, no gaps between hires.</p></div>
+ </div>
+</section>
+
+<section class="plan"><h2>What the first months look like.</h2>
+ <div class="g">
+  <div><small>Month 1</small><h4>Plate builder</h4><p>One builder for switch and socket families, mapped to your existing products.</p></div>
+  <div><small>Month 2</small><h4>Room schedules</h4><p>Trade customers build, share and order by room.</p></div>
+  <div><small>Month 3</small><h4>Backend work</h4><p>The Shopify backend tasks from your listing, picked up from day one.</p></div>
+  <div><small>Year 1</small><h4>Your engineering team</h4><p>Hardware, lighting and new collections shipped on one roadmap.</p></div>
+ </div></section>
+
+<section class="close"><h2>Built, <i>not hired.</i></h2>
+ <div class="r"><div><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur in India. Our CTO is an IIT Roorkee engineer who writes the code himself, and we already run multi stage operations systems in production. Prices on this page come from corston.com, everything else is sample. If this is useful, we start with a small paid pilot on the plate builder.</p><a href="mailto:quantgpttechnologies@gmail.com?subject=Corston%20yes">Reply yes</a></div>
+ <div class="sig">Mohit Meena<br>Co-founder, The Beyond Horizon<br>QuantGPT Technologies Pvt. Ltd.<br>thebeyondhorizon.com</div></div></section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies</span><span>Concept only. Not affiliated with Corston.</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// prices from corston.com search, 9 Dec 2026
+const P={1:30.10,2:43.10,3:58.10,4:74.10};const CLR={1:28.10};const ENG=30;
+const FIN=['Antique Brass','Bronze','Polished Nickel'],KIND=['Metal','Clear','Paintable'];
+window.WALLS=[['#e8e2d9','Plaster'],['#3e4a3d','Deep green'],['#1f2b3a','Ink blue'],['#c9b7a3','Stone'],['#7a3b2e','Oxblood']];
+window.ST={g:1,f:0,k:0,w:0,e:''};
+$('#w').innerHTML=WALLS.map((w,i)=>'<button data-v="'+i+'" style="background:'+w[0]+'" aria-label="'+w[1]+'"'+(i===0?' class="on"':'')+'></button>').join('');
+function price(){let p=P[ST.g];if(ST.k===1&&ST.g===1)p=CLR[1];else if(ST.k===1)p=P[ST.g]-2;if(ST.e)p+=ENG;return p}
+function draw(){const t=ST.g+'G Two Way Toggle Switch';$('#ttl').textContent=t;$('#lf').textContent=(ST.k===1?'Clear ':ST.k===2?'Paintable ':'')+FIN[ST.f];$('#lk').textContent=KIND[ST.k]+(ST.k===2?', painted to the wall':'');$('#ls').textContent=ST.e?'Engraved, '+ST.e.toUpperCase():'Regular';$('#pr').textContent='£'+price().toFixed(2);window.__plate&&window.__plate(ST)}
+function seg(id,key){$$('#'+id+' button').forEach(b=>b.onclick=()=>{$$('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');ST[key]=+b.dataset.v;draw()})}
+seg('g','g');seg('f','f');seg('k','k');seg('w','w');$('#e').oninput=e=>{ST.e=e.target.value.trim();draw()};setTimeout(draw,100);
+$('#add').onclick=()=>{$('#okm').textContent='Added: '+$('#ttl').textContent+', '+$('#lf').textContent+'. Mapped to the matching product on your store.'};
+const ROWS=[['Hall','2G Two Way Toggle, Antique Brass',2,43.10],['Kitchen','3G Two Way Toggle, Antique Brass',1,58.10],['Living room','1G Two Way Toggle, Antique Brass, engraved LAMPS',2,60.10],['Bedroom','1G Two Way Toggle, Paintable Antique Brass',3,30.10]];
+let rows=[...ROWS];
+function drawRows(){$('#rows').innerHTML=rows.map(r=>'<div class="tr"><b>'+r[0]+'</b><div>'+r[1]+'</div><div>'+r[2]+'</div><div>£'+(r[2]*r[3]).toFixed(2)+'</div></div>').join('');$('#pt').textContent='£'+rows.reduce((a,r)=>a+r[2]*r[3],0).toFixed(2)}drawRows();
+$('#room').onclick=()=>{rows.push(['Study',ST.g+'G Two Way Toggle, '+$('#lf').textContent+(ST.e?', engraved '+ST.e.toUpperCase():''),1,price()]);drawRows();$('#okm').textContent='Added to the Study in your room schedule below.'};
+$('#share').onclick=()=>{$('#share').textContent='Link sent to client'};
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const cv=document.getElementById('p3d');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(28,1,.1,100);cam.position.set(1.2,.3,7.5);
+// wall with subtle plaster texture
+const wc=document.createElement('canvas');wc.width=512;wc.height=512;const wx=wc.getContext('2d');const wimg=wx.createImageData(512,512);for(let i=0;i<wimg.data.length;i+=4){const v=235+Math.random()*20;wimg.data[i]=wimg.data[i+1]=wimg.data[i+2]=v;wimg.data[i+3]=255}wx.putImageData(wimg,0,0);const wt=new THREE.CanvasTexture(wc);wt.wrapS=wt.wrapT=THREE.RepeatWrapping;wt.repeat.set(3,3);
+const wallM=new THREE.MeshStandardMaterial({color:0xe8e2d9,roughness:.95,bumpMap:wt,bumpScale:.6});
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(20,12),wallM);wall.receiveShadow=true;scene.add(wall);
+// lamp light (toggles)
+const amb=new THREE.HemisphereLight(0xffffff,0x8a7f70,.35);scene.add(amb);
+const key=new THREE.SpotLight(0xffe2b8,60,20,.6,.6,1.4);key.position.set(-3,4,6);key.target.position.set(0,0,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;scene.add(key);scene.add(key.target);
+const warm=new THREE.PointLight(0xffb870,0,12,1.6);warm.position.set(3.5,2.5,2.5);scene.add(warm);
+// sconce silhouette to the right
+const sc=new THREE.Group();sc.position.set(3.4,2.1,.02);scene.add(sc);const bk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.06,32),new THREE.MeshStandardMaterial({color:0xa4824a,metalness:1,roughness:.3}));bk.rotation.x=Math.PI/2;sc.add(bk);
+const arm=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.6,12),new THREE.MeshStandardMaterial({color:0xa4824a,metalness:1,roughness:.3}));arm.rotation.x=Math.PI/2;arm.position.z=.3;sc.add(arm);
+const shade=new THREE.Mesh(new THREE.CylinderGeometry(.28,.42,.5,32,1,true),new THREE.MeshStandardMaterial({color:0xf2ead8,roughness:.9,side:THREE.DoubleSide,emissive:0xffc98a,emissiveIntensity:0}));shade.position.set(0,.05,.6);sc.add(shade);
+// plate
+const FIN=[{c:0x8a6a3a,r:.38},{c:0x4a3524,r:.45},{c:0xd9dde2,r:.12}];
+const plate=new THREE.Group();scene.add(plate);
+let toggles=[];let on=[];
+function build(st){plate.clear();toggles=[];const g=st.g;const w=g<=2?.95+ (g-1)*.6:.95+(g-1)*.55;const W=g===1?.95:g===2?1.55:g===3?2.1:2.1;const H=g===4?2.1:.95;
+ const fin=FIN[st.f];let mat;
+ if(st.k===2){mat=new THREE.MeshStandardMaterial({color:new THREE.Color(window.WALLS[st.w][0]),roughness:.85})}
+ else if(st.k===1){mat=new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:.95,roughness:.04,thickness:.2,ior:1.49,clearcoat:1,transparent:true})}
+ else mat=new THREE.MeshStandardMaterial({color:fin.c,metalness:1,roughness:fin.r});
+ const pl=new THREE.Mesh(new RoundedBoxGeometry(W,H,.12,4,.035),mat);pl.position.z=.06;pl.castShadow=true;pl.receiveShadow=true;plate.add(pl);
+ const metal=new THREE.MeshStandardMaterial({color:fin.c,metalness:1,roughness:fin.r*.8});
+ // screws
+ const sp=g===4?[[-W/2+.12,H/2-.12],[W/2-.12,-H/2+.12]]:[[-W/2+.11,0],[W/2-.11,0]];
+ sp.forEach(([x,y])=>{const s=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.02,24),metal);s.rotation.x=Math.PI/2;s.position.set(x,y,.13);plate.add(s);const sl=new THREE.Mesh(new THREE.BoxGeometry(.06,.008,.01),new THREE.MeshStandardMaterial({color:0x222222}));sl.position.set(x,y,.142);sl.rotation.z=.6;plate.add(sl)});
+ const pos=[];if(g===4){[-.45,.45].forEach(y=>[-.35,.35].forEach(x=>pos.push([x,y])))}else{for(let i=0;i<g;i++)pos.push([(i-(g-1)/2)*.52,0])}
+ pos.forEach(([x,y],i)=>{const t=new THREE.Group();t.position.set(x,y,.12);plate.add(t);const rose=new THREE.Mesh(new THREE.CylinderGeometry(.11,.12,.05,32),metal);rose.rotation.x=Math.PI/2;rose.castShadow=true;t.add(rose);
+  const piv=new THREE.Group();t.add(piv);const lever=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.32,24),metal);lever.rotation.x=Math.PI/2;lever.position.z=.16;lever.castShadow=true;piv.add(lever);const tip=new THREE.Mesh(new THREE.SphereGeometry(.05,20,16),metal);tip.position.z=.32;piv.add(tip);
+  lever.userData.i=i;tip.userData.i=i;rose.userData.i=i;toggles.push({piv,hits:[lever,tip,rose]});if(on[i]===undefined)on[i]=i===0});
+ if(st.e){const c=document.createElement('canvas');c.width=512;c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(30,22,14,.75)';x.font='500 34px "Public Sans", sans-serif';x.textAlign='center';x.fillText(st.e.toUpperCase().split('').join(' '),256,44);const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;const lb=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(W-.2,1.6),.2),new THREE.MeshBasicMaterial({map:tx,transparent:true}));lb.position.set(0,-H/2+.12,.125);plate.add(lb)}
+ wallM.color.set(window.WALLS[st.w][0])}
+window.__plate=st=>build(st);build(window.ST);
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(toggles.flatMap(t=>t.hits));if(h.length){const i=h[0].object.userData.i;on[i]=!on[i]}});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const clock=new THREE.Clock();let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function loop(){const r=cv.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix();const t=reduce?0:clock.getElapsedTime();
+ toggles.forEach((tg,i)=>{const target=on[i]?-.42:.42;tg.piv.rotation.x+=(target-tg.piv.rotation.x)*.25});
+ const lit=on.some(Boolean);warm.intensity+=((lit?22:0)-warm.intensity)*.08;shade.material.emissiveIntensity+=((lit?1.2:0)-shade.material.emissiveIntensity)*.08;key.intensity+=((lit?45:20)-key.intensity)*.08;
+ cam.position.set(.9+mx*1.4,.5-my*.7,4.6);cam.lookAt(.55,-.15,0);
+ R.render(scene,cam);requestAnimationFrame(loop)}
+loop();
+</script>
+</body></html>
