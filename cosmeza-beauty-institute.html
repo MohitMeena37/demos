@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Cosmeza · the vanity, a working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--lilac:#ece6f5;--plum:#3b1d4a;--coral:#ff6f91;--chrome:#b9b4c4;--mut:#6d5f78;--line:#d9cfe6;--s:'DM Serif Display',serif;--b:'Outfit',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--lilac);-webkit-font-smoothing:antialiased}
+body{color:var(--plum);font:400 15.5px/1.6 var(--b);overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.note{position:sticky;top:0;z-index:40;background:var(--plum);color:#efe7f7;font-size:12px;text-align:center;padding:6px 10px}
+.top{display:flex;justify-content:space-between;padding:16px 5vw;font-size:13px;color:var(--mut)}
+.top b{font-family:var(--s);font-size:24px;font-weight:400;color:var(--plum)}
+h1,h2,h3,h4{font-family:var(--s);font-weight:400;line-height:.98;letter-spacing:-.01em}
+h1{font-size:clamp(52px,7vw,116px)}
+h1 em,h2 em{color:var(--coral)}
+h2{font-size:clamp(40px,5vw,80px);margin-bottom:20px}
+p{color:#57465f;max-width:46ch}
+.hero{position:relative;min-height:calc(100vh - 90px);display:grid;grid-template-columns:1fr 1.25fr;align-items:center;padding:0 5vw}
+.hero p{font-size:18px;margin-top:22px}
+#v3d{width:100%;height:calc(100vh - 100px);min-height:520px}
+.hint{margin-top:22px;font-size:13px;color:var(--mut)}
+.hint b{color:var(--coral);font-weight:600}
+/* counters */
+.zero{background:var(--plum);color:#efe7f7;padding:13vh 5vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.zero h2{color:#fff}.zero p{color:#cdbfdc}
+.cnt{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cnt div{border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px}
+.cnt b{font-family:var(--s);font-size:64px;font-weight:400;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.cnt span{font-size:13px;color:#cdbfdc}
+.cnt small{display:block;font-size:11.5px;color:#a796b9;margin-top:4px}
+.sw{margin-top:20px;display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:3px}
+.sw button{padding:8px 16px;border-radius:30px;font-size:13.5px;color:#cdbfdc}.sw button.on{background:#fff;color:var(--plum);font-weight:600}
+/* course */
+.course{padding:13vh 5vw;display:grid;grid-template-columns:1fr 470px;gap:5vw;align-items:start}
+.card{background:#fff;border-radius:26px;padding:22px;box-shadow:0 30px 60px -30px rgba(59,29,74,.4)}
+.card h3{font-size:34px}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.card .meta span{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:4px 10px;color:var(--mut)}
+.card h5{font-size:12.5px;color:var(--mut);font-weight:500;margin:14px 0 8px}
+.ins{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ins button{border:1.5px solid var(--line);border-radius:14px;padding:9px;text-align:left;font-size:13px}
+.ins button small{display:block;font-size:11.5px;color:var(--mut)}
+.ins button.on{border-color:var(--plum);background:var(--plum);color:#fff}.ins button.on small{color:#cdbfdc}
+.ins button[disabled]{opacity:.45;cursor:not-allowed}
+.pay{display:flex;flex-wrap:wrap;gap:6px}
+.pay button{border:1.5px solid var(--line);border-radius:30px;padding:7px 13px;font-size:13px}
+.pay button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.sum{display:flex;justify-content:space-between;align-items:end;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.sum b{font-family:var(--s);font-size:48px;font-weight:400;line-height:.9;font-variant-numeric:tabular-nums}
+.sum span{font-size:12.5px;color:var(--mut);text-align:right}
+.go{width:100%;margin-top:14px;background:var(--plum);color:#fff;border-radius:30px;padding:13px;font-weight:600}
+.ok{margin-top:8px;font-size:12.5px;color:var(--coral);min-height:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.chips button{font-size:13.5px;border:1.5px solid var(--plum);border-radius:30px;padding:8px 14px}
+.chips button.on{background:var(--plum);color:#fff}
+/* student */
+.stud{padding:13vh 5vw;background:#fff;display:grid;grid-template-columns:420px 1fr;gap:5vw;align-items:center}
+.phone{width:340px;margin:0 auto;border-radius:44px;background:var(--plum);padding:12px;box-shadow:0 40px 80px -30px rgba(59,29,74,.6)}
+.scr{background:var(--lilac);border-radius:34px;padding:22px 18px;min-height:600px}
+.scr small{font-size:12px;color:var(--mut)}
+.scr h4{font-size:28px;margin:2px 0 14px}
+.ring{display:flex;gap:16px;align-items:center;background:#fff;border-radius:20px;padding:14px}
+.ring svg{transform:rotate(-90deg);flex:none}
+.ring b{font-family:var(--s);font-size:34px;font-weight:400;display:block;line-height:1}
+.ring span{font-size:12px;color:var(--mut)}
+.mods{margin-top:12px;display:grid;gap:6px}
+.mods div{display:flex;justify-content:space-between;background:#fff;border-radius:14px;padding:10px 12px;font-size:13.5px}
+.mods i{font-style:normal;font-size:12px;color:var(--mut)}.mods .d i{color:#2f8f5b}.mods .n{outline:1.5px solid var(--coral)}.mods .n i{color:var(--coral)}
+.port{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.port div{aspect-ratio:1;border-radius:12px}
+.cert{margin-top:12px;background:var(--plum);color:#fff;border-radius:16px;padding:12px 14px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.cert b{font-weight:600}
+/* team */
+.team{padding:13vh 5vw;display:grid;grid-template-columns:1fr 600px;gap:5vw;align-items:center}
+.board{background:var(--plum);color:#efe7f7;border-radius:22px;padding:20px}
+.board h4{font-size:26px;color:#fff;display:flex;justify-content:space-between;align-items:baseline}
+.board h4 span{font:400 12.5px var(--b);color:#cdbfdc}
+.lead{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px}
+.lead small{display:block;color:#cdbfdc;font-size:12px}
+.lead .st{font-size:12px;color:var(--coral)}
+.lead button{font-size:12px;border:1px solid #cdbfdc;border-radius:20px;padding:5px 11px}
+.lead button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.plan{padding:12vh 5vw}
+.plan .g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.plan .g div{border-top:2px solid var(--plum);padding-top:14px}
+.plan small{font-size:12px;color:var(--coral);font-weight:600}
+.plan h4{font-size:28px;margin:6px 0}
+.plan p{font-size:14px}
+.close{background:var(--coral);color:#fff;padding:14vh 5vw 8vh}
+.close h2{color:#fff;font-size:clamp(60px,9vw,150px)}.close h2 em{color:var(--plum)}
+.close p{color:#fff2f5}
+.close .r{display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;align-items:end;margin-top:6vh}
+.close a{display:inline-block;margin-top:22px;background:var(--plum);color:#fff;text-decoration:none;font-weight:600;border-radius:30px;padding:14px 26px}
+.sig{font-size:14px;line-height:1.75}
+footer{display:flex;justify-content:space-between;gap:20px;padding:16px 5vw;font-size:12px;color:var(--mut)}
+@media(max-width:1100px){.course,.team,.stud{grid-template-columns:1fr}.plan .g{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero,.zero{grid-template-columns:1fr}#v3d{height:56vh;min-height:360px}.plan .g{grid-template-columns:1fr}.close .r{grid-template-columns:1fr}.top span{display:none}.phone{width:100%}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="note">Concept prepared for Cosmeza Beauty Institute by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<div class="top"><b>Cosmeza</b><span>A working concept for the Cosmeza team, Burjuman and Al Majaz</span></div>
+
+<section class="hero">
+ <div>
+  <h1>Nine courses. <em>One</em> vanity.</h1>
+  <p>Your nine courses, each a bottle on the vanity. Tap one and it lifts into the light with its duration, next intake and the instalment plan that fits, before a student ever has to ask.</p>
+  <p class="hint"><b>Tap a bottle</b> or pick a course below</p>
+  <div class="chips" id="chips"></div>
+ </div>
+ <canvas id="v3d" aria-label="3D vanity with nine course bottles"></canvas>
+</section>
+
+<section class="zero">
+ <div><h2>Your counters say zero.</h2><p>On your homepage, Graduate Students, Courses, Expert Trainers and Years Of Experience all read "0 +". Course durations, prices and intake dates are not on the site either. Every one of those answers lives in a WhatsApp chat, one student at a time.</p>
+  <div class="sw"><button class="on" id="z1">As it shows now</button><button id="z2">With your real numbers</button></div></div>
+ <div class="cnt" id="cnt">
+  <div><b data-v="1200">0</b><span>Graduate Students +</span><small>sample, from your records</small></div>
+  <div><b data-v="9">0</b><span>Courses +</span><small>your nine courses</small></div>
+  <div><b data-v="6">0</b><span>Expert Trainers +</span><small>founder and five trainers on your site</small></div>
+  <div><b data-v="20">0</b><span>Years Of Experience +</span><small>"over 20 years" in your founder's bio</small></div>
+ </div>
+</section>
+
+<section class="course">
+ <div><h2>The answer, before the question.</h2><p>Duration, next intake at Burjuman or Sharjah, seats left, and the instalment options you already offer, Tabby, Tamara, 3 to 4 or 6 instalments, or after course payment, worked out to the dirham. Your FAQ currently asks students to confirm which applies with the team.</p><p style="margin-top:14px;font-size:13px;color:var(--mut)">Prices and intakes here are sample figures your team would set.</p></div>
+ <div class="card" id="card"></div>
+</section>
+
+<section class="stud">
+ <div class="phone"><div class="scr"><small>Student app, sample</small><h4>Hi Joy</h4>
+  <div class="ring"><svg width="86" height="86"><circle cx="43" cy="43" r="36" stroke="#d9cfe6" stroke-width="8" fill="none"/><circle cx="43" cy="43" r="36" stroke="#ff6f91" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="70"/></svg><div><b>42 of 60</b><span>practical hours, Full Time Cosmetology</span></div></div>
+  <div class="mods"><div class="d">Skin basics<i>done</i></div><div class="d">Facials and peels<i>done</i></div><div class="n">Nails, gel and acrylic<i>Thu 10:00, Burjuman</i></div><div>Lash extension<i>Jan</i></div><div>Bridal makeup<i>Feb</i></div></div>
+  <small style="display:block;margin-top:12px">Portfolio</small>
+  <div class="port"><div style="background:linear-gradient(135deg,#ffb3c4,#c98bd8)"></div><div style="background:linear-gradient(135deg,#f6d1b8,#e58a9b)"></div><div style="background:linear-gradient(135deg,#d8c4f0,#8f6bb8)"></div></div>
+  <div class="cert"><span>KHDA certificate</span><b>18 hours to go</b></div>
+ </div></div>
+ <div><h2>Students see their <em>progress.</em></h2><p>Practical hours, the next module and where it is, their own portfolio of work, and how close the KHDA certificate is. Instalments due show here too, so nobody has to ask the front desk.</p><p>When they finish, the portfolio becomes the review you can show the next student.</p></div>
+</section>
+
+<section class="team">
+ <div><h2>Your team sees who <em>wants</em> what.</h2><p>Every enquiry from the site, ads and WhatsApp lands with the course, branch and payment plan already chosen. The team spends the day booking demo classes, not repeating prices.</p></div>
+ <div class="board"><h4>Today's enquiries <span>sample</span></h4><div id="leads"></div></div>
+</section>
+
+<section class="plan"><h2>A team for years, not a website.</h2><p>The same senior people every month, led by our IIT Roorkee CTO who writes the code himself.</p>
+ <div class="g">
+  <div><small>Month 1</small><h4>The vanity</h4><p>Every course with duration, intakes, seats and instalments, live on your site.</p></div>
+  <div><small>Month 2</small><h4>Demo class booking</h4><p>Free demo classes booked into real slots at both branches, with reminders on WhatsApp.</p></div>
+  <div><small>Month 4</small><h4>Student app</h4><p>Hours, modules, portfolio, instalments and the KHDA certificate in one place.</p></div>
+  <div><small>Year 1</small><h4>Graduates who sell</h4><p>Graduate portfolios and placements at hotels and salons, shown as proof to new students.</p></div>
+ </div></section>
+
+<section class="close"><h2>Every course, <em>clear.</em></h2>
+ <div class="r"><div><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur. Our CTO is an IIT Roorkee engineer who writes the code himself, and we already run multi stage operations systems in production. Everything here is sample data. If you want this built, we start with a small paid pilot on your course pages.</p><a href="mailto:quantgpttechnologies@gmail.com?subject=Cosmeza%20yes">Reply yes</a></div>
+ <div class="sig">Mohit Meena<br>Co-founder, The Beyond Horizon<br>QuantGPT Technologies Pvt. Ltd.<br>thebeyondhorizon.com</div></div></section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies</span><span>Concept only. Prices, intakes and students are sample. Not affiliated with Cosmeza Beauty Institute.</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const fmt=n=>Math.round(n).toLocaleString('en-US');
+window.C=[['Eyelash Extension','2 weeks',2200,0xff8fab],['Nails Extension','3 weeks',2500,0xe0245e],['Hair Extension','2 weeks',2400,0xb07a4f],['Short Term Skincare','4 sessions',1800,0x7fd1b9],['Semipermanent Makeup','4 weeks',5500,0x9d4edd],['Salon Management','6 weeks',4200,0x3b1d4a],['Full Time Cosmetology','6 months',18500,0xff6f91],['All Rounder Beautician','3 months',9800,0xf4a259],['Makeup','4 weeks',3800,0xc9184a]];
+let cur=6,br=0,pl=2;
+$('#chips').innerHTML=C.map((c,i)=>'<button data-i="'+i+'">'+c[0]+'</button>').join('');
+const BR=[['Burjuman','Mon 12 Jan',4],['Al Majaz, Sharjah','Sat 17 Jan',7],['Online','Every Monday',20]];
+const PL=[['Tabby','4 payments',4],['Tamara','4 payments',4],['3 to 4 instalments','monthly',4],['6 instalments','monthly',6],['After course','pay at the end',1]];
+function card(){const c=C[cur];const p=PL[pl];const per=c[2]/p[2];
+ $('#card').innerHTML='<small style="color:var(--mut);font-size:12.5px">KHDA approved certificate</small><h3>'+c[0]+'</h3><div class="meta"><span>'+c[1]+'</span><span>AED '+fmt(c[2])+', sample</span><span>Free demo class first</span></div>'+
+ '<h5>Next intake</h5><div class="ins">'+BR.map((b,i)=>'<button data-b="'+i+'" class="'+(i===br?'on':'')+'"'+(i===2&&cur===6?' disabled':'')+'>'+b[0]+'<small>'+b[1]+', '+b[2]+' seats left</small></button>').join('')+'</div>'+
+ '<h5>Pay your way</h5><div class="pay">'+PL.map((x,i)=>'<button data-p="'+i+'" class="'+(i===pl?'on':'')+'">'+x[0]+'</button>').join('')+'</div>'+
+ '<div class="sum"><b>AED '+fmt(per)+'</b><span>'+(p[2]>1?'x '+p[2]+', '+p[1]:p[1])+'<br>total AED '+fmt(c[2])+'</span></div><button class="go" id="go">Book my free demo class</button><div class="ok" id="ok"></div>';
+ $$('#card .ins button').forEach(b=>b.onclick=()=>{if(b.disabled)return;br=+b.dataset.b;card()});$$('#card .pay button').forEach(b=>b.onclick=()=>{pl=+b.dataset.p;card()});
+ $('#go').onclick=()=>{$('#ok').textContent='Demo class held at '+BR[br][0]+'. Confirmation sent on WhatsApp.'}}
+function choose(i,from3d){cur=i;$$('#chips button').forEach((b,j)=>b.classList.toggle('on',j===i));if(cur===6&&br===2)br=0;card();if(!from3d)window.__lift&&window.__lift(i)}
+window.__choose=i=>choose(i,true);
+$$('#chips button').forEach(b=>b.onclick=()=>choose(+b.dataset.i));choose(6,true);
+// counters
+function count(on){$$('#cnt b').forEach(b=>{const v=on?+b.dataset.v:0;const s=+b.textContent.replace(/,/g,'')||0;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);b.textContent=fmt(s+(v-s)*k*(2-k));if(k<1)requestAnimationFrame(f)})(t0)})}
+$('#z2').onclick=()=>{$('#z2').classList.add('on');$('#z1').classList.remove('on');count(true)};$('#z1').onclick=()=>{$('#z1').classList.add('on');$('#z2').classList.remove('on');count(false)};
+// leads
+const L=[['Enquiry from Instagram ad','Nails Extension, Burjuman, Tabby','New'],['WhatsApp','Full Time Cosmetology, Sharjah, 6 instalments','Wants demo'],['Website','Makeup, online, after course','New'],['Facebook ad','Eyelash Extension, Burjuman, Tamara','Demo Thu']];
+$('#leads').innerHTML=L.map(l=>'<div class="lead"><div><b>'+l[0]+'</b><small>'+l[1]+'</small></div><span class="st">'+l[2]+'</span><button>Book demo</button></div>').join('');
+$$('.lead button').forEach(b=>b.onclick=()=>{b.classList.add('on');b.textContent='Booked'});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const cv=document.getElementById('v3d');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(1.75,devicePixelRatio||1));R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);
+const key=new THREE.DirectionalLight(0xfff0f4,1.6);key.position.set(3,6,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+// table
+const table=new THREE.Mesh(new RoundedBoxGeometry(9,.3,3.4,4,.12),new THREE.MeshPhysicalMaterial({color:0xf7f2fb,roughness:.25,clearcoat:1}));table.position.y=-.15;table.receiveShadow=true;scene.add(table);
+// mirror with ring of bulbs
+const mir=new THREE.Group();mir.position.set(0,2.6,-1.2);scene.add(mir);
+const frame=new THREE.Mesh(new THREE.TorusGeometry(2.3,.09,20,96),new THREE.MeshStandardMaterial({color:0xc9c3d4,metalness:1,roughness:.18}));mir.add(frame);
+const glass=new THREE.Mesh(new THREE.CircleGeometry(2.25,96),new THREE.MeshPhysicalMaterial({color:0xf1ebf8,metalness:.25,roughness:.12,clearcoat:1,envMapIntensity:1.2}));glass.position.z=-.02;mir.add(glass);
+const bulbs=[];for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const b=new THREE.Mesh(new THREE.SphereGeometry(.12,16,16),new THREE.MeshStandardMaterial({color:0xfff6ea,emissive:0xffe2c4,emissiveIntensity:1.6}));b.position.set(Math.cos(a)*2.48,Math.sin(a)*2.48,.06);mir.add(b);bulbs.push(b)}
+const fill=new THREE.PointLight(0xffe7d6,14,9);fill.position.set(0,2.6,.6);scene.add(fill);
+const stand=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,.5,16),new THREE.MeshStandardMaterial({color:0xc9c3d4,metalness:1,roughness:.2}));stand.position.set(0,.25,-1.2);scene.add(stand);
+// bottles: nine courses
+const C=window.C;const bottles=[];
+function label(txt){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,128);x.fillStyle='#3b1d4a';x.font='400 30px "DM Serif Display", serif';x.textAlign='center';const w=txt.split(' ');const l1=w.slice(0,Math.ceil(w.length/2)).join(' '),l2=w.slice(Math.ceil(w.length/2)).join(' ');x.fillText(l1,128,56);x.fillText(l2,128,96);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+C.forEach((c,i)=>{const g=new THREE.Group();const x=(i-4)*.74;const z=.55+((i%2)?.35:0);g.position.set(x,0,z);scene.add(g);
+ const h=.95+(i%3)*.12;
+ const body=new THREE.Mesh(new RoundedBoxGeometry(.55,h,.42,5,.14),new THREE.MeshPhysicalMaterial({color:c[3],transmission:.55,thickness:.6,roughness:.08,clearcoat:1,ior:1.45,attenuationColor:new THREE.Color(c[3]),attenuationDistance:.6}));body.position.y=h/2;body.castShadow=true;g.add(body);
+ const lab=new THREE.Mesh(new THREE.PlaneGeometry(.44,.22),new THREE.MeshStandardMaterial({map:label(c[0]),roughness:.6}));lab.position.set(0,h*.45,.215);g.add(lab);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,.12,20),new THREE.MeshStandardMaterial({color:0xc9c3d4,metalness:1,roughness:.2}));neck.position.y=h+.06;g.add(neck);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.14,.16,.5,24),new THREE.MeshPhysicalMaterial({color:0x2a1433,roughness:.15,clearcoat:1}));cap.position.y=h+.37;cap.castShadow=true;g.add(cap);
+ body.userData.i=i;bottles.push({g,body,home:g.position.clone(),i})});
+// sparkles
+const sp=new THREE.BufferGeometry(),N=160,pa=new Float32Array(N*3);for(let i=0;i<N;i++)pa.set([(Math.random()-.5)*8,Math.random()*5,(Math.random()-.5)*3],i*3);sp.setAttribute('position',new THREE.BufferAttribute(pa,3));
+const spark=new THREE.Points(sp,new THREE.PointsMaterial({color:0xffc2d1,size:.04,transparent:true,opacity:.8}));scene.add(spark);
+let sel=6;window.__lift=i=>{sel=i};
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(bottles.map(b=>b.body));if(h.length){sel=h[0].object.userData.i;window.__choose(sel)}});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);cv.style.cursor=ray.intersectObjects(bottles.map(b=>b.body)).length?'pointer':'default'});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const clock=new THREE.Clock();let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5});
+const mob=innerWidth<760;
+function loop(){const r=cv.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix();const t=reduce?0:clock.getElapsedTime();
+ bottles.forEach(b=>{const on=b.i===sel;const tgt=b.home.clone().add(new THREE.Vector3(0,on?.75+Math.sin(t*2)*.06:0,on?.5:0));b.g.position.lerp(tgt,.08);b.g.rotation.y+=((on?t*.8:0)-b.g.rotation.y)*.08});
+ bulbs.forEach((b,i)=>b.material.emissiveIntensity=1.3+Math.sin(t*2+i*.6)*.3);
+ const a=sp.attributes.position.array;for(let i=0;i<N;i++){a[i*3+1]+=.003;if(a[i*3+1]>5)a[i*3+1]=0}sp.attributes.position.needsUpdate=true;
+ const d=mob?17:15.5;cam.position.set(Math.sin(mx*.4)*d*.3,2.6,d);cam.lookAt(0,1.6,0);
+ R.render(scene,cam);requestAnimationFrame(loop)}
+loop();
+</script>
+</body></html>
