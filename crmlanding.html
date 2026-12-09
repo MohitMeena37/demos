@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Order to floor, a concept for CRM Landing</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/800.css">
+<style>
+/* IDEA   CRM Landing's DMS and SFA see every order from retailer up to the manufacturer. Then the order goes into the factory and goes dark.
+   PICTURE one long line from a retailer's shop to the dispatch dock. Blue half is CRM Landing, orange half is the floor, a token travels it.
+   COLOUR their blue #0D89C8 and slate, factory orange for the floor
+   TYPE   Manrope */
+:root{--blue:#0D89C8;--slate:#0f172a;--s2:#1e293b;--mute:#64748b;--paper:#f3f4f7;--org:#f08a24;--grn:#16a34a;--line:#dfe3ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--slate);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.8px}
+h2{font-size:clamp(32px,4.6vw,60px)}
+.wrap{max-width:1220px;margin:0 auto;padding:0 max(4vw,18px)}
+.sec{padding:clamp(70px,9vw,130px) 0}
+.kick{font-weight:600;font-size:15px;color:var(--blue);margin-bottom:10px}
+.intro{max-width:62ch;font-size:19px;color:#475569;margin:16px 0 0}
+.lab{font-size:13px;color:var(--mute)}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px max(4vw,18px);background:rgba(243,244,247,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mark{font-weight:800;font-size:18px}.mark i{font-style:normal;color:var(--org)}
+.concept{font-size:12px;color:var(--mute)}@media(max-width:700px){.concept{display:none}}
+
+#hero{padding:88px 0 50px}
+#hero h1{font-size:clamp(38px,4.4vw,62px);max-width:22ch}
+#hero p.intro{margin-top:18px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.btn{font-weight:800;font-size:16px;min-height:50px;padding:0 22px;border-radius:12px;border:2px solid var(--slate);background:var(--slate);color:#fff;cursor:pointer}
+.btn.o{background:transparent;color:var(--slate)}
+.tog{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;user-select:none;min-height:50px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#fff}
+.tog i{width:46px;height:26px;border-radius:13px;background:#cbd5e1;position:relative;transition:background .3s;display:block}
+.tog i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .3s}
+.tog.on i{background:var(--org)}.tog.on i::after{left:23px}
+.chain{margin-top:34px;background:#fff;border-radius:22px;padding:26px 22px 22px;box-shadow:0 20px 50px rgba(15,23,42,.08);overflow-x:auto}
+.track{position:relative;min-width:980px;height:200px}
+.track svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;top:58px;width:96px;margin-left:-48px;text-align:center;font-size:13px;font-weight:600}
+.node .dot{width:40px;height:40px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:#fff;border:3px solid var(--c);transition:all .4s;font-size:16px}
+.node.done .dot{background:var(--c);color:#fff}
+.node.dark{opacity:.35}.node small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:2px}
+.zone{position:absolute;top:6px;font-weight:800;font-size:13px}
+.tok{position:absolute;top:66px;width:24px;height:24px;margin-left:-12px;border-radius:7px;background:var(--slate);box-shadow:0 0 0 6px rgba(15,23,42,.12);transition:left 1s cubic-bezier(.6,0,.3,1);z-index:2}
+.wall{position:absolute;top:30px;bottom:16px;width:0;border-left:2px dashed #94a3b8}
+.wall span{position:absolute;top:-2px;left:8px;white-space:nowrap;font-size:12px;color:var(--mute)}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:820px){.below{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border-radius:18px;padding:20px}
+.wa{background:#e9f7ef;border-radius:16px;padding:16px;font-size:15px}
+.bub{background:#fff;border-radius:12px 12px 12px 4px;padding:10px 12px;margin-top:8px;max-width:92%;box-shadow:0 1px 2px rgba(0,0,0,.06);animation:pop .3s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.eta{font-weight:800;font-size:40px;line-height:1}
+.eta.unk{color:#94a3b8}
+</style>
+</head>
+<body>
+<nav class="top"><span class="mark">CRM Landing<i>.</i> order to floor</span><span class="concept">A concept by The Beyond Horizon, Ajmer. Not affiliated. Orders, stages and numbers are sample data.</span></nav>
+
+<section id="hero"><div class="wrap">
+  <div class="kick">Your DMS and SFA, one step further</div>
+  <h1>You see every order up to the factory gate. Then it goes dark.</h1>
+  <p class="intro">Your DMS tracks secondary sales from retailer to dealer to distributor, and your SFA runs the reps. For the battery, cycle and machine makers you serve, the slowest question is still the same one. When does my order ship? Run one order through and switch the floor on.</p>
+  <div class="ctrl"><button class="btn" id="run">Place a retailer order</button><div class="tog" id="tog" role="switch" aria-checked="false" tabindex="0"><i></i><span>Connect the factory floor</span></div></div>
+  <div class="chain"><div class="track" id="track">
+    <svg viewBox="0 0 980 200" preserveAspectRatio="none"><line x1="40" y1="78" x2="470" y2="78" stroke="#0D89C8" stroke-width="4"/><line id="fl" x1="470" y1="78" x2="950" y2="78" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="8 8"/></svg>
+    <div class="zone" style="left:30px;color:#0D89C8">CRM Landing DMS and SFA</div><div class="zone" style="left:490px;color:#f08a24">Factory floor</div>
+    <div class="wall" style="left:470px"><span>today the order stops here</span></div>
+    <div class="tok" id="tok" style="left:40px"></div>
+  </div></div>
+  <div class="below">
+    <div class="card"><div class="lab">Delivery date the rep can promise</div><div class="eta unk" id="eta">Ask the plant</div><div class="lab" id="etas" style="margin-top:8px">No stage data in the CRM</div></div>
+    <div class="wa" id="wa"><b>Shree Cycles, Kishangarh</b><div class="lab" style="color:#3f6b52">Retailer, on WhatsApp</div><div id="msgs"></div></div>
+  </div>
+</div></section>
+
+<style>
+#gap{background:var(--slate);color:#fff}
+#gap .intro{color:#cbd5e1}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{background:var(--s2);border-radius:18px;padding:22px}
+.col b{font-size:44px;font-weight:800;line-height:1;display:block;color:var(--org)}
+.col h3{font-size:20px;margin:10px 0 6px}.col p{margin:0;color:#cbd5e1;font-size:15px}
+</style>
+<section class="sec" id="gap"><div class="wrap">
+  <div class="kick" style="color:#7cc7ee">Why the floor matters to a DMS</div>
+  <h2>A dealer forgives a late order. Not an unknown one.</h2>
+  <p class="intro">Salesforce is built for the people who sell. The people on the line work in shifts, on a shared phone or a tablet at the station, and a CRM licence each makes no sense. So the floor lives in a register or a spreadsheet, and the rep calls the plant.</p>
+  <div class="cols">
+    <div class="col"><b>Stages</b><h3>Every order, every station</h3><p>Each station marks a job in and out on a tablet. No licence per worker.</p></div>
+    <div class="col"><b>Sync</b><h3>Back into Salesforce</h3><p>Stage and ETA land on the order record your DMS already shows, so the rep and dealer see the same thing.</p></div>
+    <div class="col"><b>WhatsApp</b><h3>Through your integrator</h3><p>The retailer hears when it is packed and dispatched, without anyone picking up a phone.</p></div>
+  </div>
+</div></section>
+
+<style>
+#floor .board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:36px}
+@media(max-width:860px){#floor .board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.st{background:#fff;border-radius:14px;padding:12px;min-height:220px}
+.st h3{font-size:15px;margin-bottom:2px}.st .lab{margin-bottom:8px}
+.job{border-radius:8px;padding:6px 8px;font-size:12px;font-weight:600;margin-top:6px;background:#fff4e8;border-left:4px solid var(--org);animation:pop .3s}
+.job.late{background:#fdecec;border-left-color:#dc2626}
+.kp{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.kp div{background:#fff;border-radius:14px;padding:14px 18px}.kp b{font-size:28px;font-weight:800;display:block}
+</style>
+<section class="sec" id="floor"><div class="wrap">
+  <div class="kick" style="color:#c2410c">What the plant sees</div>
+  <h2>The same orders, station by station.</h2>
+  <p class="intro">A live board for the plant head. Jobs move as stations scan them, a job that sits too long turns red, and every move writes back to the order in Salesforce.</p>
+  <div class="board" id="board"></div>
+  <div class="kp"><div><span class="lab">On the floor</span><b id="k1">0</b></div><div><span class="lab">Running late</span><b id="k2" style="color:#dc2626">0</b></div><div><span class="lab">Dispatched today</span><b id="k3" style="color:var(--grn)">0</b></div></div>
+  <p class="lab" style="margin-top:12px">A fictional bicycle plant. Every job and number is sample.</p>
+</div></section>
+
+<style>
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+@media(max-width:860px){.road{grid-template-columns:minmax(0,1fr)}}
+.yr{border-radius:18px;padding:22px;background:#fff;border-top:5px solid var(--c)}
+.yr .y{font-weight:800;font-size:46px;line-height:1;color:var(--c)}
+.yr h3{font-size:21px;margin:8px 0 10px}.yr ul{margin:0;padding-left:18px;color:#475569}.yr li{margin:6px 0}
+#close{padding:clamp(80px,10vw,140px) 0;background:var(--slate)}
+.letter{max-width:760px;margin:auto;background:#fff;border-radius:20px;padding:clamp(28px,5vw,60px)}
+.letter h2{font-size:clamp(30px,4.2vw,50px);margin-bottom:18px}
+.fine{max-width:760px;margin:22px auto 0;font-size:13px;color:#94a3b8;text-align:center}
+</style>
+<section class="sec" id="years"><div class="wrap">
+  <div class="kick">Years, not a project</div>
+  <h2>From order to dispatch, one CRM Landing product.</h2>
+  <div class="road">
+    <div class="yr" style="--c:var(--blue)"><div class="y">2027</div><h3>Floor connector</h3><ul><li>Station tablets and the plant board</li><li>Stage and ETA synced to your DMS orders</li><li>Dispatch alerts through your WhatsApp integrator</li></ul></div>
+    <div class="yr" style="--c:var(--org)"><div class="y">2028</div><h3>Plan the line</h3><ul><li>Capacity per station against dealer demand</li><li>Material shortfalls flagged before an order is promised</li><li>Your AI voice agent answers "where is my order"</li></ul></div>
+    <div class="yr" style="--c:var(--grn)"><div class="y">2029</div><h3>An industry pack</h3><ul><li>One package for EV, battery, cycle and machine makers</li><li>Sold with DMS and SFA as a single deal</li><li>Recurring on every plant you sign</li></ul></div>
+  </div>
+</div></section>
+<section id="close"><div class="wrap">
+  <div class="letter">
+    <h2>We would like to build the floor side with you, from the same town.</h2>
+    <p>You own the Salesforce side, the products and the clients. We have spent the last years building factory systems that run on the shop floor, and a nine stage one is in production today. We would build the floor side behind CRM Landing on a monthly plan, for years.</p>
+    <p>The Beyond Horizon is a product engineering studio in Ajmer working in Go, Next.js and Flutter, and our CTO is from IIT Roorkee.</p>
+    <p style="font-weight:800;font-size:22px;margin-top:20px">Divyansh</p><div class="lab">The Beyond Horizon · contact@thebeyondhorizon.com</div>
+  </div>
+  <p class="fine">A concept made for CRM Landing by The Beyond Horizon. Not affiliated. The DMS, SFA, WhatsApp integrator, AI voice agent and industries come from crmlanding.in. Shree Cycles, the plant, every order, stage and number are sample data.</p>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N=[['Retailer','order placed',40,'b'],['Dealer','approves',150,'b'],['Distributor','raises PO',260,'b'],['Manufacturer','order booked',370,'b'],
+['Frame','welding',520,'o'],['Paint','powder coat',600,'o'],['Assembly','line 2',680,'o'],['QC','road test',760,'o'],['Packing','boxed',840,'o'],['Dispatch','truck out',930,'o']];
+const tr=$('#track');N.forEach((n,i)=>tr.insertAdjacentHTML('beforeend',`<div class="node ${n[3]==='o'?'dark':''}" id="n${i}" style="left:${n[2]/980*100}%;--c:${n[3]==='b'?'#0D89C8':'#f08a24'}"><div class="dot">${i+1}</div>${n[0]}<small>${n[1]}</small></div>`));
+let floor=false,running=false;const tog=$('#tog');
+function setFloor(v){floor=v;tog.classList.toggle('on',v);tog.setAttribute('aria-checked',v);$('#fl').setAttribute('stroke',v?'#f08a24':'#cbd5e1');$('#fl').setAttribute('stroke-dasharray',v?'0':'8 8');N.forEach((n,i)=>{if(n[3]==='o')$('#n'+i).classList.toggle('dark',!v)});$('.wall span').textContent=v?'the order keeps going':'today the order stops here'}
+tog.addEventListener('click',()=>setFloor(!floor));tog.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();setFloor(!floor)}});
+const msg=t=>$('#msgs').insertAdjacentHTML('beforeend',`<div class="bub">${t}</div>`);
+const D=['Fri 11 Dec','Fri 11 Dec','Thu 10 Dec','Thu 10 Dec','Thu 10 Dec','Thu 10 Dec'];
+async function run(){if(running)return;running=true;$('#msgs').innerHTML='';document.querySelectorAll('.node').forEach(n=>n.classList.remove('done'));$('#eta').textContent='Ask the plant';$('#eta').classList.add('unk');$('#etas').textContent='No stage data in the CRM';
+ const w=ms=>new Promise(r=>setTimeout(r,RM?0:ms));const tok=$('#tok');
+ const last=floor?N.length-1:3;
+ for(let i=0;i<=last;i++){tok.style.left=(N[i][2]/980*100)+'%';await w(650);$('#n'+i).classList.add('done');
+  if(i===0)msg('Order SO-48213 received, 40 bicycles, 26 inch.');
+  if(i===3&&!floor){msg('Your order is with the manufacturer. We will update you soon.');$('#etas').textContent='The rep calls the plant and waits for a callback';break}
+  if(i>=4){$('#eta').classList.remove('unk');$('#eta').textContent=D[i-4];$('#etas').textContent=`At ${N[i][0].toLowerCase()} now, synced from the station tablet`}
+  if(i===8)msg('Packed. 40 bicycles in 8 cartons, ready to load.');
+  if(i===9)msg('Dispatched on RJ01 GB 4471. Expected at your shop Thursday.');
+ }
+ running=false}
+$('#run').addEventListener('click',run);
+setTimeout(async()=>{await run();await new Promise(r=>setTimeout(r,RM?0:1600));if(!floor){setFloor(true);run()}},1200);
+
+/* board */
+const S=['Frame','Paint','Assembly','QC','Packing','Dispatch'];const SL=['welding','powder coat','line 2','road test','boxed','truck out'];
+$('#board').innerHTML=S.map((s,i)=>`<div class="st"><h3>${s}</h3><div class="lab">${SL[i]}</div><div id="s${i}"></div></div>`).join('');
+let jobs=[];let id=48200,done=0;
+const add=()=>{jobs.push({id:'SO-'+(id++),st:0,age:0})};for(let i=0;i<9;i++){add();jobs[i].st=i%5}
+function draw(){S.forEach((s,i)=>{$('#s'+i).innerHTML=jobs.filter(j=>j.st===i).map(j=>`<div class="job ${j.age>3?'late':''}">${j.id}</div>`).join('')});$('#k1').textContent=jobs.length;$('#k2').textContent=jobs.filter(j=>j.age>3).length;$('#k3').textContent=done}
+function step(){jobs.forEach(j=>{if(Math.random()<.45){j.st++;j.age=0}else j.age++});done+=jobs.filter(j=>j.st>5).length;jobs=jobs.filter(j=>j.st<=5);if(Math.random()<.7)add();draw()}
+draw();let vis=false;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('#board'));setInterval(()=>{if(vis&&!document.hidden)step()},1400);
+window.__ready=true;
+}
+</script>
+</body>
+</html>
