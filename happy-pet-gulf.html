@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Happy Pet Gulf · the bag clock · a working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff7ec;--sky:#d8ecf7;--ink:#20313f;--red:#e3342f;--sun:#ffc93c;--leaf:#41a35b;--mut:#62717d;--line:#e8dccb;--d:'Fredoka',sans-serif;--b:'Nunito Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sky);-webkit-font-smoothing:antialiased}
+body{color:var(--ink);font:400 16px/1.6 var(--b);overflow-x:hidden}
+button,input,select{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.note{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:6px 10px}
+.top{display:flex;justify-content:space-between;padding:16px 4vw;font-size:13px;color:var(--mut)}
+.top b{font-family:var(--d);font-weight:600;font-size:22px;color:var(--ink)}
+h1,h2,h4{font-family:var(--d);font-weight:600;letter-spacing:-.01em;line-height:1}
+h1{font-size:clamp(46px,5.8vw,96px)}
+h2{font-size:clamp(36px,4.4vw,68px);margin-bottom:16px}
+h1 span,h2 span{color:var(--red)}
+p{color:#3e4f5c;max-width:46ch}
+.clock{display:grid;grid-template-columns:380px 1fr 340px;gap:2vw;min-height:calc(100vh - 90px);padding:0 4vw 3vh;align-items:center}
+.clock .lede{font-size:17px;margin-top:18px}
+#b3d{width:100%;height:calc(100vh - 110px);min-height:520px}
+.pet{background:#fff;border-radius:24px;padding:18px;margin-top:18px;box-shadow:0 20px 40px -24px rgba(32,49,63,.35)}
+.pet h5{font-size:12.5px;color:var(--mut);font-weight:700;margin:10px 0 6px}
+.pet h5:first-child{margin-top:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);border-radius:30px;padding:6px 13px;font-size:14px;font-weight:600}
+.seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rng{display:flex;align-items:center;gap:10px}
+.rng input{flex:1;accent-color:var(--red)}
+.rng b{font-family:var(--d);font-size:22px;min-width:64px;text-align:right}
+.out{background:#fff;border-radius:24px;padding:20px;box-shadow:0 20px 40px -24px rgba(32,49,63,.35)}
+.out small{font-size:12.5px;color:var(--mut)}
+.out h4{font-size:24px;margin:2px 0 10px}
+.big{display:flex;justify-content:space-between;align-items:end;border-top:2px dashed var(--line);padding-top:12px;margin-top:8px}
+.big b{font-family:var(--d);font-size:54px;font-weight:600;line-height:.9;color:var(--red)}
+.big span{font-size:13px;color:var(--mut);text-align:right}
+.ln{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+.ln span{color:var(--mut)}
+.go{width:100%;margin-top:12px;background:var(--red);color:#fff;font-weight:700;border-radius:30px;padding:13px;font-family:var(--d);font-size:17px}
+.okm{font-size:13px;color:var(--leaf);margin-top:8px;min-height:18px;font-weight:600}
+.disc{font-size:11.5px;color:var(--mut);margin-top:8px}
+/* year */
+.year{background:var(--cream);padding:12vh 4vw;display:grid;grid-template-columns:1fr 1.2fr;gap:5vw;align-items:center}
+.cal{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}
+.wk{aspect-ratio:1;border-radius:8px;background:#f1e6d4;display:grid;place-items:center;font-size:11px;color:var(--mut);position:relative}
+.wk.d{background:var(--red);color:#fff;font-weight:700}
+.wk.r{outline:2px solid var(--sun)}
+.cmp{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap}
+.cmp div{background:#fff;border-radius:18px;padding:14px 16px;min-width:160px}
+.cmp b{display:block;font-family:var(--d);font-size:34px;font-weight:600;line-height:1}
+.cmp span{font-size:12.5px;color:var(--mut)}
+.cmp .bad b{color:#b35a00}
+/* team */
+.team{padding:12vh 4vw;display:grid;grid-template-columns:1fr 560px;gap:5vw;align-items:center}
+.tb{background:#fff;border-radius:22px;padding:18px}
+.tb h4{font-size:20px;display:flex;justify-content:space-between;align-items:baseline}
+.tb h4 span{font-family:var(--b);font-size:12.5px;font-weight:400;color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.row small{display:block;color:var(--mut);font-size:12px}
+.row em{font-style:normal;font-size:12px;font-weight:700;color:#b35a00}
+.row button{font-size:12.5px;font-weight:700;border:2px solid var(--ink);border-radius:20px;padding:4px 11px}
+.row button.on{background:var(--ink);color:#fff}
+.plan{padding:10vh 4vw 12vh;background:var(--cream)}
+.plan .g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.plan .g div{background:#fff;border-radius:18px;padding:18px}
+.plan small{font-size:12px;color:var(--red);font-weight:700}
+.plan h4{font-size:20px;margin:6px 0}
+.plan p{font-size:14px}
+.close{background:var(--red);color:#fff;padding:13vh 4vw 8vh}
+.close h2{color:#fff;font-size:clamp(54px,8vw,128px)}.close h2 span{color:var(--sun)}
+.close p{color:#ffe3e1}
+.close .r{display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;align-items:end;margin-top:6vh}
+.close a{display:inline-block;margin-top:22px;background:#fff;color:var(--red);text-decoration:none;font-weight:700;border-radius:30px;padding:14px 26px;font-family:var(--d);font-size:17px}
+.sig{font-size:14px;line-height:1.75}
+footer{display:flex;justify-content:space-between;gap:20px;padding:16px 4vw;font-size:12px;color:var(--mut)}
+@media(max-width:1150px){.clock{grid-template-columns:1fr 1fr}.clock>div:first-child{grid-column:1/3}#b3d{height:460px;min-height:0}.year,.team{grid-template-columns:1fr}.plan .g{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.clock{grid-template-columns:1fr}.clock>div:first-child{grid-column:1}#b3d{height:380px}.plan .g{grid-template-columns:1fr}.close .r{grid-template-columns:1fr}.top span{display:none}.cal{grid-template-columns:repeat(7,1fr)}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="note">Concept prepared for Happy Pet Gulf by The Beyond Horizon. Not affiliated. Prices from happypetgulf.com, feeding amounts are sample.</div>
+<div class="top"><b>Happy Pet Gulf</b><span>A working concept for the Happy Pet Gulf team</span></div>
+
+<section class="clock">
+ <div>
+  <h1>The bag <span>knows</span> when it runs out.</h1>
+  <p class="lede">Your Subscribe &amp; Save asks owners to pick how often, "for example every 8 or 10 weeks". Most guess. Tell it about the pet and the bag works out the schedule itself, with the next bag arriving three days before the last bowl.</p>
+  <div class="pet">
+   <h5>Pet</h5><div class="seg" id="sp"><button data-v="cat" class="on">Cat</button><button data-v="dog">Dog</button></div>
+   <h5>Weight</h5><div class="rng"><input type="range" id="kg" min="2" max="9" step=".5" value="4.5" aria-label="Weight in kg"><b id="kgv">4.5 kg</b></div>
+   <h5>Lifestyle</h5><div class="seg" id="act"><button data-v=".85">Indoor, calm</button><button data-v="1" class="on">Normal</button><button data-v="1.2">Very active</button></div>
+   <h5>Food</h5><div class="seg" id="fd"></div>
+  </div>
+ </div>
+ <canvas id="b3d" aria-label="3D food bag that empties day by day"></canvas>
+ <div class="out" id="out"></div>
+</section>
+
+<section class="year">
+ <div><h2>A year of bags, <span>on time.</span></h2><p>Each red week is a delivery timed to this pet, not to a round number. The yellow ring is your reminder email, three days before. Compare it with a guessed schedule.</p>
+  <div class="cmp" id="cmp"></div></div>
+ <div class="cal" id="cal"></div>
+</section>
+
+<section class="team">
+ <div><h2>Your team sees who is <span>about to run out.</span></h2><p>Customers who buy without subscribing still run out on a date you can predict. A daily list shows who is due a bag this week, with a one tap WhatsApp offering 4 hour delivery in Dubai and the switch to Subscribe &amp; Save.</p></div>
+ <div class="tb"><h4>Running out this week <span>sample</span></h4><div id="rows"></div></div>
+</section>
+
+<section class="plan"><h2>A long term technical team.</h2><p>The same senior people every month, led by our IIT Roorkee CTO who writes the code himself.</p>
+ <div class="g">
+  <div><small>Month 1</small><h4>The bag clock</h4><p>On every dry food page and in the cart, feeding to schedule in one step.</p></div>
+  <div><small>Month 2</small><h4>Run out list</h4><p>One time buyers predicted, offered 4 hour delivery before they look elsewhere.</p></div>
+  <div><small>Month 3</small><h4>Rewards that fit</h4><p>Happy Rewards Club points tied to on time refills.</p></div>
+  <div><small>Year 1</small><h4>Your own app</h4><p>Pet profiles, refills and vet diets in English and Arabic.</p></div>
+ </div></section>
+
+<section class="close"><h2>Never an <span>empty bowl.</span></h2>
+ <div class="r"><div><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur in India. Our CTO is an IIT Roorkee engineer who writes the code himself, and we already run multi stage operations systems in production. Prices here come from your store, feeding amounts are sample. If this is useful, we start with a small paid pilot on your dry food range.</p><a href="mailto:quantgpttechnologies@gmail.com?subject=Happy%20Pet%20yes">Reply yes</a></div>
+ <div class="sig">Mohit Meena<br>Co-founder, The Beyond Horizon<br>QuantGPT Technologies Pvt. Ltd.<br>thebeyondhorizon.com</div></div></section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies</span><span>Concept only. Feeding amounts are illustrative, the pack's feeding guide decides. Not affiliated with Happy Pet Gulf.</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// products and prices from happypetgulf.com, 9 Dec 2026
+const FOOD={cat:[['Minkas Sterilised Salmon',[[10,209],[4,96],[1.5,46]]]],dog:[['NaturCroq Mini Salmon & Rice',[[4,119],[0.8,29]]],['Fit & Vital Mini Light',[[4,123]]]]};
+window.S={sp:'cat',kg:4.5,act:1,f:0,size:0};
+function grams(){const s=S;return Math.round((s.sp==='cat'?60*Math.pow(s.kg/4,.67):95*Math.pow(s.kg/5,.75))*s.act)}
+function draw(){const fs=FOOD[S.sp];if(S.f>=fs.length)S.f=0;const f=fs[S.f];if(S.size>=f[1].length)S.size=0;const [bagKg,price]=f[1][S.size];const g=grams();const days=Math.floor(bagKg*1000/g);const every=Math.max(1,Math.round((days-3)/7*10)/10);
+ $('#fd').innerHTML=fs.map((x,i)=>x[1].map((v,j)=>'<button data-f="'+i+'" data-s="'+j+'" class="'+(i===S.f&&j===S.size?'on':'')+'">'+x[0].split(' ').slice(0,2).join(' ')+' '+v[0]+' kg</button>').join('')).join('');
+ $$('#fd button').forEach(b=>b.onclick=()=>{S.f=+b.dataset.f;S.size=+b.dataset.s;draw()});
+ const sub1=price*.95,sub=price*.9;
+ $('#out').innerHTML='<small>'+f[0]+', '+bagKg+' kg, AED '+price+'</small><h4>About '+g+' g a day</h4><div class="ln"><span>Bag lasts</span><b>'+days+' days</b></div><div class="ln"><span>Reminder email</span><b>day '+(days-6)+'</b></div><div class="ln"><span>Next bag arrives</span><b>day '+(days-3)+'</b></div><div class="big"><b>'+(days-3)+' days</b><span>delivery schedule<br>worked out for you</span></div><div class="ln"><span>First order, 5% off</span><b>AED '+sub1.toFixed(2)+'</b></div><div class="ln"><span>Every order after, 10% off</span><b>AED '+sub.toFixed(2)+'</b></div><button class="go" id="go">Subscribe on this schedule</button><div class="okm" id="okm"></div><div class="disc">Feeding amounts are illustrative. The pack\'s feeding guide and your vet decide.</div>';
+ $('#go').onclick=()=>{$('#okm').textContent='Subscribed. Every '+(days-3)+' days, reminder 3 days before each order.'};
+ window.__bag&&window.__bag({days,sp:S.sp,bagKg});cal(days)}
+function cal(days){const step=days-3;let h='';for(let w=1;w<=52;w++){const d0=(w-1)*7,d1=w*7;let del=false,rem=false;for(let k=step;k<=364;k+=step){if(k>=d0&&k<d1)del=true;if(k-3>=d0&&k-3<d1)rem=true}h+='<div class="wk'+(del?' d':'')+(rem&&!del?' r':'')+'">'+w+'</div>'}$('#cal').innerHTML=h;
+ const guess=S.sp==='cat'?70:56;const runs=Math.max(0,Math.floor(364/(days))-Math.floor(364/guess));const empty=guess>days?Math.round((guess-days)*Math.floor(364/guess)):0;const extra=guess<days?Math.round((days-guess)/days*Math.floor(364/guess)*10)/10:0;
+ $('#cmp').innerHTML='<div><b>'+Math.floor(364/step)+'</b><span>bags a year, on time</span></div><div class="bad"><b>'+(empty?empty+' days':extra+' bags')+'</b><span>'+(empty?'with an empty bowl, guessing every '+guess/7+' weeks':'piling up, guessing every '+guess/7+' weeks')+'</span></div>'}
+$$('#sp button').forEach(b=>b.onclick=()=>{$$('#sp button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.sp=b.dataset.v;S.f=0;S.size=0;$('#kg').max=S.sp==='cat'?9:15;if(S.sp==='dog'&&S.kg<4){S.kg=6;$('#kg').value=6}$('#kgv').textContent=S.kg+' kg';draw()});
+$$('#act button').forEach(b=>b.onclick=()=>{$$('#act button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.act=+b.dataset.v;draw()});
+$('#kg').oninput=e=>{S.kg=+e.target.value;$('#kgv').textContent=S.kg+' kg';draw()};
+setTimeout(draw,100);
+const R=[['Owner of Luna, cat','Minkas Sterilised 4 kg, bought 63 days ago','due Thu'],['Owner of Rocky, dog','NaturCroq Mini 4 kg, bought 40 days ago','due today'],['Owner of Simba, cat','Minkas Sterilised 10 kg, bought 150 days ago','due Sat']];
+$('#rows').innerHTML=R.map(r=>'<div class="row"><div><b>'+r[0]+'</b><small>'+r[1]+'</small></div><em>'+r[2]+'</em><button>Send</button></div>').join('');
+$$('.row button').forEach(b=>b.onclick=()=>{b.classList.add('on');b.textContent='Sent'});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const cv=document.getElementById('b3d');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(1.75,devicePixelRatio||1));R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(1.2,4.2,14);
+const k=new THREE.DirectionalLight(0xfff6e8,1.8);k.position.set(4,8,6);k.castShadow=true;k.shadow.mapSize.set(1024,1024);scene.add(k);scene.add(new THREE.HemisphereLight(0xffffff,0xd8ecf7,.5));
+const floor=new THREE.Mesh(new THREE.CircleGeometry(6,64),new THREE.MeshStandardMaterial({color:0xfff7ec,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+// bag: pillowed box with a window
+function bagTex(sp){const c=document.createElement('canvas');c.width=512;c.height=768;const x=c.getContext('2d');x.fillStyle=sp==='cat'?'#e3342f':'#2f6fe3';x.fillRect(0,0,512,768);x.fillStyle='#fff';x.font='600 72px Fredoka, sans-serif';x.textAlign='center';x.fillText(sp==='cat'?'Happy':'Happy',256,120);x.fillText(sp==='cat'?'Cat':'Dog',256,196);x.fillStyle='#ffc93c';x.beginPath();x.arc(256,330,70,0,7);x.fill();x.fillStyle='#20313f';x.font='600 40px Fredoka';x.fillText('SAMPLE',256,344);
+ x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.roundRect(96,430,320,280,40);x.fill();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const bag=new THREE.Group();bag.position.set(-1.2,0,0);scene.add(bag);
+let bg=new RoundedBoxGeometry(2.4,3.6,1.3,6,.35);{const p=bg.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const bulge=(1-Math.pow(v.y/1.8,2))*.18;v.z+=Math.sign(v.z)*bulge*(Math.abs(v.z)>.5?1:0);p.setXYZ(i,v.x,v.y,v.z)}bg.computeVertexNormals()}
+const side=new THREE.MeshPhysicalMaterial({color:0xe3342f,roughness:.45,clearcoat:.6});const front=new THREE.MeshPhysicalMaterial({map:bagTex('cat'),roughness:.4,clearcoat:.6});
+const bagM=new THREE.Mesh(bg,[side,side,side,side,front,side]);bagM.position.y=1.8;bagM.castShadow=true;bag.add(bagM);
+// window with kibble level inside
+const winW=1.45,winH=1.25,winY=.93;
+const glass=new THREE.Mesh(new THREE.PlaneGeometry(winW,winH),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:.9,roughness:.05,transparent:true,opacity:.25}));glass.position.set(0,winY+.05,.86);bag.add(glass);
+const fill=new THREE.Mesh(new THREE.PlaneGeometry(winW-.08,1),new THREE.MeshStandardMaterial({color:0x9a5b2c,roughness:.8}));fill.position.set(0,winY,.85);bag.add(fill);
+// kibble texture dots on fill
+const kc=document.createElement('canvas');kc.width=256;kc.height=256;const kx=kc.getContext('2d');kx.fillStyle='#9a5b2c';kx.fillRect(0,0,256,256);for(let i=0;i<260;i++){kx.fillStyle=['#b8763f','#7d4420','#c98a4d'][i%3];kx.beginPath();kx.ellipse(Math.random()*256,Math.random()*256,7,5,Math.random()*3,0,7);kx.fill()}const kt=new THREE.CanvasTexture(kc);kt.wrapS=kt.wrapT=THREE.RepeatWrapping;fill.material.map=kt;
+// bowl and kibble pieces
+const bowl=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(.5,0),new THREE.Vector2(.95,.05),new THREE.Vector2(1.05,.45),new THREE.Vector2(.95,.48),new THREE.Vector2(.8,.12),new THREE.Vector2(0,.12)],48),new THREE.MeshPhysicalMaterial({color:0xffc93c,roughness:.3,clearcoat:1,side:THREE.DoubleSide}));bowl.position.set(1.8,0,.6);bowl.castShadow=true;scene.add(bowl);
+const KN=90;const kib=new THREE.InstancedMesh(new THREE.SphereGeometry(.08,10,8),new THREE.MeshStandardMaterial({color:0x9a5b2c,roughness:.7}),KN);kib.castShadow=true;scene.add(kib);
+const kp=[];for(let i=0;i<KN;i++)kp.push({p:new THREE.Vector3(1.8+(Math.random()-.5)*1.2,.2+Math.random()*.25,.6+(Math.random()-.5)*1.2),v:new THREE.Vector3(),rest:true});
+// day counter ring and delivery box
+const ringC=document.createElement('canvas');ringC.width=512;ringC.height=128;const rx=ringC.getContext('2d');const rT=new THREE.CanvasTexture(ringC);rT.colorSpace=THREE.SRGBColorSpace;
+const sign=new THREE.Mesh(new THREE.PlaneGeometry(3,.75),new THREE.MeshBasicMaterial({map:rT,transparent:true}));sign.position.set(.3,4.55,0);scene.add(sign);
+const box=new THREE.Mesh(new RoundedBoxGeometry(1,.7,.8,3,.06),new THREE.MeshStandardMaterial({color:0xd9b382,roughness:.8}));box.castShadow=true;scene.add(box);const tape=new THREE.Mesh(new THREE.BoxGeometry(1.01,.12,.81),new THREE.MeshStandardMaterial({color:0xe3342f}));box.add(tape);
+let info={days:70,sp:'cat'},day=0,lastSp='cat';
+window.__bag=o=>{info=o;day=0;if(o.sp!==lastSp){lastSp=o.sp;front.map.dispose();front.map=bagTex(o.sp);front.needsUpdate=true;side.color.set(o.sp==='cat'?0xe3342f:0x2f6fe3)}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const clock=new THREE.Clock();let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5});let acc=0;
+function loop(){const r=cv.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix();const dt=Math.min(.05,clock.getDelta());const t=clock.elapsedTime;
+ if(!reduce){acc+=dt;const speed=info.days/8;day+=dt*speed;if(day>info.days+6)day=0}
+ const left=Math.max(0,1-day/info.days);fill.scale.y=Math.max(.001,left*(winH-.1));fill.position.y=winY-(winH-.1)/2+fill.scale.y/2;kt.repeat.set(1,Math.max(.05,left*1.6));
+ // kibble hop each "day"
+ const dIdx=Math.floor(day);kp.forEach((k,i)=>{if(i%12===dIdx%12&&k.rest&&left>0&&Math.random()<.04){k.rest=false;k.p.set(-.3+Math.random()*.2,2.4,.4);k.v.set(1.9+Math.random()*.4,1.2,.15)}if(!k.rest){k.v.y-=9.8*dt;k.p.addScaledVector(k.v,dt);if(k.p.y<.24&&k.p.distanceTo(new THREE.Vector3(1.8,.2,.6))<1){k.p.y=.22+Math.random()*.15;k.rest=true}}const m=new THREE.Matrix4().compose(k.p,new THREE.Quaternion().setFromEuler(new THREE.Euler(i,i*2,0)),new THREE.Vector3(1,.7,1));kib.setMatrixAt(i,m)});kib.instanceMatrix.needsUpdate=true;
+ // delivery arrives at days-3
+ const arr=info.days-3;const bx=day<arr-4?6:day<arr?6-(1-(arr-day)/4)*3.6:2.4;box.position.set(bx,.35+(day>arr-.5&&day<arr+.5?Math.abs(Math.sin(t*8))*.1:0),-1.1);box.rotation.y=.3;
+ rx.clearRect(0,0,512,128);rx.fillStyle='#20313f';rx.beginPath();rx.roundRect(4,4,504,120,60);rx.fill();rx.fillStyle='#fff';rx.font='600 56px Fredoka, sans-serif';rx.textAlign='center';rx.fillText(day>=arr?'Day '+Math.floor(day)+'  ·  new bag here':'Day '+Math.floor(day)+' of '+info.days,256,82);rT.needsUpdate=true;
+ bag.rotation.y=-.35+mx*.4+Math.sin(t*.4)*.05;
+ cam.lookAt(.2,1.8,0);R.render(scene,cam);requestAnimationFrame(loop)}
+loop();
+setTimeout(()=>document.querySelector('#kg').dispatchEvent(new Event('input')),60);
+</script>
+</body></html>
