@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lucero's Fine Boutique · concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rs:#f7dbe4;--rs2:#fff1f5;--mg:#b0175c;--gd:#c9a14a;--ink:#2a1420;--mut:#8a6a78;--ln:rgba(42,20,32,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Mulish,system-ui,sans-serif;background:var(--rs2);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.pf{font-family:'Playfair Display',serif}
+.concept{position:fixed;top:0;left:0;right:0;z-index:70;background:var(--ink);color:#d6bccb;font-size:12px;text-align:center;padding:7px 12px}.concept b{color:#fff}
+#loader{position:fixed;inset:0;z-index:200;background:var(--mg);display:grid;place-items:center;transition:opacity .8s,visibility .8s}#loader.gone{opacity:0;visibility:hidden}
+#loader .pf{font-size:44px;color:#fff;font-style:italic}
+nav{position:fixed;top:31px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px 26px;transition:transform .35s,background .35s}
+nav.hide{transform:translateY(-150%)}nav.solid{background:rgba(255,241,245,.93);backdrop-filter:blur(10px)}
+.lg{font-family:'Playfair Display';font-size:24px;font-weight:700}.lg small{display:block;font-family:Mulish;font-size:10.5px;font-weight:700;letter-spacing:.24em;color:var(--mg)}
+.nb{background:var(--mg);color:#fff;border:0;border-radius:99px;padding:11px 18px;font-weight:700;font-size:14px}
+
+#hero{position:relative;height:100vh;min-height:760px;overflow:hidden;background:radial-gradient(50% 60% at 55% 55%,#fff,var(--rs) 75%)}
+#stage{position:absolute;inset:0}#stage canvas{display:block}
+.hc{position:absolute;left:26px;top:120px;max-width:400px;z-index:4}
+.hc .eb{font-size:13px;font-weight:800;color:var(--mg)}
+.hc h1{font-family:'Playfair Display';font-weight:500;font-size:clamp(44px,5.2vw,84px);line-height:1;margin-top:10px}
+.hc h1 i{color:var(--mg)}
+.hc p{color:var(--mut);font-size:16px;line-height:1.6;margin-top:14px}
+.dp{position:absolute;right:26px;bottom:28px;z-index:4;width:320px;background:#fff;border-radius:24px;padding:20px;box-shadow:0 30px 60px -30px rgba(42,20,32,.35)}
+.dp h4{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mut);margin-top:12px}.dp h4:first-child{margin-top:0}
+.sw{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sw button{width:32px;height:32px;border-radius:50%;border:3px solid #fff;outline:1px solid var(--ln)}
+.sw button.on{outline:3px solid var(--ink)}
+.ch{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ch button{border:1.5px solid var(--ln);background:#fff;border-radius:99px;padding:7px 12px;font-weight:700;font-size:13px}
+.ch button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dp .bk{width:100%;margin-top:14px;background:var(--mg);color:#fff;border:0;border-radius:14px;padding:13px;font-weight:800}
+.nl{position:absolute;left:26px;bottom:28px;z-index:4;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;font-size:14px;max-width:340px;line-height:1.5}.nl b{color:#ffb3cf}
+
+/* COUNTDOWN pinned */
+#count{position:relative;height:100vh;background:var(--ink);color:#fff;overflow:hidden}
+.cw{height:100%;max-width:1240px;margin:0 auto;padding:0 26px;display:grid;grid-template-columns:.9fr 1.1fr;gap:46px;align-items:center}
+.k{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--mg)}
+#count .k{color:#ffb3cf}
+.h2{font-family:'Playfair Display';font-weight:500;font-size:clamp(36px,4.2vw,64px);line-height:1.02;margin-top:8px}
+.lp{font-size:16px;line-height:1.7;margin-top:12px;max-width:520px;color:var(--mut)}
+#count .lp{color:#d6bccb}
+.big{font-family:'Playfair Display';font-size:clamp(70px,9vw,140px);line-height:.9;color:#ffb3cf;margin-top:20px}
+.big small{display:block;font-family:Mulish;font-size:15px;color:#d6bccb;margin-top:8px}
+.tl{display:grid;gap:10px}
+.ev{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.06);border-radius:16px;padding:14px 16px;opacity:.3;transition:.3s}
+.ev.on{opacity:1;background:rgba(255,179,207,.14)}
+.ev .d{font-family:'Playfair Display';font-size:22px;color:#ffb3cf;min-width:92px}
+.ev b{display:block}.ev small{color:#d6bccb;font-size:13px}
+
+/* COURT */
+#court{padding:120px 26px;background:var(--rs2)}
+.wrap{max-width:1240px;margin:0 auto}
+.cg{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin-top:40px;align-items:center}
+.stagebox{background:#fff;border-radius:30px;padding:20px}
+.stagebox svg{width:100%;display:block}
+.cc{background:var(--ink);color:#fff;border-radius:26px;padding:24px}
+.cc label{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#d6bccb;margin-top:14px}
+.cc label b{color:#fff;font-size:18px}
+.cc input{width:100%;accent-color:#ffb3cf;margin-top:6px}
+.cc .sum{margin-top:16px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px;font-size:14px;line-height:1.8;color:#d6bccb}
+.cc .sum b{color:#fff}
+.cc button{width:100%;margin-top:14px;background:#ffb3cf;color:var(--ink);border:0;border-radius:12px;padding:13px;font-weight:800}
+
+/* BOOK */
+#book{padding:120px 26px;background:var(--rs)}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.card{background:#fff;border-radius:24px;padding:22px}
+.card h4{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--mut)}
+.opts{display:grid;gap:8px;margin-top:12px}
+.op{border:1.5px solid var(--ln);border-radius:14px;padding:13px 15px;cursor:pointer}
+.op.on{border-color:var(--mg);background:#fff1f5}
+.op b{display:block}.op small{color:var(--mut);font-size:13px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.days button{border:1.5px solid var(--ln);background:#fff;border-radius:10px;padding:10px 0;font-weight:700;font-size:13px}
+.days button.on{background:var(--mg);border-color:var(--mg);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.slots button{border:1.5px solid var(--ln);background:#fff;border-radius:10px;padding:10px 0;font-weight:700;font-size:13px}
+.slots button.on{background:var(--ink);color:#fff}.slots button.x{opacity:.3;text-decoration:line-through}
+.card .go{width:100%;margin-top:14px;background:var(--mg);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:800}
+
+#years{padding:120px 26px;background:var(--rs2)}
+.yrs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.yr{border-radius:24px;padding:26px;min-height:240px;background:#fff}
+.yr:nth-child(2){background:var(--mg);color:#fff}.yr:nth-child(3){background:var(--ink);color:#fff}
+.yr .y{font-family:'Playfair Display';font-size:54px;line-height:1}
+.yr h4{font-size:18px;margin:10px 0 8px}
+.yr p{font-size:14.5px;line-height:1.65;opacity:.9}
+#close{min-height:90vh;display:flex;align-items:center;padding:120px 26px;background:var(--ink);color:#fff}
+#close h2{font-family:'Playfair Display';font-weight:500;font-size:clamp(38px,5vw,80px);line-height:1.03;max-width:980px}
+#close p{color:#d6bccb;font-size:16px;line-height:1.7;max-width:620px;margin-top:22px}
+#close .sig{margin-top:28px;font-size:14px;line-height:1.7;color:#d6bccb}#close .sig b{color:#fff}
+footer{padding:22px;text-align:center;font-size:12px;color:#8a6a78;background:#170a11}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,260%);visibility:hidden;background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:13.5px;z-index:95;transition:transform .4s;max-width:92vw}.toast.on{transform:translate(-50%,0);visibility:visible}
+
+@media(max-width:900px){
+ nav{top:44px;padding:10px 14px}
+ #hero{height:auto;min-height:0;padding-top:110px}#stage{position:relative;height:50vh}
+ .hc{position:relative;left:auto;top:auto;padding:0 18px}.dp{position:relative;right:auto;bottom:auto;width:auto;margin:14px}.nl{position:relative;left:auto;bottom:auto;margin:0 14px 24px}
+ #count{height:auto;padding:90px 0}.cw{grid-template-columns:1fr}
+ .cg,.bg,.yrs{grid-template-columns:1fr}#court,#book,#years{padding:84px 18px}
+}
+</style>
+</head>
+<body>
+<div id="loader"><div class="pf">Lucero's</div></div>
+<div class="concept">Concept prepared for <b>Lucero's Fine Boutique</b> by <b>The Beyond Horizon</b>. Not affiliated. Sample dresses, dates and appointments, everything on this page is clickable.</div>
+<nav id="nav"><div class="lg">Lucero's<small>QUINCEAÑERA'S PARADISE · AURORA IL</small></div><button class="nb" id="nb">Book a fitting</button></nav>
+
+<section id="hero">
+  <div id="stage"></div>
+  <div class="hc">
+    <div class="eb">Quinceañeras · Damas · Tuxedos · Crowns</div>
+    <h1>See her dress <i>turn</i> before she ever tries it on.</h1>
+    <p>Pick the colour, the skirt and the sparkle on the podium. Then book the fitting, plan the whole court and count down to the big day, all in one place.</p>
+  </div>
+  <div class="nl"><b>New location loading.</b> Clients who book online get the new address the day it opens.</div>
+  <aside class="dp">
+    <h4>COLOUR</h4><div class="sw" id="col"></div>
+    <h4>SKIRT</h4><div class="ch" id="sk"><button class="on" data-v="1">Ball gown</button><button data-v="1.25">Cathedral</button><button data-v=".8">Mermaid</button></div>
+    <h4>DETAIL</h4><div class="ch" id="dt"><button class="on" data-d="crystal">Crystals</button><button data-d="lace">Lace</button><button data-d="plain">Satin</button></div>
+    <button class="bk" id="bk">Try it on in store</button>
+  </aside>
+</section>
+
+<section id="count">
+  <div class="cw">
+    <div>
+      <div class="k">THE ROAD TO FIFTEEN</div>
+      <h2 class="h2">Every fitting, every dama, every tux, on one countdown.</h2>
+      <p class="lp">Families book months ahead and forget the second fitting. Scroll and the plan builds itself back from her date, with a reminder sent before each step.</p>
+      <div class="big" id="cd">180<small>days to her quinceañera</small></div>
+    </div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section id="court">
+  <div class="wrap">
+    <div class="k">PLAN THE WHOLE COURT</div>
+    <h2 class="h2">Damas, chambelanes and her. One order, matching colours.</h2>
+    <p class="lp">Slide the size of the court and watch it line up. Dama dresses match her colour, tuxedos match the damas, and the family sees the total for the whole party.</p>
+    <div class="cg">
+      <div class="stagebox"><svg viewBox="0 0 640 320" id="csvg"></svg></div>
+      <div class="cc"><label>Damas <b id="dv">6</b></label><input type="range" id="dr" min="0" max="12" value="6"><label>Chambelanes <b id="cv">6</b></label><input type="range" id="crr" min="0" max="12" value="6"><div class="sum" id="cs"></div><button id="cb">Reserve the court</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="k">BOOK ONLINE, NOT BY PHONE</div>
+    <h2 class="h2">Appointments and walk ins, both on the site.</h2>
+    <div class="bg">
+      <div class="card"><h4>APPOINTMENT</h4><div class="opts" id="ap"><div class="op on"><b>Quinceañera dress, first visit</b><small>90 minutes, bring up to 4 guests</small></div><div class="op"><b>Second fitting</b><small>45 minutes, alterations noted</small></div><div class="op"><b>Damas and tuxedos</b><small>60 minutes, whole court sizing</small></div></div></div>
+      <div class="card"><h4>DAY</h4><div class="days" id="days"></div><h4 style="margin-top:14px">TIME</h4><div class="slots" id="slots"></div><button class="go" id="go">Confirm appointment</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="years">
+  <div class="wrap">
+    <div class="k">THE YEARS AHEAD</div>
+    <h2 class="h2">From Quinceañera's Paradise in Aurora to the boutique every Midwest family books first.</h2>
+    <div class="yrs">
+      <div class="yr"><div class="y">2027</div><h4>Book and plan online</h4><p>Dress preview, fitting appointments, the countdown and court planning, ready for the new location.</p></div>
+      <div class="yr"><div class="y">2028</div><h4>Families who return</h4><p>Sisters, cousins and weddings, every family's measurements and history saved for next time.</p></div>
+      <div class="yr"><div class="y">2029</div><h4>More locations</h4><p>New stores on the same system, with dresses moved between them for fittings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap">
+    <h2>45,000 followers and a new location on the way. We'd like to be your tech team for years.</h2>
+    <p>We're The Beyond Horizon, a software studio. Our CTO is an IIT Roorkee graduate who writes the code himself, with a team that ships production systems for boutiques, salons and factories. We'd start with online booking and the court planner, then keep growing it with you.</p>
+    <div class="sig"><b>Mohit Meena</b><br>Co-founder, The Beyond Horizon<br>thebeyondhorizon.com</div>
+  </div>
+</section>
+<footer>Concept by The Beyond Horizon for Lucero's Fine Boutique. Not affiliated. Dresses, prices, dates and appointments are samples.</footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+gsap.registerPlugin(ScrollTrigger);
+history.scrollRestoration='manual';scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));
+const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+setTimeout(()=>document.getElementById('loader').classList.add('gone'),1100);
+function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3300)}
+let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,n=document.getElementById('nav');n.classList.toggle('hide',y>ly&&y>200);n.classList.toggle('solid',y>80);ly=y},{passive:true});
+['nb','bk'].forEach(id=>document.getElementById(id).onclick=()=>lenis.scrollTo('#book'));
+const COLS=['#b0175c','#e8a7c0','#6a2a9a','#1e3a7a','#c9a14a','#f3ece0','#2a8a6a','#c81e2e'];let colHex=COLS[0];
+
+/* ===== HERO 3D dress ===== */
+const stage=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;stage.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(30,1,.1,100);
+S.add(new THREE.AmbientLight(0xffffff,.45));const kl=new THREE.DirectionalLight(0xffffff,1.7);kl.position.set(3,6,5);kl.castShadow=true;kl.shadow.mapSize.set(1024,1024);S.add(kl);const sp=new THREE.PointLight(0xffd0e0,30,12);sp.position.set(-3,3,2);S.add(sp);
+const D=new THREE.Group();S.add(D);
+const fab=new THREE.MeshPhysicalMaterial({color:COLS[0],roughness:.45,sheen:1,sheenColor:new THREE.Color(0xffe0ec),sheenRoughness:.4,side:THREE.DoubleSide});
+const gold=new THREE.MeshStandardMaterial({color:0xc9a14a,metalness:1,roughness:.25});
+const podium=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.6,.3,64),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.2,clearcoat:1}));podium.position.y=-.15;podium.receiveShadow=true;S.add(podium);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.45,.03,8,100),gold);ring.rotation.x=Math.PI/2;S.add(ring);
+let skirtK=1,detail='crystal';const sparkles=new THREE.Group();
+function build(){D.clear();
+ const pts=[];const bw=1.5*skirtK;const mer=skirtK<1;
+ // skirt profile from floor up to waist
+ for(let i=0;i<=40;i++){const t=i/40;const y=t*2.4;let r;if(mer){r=t<.25?.9-t*1.2+.0:(.6-(t-.25)*.4)}else{r=bw*(1-Math.pow(t,1.6))*1+.34*Math.pow(t,3)}r=Math.max(.32,r);pts.push(new THREE.Vector2(r+Math.sin(t*30)*.01*(1-t),y))}
+ const skirt=new THREE.Mesh(new THREE.LatheGeometry(pts,96),fab);skirt.castShadow=true;D.add(skirt);
+ // ruffles
+ if(!mer)for(let k=0;k<3;k++){const y=.35+k*.55;const t=y/2.4;const r=bw*(1-Math.pow(t,1.6))+.34*Math.pow(t,3);const ruf=new THREE.Mesh(new THREE.TorusGeometry(r+.02,.04,8,96),fab);ruf.rotation.x=Math.PI/2;ruf.position.y=y;D.add(ruf)}
+ // bodice
+ const bp=[];for(let i=0;i<=20;i++){const t=i/20;bp.push(new THREE.Vector2(.32+Math.sin(t*Math.PI)*.12-t*.04,2.4+t*1.1))}const bod=new THREE.Mesh(new THREE.LatheGeometry(bp,64),fab);bod.scale.z=.8;D.add(bod);
+ const belt=new THREE.Mesh(new THREE.TorusGeometry(.34,.035,8,48),gold);belt.rotation.x=Math.PI/2;belt.position.y=2.42;belt.scale.y=.8;D.add(belt);
+ // form
+ const form=new THREE.Mesh(new THREE.SphereGeometry(.18,24,16),new THREE.MeshStandardMaterial({color:0xe8dcd6,roughness:.6}));form.position.y=3.7;form.scale.y=1.2;D.add(form);
+ const tiara=new THREE.Mesh(new THREE.TorusGeometry(.14,.02,8,24,Math.PI),gold);tiara.position.set(0,3.88,0);D.add(tiara);
+ // sparkles
+ if(detail!=='plain'){const N=detail==='crystal'?260:120;const g=new THREE.InstancedMesh(new THREE.OctahedronGeometry(detail==='crystal'?.03:.045),detail==='crystal'?new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:.2,roughness:0,clearcoat:1,emissive:0xffffff,emissiveIntensity:.25}):new THREE.MeshStandardMaterial({color:0xfdf6ef,roughness:.6}),N);const m=new THREE.Matrix4();for(let i=0;i<N;i++){const t=Math.random()*.95;const y=t*2.4;const r=mer?Math.max(.32,t<.25?.9-t*1.2:.6-(t-.25)*.4):Math.max(.32,bw*(1-Math.pow(t,1.6))+.34*Math.pow(t,3));const a=Math.random()*Math.PI*2;m.makeTranslation(Math.cos(a)*(r+.01),y,Math.sin(a)*(r+.01));g.setMatrixAt(i,m)}D.add(g)}
+ gsap.from(D.scale,{y:.92,duration:.6,ease:'back.out(2)'})}
+document.getElementById('col').innerHTML=COLS.map((c,i)=>`<button style="background:${c}" data-c="${c}" class="${i?'':'on'}"></button>`).join('');
+document.querySelectorAll('#col button').forEach(b=>b.onclick=()=>{colHex=b.dataset.c;document.querySelectorAll('#col button').forEach(x=>x.classList.toggle('on',x===b));const c=new THREE.Color(colHex);gsap.to(fab.color,{r:c.r,g:c.g,b:c.b,duration:.6});court()});
+document.querySelectorAll('#sk button').forEach(b=>b.onclick=()=>{skirtK=+b.dataset.v;document.querySelectorAll('#sk button').forEach(x=>x.classList.toggle('on',x===b));build()});
+document.querySelectorAll('#dt button').forEach(b=>b.onclick=()=>{detail=b.dataset.d;document.querySelectorAll('#dt button').forEach(x=>x.classList.toggle('on',x===b));build()});
+build();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function rs(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height);C.aspect=r.width/r.height;C.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+const ck=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+(function f(){const t=ck.getElapsedTime();if(vis){const nar=innerWidth<900;D.rotation.y=t*.35+mx*.6;ring.rotation.z=t*.2;C.position.set(nar?0:-.3,2.8-my*.6,nar?13:14);C.lookAt(nar?0:-.3,1.6,0);R.render(S,C)}requestAnimationFrame(f)})();
+
+/* ===== COUNTDOWN ===== */
+(()=>{const E=[[180,'First visit','Pick her dress and her colour'],[150,'Damas and chambelanes','Court sizing, colours matched'],[120,'Order placed','Dress ordered, deposit paid'],[60,'First fitting','Alterations noted'],[30,'Second fitting','Final hem and bustle'],[14,'Crown and shoes','Accessories picked up'],[3,'Pickup','Steamed, bagged, ready'],[0,'Her day','Mis quince años']];
+ document.getElementById('tl').innerHTML=E.map(e=>`<div class="ev" data-d="${e[0]}"><div class="d">${e[0]?e[0]+' days':'The day'}</div><div><b>${e[1]}</b><small>${e[2]}</small></div></div>`).join('');
+ const o={d:180};function upd(){const d=Math.round(o.d);document.getElementById('cd').firstChild.textContent=d;document.querySelectorAll('.ev').forEach(e=>e.classList.toggle('on',+e.dataset.d>=d))}
+ const mm=gsap.matchMedia();
+ mm.add('(min-width:901px)',()=>gsap.to(o,{d:0,ease:'none',onUpdate:upd,scrollTrigger:{trigger:'#count',start:'top top',end:()=>'+='+innerHeight*1.8,pin:true,scrub:.5,anticipatePin:1}}));
+ mm.add('(max-width:900px)',()=>gsap.to(o,{d:0,ease:'none',onUpdate:upd,scrollTrigger:{trigger:'#count',start:'top 70%',end:'bottom 40%',scrub:.5}}));upd()})();
+
+/* ===== COURT ===== */
+function court(){const dn=+document.getElementById('dr').value,cn=+document.getElementById('crr').value;document.getElementById('dv').textContent=dn;document.getElementById('cv').textContent=cn;
+ const sv=document.getElementById('csvg');const lighter=c=>{const x=new THREE.Color(c);x.lerp(new THREE.Color(0xffffff),.35);return '#'+x.getHexString()};
+ let s='<rect width="640" height="320" fill="#fff1f5"/><ellipse cx="320" cy="290" rx="300" ry="22" fill="#f7dbe4"/>';
+ const people=[];const half=Math.max(dn,cn);for(let i=0;i<half;i++){if(i<dn)people.push('d');if(i<cn)people.push('c')}
+ const left=people.filter((_,i)=>i%2===0),right=people.filter((_,i)=>i%2===1);
+ const fig=(x,k,sc)=>k==='q'?`<g transform="translate(${x} 280) scale(${sc})"><path d="M-46 0 Q0 -20 46 0 L18 -90 L-18 -90Z" fill="${colHex}"/><rect x="-12" y="-130" width="24" height="42" rx="8" fill="${colHex}"/><circle cy="-145" r="12" fill="#e8c4a8"/><path d="M-10 -158 L-6 -166 L0 -160 L6 -166 L10 -158Z" fill="#c9a14a"/></g>`:k==='d'?`<g transform="translate(${x} 280) scale(${sc})"><path d="M-26 0 L-12 -70 L12 -70 L26 0Z" fill="${lighter(colHex)}"/><rect x="-9" y="-100" width="18" height="32" rx="6" fill="${lighter(colHex)}"/><circle cy="-112" r="10" fill="#d9b394"/></g>`:`<g transform="translate(${x} 280) scale(${sc})"><rect x="-13" y="-70" width="10" height="70" fill="#1a1a1a"/><rect x="3" y="-70" width="10" height="70" fill="#1a1a1a"/><rect x="-15" y="-112" width="30" height="46" rx="5" fill="#1a1a1a"/><path d="M-5 -110 L0 -100 L5 -110Z" fill="${colHex}"/><circle cy="-124" r="10" fill="#c99a7a"/></g>`;
+ left.forEach((k,i)=>s+=fig(270-(i+1)*(240/Math.max(1,left.length+.5)),k,.85-i*.02));right.forEach((k,i)=>s+=fig(370+(i+1)*(240/Math.max(1,right.length+.5)),k,.85-i*.02));s+=fig(320,'q',1.1);
+ sv.innerHTML=s;const tot=dn*180+cn*95;document.getElementById('cs').innerHTML=`Her dress, in the colour you chose<br>${dn} dama dresses, matching shade · <b>$${(dn*180).toLocaleString('en-US')}</b><br>${cn} tuxedo rentals, matching ties · <b>$${(cn*95).toLocaleString('en-US')}</b><br>Court total <b>$${tot.toLocaleString('en-US')}</b>, sample prices`}
+['dr','crr'].forEach(id=>document.getElementById(id).oninput=court);court();
+document.getElementById('cb').onclick=()=>toast('Court reserved. Every dama and chambelan gets a sizing link by text.');
+
+/* ===== BOOK ===== */
+(()=>{document.querySelectorAll('.op').forEach(o=>o.onclick=()=>document.querySelectorAll('.op').forEach(x=>x.classList.toggle('on',x===o)));
+ let di=2,slot=null;const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];document.getElementById('days').innerHTML=DN.map((d,i)=>`<button class="${i===di?'on':''}">${d}<br>${15+i}</button>`).join('');
+ function sl(){const T=['10:00','11:30','1:00','2:30','4:00','5:30'];document.getElementById('slots').innerHTML=T.map((t,i)=>`<button class="${(i+di)%3===0?'x':''}">${t}</button>`).join('');slot=null;document.querySelectorAll('.slots button:not(.x)').forEach(b=>b.onclick=()=>{document.querySelectorAll('.slots button').forEach(x=>x.classList.remove('on'));b.classList.add('on');slot=b.textContent})}
+ document.querySelectorAll('.days button').forEach((b,i)=>b.onclick=()=>{di=i;document.querySelectorAll('.days button').forEach(x=>x.classList.toggle('on',x===b));sl()});sl();
+ document.getElementById('go').onclick=()=>toast(slot?`${document.querySelector('.op.on b').textContent} booked for ${DN[di]} at ${slot}. Reminder by text the day before.`:'Pick a time first')})();
+
+gsap.utils.toArray('.yr').forEach((e,i)=>gsap.from(e,{y:60,opacity:0,duration:.9,delay:i*.1,ease:'power3.out',scrollTrigger:{trigger:'#years',start:'top 70%'}}));
+document.fonts.ready.then(()=>ScrollTrigger.refresh());addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+</body>
+</html>
