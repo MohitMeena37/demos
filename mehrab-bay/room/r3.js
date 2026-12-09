@@ -16,7 +16,7 @@ const SMALL = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (navigato
 const LIVE_HI = SMALL ? 3 : 6, LIVE_LO = SMALL ? 8 : 10, LIVE_DIST = SMALL ? 6 : 10;
 // Work for the graphics card waits in a queue and goes one small piece a frame: a full-size photo goes up in strips of 256 rows,
 // a visibility map is one piece, a small picture is one piece. No frame waits for a whole photo, so walking never stalls.
-const JOBS = []; let HINT = [];
+const JOBS = []; let HINT = [], FOCUS = null;
 const FACES = [[[1, 0, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, 1]], [[0, 1, 0], [0, 0, 1]], [[0, -1, 0], [0, 0, 1]], [[0, 0, 1], [0, 1, 0]], [[0, 0, -1], [0, -1, 0]]];
 // The two inner openings get real doors: oak leaves 2.42 m high in the 2.45 m openings, swinging into the room as the camera comes near.
 // hinge: the jamb the leaf turns on; dir: along the closed leaf; out: the side it opens to; wall: the wall's thickness along out
@@ -72,19 +72,19 @@ vec3 grab(sampler2D T, sampler2D M, float hasM, vec2 uv, vec4 g){
   }
   return textureGrad(T, uv, g.xy, g.zw).rgb * gain;
 }
-vec2 vis(sampler2D D, vec3 d, float al){                // x: does the photo see this point; y: how far it is from an edge in the photo; al: how closely the camera looks along the photo's line
+vec2 vis(sampler2D D, vec3 d, float al){                // x: does the photo see this point (al: how closely the camera looks along the photo's line)
   float dist = length(d);
   if (dist > 400. || al > .99998) return vec2(1.);         // the far sphere, or the camera on the photo's own line: the photo saw exactly this
+  float t1s = .015 + .006 * dist, t2s = .05 + .012 * dist;
+  // The exact line decides. (A five-point minimum used to decide, and it threw out the ring of pixels round every outline: those
+  // pixels then took other photos' colours, which drew sparkling black outlines whenever the view moved.)
+  float vc = 1. - smoothstep(t1s, t2s, dist - seen(D, d));
+  if (vc <= 0.) return vec2(0., 1.);
   vec3 t1 = normalize(cross(d, abs(d.z) < .9 * dist ? vec3(0., 0., 1.) : vec3(1., 0., 0.))), t2 = normalize(cross(d, t1));
-  // about one texel of the visibility map, at this distance. The wider test guards against a photo painting what it could not see
-  // from where it stood; when the camera looks along the photo's own line there is nothing to guard against, and the wide test
-  // would wrongly reject the ring of pixels round every outline (the black outlines Mohit saw standing on a spot, 9 Dec 16:45)
-  float e = dist * 1.6 / CS * (1. - smoothstep(.9995, .99998, al));
-  float s0 = seen(D, d), sa = seen(D, d + t1 * e), sb = seen(D, d - t1 * e), sc = seen(D, d + t2 * e), sd = seen(D, d - t2 * e);
-  float lo = min(s0, min(min(sa, sb), min(sc, sd))), hi = max(s0, max(max(sa, sb), max(sc, sd)));
-  // near the outline of something in this photo (a chair's edge, a post) the photo's pixels mix front and back:
-  // it hands most of the weight to photos that see the point clearly
-  return vec2(1. - smoothstep(.015 + .006 * dist, .05 + .012 * dist, dist - lo), 1. - .6 * smoothstep(.04, .2, (hi - lo) / max(lo, .1)));
+  float e = dist * 1.2 / CS;                               // about one texel of the visibility map at this distance
+  float occ = smoothstep(t1s, t2s, dist - seen(D, d + t1 * e)) + smoothstep(t1s, t2s, dist - seen(D, d - t1 * e))
+            + smoothstep(t1s, t2s, dist - seen(D, d + t2 * e)) + smoothstep(t1s, t2s, dist - seen(D, d - t2 * e));
+  return vec2(vc * (1. - .12 * occ), 1.);                  // right beside an outline a photo keeps at least half its say
 }
 vec3 fill(sampler2D T, sampler2D D, vec3 d){             // a point no photo saw (it hid behind something in all of them):
   float dist = length(d); vec3 n = d / dist;               // an average of the same surface just around it in the nearest photo
@@ -119,6 +119,7 @@ void main(){
   if (cover < R && r.z > 0.) { v = vis(uD2, d2, al.z); conf = max(conf, v.x); cover += r.z * v.x; float q = r.z * v.x * v.y; if (q > 0.) { acc += grab(uT2, uM2, uHasM.z, u2, g2) * q; s += q; } }
   if (cover < R && r.w > 0.) { v = vis(uD3, d3, al.w); conf = max(conf, v.x); cover += r.w * v.x; float q = r.w * v.x * v.y; if (q > 0.) { acc += grab(uT3, uM3, uHasM.w, u3, g3) * q; s += q; } }
   vec3 col = s > 1e-6 ? acc / s : vec3(0.);
+  conf = min(1., conf * 1.9);                        // a point a photo sees, even right beside an outline, is seen
   if (conf < 1.) {                                   // a photo that really sees the point beats any guess: the guess only fills where none does
     vec3 f = r.x >= r.y && r.x >= r.z && r.x >= r.w ? fill(uT0, uD0, d0) : r.y >= r.z && r.y >= r.w ? fill(uT1, uD1, d1) : r.z >= r.w ? fill(uT2, uD2, d2) : fill(uT3, uD3, d3);
     col = s > 1e-6 ? mix(f, col, conf) : f;
@@ -361,7 +362,9 @@ R3.draw = function (st) {
   const cam = camera.position.clone(), now = performance.now(), dt = Math.min(.1, (now - (lastT || now)) / 1000); lastT = now;
   // doors: open when the camera is within reach of the doorway, close again once it has gone (a damped swing)
   let moving = false;
-  const busy = runJob(cam); let lit = false;
+  // During a dissolve the view is covered by a still copy, so frames may be slow: the far spot's work all goes up at once
+  let busy = false; for (let k = 0; k < (FOCUS ? 24 : 1); k++) { if (runJob(FOCUS || cam)) busy = true; else break; }
+  let lit = false;
   for (const D of DOORS) {
     if (!D.env && !busy && !lit && !JOBS.length) lit = doorEnv(D, now);
     const d = Math.hypot(cam.x - D.c.x, cam.y - D.c.y), want = d < 2.3 ? 1 : d > 2.8 ? 0 : D.target == null ? 0 : D.target; D.target = want;
@@ -377,6 +380,7 @@ R3.draw = function (st) {
   if (st.cur) U.uCur.value.set(...st.cur); else U.uCur.value.set(0, 0, 0, 0);
   if (st.dst) U.uDst.value.set(...st.dst); else U.uDst.value.set(0, 0, 0, 0);
   renderer.render(scene, camera);
+  if (R3.snapTo) { try { const c = R3.snapTo; c.width = canvas.width; c.height = canvas.height; c.getContext('2d').drawImage(canvas, 0, 0); } catch (e) {} R3.snapTo = null; R3.snapped = true; }
   R3.stats = { doors: DOORS.map(D => D.id + ':' + D.open.toFixed(2)).join(' '), ms: +(performance.now() - t0).toFixed(1), photos: use.map(n => n.p.id + (n.p.hi ? '' : '(lo)')).join(' '), w: [...U.uW.value.toArray()].map(v => +v.toFixed(3)) };
   R3.dirty = false;
   return true;
@@ -384,4 +388,8 @@ R3.draw = function (st) {
 R3.show = on => { if (canvas) canvas.style.display = on ? '' : 'none'; };
 R3.pending = () => JOBS.length > 0 || [...PANO.values()].some(p => Object.values(p.loading).some(Boolean) || ((p.hi || p.lo) && !p.dist));
 // where the visitor is about to be, in the page's coordinates: [[x, y], ...]; their photos load and go up ahead of arrival
+// is the photo nearest this point ready to draw (picture and visibility map)?
+R3.readyNear = (x, y, sharp) => { const q = nearestPano(new THREE.Vector3(x, y, EYE)); return !!(q && (sharp ? q.hi : q.hi || q.lo) && q.dist); };
+// work for the photos nearest this point goes first, many pieces a frame (a dissolve to a far spot); null ends it
+R3.focusOn = (x, y) => { FOCUS = x == null ? null : new THREE.Vector3(x, y, EYE); if (FOCUS) R3.ahead([[x, y]]); };
 R3.ahead = pts => { HINT = (pts || []).filter(q => q && isFinite(q[0]) && isFinite(q[1])).slice(0, 4).map(q => new THREE.Vector3(q[0], q[1], EYE)); };
