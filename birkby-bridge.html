@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Birkby Bridge · the build line behind your rebrands · a working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0e3b36;--paper:#f4f0e6;--sig:#ff6b2c;--mint:#9fd8c9;--mut:#8fb1aa;--f:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--deep);-webkit-font-smoothing:antialiased}
+body{color:var(--paper);font:400 15.5px/1.6 var(--f);overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.note{position:sticky;top:0;z-index:40;background:var(--paper);color:var(--deep);font-size:12px;text-align:center;padding:6px 10px}
+.top{display:flex;justify-content:space-between;padding:16px 4vw;font-size:13px;color:var(--mut)}
+.top b{font-weight:800;font-size:18px;color:var(--paper)}
+h1,h2,h4{font-weight:800;letter-spacing:-.035em;line-height:.95}
+h1{font-size:clamp(46px,6.2vw,104px)}
+h2{font-size:clamp(36px,4.6vw,74px);margin-bottom:18px}
+h1 span,h2 span{color:var(--sig)}
+p{color:#c4d8d3;max-width:48ch}
+.line{display:grid;grid-template-columns:1fr 1.25fr;min-height:calc(100vh - 90px);padding:0 4vw;align-items:center;gap:2vw}
+.line .lede{font-size:18px;margin-top:20px}
+#l3d{width:100%;height:calc(100vh - 100px);min-height:520px}
+.stn{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.stn button{border:1px solid #2e6a62;border-radius:30px;padding:8px 14px;font-size:13.5px;color:#d9ebe6}
+.stn button.on{background:var(--sig);border-color:var(--sig);color:#1a0f08;font-weight:600}
+.what{margin-top:14px;font-size:14.5px;color:#d9ebe6;min-height:48px;max-width:46ch}
+.nums{display:flex;gap:30px;margin-top:22px}
+.nums b{display:block;font-size:40px;font-weight:800;line-height:1}
+.nums span{font-size:12px;color:var(--mut)}
+/* board */
+.board{background:var(--paper);color:var(--deep);padding:12vh 4vw;display:grid;grid-template-columns:1fr 1.3fr;gap:5vw;align-items:start}
+.board p{color:#3f5752}
+.jobs{display:grid;gap:8px;margin-top:16px}
+.job{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;border:1px solid #e2dccd}
+.job small{display:block;color:#6a7d78;font-size:12px}
+.job button{font-size:12.5px;font-weight:600;background:var(--deep);color:#fff;border-radius:20px;padding:6px 12px}
+.job button[disabled]{opacity:.4}
+.flt{display:flex;gap:6px;flex-wrap:wrap}
+.flt button{font-size:12.5px;border:1px solid #cfc8b6;border-radius:20px;padding:5px 11px}
+.flt button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.crm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.col{background:#ebe5d6;border-radius:14px;padding:10px;min-height:300px}
+.col h5{font-size:12px;font-weight:600;color:#55706a;margin-bottom:8px;display:flex;justify-content:space-between}
+.card{background:#fff;border-radius:10px;padding:9px;font-size:12.5px;margin-bottom:6px;border-left:3px solid var(--deep);animation:pop .5s}
+.card small{display:block;color:#6a7d78;font-size:11.5px}
+.card.new{border-left-color:var(--sig)}
+@keyframes pop{from{transform:translateY(-8px);opacity:0}}
+.crmh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.crmh small{font-size:12px;color:#6a7d78}
+/* dash */
+.dash{padding:12vh 4vw;display:grid;grid-template-columns:1fr 620px;gap:5vw;align-items:center}
+.dc{background:#12463f;border:1px solid #2e6a62;border-radius:20px;padding:18px}
+.dc h4{font-size:18px;display:flex;justify-content:space-between;align-items:baseline}
+.dc h4 span{font-size:12px;font-weight:400;color:var(--mut);letter-spacing:0}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.kp div{background:#0e3b36;border-radius:12px;padding:12px}
+.kp b{display:block;font-size:26px;font-weight:800}
+.kp span{font-size:12px;color:var(--mut)}
+#bars{width:100%;height:170px}
+/* how */
+.how{padding:12vh 4vw;background:#0a2f2b}
+.how .g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.how .g div{border:1px solid #2e6a62;border-radius:16px;padding:18px}
+.how small{font-size:12px;color:var(--sig);font-weight:600}
+.how h4{font-size:21px;margin:8px 0}
+.how p{font-size:13.5px}
+.close{background:var(--sig);color:#1a0f08;padding:13vh 4vw 8vh}
+.close h2{font-size:clamp(52px,8vw,130px)}.close h2 span{color:var(--paper)}
+.close p{color:#3a1d0c}
+.close .r{display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;align-items:end;margin-top:6vh}
+.close a{display:inline-block;margin-top:22px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:14px 26px}
+.sig{font-size:14px;line-height:1.75}
+footer{display:flex;justify-content:space-between;gap:20px;padding:16px 4vw;font-size:12px;color:var(--mut)}
+@media(max-width:1100px){.board,.dash{grid-template-columns:1fr}.how .g{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.line{grid-template-columns:1fr}#l3d{height:50vh;min-height:320px}.crm{grid-template-columns:1fr 1fr}.how .g{grid-template-columns:1fr}.close .r{grid-template-columns:1fr}.top span{display:none}.kp{grid-template-columns:1fr 1fr}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="note">Concept prepared for Birkby Bridge by The Beyond Horizon. Not affiliated. Sample data and fictional client brands only.</div>
+<div class="top"><b>Birkby Bridge</b><span>A working concept for Rob Quirk and the Birkby Bridge team</span></div>
+
+<section class="line">
+ <div>
+  <h1>18 rebrands. <span>One build line</span> behind them.</h1>
+  <p class="lede">You lead brand, CRM and outcome based marketing for recruitment and executive search firms. Behind every rebrand sits a build: the site, the job board, the CRM wiring and the dashboard. This is the line we would run for you, white label, under your name.</p>
+  <div class="stn" id="stn"></div><div class="what" id="what"></div>
+  <div class="nums"><div><b>18</b><span>rebrands in 2 years, your site</span></div><div><b>50+</b><span>clients served</span></div><div><b>$2.8M</b><span>revenue added 2026</span></div></div>
+ </div>
+ <canvas id="l3d" aria-label="3D build line carrying client brands through five stations"></canvas>
+</section>
+
+<section class="board">
+ <div><h2>A job board that <span>feeds</span> the CRM.</h2><p>For a recruitment client, the website only earns when applications land in the CRM tagged, scored and assigned. Apply to a role here and watch the candidate arrive in the pipeline with source and role attached, ready for the consultant.</p>
+  <div class="flt" id="flt" style="margin-top:16px"></div><div class="jobs" id="jobs"></div></div>
+ <div><div class="crmh"><h4 style="font-size:22px">Northgate Search, CRM</h4><small>fictional client, sample data</small></div><div class="crm" id="crm"></div></div>
+</section>
+
+<section class="dash">
+ <div><h2>Proof your clients <span>can see.</span></h2><p>Your homepage leads with revenue added. A client dashboard shows the same thing per client, every month: applications, placements and fees traced to the rebrand, so renewals sell themselves.</p></div>
+ <div class="dc"><h4>Northgate Search <span>since rebrand, sample</span></h4>
+  <div class="kp"><div><b id="k1">0</b><span>applications</span></div><div><b id="k2">0</b><span>placements</span></div><div><b id="k3">£0</b><span>fees traced</span></div></div>
+  <canvas id="bars"></canvas></div>
+</section>
+
+<section class="how"><h2>How we work <span>with an agency.</span></h2><p>The same senior people every month, led by our IIT Roorkee CTO who writes the code himself. Your name on the work, our team behind it.</p>
+ <div class="g">
+  <div><small>Week 1</small><h4>One live build</h4><p>We take the next site in your pipeline from your design files and ship it.</p></div>
+  <div><small>Month 1</small><h4>Your build kit</h4><p>A reusable base for recruitment sites, job boards and CRM feeds, so each rebrand ships faster.</p></div>
+  <div><small>Month 3</small><h4>Client dashboards</h4><p>Applications, placements and fees per client, under your brand.</p></div>
+  <div><small>Ongoing</small><h4>Capacity on tap</h4><p>Days up or down each month as your rebrand pipeline moves.</p></div>
+ </div></section>
+
+<section class="close"><h2>Your brands. <span>Our builds.</span></h2>
+ <div class="r"><div><p>We are The Beyond Horizon, a software studio from Ajmer and Jaipur in India. Our CTO is an IIT Roorkee engineer who writes the code himself, and we already run multi stage operations systems in production. Everything here is sample data with fictional client brands. If this is useful, we start with one paid build from your pipeline.</p><a href="mailto:quantgpttechnologies@gmail.com?subject=Birkby%20Bridge%20yes">Reply yes</a></div>
+ <div class="sig">Mohit Meena<br>Co-founder, The Beyond Horizon<br>QuantGPT Technologies Pvt. Ltd.<br>thebeyondhorizon.com</div></div></section>
+<footer><span>The Beyond Horizon · QuantGPT Technologies</span><span>Concept only. Not affiliated with Birkby Bridge.</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+window.ST=[['Brand','Your strategy and identity arrive as the brief. We keep them exact in code.'],['Website','Design files to a fast site in the CMS the client can edit, built to your system.'],['Job board','Roles pulled from the client CRM, search and apply in two taps, no copy and paste.'],['CRM wiring','Applications land tagged by source and role, nurture sequences start on their own.'],['Dashboard','Applications, placements and fees per month, the proof behind the next retainer.']];
+let st=0;$('#stn').innerHTML=ST.map((s,i)=>'<button data-i="'+i+'"'+(i===0?' class="on"':'')+'>'+s[0]+'</button>').join('');
+function stn(i){st=i;$$('#stn button').forEach((b,j)=>b.classList.toggle('on',j===i));$('#what').textContent=ST[i][1];window.__stn&&window.__stn(i)}
+$$('#stn button').forEach(b=>b.onclick=()=>stn(+b.dataset.i));stn(0);
+let auto=setInterval(()=>stn((st+1)%5),3200);$('#stn').addEventListener('click',()=>clearInterval(auto));
+// job board + crm
+const JOBS=[['Head of Finance, PE backed SaaS','Executive search, London','Finance'],['Interim CFO','Executive search, Manchester','Finance'],['VP Engineering','Executive search, remote UK','Technology'],['Senior Data Engineer','Contract, Leeds','Technology'],['Commercial Director','Executive search, Birmingham','Commercial']];
+const COLS=['New','Screened','Shortlist','Placed'];
+const CRM=[[['A. Patel','Interim CFO, LinkedIn']],[['J. Moore','VP Engineering, referral'],['S. Khan','Senior Data Engineer, site']],[['R. Evans','Head of Finance, LinkedIn']],[['L. Shaw','Commercial Director, site']]];
+let ff='All';
+function drawCRM(){$('#crm').innerHTML=COLS.map((c,i)=>'<div class="col"><h5>'+c+'<span>'+CRM[i].length+'</span></h5>'+CRM[i].map(x=>'<div class="card'+(x[2]?' new':'')+'"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div>').join('')}
+function drawJobs(){$('#flt').innerHTML=['All','Finance','Technology','Commercial'].map(f=>'<button class="'+(f===ff?'on':'')+'">'+f+'</button>').join('');$$('#flt button').forEach(b=>b.onclick=()=>{ff=b.textContent;drawJobs()});
+ $('#jobs').innerHTML=JOBS.filter(j=>ff==='All'||j[2]===ff).map(j=>'<div class="job"><div><b>'+j[0]+'</b><small>'+j[1]+'</small></div><button data-t="'+j[0]+'">Apply</button></div>').join('');
+ $$('.job button').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='Applied';CRM[0].unshift(['You, just now',b.dataset.t+', website, scored 82',1]);drawCRM()})}
+drawJobs();drawCRM();
+// dashboard
+const M=[12,18,25,31,44,52,61,70,84,96,110,126];let shown=false;
+function dash(){if(shown)return;shown=true;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);$('#k1').textContent=Math.round(729*k);$('#k2').textContent=Math.round(31*k);$('#k3').textContent='£'+Math.round(612000*k).toLocaleString();drawBars(k);if(k<1)requestAnimationFrame(f)})(t0)}
+function drawBars(k){const c=$('#bars');const w=c.clientWidth||560,h=170;c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);const bw=w/M.length;M.forEach((v,i)=>{const bh=v/130*(h-24)*k;x.fillStyle=i===M.length-1?'#ff6b2c':'#9fd8c9';x.fillRect(i*bw+4,h-18-bh,bw-8,bh);x.fillStyle='#8fb1aa';x.font='10px Bricolage Grotesque';x.fillText(['J','F','M','A','M','J','J','A','S','O','N','D'][i],i*bw+bw/2-3,h-4)})}
+new IntersectionObserver(e=>{if(e[0].isIntersecting)dash()},{threshold:.3}).observe($('.dash'));
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const cv=document.getElementById('l3d');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(1.75,devicePixelRatio||1));R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const k=new THREE.DirectionalLight(0xffffff,1.6);k.position.set(-4,10,6);k.castShadow=true;k.shadow.mapSize.set(1024,1024);Object.assign(k.shadow.camera,{left:-10,right:10,top:10,bottom:-10});scene.add(k);scene.add(new THREE.HemisphereLight(0xd9ebe6,0x0e3b36,.5));
+// conveyor along a gentle S curve
+const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push(new THREE.Vector3(-7+t*14,0,Math.sin(t*Math.PI*1.6)*1.6))}const curve=new THREE.CatmullRomCurve3(pts);
+const belt=new THREE.Mesh(new THREE.TubeGeometry(curve,200,.55,4,false),new THREE.MeshStandardMaterial({color:0x12463f,roughness:.6}));belt.scale.y=.12;belt.receiveShadow=true;scene.add(belt);
+for(let i=0;i<=60;i++){const p=curve.getPoint(i/60);const r=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.2,8),new THREE.MeshStandardMaterial({color:0x2e6a62,metalness:.6,roughness:.4}));r.position.copy(p).setY(-.08);const tg=curve.getTangent(i/60);r.rotation.y=Math.atan2(tg.x,tg.z);r.rotation.z=Math.PI/2;scene.add(r)}
+// five stations as arches
+const SC=[0xff6b2c,0x9fd8c9,0xf4f0e6,0x5fb3a3,0xffb38a];const stations=[];
+[.1,.3,.5,.7,.9].forEach((u,i)=>{const p=curve.getPoint(u);const tg=curve.getTangent(u);const g=new THREE.Group();g.position.copy(p);g.rotation.y=Math.atan2(tg.x,tg.z);scene.add(g);
+ const m=new THREE.MeshPhysicalMaterial({color:SC[i],roughness:.3,clearcoat:1,emissive:SC[i],emissiveIntensity:0});
+ for(const s of[-1,1]){const leg=new THREE.Mesh(new RoundedBoxGeometry(.18,1.5,.5,2,.05),m);leg.position.set(s*.8,.75,0);leg.castShadow=true;g.add(leg)}
+ const top=new RoundedBoxGeometry(1.8,.22,.55,2,.06);const tp=new THREE.Mesh(top,m);tp.position.y=1.55;tp.castShadow=true;g.add(tp);
+ const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.fillStyle='#f4f0e6';x.font='800 54px "Bricolage Grotesque", sans-serif';x.textAlign='center';x.fillText(window.ST[i][0].toUpperCase(),256,66);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true}));sp.scale.set(2.2,.42,1);sp.position.y=2.05;g.add(sp);
+ stations.push({g,m,u})});
+// brand blocks travelling: fictional brands, each changes as it passes stations
+const NAMES=['Northgate Search','Kestrel Talent','Ardent Partners','Fellside Recruit','Orbit Exec','Calder & Co'];
+function brandTex(n,stage){const c=document.createElement('canvas');c.width=512;c.height=320;const x=c.getContext('2d');const bg=['#ffffff','#f4f0e6','#0e3b36','#12463f','#1a0f08'][stage];x.fillStyle=bg;x.fillRect(0,0,512,320);const fg=stage>=2?'#f4f0e6':'#0e3b36';x.fillStyle=fg;x.font='800 46px "Bricolage Grotesque", sans-serif';x.fillText(n,28,80);
+ if(stage>=1){x.fillStyle=stage>=2?'#2e6a62':'#e2dccd';x.fillRect(28,110,456,14);x.fillRect(28,136,300,14)}
+ if(stage>=2){for(let i=0;i<3;i++){x.fillStyle='#9fd8c9';x.fillRect(28,170+i*34,330,22);x.fillStyle='#ff6b2c';x.fillRect(372,170+i*34,90,22)}}
+ if(stage>=4){x.fillStyle='#ff6b2c';[50,80,120,90,150,190].forEach((h,i)=>x.fillRect(300+i*30,300-h*.7,20,h*.7))}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const blocks=NAMES.map((n,i)=>{const side=new THREE.MeshStandardMaterial({color:0xe2dccd});const face=new THREE.MeshStandardMaterial({map:brandTex(n,0),roughness:.5});const m=new THREE.Mesh(new RoundedBoxGeometry(1,.62,.08,2,.03),[side,side,side,side,face,side]);m.castShadow=true;scene.add(m);return{m,face,n,u:i/NAMES.length,stage:0}});
+let focus=0;window.__stn=i=>{focus=i};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const clock=new THREE.Clock();let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5});
+function loop(){const r=cv.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix();const t=reduce?0:clock.getElapsedTime();
+ blocks.forEach(b=>{b.u=(b.u+(reduce?0:.0012))%1;const p=curve.getPoint(b.u);const tg=curve.getTangent(b.u);b.m.position.copy(p).setY(.5+Math.sin(t*2+b.u*9)*.03);b.m.rotation.y=Math.atan2(tg.x,tg.z)+Math.PI/2;
+  const stg=b.u<.1?0:b.u<.3?0:b.u<.5?1:b.u<.7?2:b.u<.9?3:4;const s2=Math.min(4,stg);if(s2!==b.stage){b.stage=s2;b.face.map.dispose();b.face.map=brandTex(b.n,s2);b.face.needsUpdate=true}});
+ stations.forEach((s,i)=>{const on=i===focus;s.m.emissiveIntensity+=((on?.55+Math.sin(t*4)*.15:0)-s.m.emissiveIntensity)*.1;const sc=on?1.12:1;s.g.scale.lerp(new THREE.Vector3(sc,sc,sc),.1)});
+ const fp=curve.getPoint(stations[focus].u);cam.position.lerp(new THREE.Vector3(fp.x*.3+mx*2,8.5,17),.04);cam.lookAt(fp.x*.3,.4,0);
+ R.render(scene,cam);requestAnimationFrame(loop)}
+loop();
+</script>
+</body></html>
