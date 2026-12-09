@@ -11,7 +11,12 @@ const EYE = 1.55, CS = 512;                       // visibility map: six 384 px 
 const R3 = window.R3 = { ready: false, err: null, stats: {} };
 let renderer, canvas, scene, camera, mesh, geom, mat, distMat, distScene, faceCam, BASE = '', NODES = {}, IDS = [];
 const PANO = new Map();                            // id -> { c, lo, hi, m, dist, used }
-const LIVE_HI = 4, LIVE_LO = 10;
+// graphics memory: a phone or a small machine keeps fewer photos at once
+const SMALL = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.deviceMemory || 8) <= 4;
+const LIVE_HI = SMALL ? 3 : 6, LIVE_LO = SMALL ? 8 : 10, LIVE_DIST = SMALL ? 6 : 10;
+// Work for the graphics card waits in a queue and goes one small piece a frame: a full-size photo goes up in strips of 256 rows,
+// a visibility map is one piece, a small picture is one piece. No frame waits for a whole photo, so walking never stalls.
+const JOBS = []; let HINT = [];
 const FACES = [[[1, 0, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, 1]], [[0, 1, 0], [0, 0, 1]], [[0, -1, 0], [0, 0, 1]], [[0, 0, 1], [0, 1, 0]], [[0, 0, -1], [0, -1, 0]]];
 // The two inner openings get real doors: oak leaves 2.42 m high in the 2.45 m openings, swinging into the room as the camera comes near.
 // hinge: the jamb the leaf turns on; dir: along the closed leaf; out: the side it opens to; wall: the wall's thickness along out
@@ -120,6 +125,8 @@ R3.init = async function (opt) {
     const dm = new THREE.Mesh(geom, distMat); dm.frustumCulled = false; distScene.add(dm);
     buildDoors();
     for (const id of IDS) PANO.set(id, { id, c: new THREE.Vector3(NODES[id][0], NODES[id][1], EYE), lo: null, hi: null, m: null, dist: null, used: 0, loading: {} });
+    const warm = () => { try { renderer.compile(scene, camera); renderer.compile(distScene, faceCam); } catch (e) {} };
+    if (renderer.compileAsync) await Promise.race([renderer.compileAsync(scene, camera).catch(warm), new Promise(r => setTimeout(r, 4000))]); else warm();
     R3.ready = true; R3.tris = meta.nt;
   } catch (e) { R3.err = String(e && e.stack || e); console.warn('R3 off:', e); }
 };
@@ -128,10 +135,14 @@ function buildDoors() {
   const tl = new THREE.TextureLoader();
   oakTex = tl.load(BASE + 'room/oak.jpg', () => { R3.ver = (R3.ver || 0) + 1; }); oakTex.colorSpace = THREE.SRGBColorSpace; oakTex.wrapS = oakTex.wrapT = THREE.RepeatWrapping; oakTex.anisotropy = 8;
   oakRough = tl.load(BASE + 'room/oak_r.jpg'); oakRough.wrapS = oakRough.wrapT = THREE.RepeatWrapping;
-  pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem = new THREE.PMREMGenerator(renderer); pmrem.compileCubemapShader();
+  // until the real light from the doorway is ready the doors take a plain warm light of the same kind, so the door shader is
+  // compiled once, at the start, and swapping the light in later costs nothing
+  const rt0 = new THREE.WebGLCubeRenderTarget(128, { type: THREE.HalfFloatType }), s0 = new THREE.Scene(); s0.background = new THREE.Color(0x5e4a38);
+  new THREE.CubeCamera(.05, 10, rt0).update(renderer, s0); const env0 = pmrem.fromCubemap(rt0.texture); rt0.dispose();
   for (const D of DOORS) {
-    const oak = new THREE.MeshStandardMaterial({ map: oakTex, roughnessMap: oakRough, roughness: .62, metalness: 0, envMapIntensity: 1 });
-    const brass = new THREE.MeshStandardMaterial({ color: 0xc9a36a, metalness: 1, roughness: .32 });
+    const oak = new THREE.MeshStandardMaterial({ map: oakTex, roughnessMap: oakRough, roughness: .62, metalness: 0, envMapIntensity: 1, envMap: env0.texture });
+    const brass = new THREE.MeshStandardMaterial({ color: 0xc9a36a, metalness: 1, roughness: .32, envMap: env0.texture });
     const g = new THREE.Group(), leaf = new THREE.Group(); D.sg0 = -(Math.sign(D.dir[0] * D.out[1] - D.dir[1] * D.out[0]) || 1);   // the side of the pivot line the leaf sits on, closed
     const H = 2.42, T = .045, z0 = .006;
     // leaf: the box's long side lies along the group's +x from the hinge
@@ -157,29 +168,37 @@ function buildDoors() {
     scene.add(g);
   }
 }
-function setPanos(pos, now, load) {                // the three nearest photos that are loaded, weighted by nearness, into the projection material
+function nearestPano(v) { let b = null, bd = 1e9; for (const p of PANO.values()) { const d = p.c.distanceTo(v); if (d < bd) { bd = d; b = p; } } return b; }
+function setPanos(pos, now, load) {                // the three nearest photos that are ready, weighted by nearness, into the projection material
   const near = [...PANO.values()].map(p => ({ p, d: p.c.distanceTo(pos) })).sort((a, b) => a.d - b.d);
-  if (load) { for (const n of near.slice(0, 2)) { want(n.p.id, 'hi'); want(n.p.id, 'm'); n.p.used = now; } for (const n of near.slice(0, 5)) { want(n.p.id, 'lo'); n.p.used = Math.max(n.p.used, now - 1); } }
-  const use = near.filter(n => n.p.hi || n.p.lo).slice(0, 3);
+  if (load) {
+    if (load !== 'lo') for (const n of near.slice(0, 2)) { want(n.p.id, 'hi'); want(n.p.id, 'm'); n.p.used = now; }
+    for (const n of near.slice(0, 5)) { want(n.p.id, 'lo'); n.p.used = Math.max(n.p.used, now - 1); }
+    // the places the visitor is about to reach (the next and previous stops, a clicked destination): their photos load ahead
+    if (load !== 'lo') for (const h of HINT) { const q = nearestPano(h); if (q) { want(q.id, 'lo'); want(q.id, 'hi'); want(q.id, 'm'); q.used = Math.max(q.used, now - 2); } }
+  }
+  const use = near.filter(n => (n.p.hi || n.p.lo) && n.p.dist).slice(0, 3);
   if (!use.length) return null;
   const U = mat.uniforms, w = [0, 0, 0], hm = [0, 0, 0];
   use.forEach((n, i) => {
+    if (!n.p.since) n.p.since = now;               // a photo that has just become ready fades in over a third of a second
     n.p.used = now; U['uT' + i].value = n.p.hi || n.p.lo; U['uM' + i].value = n.p.m || blank; hm[i] = n.p.m ? 1 : 0;
-    U['uD' + i].value = distMap(n.p); U['uC' + i].value.copy(n.p.c); w[i] = 1 / Math.pow(n.d * n.d + .04, 2);
+    U['uD' + i].value = n.p.dist.texture; U['uC' + i].value.copy(n.p.c);
+    w[i] = Math.min(1, .002 + (now - n.p.since) / 350) / Math.pow(n.d * n.d + .04, 2);
   });
   for (let i = use.length; i < 3; i++) { U['uT' + i].value = blank; U['uM' + i].value = blank; U['uD' + i].value = far; }
   const sw = w[0] + w[1] + w[2]; U.uW.value.set(w[0] / sw, w[1] / sw, w[2] / sw); U.uHasM.value.set(hm[0], hm[1], hm[2]); U.uCam.value.copy(pos);
   return use;
 }
 function doorEnv(D, now) {                         // light the door with the room around it: a small cube view of the projected photos from the doorway
-  if (D.env) return;
-  const use = setPanos(D.c, now, true); if (!use || use.some(n => !n.p.hi && !n.p.lo)) return;
+  if (D.env) return false;
+  const use = setPanos(D.c, now, 'lo'); if (!use) return false;
   for (const E of DOORS) E.g.visible = false;
   mat.uniforms.uCur.value.set(0, 0, 0, 0); mat.uniforms.uDst.value.set(0, 0, 0, 0);
   const rt = new THREE.WebGLCubeRenderTarget(128, { type: THREE.HalfFloatType }); const cc = new THREE.CubeCamera(.05, 2000, rt); cc.position.copy(D.c); cc.update(renderer, scene);
   const env = pmrem.fromCubemap(rt.texture); rt.dispose();
-  for (const m of D.mats) { m.envMap = env.texture; m.needsUpdate = true; }
-  for (const E of DOORS) E.g.visible = true; D.env = env;
+  for (const m of D.mats) m.envMap = env.texture;
+  for (const E of DOORS) E.g.visible = true; D.env = env; return true;
 }
 function tex(img, srgb) {
   const t = new THREE.Texture(img); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
@@ -190,14 +209,62 @@ function tex(img, srgb) {
 function want(id, kind) {
   const p = PANO.get(id); if (!p || p[kind] || p.loading[kind]) return;
   const url = BASE + (kind === 'hi' ? 'e/' : kind === 'lo' ? 'l/' : 'z/') + id + (kind === 'm' ? '.png' : '.jpg');
-  p.loading[kind] = true;
-  loader.load(url, img => { p[kind] = tex(img, kind !== 'm'); p.loading[kind] = false; p.used = Math.max(p.used, performance.now()); R3.dirty = true; R3.ver = (R3.ver || 0) + 1; trim(); }, undefined, () => { p.loading[kind] = false; });
+  p.loading[kind] = true;                          // stays set until the picture is on the graphics card
+  loader.load(url, img => { JOBS.push(kind === 'hi' ? bigJob(p, img) : smallJob(p, kind, img)); R3.dirty = true; }, undefined, () => { p.loading[kind] = false; });
 }
+function done(p, kind, t) { p[kind] = t; p.loading[kind] = false; p.used = Math.max(p.used, performance.now()); R3.dirty = true; R3.ver = (R3.ver || 0) + 1; }
+function smallJob(p, kind, img) {                  // a small picture (the half-size photo, the water and flame mask) goes up in one piece
+  return { p, kind, ok: () => true, step() { const t = tex(img, kind !== 'm'); renderer.initTexture(t); done(p, kind, t); return true; } };
+}
+function bigJob(p, img) {                          // a full-size photo goes up in strips, one strip a frame, then its smaller copies are made
+  const W = img.width, H = img.height, TH = 256, n = Math.ceil(H / TH), tiles = [];
+  const J = { p, kind: 'hi', cut: false, bad: false, i: 0, gt: null };
+  J.ok = () => J.cut || J.bad;
+  Promise.all(Array.from({ length: n }, (_, k) => createImageBitmap(img, 0, k * TH, W, Math.min(TH, H - k * TH), { premultiplyAlpha: 'none' }).then(b => { tiles[k] = b; })))
+    .then(() => { J.cut = true; if (img.close) img.close(); }, () => { J.bad = true; });
+  J.step = function () {
+    const gl = renderer.getContext();
+    if (J.bad) {                                   // a browser that cannot cut the picture: one piece, as before
+      for (const b of tiles) if (b && b.close) b.close();
+      if (J.gt) gl.deleteTexture(J.gt);
+      const t = tex(img, true); renderer.initTexture(t); done(p, 'hi', t); return true;
+    }
+    if (!J.gt) { J.gt = gl.createTexture(); renderer.state.bindTexture(gl.TEXTURE_2D, J.gt); gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(W, H))) + 1, gl.SRGB8_ALPHA8, W, H); }
+    else renderer.state.bindTexture(gl.TEXTURE_2D, J.gt);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
+    const b = tiles[J.i]; gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, J.i * TH, gl.RGBA, gl.UNSIGNED_BYTE, b); b.close(); tiles[J.i] = null; J.i++;
+    if (J.i < n) return false;
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const an = renderer.extensions.get('EXT_texture_filter_anisotropic');
+    if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, renderer.capabilities.getMaxAnisotropy()));
+    // hand the finished texture to three.js: version 0, so it is bound as it is and never uploaded again
+    const t = new THREE.Texture(); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.image = { width: W, height: H }; t.userData.gl = J.gt;
+    const pr = renderer.properties.get(t); pr.__webglTexture = J.gt; pr.__webglInit = true;
+    done(p, 'hi', t); return true;
+  };
+  return J;
+}
+function runJob(cam) {                             // one piece of work this frame: the one for the photo nearest the camera
+  let best = null, bd = 1e9;
+  for (const j of JOBS) { if (!j.ok()) continue; const d = j.p.c.distanceTo(cam) + (j.kind === 'hi' ? .6 : 0); if (d < bd) { bd = d; best = j; } }
+  let dp = null, dd = 1e9;                         // a photo with a picture but no visibility map yet, among those trim() will keep
+  const pics = [...PANO.values()].filter(p => p.hi || p.lo).sort((a, b) => b.used - a.used).slice(0, LIVE_DIST);
+  for (const p of pics) if (!p.dist) { const d = p.c.distanceTo(cam); if (d < dd) { dd = d; dp = p; } }
+  if (dp && (!best || dd <= bd)) { distMap(dp); trim(); return true; }
+  if (best) { if (best.step()) { JOBS.splice(JOBS.indexOf(best), 1); trim(); } return true; }
+  return false;
+}
+function free(t) { if (t.userData && t.userData.gl) renderer.getContext().deleteTexture(t.userData.gl); else t.dispose(); }
 function trim() {                                  // keep the graphics memory bounded: the photos used last stay, the rest are let go
-  for (const [kind, n] of [['hi', LIVE_HI], ['lo', LIVE_LO], ['m', LIVE_LO], ['dist', 8]]) {
+  for (const p of PANO.values()) if (p.dist && !p.hi && !p.lo && !p.loading.hi && !p.loading.lo) { p.dist.dispose(); p.dist = null; }   // a map without its photo is no use
+  for (const [kind, n] of [['hi', LIVE_HI], ['lo', LIVE_LO], ['m', LIVE_LO], ['dist', LIVE_DIST]]) {
     const have = [...PANO.values()].filter(p => p[kind]).sort((a, b) => b.used - a.used);
-    for (const p of have.slice(n)) { p[kind].dispose(); p[kind] = null; }
+    for (const p of have.slice(n)) { if (kind === 'dist') p.dist.dispose(); else free(p[kind]); p[kind] = null; }
   }
+  for (const p of PANO.values()) if (!p.dist || !(p.hi || p.lo)) p.since = 0;
 }
 function distMap(p) {                              // what this photo can see: distance to the first surface in every direction, six faces
   if (p.dist) return p.dist.texture;
@@ -230,8 +297,9 @@ R3.draw = function (st) {
   const cam = camera.position.clone(), now = performance.now(), dt = Math.min(.1, (now - (lastT || now)) / 1000); lastT = now;
   // doors: open when the camera is within reach of the doorway, close again once it has gone (a damped swing)
   let moving = false;
+  const busy = runJob(cam); let lit = false;
   for (const D of DOORS) {
-    if (!D.env) doorEnv(D, now);
+    if (!D.env && !busy && !lit && !JOBS.length) lit = doorEnv(D, now);
     const d = Math.hypot(cam.x - D.c.x, cam.y - D.c.y), want = d < 2.3 ? 1 : d > 2.8 ? 0 : D.target == null ? 0 : D.target; D.target = want;
     const k = 22, c = 2 * Math.sqrt(k) * .92; D.v += (k * (want - D.open) - c * D.v) * dt; D.open += D.v * dt;
     if (Math.abs(want - D.open) > .002 || Math.abs(D.v) > .002) moving = true; else { D.open = want; D.v = 0; }
@@ -250,4 +318,6 @@ R3.draw = function (st) {
   return true;
 };
 R3.show = on => { if (canvas) canvas.style.display = on ? '' : 'none'; };
-R3.pending = () => [...PANO.values()].some(p => Object.values(p.loading).some(Boolean));
+R3.pending = () => JOBS.length > 0 || [...PANO.values()].some(p => Object.values(p.loading).some(Boolean) || ((p.hi || p.lo) && !p.dist));
+// where the visitor is about to be, in the page's coordinates: [[x, y], ...]; their photos load and go up ahead of arrival
+R3.ahead = pts => { HINT = (pts || []).filter(q => q && isFinite(q[0]) && isFinite(q[1])).slice(0, 4).map(q => new THREE.Vector3(q[0], q[1], EYE)); };
