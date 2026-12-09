@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Next Care Dental Clinic · the package arch · a working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1846;--plum:#2f2770;--mint:#7fe0c8;--mintd:#1f9c80;--paper:#f4f6fb;--pearl:#ffffff;--rose:#f2a7b6;--mut:#6b6f8f;--line:#e1e4f0;--d:'Gabarito',sans-serif;--b:'Hanken Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-font-smoothing:antialiased}
+body{color:var(--ink);font:400 16px/1.6 var(--b);overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.note{position:sticky;top:0;z-index:40;background:var(--ink);color:#dfe2ff;font-size:12px;text-align:center;padding:6px 10px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;font-size:13px;color:var(--mut)}
+.top b{font-family:var(--d);font-weight:700;font-size:21px;color:var(--ink)}
+h1,h2,h3{font-family:var(--d);letter-spacing:-.015em;line-height:1.02}
+h1{font-size:clamp(42px,5vw,80px);font-weight:800}
+h2{font-size:clamp(32px,3.6vw,56px);font-weight:700;margin-bottom:14px}
+p{color:#4a4e6e;max-width:48ch}
+.hero{display:grid;grid-template-columns:360px 1fr 330px;gap:2vw;align-items:center;padding:0 4vw 4vh;min-height:calc(100vh - 100px)}
+.hero .lede{margin-top:16px;font-size:17px}
+#arch{width:100%;height:calc(100vh - 130px);min-height:500px;cursor:grab}
+.pk{display:flex;flex-direction:column;gap:10px}
+.pk button{text-align:left;background:var(--pearl);border:2px solid var(--line);border-radius:18px;padding:14px 16px;transition:border-color .2s,transform .2s}
+.pk button:hover{transform:translateX(-3px)}
+.pk button.on{border-color:var(--plum);box-shadow:0 14px 30px -20px rgba(47,39,112,.7)}
+.pk .pr{font-family:var(--d);font-weight:800;font-size:26px}
+.pk .pr small{font-size:13px;color:var(--mut);font-weight:600;margin-right:4px}
+.pk .in{font-size:13.5px;color:var(--mut)}
+.shade{background:var(--pearl);border-radius:18px;padding:14px 16px;border:2px solid var(--line)}
+.shade label{font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
+.shade input{width:100%;accent-color:var(--plum)}
+.hint{font-size:12.5px;color:var(--mut);margin-top:10px}
+.cap{position:absolute;left:50%;transform:translateX(-50%);bottom:4vh;background:var(--ink);color:#fff;border-radius:30px;padding:8px 18px;font-size:14px;white-space:nowrap}
+.mid{position:relative}
+section{padding:12vh 4vw}
+.book{background:var(--ink);color:#fff}
+.book p{color:#c4c6ec}
+.bgrid{display:grid;grid-template-columns:1fr 360px;gap:4vw;margin-top:34px;align-items:start}
+.days{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.days button{border:1.5px solid #463f8f;border-radius:12px;padding:8px 12px;font-size:13px;color:#c4c6ec;line-height:1.2;text-align:center}
+.days button b{display:block;font-family:var(--d);font-size:18px;color:#fff}
+.days button.on{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.days button.on b{color:var(--ink)}
+.chairs{display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;font-size:13px}
+.chairs .h{font-family:var(--d);font-size:15px;color:#fff;padding:4px 0}
+.chairs .t{color:#9a9ccc;padding:7px 0}
+.slot{border-radius:9px;padding:7px 10px;text-align:left;background:#2b2566;color:#dfe2ff;font-size:13px}
+.slot.tk{background:transparent;border:1px dashed #3d3684;color:#6f6aa8;cursor:not-allowed}
+.slot.on{background:var(--mint);color:var(--ink);font-weight:700}
+.conf{background:#fff;color:var(--ink);border-radius:22px;padding:22px;position:sticky;top:60px}
+.conf h3{font-size:24px;margin-bottom:6px}
+.conf dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:14px 0}
+.conf dt{color:var(--mut)}
+.conf dd{font-weight:600}
+.wa{background:#e9fbf5;border-radius:14px;padding:12px 14px;font-size:13.5px;color:#1c4a3f;margin-top:8px}
+.wa b{display:block;font-size:12px;color:var(--mintd);margin-bottom:2px}
+.go{display:inline-block;margin-top:14px;background:var(--plum);color:#fff;border-radius:30px;padding:11px 22px;font-weight:600}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:30px}
+.col{border-radius:22px;padding:24px}
+.col.now{background:#fff;border:1.5px solid var(--line)}
+.col.next{background:#e9fbf5}
+.col h3{font-size:20px;margin-bottom:12px}
+.col li{margin:0 0 10px 18px;color:#40446a;font-size:15px}
+.after{display:grid;grid-template-columns:1fr 1.2fr;gap:4vw;align-items:center}
+.tl{position:relative;padding-left:30px}
+.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{position:relative;margin-bottom:20px}
+.ev:before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--plum);box-shadow:0 0 0 4px var(--paper)}
+.ev b{font-family:var(--d);font-size:17px}
+.ev span{display:block;font-size:14px;color:var(--mut)}
+.board{background:#fff;border-radius:22px;padding:20px;border:1.5px solid var(--line)}
+.board table{width:100%;border-collapse:collapse;font-size:14px}
+.board th{text-align:left;color:var(--mut);font-weight:600;font-size:12.5px;padding:6px 6px;border-bottom:1px solid var(--line)}
+.board td{padding:9px 6px;border-bottom:1px solid #f0f1f7}
+.tag{border-radius:20px;padding:2px 9px;font-size:12px;font-weight:600}
+.t1{background:#e9fbf5;color:var(--mintd)}.t2{background:#fff3d9;color:#9a6a00}.t3{background:#efeaff;color:var(--plum)}
+.foot{background:var(--plum);color:#fff;text-align:center}
+.foot p{color:#d6d8ff;margin:14px auto 0}
+.small{font-size:12px;color:var(--mut);margin-top:14px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;padding-top:10px}#arch{height:58vh;min-height:360px}.bgrid,.diff,.after{grid-template-columns:1fr}.conf{position:static}.cap{bottom:8px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="note">Concept prepared for Next Care Dental Clinic by The Beyond Horizon. Not affiliated. Sample data only. Not medical advice.</div>
+<div class="top"><b>Next Care</b><span>Port Saeed, Deira · opposite Deira City Centre</span></div>
+
+<div class="hero">
+  <div>
+    <h1>See the package on a smile before you book it.</h1>
+    <p class="lede">Your four packages sit side by side on the homepage, and every Book Now opens the same form. Here a patient taps a package and the arch changes in front of them, then picks a real time with a real chair.</p>
+    <p class="hint">Drag the arch to turn it.</p>
+  </div>
+  <div class="mid"><div id="arch" aria-label="3D dental arch that changes with the chosen package"></div><div class="cap" id="cap">Package 1 · whitening, cleaning, scaling</div></div>
+  <div>
+    <div class="pk" id="pk">
+      <button data-i="0" class="on"><div class="pr"><small>AED</small>299</div><div class="in">Teeth whitening, cleaning, scaling</div></button>
+      <button data-i="1"><div class="pr"><small>AED</small>399</div><div class="in">Braces installation, cleaning</div></button>
+      <button data-i="2"><div class="pr"><small>AED</small>4,999</div><div class="in">Veneers, full mouth cleaning, polishing, whitening</div></button>
+      <button data-i="3"><div class="pr"><small>AED</small>6,000</div><div class="in">Smart aligners, cleaning, whitening</div></button>
+    </div>
+    <div class="shade" id="shadeBox" style="margin-top:10px"><label><span>Whitening, before and after</span><b id="shv">after</b></label><input id="shade" type="range" min="0" max="100" value="100"></div>
+  </div>
+</div>
+
+<section class="book">
+  <h2>A real time, not a date box.</h2>
+  <p>Today a patient types a date and a time into empty fields, ticks a reCAPTCHA and waits for a call back. Here they see what is actually free from 10 am to 9 pm, seven days, and the time is held the moment they tap it.</p>
+  <div class="bgrid">
+    <div>
+      <div class="days" id="days"></div>
+      <div class="chairs" id="chairs"></div>
+    </div>
+    <div class="conf" id="conf">
+      <h3>Your visit</h3>
+      <p style="font-size:14px">Pick a package above and a time on the left.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What changes for your front desk</h2>
+  <div class="diff">
+    <div class="col now"><h3>On the site today</h3><ul>
+      <li>Book Now, Book Free Consultation and all four package buttons open a form with free date and time fields.</li>
+      <li>Each request needs a call or message back to agree a time.</li>
+      <li>The WhatsApp button opens WhatsApp Web, which is built for a desktop browser.</li>
+      <li>No one is reminded when the next cleaning is due.</li>
+    </ul></div>
+    <div class="col next"><h3>With this</h3><ul>
+      <li>The patient chooses the package and a free slot in one go.</li>
+      <li>The booking lands in your diary and a WhatsApp confirmation goes out straight away.</li>
+      <li>Reminders the day before cut empty chairs.</li>
+      <li>Recall messages bring cleaning and aligner patients back on time.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="after">
+    <div>
+      <h2>After the chair</h2>
+      <p>The second visit is where a clinic grows. Every package starts its own follow up, so nobody has to remember who is due.</p>
+      <div class="tl" style="margin-top:26px">
+        <div class="ev"><b>Same evening</b><span>Thank you message with aftercare for the treatment done</span></div>
+        <div class="ev"><b>Day 3</b><span>One tap review request, only to happy patients</span></div>
+        <div class="ev"><b>Every few weeks</b><span>Aligner and braces check ins booked ahead</span></div>
+        <div class="ev"><b>Month 6</b><span>Cleaning recall with two free slots offered</span></div>
+      </div>
+    </div>
+    <div class="board">
+      <table><thead><tr><th>Patient (sample)</th><th>Package</th><th>Next step</th><th>Due</th></tr></thead>
+      <tbody>
+      <tr><td>Sara K.</td><td>Smart aligners</td><td><span class="tag t3">Check in</span></td><td>Thu 18:30</td></tr>
+      <tr><td>Omar F.</td><td>Whitening</td><td><span class="tag t1">Review ask</span></td><td>Today</td></tr>
+      <tr><td>Jenny L.</td><td>Braces</td><td><span class="tag t3">Adjustment</span></td><td>Sat 11:00</td></tr>
+      <tr><td>Arjun P.</td><td>Cleaning</td><td><span class="tag t2">6 month recall</span></td><td>Next week</td></tr>
+      <tr><td>Lina M.</td><td>Veneers</td><td><span class="tag t1">Aftercare</span></td><td>Tonight</td></tr>
+      </tbody></table>
+      <p class="small">Sample names. Built to sit on your current site, not replace it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="foot">
+  <h2>Built for Next Care by The Beyond Horizon</h2>
+  <p>A small team with an IIT Roorkee CTO who writes the code. We would start with the package booking and reminders as a small paid pilot.</p>
+  <p class="small" style="color:#bfc2f5">Sample data only. Not medical advice. Prices shown are the packages listed on nextcareclinics.ae.</p>
+</section>
+
+<script>
+const PK=[['Package 1','AED 299','Whitening, cleaning, scaling','45 min'],['Package 2','AED 399','Braces installation, cleaning','60 min'],['Package 3','AED 4,999','Veneers, cleaning, polishing, whitening','90 min, first visit'],['Package 4','AED 6,000','Smart aligners, cleaning, whitening','60 min, scan visit']];
+const CAP=['Package 1 · whitening, cleaning, scaling','Package 2 · braces installation, cleaning','Package 3 · veneers on the front teeth','Package 4 · clear smart aligners'];
+let P=0,S=null,D=0;
+const pkb=[...document.querySelectorAll('#pk button')];
+pkb.forEach(b=>b.onclick=()=>{P=+b.dataset.i;pkb.forEach(x=>x.classList.toggle('on',x===b));document.getElementById('cap').textContent=CAP[P];document.getElementById('shadeBox').style.display=(P===1)?'none':'block';window.__pk&&window.__pk(P);conf()});
+const sh=document.getElementById('shade');sh.oninput=()=>{document.getElementById('shv').textContent=sh.value<50?'before':'after';window.__shade&&window.__shade(sh.value/100)};
+// slots
+const days=document.getElementById('days'),ch=document.getElementById('chairs');
+const dn=['Today','Thu','Fri','Sat','Sun','Mon','Tue'],dd=[9,10,11,12,13,14,15];
+dn.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML=n+'<b>'+dd[i]+' Dec</b>';if(!i)b.className='on';b.onclick=()=>{D=i;S=null;[...days.children].forEach(x=>x.classList.toggle('on',x===b));grid();conf()};days.appendChild(b)});
+function rnd(s){let x=Math.sin(s)*10000;return x-Math.floor(x)}
+function grid(){ch.innerHTML='<div></div><div class="h">Chair 1</div><div class="h">Chair 2</div>';
+ for(let h=10;h<21;h++){for(const m of [0,30]){if(D===0&&h<17)continue;const t=(h>12?h-12:h)+':'+(m?'30':'00')+(h>=12?' pm':' am');const r=document.createElement('div');r.className='t';r.textContent=t;ch.appendChild(r);
+  for(const c of [1,2]){const b=document.createElement('button');const tk=rnd(D*97+h*7+m+c*13)<.45;b.className='slot'+(tk?' tk':'');b.textContent=tk?'Booked':'Free';b.disabled=tk;b.onclick=()=>{S={t,c};[...ch.querySelectorAll('.slot')].forEach(x=>x.classList.remove('on'));b.classList.add('on');b.textContent='Held';conf()};ch.appendChild(b)}}}}
+grid();
+function conf(){const c=document.getElementById('conf');const k=PK[P];
+ c.innerHTML='<h3>Your visit</h3><dl><dt>Package</dt><dd>'+k[0]+', '+k[1]+'</dd><dt>Includes</dt><dd>'+k[2]+'</dd><dt>Length</dt><dd>'+k[3]+' (sample)</dd><dt>When</dt><dd>'+(S?dn[D]+' '+dd[D]+' Dec, '+S.t:'pick a time')+'</dd><dt>Chair</dt><dd>'+(S?'Chair '+S.c:'')+'</dd><dt>Where</dt><dd>Clinic 1001, Centurion Star Tower A</dd></dl>'+(S?'<div class="wa"><b>WhatsApp, sent at once</b>Hi, your '+k[0]+' visit is booked for '+dn[D]+' at '+S.t+'. City Centre Deira metro is two minutes away. Reply 1 to confirm or 2 to move it.</div><button class="go" onclick="this.textContent=\'Booked, reminder set for the day before\'">Confirm booking</button>':'');}
+conf();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const el=document.getElementById('arch');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;el.appendChild(R.domElement);
+const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);
+sc.add(new THREE.HemisphereLight(0xffffff,0xd8d4f0,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(3,6,8);sc.add(dl);
+const G=new THREE.Group();sc.add(G);
+const yellow=new THREE.Color(0xd9c38f),white=new THREE.Color(0xfbfbf6);
+const toothM=new THREE.MeshPhysicalMaterial({color:white.clone(),roughness:.32,clearcoat:.6,clearcoatRoughness:.25});
+const gumM=new THREE.MeshStandardMaterial({color:0xe48a9c,roughness:.55});
+// arch curve: front at +z
+function arch(t,s){const a=(t-.5)*Math.PI*1.05;return new THREE.Vector3(Math.sin(a)*2.15*s,0,Math.cos(a)*1.9*s-0.6)}
+const sizes=[[.38,.8,.3],[.31,.72,.28],[.34,.78,.34],[.36,.64,.42],[.38,.6,.46],[.52,.54,.56],[.54,.52,.58],[.5,.5,.52]];// central incisor to third molar
+const upper=new THREE.Group(),lower=new THREE.Group();G.add(upper,lower);
+const front=[],all=[],brackets=[],shells=[];
+function build(grp,ySign,scale){
+ const pts=[];for(let i=0;i<=40;i++)pts.push(arch(i/40,scale));
+ const curve=new THREE.CatmullRomCurve3(pts);
+ const gum=new THREE.Mesh(new THREE.TubeGeometry(curve,80,.24,14,false),gumM);gum.position.y=ySign*.74;gum.scale.y=.8;grp.add(gum);
+ // place 16 teeth: index 0..7 each side from midline
+ for(let side of [-1,1]){let u=0;for(let k=0;k<8;k++){const s=sizes[k];u+=(k?sizes[k-1][0]/2:0)+s[0]/2+.015;const t=.5+side*u/ (6.3*scale);const p=arch(t,scale);
+  const dt=.001;const p2=arch(t+dt,scale);const ang=Math.atan2(p2.x-p.x,p2.z-p.z);
+  const geo=new RoundedBoxGeometry(s[0],s[1]*(ySign>0?1:.92),s[2],4,Math.min(s[0],s[2])*.42);
+  const m=new THREE.Mesh(geo,toothM);m.position.set(p.x,ySign*(s[1]/2-.02),p.z);m.rotation.y=ang+Math.PI/2;
+  if(k<2){m.rotation.x=ySign*.08}
+  grp.add(m);all.push(m);if(k<4)front.push(m);
+  // bracket on outer face
+  if(k<6){const br=new THREE.Mesh(new RoundedBoxGeometry(.14,.13,.06,2,.02),new THREE.MeshStandardMaterial({color:0xc7cbd6,metalness:.9,roughness:.25}));
+   const n=new THREE.Vector3(Math.sin(ang+Math.PI/2),0,Math.cos(ang+Math.PI/2));// outward approx
+   const out=p.clone().sub(new THREE.Vector3(0,0,-.6)).setY(0).normalize();
+   br.position.set(p.x+out.x*(s[2]/2+.03),ySign*(s[1]*.42),p.z+out.z*(s[2]/2+.03));br.rotation.y=m.rotation.y;br.scale.setScalar(.001);grp.add(br);brackets.push({m:br,p:br.position.clone()})}
+  // veneer shell for front 4 each side (upper only)
+  if(k<4&&ySign>0){const v=new THREE.Mesh(new RoundedBoxGeometry(s[0]*1.06,s[1]*1.04,s[2]*1.08,4,Math.min(s[0],s[2])*.45),new THREE.MeshPhysicalMaterial({color:0xffffff,emissive:0x2a2c3a,roughness:.04,clearcoat:1,clearcoatRoughness:.02,sheen:1,sheenColor:new THREE.Color(0xcfe8ff),transparent:true,opacity:0}));v.position.copy(m.position);v.rotation.copy(m.rotation);grp.add(v);shells.push(v)}
+ }}
+ // wire
+ const wpts=[];for(let i=4;i<=36;i++){const q=arch(i/40,scale*1.065);wpts.push(new THREE.Vector3(q.x,ySign*.25,q.z))}
+ const wire=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wpts),80,.018,6,false),new THREE.MeshStandardMaterial({color:0xd5d9e3,metalness:1,roughness:.2,transparent:true,opacity:0}));grp.add(wire);
+ // aligner tray
+ const tray=new THREE.Mesh(new THREE.TubeGeometry(curve,90,.38,18,false),new THREE.MeshPhysicalMaterial({color:0xe9f4ff,roughness:.05,clearcoat:1,transparent:true,opacity:0,depthWrite:false}));
+ tray.position.y=ySign*.36;tray.scale.set(1.02,1.25,1.02);grp.add(tray);
+ return {wire,tray};
+}
+const U=build(upper,1,1),L=build(lower,-1,.93);
+upper.position.y=.12;lower.position.y=-.12;
+const state={sh:1,br:0,ve:0,al:0,tsh:1,tbr:0,tve:0,tal:0};
+window.__pk=i=>{state.tbr=i===1?1:0;state.tve=i===2?1:0;state.tal=i===3?1:0;state.tsh=i===1?.55:(+document.getElementById('shade').value/100)};
+window.__shade=v=>{state.tsh=v};
+// interaction
+let rx=.14,ry=0,drag=false,lx=0,ly=0,auto=true;
+el.addEventListener('pointerdown',e=>{drag=true;auto=false;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId)});
+el.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lx)*.006;rx=Math.max(-.2,Math.min(.9,rx+(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
+el.addEventListener('pointerup',()=>{drag=false});
+const clk=new THREE.Clock();
+function frame(){const r=el.getBoundingClientRect();if(r.width>0){R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;const far=r.width<600?13.5:8.6;cam.position.set(0,.55,far);cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
+ const t=clk.getElapsedTime(),k=.08;
+ for(const n of ['sh','br','ve','al'])state[n]+=(state['t'+n]-state[n])*k;
+ if(auto)ry=Math.sin(t*.35)*.45;
+ G.rotation.y=ry;G.rotation.x=rx;
+ const open=.06+state.al*.05;upper.position.y=open;lower.position.y=-open;
+ toothM.color.copy(yellow).lerp(white,state.sh*(1-state.ve*.45));
+ brackets.forEach((b,i)=>{const s=Math.max(.001,Math.min(1,state.br*1.6-i*.02));b.m.scale.setScalar(s);b.m.visible=s>.02});
+ U.wire.material.opacity=L.wire.material.opacity=Math.max(0,state.br*1.4-.4);
+ shells.forEach(s=>{s.material.opacity=state.ve*.95;s.scale.setScalar(1+(1-state.ve)*.15)});
+ U.tray.material.opacity=L.tray.material.opacity=state.al*.33;
+ R.render(sc,cam);requestAnimationFrame(frame)}
+frame();
+window.__pk(window.__P0||0);
+</script>
+</body></html>
