@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Espada Business Center · the live floor · a working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1a1f;--steel:#1b2b33;--lime:#c9f25d;--sky:#9fd6ff;--paper:#eef1ee;--amber:#ffb547;--mut:#7d8c92;--line:#28404b;--d:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);-webkit-font-smoothing:antialiased}
+body{color:#e9eff0;font:400 16px/1.6 var(--d);overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.note{position:sticky;top:0;z-index:40;background:#000;color:#cfd8da;font-size:12px;text-align:center;padding:6px 10px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;font-size:13px;color:var(--mut)}
+.top b{font-size:20px;color:#fff;font-weight:800;letter-spacing:.04em}
+.sw{display:flex;border:1px solid var(--line);border-radius:30px;padding:3px}
+.sw button{padding:6px 14px;border-radius:30px;font-size:13px;font-weight:600}
+.sw button.on{background:var(--lime);color:var(--ink)}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.98}
+h1{font-size:clamp(40px,4.8vw,80px)}
+h2{font-size:clamp(32px,3.6vw,56px);margin-bottom:14px}
+h1 span,h2 span{color:var(--lime)}
+p{color:#b4c2c6;max-width:48ch}
+.hero{position:relative;height:calc(100vh - 92px);min-height:600px}
+#floor{position:absolute;inset:0}
+.ov{position:absolute;left:4vw;top:3vh;width:min(420px,90vw);z-index:3}
+.hero:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(14,26,31,.95) 0,rgba(14,26,31,.7) 28%,rgba(14,26,31,0) 42%)}
+.legend{display:flex;gap:14px;margin-top:16px;font-size:13px;color:#b4c2c6;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.card{position:absolute;right:4vw;bottom:5vh;width:min(340px,90vw);background:#fff;color:var(--ink);border-radius:20px;padding:18px 20px;z-index:3}
+.card small{color:#5b6b70;font-size:12.5px}
+.card h3{font-size:24px;font-weight:800;margin:2px 0 4px}
+.card .pr{font-size:30px;font-weight:800}
+.card .pr em{font-size:13px;font-style:normal;color:#5b6b70;font-weight:500}
+.card ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.card li{background:#eef1ee;border-radius:20px;padding:3px 9px;font-size:12px}
+.card button{width:100%;background:var(--ink);color:#fff;border-radius:30px;padding:11px;font-weight:700}
+.hint{font-size:13px;color:var(--mut);margin-top:12px}
+section{padding:12vh 4vw}
+.light{background:var(--paper);color:var(--ink)}
+.light p{color:#4b5a5f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:30px}
+.box{border-radius:20px;padding:24px;background:#fff;border:1px solid #d7ddd9}
+.box.n{background:var(--ink);color:#e9eff0;border:0}
+.box h3{font-size:19px;margin-bottom:12px}
+.box li{margin:0 0 9px 18px;font-size:15px}
+.box.n li{color:#c3d0d3}
+.form{background:#f6f8f6;border:1px dashed #b9c4bf;border-radius:12px;padding:12px;margin-bottom:12px;font-size:13.5px}
+.form div{display:flex;justify-content:space-between;border-bottom:1px solid #e3e8e5;padding:5px 0}
+.form div:last-child{border:0}
+.form mark{background:#ffe9a8;padding:0 4px;border-radius:4px}
+.pod{display:grid;grid-template-columns:1fr 1.2fr;gap:4vw;align-items:center}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:16px}
+.slots button{border:1px solid var(--line);border-radius:10px;padding:10px 4px;font-size:13px}
+.slots button.tk{opacity:.35;cursor:not-allowed}
+.slots button.on{background:var(--lime);color:var(--ink);border-color:var(--lime);font-weight:700}
+.hours{background:var(--steel);border-radius:20px;padding:20px}
+.bar{height:12px;border-radius:10px;background:#0e1a1f;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--sky)}
+.foot{text-align:center;border-top:1px solid var(--line)}
+.foot p{margin:14px auto 0}
+.small{font-size:12px;color:var(--mut);margin-top:12px}
+@media(max-width:1000px){.hero{height:auto;min-height:0;display:flex;flex-direction:column}#floor{position:relative;height:54vh;order:2}.ov{position:relative;left:0;top:0;padding:0 4vw;width:auto}.card{position:relative;order:3;right:auto;bottom:auto;margin:0 4vw 4vh;width:auto}.grid,.pod{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="note">Concept prepared for Espada Business Center by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<div class="top"><b>ESPADA</b><div class="sw" id="site"><button class="on" data-s="0">Al Barsha · 35,000 sq ft</button><button data-s="1">Business Bay · 15,000 sq ft</button></div></div>
+
+<div class="hero">
+  <div id="floor" aria-label="3D floor plan with live availability of offices, desks, meeting rooms and the podcast studio"></div>
+  <div class="ov">
+    <h1>See the floor. <span>Pick the office.</span> Move in.</h1>
+    <p style="margin-top:14px;font-size:17px">Today a visitor fills a form and waits to hear what is free. Here they see every office, desk and room on your floor, live, and hold one before they call.</p>
+    <div class="legend"><span><i style="background:#c9f25d"></i>Free</span><span><i style="background:#ffb547"></i>Held</span><span><i style="background:#3d5560"></i>Taken</span><span><i style="background:#9fd6ff"></i>Meeting and studio</span></div>
+    <p class="hint">Tap a glowing office.</p>
+  </div>
+  <div class="card" id="card"></div>
+</div>
+
+<section class="light">
+  <h2>What a visitor sees today</h2>
+  <p>Your homepage form is short and clear. Three small things on it cost you a little trust and a lot of back and forth.</p>
+  <div class="grid">
+    <div class="box"><h3>On espadabc.com, 9 Dec</h3>
+      <div class="form"><div><span>Location</span><span>Business Bay, Al Barsha</span></div><div><span>Workspace type</span><span>Private Office, <mark>Office Suits</mark>, Co-Working Space, Conference</span></div><div><span>Expected start date</span><span>Select Date</span></div></div>
+      <ul><li>"Office Suits" should read Office Suites.</li><li>The podcast studio card lists "Coffer Shop Access".</li><li>The form sends a request, so the visitor does not know what is actually free until someone replies.</li></ul>
+    </div>
+    <div class="box n"><h3>With this</h3><ul>
+      <li>Live availability for both centres, by office, desk and room.</li>
+      <li>A held office reserves for 24 hours while your team sends the Ejari paperwork.</li>
+      <li>Tenants book meeting room hours and see what is left in their plan.</li>
+      <li>PodNest sessions booked and paid by the hour.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="pod">
+    <div>
+      <h2>PodNest, <span>by the hour</span></h2>
+      <p>Sony A7 IV cameras, RØDE PodMic microphones, RØDECaster Pro II and a teleprompter, from AED 350 an hour. A creator should be able to book it in a minute.</p>
+      <div class="slots" id="slots"></div>
+      <p class="small" id="podmsg">Pick an hour on Saturday (sample availability).</p>
+    </div>
+    <div class="hours">
+      <h3 style="font-size:19px">Tenant view, meeting room hours</h3>
+      <p style="font-size:14px">Your offices include meeting room hours. Each tenant sees what is left and books without a call.</p>
+      <div style="margin-top:14px"><b>Office 512, sample tenant</b><div class="bar"><i style="width:62%"></i></div><span style="font-size:13px;color:#b4c2c6">5 of 8 hours used this month</span></div>
+      <div style="margin-top:14px"><b>Office 307, sample tenant</b><div class="bar"><i style="width:25%"></i></div><span style="font-size:13px;color:#b4c2c6">2 of 8 hours used this month</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="foot">
+  <h2>Built for Espada by The Beyond Horizon</h2>
+  <p>A small team with an IIT Roorkee CTO who writes the code. We would start with live availability and tour booking as a small paid pilot.</p>
+  <p class="small">Prices from espadabc.com (offices from AED 2,500 a month, PodNest from AED 350 an hour). Floor layout and availability are samples.</p>
+</section>
+
+<script>
+const ROOMS=[];
+function rnd(s){const x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)}
+function build(site){ROOMS.length=0;const n=site?10:16;for(let i=0;i<n;i++){const r=rnd(i*7+site*31);ROOMS.push({id:(site?'B':'A')+(300+i*3+site*200),kind:'office',seats:[2,3,4,6][i%4],st:r<.45?'taken':r<.6?'held':'free',price:2500+[0,500,1200,2600][i%4]})}}
+build(0);
+let site=0,sel=null;
+function card(){const c=document.getElementById('card');const r=sel||ROOMS.find(x=>x.st==='free');sel=r;
+ c.innerHTML='<small>'+(site?'Business Bay':'Al Barsha')+', '+(r.st==='free'?'free now':r.st)+'</small><h3>Office '+r.id+'</h3><div class="pr">AED '+r.price.toLocaleString()+'<em> a month, '+r.seats+' desks (sample)</em></div><ul><li>Electricity</li><li>Wi-Fi</li><li>Furniture</li><li>24/7 access</li><li>Meeting room hours</li><li>Covered parking</li><li>One month free</li></ul><button onclick="this.textContent=\'Held for 24 hours. Tour booked for tomorrow (sample)\'">'+(r.st==='free'?'Hold this office and book a tour':'Join the waitlist')+'</button>'}
+card();
+document.querySelectorAll('#site button').forEach(b=>b.onclick=()=>{site=+b.dataset.s;document.querySelectorAll('#site button').forEach(x=>x.classList.toggle('on',x===b));build(site);sel=null;card();window.__rebuild&&window.__rebuild()});
+window.ROOMS=ROOMS;window.__pick=i=>{sel=ROOMS[i];card()};
+const S=document.getElementById('slots');['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00'].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;const tk=[2,3,7,8].includes(i);if(tk){b.className='tk';b.disabled=true}b.onclick=()=>{[...S.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('podmsg').textContent='Saturday '+t+', PodNest, AED 350 for the hour. Pay now to confirm (sample).'};S.appendChild(b)});
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const el=document.getElementById('floor');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;el.appendChild(R.domElement);
+const sc=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(28,1,.1,200);
+sc.add(new THREE.HemisphereLight(0xe8f4ff,0x0e1a1f,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.3);dl.position.set(8,20,10);sc.add(dl);
+const W=new THREE.Group();sc.add(W);
+const COL={free:0xc9f25d,held:0xffb547,taken:0x3d5560};
+let meshes=[];const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function clear(){meshes.forEach(m=>W.remove(m));meshes=[];while(W.children.length)W.remove(W.children[0])}
+function build(){clear();const rooms=window.ROOMS;const n=rooms.length;const cols=n>10?8:5;const cw=1.8,ch=1.6;const w=cols*cw+2,d=2*ch+3.2;
+ const slab=new THREE.Mesh(new RoundedBoxGeometry(w+1,.3,d+4.2,3,.1),new THREE.MeshStandardMaterial({color:0x1b2b33,roughness:.8}));slab.position.y=-.15;W.add(slab);
+ // corridor
+ const cor=new THREE.Mesh(new THREE.BoxGeometry(w-.4,.02,1.6),new THREE.MeshStandardMaterial({color:0x2a3f48}));cor.position.set(0,.01,0);W.add(cor);
+ rooms.forEach((r,i)=>{const row=i<cols?-1:1;const c=i%cols;const x=-w/2+1+cw/2+c*cw,z=row*(0.8+ch/2);
+  const fl=new THREE.Mesh(new THREE.BoxGeometry(cw-.12,.06,ch-.12),new THREE.MeshStandardMaterial({color:COL[r.st],emissive:r.st==='free'?0x3a5410:0x000000,roughness:.6}));fl.position.set(x,.04,z);fl.userData.i=i;W.add(fl);meshes.push(fl);
+  const wallM=new THREE.MeshPhysicalMaterial({color:0xdfe9ec,transparent:true,opacity:.28,roughness:.1});
+  const back=new THREE.Mesh(new THREE.BoxGeometry(cw-.1,.9,.05),wallM);back.position.set(x,.45,z+row*(ch/2-.05));W.add(back);
+  const side=new THREE.Mesh(new THREE.BoxGeometry(.05,.9,ch-.1),wallM);side.position.set(x-cw/2+.05,.45,z);W.add(side);
+  for(let k=0;k<Math.min(4,r.seats);k++){const desk=new THREE.Mesh(new RoundedBoxGeometry(.45,.25,.3,2,.04),new THREE.MeshStandardMaterial({color:0xf2f4f2}));desk.position.set(x-.35+(k%2)*.7,.18,z+(k<2?-.3:.3));W.add(desk)}
+ });
+ // meeting rooms + podcast studio + coworking at the ends
+ const blue=new THREE.MeshStandardMaterial({color:0x9fd6ff,emissive:0x1b3a52,roughness:.5});
+ const meet=new THREE.Mesh(new THREE.BoxGeometry(2.2,.06,d-.6),blue);meet.position.set(w/2+.3,.04,0);W.add(meet);
+ const table=new THREE.Mesh(new RoundedBoxGeometry(.8,.3,2.2,3,.1),new THREE.MeshStandardMaterial({color:0xf2f4f2}));table.position.set(w/2+.3,.2,0);W.add(table);
+ const pod=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.06,40),blue);pod.position.set(-w/2-.2,.04,1.4);W.add(pod);
+ const mic=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.6,12),new THREE.MeshStandardMaterial({color:0x111111}));mic.position.set(-w/2-.2,.35,1.4);W.add(mic);
+ const cw2=new THREE.Mesh(new THREE.BoxGeometry(2.2,.06,1.8),new THREE.MeshStandardMaterial({color:0x5d7a84}));cw2.position.set(-w/2-.2,.04,-1.3);W.add(cw2);
+ for(let k=0;k<6;k++){const dsk=new THREE.Mesh(new RoundedBoxGeometry(.5,.22,.3,2,.04),new THREE.MeshStandardMaterial({color:0xf2f4f2}));dsk.position.set(-w/2-.9+(k%3)*.7,.16,-1.65+Math.floor(k/3)*.7);W.add(dsk)}
+ W.userData.w=w}
+window.__rebuild=build;build();
+let hov=-1;
+el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(meshes)[0];hov=h?h.object.userData.i:-1;el.style.cursor=hov>=0?'pointer':'default'});
+el.addEventListener('click',()=>{if(hov>=0)window.__pick(hov)});
+const clk=new THREE.Clock();
+function frame(){const r=el.getBoundingClientRect();if(r.width>0){R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;const mob=r.width<700;const dist=(W.userData.w||16)*(mob?2.3:2.0);cam.position.set(mob?0:-dist*.05,dist*.85,dist*.8);cam.lookAt(mob?0:-dist*.12,0,1.6);cam.updateProjectionMatrix()}
+ const t=clk.getElapsedTime();W.rotation.y=Math.sin(t*.2)*.06;
+ meshes.forEach(m=>{const i=m.userData.i;const st=window.ROOMS[i].st;const on=i===hov;m.position.y=.04+(on?.12:0)+(st==='free'?Math.sin(t*2+i)*.02:0)});
+ R.render(sc,cam);requestAnimationFrame(frame)}
+frame();
+</script>
+</body></html>
