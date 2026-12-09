@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Architecture that scales on the slider. A concept for Decillio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-display/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css">
+<style>
+:root{--bg:#06101a;--bg2:#0c1a28;--bg3:#12263a;--cy:#38e1ff;--vi:#8b7bff;--am:#ffb547;--red:#ff6b6b;--grn:#3ee08f;--txt:#e9f2fa;--mute:#8aa0b5;--line:#1c3550}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Big Shoulders Display",sans-serif;font-weight:800;line-height:.95;margin:0;letter-spacing:.3px;text-wrap:balance}
+h3{margin:0;font-weight:600}
+button,input,select{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.wrap{max-width:1260px;margin:0 auto;padding:0 max(4vw,18px)}
+.concept{font-size:11.5px;color:var(--mute);text-align:center;padding:8px;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px max(4vw,18px);background:rgba(6,16,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mark{font-weight:600;font-size:17px}.mark i{font-style:normal;color:var(--cy)}
+.btn{min-height:46px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;border:1.5px solid var(--cy);background:var(--cy);color:#02141c;cursor:pointer}
+.btn.o{background:transparent;color:var(--txt);border-color:#2a4a6a}
+#hero{padding:40px 0 10px}
+#hero h1{font-size:clamp(52px,7.4vw,118px)}
+#hero h1 span{color:var(--cy)}
+#hero p{color:#c3d3e2;font-size:18px;max-width:60ch;margin:16px 0 0}
+.lab{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;margin-top:26px}
+@media(max-width:960px){.lab{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
+label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
+select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg3);color:var(--txt);padding:0 10px;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--cy)}
+.users{font-family:"Big Shoulders Display";font-size:48px;line-height:1;color:var(--cy)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--cy)}
+#arch{width:100%;aspect-ratio:1.55/1;display:block;border-radius:14px;background:radial-gradient(ellipse at 50% 35%,#0f2438,#050d16)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{background:var(--bg3);border-radius:12px;padding:12px}
+.stats b{display:block;font-family:"Big Shoulders Display";font-size:30px;line-height:1}
+.stats span{font-size:12px;color:var(--mute)}
+.bill{margin-top:12px;font-size:14px}
+.bill div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.warn{color:var(--am);font-size:13px;min-height:20px;margin-top:8px}
+.sec{padding:clamp(56px,8vw,100px) 0}
+.kick{font-size:14px;font-weight:600;color:var(--cy);margin-bottom:10px}
+.intro{color:#c3d3e2;max-width:62ch;font-size:17px;margin:12px 0 0}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+@media(max-width:860px){.who{grid-template-columns:minmax(0,1fr)}}
+.w{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.w .t{font-size:12px;font-weight:600;color:var(--vi)}.w h3{font-size:19px;margin:6px 0}.w p{margin:0;color:#c3d3e2;font-size:14px}
+.letter{max-width:760px;margin:auto;background:var(--txt);color:#06101a;border-radius:22px;padding:clamp(28px,5vw,60px)}
+.letter h2{font-size:clamp(38px,5vw,64px);margin-bottom:18px}.letter p{font-size:18px;line-height:1.6}
+.sig{font:600 50px Caveat,cursive;margin-top:10px}
+.fine{max-width:760px;margin:22px auto 60px;font-size:12.5px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="concept">A concept by The Beyond Horizon for Decillio Solutions. Not affiliated. Architectures, prices and user counts are sample estimates.</div>
+<nav><span class="mark">Decillio<i>.</i> Architect</span><button class="btn" style="min-height:38px" onclick="document.getElementById('lab').scrollIntoView({behavior:'smooth'})">Design a stack</button></nav>
+<section id="hero"><div class="wrap">
+  <h1>Drag the users up.<br><span>Watch the architecture hold.</span></h1>
+  <p>Decillio's pitch is the right architecture, high performance at optimum cost, even at the highest concurrent loads. This is that pitch as a tool a founder can play with. Pick the product, push the slider from a thousand users to ten million, and see the stack and the monthly bill change in 3D.</p>
+</div></section>
+<section id="lab"><div class="wrap"><div class="lab">
+  <div class="panel">
+    <h3>The product</h3>
+    <label for="kind">What are you building?</label>
+    <select id="kind"><option value="market">Marketplace app</option><option value="saas">B2B SaaS</option><option value="stream">Live video and chat</option><option value="fin">Payments and wallet</option></select>
+    <label for="u">Monthly active users</label><div class="users" id="uv">10K</div>
+    <input type="range" id="u" min="0" max="100" value="22" aria-label="Monthly active users">
+    <label>Design choices</label>
+    <div class="opts"><label class="opt"><input type="checkbox" id="cache" checked>Cache hot reads</label><label class="opt"><input type="checkbox" id="queue" checked>Queue background jobs</label><label class="opt"><input type="checkbox" id="multi">Second region for failover</label><label class="opt"><input type="checkbox" id="spot" checked>Spot instances for workers</label></div>
+  </div>
+  <div class="panel">
+    <canvas id="arch" aria-label="3D architecture diagram whose servers multiply as users grow"></canvas>
+    <div class="stats"><div><span>API servers</span><b id="s1">2</b></div><div><span>DB setup</span><b id="s2">1+1</b></div><div><span>p95 latency</span><b id="s3">120 ms</b></div><div><span>Monthly cloud bill</span><b id="s4">$480</b></div></div>
+    <div class="bill" id="bill"></div><div class="warn" id="warn"></div>
+  </div>
+</div></div></section>
+<section class="sec" style="background:#081624;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="kick">Who does what</div>
+  <h2 style="font-size:clamp(40px,5.4vw,80px)">You draw the architecture. We help build what runs on it.</h2>
+  <p class="intro">Decillio's team is small and senior. That is the right shape for architecture and cloud, and the wrong shape for six months of screens, APIs and apps for three startups at once.</p>
+  <div class="who">
+    <div class="w"><span class="t">Decillio</span><h3>Architecture and cloud</h3><p>Product ideation, the stack, migrations, cost and performance. The part founders pay for judgement.</p></div>
+    <div class="w"><span class="t">The Beyond Horizon, under your name</span><h3>Product engineering</h3><p>Web in Next.js, mobile in Flutter, services in Go, built to your architecture and reviewed by you.</p></div>
+    <div class="w"><span class="t">Together, next</span><h3>The tool above, for real</h3><p>A scoping tool on decillio.com that turns a founder's idea into a stack and a bill before the first call.</p></div>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="letter">
+    <h2>We would like to be the build team behind Decillio.</h2>
+    <p>You keep the architecture, the cloud work and the founders. We build the products on top, to your design and your standards, so you can take on more startups without growing the payroll, on a monthly plan, for years.</p>
+    <p>The Beyond Horizon is a product engineering studio in Rajasthan working in Go, Next.js and Flutter, and our CTO is from IIT Roorkee.</p>
+    <div class="sig">Divyansh</div><div style="font-size:14px;color:#4a5b6b">The Beyond Horizon · contact@thebeyondhorizon.com</div>
+  </div>
+  <p class="fine">A concept made for Decillio Solutions by The Beyond Horizon. Not affiliated. The focus on cloud, startups, product architecture and cost at high concurrency comes from Decillio's public profiles and Manish A's LinkedIn. Every architecture, latency, server count and price is a sample estimate, not a quote.</p>
+</div></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=$('#arch');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(34,1.55,.1,200);cam.position.set(0,9,15);cam.lookAt(0,0,0);
+S.add(new THREE.HemisphereLight(0xcfefff,0x061018,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.2);dl.position.set(4,10,6);S.add(dl);
+const grid=new THREE.GridHelper(30,30,0x1c3550,0x10243a);grid.position.y=-.01;S.add(grid);
+const M=(c,e=.25)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:e,roughness:.35,metalness:.3,transparent:true,opacity:1});
+/* tiers: x positions */
+const TIERS={users:-7,cdn:-4.6,lb:-2.4,api:0,cache:2.4,db:4.8,queue:2.4,work:4.8};
+const fixed={};
+function box(w,h,d,c){return new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c))}
+fixed.cdn=box(.9,1.6,.9,0x8b7bff);fixed.cdn.position.set(TIERS.cdn,.8,0);
+fixed.lb=box(.9,.9,.9,0x38e1ff);fixed.lb.position.set(TIERS.lb,.45,0);
+const usersCloud=new THREE.Group();usersCloud.position.set(TIERS.users,0,0);S.add(usersCloud);
+Object.values(fixed).forEach(m=>S.add(m));
+const pools={api:[],cache:[],db:[],queue:[],work:[]};const pg=new THREE.Group();S.add(pg);
+const region2=new THREE.Group();S.add(region2);
+/* traffic particles */
+const NP=600,ppos=new Float32Array(NP*3),pseed=[];for(let i=0;i<NP;i++)pseed.push([Math.random(),Math.random()*2-1,Math.random()]);
+const pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.BufferAttribute(ppos,3));const pmat=new THREE.PointsMaterial({color:0x38e1ff,size:.08,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending});const parts=new THREE.Points(pgeo,pmat);S.add(parts);
+/* model */
+const PROF={market:{rps:.012,db:1,cost:1},saas:{rps:.006,db:.8,cost:1.1},stream:{rps:.03,db:.7,cost:2.2},fin:{rps:.01,db:1.6,cost:1.5}};
+const usersFrom=v=>Math.round(Math.pow(10,3+v/100*4));
+const fmtU=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?Math.round(n/1e3)+'K':n;
+let plan={};
+function compute(){const v=+$('#u').value,u=usersFrom(v),p=PROF[$('#kind').value];const cache=$('#cache').checked,queue=$('#queue').checked,multi=$('#multi').checked,spot=$('#spot').checked;
+ const peak=u*p.rps;const perApi=cache?900:500;const api=Math.max(2,Math.ceil(peak/perApi));const replicas=Math.min(6,1+Math.floor(Math.log10(Math.max(1,u/2e4))*1.6*p.db));
+ const caches=cache?Math.max(1,Math.ceil(api/6)):0;const workers=queue?Math.max(1,Math.ceil(api*.6)):0;
+ let lat=Math.round(70+ (cache?0:90)+Math.max(0,(peak/(api*perApi)-.7))*400+(queue?0:60));
+ const c={Compute:api*(cache?70:70)+workers*(spot?24:70),Database:180*replicas*p.db+(u>2e6?900:0),Cache:caches*90,CDN:Math.round(u*.0009*p.cost),Region:multi?Math.round((api*70+180*replicas)*.6):0};
+ const total=Object.values(c).reduce((a,b)=>a+b,0);
+ plan={u,api,replicas,caches,workers,lat,c,total,multi,queue,cache};
+ $('#uv').textContent=fmtU(u);$('#s1').textContent=api;$('#s2').textContent='1+'+(replicas-1);$('#s3').textContent=lat+' ms';$('#s3').style.color=lat>250?'var(--red)':lat>160?'var(--am)':'var(--grn)';
+ $('#s4').textContent='$'+Math.round(total).toLocaleString('en-US');
+ $('#bill').innerHTML=Object.entries(c).filter(e=>e[1]>0).map(([k,v])=>`<div><span>${k}</span><span>$${Math.round(v).toLocaleString('en-US')}</span></div>`).join('');
+ $('#warn').textContent=!cache&&u>2e5?'Without a cache the database takes every read. Latency climbs and so does the bill.':!queue&&u>1e5?'Without a queue, slow jobs block requests at peak.':u>5e6&&!multi?'At this scale one region going down takes the product down with it.':'';
+ layout()}
+function setPool(name,n,make){const arr=pools[name];while(arr.length<n){const m=make();m.scale.setScalar(.01);pg.add(m);arr.push(m)}while(arr.length>n){const m=arr.pop();pg.remove(m)}}
+function layout(){const P=plan;const capN=k=>Math.min(k,24);
+ setPool('api',capN(P.api),()=>box(.55,.7,.55,0x38e1ff));setPool('cache',P.caches,()=>box(.6,.4,.6,0xff6b6b));setPool('db',P.replicas,()=>new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.9,24),M(0x3ee08f)));
+ setPool('queue',P.queue?1:0,()=>box(1.4,.25,.5,0xffb547));setPool('work',capN(P.workers),()=>box(.45,.45,.45,0xffb547));
+ const place=(arr,x,z0,cols)=>arr.forEach((m,i)=>{const c=i%cols,r=Math.floor(i/cols);m.userData.t=[x+(c-(cols-1)/2)*.7,0,z0+r*.75]});
+ place(pools.api,TIERS.api,-1.6,4);place(pools.cache,TIERS.cache,-2.2,3);place(pools.db,TIERS.db,-2.2,3);place(pools.queue,TIERS.queue,1.6,1);place(pools.work,TIERS.work,1.4,4);
+ Object.values(pools).flat().forEach(m=>{const h=m.geometry.parameters.height||.9;m.userData.t[1]=h/2});
+ region2.clear();if(P.multi){const g=box(13,.06,6.5,0x8b7bff);g.material.opacity=.15;g.position.set(0,.03,-7.5);region2.add(g)}
+ usersCloud.clear();const n=Math.min(60,Math.round(6+Math.log10(P.u)*8));for(let i=0;i<n;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),new THREE.MeshBasicMaterial({color:0xe9f2fa}));s.position.set((Math.random()-.5)*1.6,.2+Math.random()*2,(Math.random()-.5)*3);usersCloud.add(s)}}
+['kind','u','cache','queue','multi','spot'].forEach(id=>$('#'+id).addEventListener('input',compute));
+function sz(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.z=w<600?21:15}addEventListener('resize',sz);sz();compute();
+function loop(n){const t=n/1000;
+ Object.values(pools).flat().forEach(m=>{const tg=m.userData.t;if(!tg)return;m.position.x+=(tg[0]-m.position.x)*.15;m.position.y+=(tg[1]-m.position.y)*.15;m.position.z+=(tg[2]-m.position.z)*.15;const s=m.scale.x+(1-m.scale.x)*.12;m.scale.setScalar(s)});
+ const load=Math.min(1,Math.log10(plan.u)/7);const a=pgeo.attributes.position.array;const stops=[TIERS.users,TIERS.cdn,TIERS.lb,TIERS.api,plan.cache?TIERS.cache:TIERS.db,TIERS.db];
+ for(let i=0;i<NP;i++){const s=pseed[i];if(i/NP>load){a[i*3+1]=-5;continue}const k=(t*(.15+s[2]*.2)+s[0])%1;const seg=k*(stops.length-1);const j=Math.floor(seg),f=seg-j;const x=stops[j]+(stops[Math.min(j+1,stops.length-1)]-stops[j])*f;a[i*3]=x;a[i*3+1]=.6+Math.sin(k*20+s[1])*.15;a[i*3+2]=s[1]*1.3}
+ pgeo.attributes.position.needsUpdate=true;pmat.color.setHex(plan.lat>250?0xff6b6b:0x38e1ff);
+ S.rotation.y=Math.sin(t*.2)*.15;R.render(S,cam);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+window.__ready=true;
+}
+</script>
+</body>
+</html>
