@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Azure Beauty & Skin · concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--nude:#f6ede6;--nude2:#ead8cb;--rose:#c98b86;--gold:#b8924a;--gold2:#e3c789;--ink:#17120f;--mut:#8a7b72;--line:rgba(23,18,15,.12);--hf:#8b5cf6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--nude);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.it{font-family:Italiana,serif}
+.ar{font-family:Tajawal,sans-serif}
+.concept{position:fixed;top:0;left:0;right:0;z-index:70;background:var(--ink);color:#c9bbb1;font-size:12px;text-align:center;padding:7px 12px}.concept b{color:#fff}
+#loader{position:fixed;inset:0;z-index:200;background:var(--ink);display:grid;place-items:center;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+#loader.gone{transform:translateY(-100%)}
+#loader svg path{fill:none;stroke:var(--gold2);stroke-width:2;stroke-dasharray:400;stroke-dashoffset:400;animation:d 1.4s cubic-bezier(.6,0,.2,1) forwards}
+#loader svg text{fill:var(--gold2);font-family:Italiana;font-size:20px;letter-spacing:.4em;opacity:0;animation:f .6s 1s forwards}
+@keyframes d{to{stroke-dashoffset:0}}@keyframes f{to{opacity:1}}
+nav{position:fixed;top:31px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;transition:transform .35s,background .35s}
+nav.hide{transform:translateY(-150%)}nav.solid{background:rgba(246,237,230,.92);backdrop-filter:blur(10px)}
+.lg{font-family:Italiana;font-size:24px;letter-spacing:.3em}
+.lg small{display:block;font-family:'DM Sans';font-size:9px;letter-spacing:.4em;color:var(--gold)}
+nav .r{display:flex;gap:8px}
+.nb{border:1px solid var(--line);background:none;border-radius:99px;padding:9px 15px;font-size:13px;font-weight:500}
+.nb.k{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* HERO */
+#hero{position:relative;height:100vh;min-height:720px;overflow:hidden;background:radial-gradient(70% 70% at 60% 50%,#fff6ef,#ead8cb 80%)}
+#stage{position:absolute;inset:0}#stage canvas{display:block}
+.hc{position:absolute;left:28px;top:118px;max-width:440px;z-index:4}
+.hc .k{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--gold)}
+.hc h1{font-family:Italiana;font-weight:400;font-size:clamp(42px,5.2vw,82px);line-height:.98;margin-top:14px}
+.hc p{color:#5d4f47;margin-top:14px;line-height:1.65;font-size:15px}
+.face{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(40vw,520px);z-index:3}
+.face svg{width:100%;height:auto;overflow:visible}
+.face .ln{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round}
+.zone{cursor:pointer}
+.zone .hit{fill:transparent}
+.zone .dot{fill:var(--gold);stroke:#fff;stroke-width:3;transition:r .3s}
+.zone .ring{fill:none;stroke:var(--gold);stroke-width:1.5;animation:ring 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.zone.on .dot{fill:var(--ink)}
+#lipfill{transition:fill .5s}
+.tcard{position:absolute;right:28px;top:118px;width:330px;z-index:4;background:#fff;border-radius:22px;padding:20px;box-shadow:0 40px 80px -40px rgba(80,40,20,.45)}
+.tcard .tt{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.tcard h3{font-family:Italiana;font-size:32px;font-weight:400;margin-top:6px}
+.tcard p{color:var(--mut);font-size:13.5px;line-height:1.6;margin-top:6px}
+.tcard .meta{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.tcard .meta b{display:block;font-size:17px}
+.tcard .meta small{color:var(--mut)}
+.shade{display:flex;gap:7px;margin-top:12px}
+.shade button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line)}
+.shade button.on{outline:2px solid var(--ink)}
+.tcard .bk{width:100%;margin-top:14px;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700}
+.trow{position:absolute;left:28px;bottom:28px;z-index:4;display:flex;gap:6px;flex-wrap:wrap;max-width:560px}
+.trow button{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:99px;padding:9px 14px;font-size:13px;font-weight:500}
+.trow button.on{background:var(--ink);color:#fff}
+
+/* DMs pinned */
+#dms{position:relative;height:100vh;overflow:hidden;background:var(--ink);color:#fff}
+.dmw{position:relative;height:100%;max-width:1240px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.dtx{position:relative;height:360px}
+.dtx .s{position:absolute;inset:0}.dtx .s2{opacity:0}
+.dtx .k{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--gold2)}
+.dtx h2{font-family:Italiana;font-weight:400;font-size:clamp(32px,3.6vw,54px);line-height:1.04;margin-top:12px}
+.dtx p{color:#c9bbb1;margin-top:14px;line-height:1.7;font-size:15px;max-width:440px}
+.phone{width:300px;height:600px;border-radius:42px;border:9px solid #2b2420;background:#000;margin:0 auto;position:relative;overflow:hidden}
+.inbox{position:absolute;inset:0;padding:44px 12px 12px;background:#000}
+.inbox h6{font-size:15px;margin:0 6px 12px}
+.th{display:flex;gap:10px;align-items:center;padding:9px 6px;border-radius:12px;opacity:0;transform:translateY(10px)}
+.th .av{width:40px;height:40px;border-radius:50%;flex:none}
+.th b{font-size:13px;font-weight:500}.th small{display:block;color:#a8a8a8;font-size:12px}
+.th .u{width:8px;height:8px;border-radius:50%;background:#3797f0;margin-left:auto;flex:none}
+.booking{position:absolute;inset:0;background:var(--nude);color:var(--ink);padding:44px 16px 16px;opacity:0;transform:scale(.95)}
+.booking h6{font-family:Italiana;font-size:24px;font-weight:400}
+.booking .br{display:flex;gap:5px;margin:10px 0;flex-wrap:wrap}.booking .br span{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:4px 9px}.booking .br span.on{background:var(--ink);color:#fff}
+.art{display:flex;gap:8px;margin:8px 0}.art div{flex:1;background:#fff;border-radius:12px;padding:8px;text-align:center;font-size:11px}.art div i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 4px}.art div.on{outline:2px solid var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}.slots span{background:#fff;border-radius:8px;padding:8px 0;text-align:center;font-size:12px}.slots span.on{background:var(--ink);color:#fff}.slots span.x{opacity:.3;text-decoration:line-through}
+.booking .dep{margin-top:10px;background:var(--ink);color:#fff;border-radius:12px;padding:12px;text-align:center;font-size:13px;font-weight:700}
+
+/* BEFORE AFTER */
+#ba{padding:120px 28px;background:var(--nude)}
+.wrap{max-width:1220px;margin:0 auto}
+.k2{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--gold)}
+.h2{font-family:Italiana;font-weight:400;font-size:clamp(34px,3.8vw,58px);line-height:1.04;max-width:820px;margin-top:10px}
+.lp{font-size:15.5px;line-height:1.7;color:#5d4f47;max-width:620px;margin-top:14px}
+.bag{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;margin-top:40px;align-items:center}
+.slider{position:relative;height:430px;border-radius:26px;overflow:hidden;background:#e9cfc3;user-select:none;touch-action:none;cursor:ew-resize}
+.slider svg{position:absolute;inset:0;width:100%;height:100%}
+.slider .after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.slider .hand{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff}
+.slider .hand:after{content:'⟷';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.slider .lb{position:absolute;bottom:16px;font-size:12px;font-weight:700;letter-spacing:.14em;background:rgba(255,255,255,.85);border-radius:99px;padding:6px 12px}
+.artists{display:grid;gap:10px}
+.ac{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px;border:2px solid transparent;cursor:pointer;transition:.25s}
+.ac.on{border-color:var(--ink)}
+.ac .av{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:Italiana;font-size:24px;color:#fff}
+.ac b{font-size:15px}.ac small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.ac .r{margin-left:auto;text-align:right;font-size:12px;color:var(--mut)}.ac .r b{display:block;color:var(--ink);font-size:14px}
+
+/* HEALING */
+#heal{padding:120px 28px;background:#fff}
+.hl{margin-top:40px}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+.day{flex:none;width:92px;border-radius:16px;background:var(--nude);padding:12px;text-align:center;cursor:pointer;border:2px solid transparent;transition:.2s}
+.day b{display:block;font-family:Italiana;font-size:30px;font-weight:400}
+.day small{font-size:11px;color:var(--mut)}
+.day.on{border-color:var(--ink);background:#fff}
+.hbody{display:grid;grid-template-columns:260px 1fr;gap:30px;margin-top:22px;align-items:center}
+.hlips svg{width:100%}
+.hmsg{background:var(--nude);border-radius:20px;padding:22px}
+.hmsg .wa{display:inline-block;background:#25d366;color:#000;font-size:11px;font-weight:700;border-radius:99px;padding:4px 10px;margin-bottom:10px}
+.hmsg h4{font-family:Italiana;font-size:28px;font-weight:400}
+.hmsg p{color:#5d4f47;margin-top:8px;line-height:1.7;font-size:14.5px}
+
+/* ACADEMY */
+#academy{padding:120px 28px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+#academy .k2{color:var(--gold2)}#academy .lp{color:#c9bbb1}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.co{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.co .tg{font-size:11px;letter-spacing:.18em;color:var(--gold2);font-weight:700}
+.co h4{font-family:Italiana;font-size:30px;font-weight:400;margin-top:8px}
+.co p{color:#c9bbb1;font-size:13.5px;line-height:1.6;margin-top:8px}
+.co .seats{display:flex;gap:4px;margin-top:14px;flex-wrap:wrap}.co .seats i{width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.12)}.co .seats i.t{background:var(--gold2)}
+.co .ft{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.co .ft b{font-size:18px}
+.co button{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px}
+.cert{margin-top:22px;border:1px solid var(--gold);border-radius:6px;padding:26px;text-align:center;background:linear-gradient(135deg,#1f1813,#17120f);display:none}
+.cert.on{display:block;animation:pop .5s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.cert .t{font-family:Italiana;font-size:34px;color:var(--gold2)}
+.cert small{color:#c9bbb1}
+
+/* YEARS */
+#years{padding:120px 28px;background:var(--nude2)}
+.yrs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.yr{background:var(--nude);border-radius:26px;padding:26px;min-height:300px}
+.yr .y{font-family:Italiana;font-size:64px;color:var(--gold)}
+.yr h4{font-size:18px;margin:12px 0 10px}
+.yr p{font-size:14.5px;line-height:1.7;color:#5d4f47}
+#close{min-height:100vh;display:flex;align-items:center;padding:120px 28px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+#close h2{font-family:Italiana;font-weight:400;font-size:clamp(38px,5vw,80px);line-height:1;max-width:980px}
+#close h2 em{font-style:normal;color:var(--gold2)}
+#close p{color:#c9bbb1;font-size:16px;line-height:1.75;max-width:620px;margin-top:22px}
+#close .sig{margin-top:28px;color:#a9988d;font-size:14px;line-height:1.7}#close .sig b{color:#fff}
+#close .A{position:absolute;right:-4%;bottom:-14%;font-family:Italiana;font-size:min(60vw,760px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(227,199,137,.22)}
+footer{padding:22px;text-align:center;font-size:12px;color:#8a7b72;background:#0d0a08}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,260%);visibility:hidden;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:13.5px;z-index:95;transition:transform .4s;max-width:92vw}.toast.on{transform:translate(-50%,0);visibility:visible}
+
+@media(max-width:900px){
+ nav{top:44px;padding:10px 14px}
+ #hero{height:auto;min-height:0;padding-top:100px}#stage{display:none}
+ .hc{position:relative;left:auto;top:auto;padding:0 18px}.face{position:relative;left:auto;top:auto;transform:none;width:86%;margin:10px auto}
+ .tcard{position:relative;right:auto;top:auto;width:auto;margin:0 16px}.trow{position:relative;left:auto;bottom:auto;padding:16px}
+ .dmw{grid-template-columns:1fr;align-content:center;gap:10px}.dtx{height:200px}.dtx p{display:none}.phone{width:240px;height:480px}
+ .bag,.hbody{grid-template-columns:1fr}.courses,.yrs{grid-template-columns:1fr}.slider{height:300px}
+ #ba,#heal,#academy,#years{padding:84px 18px}
+}
+</style>
+</head>
+<body>
+<div id="loader"><svg width="160" height="150" viewBox="0 0 160 150"><path d="M30 120 L80 20 L130 120 M50 82 H110"/><text x="80" y="146" text-anchor="middle">AZURE</text></svg></div>
+<div class="concept">Concept prepared for <b>Azure Beauty & Skin</b> by <b>The Beyond Horizon</b>. Not affiliated. Sample prices and sample clients, everything on this page is clickable.</div>
+<nav id="nav"><div class="lg">AZURE<small>BEAUTY & SKIN</small></div><div class="r"><button class="nb" id="lang">عربي</button><button class="nb k" id="bookTop">Book</button></div></nav>
+
+<section id="hero">
+  <div id="stage"></div>
+  <div class="hc">
+    <div class="k">FOUR BRANCHES ACROSS CAIRO</div>
+    <h1 data-en="Tap where you want to glow." data-ar="اختاري المكان اللي عايزاه يلمع.">Tap where you want to glow.</h1>
+    <p data-en="Lips, brows, skin or a tattoo you've outgrown. Tap the face, see the treatment, the artist and the price, then book the branch closest to you." data-ar="شفايف، حواجب، بشرة أو تاتو قديم. اختاري على الوش، شوفي الجلسة والفنانة والسعر، واحجزي أقرب فرع.">Lips, brows, skin or a tattoo you've outgrown. Tap the face, see the treatment, the artist and the price, then book the branch closest to you.</p>
+  </div>
+  <div class="face"><svg viewBox="0 0 400 470" id="facesvg">
+    <path class="ln" d="M200 30 C110 30 70 110 76 200 C80 280 120 360 200 420 C280 360 320 280 324 200 C330 110 290 30 200 30Z" fill="rgba(255,255,255,.35)"/>
+    <path class="ln" d="M132 178 Q160 162 186 176" id="browL"/><path class="ln" d="M214 176 Q240 162 268 178" id="browR"/>
+    <path class="ln" d="M140 205 Q160 194 180 205 Q160 214 140 205Z"/><path class="ln" d="M220 205 Q240 194 260 205 Q240 214 220 205Z"/>
+    <path class="ln" d="M200 210 C196 250 188 270 186 282 Q200 290 214 282 C212 270 204 250 200 210"/>
+    <path id="lipfill" d="M160 330 Q180 316 200 324 Q220 316 240 330 Q220 350 200 352 Q180 350 160 330Z" fill="#c98b86" stroke="#17120f" stroke-width="1.4"/>
+    <path class="ln" d="M160 330 Q200 336 240 330"/>
+    <path class="ln" d="M290 260 C300 270 302 300 292 316" opacity=".6"/>
+    <g class="zone" data-z="brows"><circle class="hit" cx="160" cy="168" r="34"/><circle class="ring" cx="160" cy="168" r="10"/><circle class="dot" cx="160" cy="168" r="8"/></g>
+    <g class="zone on" data-z="lips"><circle class="hit" cx="200" cy="336" r="40"/><circle class="ring" cx="200" cy="336" r="10"/><circle class="dot" cx="200" cy="336" r="8"/></g>
+    <g class="zone" data-z="skin"><circle class="hit" cx="268" cy="262" r="36"/><circle class="ring" cx="268" cy="262" r="10"/><circle class="dot" cx="268" cy="262" r="8"/></g>
+    <g class="zone" data-z="tattoo"><circle class="hit" cx="110" cy="290" r="34"/><circle class="ring" cx="110" cy="290" r="10"/><circle class="dot" cx="110" cy="290" r="8"/></g>
+  </svg></div>
+  <aside class="tcard" id="tcard"></aside>
+  <div class="trow" id="trow"><button data-z="lips" class="on">Lip blush</button><button data-z="brows">Brows</button><button data-z="skin">High frequency facial</button><button data-z="tattoo">Tattoo removal</button></div>
+</section>
+
+<section id="dms">
+  <div class="dmw">
+    <div class="dtx">
+      <div class="s" id="d1"><div class="k">HOW BOOKING WORKS TODAY</div><h2>"Reservation: 01032375078 or DM."</h2><p>That's the line in your bio. With 118K following and four branches, every client asks the same things in the DMs. Which branch, which artist, what day, how much. Someone on your team answers each one by hand. Keep scrolling.</p></div>
+      <div class="s s2" id="d2"><div class="k">THE SAME CLIENT, BOOKING HERSELF</div><h2>Branch, artist, time and deposit in thirty seconds.</h2><p>She picks Nasr City, chooses Fatma, takes Thursday at 4 and pays the deposit. Your team sees it on the branch calendar. No back and forth.</p></div>
+    </div>
+    <div class="phone"><div class="inbox" id="inbox"><h6>azure.beauty.skin</h6></div>
+      <div class="booking" id="booking"><h6>Lip blush</h6><div class="br"><span>Zayed</span><span>Mohandseen</span><span>5th Settlement</span><span class="on">Nasr City</span></div><div class="art"><div><i style="background:#c98b86"></i>Esraa</div><div class="on"><i style="background:#b8924a"></i>Fatma</div><div><i style="background:#8a7b72"></i>Sama</div></div><div class="slots"><span class="x">12:00</span><span>1:30</span><span class="x">3:00</span><span class="on">4:00</span><span>5:30</span><span class="x">7:00</span></div><div class="dep">Pay EGP 300 deposit · Thu 4:00</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ba">
+  <div class="wrap">
+    <div class="k2">THE ARTISTS</div>
+    <h2 class="h2">Clients choose the artist, not just the treatment.</h2>
+    <p class="lp">Your highlights already feature Esraa, Fatma and Sama. Give each one a page with her work, her branch days and her next free slot. Drag the slider to see a lip blush result.</p>
+    <div class="bag">
+      <div class="slider" id="slider">
+        <svg viewBox="0 0 600 430" preserveAspectRatio="xMidYMid slice"><rect width="600" height="430" fill="#ecd3c6"/><path d="M150 230 Q225 175 300 205 Q375 175 450 230 Q375 300 300 306 Q225 300 150 230Z" fill="#d7a79c" stroke="#b88a80" stroke-width="2"/><path d="M150 230 Q300 245 450 230" stroke="#9e726a" stroke-width="2" fill="none"/></svg>
+        <div class="after" id="after"><svg viewBox="0 0 600 430" preserveAspectRatio="xMidYMid slice"><rect width="600" height="430" fill="#ecd3c6"/><path d="M150 230 Q225 172 300 202 Q375 172 450 230 Q375 302 300 308 Q225 302 150 230Z" fill="#c4615f" stroke="#a14946" stroke-width="2.5"/><path d="M190 214 Q230 200 270 210" stroke="rgba(255,255,255,.5)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M150 230 Q300 245 450 230" stroke="#7d2f2d" stroke-width="2" fill="none"/></svg></div>
+        <div class="hand" id="hand"></div><span class="lb" style="left:16px">BEFORE</span><span class="lb" style="right:16px">HEALED, DAY 30</span>
+      </div>
+      <div class="artists" id="artists"></div>
+    </div>
+  </div>
+</section>
+
+<section id="heal">
+  <div class="wrap">
+    <div class="k2">AFTER THE SESSION</div>
+    <h2 class="h2">Thirty days of healing, with Azure in her pocket.</h2>
+    <p class="lp">Lip blush looks darker, then patchy, then settles. Clients worry and message. Instead, the site sends the right note on the right day, and books the touch up at week six.</p>
+    <div class="hl"><div class="days" id="days"></div>
+      <div class="hbody"><div class="hlips"><svg viewBox="0 0 260 160"><path id="hlip" d="M30 80 Q80 40 130 62 Q180 40 230 80 Q180 128 130 132 Q80 128 30 80Z" fill="#a94442" stroke="#7d2f2d" stroke-width="2"/></svg></div><div class="hmsg" id="hmsg"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="academy">
+  <div class="wrap">
+    <div class="k2">AZURE ACADEMY</div>
+    <h2 class="h2" style="color:#fff">The courses in your highlights, with seats people can book.</h2>
+    <p class="lp">Students see the dates, the seats left and the price, pay a deposit and get a certificate with your name on it at the end.</p>
+    <div class="courses" id="courses"></div>
+    <div class="cert" id="cert"><div class="t">Certificate of completion</div><small id="certTxt"></small></div>
+  </div>
+</section>
+
+<section id="years">
+  <div class="wrap">
+    <div class="k2">THE YEARS AHEAD</div>
+    <h2 class="h2">From four branches to the clinic Cairo books from its phone.</h2>
+    <div class="yrs">
+      <div class="yr"><div class="y">2027</div><h4>Booking that runs itself</h4><p>Treatments by face zone, artists with their own pages, four branch calendars, deposits, and the healing messages after every session.</p></div>
+      <div class="yr"><div class="y">2028</div><h4>Azure members</h4><p>Packages and memberships for regular facials, points across all branches, and reminders when it's time for the next session.</p></div>
+      <div class="yr"><div class="y">2029</div><h4>The academy grows</h4><p>Online modules before the hands-on days, graduates listed as certified Azure artists, and the next branch opened with a trained team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <div class="A">A</div>
+  <div class="wrap" style="position:relative">
+    <h2>Hind built four branches and an academy. We'd like to be the <em>tech team</em> behind the next four, for years.</h2>
+    <p>We're The Beyond Horizon, a software studio. Our CTO is an IIT Roorkee graduate who writes the code himself, with a team that ships production systems for clinics, retailers and factories. We'd build the booking and the academy first, then keep growing it with you.</p>
+    <div class="sig"><b>Mohit Meena</b><br>Co-founder, The Beyond Horizon<br>thebeyondhorizon.com</div>
+  </div>
+</section>
+<footer>Concept by The Beyond Horizon for Azure Beauty & Skin. Not affiliated. Prices, clients and results are samples.</footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+gsap.registerPlugin(ScrollTrigger);
+history.scrollRestoration='manual';scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));
+const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+setTimeout(()=>document.getElementById('loader').classList.add('gone'),1700);
+function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
+let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,n=document.getElementById('nav');n.classList.toggle('hide',y>ly&&y>200);n.classList.toggle('solid',y>80);ly=y},{passive:true});
+let ar=false;document.getElementById('lang').onclick=()=>{ar=!ar;document.getElementById('lang').textContent=ar?'EN':'عربي';document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=e.dataset[ar?'ar':'en'];e.classList.toggle('ar',ar);e.dir=ar?'rtl':'ltr'})};
+document.getElementById('bookTop').onclick=()=>lenis.scrollTo('#dms');
+
+/* ===== TREATMENTS ===== */
+const T={lips:{n:'Lip blush',d:'Natural colour and a defined line that lasts. Healed result in about 30 days, touch up at week six.',ses:'2 sessions',time:'2 hours',p:'from EGP 1,500',art:'Fatma',shades:['#c98b86','#c4615f','#a94442','#d99a8e','#8f3b3b']},
+ brows:{n:'Brows',d:'Powder or hair strokes mapped to your face shape, so you wake up with brows.',ses:'2 sessions',time:'2.5 hours',p:'from EGP 2,000',art:'Esraa',shades:['#5a3b2a','#3b2a20','#7a5a44','#2a1d16']},
+ skin:{n:'High frequency facial',d:'Deep clean, extraction, then high frequency to calm breakouts and tighten pores.',ses:'monthly',time:'60 min',p:'from EGP 900',art:'Sama',shades:[]},
+ tattoo:{n:'Tattoo removal',d:'Laser sessions spaced six weeks apart, with an estimate by size and colour.',ses:'4 to 8 sessions',time:'30 min',p:'from EGP 800 a session',art:'Hind',shades:[]}};
+let zone='lips',shade=0;
+function drawT(){const t=T[zone];document.getElementById('tcard').innerHTML=`<div class="tt">TREATMENT</div><h3>${t.n}</h3><p>${t.d}</p>${t.shades.length?`<div class="shade">${t.shades.map((s,i)=>`<button style="background:${s}" class="${i===shade?'on':''}" data-i="${i}"></button>`).join('')}</div>`:''}<div class="meta"><div><small>Sessions</small><b>${t.ses}</b></div><div><small>Time</small><b>${t.time}</b></div><div><small>Price</small><b>${t.p.replace('from ','')}</b></div></div><button class="bk" id="bkT">Book with ${t.art}</button>`;
+ document.querySelectorAll('#tcard .shade button').forEach(b=>b.onclick=()=>{shade=+b.dataset.i;if(zone==='lips')document.getElementById('lipfill').setAttribute('fill',T.lips.shades[shade]);else{['browL','browR'].forEach(id=>{document.getElementById(id).style.stroke=T.brows.shades[shade];document.getElementById(id).style.strokeWidth=6})}drawT()});
+ document.getElementById('bkT').onclick=()=>lenis.scrollTo('#dms');
+ document.querySelectorAll('.zone').forEach(z=>z.classList.toggle('on',z.dataset.z===zone));document.querySelectorAll('#trow button').forEach(b=>b.classList.toggle('on',b.dataset.z===zone));setGlow()}
+document.querySelectorAll('.zone').forEach(z=>z.onclick=()=>{zone=z.dataset.z;shade=0;drawT()});document.querySelectorAll('#trow button').forEach(b=>b.onclick=()=>{zone=b.dataset.z;shade=0;drawT()});
+
+/* ===== HERO 3D pearls ===== */
+const stage=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(35,1,.1,100);C.position.set(0,0,12);
+S.add(new THREE.AmbientLight(0xffffff,.6));const kl=new THREE.DirectionalLight(0xfff0e0,1.4);kl.position.set(3,4,5);S.add(kl);
+const glow=new THREE.PointLight(0xb8924a,0,14);S.add(glow);
+const pearlM=new THREE.MeshPhysicalMaterial({color:0xfff1e8,roughness:.15,metalness:.1,clearcoat:1,iridescence:1,iridescenceIOR:1.4,sheen:1,sheenColor:new THREE.Color(0xf0c8b8)});
+const goldM=new THREE.MeshStandardMaterial({color:0xb8924a,metalness:1,roughness:.25});
+const P=[];for(let i=0;i<26;i++){const r=.15+Math.random()*.45;const m=new THREE.Mesh(new THREE.SphereGeometry(r,48,32),i%6===0?goldM:pearlM);const a=Math.random()*Math.PI*2,rad=4+Math.random()*3.5;m.position.set(Math.cos(a)*rad*1.3,Math.sin(a)*rad*.7,-2-Math.random()*4);m.userData={b:m.position.clone(),ph:Math.random()*6,sp:.3+Math.random()*.5};S.add(m);P.push(m)}
+const arcs=new THREE.Group();S.add(arcs);
+function arcLine(){const pts=[];let x=0,y=0;for(let i=0;i<14;i++){x+=(Math.random()-.5)*.5;y+=.25;pts.push(new THREE.Vector3(x,y,0))}return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xb48cff,transparent:true,opacity:.9}))}
+function setGlow(){const hf=zone==='skin';glow.color.set(hf?0x8b5cf6:zone==='tattoo'?0x6fb7ff:0xb8924a);gsap.to(glow,{intensity:hf?40:14,duration:.6});arcs.clear();if(hf){for(let i=0;i<8;i++){const l=arcLine();l.position.set(3.2,-1.5,0);l.rotation.z=(i/8-.5)*1.4;arcs.add(l)}}}
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function rs(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height);C.aspect=r.width/r.height;C.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+const ck=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+(function f(){const t=ck.getElapsedTime();if(vis&&innerWidth>900){P.forEach(m=>{const u=m.userData;m.position.x=u.b.x+Math.sin(t*u.sp+u.ph)*.3+mx*1.2*(m.position.z+6)/6;m.position.y=u.b.y+Math.cos(t*u.sp*.8+u.ph)*.3-my*.8});glow.position.set(Math.sin(t*.6)*3,Math.cos(t*.5)*2,2);if(arcs.children.length&&Math.random()<.25){arcs.children.forEach(l=>{const p=l.geometry.attributes.position;for(let i=1;i<p.count;i++)p.setX(i,p.getX(i-1)+(Math.random()-.5)*.5);p.needsUpdate=true})}R.render(S,C)}requestAnimationFrame(f)})();
+drawT();
+
+/* ===== DMs pin ===== */
+(()=>{const Q=[['Nour Ahmed','Reservation? Lip blush price?','#d7a79c'],['Mariam K','Which branch has Fatma Thursday?','#b8924a'],['Salma','Is there an offer on brows?','#8a7b72'],['Yasmin','Mohandseen or Zayed open Friday?','#c98b86'],['Hana','How much tattoo removal for a small one?','#5d4f47'],['Rana','Reservation please','#e3c789'],['Dina','Is it painful? How many sessions?','#a94442'],['Farida','Can I book for my mom too?','#d99a8e']];
+ const ib=document.getElementById('inbox');Q.forEach(q=>{const d=document.createElement('div');d.className='th';d.innerHTML=`<i class="av" style="background:${q[2]}"></i><div><b>${q[0]}</b><small>${q[1]}</small></div><span class="u"></span>`;ib.appendChild(d)});
+ const tl=gsap.timeline({defaults:{ease:'none'}});tl.to('.th',{opacity:1,y:0,stagger:.25,duration:.3}).to({},{duration:.6}).to('.th',{x:-30,opacity:0,stagger:.05,duration:.3},'f').to('#d1',{opacity:0,duration:.3},'f').to('#d2',{opacity:1,duration:.4},'f+=.3').to('#booking',{opacity:1,scale:1,duration:.5,ease:'back.out(1.6)'},'f+=.3').to({},{duration:.8});
+ ScrollTrigger.create({trigger:'#dms',start:'top top',end:()=>'+='+innerHeight*2.2,pin:true,scrub:.6,animation:tl,anticipatePin:1})})();
+
+/* ===== BEFORE/AFTER + ARTISTS ===== */
+(()=>{const sl=document.getElementById('slider'),af=document.getElementById('after'),hd=document.getElementById('hand');let drag=false;
+ function set(x){const r=sl.getBoundingClientRect();const p=Math.max(0,Math.min(1,(x-r.left)/r.width));af.style.clipPath=`inset(0 0 0 ${p*100}%)`;hd.style.left=p*100+'%'}
+ sl.addEventListener('pointerdown',e=>{drag=true;sl.setPointerCapture(e.pointerId);set(e.clientX)});sl.addEventListener('pointermove',e=>{if(drag)set(e.clientX)});sl.addEventListener('pointerup',()=>drag=false);
+ ScrollTrigger.create({trigger:'#ba',start:'top 60%',once:true,onEnter:()=>{const o={p:.5};gsap.to(o,{p:.15,duration:1,yoyo:true,repeat:1,ease:'power2.inOut',onUpdate:()=>{af.style.clipPath=`inset(0 0 0 ${o.p*100}%)`;hd.style.left=o.p*100+'%'}})}});
+ const A=[['Fatma','Lip blush, contouring','Nasr City, Thu to Sat','Thu 4:00','#b8924a'],['Esraa','Brows, powder and strokes','5th Settlement, Sun to Tue','Sun 1:30','#c98b86'],['Sama','Skin, high frequency','Mohandseen, daily','Today 6:00','#8a7b72'],['Hind Abdelnaby','Founder, advanced cases','Zayed, by request','Next week','#17120f']];
+ const el=document.getElementById('artists');el.innerHTML=A.map((a,i)=>`<div class="ac ${i===0?'on':''}" data-i="${i}"><div class="av" style="background:${a[4]}">${a[0][0]}</div><div><b>${a[0]}</b><small>${a[1]}<br>${a[2]}</small></div><div class="r">Next free<b>${a[3]}</b></div></div>`).join('');
+ el.querySelectorAll('.ac').forEach(c=>c.onclick=()=>{el.querySelectorAll('.ac').forEach(x=>x.classList.toggle('on',x===c));toast(`Booking with ${A[c.dataset.i][0]}, ${A[c.dataset.i][3]}. Deposit link sent to WhatsApp.`)})})();
+
+/* ===== HEALING ===== */
+(()=>{const D=[[1,'Day 1','Looks darker and a little swollen. That is normal.','Apply the balm we gave you every 2 hours. No spicy food or hot drinks today.','#7d2f2d'],[3,'Day 3','Lips may feel tight and start to flake.','Do not peel. Keep the balm on, sleep on your back.','#8f3b3b'],[7,'Day 7','The colour seems to fade. It is still under the skin.','This is the ghosting stage. The colour comes back in the next two weeks.','#d7a79c'],[14,'Day 14','Colour returning, softer.','You can use lipstick again. Photos in daylight help Fatma plan the touch up.','#c98b86'],[30,'Day 30','Healed result.','Your touch up is booked for week six. Tap to move it if needed.','#c4615f'],[42,'Week 6','Touch up.','Fatma perfects the line and evens the colour. Then a full year before you need us again.','#b8524f']];
+ const el=document.getElementById('days');el.innerHTML=D.map((d,i)=>`<div class="day ${i===0?'on':''}" data-i="${i}"><b>${d[0]}</b><small>${d[1]}</small></div>`).join('');
+ function show(i){const d=D[i];el.querySelectorAll('.day').forEach((x,j)=>x.classList.toggle('on',j===i));document.getElementById('hmsg').innerHTML=`<span class="wa">WhatsApp from Azure</span><h4>${d[1]}, ${d[2]}</h4><p>${d[3]}</p>`;gsap.to('#hlip',{attr:{fill:d[4]},duration:.6})}
+ el.querySelectorAll('.day').forEach(x=>x.onclick=()=>show(+x.dataset.i));show(0);
+ let k=0;ScrollTrigger.create({trigger:'#heal',start:'top 60%',end:'bottom 40%',onUpdate:s=>{const i=Math.min(5,Math.floor(s.progress*6));if(i!==k){k=i;show(i)}}})})();
+
+/* ===== ACADEMY ===== */
+(()=>{const CO=[['BEGINNER','Lip blush course','Five days hands-on with live models, kit included.',12,9,'EGP 18,000'],['ADVANCED','Brows mastery','Powder, ombré and hair strokes, three days.',8,6,'EGP 14,500'],['SKIN','Facial specialist','Devices, high frequency, extraction, two days.',10,4,'EGP 8,000']];
+ const el=document.getElementById('courses');function draw(){el.innerHTML=CO.map((c,i)=>`<div class="co"><div class="tg">${c[0]}</div><h4>${c[1]}</h4><p>${c[2]}</p><div class="seats">${[...Array(c[3])].map((_,j)=>`<i class="${j<c[4]?'t':''}"></i>`).join('')}</div><p>${c[3]-c[4]} of ${c[3]} seats left · starts 11 Jan</p><div class="ft"><b>${c[5]}</b><button data-i="${i}">${c[4]>=c[3]?'Waitlist':'Reserve a seat'}</button></div></div>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=CO[b.dataset.i];if(c[4]<c[3])c[4]++;draw();const ce=document.getElementById('cert');ce.classList.remove('on');void ce.offsetWidth;ce.classList.add('on');document.getElementById('certTxt').textContent=`${c[1]}, Azure Academy, signed by Hind Abdelnaby. Issued after the last day, with a QR code clients can check.`})}draw()})();
+
+gsap.utils.toArray('.yr').forEach((e,i)=>gsap.from(e,{y:60,opacity:0,duration:.9,delay:i*.1,ease:'power3.out',scrollTrigger:{trigger:'#years',start:'top 70%'}}));
+gsap.from('#close .A',{y:200,opacity:0,ease:'none',scrollTrigger:{trigger:'#close',start:'top bottom',end:'center center',scrub:1}});
+document.fonts.ready.then(()=>ScrollTrigger.refresh());addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+</body>
+</html>
