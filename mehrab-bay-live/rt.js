@@ -638,6 +638,14 @@ const PLACES = [
   ['Terrace', 3.9, 9.5, 0.0],
 ];
 function buttons() {
+  const fs = $('#fs');
+  if (fs) {
+    if (!document.documentElement.requestFullscreen) fs.remove();
+    else {
+      fs.onclick = () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); canvas.focus(); };
+      document.addEventListener('fullscreenchange', () => { fs.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
+    }
+  }
   const nav = $('#rooms');
   for (const [name, x, y, yaw] of meta.rooms || PLACES) {
     const b = document.createElement('button'); b.textContent = name;
