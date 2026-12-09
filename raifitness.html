@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rai Fitness · concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--st:#16181b;--st2:#23262b;--or:#ff5a1f;--or2:#ffb38f;--cg:#e9e7e2;--gy:#8f949b;--ln:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--st);color:var(--cg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.nw{font-family:'Archivo Narrow',sans-serif}
+.concept{position:fixed;top:0;left:0;right:0;z-index:70;background:#000;color:var(--gy);font-size:12px;text-align:center;padding:7px 12px}.concept b{color:var(--or)}
+#loader{position:fixed;inset:0;z-index:200;background:var(--or);display:grid;place-items:center;transition:transform .8s cubic-bezier(.7,0,.2,1)}#loader.gone{transform:translateY(-100%)}
+#loader b{font-size:64px;font-weight:900;color:var(--st);letter-spacing:-.02em}
+nav{position:fixed;top:31px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px 26px;transition:transform .35s,background .35s}
+nav.hide{transform:translateY(-150%)}nav.solid{background:rgba(22,24,27,.92);backdrop-filter:blur(10px)}
+.lg{font-weight:900;font-size:22px;letter-spacing:-.01em}.lg span{color:var(--or)}.lg small{display:block;font-size:10px;font-weight:700;letter-spacing:.26em;color:var(--gy)}
+.nb{background:var(--or);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:800;font-size:13.5px}
+
+#plan{position:relative;height:100vh;min-height:760px;background:radial-gradient(60% 70% at 55% 60%,#2b2e34,var(--st) 72%);overflow:hidden}
+#stage{position:absolute;inset:0}#stage canvas{display:block}
+.hc{position:absolute;left:26px;top:120px;max-width:430px;z-index:4}
+.hc .eb{font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--or)}
+.hc h1{font-size:clamp(40px,4.4vw,66px);line-height:.95;font-weight:900;letter-spacing:-.03em;margin-top:10px}
+.hc p{color:#b9bdc3;font-size:16px;line-height:1.6;margin-top:14px}
+.ctl{position:absolute;left:26px;bottom:28px;z-index:4;width:430px;background:rgba(35,38,43,.85);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:20px;padding:18px}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--gy)}
+.ctl label b{font-family:'Archivo Narrow';font-size:30px;color:#fff}
+.ctl input{width:100%;accent-color:var(--or);margin-top:6px}
+.ctl .ty{display:flex;gap:6px;margin-top:12px}
+.ctl .ty button{flex:1;border:1.5px solid var(--ln);background:none;color:var(--cg);border-radius:10px;padding:9px 0;font-weight:700;font-size:13px}
+.ctl .ty button.on{background:var(--or);border-color:var(--or);color:#fff}
+.list{position:absolute;right:26px;top:110px;bottom:28px;z-index:4;width:320px;background:var(--cg);color:var(--st);border-radius:20px;padding:18px;display:flex;flex-direction:column}
+.list h4{font-size:12px;font-weight:800;letter-spacing:.1em;color:#6b7078}
+.li{flex:1;overflow:auto;margin-top:10px;display:grid;gap:6px;align-content:start}
+.mi{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:9px 11px;font-size:13.5px}
+.mi b{font-weight:800}.mi small{display:block;color:#6b7078;font-size:11.5px}
+.mi .q{font-family:'Archivo Narrow';font-weight:700;font-size:18px;color:var(--or)}
+.sum{border-top:1px solid #ccc;padding-top:12px;margin-top:10px}
+.sum .r{display:flex;justify-content:space-between;font-size:13px;color:#555;padding:2px 0}
+.sum .t{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.sum .t b{font-family:"Archivo Narrow";font-size:26px;display:block}
+.sum button{background:var(--st);color:#fff;border:0;border-radius:10px;padding:12px 14px;font-weight:800}
+
+/* FACTORY pinned */
+#factory{position:relative;height:100vh;background:var(--cg);color:var(--st);overflow:hidden}
+.fw{height:100%;max-width:1240px;margin:0 auto;padding:0 26px;display:grid;grid-template-columns:.85fr 1.15fr;gap:46px;align-items:center}
+.k{font-size:12.5px;font-weight:800;letter-spacing:.1em;color:var(--or)}
+.h2{font-size:clamp(36px,4.4vw,68px);line-height:.98;font-weight:900;letter-spacing:-.03em;margin-top:8px}
+.lp{font-size:16px;line-height:1.7;margin-top:12px;max-width:520px;color:#5d6168}
+.stn{display:grid;gap:8px;margin-top:20px}
+.sn{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:#fff;opacity:.4;transition:.3s}
+.sn.on{opacity:1;box-shadow:inset 4px 0 0 var(--or)}
+.sn .n{font-family:'Archivo Narrow';font-weight:700;font-size:22px;color:var(--or);width:28px}
+.sn b{font-size:15px}.sn small{display:block;color:#6b7078;font-size:12.5px}
+.rig{background:var(--st);border-radius:28px;padding:20px;position:relative}
+.rig svg{width:100%;display:block}
+.rig .rd{display:flex;justify-content:space-between;color:var(--cg);font-size:13px;margin-top:10px}
+.rig .rd b{font-family:'Archivo Narrow';font-size:26px;color:var(--or)}
+
+/* PROOF */
+#proof{padding:120px 26px;background:var(--st)}
+.wrap{max-width:1240px;margin:0 auto}
+#proof .lp{color:#b9bdc3}
+.pg{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:40px}
+.map{background:var(--st2);border-radius:24px;overflow:hidden;position:relative}
+.map svg{width:100%;display:block}
+.dot{fill:var(--or);opacity:.85}
+.gc{background:var(--cg);color:var(--st);border-radius:24px;padding:22px}
+.gc h4{font-size:24px;font-weight:900}
+.gc .m{font-size:13.5px;color:#6b7078;margin-top:2px}
+.gc .eq{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}.gc .eq span{background:#fff;border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:700}
+.gc button{margin-top:16px;width:100%;background:var(--or);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800}
+.cnt{display:flex;gap:26px;margin-top:20px}
+.cnt b{font-family:'Archivo Narrow';font-size:48px;color:var(--or);display:block;line-height:1}.cnt small{color:var(--gy);font-size:13px}
+
+/* ORDER STATUS */
+#status{padding:120px 26px;background:var(--or);color:#fff}
+#status .k{color:var(--st)}#status .lp{color:#ffe1d3}
+.os{margin-top:40px;background:var(--st);border-radius:26px;padding:24px}
+.oh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.oh b{font-size:20px}.oh span{background:var(--or);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800}
+.bar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:18px}
+.bar div{height:10px;border-radius:5px;background:#33373d}.bar div.on{background:var(--or)}
+.bl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px;font-size:11.5px;color:var(--gy)}
+.mach{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.mc{background:var(--st2);border-radius:12px;padding:12px;font-size:13px}
+.mc b{display:block;font-size:14px}.mc small{color:var(--gy)}
+.mc i{display:inline-block;font-style:normal;margin-top:8px;font-size:11.5px;font-weight:800;border-radius:6px;padding:3px 7px;background:#33373d}
+.mc i.d{background:#1f5135;color:#9ef0b8}.mc i.w{background:#5a3214;color:var(--or2)}
+
+#years{padding:120px 26px;background:var(--cg);color:var(--st)}
+.yrs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+.yr{border-radius:24px;padding:26px;min-height:250px;background:#fff}
+.yr:nth-child(2){background:var(--or);color:#fff}.yr:nth-child(3){background:var(--st);color:var(--cg)}
+.yr .y{font-family:'Archivo Narrow';font-weight:700;font-size:56px;line-height:1}
+.yr h4{font-size:18px;margin:10px 0 8px}
+.yr p{font-size:14.5px;line-height:1.65;opacity:.88}
+#close{min-height:90vh;display:flex;align-items:center;padding:120px 26px;background:var(--st)}
+#close h2{font-size:clamp(40px,5.6vw,90px);line-height:.95;font-weight:900;letter-spacing:-.03em;max-width:1000px}
+#close h2 span{color:var(--or)}
+#close p{color:#b9bdc3;font-size:16px;line-height:1.7;max-width:640px;margin-top:22px}
+#close .sig{margin-top:28px;font-size:14px;line-height:1.7;color:var(--gy)}#close .sig b{color:#fff}
+footer{padding:22px;text-align:center;font-size:12px;color:#666;background:#000}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,260%);visibility:hidden;background:var(--or);color:#fff;font-weight:700;border-radius:12px;padding:12px 16px;font-size:13.5px;z-index:95;transition:transform .4s;max-width:92vw}.toast.on{transform:translate(-50%,0);visibility:visible}
+
+@media(max-width:900px){
+ nav{top:44px;padding:10px 14px}
+ #plan{height:auto;min-height:0;padding-top:110px}#stage{position:relative;height:44vh}
+ .hc{position:relative;left:auto;top:auto;padding:0 18px}.ctl{position:relative;left:auto;bottom:auto;width:auto;margin:14px}.list{position:relative;right:auto;top:auto;bottom:auto;width:auto;margin:14px;max-height:520px}
+ #factory{height:auto;padding:90px 0}.fw{grid-template-columns:1fr}
+ .pg,.yrs{grid-template-columns:1fr}.mach{grid-template-columns:1fr 1fr}#proof,#status,#years{padding:84px 18px}
+}
+</style>
+</head>
+<body>
+<div id="loader"><b>RAI FITNESS</b></div>
+<div class="concept">Concept prepared for <b>Rai Fitness</b> by <b>The Beyond Horizon</b>. Not affiliated. Sample quotes, gyms and orders, everything on this page is clickable.</div>
+<nav id="nav"><div class="lg">RAI <span>FITNESS</span><small>GYM EQUIPMENT MANUFACTURER</small></div><button class="nb" id="nb">Get my machine list</button></nav>
+
+<section id="plan">
+  <div id="stage"></div>
+  <div class="hc">
+    <div class="eb">DON'T ORDER FROM A CATALOGUE</div>
+    <h1>Order from a measurement.</h1>
+    <p>Type your square feet. The floor builds itself with cardio, strength and free weights, and the machine list and quote update with it. The same step one your team does on DM, done in ten seconds.</p>
+  </div>
+  <div class="ctl">
+    <label>Your floor <b id="sqv">1,500 sq ft</b></label><input type="range" id="sq" min="600" max="5000" step="100" value="1500">
+    <div class="ty" id="ty"><button class="on">Commercial gym</button><button>Society gym</button><button>Home gym</button></div>
+  </div>
+  <aside class="list">
+    <h4>YOUR MACHINE LIST</h4>
+    <div class="li" id="li"></div>
+    <div class="sum"><div class="r"><span>Machines</span><b id="mc">0</b></div><div class="r"><span>Install and delivery</span><b>Included</b></div><div class="t"><div><small style="color:#6b7078;font-size:12px">Estimated</small><b id="mt">₹0</b></div><button id="mq">Send me this quote</button></div></div>
+  </aside>
+</section>
+
+<section id="factory">
+  <div class="fw">
+    <div>
+      <div class="k">BUILT IN OUR FACTORY</div>
+      <h2 class="h2">Show the build, not just the brochure.</h2>
+      <p class="lp">Your posts already explain the process. Here the buyer scrolls through it on one machine, from laser cut steel to the 100 kg load test before dispatch.</p>
+      <div class="stn" id="stn"></div>
+    </div>
+    <div class="rig"><svg viewBox="0 0 520 380" id="rig"></svg><div class="rd"><span id="rl">Laser cutting</span><b id="rv">12 gauge</b></div></div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="k">TRY IT FIRST</div>
+    <h2 class="h2">500+ setups across India. Find one near you and try before you order.</h2>
+    <p class="lp">Trial first is step two of your process. Here buyers pick a gym on the map, see which Rai machines it runs, and book a visit with the owner's permission.</p>
+    <div class="pg">
+      <div class="map"><svg viewBox="0 0 500 520" id="india"></svg></div>
+      <div>
+        <div class="gc" id="gc"></div>
+        <div class="cnt"><div><b id="c1">0</b><small>gym setups</small></div><div><b id="c2">0</b><small>years making machines</small></div><div><b id="c3">0</b><small>kg load test</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <div class="k">ORDER STATUS</div>
+    <h2 class="h2">The buyer stops calling three numbers to ask where the machines are.</h2>
+    <p class="lp">Every order gets one page. Each machine moves through the floor, and the buyer and your team see the same thing.</p>
+    <div class="os">
+      <div class="oh"><b>Order RF 1182 · Iron Temple Gym, Nashik · 14 machines</b><span id="ost">In production</span></div>
+      <div class="bar" id="bar"></div>
+      <div class="bl"><span>Cut</span><span>Bend</span><span>Weld</span><span>Blast</span><span>Coat</span><span>Load test</span><span>Dispatch</span></div>
+      <div class="mach" id="mach"></div>
+    </div>
+  </div>
+</section>
+
+<section id="years">
+  <div class="wrap">
+    <div class="k">THE YEARS AHEAD</div>
+    <h2 class="h2">From DM orders to India's gym equipment brand with a real system behind it.</h2>
+    <div class="yrs">
+      <div class="yr"><div class="y">2027</div><h4>Planner and quotes online</h4><p>Square feet in, machine list and quote out, trial gym finder and one order page per buyer.</p></div>
+      <div class="yr"><div class="y">2028</div><h4>The factory on screen</h4><p>Every machine tracked through cutting, welding, coating and load test, with stock of steel and parts planned from orders.</p></div>
+      <div class="yr"><div class="y">2029</div><h4>Dealers and exports</h4><p>Dealers in other states order from the same system, and overseas buyers get quotes in their currency.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap">
+    <h2>500+ gyms built and three phone numbers in the bio. <span>We'd like to be your tech team for years.</span></h2>
+    <p>We're The Beyond Horizon, a software studio. Our CTO is an IIT Roorkee graduate who writes the code himself, and our team ships production systems for manufacturers, including a factory management system running in production today. We'd start with the planner and quotes, then put the factory floor on the same system.</p>
+    <div class="sig"><b>Mohit Meena</b><br>Co-founder, The Beyond Horizon<br>thebeyondhorizon.com</div>
+  </div>
+</section>
+<footer>Concept by The Beyond Horizon for Rai Fitness. Not affiliated. Process steps from your Instagram posts, prices, gyms and orders are samples.</footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+gsap.registerPlugin(ScrollTrigger);
+history.scrollRestoration='manual';scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));
+const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+setTimeout(()=>document.getElementById('loader').classList.add('gone'),1100);
+function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3300)}
+let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,n=document.getElementById('nav');n.classList.toggle('hide',y>ly&&y>200);n.classList.toggle('solid',y>80);ly=y},{passive:true});
+document.getElementById('nb').onclick=()=>lenis.scrollTo('#plan');
+const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+
+/* ===== HERO 3D gym floor ===== */
+const stage=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;stage.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(32,1,.1,200);
+S.add(new THREE.AmbientLight(0xffffff,.45));const kl=new THREE.DirectionalLight(0xffffff,1.8);kl.position.set(8,18,10);kl.castShadow=true;kl.shadow.mapSize.set(2048,2048);Object.assign(kl.shadow.camera,{left:-20,right:20,top:20,bottom:-20});S.add(kl);
+const steel=new THREE.MeshStandardMaterial({color:0x2a2d32,metalness:.7,roughness:.35});
+const orange=new THREE.MeshStandardMaterial({color:0xff5a1f,metalness:.3,roughness:.4});
+const pad=new THREE.MeshStandardMaterial({color:0x111111,roughness:.8});
+const chrome=new THREE.MeshStandardMaterial({color:0xcccccc,metalness:1,roughness:.2});
+const G=new THREE.Group();S.add(G);
+const floorM=new THREE.MeshStandardMaterial({color:0x3a3d42,roughness:.9});
+let floor=null,mats=[];
+function machine(kind){const g=new THREE.Group();
+ if(kind==='tread'){const b=new THREE.Mesh(new RoundedBoxGeometry(.9,.25,2,2,.06),pad);b.position.y=.2;g.add(b);const u=new THREE.Mesh(new THREE.BoxGeometry(.08,1.3,.08),steel);u.position.set(-.4,.8,-.85);g.add(u);const u2=u.clone();u2.position.x=.4;g.add(u2);const con=new THREE.Mesh(new RoundedBoxGeometry(.9,.35,.2,2,.05),orange);con.position.set(0,1.45,-.85);con.rotation.x=-.4;g.add(con)}
+ else if(kind==='bike'){const b=new THREE.Mesh(new RoundedBoxGeometry(.5,.9,1.2,2,.1),steel);b.position.y=.45;g.add(b);const s=new THREE.Mesh(new RoundedBoxGeometry(.35,.1,.4,2,.04),pad);s.position.set(0,1,.35);g.add(s);const h=new THREE.Mesh(new THREE.BoxGeometry(.5,.08,.08),orange);h.position.set(0,1.2,-.45);g.add(h)}
+ else if(kind==='rack'){for(const x of[-.6,.6])for(const z of[-.5,.5]){const p=new THREE.Mesh(new THREE.BoxGeometry(.1,2.3,.1),orange);p.position.set(x,1.15,z);g.add(p)}const t=new THREE.Mesh(new THREE.BoxGeometry(1.3,.1,1.1),orange);t.position.y=2.3;g.add(t);const bar=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,2,12),chrome);bar.rotation.z=Math.PI/2;bar.position.set(0,1.4,-.5);g.add(bar);for(const x of[-.85,.85]){const pl=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.08,24),pad);pl.rotation.z=Math.PI/2;pl.position.set(x,1.4,-.5);g.add(pl)}}
+ else if(kind==='press'){const f=new THREE.Mesh(new THREE.BoxGeometry(1,2,.12),steel);f.position.set(0,1,-.5);g.add(f);const st=new THREE.Mesh(new THREE.BoxGeometry(.4,1.6,.4),orange);st.position.set(0,.8,-.75);g.add(st);const se=new THREE.Mesh(new RoundedBoxGeometry(.5,.12,.5,2,.04),pad);se.position.set(0,.55,.1);g.add(se);const bk=new THREE.Mesh(new RoundedBoxGeometry(.5,.7,.12,2,.04),pad);bk.position.set(0,.95,-.15);g.add(bk);for(const x of[-.45,.45]){const a=new THREE.Mesh(new THREE.BoxGeometry(.08,.08,.7),steel);a.position.set(x,1.2,.15);g.add(a)}}
+ else if(kind==='bench'){const b=new THREE.Mesh(new RoundedBoxGeometry(.4,.12,1.3,2,.04),pad);b.position.y=.5;g.add(b);const l=new THREE.Mesh(new THREE.BoxGeometry(.1,.45,1),steel);l.position.y=.22;g.add(l)}
+ else{const r=new THREE.Mesh(new THREE.BoxGeometry(2,.8,.4),steel);r.position.y=.4;g.add(r);for(let i=0;i<6;i++){const d=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.3,12),pad);d.rotation.z=Math.PI/2;d.position.set(-.8+i*.32,.85,0);g.add(d)}}
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true}});return g}
+const SET={tread:['Treadmill','Cardio',95000],bike:['Spin bike','Cardio',32000],rack:['Power rack','Strength',58000],press:['Chest press','Strength',72000],bench:['Adjustable bench','Free weights',14000],db:['Dumbbell rack','Free weights',26000]};
+let type=0;
+function plan(sq){const k=[1,.7,.35][type];const n={tread:Math.max(1,Math.round(sq/450*k)),bike:Math.max(1,Math.round(sq/600*k)),rack:Math.max(1,Math.round(sq/900*k)),press:Math.max(type===2?0:1,Math.round(sq/500*k)),bench:Math.max(1,Math.round(sq/700*k)),db:Math.max(1,Math.round(sq/1500*k))};return n}
+function build(){const sq=+document.getElementById('sq').value;const side=Math.sqrt(sq)*0.3;const w=side*1.3,d=side/1.3;
+ G.clear();floor=new THREE.Mesh(new THREE.BoxGeometry(w,.2,d),floorM);floor.position.y=-.1;floor.receiveShadow=true;G.add(floor);
+ const lines=new THREE.Mesh(new THREE.BoxGeometry(w,.01,.06),new THREE.MeshBasicMaterial({color:0xff5a1f}));lines.position.y=.01;G.add(lines);
+ const n=plan(sq);const zones=[['tread','bike'],['press','rack'],['bench','db']];let total=0,count=0;
+ zones.forEach((z,zi)=>{const x0=-w/2+w*(zi/3)+.9,x1=-w/2+w*((zi+1)/3)-.9;const items=[];z.forEach(k=>{for(let i=0;i<n[k];i++)items.push(k)});
+  const cols=Math.max(1,Math.floor((x1-x0)/1.6)+1);items.forEach((k,i)=>{const m=machine(k);const c=i%cols,r=Math.floor(i/cols);m.position.set(x0+c*1.6,0,-d/2+1.4+r*2.6);if(m.position.z<d/2-.6){G.add(m);gsap.from(m.position,{y:5,duration:.5,delay:i*.03+zi*.1,ease:'bounce.out'})}})});
+ document.getElementById('li').innerHTML=Object.entries(n).filter(([,v])=>v>0).map(([k,v])=>{total+=v*SET[k][2];count+=v;return `<div class="mi"><div><b>${SET[k][0]}</b><small>${SET[k][1]} · ${inr(SET[k][2])} each</small></div><span class="q">×${v}</span></div>`}).join('');
+ document.getElementById('mc').textContent=count;document.getElementById('mt').textContent=inr(total);document.getElementById('sqv').textContent=sq.toLocaleString('en-IN')+' sq ft';G.userData.size=Math.max(w,d)}
+let tmr;document.getElementById('sq').oninput=()=>{document.getElementById('sqv').textContent=(+document.getElementById('sq').value).toLocaleString('en-IN')+' sq ft';clearTimeout(tmr);tmr=setTimeout(build,120)};
+document.querySelectorAll('#ty button').forEach((b,i)=>b.onclick=()=>{type=i;document.querySelectorAll('#ty button').forEach(x=>x.classList.toggle('on',x===b));build()});
+document.getElementById('mq').onclick=()=>toast(`Machine list for ${document.getElementById('sqv').textContent} sent. Our expert calls you once to confirm, then trial and factory visit.`);
+build();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function rs(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height);C.aspect=r.width/r.height;C.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+const ck=new THREE.Clock();let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+(function f(){const t=ck.getElapsedTime();if(vis){const nar=innerWidth<900;const s=G.userData.size||10;G.rotation.y=-.5+Math.sin(t*.2)*.15+mx*.4;const dist=s*2.1+7;C.position.set(nar?0:s*.02,dist*.8-my*2,dist);C.lookAt(nar?0:s*.02,-1,0);R.render(S,C)}requestAnimationFrame(f)})();
+
+/* ===== FACTORY pinned ===== */
+(()=>{const ST=[['Laser cutting','12 gauge steel cut to the drawing','12 gauge'],['CNC bending','Every frame bent to the same angle','CNC'],['MIG welding on a jig','Same machine, same weld, every time','Jig'],['Sandblasting','Clean metal before any coat','Blast'],['Double powder coat','80 to 100 micron finish','100 µ'],['100 kg load test','Every machine before dispatch, 1200 kg cable','100 kg']];
+ document.getElementById('stn').innerHTML=ST.map((s,i)=>`<div class="sn"><span class="n">0${i+1}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join('');
+ const rig=document.getElementById('rig');
+ function draw(p){const k=Math.min(5,Math.floor(p*6));const sub=(p*6)%1;let s='<rect width="520" height="380" fill="#16181b"/>';
+  // frame parts
+  const col=k>=4?'#ff5a1f':k>=3?'#a9adb3':'#7d828a';
+  const cut=k>=0?Math.min(1,k>0?1:sub*1.2):0;
+  s+=`<g stroke="${col}" stroke-width="14" stroke-linecap="square" fill="none">`;
+  s+=`<path d="M130 320 L130 ${320-200*cut}"/>`;
+  if(k>=1)s+=`<path d="M130 120 L${130+Math.min(1,k>1?1:sub)*200} ${120}"/>`;
+  if(k>=1)s+=`<path d="M330 320 L330 ${320-200*(k>1?1:sub)}"/>`;
+  s+='</g>';
+  if(k>=2){for(const[x,y] of [[130,120],[330,120],[130,320],[330,320]]){s+=`<circle cx="${x}" cy="${y}" r="${k===2?6+sub*6:10}" fill="${k===2?'#ffd27a':'#555'}" opacity="${k===2?.9:.6}"/>`}if(k===2)for(let i=0;i<14;i++){const a=Math.random()*6.28;s+=`<line x1="230" y1="120" x2="${230+Math.cos(a)*30}" y2="${120+Math.sin(a)*30}" stroke="#ffd27a" stroke-width="2"/>`}}
+  if(k===3)for(let i=0;i<60;i++){s+=`<circle cx="${100+Math.random()*260}" cy="${100+Math.random()*240}" r="1.5" fill="#bbb" opacity=".6"/>`}
+  if(k>=4)s+=`<rect x="200" y="140" width="60" height="150" fill="#2a2d32"/><rect x="190" y="250" width="80" height="18" rx="6" fill="#111"/>`;
+  if(k>=5){const drop=sub*40;s+=`<line x1="230" y1="120" x2="230" y2="${150+drop}" stroke="#ccc" stroke-width="3"/><rect x="200" y="${150+drop}" width="60" height="40" fill="#ff5a1f"/><text x="230" y="${176+drop}" text-anchor="middle" font-family="Archivo Narrow" font-weight="700" font-size="16" fill="#16181b">100 KG</text>`;s+=`<text x="420" y="80" font-family="Archivo" font-weight="800" font-size="18" fill="${sub>.6?'#9ef0b8':'#8f949b'}">${sub>.6?'PASSED':'TESTING'}</text>`}
+  rig.innerHTML=s;document.querySelectorAll('.sn').forEach((e,i)=>e.classList.toggle('on',i===k));document.getElementById('rl').textContent=ST[k][0];document.getElementById('rv').textContent=ST[k][2]}
+ const o={p:0};const mm=gsap.matchMedia();
+ mm.add('(min-width:901px)',()=>gsap.to(o,{p:.999,ease:'none',onUpdate:()=>draw(o.p),scrollTrigger:{trigger:'#factory',start:'top top',end:()=>'+='+innerHeight*2.2,pin:true,scrub:.5,anticipatePin:1}}));
+ mm.add('(max-width:900px)',()=>gsap.to(o,{p:.999,ease:'none',onUpdate:()=>draw(o.p),scrollTrigger:{trigger:'#factory',start:'top 70%',end:'bottom 40%',scrub:.5}}));draw(0)})();
+
+/* ===== PROOF map ===== */
+(()=>{const india='M190 30 L230 25 L260 60 L250 95 L290 110 L330 105 L370 130 L420 135 L440 165 L400 190 L380 215 L345 230 L330 265 L300 300 L280 350 L260 400 L245 450 L230 490 L210 460 L195 410 L180 360 L165 320 L140 300 L110 290 L80 270 L95 245 L70 225 L90 205 L130 210 L150 180 L140 150 L160 120 L170 85Z';
+ const G=[['Iron Temple Gym','Nashik',170,295,['Chest press','Power rack','Treadmill ×3']],['Pulse Fitness Studio','Pune',160,320,['Spin bikes ×6','Dumbbell rack']],['Society gym, Thane','Thane',140,300,['Multi gym','Treadmill ×2']],['Beast Mode Gym','Indore',205,250,['Power rack ×2','Chest press']],['Core Club','Surat',125,265,['Leg press','Smith machine']],['Raw Strength','Bengaluru',205,405,['Power rack','Benches ×4']],['Flex Arena','Jaipur',165,175,['Full strength line']]];
+ let s=`<path d="${india}" fill="#2b2e34" stroke="#3a3e45" stroke-width="2"/>`;for(let i=0;i<140;i++){const x=90+Math.random()*320,y=60+Math.random()*400;s+=`<circle cx="${x}" cy="${y}" r="2" fill="#ff5a1f" opacity=".18"/>`}
+ G.forEach((g,i)=>s+=`<g class="gp" data-i="${i}" style="cursor:pointer"><circle cx="${g[2]}" cy="${g[3]}" r="9" class="dot"/><circle cx="${g[2]}" cy="${g[3]}" r="16" fill="none" stroke="#ff5a1f" opacity=".4"/></g>`);
+ s+='<text x="150" y="330" fill="#8f949b" font-size="12" font-weight="700">Factory, Vasai Virar</text><rect x="140" y="304" width="10" height="10" fill="#fff"/>';
+ document.getElementById('india').innerHTML=s;
+ function show(i){const g=G[i];document.getElementById('gc').innerHTML=`<h4>${g[0]}</h4><div class="m">${g[1]} · sample gym</div><div class="eq">${g[4].map(e=>`<span>${e}</span>`).join('')}</div><button>Book a trial visit</button>`;document.querySelector('#gc button').onclick=()=>toast(`Trial at ${g[0]} requested. We confirm the slot with the owner and send you the address.`)}
+ document.querySelectorAll('.gp').forEach(p=>p.onclick=()=>show(+p.dataset.i));show(0);
+ ScrollTrigger.create({trigger:'#proof',start:'top 60%',once:true,onEnter:()=>[['c1',500,'+'],['c2',20,'+'],['c3',100,'']].forEach(([id,v,suf])=>{const o={v:0};gsap.to(o,{v,duration:1.5,ease:'power2.out',onUpdate:()=>document.getElementById(id).textContent=Math.round(o.v)+suf})})})})();
+
+/* ===== STATUS ===== */
+(()=>{const M=[['Chest press ×2',5,'d'],['Power rack ×2',6,'d'],['Treadmill ×3',6,'d'],['Lat pulldown',4,'w'],['Leg press',3,'w'],['Smith machine',2,'w'],['Benches ×3',5,'d'],['Dumbbell rack',1,'w']];
+ const st=['Cut','Bend','Weld','Blast','Coat','Load test','Dispatch'];
+ document.getElementById('mach').innerHTML=M.map(m=>`<div class="mc"><b>${m[0]}</b><small>${st[m[1]]}</small><br><i class="${m[2]}">${m[2]==='d'?'Ready':'In progress'}</i></div>`).join('');
+ const bar=document.getElementById('bar');bar.innerHTML=st.map(()=>'<div></div>').join('');
+ ScrollTrigger.create({trigger:'#status',start:'top 60%',once:true,onEnter:()=>[...bar.children].forEach((d,i)=>{if(i<5)setTimeout(()=>d.classList.add('on'),200+i*200)})})})();
+
+gsap.utils.toArray('.yr').forEach((e,i)=>gsap.from(e,{y:60,opacity:0,duration:.9,delay:i*.1,ease:'power3.out',scrollTrigger:{trigger:'#years',start:'top 70%'}}));
+document.fonts.ready.then(()=>ScrollTrigger.refresh());addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+</body>
+</html>
