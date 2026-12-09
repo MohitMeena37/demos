@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mehrab Bay Residences · live 3D</title>
+<meta name="claude:search" content="A real-time 3D walk-through of a furnished sea-view flat at dusk, drawn live in the browser like a video game. You drag to look around, click the floor or use the keyboard to walk, and jump between rooms with buttons. Warm interior lighting, a stone floor, a fireplace, glass walls and an infinity pool on the terrace.">
+<style>
+html,body{margin:0;height:100%;background:#0d0c0b;overflow:hidden;font:15px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#efe9df}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+canvas.drag{cursor:grabbing}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d0c0b;transition:opacity .9s ease}
+#load.done{opacity:0;pointer-events:none}
+#load h1{margin:0;font-weight:300;font-size:22px;letter-spacing:.02em}
+#bar{width:220px;height:2px;background:#2a2723;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#d9c7a7;transition:width .3s}
+#status{font-size:12px;color:#8f877b;min-height:1.4em}
+#help{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);padding:9px 16px;border-radius:20px;background:rgba(18,16,14,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;color:#e8e0d2;white-space:nowrap;transition:opacity .8s;pointer-events:none}
+#help.hide{opacity:0}
+#rooms{position:fixed;top:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+#rooms button{font:inherit;font-size:13px;color:#efe9df;background:rgba(18,16,14,.5);border:1px solid rgba(239,233,223,.18);border-radius:18px;padding:7px 14px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#rooms button:hover,#rooms button:focus-visible{background:rgba(60,52,42,.7);outline:none}
+#fps{position:fixed;right:10px;bottom:8px;font:11px monospace;color:#7c766c;display:none}
+@media (max-width:600px){#rooms button{padding:6px 10px;font-size:12px}#help{font-size:12px}}
+</style>
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/"}}</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D view of the flat. Drag to look around, click the floor or use the arrow keys to walk."></canvas>
+<nav id="rooms" aria-label="Go to"></nav>
+<div id="help">Drag to look · click the floor or use W A S D to walk</div>
+<div id="fps"></div>
+<div id="load"><h1>Mehrab Bay Residences</h1><div id="bar"><i></i></div><div id="status">Loading the flat…</div></div>
+<script type="module" src="./rt.js?v=1"></script>
+</body>
+</html>
