@@ -72,7 +72,7 @@ body.soft .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rg
 #tour{position:fixed;inset:0;z-index:20;background:#17130f;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
 #tour.on{opacity:1;visibility:visible;transition:opacity .6s}
 #pc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab} #scrl{position:absolute;left:50%;bottom:16px;width:min(300px,56vw);height:2px;transform:translateX(-50%);background:rgba(255,255,255,.16);border-radius:1px;opacity:0;transition:opacity .6s;pointer-events:none;z-index:3} #scrl.on{opacity:1} #scrl i{display:block;height:100%;width:0;background:#eadcbf;border-radius:1px}
-#pc.drag{cursor:grabbing}#pc{transition:opacity .2s}
+#pc.drag{cursor:grabbing}#snap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transform-origin:50% 50%}#pc{transition:opacity .2s}
 .hs{position:absolute;z-index:1;left:0;top:0;width:74px;height:74px;margin:-37px 0 0 -37px}
 .hs i{position:absolute;inset:0;border-radius:50%;border:1.5px solid #fff;background:rgba(255,255,255,.14);box-shadow:0 6px 24px rgba(0,0,0,.35);transition:background .25s,border-color .25s}
 .hs i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-7px 0 0 -5px;border-left:1.5px solid #fff;border-top:1.5px solid #fff;transform:rotate(45deg)}
@@ -978,7 +978,7 @@ function restOn(){rest=true;let best=null,bs=1e9;const fresh=performance.now()-l
   path={pts:[[P[0],P[1]],[n[0],n[1]]],cum:[0,d],len:d,t:0,T:.26+d*.5,res:()=>{},ease:1};dst.x=n[0];dst.y=n[1]}
 /* walk to a spot. face: turn to look where the walk leads (used when the spot was picked on the plan, not in the view) */
 function go(gx,gy,o={}){if(!NAVD)return Promise.resolve(null);halt();turnTo=null;const r=route(gx,gy);if(!r)return Promise.resolve(null);if(r.len<.04)return Promise.resolve(true);      // null: no way there; false: stopped on the way; true: arrived
-  const T=Math.min(o.face?3.4:2.2,Math.max(.7,.5+r.len/(o.slow?1.4:4.2)));vf=vs=0;rest=false;
+  const T=Math.min(o.face?3.4:1.4,Math.max(.6,.45+r.len/(o.slow?1.4:5)));vf=vs=0;rest=false;
   for(const id of IDS){const n=NODES[id];if(Math.abs(n[0]-gx)+Math.abs(n[1]-gy)<.02){loadTex(id,2).catch(()=>{});break}}      // the full-size photo of the place being walked to, ready for arrival
   if(window.R3&&R3.ahead)R3.ahead([[gx,gy]]);
   return new Promise(res=>{path={...r,t:0,T,res,face:!!o.face,end:o.end};dst.x=gx;dst.y=gy})}
@@ -1182,7 +1182,22 @@ async function jump(id){if(!NODES[id])return false;const n=NODES[id];halt();busy
 /* go to a named place: on foot when there is a way, otherwise the dip */
 async function goNode(id,o={}){const n=NODES[id];if(!n)return false;if(!W3OK)return walk(id,true);if(busy)return false;
   if(!NAVD||!ready(id)&&!TX.hi[id])return jump(id);const ti=TOURSTOPS.indexOf(id);if(o.end==null&&ti>=0)o={...o,end:TOURYAW[ti]};      // arriving by a room button: face that room's chosen view, not the last stretch of corridor
+  if(window.R3&&R3.ready&&R3.readyNear){const rr=route(n[0],n[1]);if(!rr||rr.len>4.5)return fadeJump(id,o)}      // (v8.8) a far room: dissolve, no walk through the glitchy in-between
   const r=await go(n[0],n[1],{face:true,...o});return r===null?jump(id):r}
+/* (v8.8) Going to a far spot: the view as it is now is copied onto a canvas laid over the 3D view, the camera jumps to the spot
+   underneath, and the copy eases forward and fades. The visitor sees one clean photo dissolve into the next, never the
+   in-between, which is where this kind of 3D view breaks up. */
+async function fadeJump(id,o={}){const n=NODES[id];if(!n||busy)return false;const sleep=ms=>new Promise(r=>setTimeout(r,ms)),fr=()=>new Promise(r=>requestAnimationFrame(r));
+  stopAuto();halt();turnTo=null;busy=true;ptr.on=0;if(R3.focusOn)R3.focusOn(n[0],n[1]);else if(R3.ahead)R3.ahead([[n[0],n[1]]]);
+  let sc=document.getElementById('snap');if(!sc){sc=document.createElement('canvas');sc.id='snap';(document.getElementById('r3')||pc).after(sc)}
+  R3.snapped=false;R3.snapTo=sc;lastKey='';for(let i=0;i<30&&!R3.snapped;i++){lastKey='';await fr()}
+  sc.style.transition='none';sc.style.transform='scale(1)';sc.style.opacity=R3.snapped?1:0;
+  /* the far spot's photo goes to the graphics card first: the sharp one if it comes within 1.2 s, else the half-size one, 4 s at most */
+  const t0=performance.now();for(;;){lastKey='';const dt0=performance.now()-t0;if(R3.readyNear(n[0],n[1],true)||dt0>1200&&R3.readyNear(n[0],n[1])||dt0>4000)break;await fr()}
+  P=[n[0],n[1]];const ti=TOURSTOPS.indexOf(id);yaw=o.end!=null?o.end:ti>=0?TOURYAW[ti]:yaw;pit=-.04;vy=vp=0;rest=true;lastMoveT=performance.now();setRoom(id);lastKey='';
+  await fr();await fr();await fr();if(R3.focusOn)R3.focusOn(null);
+  sc.style.transition='opacity .7s ease, transform .7s ease';sc.style.opacity=0;sc.style.transform='scale(1.07)';
+  await sleep(720);sc.style.transition='none';sc.style.transform='scale(1)';busy=false;idle=0;return true}
 function clickDir(e){const r=pc.getBoundingClientRect(),sx=(e.clientX-r.left)/r.width*2-1,sy=-((e.clientY-r.top)/r.height*2-1),f=Math.tan(fov/2);let x=sx*f*r.width/r.height,y=sy*f,z=-1;
   const cp=Math.cos(pit),sp=Math.sin(pit),z1=y*sp+z*cp,cy=Math.cos(yaw),sn=Math.sin(yaw),x2=x*cy-z1*sn,z2=x*sn+z1*cy;return Math.atan2(x2,-z2)}
 /* guided tour */
@@ -1202,12 +1217,15 @@ pc.addEventListener('pointerdown',e=>{stopAuto();if(pinOn){pinOn.classList.remov
 pc.addEventListener('pointermove',e=>{if(!drag){if(W3OK&&e.pointerType!=='touch')hover={x:e.clientX,y:e.clientY,d:true};return}const k=fov/pc.clientHeight,dx=(e.clientX-drag.x)*k,dy=(e.clientY-drag.y)*k;if(Math.abs(dx)+Math.abs(dy)>.006)moved=true;yaw-=dx;SCR.dragAt=performance.now();pit=clampP(pit+dy);vy=-dx;vp=dy;drag.x=e.clientX;drag.y=e.clientY;idle=0});
 pc.addEventListener('pointerleave',()=>{hover=null;ptr.on=0});
 pc.addEventListener('pointerup',e=>{pc.classList.remove('drag');if(!drag)return;drag=null;if(moved||busy)return;
-  if(W3OK&&NAVD){const a=aimAt(e.clientX,e.clientY),b=a&&spotFor(a);if(a){ptr.on=0;go(b?b[0]:a.x,b?b[1]:a.y)}return}
+  if(W3OK&&NAVD){const a=aimAt(e.clientX,e.clientY),b=a&&spotFor(a);if(a){ptr.on=0;
+      if(b&&window.R3&&R3.ready&&R3.readyNear){const bid=IDS.find(id=>NODES[id]===b),rr=route(b[0],b[1]);if(bid&&(!rr||rr.len>4.5)){fadeJump(bid);return}}      // (v8.8) far: dissolve
+      go(b?b[0]:a.x,b?b[1]:a.y)}return}
   const a=clickDir(e);let best=null,bd=.62;for(const to of NB[cur]){let d=Math.abs(near(a,dirOf(to).y)-a);if(d<bd){bd=d;best=to}}if(best)W3OK?jump(best):walk(best,true)});
 pc.addEventListener('pointercancel',()=>{drag=null;pc.classList.remove('drag')});
 /* (v8.5) the scroll walk is gone, at Mohit's request: the wheel zooms, as before, and never so far in that the photo goes soft */
 pc.addEventListener('wheel',e=>{e.preventDefault();if(busy)return;stopAuto();const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?600:1);fov=Math.max(W3OK?1:.7,Math.min(W3OK?1.5:1.8,fov+dy*.0012));idle=0},{passive:false});
 el.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b){stopAuto();goNode(b.dataset.to)}});
+el.addEventListener('pointerover',e=>{const b=e.target.closest('[data-to]');if(b&&W3OK&&window.R3&&R3.ready&&R3.ahead){const n=NODES[b.dataset.to];if(n)R3.ahead([[n[0],n[1]]])}});      // (v8.8) pointing at a room button starts loading that room
 function step(back){let best=null,bd=.9;const h=back?yaw+Math.PI:yaw;for(const to of NB[cur]){const d=Math.abs(near(h,dirOf(to).y)-h);if(d<bd){bd=d;best=to}}if(best)W3OK?jump(best):walk(best,!back)}
 addEventListener('keydown',e=>{if(!on)return;if(e.key==='Escape'){e.preventDefault();return leave()}const k=e.key.length===1?e.key.toLowerCase():e.key;
   if(e.target.closest&&e.target.closest('a')||e.ctrlKey||e.metaKey||e.altKey)return;const s=.045;
