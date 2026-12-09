@@ -61,20 +61,48 @@ h2{font-family:Fraunces;font-weight:700;font-size:clamp(30px,3.8vw,54px);line-he
 footer{text-align:center;color:var(--mute);font-size:12px;padding:24px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);z-index:60;background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;transition:.4s;max-width:92vw}.toast.on{transform:translate(-50%,0)}
 @media(max-width:860px){.hc{top:auto;bottom:40px;transform:none;right:6vw}}
+
+#hero{height:230vh!important;overflow:visible!important}
+.hpin{position:sticky;top:0;height:100vh;overflow:hidden}
+.hint2{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.stamp{position:absolute;right:6vw;top:22%;font-family:Fraunces;font-size:clamp(40px,6vw,90px);color:var(--ink);opacity:0;text-align:right;line-height:1}
+.stamp small{display:block;font-family:Inter;font-size:14px;color:var(--mute);margin-top:8px}
+#month{height:420vh;position:relative}
+#month .mp{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1.1fr 320px;gap:3vw;align-items:center;padding:0 5vw;max-width:1400px;margin:0 auto}
+@media(max-width:1000px){#month .mp{grid-template-columns:1fr;padding-top:80px;gap:16px}#month .phone{display:none}}
+.dbig{font-family:Fraunces;font-size:clamp(70px,9vw,140px);line-height:.9}
+.dbig small{display:block;font-family:Inter;font-size:14px;color:var(--mute);margin-top:8px;letter-spacing:.12em;text-transform:uppercase}
+.streak{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700}
+.streak i{font-style:normal;font-size:20px;transition:transform .3s}
+.mnote{margin-top:16px;font-size:17px;line-height:1.55;color:#3b4a58;max-width:380px;min-height:80px}
+.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.cal i{aspect-ratio:1;border-radius:12px;background:#ece3d4;display:grid;place-items:center;font-style:normal;font-size:12px;color:#9a8f7f;transition:background .3s,transform .35s,color .3s}
+.cal i.ok{background:var(--tl);color:#fff;transform:scale(1.04)}
+.cal i.miss{background:#d9cfc0;color:#8a7f70}
+.cal i.back{background:var(--or);color:#fff;transform:scale(1.12) rotate(-4deg)}
+.cal i.cert{background:var(--ink);color:#f6c56a;transform:scale(1.15)}
+#month .phone{width:300px;height:560px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.w>span{display:inline-block}
 </style></head><body>
 <div class="concept">Concept built for <b>SettleMate NextGen</b> by <b>The Beyond Horizon</b>. Not affiliated. Learners, numbers and institutions are samples.</div>
 <nav><div class="logo">Settle<span>Mate</span> NextGen</div><a class="pill" href="#mentor">Try the mentor</a></nav>
-<div id="hero"><div id="stage"></div>
+<div id="hero"><div class="hpin"><div id="stage"></div>
  <div class="hc">
   <h1>A mentor who speaks <em id="hLang">Hindi</em>, every single day.</h1>
   <p class="lead">Your courses, modules and AI assessments are live. This is the layer that keeps a learner from a small town coming back tomorrow: a WhatsApp mentor in her own language, from first lesson to first job.</p>
   <div class="langs" id="langs"></div>
  </div>
-</div>
+ <div class="hint2" id="hint2">Scroll to walk Priya's path</div>
+</div></div>
 
+<section id="month" style="max-width:none;padding:0"><div class="mp">
+ <div><div class="k">Priya's first month</div><div class="dbig" id="dnum">Day 1<small id="dlab">first lesson</small></div><div class="streak"><i id="flame">🔥</i><span id="stk">1 day streak</span></div><p class="mnote" id="mnote">Her first lesson arrives at 7 pm, the time she picked, in Hindi.</p></div>
+ <div class="cal" id="cal"></div>
+ <div class="phone"><div class="scr"><div class="wt"><i>S</i><div><b>SettleMate Mentor</b><small>online</small></div></div><div class="wb" id="mwb"></div></div></div>
+</div></section>
 <section id="mentor">
   <div class="k">Step 1 · The WhatsApp mentor</div>
-  <h2>Reminders, doubts and comebacks, in the language she thinks in.</h2>
+  <h2>Now try it in her language.</h2>
   <div class="g2">
     <div class="steps" id="steps"></div>
     <div class="phone"><div class="scr"><div class="wt"><i>S</i><div><b>SettleMate Mentor</b><small id="wst">online</small></div></div><div class="wb" id="wb"></div><div class="qr" id="qr"></div></div></div>
@@ -123,9 +151,9 @@ const walker=new THREE.Mesh(new THREE.SphereGeometry(.28,32,32),new THREE.MeshSt
 const glow=new THREE.PointLight(0xff7a1a,8,4);S.add(glow);
 const off=()=>{if(innerWidth>860)C.setViewOffset(innerWidth,innerHeight,-innerWidth*.24,0,innerWidth,innerHeight);else C.clearViewOffset()};off();
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();off()});
-function loop(t){t*=.001;const k=(t*.12)%1,f=k*25,i=Math.floor(f),fr=f-i;const a=pts[i],b=pts[Math.min(25,i+1)];walker.position.lerpVectors(a,b,fr);walker.position.y=.25+Math.abs(Math.sin(fr*Math.PI))*.7;glow.position.copy(walker.position);
+const heroEl=document.getElementById('hero');function loop(t){t*=.001;const hs=Math.min(1,Math.max(0,scrollY/(heroEl.offsetHeight-innerHeight)));const k=hs>0.01?hs*.999:(t*.05)%.3,f=k*25,i=Math.floor(f),fr=f-i;const a=pts[i],b=pts[Math.min(25,i+1)];walker.position.lerpVectors(a,b,fr);walker.position.y=.25+Math.abs(Math.sin(fr*Math.PI))*.7;glow.position.copy(walker.position);
  stones.forEach((s,j)=>{const lit=j<=i;s.position.y+=((lit?0:-.4)-s.position.y)*.08;s.material.color.lerp(new THREE.Color(lit?0x0f9d8a:0xffffff),.06)});
- C.position.x=2+Math.sin(t*.2)*.6;C.lookAt(4,0,-4);R.render(S,C);requestAnimationFrame(loop)}
+ const cp=new THREE.Vector3(2+Math.sin(t*.2)*.6,6,12).lerp(new THREE.Vector3(walker.position.x-3.5,3.2,walker.position.z+7),hs);C.position.lerp(cp,.12);C.lookAt(new THREE.Vector3(4,0,-4).lerp(new THREE.Vector3(walker.position.x+1,0,walker.position.z-5),hs));if(hs>0){C.clearViewOffset()}else off();R.render(S,C);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 /* languages + chat */
 const L={hi:{n:'Hindi',chat:[['m','Namaste Priya. Aaj ka lesson 6 minute ka hai: Excel mein SUM formula. Shuru karein?'],['me','Haan, par kal wala samajh nahi aaya'],['m','Koi baat nahi. Kal wala ek chhote example se: 3 dukaanon ki bikri jodni hai. Is cell mein likho =SUM(B2:B4). Bas itna hi.'],['me','Ho gaya 👍'],['m','Shabash. Aapka assessment kal 7 baje. Aapki 12 din ki streak chal rahi hai.']]},
@@ -147,4 +175,35 @@ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){play();io.disconne
 const B=[['Govt ITI, Hassan','Tally basics',84],['Udaan NGO, Murshidabad','Spoken English',62],['Shree Training Centre, Kota','Excel for jobs',47]];
 $('tbl').innerHTML='<div class="tr h"><span>Partner</span><span>Course</span><span>Active</span><span></span></div>'+B.map(b=>`<div class="tr"><b>${b[0]}</b><span>${b[1]}</span><div class="bar"><i style="width:${b[2]}%"></i></div><button class="nudge">Nudge inactive</button></div>`).join('');
 $('tbl').querySelectorAll('.nudge').forEach(b=>b.onclick=()=>{b.textContent='Sent ✓';$('n4').textContent=Math.max(0,+$('n4').textContent-9);toast('Recap sent on WhatsApp to inactive learners in their own language.')});
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+addEventListener('load',()=>{
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+document.querySelectorAll('h1,h2').forEach(h=>{const tmp=document.createElement('div');tmp.innerHTML=h.innerHTML;h.innerHTML=[...tmp.childNodes].map(n=>n.nodeType===3?n.textContent.split(/(\s+)/).map(w=>w.trim()?`<span class="w"><span>${w}</span></span>`:w).join(''):`<span class="w"><span>${n.outerHTML}</span></span>`).join('');
+ gsap.from(h.querySelectorAll('.w>span'),{yPercent:115,duration:1,ease:'power4.out',stagger:.04,scrollTrigger:{trigger:h,start:'top 88%'}})});
+gsap.to('.hc',{x:-120,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'25% top',scrub:true}});
+gsap.to('#hint2',{opacity:0,scrollTrigger:{trigger:'#hero',start:'top top',end:'5% top',scrub:true}});
+/* month */
+const cal=document.getElementById('cal');cal.innerHTML=Array.from({length:30},(_,i)=>`<i>${i+1}</i>`).join('');const cs=[...cal.children];
+const MISS=[4,5,6];const MSG=[[1,'Namaste Priya. Aaj ka lesson 6 minute ka hai: Excel mein SUM. Shuru karein?','Her first lesson arrives at 7 pm, the time she picked, in Hindi.','first lesson'],
+[4,'(no reply)','Day 4. Exams at college. She stops opening lessons. This is where most learners are lost.','she goes quiet'],
+[7,'Priya, 3 din ho gaye. Sirf 2 minute ka recap bheja hai, jahan chhoda tha wahin se. Koi pressure nahi.','Day 7. Not a guilt reminder. A 2 minute recap in her language, from exactly where she stopped.','the comeback'],
+[15,'Kal raat aapka doubt tha: VLOOKUP. Ek dukaan ki list se example dekhiye 👇','Day 15. A doubt at 11 pm answered from your own course, not a guess.','doubts answered'],
+[30,'Mubarak ho Priya. Aapka certificate tayyar hai, QR ke saath. Ise employer ko bhejiye.','Day 30. Certified. The QR certificate arrives on WhatsApp, ready to share with an employer.','certified']];
+const mwb=document.getElementById('mwb');let lastDay=0;
+ScrollTrigger.create({trigger:'#month',start:'top top',end:'bottom bottom',onUpdate:self=>{const day=Math.max(1,Math.min(30,Math.ceil(self.progress*30.5)));if(day===lastDay)return;lastDay=day;
+ cs.forEach((c,i)=>{const d=i+1;c.className=d>day?'':d===30&&day>=30?'cert':MISS.includes(d)?'miss':d===7?'back':'ok'});
+ let streak=day<4?day:day<7?0:day-6;document.getElementById('stk').textContent=streak+' day streak';document.getElementById('flame').style.transform=`scale(${streak?1+Math.min(streak,20)/25:.6})`;document.getElementById('flame').style.filter=streak?'none':'grayscale(1)';
+ const m=MSG.filter(x=>day>=x[0]).pop();document.getElementById('dnum').firstChild.textContent='Day '+day;document.getElementById('dlab').textContent=m[3];document.getElementById('mnote').textContent=m[2];
+ mwb.innerHTML=MSG.filter(x=>day>=x[0]&&x[1]!=='(no reply)').slice(-3).map(x=>`<div class="m">${x[1]}<small>Day ${x[0]}</small></div>`).join('')+(day>=7&&day<15?'<div class="m me">Sorry, exams the. Kal se phir shuru 🙏<small>✓✓</small></div>':'')+(day>=30?'<div class="m me">Thank you 🙏 bhej diya HR ko<small>✓✓</small></div>':'');}});
+gsap.from('.tr:not(.h) .bar i',{width:0,duration:1.2,stagger:.15,ease:'power3.out',scrollTrigger:{trigger:'#tbl',start:'top 85%'}});
+document.querySelectorAll('.kpi b').forEach(el=>{const v=parseInt(el.textContent);const suf=el.textContent.replace(/[0-9]/g,'');const o={v:0};gsap.to(o,{v,duration:1.4,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)+suf,scrollTrigger:{trigger:el,start:'top 90%'}})});
+gsap.from('.yr',{y:80,opacity:0,rotate:2,stagger:.15,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.years',start:'top 85%'}});
+gsap.from('.step',{x:-40,opacity:0,stagger:.1,duration:.7,scrollTrigger:{trigger:'#steps',start:'top 85%'}});
+ScrollTrigger.refresh();});
+</script>
+</body></html>
