@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Citylink · One codebase, every city · concept by The Beyond Horizon</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c1b2a;--blue:#1d5bd8;--cyan:#16b8c9;--lime:#b6f24a;--bg:#f3f6fa;--mute:#5d6b7c;--line:rgba(12,27,42,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.concept{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--ink);color:#c8d6e6;font-size:11.5px;text-align:center;padding:6px 10px}.concept b{color:#fff}
+nav{position:fixed;top:27px;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 28px;background:rgba(243,246,250,.84);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:21px;letter-spacing:-.02em}.logo i{font-style:normal;color:var(--blue)}
+.pill{border-radius:99px;padding:11px 18px;font-weight:700;font-size:13.5px;background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap}
+#gl{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+.k{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:14px}
+h1{font-family:'Space Grotesk';font-weight:700;font-size:clamp(42px,5.6vw,84px);line-height:.95;letter-spacing:-.04em}
+h2{font-family:'Space Grotesk';font-weight:700;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.03em}
+h1 em,h2 em{font-style:normal;color:var(--blue)}
+.lead{font-size:17px;line-height:1.6;color:#3f4e60;max-width:480px;margin-top:18px}
+#hero{height:300vh}
+#hero .pin:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(243,246,250,.97) 0%,rgba(243,246,250,.88) 30%,rgba(243,246,250,0) 46%)}
+@media(max-width:860px){#hero .pin:before{display:none}}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.hc{position:absolute;left:5vw;top:52%;transform:translateY(-50%);max-width:440px;z-index:2}
+.phones{position:absolute;right:4vw;top:54%;transform:translateY(-50%);display:flex;gap:16px;z-index:2}
+.ph{width:228px;height:440px;border-radius:36px;background:#0b1622;padding:9px;box-shadow:0 40px 80px -35px rgba(12,27,42,.6)}
+.sc{width:100%;height:100%;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;font-size:12.5px}
+.sc.pa{background:#fff}.sc.dr{background:#101e2c;color:#e3ecf5}
+.top{padding:24px 14px 10px;font-family:'Space Grotesk';font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.top small{font-family:Inter;font-weight:600;font-size:10.5px;padding:3px 8px;border-radius:99px;background:#e6efff;color:var(--blue)}
+.dr .top small{background:#20344a;color:var(--lime)}
+.mapmini{flex:1;margin:0 10px;border-radius:16px;background:linear-gradient(160deg,#e9f0f8,#dfe9f4);position:relative;overflow:hidden}
+.dr .mapmini{background:linear-gradient(160deg,#16293b,#0f1f2e)}
+.mapmini svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px -50px rgba(12,27,42,.5)}
+.bk{margin:10px;padding:12px;border-radius:16px;background:#f3f6fa}
+.bk b{display:block;font-size:13.5px}.bk span{color:var(--mute);font-size:11.5px}
+.bk .eta{font-family:'Space Grotesk';font-size:26px;color:var(--blue);margin-top:4px}
+.dr .bk{background:#1a2d41}.dr .bk span{color:#93a8be}.dr .bk .eta{color:var(--lime)}
+.seats{display:flex;gap:3px;margin-top:8px;flex-wrap:wrap}.seats i{width:12px;height:12px;border-radius:3px;background:#cfdbe8}.seats i.t{background:var(--blue)}
+.dr .seats i{background:#2a425a}.dr .seats i.t{background:var(--lime)}
+.cap{position:absolute;left:5vw;bottom:5vh;font-size:12px;color:var(--mute);letter-spacing:.12em;text-transform:uppercase;z-index:2}
+@media(max-width:960px){.phones{display:none}}
+@media(max-width:860px){nav{padding:10px 14px}.hc{top:auto;bottom:0;left:0;right:0;transform:none;max-width:none;padding:28px 5vw 6vh;background:linear-gradient(rgba(243,246,250,0),rgba(243,246,250,.97) 20%)}h1{font-size:38px}.lead{font-size:15px}.cap{display:none}}
+.stat{display:flex;gap:22px;margin-top:22px}.stat div{font-size:11.5px;color:var(--mute)}.stat b{display:block;font-family:'Space Grotesk';font-size:30px;color:var(--ink)}
+section.blk{position:relative;padding:15vh 6vw;background:var(--bg)}
+#code .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px;align-items:center}
+.stack{padding:22px;display:grid;gap:8px}
+.mod{display:grid;grid-template-columns:140px 1fr 56px;gap:12px;align-items:center;font-size:13px}
+.mod i{height:12px;border-radius:12px;background:#e3eaf3;overflow:hidden;display:block}.mod i b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.mod span:last-child{font-family:'Space Grotesk';font-weight:700;text-align:right}
+.big{font-family:'Space Grotesk';font-size:clamp(70px,9vw,140px);font-weight:700;letter-spacing:-.05em;line-height:.9;color:var(--blue)}
+@media(max-width:860px){#code .wrap{grid-template-columns:1fr}.mod{grid-template-columns:100px 1fr 46px}}
+#waves .tl{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.wv{padding:20px;position:relative}.wv .n{font-family:'Space Grotesk';font-weight:700;font-size:13px;color:var(--blue)}
+.wv b{display:block;font-family:'Space Grotesk';font-size:21px;margin:8px 0}.wv p{font-size:13.5px;line-height:1.6;color:#3f4e60}
+.wv .st{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}.wv .st span{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:#e6efff;color:var(--blue)}
+.old{margin-top:14px;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px}.old i{flex:1;height:6px;border-radius:6px;background:#f1d3cf;overflow:hidden}.old i b{display:block;height:100%;background:#e06a5b}
+@media(max-width:860px){#waves .tl{grid-template-columns:1fr}}
+#vision{background:var(--ink);color:#c8d6e6}#vision h2{color:#fff}#vision h2 em{color:var(--lime)}
+.road{margin-top:44px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.rd{border-top:3px solid var(--cyan);padding-top:18px}.rd .w{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:700}
+.rd h4{font-family:'Space Grotesk';font-size:21px;color:#fff;margin:8px 0}.rd p{font-size:13.5px;line-height:1.6;color:#9fb1c5}
+.dream{margin-top:56px;font-family:'Space Grotesk';font-weight:600;font-size:clamp(24px,2.8vw,38px);line-height:1.25;color:#fff;max-width:1000px;letter-spacing:-.02em}.dream span{color:var(--lime)}
+@media(max-width:860px){.road{grid-template-columns:1fr}}
+#close{text-align:center;padding:16vh 6vw;background:var(--bg)}
+#close p{max-width:580px;margin:18px auto 0;color:#3f4e60;line-height:1.65}
+.cta{display:inline-flex;gap:12px;margin-top:28px;flex-wrap:wrap;justify-content:center}.cta a{border-radius:99px;padding:15px 24px;font-weight:700;text-decoration:none}.cta a.p{background:var(--blue);color:#fff}.cta a.s{border:1px solid var(--line);color:var(--ink)}
+footer{padding:26px 6vw;font-size:12px;color:var(--mute);text-align:center;background:var(--bg)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="concept">Concept built for <b>Citylink Shuttle</b> by The Beyond Horizon. Not affiliated. Areas from public sources; stops, riders and figures are samples.</div>
+<nav><div class="logo">city<i>link</i> · Dubai</div><a class="pill" href="#code">One codebase</a></nav>
+<canvas id="gl"></canvas>
+<main>
+<section id="hero"><div class="pin">
+  <div class="hc">
+    <div class="k">Passenger and driver, one app family</div>
+    <h1>Every rider books. <em>The route redraws itself.</em></h1>
+    <p class="lead">Scroll to run a morning in Deira and Karama. Riders tap to book, the minibus route re-plans around them, and the passenger and driver apps stay in step, built from one shared codebase.</p>
+    <div class="stat"><div><b id="s1">0</b>riders booked</div><div><b id="s2">0</b>stops re-planned</div><div><b id="s3">0 min</b>average wait</div></div>
+  </div>
+  <div class="phones">
+    <div class="ph"><div class="sc pa"><div class="top">Passenger<small>same code</small></div>
+      <div class="mapmini"><svg viewBox="0 0 200 220"><path id="pr" d="" fill="none" stroke="#1d5bd8" stroke-width="4" stroke-linecap="round"/><circle id="pb" r="7" fill="#1d5bd8"/><circle cx="150" cy="40" r="6" fill="#0c1b2a"/></svg></div>
+      <div class="bk"><b id="pt">Al Rigga → Karama</b><span>Pickup at your nearest stop</span><div class="eta" id="pe">7 min</div><div class="seats" id="ps"></div></div></div></div>
+    <div class="ph"><div class="sc dr"><div class="top">Driver<small>overlay on</small></div>
+      <div class="mapmini"><svg viewBox="0 0 200 220"><path id="dr" d="" fill="none" stroke="#b6f24a" stroke-width="4" stroke-linecap="round"/><circle id="db" r="7" fill="#b6f24a"/></svg></div>
+      <div class="bk"><b id="dt">Next: Al Nahda stop</b><span id="dn">2 boarding · 1 alighting</span><div class="eta" id="de">400 m</div><div class="seats" id="ds"></div></div></div></div>
+  </div>
+  <div class="cap">Scroll · a morning, sped up</div>
+</div></section>
+
+<section class="blk" id="code">
+  <div class="k">The rebuild you are hiring for</div>
+  <h2>Two native generations in, <em>one codebase out.</em></h2>
+  <p class="lead">Your Lead Mobile Developer ad describes it well: retire the fragmented native estate by strangler migration, spike Flutter against Kotlin Multiplatform and React Native on maps and driver overlays, and ship passenger and driver apps from one source. That is a team's work, not one hire's.</p>
+  <div class="wrap">
+    <div class="card stack" id="mods"></div>
+    <div><div class="big" id="shared">0%</div><p class="lead" style="margin-top:8px">of the code shared between passenger and driver apps in this plan. Maps, booking state, API client, design system and localisation are written once. Only the overlay, foreground service and hardware edges stay native.</p></div>
+  </div>
+</section>
+
+<section class="blk" id="waves">
+  <div class="k">Strangler migration, wave by wave</div>
+  <h2>No big bang. <em>Riders never notice.</em></h2>
+  <div class="tl">
+    <div class="card wv"><div class="n">Weeks 1 to 3</div><b>Framework spike</b><p>Flutter, KMP and React Native, each measured on map frame time, background location and the driver overlay over Maps and Waze. Decision in writing.</p><div class="st"><span>map fps</span><span>overlay</span><span>battery</span></div><div class="old">old estate<i><b style="width:100%"></b></i>100%</div></div>
+    <div class="card wv"><div class="n">Months 2 to 3</div><b>Driver MVP</b><p>New driver app on Wave 2 APIs: next stop, boarding, overlay, foreground service. Rolled out to five buses by cohort with force-update control.</p><div class="st"><span>cohort rollout</span><span>rollback</span></div><div class="old">old estate<i><b style="width:75%"></b></i>75%</div></div>
+    <div class="card wv"><div class="n">Months 3 to 5</div><b>Passenger MVP</b><p>Booking, live ETA, payments and subscriptions on the shared codebase. Old app users move across without losing passes.</p><div class="st"><span>migration</span><span>passes kept</span></div><div class="old">old estate<i><b style="width:35%"></b></i>35%</div></div>
+    <div class="card wv"><div class="n">Month 6</div><b>Old estate retired</b><p>Both generations switched off. Performance baselines met on target devices, and the team works to one architecture and release process.</p><div class="st"><span>baselines met</span><span>one release train</span></div><div class="old">old estate<i><b style="width:0%"></b></i>0%</div></div>
+  </div>
+</section>
+
+<section class="blk" id="vision">
+  <div class="k" style="color:var(--lime)">Where Citylink goes</div>
+  <h2>From operator to <em>the Gulf's own mobility platform.</em></h2>
+  <div class="road">
+    <div class="rd"><div class="w">Month 6</div><h4>Own your apps</h4><p>One codebase for passenger and driver, in Dubai first, owned by Citylink rather than licensed.</p></div>
+    <div class="rd"><div class="w">Year 1</div><h4>Same code, three countries</h4><p>Dubai, Kuwait and KSA run one app family with country settings, not three projects.</p></div>
+    <div class="rd"><div class="w">Year 1</div><h4>New revenue lines</h4><p>Corporate shuttles, school runs and event transport booked by companies through their own portal.</p></div>
+    <div class="rd"><div class="w">Year 2</div><h4>Data that plans the city</h4><p>Demand heatmaps that show RTA and partners where the next route should run before anyone asks.</p></div>
+    <div class="rd"><div class="w">Year 3</div><h4>Licence it out</h4><p>Other operators in the region run on Citylink's platform. You stop paying for a platform and start selling one.</p></div>
+  </div>
+  <p class="dream">City Group already moves people across three countries. With its own platform, Citylink stops being one of three licensed apps on Dubai's bus pooling scheme and becomes <span>the technology the Gulf's shared transport runs on.</span> We want to build that with you, and stay as your mobile team for years.</p>
+</section>
+
+<section id="close">
+  <div class="k">The Beyond Horizon</div>
+  <h2>A lead hire is one person. <em>We are the team around them.</em></h2>
+  <p>Flutter is our everyday stack. Our CTO, an IIT Roorkee graduate, writes the code himself, and we run production systems every day. We can start with the framework spike in three weeks, so the decision is made on numbers, then stay on as Citylink's mobile team.</p>
+  <div class="cta"><a class="p" href="https://wa.me/917597392744" target="_blank">WhatsApp</a><a class="s" href="mailto:contact@thebeyondhorizon.com">contact@thebeyondhorizon.com</a></div>
+</section>
+<footer>Concept by The Beyond Horizon (QuantGPT Technologies Pvt. Ltd.) for Citylink Shuttle. Not affiliated. Stops, riders, routes and figures are samples.</footer>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};const mob=()=>innerWidth<=860;
+const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.fog=new THREE.Fog(0xf3f6fa,150,320);
+const cam=new THREE.PerspectiveCamera(34,1,.1,300);
+S.add(new THREE.HemisphereLight(0xffffff,0xcfdbe8,.6));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-20,40,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40});S.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,240),new THREE.MeshStandardMaterial({color:0xe9eef4,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+// creek
+const creek=new THREE.Mesh(new THREE.PlaneGeometry(9,140),new THREE.MeshPhysicalMaterial({color:0x7cc6d6,roughness:.1,clearcoat:1}));creek.rotation.x=-Math.PI/2;creek.rotation.z=.5;creek.position.set(-4,.02,0);S.add(creek);
+// grid of blocks
+const G=7,SP=8;const roadM=new THREE.MeshStandardMaterial({color:0xcfd8e3,roughness:.9});
+const bG=new THREE.BoxGeometry(1,1,1);const blocks=new THREE.InstancedMesh(bG,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.7}),400);let bi=0;const dm=new THREE.Object3D();const col=new THREE.Color();
+const nodes=[];
+for(let i=0;i<G;i++)for(let j=0;j<G;j++){const x=(i-3)*SP+8,z=(j-3)*SP;nodes.push(new THREE.Vector3(x,.1,z));
+ if(i<G-1){const r=new THREE.Mesh(new THREE.PlaneGeometry(SP,1.4),roadM);r.rotation.x=-Math.PI/2;r.position.set(x+SP/2,.03,z);r.receiveShadow=true;S.add(r)}
+ if(j<G-1){const r=new THREE.Mesh(new THREE.PlaneGeometry(1.4,SP),roadM);r.rotation.x=-Math.PI/2;r.position.set(x,.03,z+SP/2);r.receiveShadow=true;S.add(r)}
+ if(i<G-1&&j<G-1){for(let k=0;k<4;k++){const h=.6+Math.random()*(Math.random()<.1?5:1.6);dm.position.set(x+2.2+(k%2)*3.4,h/2,z+2.2+Math.floor(k/2)*3.4);dm.scale.set(2.6,h,2.6);dm.updateMatrix();blocks.setMatrixAt(bi,dm.matrix);blocks.setColorAt(bi,col.set([0xffffff,0xf2f5f9,0xe6edf5,0xdde7f2][k]));bi++}}}
+blocks.count=bi;blocks.castShadow=blocks.receiveShadow=true;S.add(blocks);
+// bus
+function mkBus(c){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.1,1.1),new THREE.MeshStandardMaterial({color:c,roughness:.35,metalness:.2}));b.position.y=.75;const w=new THREE.Mesh(new THREE.BoxGeometry(2.62,.38,1.12),new THREE.MeshStandardMaterial({color:0x1a2a3a,roughness:.2}));w.position.y=.95;g.add(b,w);g.traverse(o=>o.castShadow=true);return g}
+const bus=mkBus(0x1d5bd8);bus.scale.setScalar(1.7);S.add(bus);const bus2=mkBus(0x16b8c9);bus2.scale.setScalar(1.7);S.add(bus2);
+// stops: riders appear
+const stopsIdx=[3,10,16,24,30,37,44,47,40,33,26,19];const pins=[];
+stopsIdx.forEach((n,i)=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,.2,24),new THREE.MeshStandardMaterial({color:0x9fe22a,emissive:0x5a8a10,emissiveIntensity:.8}));p.position.copy(nodes[n]).add(new THREE.Vector3(.9,.05,.9));p.scale.setScalar(.001);S.add(p);
+ const stick=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,3,8),new THREE.MeshStandardMaterial({color:0x0c1b2a}));stick.position.copy(p.position).add(new THREE.Vector3(0,1.5,0));stick.scale.setScalar(.001);S.add(stick);pins.push({p,stick,at:(i+1)/(stopsIdx.length+1)})});
+// route line rebuilt as pins appear
+let routeMesh=null;function buildRoute(n){if(routeMesh){S.remove(routeMesh);routeMesh.geometry.dispose()}const pts=[nodes[0].clone()];for(let i=0;i<n;i++){const t=nodes[stopsIdx[i]];const last=pts[pts.length-1];pts.push(new THREE.Vector3(t.x,.15,last.z));pts.push(t.clone().setY(.15))}pts.push(nodes[48].clone().setY(.15));
+ const path=new THREE.CurvePath();for(let i=0;i<pts.length-1;i++)if(pts[i].distanceTo(pts[i+1])>.01)path.add(new THREE.LineCurve3(pts[i],pts[i+1]));routeMesh=new THREE.Mesh(new THREE.TubeGeometry(path,Math.max(20,pts.length*12),.32,8,false),new THREE.MeshBasicMaterial({color:0x1d5bd8,transparent:true,opacity:.85}));S.add(routeMesh);return path}
+let path=buildRoute(0),shown=-1;
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+// mini svg routes
+function svgRoute(n){let d='M20 200';for(let i=0;i<n;i++){const x=20+((i*37)%160),y=200-(i+1)*(170/(n+1));d+=` L${x} ${y}`}d+=' L150 40';return d}
+// modules
+const MOD=[['Maps and live location',92],['Booking state',100],['API client',100],['Design system',100],['Localisation AR/EN',100],['Payments and passes',96],['Driver overlay',35],['Foreground service',30]];
+$('#mods').innerHTML=MOD.map(m=>`<div class="mod"><span>${m[0]}</span><i><b data-w="${m[1]}"></b></i><span>${m[1]}%</span></div>`).join('');
+new IntersectionObserver(e=>{if(e[0].isIntersecting){$$('#mods b').forEach(b=>b.style.width=b.dataset.w+'%');let t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);$('#shared').textContent=Math.round(84*k)+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}},{threshold:.3}).observe($('#code'));
+// loop
+const clk=new THREE.Clock();
+function loop(){const t=clk.getElapsedTime();const hr=$('#hero').getBoundingClientRect();const hp=Math.min(1,Math.max(0,-hr.top/(hr.height-innerHeight)));
+ cv.style.opacity=(1-sm(innerHeight*.5,0,hr.bottom-innerHeight*.3)).toFixed(3);
+ const k=Math.min(stopsIdx.length,Math.floor(hp*1.15*stopsIdx.length));
+ pins.forEach((p,i)=>{const on=i<k;const s=p.p.scale.x+((on?1:.001)-p.p.scale.x)*.15;p.p.scale.setScalar(s);p.stick.scale.setScalar(s);p.p.position.y=.1+(on?Math.abs(Math.sin(t*3+i))*.15:0)});
+ if(k!==shown){shown=k;path=buildRoute(k);$('#s1').textContent=k*3+2;$('#s2').textContent=k;$('#s3').textContent=(k?Math.max(4,9-Math.floor(k/2)):0)+' min';
+   $('#pr').setAttribute('d',svgRoute(k));$('#dr').setAttribute('d',svgRoute(k));const names=['Al Rigga','Deira City Centre','Al Nahda','Karama','Al Mankhool','Oud Metha'];
+   $('#dt').textContent='Next: '+names[k%names.length]+' stop';$('#dn').textContent=`${1+k%3} boarding · ${k%2} alighting`;$('#pe').textContent=Math.max(3,9-Math.floor(k/2))+' min';
+   const seat=(id,f)=>{$(id).innerHTML=Array.from({length:14},(_,i)=>`<i class="${i<f?'t':''}"></i>`).join('')};seat('#ps',Math.min(14,2+k));seat('#ds',Math.min(14,2+k))}
+ const L=path.getLength();const u=((t*.035)%1);const pt=path.getPointAt(u),nx=path.getPointAt(Math.min(1,u+.002));bus.position.set(pt.x,0,pt.z);bus.lookAt(nx.x,0,nx.z);bus.rotateY(-Math.PI/2);
+ const u2=((t*.035+.5)%1);const p2=path.getPointAt(u2),n2=path.getPointAt(Math.min(1,u2+.002));bus2.position.set(p2.x,0,p2.z);bus2.lookAt(n2.x,0,n2.z);bus2.rotateY(-Math.PI/2);
+ const pb=$('#pr').getTotalLength?$('#pr'):null;if(pb&&pb.getTotalLength()>0){const q=pb.getPointAtLength(u*pb.getTotalLength());$('#pb').setAttribute('cx',q.x);$('#pb').setAttribute('cy',q.y);$('#db').setAttribute('cx',q.x);$('#db').setAttribute('cy',q.y)}
+ const a=t*.04+hp*.8;const r=mob()?110:84;cam.position.set(Math.sin(a)*r*.6+8,mob()?92:70,Math.cos(a)*r);cam.lookAt(8,0,2);
+ const W=innerWidth,H=innerHeight;if(!mob())cam.setViewOffset(W,H,-W*.06,0,W,H);else cam.setViewOffset(W,H,0,H*.22,W,H);
+ R.render(S,cam);requestAnimationFrame(loop)}
+loop();
+</script>
+</body></html>
