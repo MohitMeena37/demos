@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Scéal Bakery · concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0f3b3a;--sea2:#0a2928;--oat:#e8dcc4;--cr:#9c5a2c;--fl:#f7f5ef;--rye:#3b2a20;--mt:#5f6b66;--ln:rgba(15,59,58,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--fl);color:var(--sea2);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button{cursor:pointer}
+.sy{font-family:Syne,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:.96}
+.concept{position:fixed;top:0;left:0;right:0;z-index:70;background:var(--sea2);color:#cfe0da;font-size:12px;text-align:center;padding:7px 12px}.concept b{color:#fff}
+#loader{position:fixed;inset:0;z-index:200;background:var(--sea);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#loader.gone{opacity:0;visibility:hidden}
+#loader .sy{font-size:56px;color:var(--oat)}
+nav{position:fixed;top:31px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;transition:transform .35s}nav.hide{transform:translateY(-160%)}
+.lg{font-family:Syne;font-weight:800;letter-spacing:.35em;font-size:14px;color:var(--sea)}
+.nb{background:var(--sea);color:var(--oat);border:0;border-radius:99px;padding:10px 16px;font-weight:700}
+
+#hero{position:relative;height:100vh;min-height:780px;overflow:hidden;background:var(--oat)}
+#bn{position:absolute;inset:0}#bn canvas{display:block}
+.hl{position:absolute;left:24px;top:112px;z-index:3;max-width:440px}
+.hl small{font-weight:700;color:var(--cr)}
+.hl h1{font-size:clamp(38px,4vw,66px);margin-top:10px}
+.hl p{font-size:17px;line-height:1.6;margin-top:16px;max-width:410px;color:#4e4a3f}
+.res{position:absolute;right:24px;top:110px;z-index:4;width:330px;background:var(--fl);border-radius:4px;padding:18px;box-shadow:0 30px 60px -28px rgba(59,42,32,.45)}
+.res h4{font-weight:700;font-size:12.5px;color:var(--mt);margin:12px 0 6px}.res h4:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:5px}.seg button{border:1.5px solid var(--ln);background:#fff;border-radius:3px;padding:6px 10px;font-size:13px;font-weight:700}.seg button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.seg button[disabled]{opacity:.45;cursor:not-allowed}
+.left{margin-top:12px}
+.left .bar{height:8px;background:#e4dccd;border-radius:9px;overflow:hidden}.left .bar i{display:block;height:100%;background:var(--cr);transition:width .5s}
+.left p{font-size:13.5px;margin-top:6px;font-weight:600}
+.res .go{margin-top:12px;width:100%;background:var(--cr);color:#fff;border:0;border-radius:3px;padding:12px;font-weight:700}
+.price{display:flex;justify-content:space-between;margin-top:10px;font-weight:700}
+
+#form{padding:110px 24px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+h2.sy{font-size:clamp(36px,4.6vw,74px)}
+.sub{color:var(--mt);font-size:17px;line-height:1.65;margin-top:16px;max-width:560px}
+.gf{background:#fff;border-top:10px solid #673ab7;border-radius:8px;padding:18px;box-shadow:0 20px 40px -26px rgba(0,0,0,.3);font-family:Arial,sans-serif}
+.gf h5{font-size:20px;font-weight:400}.gf p{font-size:13px;color:#555;margin-top:4px}
+.gf .q{border:1px solid #ddd;border-radius:8px;padding:12px;margin-top:10px;font-size:14px}.gf .q span{display:block;border-bottom:1px solid #bbb;margin-top:12px;height:18px;color:#999;font-size:13px}
+.arrow{font-family:Syne;font-weight:800;font-size:22px;color:var(--cr);margin-top:14px}
+
+#ws{background:var(--sea);color:#fff;padding:110px 24px}
+#ws .sub{color:#b9d2cc}
+.grid{margin-top:40px;overflow-x:auto}
+table.so{border-collapse:separate;border-spacing:4px;min-width:760px;width:100%}
+.so th{font-size:12.5px;color:#b9d2cc;font-weight:700;text-align:center;padding:6px}
+.so th:first-child{text-align:left}
+.so td{background:rgba(255,255,255,.07);border-radius:4px;padding:0;text-align:center}
+.so td:first-child{background:transparent;text-align:left;font-weight:700;padding:0 8px;white-space:nowrap}
+.so input{width:100%;background:transparent;border:0;color:#fff;text-align:center;padding:10px 0;font-weight:700;font-size:15px}
+.so input:focus{outline:2px solid var(--oat);border-radius:4px}
+.wsum{display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px}
+.wsum b{font-family:Syne;font-size:28px;color:var(--oat)}
+.wsum button{background:var(--oat);color:var(--sea2);border:0;border-radius:3px;padding:12px 16px;font-weight:700}
+
+#sites{position:relative;height:100vh;overflow:hidden;background:var(--fl)}
+.sw{position:absolute;inset:0;display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;padding:0 5vw;gap:30px}
+.line{position:relative;height:420px}
+.line svg{width:100%;height:100%}
+.sc{position:absolute;background:#fff;border-radius:4px;padding:14px 16px;box-shadow:0 20px 40px -24px rgba(0,0,0,.35);width:210px;opacity:.25;transition:opacity .4s,transform .4s}
+.sc.on{opacity:1;transform:translateY(-6px)}
+.sc b{font-family:Syne;font-size:18px;display:block}.sc small{color:var(--mt);font-size:13px;line-height:1.45;display:block;margin-top:4px}
+.sc .tag{display:inline-block;margin-top:8px;background:var(--oat);border-radius:3px;padding:3px 8px;font-size:12px;font-weight:700}
+
+#wk{padding:110px 24px;background:var(--oat)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:40px}
+.dy{background:var(--fl);border-radius:4px;padding:14px 10px;min-height:170px}
+.dy b{font-family:Syne;font-size:16px}
+.dy .it{font-size:12.5px;font-weight:600;margin-top:8px;padding:6px;border-radius:3px;background:#efe8da}
+.dy .it.w{background:var(--cr);color:#fff}
+
+#years{padding:110px 24px}
+.sacks{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:50px}
+.sack{background:var(--oat);border-radius:14px 14px 30px 30px;padding:30px 22px;position:relative;overflow:hidden}
+.sack:before{content:'';position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,var(--cr) 0 10px,transparent 10px 20px);opacity:.5}
+.sack .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(156,90,44,.16)}
+.sack b{font-family:Syne;font-size:44px;display:block;position:relative}
+.sack p{position:relative;font-size:15px;line-height:1.55;margin-top:8px}
+#close{background:var(--sea2);color:#fff;padding:120px 24px;min-height:74vh;display:flex;flex-direction:column;justify-content:center}
+#close h2{font-size:clamp(44px,6.6vw,108px);color:var(--oat)}#close p{font-size:18px;line-height:1.6;max-width:640px;margin-top:22px;color:#b9d2cc}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,260%);visibility:hidden;z-index:90;background:var(--sea2);color:#fff;border-radius:4px;padding:12px 18px;font-size:14px;transition:transform .4s,visibility .4s;max-width:90vw}
+.toast b{color:var(--oat)}.toast.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:900px){#hero{height:auto;min-height:0;padding-top:110px}#bn{position:relative;height:44vh}.hl,.res{position:relative;left:auto;right:auto;top:auto;margin:12px 16px;width:auto}.hl{padding:0}
+#form,.sw,.sacks{grid-template-columns:1fr}.days{grid-template-columns:repeat(2,1fr)}#sites{height:auto}.sw{position:relative;padding:90px 18px}.line{height:520px}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="sy">SCÉAL</div></div>
+<div class="concept">Concept prepared for <b>Scéal Bakery</b> by <b>The Beyond Horizon</b>. Not affiliated. Batch sizes, slots and wholesale prices are samples. Bakes and prices come from your menu. Everything is clickable.</div>
+<nav id="nav"><div class="lg">SCÉAL</div><button class="nb" id="nb">Reserve a loaf</button></nav>
+
+<section id="hero">
+ <div id="bn"></div>
+ <div class="hl">
+  <small>Weekends only bakes</small>
+  <h1 class="sy">Hold the Market Sourdough before it's gone.</h1>
+  <p>Some of your loaves and pastries are weekends only. Here a regular reserves one for Saturday, picks the shop, and watches the batch count down.</p>
+ </div>
+ <aside class="res">
+  <h4>LOAF</h4><div class="seg" id="lf"></div>
+  <h4>SHOP</h4><div class="seg" id="sh"><button class="on">Greystones</button><button>Dublin 8</button><button disabled title="Opening winter 2026">Wilton Park</button></div>
+  <h4>DAY</h4><div class="seg" id="dd"><button>Fri</button><button class="on">Sat</button><button>Sun</button></div>
+  <div class="left"><div class="bar"><i id="lb"></i></div><p id="lt"></p></div>
+  <div class="price"><span>Price</span><span id="lp">€6.75</span></div>
+  <button class="go" id="go">Reserve for collection</button>
+ </aside>
+</section>
+
+<section id="form">
+ <div>
+  <h2 class="sy">Wholesale today is a Google Form.</h2>
+  <p class="sub">The wholesale link on your Linktree, for Wilton Park, opens a Google Form. A café that wants twenty country loaves every Tuesday fills it in, and someone at Scéal reads it, replies and keeps track by hand.</p>
+  <div class="arrow">↓ here is the standing order instead</div>
+ </div>
+ <div class="gf"><h5>Wholesale at SCÉAL</h5><p>what a café sees today</p><div class="q">Business name<span>Your answer</span></div><div class="q">What would you like to order?<span>Your answer</span></div><div class="q">How often?<span>Your answer</span></div></div>
+</section>
+
+<section id="ws">
+ <h2 class="sy">A standing order a café can edit itself.</h2>
+ <p class="sub">They set loaves per day once, change it when they need, and the bake sheet for each morning totals itself. Type in the grid.</p>
+ <div class="grid"><table class="so" id="so"></table></div>
+ <div class="wsum"><span>Weekly standing order · <span id="wl">0</span> loaves</span><b id="wt">€0</b><button id="wsave">Save standing order</button></div>
+</section>
+
+<section id="sites">
+ <div class="sw">
+  <div>
+   <h2 class="sy">Three shops. One kitchen system.</h2>
+   <p class="sub">Greystones, Dublin 8, and Wilton Park opening this winter. Reservations, wholesale and click and collect for all three, in one place, before the third door opens.</p>
+  </div>
+  <div class="line"><svg viewBox="0 0 600 420" id="lsv"></svg>
+   <div class="sc" style="left:2%;top:62%"><b>Greystones</b><small>The Bracken, Marina Village. The bakery.</small><span class="tag">Reserve · Collect</span></div>
+   <div class="sc" style="left:36%;top:6%"><b>Dublin 8</b><small>82 South Circular Road. Café, pizza nights on Fridays.</small><span class="tag">Pizza · Private hire</span></div>
+   <div class="sc" style="left:62%;top:52%"><b>Wilton Park</b><small>Dublin 2. Opening winter 2026, wholesale from here.</small><span class="tag">Wholesale</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="wk">
+ <h2 class="sy">The week, by what's in the oven.</h2>
+ <p class="sub">Your menu marks bakes for Friday to Sunday and weekends only. Customers see the whole week at a glance, and reserve straight from it.</p>
+ <div class="days" id="days"></div>
+</section>
+
+<section id="years">
+ <h2 class="sy">We stay on as your tech team, sack by sack.</h2>
+ <div class="sacks">
+  <div class="sack"><div class="fill"></div><b>2027</b><p>Weekend reservations, wholesale standing orders and click and collect for all three shops.</p></div>
+  <div class="sack"><div class="fill"></div><b>2028</b><p>A Scéal loaf subscription, your bread every week, paused when you're away.</p></div>
+  <div class="sack"><div class="fill"></div><b>2029</b><p>Bake planning from real orders, so each shop bakes what sells.</p></div>
+ </div>
+</section>
+
+<section id="close">
+ <h2 class="sy">Every loaf has a story. Now every order does too.</h2>
+ <p>A concept with sample data. We build systems like this and stay on as the technical team behind them. Our CTO is an IIT Roorkee graduate who writes the code himself.</p>
+</section>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+gsap.registerPlugin(ScrollTrigger);
+history.scrollRestoration='manual';scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));
+const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+setTimeout(()=>document.getElementById('loader').classList.add('gone'),1000);
+function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
+let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;document.getElementById('nav').classList.toggle('hide',y>ly&&y>200);ly=y},{passive:true});
+document.getElementById('nb').onclick=()=>lenis.scrollTo(0);
+const eur=v=>'€'+(Math.round(v*100)/100).toFixed(2);
+// loaves and prices from their menu
+const LO=[['Market Sourdough',6.75,'#b8763a','score',60],['Super Seeded',6.5,'#a8723f','seed',48],['Country',6,'#c2803f','cross',90],['Sesame + Miso',6.5,'#b07a44','sesame',50],['Sprouted Rye',7.25,'#6b4228','rye',40],['Spelt + Sunflower',7.25,'#b4844c','sun',40]];
+const taken={};LO.forEach((l,i)=>taken[i]=Math.floor(l[4]*(.5+Math.random()*.35)));
+let li=0;
+
+/* HERO banneton + loaf */
+const host=document.getElementById('bn');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;host.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(30,1,.1,100);
+S.add(new THREE.AmbientLight(0xfff3e0,.5));const dl=new THREE.DirectionalLight(0xfff0dc,2.2);dl.position.set(-4,7,5);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);S.add(dl);
+const G=new THREE.Group();S.add(G);
+// wooden board
+const board=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.16,64),new THREE.MeshStandardMaterial({color:0xb08354,roughness:.8}));board.receiveShadow=true;G.add(board);
+// banneton (cane rings)
+const ban=new THREE.Group();const caneM=new THREE.MeshStandardMaterial({color:0xc9a26b,roughness:.9});
+for(let i=0;i<9;i++){const r=1.05+i*.035;const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.035,8,48),caneM);ring.rotation.x=Math.PI/2;ring.position.y=.1+i*.07;ban.add(ring)}
+ban.position.set(-1.25,.08,.2);G.add(ban);
+// flour dust plane
+const dust=new THREE.Mesh(new THREE.CircleGeometry(1.1,48),new THREE.MeshStandardMaterial({color:0xf5f0e6,roughness:1,transparent:true,opacity:.7}));dust.rotation.x=-Math.PI/2;dust.position.set(.95,.085,.25);G.add(dust);
+function crustTex(col,kind){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+ const g=x.createRadialGradient(256,256,40,256,256,300);g.addColorStop(0,col);g.addColorStop(1,'#5a3218');x.fillStyle=g;x.fillRect(0,0,512,512);
+ for(let i=0;i<1400;i++){x.fillStyle=`rgba(255,240,215,${Math.random()*.25})`;x.fillRect(Math.random()*512,Math.random()*512,2,2)}
+ for(let i=0;i<200;i++){x.fillStyle='rgba(40,20,8,.18)';x.beginPath();x.arc(Math.random()*512,Math.random()*512,1+Math.random()*3,0,7);x.fill()}
+ if(kind==='seed'||kind==='sun')for(let i=0;i<260;i++){x.fillStyle=kind==='sun'?'#3a3020':(i%3?'#e9dcb8':'#2a2a2a');x.beginPath();x.ellipse(Math.random()*512,Math.random()*512,5,3,Math.random()*3,0,7);x.fill()}
+ if(kind==='sesame')for(let i=0;i<400;i++){x.fillStyle='#f3e6c8';x.beginPath();x.ellipse(Math.random()*512,Math.random()*512,4,2,Math.random()*3,0,7);x.fill()}
+ x.strokeStyle='#f4e4c8';x.lineWidth=14;x.lineCap='round';
+ if(kind==='score'){x.beginPath();x.moveTo(120,170);x.quadraticCurveTo(256,250,400,330);x.stroke()}
+ if(kind==='cross'){x.beginPath();x.moveTo(150,150);x.lineTo(362,362);x.moveTo(362,150);x.lineTo(150,362);x.stroke()}
+ if(kind==='rye'){x.lineWidth=6;for(let i=0;i<6;i++){x.beginPath();x.moveTo(120+i*55,140);x.lineTo(150+i*55,380);x.stroke()}}
+ if(kind==='seed'||kind==='sesame'||kind==='sun'){x.beginPath();x.moveTo(140,256);x.lineTo(372,256);x.stroke()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+let loaf=null;
+function makeLoaf(i){if(loaf){const o=loaf;gsap.to(o.scale,{x:.001,y:.001,z:.001,duration:.3,onComplete:()=>G.remove(o)})}
+ const l=LO[i];const geo=new THREE.SphereGeometry(1,64,32);const p=geo.attributes.position;for(let k=0;k<p.count;k++){let y=p.getY(k);if(y<0)y*=.12;p.setY(k,y*.55)}geo.computeVertexNormals();
+ const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({map:crustTex(l[2],l[3]),roughness:.75,clearcoat:.15}));m.castShadow=true;
+ const g=new THREE.Group();g.add(m);m.rotation.y=-.6;g.scale.set(.001,.001,.001);g.position.set(.95,.14,.25);G.add(g);
+ gsap.to(g.scale,{x:1,y:1,z:1,duration:.9,ease:'elastic.out(1,.55)',delay:.2});loaf=g}
+function fit(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h);C.aspect=w/h;const m=innerWidth>900;C.position.set(m?0:0,5.6,m?10.5:9.5);C.lookAt(m?-.6:0,.2,0);C.updateProjectionMatrix();G.position.set(m?.6:0,m?-1.4:-.6,0)}fit();addEventListener('resize',fit);
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+let mx=0;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+(function loop(t){requestAnimationFrame(loop);if(!vis)return;G.rotation.y+=(mx*.4+Math.sin(t/4000)*.1-G.rotation.y)*.04;if(loaf)loaf.position.y=.14+Math.sin(t/700)*.01;R.render(S,C)})(0);
+function upd(){const l=LO[li],left=l[4]-taken[li];document.getElementById('lb').style.width=(left/l[4]*100)+'%';document.getElementById('lt').textContent=`${left} of ${l[4]} left for this bake · sample`;document.getElementById('lp').textContent=eur(l[1])}
+document.getElementById('lf').innerHTML=LO.map((l,i)=>`<button class="${i===0?'on':''}" data-i="${i}">${l[0]}</button>`).join('');
+document.querySelectorAll('#lf button').forEach(b=>b.onclick=()=>{li=+b.dataset.i;document.querySelectorAll('#lf button').forEach(x=>x.classList.toggle('on',x===b));makeLoaf(li);upd()});
+['#sh','#dd'].forEach(s=>document.querySelectorAll(s+' button').forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll(s+' button').forEach(x=>x.classList.toggle('on',x===b))}));
+document.querySelector('#sh button[disabled]').addEventListener('click',()=>toast('Wilton Park opens this winter. Reservations switch on the day it opens.'));
+makeLoaf(0);upd();
+document.getElementById('go').onclick=()=>{if(taken[li]>=LO[li][4]){toast('That bake is fully reserved.');return}taken[li]++;upd();toast(`<b>${LO[li][0]}</b> held for ${document.querySelector('#dd .on').textContent} at ${document.querySelector('#sh .on').textContent}. Pay at collection.`)};
+
+/* WHOLESALE grid */
+const WP=[['Country Sourdough',4.2],['Sesame + Miso',4.5],['Baguette',2.4],['Croissant',2.3],['Focaccia slab',14]];
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const def=[[20,20,15,15,25,30,0],[0,10,0,10,0,12,0],[30,30,30,30,40,40,0],[24,24,24,24,36,48,0],[0,2,0,2,0,3,0]];
+document.getElementById('so').innerHTML=`<tr><th>Wholesale price, sample</th>${DAYS.map(d=>`<th>${d}</th>`).join('')}</tr>`+WP.map((w,i)=>`<tr><td>${w[0]} <span style="color:#b9d2cc;font-weight:400">€${w[1].toFixed(2)}</span></td>${DAYS.map((d,j)=>`<td><input inputmode="numeric" value="${def[i][j]}" data-i="${i}"></td>`).join('')}</tr>`).join('');
+function wsum(){let n=0,t=0;document.querySelectorAll('#so input').forEach(inp=>{const v=Math.max(0,parseInt(inp.value)||0);n+=v;t+=v*WP[+inp.dataset.i][1]});document.getElementById('wl').textContent=n;document.getElementById('wt').textContent=eur(t)}
+document.querySelectorAll('#so input').forEach(i=>i.oninput=wsum);wsum();
+document.getElementById('wsave').onclick=()=>toast('Standing order saved. Each morning\'s bake sheet at <b>Wilton Park</b> updates.');
+
+/* SITES line */
+const lsv=document.getElementById('lsv');
+lsv.innerHTML=`<path d="M560 40 C 520 120, 540 200, 520 260 S 470 360, 500 420" fill="none" stroke="#9fc4bc" stroke-width="40" opacity=".35"/><text x="520" y="30" fill="#5f6b66" font-size="12" font-weight="700">Irish Sea</text>
+<path id="pth" d="M90 300 C 160 200, 230 110, 300 90 S 420 200, 430 260" fill="none" stroke="#0f3b3a" stroke-width="3" stroke-dasharray="8 8" opacity=".4"/>
+<circle cx="90" cy="300" r="10" fill="#9c5a2c"/><circle cx="300" cy="90" r="10" fill="#9c5a2c"/><circle id="wpd" cx="430" cy="260" r="10" fill="none" stroke="#9c5a2c" stroke-width="3"/>`;
+const scs=document.querySelectorAll('.sc');
+function sites(p){scs.forEach((s,i)=>s.classList.toggle('on',p>i/3));document.getElementById('wpd').setAttribute('fill',p>.66?'#9c5a2c':'none')}
+const mm=gsap.matchMedia();
+mm.add('(min-width:901px)',()=>{ScrollTrigger.create({trigger:'#sites',start:'top top',end:'+=110%',pin:true,scrub:true,onUpdate:s=>sites(s.progress)})});
+mm.add('(max-width:900px)',()=>{scs.forEach(s=>s.classList.add('on'));sites(1)});
+sites(0);
+
+/* WEEK (items from their menu notes) */
+const WK=[[],[],[],[],[['Cardamom Honey Bun',1],['Demerara Kouign Amann',1],['Pizza night, Dublin 8',1]],[['Cardamom Honey Bun',1],['Demerara Kouign Amann',1],['Market Sourdough',1],['Super Seeded',1]],[['Cardamom Honey Bun',1],['Demerara Kouign Amann',1],['Market Sourdough',1],['Super Seeded',1]]];
+const daily=['Country Sourdough','Croissant','Cinnamon Morning Bun'];
+document.getElementById('days').innerHTML=DAYS.map((d,i)=>`<div class="dy"><b>${d}</b>${daily.map(x=>`<div class="it">${x}</div>`).join('')}${WK[i].map(x=>`<div class="it w">${x[0]}</div>`).join('')}</div>`).join('');
+gsap.from('.dy .it.w',{scale:.6,opacity:0,stagger:.05,duration:.4,ease:'back.out(2)',scrollTrigger:{trigger:'.days',start:'top 80%'}});
+document.querySelectorAll('.dy .it.w').forEach(e=>{e.style.cursor='pointer';e.onclick=()=>{lenis.scrollTo(0);toast(`Reserve <b>${e.textContent}</b> from the top`)}});
+
+/* SACKS */
+gsap.utils.toArray('.sack .fill').forEach((f,i)=>gsap.to(f,{height:[35,65,95][i]+'%',duration:1.4,ease:'power2.out',scrollTrigger:{trigger:'.sacks',start:'top 80%'}}));
+gsap.utils.toArray('section h2').forEach(h=>{if(h.closest('#hero')||h.closest('#sites'))return;gsap.from(h,{y:50,opacity:0,duration:.9,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 86%'}})});
+</script>
+
+<script id="bgfx">window.BGFX={"motifs": ["wave", "leaf", "star", "sparkle"], "motion": "drift", "dark": "dark", "light": "light"};/* BGFX: trade themed background motion for each section. Config injected as window.BGFX = {motifs:[], motion:'rise|fall|drift|steam', dark:'#hex', light:'#hex'} */
+(function(){
+var CFG=window.BGFX||{motifs:['sparkle'],motion:'drift',dark:'#333',light:'#fff'};
+var M={
+tooth:['f','M5 3c3-2 5 1 7 1s4-3 7-1c3 2 1 7 0 10-1 4-1 8-3 8s-2-5-4-5-2 5-4 5-2-4-3-8C4 10 2 5 5 3z'],
+bubble:['s','M12 4a8 8 0 1 0 .01 0z M8 9a3 3 0 0 1 3-3'],
+drop:['f','M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13z'],
+sparkle:['f','M12 1l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z'],
+star:['f','M12 2l3 7 7 .6-5.3 4.7 1.6 7L12 17.6 5.7 21.3l1.6-7L2 9.6 9 9z'],
+bottle:['f','M9 1h6v4H9z M7 6h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z'],
+dropper:['f','M10 1h4v5h-4z M9 6h6l1 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z'],
+leaf:['f','M3 21C3 9 11 3 21 3c0 10-6 18-18 18z'],
+smoke:['s','M7 22c4-4-4-8 0-12s-4-6 0-9 M15 22c4-4-4-8 0-12s-4-6 0-9'],
+date:['f','M12 3c4 0 7 4 7 9s-3 9-7 9-7-4-7-9 3-9 7-9z'],
+cake:['f','M2 15L20 7c1 0 2 1 2 2v12H2z'],
+sprinkle:['s','M7 12h10'],
+heart:['f','M12 21s-9-6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z'],
+hanger:['s','M10 5a2 2 0 1 1 3 2c-1 .7-1 1.3-1 2.5L21 17H3l9-7.5'],
+tag:['s','M3 3h9l9 9-9 9-9-9z M8 8m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0'],
+shirt:['f','M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3c-1 2-2.5 2.5-4 2.5S9 5 8 3z'],
+pot:['s','M3 9h18v3a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z M1 9h22 M9 5h6'],
+flame:['f','M12 2c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-6 0 3 2 4 2 4 0-4-1-7 2-11z'],
+cabinet:['s','M3 3h18v18H3z M12 3v18 M9.5 10v3 M14.5 10v3'],
+ruler:['s','M2 16L16 2l6 6L8 22z M6 12l2 2 M9 9l2 2 M12 6l2 2'],
+tile:['s','M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z'],
+swirl:['s','M12 12c0-3 3-3 3 0s-6 4-6 0 4-7 9-3 3 11-6 11-10-6-6-12'],
+chair:['s','M6 2v20 M6 12h12v10 M6 12V3h10v9'],
+fish:['f','M2 12c4-6 12-6 16 0-4 6-12 6-16 0z M18 12l4-4v8z'],
+wave:['s','M1 12c3-4 5-4 8 0s5 4 8 0 5-4 7 0'],
+crystal:['s','M12 2l6 6-6 14-6-14z M6 8h12'],
+dumbbell:['f','M2 10h3v4H2z M5 7h3v10H5z M8 11h8v2H8z M16 7h3v10h-3z M19 10h3v4h-3z'],
+plate:['s','M12 2a10 10 0 1 0 .01 0z M12 9a3 3 0 1 0 .01 0z'],
+bolt:['s','M12 2l9 5v10l-9 5-9-5V7z M12 9a3 3 0 1 0 .01 0z'],
+nail:['f','M9 1h6v7H9z M6 8h12v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z'],
+scissors:['s','M6 3a3 3 0 1 0 .01 0z M6 15a3 3 0 1 0 .01 0z M8 8l13 10 M8 16L21 6'],
+comb:['s','M3 7h18v3H3z M5 10v10 M8 10v10 M11 10v10 M14 10v10 M17 10v10 M20 10v10'],
+crown:['f','M2 18l2-12 5 6 3-8 3 8 5-6 2 12z'],
+dress:['f','M9 2h6l-1 6 6 14H4l6-14z'],
+cup:['s','M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z M17 10h2a2 2 0 0 1 0 4h-2 M8 2c0 2 2 2 2 4 M12 2c0 2 2 2 2 4'],
+basket:['s','M2 4h3l3 12h11l3-9H6.5 M9 20a1 1 0 1 0 .01 0z M18 20a1 1 0 1 0 .01 0z'],
+apple:['f','M12 7c-3-2-8-1-8 5s4 10 8 8c4 2 8-2 8-8s-5-7-8-5z M12 7c0-2 1-4 3-5'],
+container:['f','M2 14h20l-2 6H4z M4 8h5v6H4z M10 8h5v6h-5z M16 8h4v6h-4z'],
+dish:['s','M12 3a9 9 0 1 0 .01 0z M12 7a5 5 0 1 0 .01 0z'],
+mountain:['f','M1 20L9 8l4 6 3-4 7 10z'],
+bracket:['s','M5 8h14v8H5z M1 12h22'],
+tape:['s','M12 2a10 10 0 1 0 .01 0z M12 8a4 4 0 1 0 .01 0z M22 12h2'],
+ticket:['s','M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4z M9 6v12'],
+spool:['s','M5 3h14 M5 21h14 M7 3v18 M17 3v18 M7 8l10 3 M7 13l10 3']
+};
+var P={};for(var k in M){try{P[k]=new Path2D(M[k][1])}catch(e){}}
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DPR=Math.min(devicePixelRatio||1,1.5);
+function parseRGB(s){var m=s&&s.match(/rgba?\(([^)]+)\)/);if(!m)return null;var a=m[1].split(',').map(parseFloat);if(a.length>3&&a[3]<.05)return null;return a}
+function bgOf(el){while(el&&el!==document.documentElement){var cs=getComputedStyle(el);var c=parseRGB(cs.backgroundColor);if(c)return c;var g=parseRGB(cs.backgroundImage);if(g)return g;el=el.parentElement}return parseRGB(getComputedStyle(document.body).backgroundColor)||[255,255,255]}
+function lum(c){return (.299*c[0]+.587*c[1]+.114*c[2])/255}
+var scrollV=0,lastY=scrollY;addEventListener('scroll',function(){scrollV+=(scrollY-lastY);lastY=scrollY},{passive:true});
+var mouse={x:-1e4,y:-1e4};addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
+function setup(sec){
+ if(sec.querySelector(':scope > canvas.bgfx'))return;
+ var cs=getComputedStyle(sec);if(cs.position==='static')sec.style.position='relative';
+ var stg=null;for(var i=0;i<sec.children.length;i++){var ch=sec.children[i];var c2=getComputedStyle(ch);var isStage=ch.id==='stage'||(ch.children.length===1&&ch.firstElementChild&&ch.firstElementChild.tagName==='CANVAS'&&c2.position==='absolute');if(isStage){stg=ch;if(c2.zIndex==='auto')ch.style.zIndex='0';continue}if(c2.position==='static')ch.style.position='relative';if(c2.zIndex==='auto')ch.style.zIndex='1'}
+ var cv=document.createElement('canvas');cv.className='bgfx';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block';
+ if(stg)stg.after(cv);else sec.insertBefore(cv,sec.firstChild);
+ var ctx=cv.getContext('2d');var bg=bgOf(sec);var dark=lum(bg)<.5;var ink=dark?CFG.light:CFG.dark;var h=ink.replace('#','');var ir=[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];if(Math.abs(ir[0]-bg[0])+Math.abs(ir[1]-bg[1])+Math.abs(ir[2]-bg[2])<170)ink=dark?'#ffffff':'#000000';var baseA=dark?.2:.15;
+ var parts=[],W=0,H=0,vis=false;
+ function spawn(p,fresh){p.m=CFG.motifs[Math.floor(Math.random()*CFG.motifs.length)];p.s=20+Math.random()*30;p.z=.4+Math.random()*.9;p.x=Math.random()*W;
+  p.y=fresh?Math.random()*H:(CFG.motion==='fall'?-40:H+40);p.r=Math.random()*6.28;p.vr=(Math.random()-.5)*.01;p.a=baseA*(.6+Math.random()*.7);p.ph=Math.random()*6.28;p.g=0;
+  var mo=CFG.motion;p.vx=(Math.random()-.5)*.15;p.vy=mo==='rise'?-(.12+Math.random()*.25):mo==='fall'?(.15+Math.random()*.3):mo==='steam'?-(.18+Math.random()*.2):(Math.random()-.5)*.12;if(mo==='fall')p.vr*=2.5}
+ function size(){var r=sec.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.max(1,W*DPR);cv.height=Math.max(1,H*DPR);var n=Math.max(8,Math.min(46,Math.round(W*H/24000)));while(parts.length<n){var p={};spawn(p,true);parts.push(p)}parts.length=n;if(reduce)draw(0)}
+ function draw(t){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);ctx.strokeStyle=ink;ctx.fillStyle=ink;var rect=sec.getBoundingClientRect();
+  for(var i=0;i<parts.length;i++){var p=parts[i];
+   if(!reduce){var sway=CFG.motion==='steam'?Math.sin(t*.0012+p.ph)*.35:Math.sin(t*.0007+p.ph)*.12;p.x+=(p.vx+sway)*p.z;p.y+=p.vy*p.z-scrollV*.06*p.z;p.r+=p.vr;
+    var dx=p.x-(mouse.x-rect.left),dy=p.y-(mouse.y-rect.top),d=dx*dx+dy*dy;if(d<14400){var f=(1-d/14400)*1.6;p.x+=dx/Math.sqrt(d+1)*f;p.y+=dy/Math.sqrt(d+1)*f}
+    if(CFG.motion==='steam')p.g+=.0015;
+    if(p.y<-60||p.y>H+60||p.x<-60||p.x>W+60||p.g>.9)spawn(p,false)}
+   var a=p.a*(CFG.motion==='steam'?Math.max(0,1-p.g):1);var sc=p.s/24*(1+p.g);
+   ctx.save();ctx.globalAlpha=a;ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.scale(sc,sc);ctx.translate(-12,-12);var def=M[p.m];
+   if(def[0]==='f')ctx.fill(P[p.m],'evenodd');else{ctx.lineWidth=p.m==='sprinkle'?4:1.6;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(P[p.m])}ctx.restore()}}
+ size();new ResizeObserver(size).observe(sec);
+ new IntersectionObserver(function(e){vis=e[0].isIntersecting},{rootMargin:'100px'}).observe(sec);
+ if(!reduce)(function loop(t){if(vis)draw(t);requestAnimationFrame(loop)})(0);
+}
+function go(){document.querySelectorAll('section').forEach(setup);(function decay(){scrollV*=.85;requestAnimationFrame(decay)})()}
+if(document.readyState==='complete')go();else addEventListener('load',go);
+})();
+</script>
+</body>
+</html>
