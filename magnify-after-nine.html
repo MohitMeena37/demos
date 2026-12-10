@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Magnify after nine, and a plan she can see. A working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0c1736;--deep:#15245a;--line:#2a3a78;--amber:#ffc24b;--teal:#25b8a2;--coral:#ff6f6f;--ivory:#f3f1ea;--paper:#f7f4ec;--ink:#111a33;--mute:#9aa6cf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ivory);font:500 17px/1.6 Karla,system-ui,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,23,54,0) 0,rgba(12,23,54,.1) 42%,rgba(12,23,54,.9) 58%,rgba(12,23,54,.97) 100%)}
+.veil2{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--night);opacity:0;transition:opacity .9s}
+main,header,.note,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:Lexend,sans-serif;font-weight:800;margin:0;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,4.7vw,4rem);max-width:20ch}h2{font-size:clamp(1.8rem,3.3vw,2.8rem);max-width:21ch}h3{font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+p{margin:.6em 0;max-width:58ch}
+.note{font-size:.78rem;background:#060d24;color:#cfd6f3;padding:.45rem 1rem;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1.2rem,5vw,4.5rem)}.mark{font:800 1.3rem Lexend}.mark i{font-style:normal;color:var(--amber)}.by{font-size:.82rem;color:var(--mute)}
+section{padding:clamp(4rem,9vh,6.5rem) clamp(1.2rem,5vw,4.5rem)}
+.hero{min-height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:7vh}.hero p{font-size:1.1rem;color:#d5daf0}
+.key{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.86rem;font-weight:700;margin:.5rem 0 .1rem}.key span::before{content:"";display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.4rem;vertical-align:-.08rem}.key .a::before{background:var(--amber)}.key .n::before{background:#3a4f9e}.key .t::before{background:var(--teal);border-radius:50%}
+.btn{display:inline-block;background:var(--amber);color:var(--ink);padding:.85rem 1.5rem;border-radius:14px;font-weight:700;font-size:.95rem;text-decoration:none;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px var(--amber)}.btn.g{background:transparent;color:var(--ivory);box-shadow:inset 0 0 0 1.5px var(--mute)}.btn.g:hover{box-shadow:inset 0 0 0 1.5px var(--amber)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+.have{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;max-width:1100px;margin-top:2rem}
+.have div{background:var(--deep);border:1.5px solid var(--line);border-radius:22px;padding:1.2rem 1.3rem}.have b{display:block;font:800 1.9rem/1.1 Lexend;color:var(--amber);margin-bottom:.4rem}.have span{font-size:.92rem;color:#c9d0ee}.have em{display:block;font-style:normal;font-size:.78rem;color:var(--mute);margin-top:.5rem}
+.tx{display:flex;flex-wrap:wrap;gap:.45rem;max-width:1000px;margin-top:1.3rem}.tx span{border:1.5px solid var(--line);border-radius:999px;padding:.3rem .85rem;font-size:.86rem;color:#c9d0ee}
+.light{background:var(--paper);color:var(--ink)}.light h2,.light h3{color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:1100px;margin-top:2rem}
+.pc{background:#fff;border-radius:22px;padding:1.3rem;border-bottom:5px solid var(--night);transition:transform .4s,border-color .4s}.pc:hover{transform:translateY(-4px);border-color:var(--teal)}.pc p{font-size:.95rem;color:#4a5270}.pc .fix{color:#168a79;font-weight:700;font-size:.92rem}
+.hrs{display:flex;gap:2px;margin-bottom:1rem;height:26px}.hrs i{flex:1;border-radius:3px;background:#dfe3f2}.hrs i.a{background:var(--amber)}.hrs i.n{background:var(--night)}.hrs i.x{background:var(--coral)}.hrs i.t{background:var(--teal)}
+.prod{background:rgba(21,36,90,.55);border-block:1.5px solid var(--line)}.prod>h2,.prod>p{background:rgba(12,23,54,.82);display:table;padding:.15rem .7rem;border-radius:12px;margin-left:-.7rem}
+.mode{display:inline-flex;background:#0a1230;border:1.5px solid var(--line);border-radius:14px;padding:4px;margin-top:1rem}.mode button{border:0;background:transparent;padding:.5rem 1.1rem;border-radius:10px;font:700 .86rem Karla;color:var(--mute);cursor:pointer}.mode button.on{background:var(--amber);color:var(--ink)}
+.mon{max-width:1150px;margin:1.5rem 0 1.2rem;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px}
+.mc{height:36px;border-radius:8px;background:#0a1230;border:1.5px solid var(--line);font:700 .68rem Karla;color:var(--mute);display:grid;place-items:center;transition:all .45s}
+.mc.d{background:var(--teal);border-color:var(--teal);color:#06231f;transform:translateY(-3px)}.mc.x{background:var(--coral);border-color:var(--coral);color:#3a0a0a}.mc.c{box-shadow:0 0 0 4px rgba(255,194,75,.35);border-color:var(--amber)}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:1.3rem;max-width:1150px}
+.card{background:#fff;color:var(--ink);border-radius:26px;padding:1.6rem 1.7rem;min-height:420px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}.card p{color:#4a5270;font-size:.96rem}.card h3{font-size:1.45rem;font-weight:800}
+.when{font-size:.8rem;font-weight:700;color:#168a79}.q{font-weight:700;font-size:.86rem;margin-top:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0 .8rem}.chip{border:1.5px solid #d5daeb;background:#fff;border-radius:12px;padding:.42rem .9rem;font:700 .84rem Karla;cursor:pointer;color:var(--ink);transition:all .15s}.chip:hover{border-color:var(--ink)}.chip.on{background:var(--night);color:#fff;border-color:var(--night)}
+.go{background:var(--night);color:#fff;border:0;border-radius:14px;padding:.8rem 1.5rem;font:700 .92rem Karla;cursor:pointer;margin-top:.5rem}.go[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #e4e7f2;padding:.45rem 0;font-size:.92rem}.row b{font-weight:700;text-align:right}
+.msg{background:#e6f6f3;border-radius:16px 16px 16px 4px;padding:.65rem .9rem;margin:.6rem 0;font-size:.9rem;max-width:90%;animation:pop .45s both}.msg b{display:block;font-size:.74rem;color:#168a79}.msg.me{background:var(--night);color:#fff;border-radius:16px 16px 4px 16px;margin-left:auto;width:fit-content}.msg.me b{color:var(--amber)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.stars{letter-spacing:.2em;color:#e2a81f}
+.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin:.8rem 0}.sum div{background:var(--paper);border-radius:16px;padding:.7rem;text-align:center;font-size:.78rem;color:#5d6585}.sum b{display:block;font:800 1.6rem Lexend;color:var(--ink)}
+.desk{background:#0a1230;border:1.5px solid var(--line);border-radius:26px;padding:1.4rem 1.5rem}.desk h3{font-size:1.1rem}.desk small{color:var(--mute)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1rem 0}.kp b{display:block;font:800 2rem/1 Lexend;color:var(--amber);transition:color .4s}.kp b.up{color:var(--teal)}.kp span{font-size:.78rem;color:var(--mute)}
+.log{font-size:.8rem;color:var(--mute);border-top:1px solid var(--line);padding-top:.6rem}.log div{padding:.14rem 0;animation:pop .4s both}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;max-width:1150px;margin-top:1.8rem}
+.md{background:var(--deep);border-radius:20px;padding:1.1rem 1.2rem;border:1.5px solid var(--line);transition:border-color .3s,transform .3s}.md:hover{border-color:var(--amber);transform:translateY(-4px)}.md p{font-size:.88rem;color:#c0c8ea;margin:.3em 0 0}.md h3{color:var(--amber)}
+.steps{max-width:900px;margin-top:2rem}
+.yr{display:grid;grid-template-columns:110px 1fr;gap:1.3rem;padding:.8rem 0}.yr b{font:800 1.7rem Lexend;color:var(--teal)}.yr div{background:rgba(21,36,90,.92);border:1.5px solid var(--line);border-radius:20px;padding:1.1rem 1.3rem}.yr p{margin:.2em 0;font-size:.96rem;color:#c9d0ee}
+.big{font:800 clamp(1.5rem,2.8vw,2.3rem)/1.25 Lexend;max-width:25ch;letter-spacing:-.02em}.big b{color:var(--amber)}
+.nt{display:flex;gap:3px;max-width:680px;margin-top:1.6rem;align-items:flex-end;height:130px}.nt div{flex:1;text-align:center;font-size:.66rem;font-weight:700;color:var(--mute)}.nt i{display:block;border-radius:6px 6px 2px 2px;background:#3a4f9e;height:0;transition:height 1.2s cubic-bezier(.2,.7,.2,1);margin-bottom:.3rem}.nt i.a{background:var(--amber)}.nt.on i{height:calc(var(--h)*1px)}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:1050px;margin-top:1.5rem}.work>div{background:var(--deep);border:1.5px solid var(--line);border-radius:22px;padding:1.2rem 1.3rem}.work p{color:#c0c8ea}
+.letter{max-width:640px;background:var(--paper);color:var(--ink);border-radius:26px;padding:2.1rem}.letter p{color:#3d4563}.letter h3{font-weight:800}
+footer{padding:2rem clamp(1.2rem,5vw,4.5rem);font-size:.8rem;color:var(--mute)}
+@media(max-width:860px){.have{grid-template-columns:1fr 1fr}.three,.stage,.work{grid-template-columns:1fr}.grid8{grid-template-columns:1fr 1fr}.mon{grid-template-columns:repeat(12,minmax(0,1fr))}.mc{height:26px;font-size:.6rem}.yr{grid-template-columns:70px 1fr;gap:.7rem}.yr b{font-size:1.2rem}.by{display:none}.nt div{font-size:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<canvas id="gl"></canvas><div class="veil"></div><div class="veil2" id="v2"></div>
+<div class="note">Concept prepared for Magnify Dental Clinic by The Beyond Horizon. Not affiliated. Sample data only. Not medical advice.</div>
+<header><div class="mark">Magnify <i>after nine</i></div><div class="by">a working concept by The Beyond Horizon</div></header>
+<main>
+<section class="hero" data-scene="hero">
+<h1 class="rv">Magnify closes at nine. The questions keep coming.</h1>
+<div class="key rv"><span class="a">Open, 9 am to 9 pm</span><span class="n">Closed</span><span class="t">A patient's message</span></div>
+<p class="rv">The ring above is one day at the clinic. Each dot is a message from a patient, and many of them land in the dark hours. Follow one of those patients, from a question at 10:40 pm to the last payment on her braces plan.</p>
+<p class="rv"><a class="btn" href="#year">Follow one patient</a> <a class="btn g" href="#leaks">Where patients slip away</a></p>
+</section>
+
+<section data-scene="stakes">
+<h2 class="rv">What Magnify already has</h2>
+<div class="have">
+<div class="rv"><b>9 to 9</b><span>Open every day of the week</span><em>from your header</em></div>
+<div class="rv"><b>AED 299</b><span>Where braces start</span><em>from your braces page</em></div>
+<div class="rv"><b>Flexible</b><span>Payment plans, promised on your services page</span><em>in your own words</em></div>
+<div class="rv"><b>4.8</b><span>On Google, from more than 150 reviews</span><em>Google, December 2026</em></div>
+</div>
+<div class="tx rv"><span>Braces</span><span>Scaling and Polishing</span><span>Tooth Fillings</span><span>Dentures</span><span>Crowns and Bridges</span><span>Root Canal Treatment</span><span>Veneers</span><span>Tooth Whitening</span><span>Tooth Extraction</span><span>Dental Surgery</span><span>Cosmetic Dentistry</span><span>Dental Implants</span><span>Hollywood Smile</span><span>Kids Dentistry</span></div>
+</section>
+
+<section id="leaks" class="light" data-scene="pain">
+<h2 class="rv">Where patients slip away</h2>
+<div class="three">
+<div class="pc rv"><div class="hrs"><i class="n"></i><i class="n"></i><i class="n"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="x"></i><i class="x"></i><i class="n"></i></div><h3>Twelve hours open, twelve hours silent</h3><p>The desk and both phone lines stop at nine. Unless someone answers WhatsApp from home, a question at 10 pm waits until morning, and she has asked two more clinics by then.</p><p class="fix">An answer and a booking in one minute, at any hour</p></div>
+<div class="pc rv"><div class="hrs"><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i></div><h3>A payment plan is a two year promise</h3><p>Braces from AED 299 with a flexible plan means a visit and a payment every month, for every patient. Nothing on the site shows her what she has paid or when she is due.</p><p class="fix">Visits and payments in one plan she can open</p></div>
+<div class="pc rv"><div class="hrs"><i></i><i></i><i class="a"></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Booking by two hour window</h3><p>The booking page offers five windows such as 6 pm to 9 pm, and four dentists called Option 1 to Option 4. A window is not a time, so someone still has to call her back.</p><p class="fix">A real time with a real dentist</p></div>
+</div></section>
+
+<section id="year" class="prod" data-scene="prod">
+<h2 class="rv">Follow one patient</h2>
+<p class="rv">This part works. Each step moves the ring above, the twenty four months below and the clinic numbers.</p>
+<div class="mode"><button id="mA" class="on">With Magnify after nine</button><button id="mB">The same patient today</button></div>
+<div class="mon" id="mon"></div>
+<div class="stage"><div class="card" id="card"></div>
+<aside class="desk"><h3>Magnify, this month</h3><small>Sample numbers, apart from the review count</small>
+<div class="kp"><div><b id="k1">96</b><span>braces plans running</span></div><div><b id="k2">31</b><span>payments due this week</span></div><div><b id="k3">9</b><span>plans more than a week late</span></div><div><b id="k4">155</b><span>Google reviews</span></div></div>
+<div class="log" id="log"><div>The desk is closed. Waiting.</div></div></aside></div>
+</section>
+
+<section data-scene="mods">
+<h2 class="rv">Everything Magnify would run on</h2>
+<div class="grid8">
+<div class="md rv"><h3>The night desk</h3><p>Prices and free times answered on WhatsApp at any hour, in English or Tagalog.</p></div>
+<div class="md rv"><h3>Real booking</h3><p>An exact time with a named dentist, in place of a two hour window.</p></div>
+<div class="md rv"><h3>The plan book</h3><p>Every braces plan with its visits and payments side by side.</p></div>
+<div class="md rv"><h3>Payday reminders</h3><p>The reminder lands on her payday, with the amount and a time to pick.</p></div>
+<div class="md rv"><h3>Pay by link</h3><p>She pays from her phone, and the receipt goes into her plan.</p></div>
+<div class="md rv"><h3>Book together</h3><p>Flatmates and family take neighbouring times on the same day off.</p></div>
+<div class="md rv"><h3>Reviews and referrals</h3><p>A review request on the day the braces come off, and a link to share.</p></div>
+<div class="md rv"><h3>The owner's morning</h3><p>Last night's bookings, this week's payments and the late plans, on one screen.</p></div>
+</div></section>
+
+<section data-scene="vision">
+<h2 class="rv">Magnify, three years from now</h2>
+<div class="steps">
+<div class="yr rv"><b>2027</b><div><h3>No question waits for morning</h3><p>Every message gets an answer and a time within a minute. The chairs fill from bookings made while the clinic slept.</p></div></div>
+<div class="yr rv"><b>2028</b><div><h3>The plan book runs itself</h3><p>Three hundred braces plans and no notebook. Each patient sees her balance, a late payment is caught within the week, and the cash for next month is known today.</p></div></div>
+<div class="yr rv"><b>2029</b><div><h3>The dental home for Filipinos in the UAE</h3><p>A Magnify pass on every patient's phone, flatmates and families on one account, and a second clinic opened where your patients already live.</p></div></div>
+</div></section>
+
+<section data-scene="monday">
+<h2 class="rv">The owner's morning</h2>
+<p class="big rv">Overnight <b>14</b> questions came in and <b>9</b> became bookings. This week <b>31</b> payments are due and <b>3</b> plans need a call.</p>
+<div class="nt rv" id="nt"></div>
+</section>
+
+<section data-scene="work">
+<h2 class="rv">How we would build it with you</h2>
+<div class="work">
+<div class="rv"><h3>The night desk first</h3><p>We start with answers and real booking on WhatsApp. You see bookings arrive after nine before anything bigger is built.</p></div>
+<div class="rv"><h3>Working software every two weeks</h3><p>Your front desk uses it as it grows and tells us what slows them down.</p></div>
+<div class="rv"><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who writes the code himself. We want to be Magnify's technical team for years.</p></div>
+</div></section>
+
+<section data-scene="letter"><div class="letter rv">
+<h3>To whoever runs Magnify,</h3>
+<p>We wrote yesterday about the booking form. This page goes further. The hours, the AED 299 and the payment plans are from your own site. The patient, her plan and the numbers on the board are samples.</p>
+<p>If one part is worth building first, tell us which, and we will send a plan for that part.</p>
+<p>Mohit Meena<br>Co-founder, The Beyond Horizon</p>
+</div></section>
+</main>
+<footer>The Beyond Horizon, QuantGPT Technologies Pvt. Ltd. This page is a concept and is not affiliated with Magnify Dental Clinic. Plan amounts are examples, and nothing here is medical advice.</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.6));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,200);
+sc.add(new THREE.AmbientLight(0xffffff,1.3));const dl=new THREE.DirectionalLight(0xffffff,1.7);dl.position.set(5,12,8);sc.add(dl);
+const cA=new THREE.Color(0xffc24b),cN=new THREE.Color(0x2c3f8c),cT=new THREE.Color(0x25b8a2),cS=new THREE.Color(0x24336c),cX=new THREE.Color(0xff6f6f),cG=new THREE.Color(0x55608c),tmp=new THREE.Color(),t2=new THREE.Color();
+const RAD=5,M=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),SV=new THREE.Vector3(1,1,1),E=new THREE.Euler();
+const isDay=h=>h>=9&&h<21,ang=h=>h/24*Math.PI*2;
+function ringMesh(){return new THREE.InstancedMesh(new THREE.BoxGeometry(1.02,.5,1.5),new THREE.MeshStandardMaterial({roughness:.45,metalness:.1}),24)}
+function place(r,lift){for(let i=0;i<24;i++){const a=ang(i);V.set(Math.sin(a)*RAD,lift?lift[i]*.35:0,-Math.cos(a)*RAD);E.set(0,-a,0);Q.setFromEuler(E);M.compose(V,Q,SV);r.setMatrixAt(i,M)}r.instanceMatrix.needsUpdate=true}
+const main=new THREE.Group();sc.add(main);const ring=ringMesh();main.add(ring);
+const face=new THREE.Mesh(new THREE.CylinderGeometry(3.9,3.9,.12,48),new THREE.MeshStandardMaterial({color:0x101d49,roughness:.8}));face.position.y=-.2;main.add(face);
+const hand=new THREE.Mesh(new THREE.BoxGeometry(.09,.09,3.6),new THREE.MeshStandardMaterial({color:0xf3f1ea}));hand.geometry.translate(0,0,-1.8);hand.position.y=.05;main.add(hand);
+const cv=document.createElement('canvas');cv.width=512;cv.height=200;const cx=cv.getContext('2d'),tex=new THREE.CanvasTexture(cv);
+const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));lab.scale.set(5.2,2.03,1);lab.position.set(0,1.1,.4);main.add(lab);let lt='';
+function label(a,b,c){const k=a+b;if(k===lt)return;lt=k;cx.clearRect(0,0,512,200);cx.textAlign='center';cx.fillStyle='#f3f1ea';cx.font='800 84px system-ui,sans-serif';cx.fillText(a,256,96);cx.fillStyle=c||'#9aa6cf';cx.font='700 40px system-ui,sans-serif';cx.fillText(b,256,160);tex.needsUpdate=true}
+const cur=new Float32Array(24),lift=new Float32Array(24);
+const crowd=[[-15,-13,17],[15,-13,9],[0,-22,21]].map(p=>{const r=ringMesh();place(r);for(let i=0;i<24;i++)r.setColorAt(i,i<p[2]?cT:cS);r.instanceColor.needsUpdate=true;r.position.set(p[0],0,p[1]);r.scale.setScalar(.001);sc.add(r);return r});
+const ND=40,dots=new THREE.InstancedMesh(new THREE.SphereGeometry(.2,12,10),new THREE.MeshStandardMaterial({roughness:.4}),ND);main.add(dots);
+const NH=[21,22,22,23,23,0,0,1,6,7,8,22,23,21],dh=[],dt=[],off=[],rk=[];for(let j=0;j<ND;j++){const nt=(j*.618)%1<.68;dh.push(nt?NH[j%NH.length]:9+((j*5)%12));dt.push(9+((j*7)%12));off.push((j*.381966)%1);rk.push((j*.7548+.21)%1)}
+const P={cy:17,z:23,lz:6.5,ry:0,crowd:0,boost:0,ox:0,mm:0,ans:0},T={...P};let paid=0,miss=-1,mobile=innerWidth<860;
+const VW={hero:[17,23,6.5,0,0,0,0,0],stakes:[16,26,4.5,.3,0,0,7,.7],pain:[15,22,5,0,0,0,0,.5],prod:[19,29,9,0,0,0,8.5,0],mods:[14,25,4.5,.4,.3,1,0,.74],vision:[14,36,5,.2,1,1,6,.62],monday:[18,26,6,-.3,.4,1,9,.66],work:[14,25,4.5,.4,.2,1,0,.76],letter:[13,22,5,0,.3,1,7,.5]};
+const v2=document.getElementById('v2');
+window.__m={scene(n){const v=VW[n]||VW.hero,m=mobile?2.5:1;T.cy=v[0]*m;T.z=v[1]*m;T.lz=v[2]*(mobile?2.5:1);T.ry=v[3];T.crowd=v[4];T.boost=v[5];T.ox=mobile?0:v[6];v2.style.opacity=v[7]},set(mm,p,ms,an){T.mm=mm;paid=p;miss=ms;T.ans=an}};window.__m.scene('hero');
+function size(){mobile=innerWidth<860;R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now(),clock=5;
+const ez=x=>x*x*(3-2*x);
+function frame(now){const d=Math.min(.05,(now-t0)/1000);t0=now;if(!still)clock+=d;const k=1-Math.pow(.03,d);for(const p in P)P[p]+=(T[p]-P[p])*k;
+ const hr=(clock/48*24+22.6)%24,an=Math.max(P.ans,P.boost);
+ for(let i=0;i<24;i++){const tg=i<paid?1:0;cur[i]+=(tg-cur[i])*Math.min(1,d*4);lift[i]=cur[i]*P.mm;tmp.copy(isDay(i)?cA:cN);if(!isDay(i)&&Math.floor(hr)===i)tmp.lerp(cA,.25);t2.copy(cS).lerp(cT,cur[i]);if(i===miss)t2.copy(cX);tmp.lerp(t2,P.mm);ring.setColorAt(i,tmp)}
+ ring.instanceColor.needsUpdate=true;place(ring,lift);
+ hand.rotation.y=-ang(hr);hand.scale.setScalar(Math.max(.001,1-P.mm));
+ if(P.mm<.5)label((Math.floor(hr)%12||12)+(hr<12?' am':' pm'),isDay(Math.floor(hr))?'open':'closed',isDay(Math.floor(hr))?'#ffc24b':'#9aa6cf');else label(miss>=0?'Month '+(miss+1):paid>=24?'Paid in full':'Month '+Math.max(1,paid),miss>=0?'payment late':paid>=24?'24 of 24':'of 24','#'+(miss>=0?'ff6f6f':'25b8a2'));
+ for(let j=0;j<ND;j++){const u=(clock/9+off[j])%1,h=dh[j],a=ang(h),ok=isDay(h)||rk[j]<an;let x=Math.sin(a)*RAD,z=-Math.cos(a)*RAD,y=.75,s=1;
+  if(u<.25)y=.75+(1-ez(u/.25))*4.5;else if(u>.55){const w=ez((u-.55)/.45);if(ok){const b=ang(dt[j]);x+=(Math.sin(b)*RAD-x)*w;z+=(-Math.cos(b)*RAD-z)*w;y=.75+Math.sin(w*Math.PI)*2.2;s=w>.85?(1-w)/.15:1}else{y=.75-w*2.2;s=1-w}}
+  V.set(x,y,z);SV.setScalar(Math.max(.001,s*(1-P.mm)));M.compose(V,Q.identity(),SV);dots.setMatrixAt(j,M);dots.setColorAt(j,ok?(u>.5||isDay(h)?cT:tmp.set(0xf3f1ea)):(u>.55?cG:tmp.set(0xf3f1ea)))}
+ SV.set(1,1,1);dots.instanceMatrix.needsUpdate=true;dots.instanceColor.needsUpdate=true;
+ main.position.x=P.ox;main.rotation.y=P.ry+(still?0:Math.sin(now/5200)*.06);
+ cam.position.set(0,P.cy,P.z);cam.lookAt(0,0,P.lz);
+ crowd.forEach((c,i)=>{c.visible=P.crowd>.03;c.scale.setScalar(Math.max(.001,P.crowd*.8));c.rotation.y=now/9000+i});
+ R.render(sc,cam);requestAnimationFrame(frame);}requestAnimationFrame(frame);dispatchEvent(new Event('m-ready'));
+</script>
+<script>
+const $=s=>document.querySelector(s),W=()=>window.__m;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.2});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&W())W().scene(e.target.dataset.scene)}),{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('[data-scene]').forEach(e=>so.observe(e));
+const NEW={step:-1,lang:'',amt:'',pay:'',plan:false,paid:0,miss:-1,nudged:false,mates:false,rev:false},S={mode:'A',q:'',...NEW};
+$('#mon').innerHTML=Array.from({length:24},(_,i)=>'<div class="mc" id="c'+i+'">'+(i+1)+'</div>').join('');
+$('#nt').innerHTML=[9,7,4,2,1,0,2,3,5,6,7,8,9,7,8,9,8,9,10,11,10,12,14,11].map((v,i)=>'<div><i class="'+(i>=9&&i<21?'a':'')+'" style="--h:'+(v*7+6)+'"></i>'+(i%3?'':i)+'</div>').join('');
+function log(t){const d=document.createElement('div');d.textContent=t;const L=$('#log');L.prepend(d);while(L.children.length>6)L.lastChild.remove()}
+function kp(id,v){const e=$(id);e.textContent=v;e.classList.add('up');setTimeout(()=>e.classList.remove('up'),900)}
+function paint(){const B=S.mode==='B';for(let i=0;i<24;i++)$('#c'+i).className='mc'+(i<S.paid?' d':'')+(i===S.miss?' x':'')+(i===S.paid&&S.step>=2&&S.step<5&&S.miss<0?' c':'');
+ if(W())W().set(S.step>=2||(S.plan&&!B)?1:0,S.paid,S.miss,B?0:S.step>=0&&S.lang?1:0)}
+const chips=(a,k)=>'<div class="chips">'+a.map(v=>'<button class="chip'+(S[k]===v?' on':'')+'" data-k="'+k+'" data-v="'+v+'">'+v+'</button>').join('')+'</div>';
+const TL=()=>S.lang==='Taglish',price=()=>S.q.startsWith('How');
+function view(){const s=S.step,B=S.mode==='B',n=(S.amt.match(/\d+/)||['250'])[0];let h='';
+ if(s<0)h='<span class="when">10:40 pm, after her shift</span><h3>What does she ask?</h3><p>The clinic closed at nine. She opens WhatsApp anyway.</p>'+chips(['How much are braces?','Do you have a time on Friday?'],'q')+'<button class="go" id="next" '+(S.q?'':'disabled')+'>Send it at 10:40 pm</button>';
+ else if(B&&s>=3)h='<span class="when">Month seven, today</span><h3>The braces stay on and the plan stops</h3><p>She missed one payment and one visit in the same week. Nobody connected the two for a month. The treatment was right, and the clinic still lost seventeen months of it. Switch back and follow her again.</p><div class="sum"><div><b>6</b>of 24 months</div><div><b>0</b>friends referred</div><div><b>0</b>reviews</div></div><button class="go" id="again">Start with a new patient</button>';
+ else if(s==0)h='<span class="when">10:40 pm</span><h3>'+(B?'The message waits for morning':'An answer in her language, in seconds')+'</h3><p>'+(B?'Today it sits until the desk opens at nine. That is ten hours in which she can ask another clinic.':'The night desk answers from your own prices and your real diary. Pick how she writes.')+'</p>'+(B?'<div class="msg me"><b>10:40 pm</b>'+S.q+'</div>':chips(['English','Taglish'],'lang')+(S.lang?'<div class="msg me"><b>10:40 pm</b>'+(TL()?(price()?'Hi po, magkano po ang braces?':'Hi po, may slot po ba sa Friday?'):S.q)+'</div><div class="msg"><b>Magnify, 10:40 pm</b>'+(TL()?'Hello po. '+(price()?'Braces start at AED 299, with a monthly plan. ':'')+'May slot sa Friday, 4:30 pm. I-book ko na po?':'Hello. '+(price()?'Braces start at AED 299, with a monthly plan. ':'')+'Friday 4:30 pm is open. Shall I book it for you?')+'</div>':''))+'<button class="go" id="next" '+(B||S.lang?'':'disabled')+'>'+(B?'Morning comes':'She books Friday 4:30 pm')+'</button>';
+ else if(s==1)h='<span class="when">Friday, her first visit</span><h3>'+(B?'Her plan lives in a notebook':'A plan she can open')+'</h3><p>'+(B?'If she still comes, what she owes and when she is due are written at the desk. She cannot see either.':'Braces start at AED 299. The rest follows her payday, and each adjustment falls in the same week. Sample amounts.')+'</p>'+(B?'':'<div class="q">Monthly amount</div>'+chips(['AED 250 a month','AED 350 a month'],'amt')+'<div class="q">Her payday</div>'+chips(['The 1st','The 15th','The 28th'],'pay')+(S.plan?'<div class="row"><span>Start</span><b>AED 299, paid today</b></div><div class="row"><span>Then</span><b>'+S.amt+', due on '+S.pay.toLowerCase()+'</b></div><div class="row"><span>Adjustment visit</span><b>the same week, every month</b></div><div class="row"><span>She can see</span><b>balance, next visit, next payment</b></div>':''))+'<button class="go" id="next" '+(B||S.amt&&S.pay?'':'disabled')+'>'+(B||S.plan?'Months one to six':'Create her plan')+'</button>';
+ else if(s==2)h='<span class="when">Months one to six</span><h3>'+(B?'She pays when she remembers':'Payday, payment, adjustment')+'</h3><p>'+(B?'Today each month depends on her memory and on a call from the desk.':'On her payday she gets one message with the amount and a time to pick.')+'</p>'+(S.paid>0&&!B?'<div class="msg"><b>Magnify</b>Month '+S.paid+' of 24 is paid and your wire is adjusted. Next payment AED '+n+' on '+S.pay.toLowerCase()+'.</div><div class="msg me">Thank you</div>':'')+'<button class="go" id="next">'+(S.paid<6?'Run three months':'Month seven')+'</button>';
+ else if(s==3)h='<span class="when">Month seven</span><h3>A late payment and a missed visit, seen together</h3><p>The month turns red the same week. She gets one kind message, and one tap fixes both.</p><div class="msg"><b>Magnify</b>'+(TL()?'Hi po. ':'Hi. ')+'Your month 7 payment of AED '+n+' and your adjustment are both waiting. Tap to pay and take Friday 5:00 pm.</div>'+(S.nudged?'<div class="msg me">Paid. See you Friday</div>':'')+'<button class="go" id="next">'+(S.nudged?'Her flatmates':'She taps once')+'</button>';
+ else if(s==4)h='<span class="when">Month nine</span><h3>She brings her flatmates</h3><p>Her plan has a link to share. Friends who use it can book neighbouring times on the same day off.</p>'+(S.mates?'<div class="row"><span>Flatmate one</span><b>Scaling and Polishing, Friday 5:00 pm</b></div><div class="row"><span>Flatmate two</span><b>Tooth Whitening, Friday 5:30 pm</b></div><div class="msg"><b>New patients</b>Two bookings came from her link.</div>':'')+'<button class="go" id="next">'+(S.mates?'Month twenty four':'She shares her link')+'</button>';
+ else if(s==5)h='<span class="when">Month twenty four</span><h3>Paid in full, braces off</h3><p>The last payment and the last bracket land in the same week.</p>'+(S.rev?'<div class="row"><span>Her plan</span><b>24 of 24 payments</b></div><div class="row"><span>Retainer check</span><b>booked</b></div><div class="row"><span>Google review</span><b class="stars">★★★★★</b></div><div class="sum"><div><b>24</b>of 24 months</div><div><b>2</b>friends referred</div><div><b>1</b>review</div></div>':'')+'<button class="go" id="'+(S.rev?'again':'next')+'">'+(S.rev?'Start with a new patient':'Close her plan')+'</button>';
+ $('#card').innerHTML=h;paint()}
+$('#card').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){S[c.dataset.k]=c.dataset.v;view();return}
+ if(e.target.id==='again'){Object.assign(S,NEW,{q:''});log('The desk is closed. Waiting.');view();return}
+ if(e.target.id!=='next')return;const s=S.step,B=S.mode==='B';
+ if(s<0){log('10:40 pm. New WhatsApp question.');S.step=0}
+ else if(s==0){log(B?'9:05 am. The desk reads last night’s messages.':'10:41 pm. Booked Friday 4:30 pm.');S.step=1}
+ else if(s==1){if(B)S.step=2;else if(!S.plan){S.plan=true;kp('#k1',97);log('Plan created. 24 months, due on '+S.pay.toLowerCase()+'.')}else S.step=2}
+ else if(s==2){if(S.paid<6){S.paid+=3;if(!B){kp('#k2',31-S.paid/3);log('Month '+S.paid+' paid and adjusted.')}}else{S.miss=6;kp('#k3',10);S.step=3;log(B?'Month seven. No payment, no visit.':'Month seven late. Flagged the same week.')}}
+ else if(s==3){if(!S.nudged){S.nudged=true;S.miss=-1;S.paid=7;kp('#k3',9);log('Paid by link and rebooked.')}else{S.paid=9;S.step=4}}
+ else if(s==4){if(!S.mates){S.mates=true;log('Two new patients from her link.')}else{S.paid=24;S.step=5}}
+ else if(s==5){S.rev=true;kp('#k4',156);log('Plan closed. Review received.')}
+ view()});
+function sw(m){if(S.mode===m)return;const q=S.q;Object.assign(S,NEW,{mode:m,step:q?0:-1});$('#mA').classList.toggle('on',m==='A');$('#mB').classList.toggle('on',m==='B');if(q)log(m==='B'?'The same patient, the way it runs today.':'The same patient, with the night desk.');view()}
+$('#mA').onclick=()=>sw('A');$('#mB').onclick=()=>sw('B');
+view();addEventListener('m-ready',()=>{paint();W().scene('hero')});setTimeout(paint,600);
+</script>
+</body></html>
