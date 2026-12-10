@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glow, after the ad · a working demo by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0810;--ink:#f6ece6;--mute:#b9a7a3;--rose:#e9b8a4;--rose2:#f4d2c3;--plum:#3a1f33;--line:rgba(246,236,230,.12);--glass:rgba(22,13,20,.72);--ok:#9fe3c3;--warn:#ffcf8a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;display:block;width:100vw;height:100vh}
+.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,rgba(13,8,16,.85) 100%)}
+main{position:relative;z-index:2}
+.labels{position:fixed;inset:0;z-index:2;pointer-events:none}
+.lab{position:absolute;transform:translate(-50%,-140%);font:500 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--rose2);background:rgba(13,8,16,.6);border:1px solid rgba(233,184,164,.35);padding:4px 8px;border-radius:999px;white-space:nowrap;transition:opacity .4s,border-color .4s,color .4s}
+.lab.on{color:#fff;border-color:var(--rose);box-shadow:0 0 18px rgba(233,184,164,.5)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.01em}
+h1{font-size:clamp(44px,8vw,112px);line-height:.95}
+h2{font-size:clamp(32px,4.6vw,60px);line-height:1.02}
+h3{font-size:22px;font-weight:400}
+em{font-style:italic;color:var(--rose)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{position:relative;padding:120px 0}
+.kicker{font:600 11px Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+.scrim{background:linear-gradient(180deg,rgba(13,8,16,0),rgba(13,8,16,.78) 18%,rgba(13,8,16,.78) 82%,rgba(13,8,16,0))}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center;padding:18px 28px;background:linear-gradient(180deg,rgba(13,8,16,.85),transparent)}
+nav b{font-family:Fraunces;font-weight:400;font-size:20px;letter-spacing:.02em}
+nav span{font-size:12px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--rose);color:var(--ink);background:rgba(233,184,164,.08);padding:13px 22px;border-radius:999px;font:500 14px Inter;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--rose);color:#1a0f15}
+.btn.solid{background:var(--rose);color:#1a0f15}
+.btn.solid:hover{background:var(--rose2)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:12vh}
+#hero p.lead{max-width:540px;margin:26px 0 34px;font-size:18px;color:var(--mute)}
+.scrollhint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+/* stakes */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.stat{background:rgba(13,8,16,.82);padding:30px 24px}
+.stat b{display:block;font:300 64px/1 Fraunces}
+.stat span{font-size:13px;color:var(--mute)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 38s linear infinite;font:300 28px Fraunces;color:var(--rose2)}
+.marquee i{font-style:normal;color:var(--mute);margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* leaks */
+#leaks .grid{display:grid;grid-template-columns:5fr 7fr;gap:60px}
+#leaks .pin{position:sticky;top:120px;align-self:start}
+.leak{border-left:1px solid var(--line);padding:26px 24px 26px 28px;background:rgba(13,8,16,.72);border-radius:0 16px 16px 0;margin-bottom:40px;opacity:.28;transition:opacity .5s,border-color .5s}
+.leak.on{opacity:1;border-color:var(--rose)}
+.leak .n{font:300 15px Fraunces;color:var(--rose)}
+.leak h3{margin:6px 0 10px}
+.leak p{color:var(--mute)}
+.leak .fix{margin-top:14px;font-size:14px;color:var(--ok)}
+.leak code{font:500 13px ui-monospace,monospace;background:rgba(255,207,138,.12);color:var(--warn);padding:2px 6px;border-radius:4px}
+/* product */
+#sara{padding-top:80px}
+.prod{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;margin-top:40px}
+.prod>*{min-width:0}
+.phone{width:100%;max-width:380px;background:#140b12;border:1px solid rgba(233,184,164,.25);border-radius:38px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px rgba(233,184,164,.05)}
+.screen{border-radius:28px;background:linear-gradient(180deg,#1d1119,#120a10);min-height:600px;overflow:hidden;position:relative}
+.sbar{display:flex;justify-content:space-between;padding:12px 20px 6px;font-size:11px;color:var(--mute)}
+.stage{padding:10px 18px 20px}
+.stage .who{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--rose),#a76b7e);display:grid;place-items:center;font:600 13px Inter;color:#1a0f15}
+.ad{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.adimg{height:190px;background:radial-gradient(70% 80% at 60% 30%,#f4d2c3 0,#c98b8f 35%,#4a2338 75%);position:relative}
+.adimg:after{content:"50% OFF";position:absolute;left:16px;bottom:14px;font:600 34px Fraunces;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.adimg small{position:absolute;right:14px;top:12px;font-size:10px;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:99px}
+.adtxt{padding:12px 14px;font-size:13px;color:var(--mute)}
+.bubble{max-width:86%;padding:10px 13px;border-radius:16px;font-size:13.5px;margin:7px 0;animation:pop .35s ease}
+.bubble.them{background:#2a1925;border-bottom-left-radius:4px}
+.bubble.me{background:#5b3349;margin-left:auto;border-bottom-right-radius:4px}
+.bubble .t{display:block;font-size:10px;color:var(--mute);margin-top:3px}
+@keyframes pop{from{transform:translateY(8px);opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.chip{border:1px solid rgba(233,184,164,.4);border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer;background:transparent;color:var(--ink)}
+.chip:hover,.chip.sel{background:var(--rose);color:#1a0f15}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.slot{padding:9px 0;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:12.5px;cursor:pointer;background:transparent;color:var(--ink)}
+.slot.busy{opacity:.25;text-decoration:line-through;pointer-events:none}
+.slot:hover{border-color:var(--rose)}
+.cmp{position:relative;height:200px;border-radius:16px;overflow:hidden;margin:8px 0;user-select:none;touch-action:none}
+.cmp .a,.cmp .b{position:absolute;inset:0}
+.cmp .a{background:radial-gradient(60% 70% at 50% 45%,#d9a38f,#9c6a62 60%,#5a3a3a)}
+.cmp .a:before{content:"";position:absolute;inset:0;background:radial-gradient(3px 3px at 30% 40%,#7a4a40 50%,transparent 51%),radial-gradient(4px 4px at 60% 55%,#7a4a40 50%,transparent 51%),radial-gradient(3px 3px at 45% 65%,#7a4a40 50%,transparent 51%),radial-gradient(2px 2px at 70% 35%,#7a4a40 50%,transparent 51%);opacity:.9}
+.cmp .b{background:radial-gradient(60% 70% at 50% 45%,#f6d3c3,#d9a492 60%,#8d6158);clip-path:inset(0 0 0 50%)}
+.cmp .b:after{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 45% 35%,rgba(255,255,255,.35),transparent)}
+.cmp .h{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 12px #fff}
+.cmp .tag{position:absolute;bottom:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:99px}
+.ring{display:flex;justify-content:center;margin:6px 0 4px}
+.ring svg{width:170px;height:170px}
+.pk{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin:4px 0}
+.note{font-size:11.5px;color:var(--mute);margin-top:10px}
+/* console */
+.console{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.rail{display:flex;gap:0;overflow-x:auto;padding-bottom:4px}
+.st{flex:1;min-width:0;text-align:center;font-size:11.5px;color:var(--mute);position:relative;padding-top:26px}
+.st:before{content:"";position:absolute;top:8px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:1px solid var(--mute);background:var(--bg)}
+.st:after{content:"";position:absolute;top:14px;left:calc(50% + 8px);right:calc(-50% + 8px);height:1px;background:var(--line)}
+.st:last-child:after{display:none}
+.st.done{color:var(--ink)}
+.st.done:before{background:var(--rose);border-color:var(--rose)}
+.st.now{color:var(--rose2)}
+.st.now:before{border-color:var(--rose);box-shadow:0 0 0 5px rgba(233,184,164,.18)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(13,8,16,.5)}
+.card h4{font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:12px}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:220px;overflow:hidden}
+.fi{font-size:12.5px;display:flex;justify-content:space-between;gap:8px;animation:pop .4s}
+.fi span{color:var(--mute);white-space:nowrap}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.br{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;transition:.4s}
+.br b{display:block;font:300 26px Fraunces}
+.br.on{border-color:var(--rose);background:rgba(233,184,164,.08)}
+.attr{width:100%;font-size:12.5px;border-collapse:collapse}
+.attr td{padding:7px 0;border-bottom:1px solid var(--line)}
+.attr td:last-child{text-align:right;color:var(--rose2)}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--rose);width:0;transition:width .8s}
+.drawer{border:1px dashed rgba(233,184,164,.35);border-radius:16px;padding:16px;font-size:13.5px;color:var(--mute)}
+.drawer b{color:var(--ink)}
+/* modules */
+#modules .track{display:flex;gap:20px;overflow-x:auto;padding:40px 28px 20px;scroll-snap-type:x mandatory;max-width:100vw}
+.track>.mod:first-child{margin-left:max(0px,calc((100vw - 1180px)/2))}
+.mod{flex:0 0 330px;scroll-snap-align:start;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:360px;display:flex;flex-direction:column}
+.mod .vis{height:140px;border-radius:14px;background:rgba(13,8,16,.6);border:1px solid var(--line);margin:16px 0;position:relative;overflow:hidden}
+.mod p{color:var(--mute);font-size:14px}
+.mod .num{font:300 14px Fraunces;color:var(--rose)}
+/* future */
+.tl{position:relative;margin-top:50px}
+.yr{display:grid;grid-template-columns:140px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line);opacity:.3;transition:opacity .5s}
+.yr.on{opacity:1}
+.yr b{font:300 54px/1 Fraunces;color:var(--rose)}
+.yr ul{list-style:none}
+.yr li{padding:6px 0 6px 20px;position:relative;color:var(--ink)}
+.yr li:before{content:"";position:absolute;left:0;top:15px;width:8px;height:1px;background:var(--rose)}
+.yr li small{display:block;color:var(--mute);font-size:13.5px}
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.how div{border-top:1px solid var(--rose);padding-top:18px}
+.how p{color:var(--mute);font-size:14.5px;margin-top:8px}
+/* letter */
+.letter{max-width:720px;margin:0 auto;background:rgba(246,236,230,.96);color:#2a1a22;border-radius:6px;padding:56px 60px;font:400 18px/1.7 Fraunces;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.letter p{margin-bottom:18px}
+.letter .sig{font-style:italic;font-size:26px;margin-top:28px}
+footer{position:relative;z-index:2;text-align:center;padding:60px 20px 80px;color:var(--mute);font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);z-index:9;background:var(--rose);color:#1a0f15;padding:12px 20px;border-radius:999px;font:500 14px Inter;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+@media (max-width:900px){
+ .stats{grid-template-columns:1fr 1fr}
+ #leaks .grid{grid-template-columns:1fr;gap:10px}
+ #leaks .pin{position:relative;top:0}
+ .prod{grid-template-columns:minmax(0,1fr)}
+ .phone{margin:0 auto}
+ .cgrid{grid-template-columns:minmax(0,1fr)}
+ .how{grid-template-columns:1fr}
+ .yr{grid-template-columns:1fr;gap:10px}
+ .letter{padding:36px 26px;font-size:16.5px}
+ .lab{display:none}
+ .st{font-size:10px}
+ nav span{display:none}
+ section{padding:90px 0}
+ .wrap{padding:0 20px}
+ .stat b{font-size:46px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="vign"></div>
+<div class="labels" id="labels"></div>
+<nav><b>Glow</b><span>A working demo by The Beyond Horizon</span></nav>
+
+<main>
+<!-- 1 HERO -->
+<section id="hero" data-cam="hero">
+ <div class="wrap">
+  <div class="kicker">Glow Aesthetics Dermatology Clinic · Dubai</div>
+  <h1>Four branches.<br><em>One client</em> at a time.</h1>
+  <p class="lead">Your ads bring women in every hour. This is what Glow looks like when every one of them is caught, booked at the right branch, and still coming back a year later.</p>
+  <a class="btn solid" href="#sara">Follow one client from the ad</a>
+ </div>
+ <div class="scrollhint">Scroll</div>
+</section>
+
+<!-- 2 STAKES -->
+<section id="stakes" data-cam="stakes" class="scrim">
+ <div class="wrap">
+  <div class="kicker">What Glow already has</div>
+  <h2>The demand is there.<br>Your ads prove it every day.</h2>
+  <div class="stats">
+   <div class="stat"><b data-count="47">0</b><span>ads live this week</span></div>
+   <div class="stat"><b data-count="4">0</b><span>branches across Dubai</span></div>
+   <div class="stat"><b data-count="10">0</b><span>sessions in a package clients renew</span></div>
+   <div class="stat"><b data-count="8">0</b><span>phone numbers on one homepage</span></div>
+  </div>
+ </div>
+ <div class="marquee"><div>HydraFacial <i>✦</i> IV drips <i>✦</i> Laser hair removal <i>✦</i> Buy one get one <i>✦</i> 50% off first visit <i>✦</i> Al Barsha <i>✦</i> BurJuman Mall <i>✦</i> Sahara Mall <i>✦</i> Deira City Centre <i>✦</i> HydraFacial <i>✦</i> IV drips <i>✦</i> Laser hair removal <i>✦</i> Buy one get one <i>✦</i> 50% off first visit <i>✦</i> Al Barsha <i>✦</i> BurJuman Mall <i>✦</i> Sahara Mall <i>✦</i> Deira City Centre <i>✦</i></div></div>
+</section>
+
+<!-- 3 LEAKS -->
+<section id="leaks" data-cam="leaks" class="scrim">
+ <div class="wrap grid">
+  <div class="pin">
+   <div class="kicker">Where clients slip away</div>
+   <h2>Every ad pays for a click.<br><em>Some never arrive.</em></h2>
+   <p style="color:var(--mute);margin-top:18px">We went through your ads, your site and your reviews. Four places where a woman who wanted to book ends up not booking.</p>
+  </div>
+  <div>
+   <div class="leak"><div class="n">01</div><h3>The booking button that cannot ring</h3><p>Book Appointment under Meet Our Doctors dials <code>+971 0565487001</code>. The extra 0 after the country code makes that call fail on many phones, right at the moment she decided to book.</p><div class="fix">With us, every button is tested before an ad goes live.</div></div>
+   <div class="leak"><div class="n">02</div><h3>Eight numbers, no single memory</h3><p>The homepage lists eight numbers and the WhatsApp on your ads is another one. She messages one, calls another, and has to explain herself from zero.</p><div class="fix">One inbox for all four branches. Every chat knows her history.</div></div>
+   <div class="leak"><div class="n">03</div><h3>The discount that never becomes a client</h3><p>50% off and buy one get one bring first timers. Nothing follows up after the first visit, so many come once, enjoy it, and never hear from Glow again.</p><div class="fix">A two week journey from first visit to first package.</div></div>
+   <div class="leak"><div class="n">04</div><h3>Renewals that rely on memory</h3><p>Reviews talk about packages of ten HydraFacial or IV sessions, renewed again and again. That is your best revenue, and today it depends on the front desk remembering who is running low.</p><div class="fix">Sessions left in her pocket, renewal offered at two left.</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 PRODUCT -->
+<section id="sara" data-cam="sara" class="scrim">
+ <div class="wrap">
+  <div class="kicker">The working part · tap through it</div>
+  <h2>Follow Sara, from the ad<br>to her <em>second package</em>.</h2>
+  <p style="color:var(--mute);margin-top:14px;max-width:640px">Left is what Sara sees on her phone. Right is what Glow sees. Behind the page, the city lights her branch and her package ring fills as she comes back.</p>
+  <div class="prod">
+   <div class="phone"><div class="screen"><div class="sbar"><span id="clock">19:42</span><span>WhatsApp · Glow</span></div><div class="stage" id="stage"></div></div></div>
+   <div class="console">
+    <div class="rail" id="rail"></div>
+    <div class="drawer" id="drawer"></div>
+    <div class="cgrid">
+     <div class="card"><h4>Live across Glow</h4><div class="feed" id="feed"></div></div>
+     <div class="card"><h4>Today by branch</h4><div class="branches" id="brs"></div></div>
+     <div class="card"><h4>Which ad brought her</h4><table class="attr" id="attr"></table></div>
+     <div class="card"><h4>Packages running low</h4><div id="low"></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 MODULES -->
+<section id="modules" data-cam="modules">
+ <div class="wrap"><div class="kicker">Everything Glow runs on</div><h2>Six systems. <em>One Glow.</em></h2><p style="color:var(--mute);margin-top:14px">Drag sideways. Each one is something we build, connect to the rest, and keep running for you.</p></div>
+ <div class="track">
+  <div class="mod"><span class="num">01</span><h3>One inbox, four branches</h3><div class="vis"><canvas class="mv" data-k="inbox"></canvas></div><p>WhatsApp, Instagram and Messenger in one place. Each chat goes to the nearest branch with her history attached, answered in under a minute.</p></div>
+  <div class="mod"><span class="num">02</span><h3>Packages in the Glow app</h3><div class="vis"><canvas class="mv" data-k="ring"></canvas></div><p>Inside the app you already have. Sessions left, next booking in one tap, renewal at two left, gift a session to a friend.</p></div>
+  <div class="mod"><span class="num">03</span><h3>Ad to booking to package</h3><div class="vis"><canvas class="mv" data-k="funnel"></canvas></div><p>All 47 ads tracked past the click. See which creative brings packages, not just messages, and move the budget there.</p></div>
+  <div class="mod"><span class="num">04</span><h3>Skin journal</h3><div class="vis"><canvas class="mv" data-k="journal"></canvas></div><p>Before and after photos on one timeline per client, shared with her after each session. The proof that makes her renew.</p></div>
+  <div class="mod"><span class="num">05</span><h3>Rooms, devices and staff</h3><div class="vis"><canvas class="mv" data-k="rooms"></canvas></div><p>Every HydraFacial machine, laser and IV chair across four branches scheduled together, so no slot sits empty and no therapist is double booked.</p></div>
+  <div class="mod"><span class="num">06</span><h3>The owner's Monday screen</h3><div class="vis"><canvas class="mv" data-k="owner"></canvas></div><p>Bookings, packages sold, renewals due and the best ad, per branch, before the week starts.</p></div>
+ </div>
+</section>
+
+<!-- 6 FUTURE -->
+<section id="future" data-cam="future" class="scrim">
+ <div class="wrap">
+  <div class="kicker">Glow, three years from now</div>
+  <h2>From four clinics<br>to <em>the</em> name in Dubai skin.</h2>
+  <div class="tl">
+   <div class="yr"><b>2027</b><ul><li>Every package lives in the Glow app<small>Clients book, track and renew themselves. The front desk stops chasing.</small></li><li>Glow Circle membership<small>A monthly plan with one treatment a month and member prices. Revenue that arrives on the 1st, every month.</small></li></ul></div>
+   <div class="yr"><b>2028</b><ul><li>AI skin consult from a selfie<small>A woman sees your ad, sends a photo, and gets a treatment plan and a booking before she has spoken to anyone.</small></li><li>Branches five and six open on the same system<small>A new branch is live on day one with the inbox, rooms and packages already running.</small></li></ul></div>
+   <div class="yr"><b>2029</b><ul><li>Glow at home<small>IV drips and skin boosters booked to her villa, routed like the best delivery apps.</small></li><li>Your own skincare line, reordered automatically<small>The journal knows what she uses and when she runs out.</small></li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 HOW -->
+<section id="how" data-cam="how">
+ <div class="wrap">
+  <div class="kicker">How we would work with Glow</div>
+  <h2>Not a vendor.<br><em>Your tech team, for years.</em></h2>
+  <div class="how">
+   <div><h3>One step at a time</h3><p>We start with what pays back fastest, the inbox and the renewal engine, then grow it phase by phase as Glow grows.</p></div>
+   <div><h3>Working software every two weeks</h3><p>You see real screens your staff can use, not slides. Your front desk tells us what to change and we change it.</p></div>
+   <div><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who still writes the code himself, with a team behind him that has built production systems for years.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 LETTER -->
+<section id="letter" data-cam="letter">
+ <div class="wrap">
+  <div class="letter">
+   <p>Dear Glow team,</p>
+   <p>You have already done the hardest part. Four branches, forty seven ads, and clients who love you enough to buy ten sessions and come back for ten more.</p>
+   <p>What is missing is the system that holds on to all of it. The click that should become a booking, the first visit that should become a package, the package that should renew without anyone having to remember.</p>
+   <p>That is what we build, and we would like to build it with you for years, not hand it over and leave. If any part of this page made you think "we need that", tell me which one and we will start there.</p>
+   <p class="sig">Mohit</p>
+   <p style="font-size:14px;margin:0">The Beyond Horizon</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer>Built for Glow Aesthetics Dermatology Clinic by The Beyond Horizon. Branches, treatments and offers are Glow's own, as published. Client names, times and counts are sample data.</footer>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import * as THREE from 'three';
+history.scrollRestoration='manual';window.scrollTo(0,0);
+const mob=matchMedia('(max-width:900px)').matches;
+const $=s=>document.querySelector(s);
+const toast=(t)=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+
+/* ---------------- 3D BACKGROUND ---------------- */
+const cv=$('#bg');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:!mob,alpha:false});
+R.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.6));R.setSize(innerWidth,innerHeight);
+R.setClearColor(0x0d0810);
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x0d0810,0.012);
+const C=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,400);
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,230,215,.7)');r.addColorStop(1,'rgba(255,200,180,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+
+// city of lights
+const N=mob?7000:16000;const cp=new Float32Array(N*3),cc=new Float32Array(N*3),cs=new Float32Array(N);
+const coast=x=>-6+Math.sin(x*0.07)*6+x*0.18; // sea line
+const BR=[{n:'Al Barsha',p:[-26,0,6]},{n:'BurJuman Mall',p:[4,0,-6]},{n:'Deira City Centre',p:[14,0,-16]},{n:'Sahara Mall',p:[34,0,-30]}];
+for(let i=0;i<N;i++){let x,z;do{x=(Math.random()-.5)*150;z=(Math.random()-.5)*120}while(z<coast(x)-40+Math.random()*2&&false);
+ // density: near roads and branches
+ if(Math.random()<.35){const b=BR[Math.random()*4|0];x=b.p[0]+(Math.random()-.5)*22*Math.random();z=b.p[2]+(Math.random()-.5)*22*Math.random()}
+ if(Math.random()<.2){x=(Math.random()-.5)*150;z=x*-0.55+(Math.random()-.5)*2} // sheikh zayed road
+ const sea=z>coast(x)+18;
+ cp[i*3]=x;cp[i*3+1]=sea?-50:Math.random()<.04?Math.random()*6:Math.random()*.4;cp[i*3+2]=z;
+ const w=Math.random();const col=w<.6?[1,.78,.62]:w<.85?[.95,.72,.75]:[.7,.75,1];const k=.35+Math.random()*.65;
+ cc[i*3]=col[0]*k;cc[i*3+1]=col[1]*k;cc[i*3+2]=col[2]*k;cs[i]=Math.random();}
+const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.BufferAttribute(cp,3));cg.setAttribute('color',new THREE.BufferAttribute(cc,3));cg.setAttribute('seed',new THREE.BufferAttribute(cs,1));
+const cm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,uniforms:{t:{value:0},tex:{value:glowTex},px:{value:R.getPixelRatio()}},
+vertexShader:`attribute float seed;varying vec3 vC;varying float vA;uniform float t;uniform float px;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;float tw=.6+.4*sin(t*1.5+seed*40.);vA=tw;gl_PointSize=(1.6+seed*2.4)*px*(60./-mv.z);}`,
+fragmentShader:`uniform sampler2D tex;varying vec3 vC;varying float vA;void main(){vec4 c=texture2D(tex,gl_PointCoord);gl_FragColor=vec4(vC,c.a*vA);}`});
+S.add(new THREE.Points(cg,cm));
+// sea shimmer line
+{const pts=[];for(let x=-80;x<=80;x+=1)pts.push(new THREE.Vector3(x,0,coast(x)+18));const g=new THREE.BufferGeometry().setFromPoints(pts);S.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0x6d8cff,transparent:true,opacity:.35})))}
+// ground haze
+{const g=new THREE.PlaneGeometry(400,400);const m=new THREE.MeshBasicMaterial({color:0x1a0f18});const p=new THREE.Mesh(g,m);p.rotation.x=-Math.PI/2;p.position.y=-.2;S.add(p)}
+
+// branch beacons
+const beacons=BR.map((b,i)=>{const grp=new THREE.Group();grp.position.set(...b.p);
+ const col=new THREE.Mesh(new THREE.CylinderGeometry(.15,.6,40,16,1,true),new THREE.MeshBasicMaterial({color:0xe9b8a4,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));col.position.y=20;grp.add(col);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffd9c8,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(6,6,1);sp.position.y=.6;grp.add(sp);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(2.2,2.4,64),new THREE.MeshBasicMaterial({color:0xe9b8a4,transparent:true,opacity:.5,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.1;grp.add(ring);
+ S.add(grp);return {grp,col,sp,ring,on:0,b};});
+// labels
+const labEl=$('#labels');beacons.forEach(b=>{const d=document.createElement('div');d.className='lab';d.textContent=b.b.n;labEl.appendChild(d);b.lab=d});
+
+// ad particles: fall from sky into branches
+const AN=mob?260:600;const ap=new Float32Array(AN*3);const ad=[];
+for(let i=0;i<AN;i++){ad.push(newAd());const a=ad[i];ap[i*3]=a.x;ap[i*3+1]=a.y;ap[i*3+2]=a.z}
+function newAd(){const t=Math.random()*4|0;return {x:(Math.random()-.5)*120,y:30+Math.random()*30,z:(Math.random()-.5)*90,t,v:.08+Math.random()*.12,leak:Math.random(),life:0}}
+const ag=new THREE.BufferGeometry();ag.setAttribute('position',new THREE.BufferAttribute(ap,3));
+const am=new THREE.PointsMaterial({size:mob?1.1:.9,map:glowTex,color:0xffc7b3,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.9});
+S.add(new THREE.Points(ag,am));
+// package ring (10 beads)
+const pring=new THREE.Group();const beads=[];
+{const tor=new THREE.Mesh(new THREE.TorusGeometry(4,.05,8,120),new THREE.MeshBasicMaterial({color:0xe9b8a4,transparent:true,opacity:.5}));pring.add(tor);
+ for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0x6b4a55,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));s.position.set(Math.cos(a)*4,Math.sin(a)*4,0);s.scale.set(1.4,1.4,1);pring.add(s);beads.push(s)}}
+pring.visible=false;S.add(pring);
+// future beacons (5 and 6)
+const fut=[[-48,0,24],[50,0,-44]].map(p=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.15,.6,40,16,1,true),new THREE.MeshBasicMaterial({color:0x9fe3c3,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));c.position.set(p[0],20,p[2]);c.scale.y=.01;S.add(c);return c});
+
+// camera rigs per section
+const CAMS={hero:{p:[-10,34,58],l:[4,0,-6]},stakes:{p:[30,48,40],l:[4,0,-8]},leaks:{p:[-4,16,26],l:[4,2,-6]},sara:{p:[-36,14,22],l:[-24,4,4]},modules:{p:[0,70,30],l:[4,0,-8]},future:{p:[10,60,80],l:[4,0,-10]},how:{p:[-60,30,40],l:[0,0,-6]},letter:{p:[0,90,10],l:[0,0,-10]}};
+let camT={p:new THREE.Vector3(...CAMS.hero.p),l:new THREE.Vector3(...CAMS.hero.l)};const camL=camT.l.clone();C.position.copy(camT.p);
+let mode='hero';
+function setCam(k){mode=k;const c=CAMS[k];camT.p.set(...c.p);camT.l.set(...c.l)}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const k=e.target.dataset.cam;if(k==='sara'){const b=BR[saraBranch];CAMS.sara.p=[b.p[0]-12,14,b.p[2]+18];CAMS.sara.l=[b.p[0],5,b.p[2]]}setCam(k)}})},{threshold:.35});
+document.querySelectorAll('[data-cam]').forEach(s=>io.observe(s));
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+
+let saraBranch=0,beadsLit=0,hiBranch=-1;
+const v3=new THREE.Vector3();let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;cm.uniforms.t.value=now/1000;
+ C.position.lerp(v3.set(camT.p.x+mx*6,camT.p.y-my*4,camT.p.z),.03);camL.lerp(camT.l,.04);C.lookAt(camL);
+ // ads
+ const leakMode=mode==='leaks';
+ for(let i=0;i<AN;i++){const a=ad[i];const b=BR[a.t].p;a.life+=dt;
+  const leaking=leakMode&&a.leak<.35;
+  if(leaking){a.x+=(a.x>b[0]?1:-1)*.12;a.y-=a.v*.6;}
+  else{a.x+=(b[0]-a.x)*.012;a.z+=(b[2]-a.z)*.012;a.y-=a.v;}
+  if(a.y<.4){if(!leaking)beacons[a.t].on=1;Object.assign(a,newAd())}
+  ap[i*3]=a.x;ap[i*3+1]=a.y;ap[i*3+2]=a.z}
+ ag.attributes.position.needsUpdate=true;
+ beacons.forEach((b,i)=>{b.on*=.94;const hi=i===hiBranch?1:0;const k=.18+b.on*.25+hi*.45;b.col.material.opacity=k;b.sp.scale.setScalar(5+b.on*3+hi*6);b.ring.scale.setScalar(1+((now/1000+i)%2)*1.2);b.ring.material.opacity=.5*(1-((now/1000+i)%2)/2);
+  v3.copy(b.grp.position);v3.y+=3;v3.project(C);const vis=v3.z<1&&(mode==='hero'||mode==='sara');b.lab.style.opacity=vis?1:0;b.lab.style.left=(v3.x*.5+.5)*innerWidth+'px';b.lab.style.top=(-v3.y*.5+.5)*innerHeight+'px';b.lab.classList.toggle('on',hi===1)});
+ // package ring
+ pring.visible=mode==='sara'&&beadsLit>=0&&saraStep>=6;const bp=BR[saraBranch].p;pring.position.set(bp[0],9,bp[2]);pring.lookAt(C.position);pring.rotateZ(now/4000);
+ beads.forEach((s,i)=>{const lit=i<beadsLit;s.material.color.setHex(lit?(beadsLit>=8&&i>=8?0xffcf8a:0xffd9c8):0x5a3a48);s.scale.setScalar(lit?1.9+Math.sin(now/300+i)*.15:1.2)});
+ // future
+ fut.forEach(f=>{const on=mode==='future'||mode==='how'||mode==='letter';f.scale.y+=((on?1:.01)-f.scale.y)*.03;f.material.opacity+=((on?.3:0)-f.material.opacity)*.05});
+ R.render(S,C);requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* ---------------- STAKES counters ---------------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count;let v=0;const st=performance.now();(function f(n){v=Math.min(1,(n-st)/1400);el.textContent=Math.round(to*(1-Math.pow(1-v,3)));if(v<1)requestAnimationFrame(f)})(st)});cio.unobserve(e.target)}),{threshold:.4});
+cio.observe($('#stakes'));
+/* leaks light up */
+const lio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-40% 0px -40% 0px'});
+document.querySelectorAll('.leak').forEach(l=>lio.observe(l));
+const yio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});
+document.querySelectorAll('.yr').forEach(l=>yio.observe(l));
+
+/* ---------------- SARA journey ---------------- */
+const STEPS=['Ad tap','Reply','Branch','Slot','Visit','Package','Sessions','Renewal'];
+let saraStep=0;const stage=$('#stage');
+const AREAS=[['Al Barsha / JVC',0],['Karama / Bur Dubai',1],['Deira / Garhoud',2],['Sharjah / Al Nahda',3]];
+const brCount=[11,9,10,7];const attr={'50% off HydraFacial':[14,3],'Buy one get one IV':[9,2],'Laser full body':[6,1]};
+const feedItems=[['Renewal sent to Joy P.','BurJuman · 2 min'],['IV package booked','Al Barsha · 6 min'],['First visit from BOGO ad','Sahara Mall · 9 min'],['Chat answered in 38s','Deira · 11 min']];
+function rail(){$('#rail').innerHTML=STEPS.map((s,i)=>`<div class="st ${i<saraStep?'done':i===saraStep?'now':''}">${s}</div>`).join('')}
+function feed(t,s){feedItems.unshift([t,s]);feedItems.length=7;$('#feed').innerHTML=feedItems.map(f=>`<div class="fi">${f[0]}<span>${f[1]}</span></div>`).join('')}
+function brs(){$('#brs').innerHTML=BR.map((b,i)=>`<div class="br ${i===hiBranch?'on':''}">${b.n}<b>${brCount[i]}</b>bookings today</div>`).join('')}
+function attrT(){const mx=Math.max(...Object.values(attr).map(v=>v[0]));$('#attr').innerHTML=Object.entries(attr).map(([k,v])=>`<tr><td>${k}<div class="bar"><i style="width:${v[0]/mx*100}%"></i></div></td><td>${v[0]} booked<br><small style="color:var(--mute)">${v[1]} package${v[1]===1?'':'s'}</small></td></tr>`).join('')}
+let low=[['Joy P.','HydraFacial','2 left','Renewal sent'],['Nadia S.','IV drips','1 left','Due today'],['Reem A.','Laser','2 left','Renewal sent']];
+function lowT(){$('#low').innerHTML=low.map(l=>`<div class="fi">${l[0]} · ${l[1]}<span>${l[2]} · ${l[3]}</span></div>`).join('')}
+function drawer(h){$('#drawer').innerHTML=h}
+function bub(who,html,t){const d=document.createElement('div');d.className='bubble '+who;d.innerHTML=html+(t?`<span class="t">${t}</span>`:'');stage.appendChild(d);stage.scrollTop=1e6;return d}
+function btnRow(html){const d=document.createElement('div');d.className='chips';d.innerHTML=html;stage.appendChild(d);return d}
+function clear(){stage.innerHTML=''}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function go(n){saraStep=n;rail();render()}
+async function render(){
+ const s=saraStep;
+ if(s===0){clear();stage.innerHTML=`<div class="who"><div class="av">G</div><div><b style="font-size:13px">Glow Aesthetics</b><div style="font-size:11px;color:var(--mute)">Sponsored</div></div></div><div class="ad"><div class="adimg"><small>Instagram</small></div><div class="adtxt">HydraFacial at half price on your first visit. Four branches across Dubai.</div></div><div class="chips" style="margin-top:14px"><button class="btn solid" id="tapad" style="width:100%;justify-content:center">Send message</button></div><p class="note">Sara, 29, scrolling at 19:42. This is one of your 47 ads.</p>`;
+  $('#tapad').onclick=()=>{attr['50% off HydraFacial'][0]++;attrT();feed('New chat from 50% off HydraFacial ad','just now');go(1)};
+  drawer(`<b>Step 1.</b> Every ad gets its own tag. When Sara taps, Glow already knows which ad, which creative and which audience brought her.`);hiBranch=-1;brs()}
+ if(s===1){clear();bub('me','Hi, is the HydraFacial offer still on?','19:42');await wait(700);bub('them','Hi Sara, yes it is, half price on your first HydraFacial ✨ Where in Dubai are you, so we book you at the closest Glow?','19:42 · replied in 21s');
+  const r=btnRow(AREAS.map((a,i)=>`<button class="chip" data-i="${i}">${a[0]}</button>`).join(''));r.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{saraBranch=+c.dataset.i;hiBranch=saraBranch;CAMS.sara.p=[BR[saraBranch].p[0]-12,14,BR[saraBranch].p[2]+18];CAMS.sara.l=[BR[saraBranch].p[0],5,BR[saraBranch].p[2]];setCam('sara');brs();feed(`Chat routed to ${BR[saraBranch].n}`,'just now');go(2)});
+  drawer(`<b>Step 2.</b> One inbox answers in seconds, in the same voice, on the number from the ad. No eight numbers, no starting again.`)}
+ if(s===2){bub('me',AREAS[saraBranch][0],'19:43');await wait(600);bub('them',`Perfect, our <b>${BR[saraBranch].n}</b> branch is closest to you. Here are tomorrow's free times for HydraFacial:`,'19:43');
+  const d=document.createElement('div');d.className='slots';const T=['11:00','12:30','14:00','16:30','18:00','19:30'];const busy=[1,4];d.innerHTML=T.map((t,i)=>`<button class="slot ${busy.includes(i)?'busy':''}">${t}</button>`).join('');stage.appendChild(d);
+  d.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{saraSlot=b.textContent;go(3)});
+  drawer(`<b>Step 3.</b> The branch lights up behind this page. These are real free times from ${BR[saraBranch].n}'s HydraFacial machine and therapists, not a request for a call back.`)}
+ if(s===3){bub('me',saraSlot+' please','19:43');await wait(600);bub('them',`Booked ✨ HydraFacial tomorrow at <b>${saraSlot}</b>, ${BR[saraBranch].n}. We will send directions and a reminder 2 hours before.`,'19:43');brCount[saraBranch]++;brs();feed(`Booked ${saraSlot} HydraFacial`,BR[saraBranch].n+' · just now');
+  btnRow(`<button class="btn" id="nx">Next day, after her visit →</button>`);$('#nx').onclick=()=>go(4);
+  drawer(`<b>Step 4.</b> From ad tap to confirmed booking in under two minutes, with no one at the desk lifting a phone.`)}
+ if(s===4){clear();bub('them','Hi Sara, thank you for coming in today. Here is your skin, before and after. Drag the line.','Tomorrow 15:10');
+  const c=document.createElement('div');c.className='cmp';c.innerHTML='<div class="a"></div><div class="b"></div><div class="h"></div><span class="tag" style="left:8px">Before</span><span class="tag" style="right:8px">After</span>';stage.appendChild(c);
+  const mv=e=>{const r=c.getBoundingClientRect();const x=Math.max(0,Math.min(1,((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width));c.querySelector('.b').style.clipPath=`inset(0 0 0 ${x*100}%)`;c.querySelector('.h').style.left=x*100+'%'};
+  c.addEventListener('pointerdown',e=>{mv(e);c.onpointermove=mv});addEventListener('pointerup',()=>c.onpointermove=null);
+  await wait(500);bub('them','Most clients see this glow last with a session every two weeks. Want to keep it going?','15:10');btnRow(`<button class="chip" id="pk">Show me the package</button>`);$('#pk').onclick=()=>go(5);
+  drawer(`<b>Step 5.</b> The skin journal. Her own before and after, sent the same day, is what turns a discount visit into a decision.`)}
+ if(s===5){bub('me','Show me the package','15:12');await wait(600);bub('them','HydraFacial package, 10 sessions, one every two weeks at your branch. Your first one today counts as session 1, and your next 4 slots are already held for you.','15:12');
+  btnRow(`<button class="btn solid" id="buy">Start my package</button>`);$('#buy').onclick=()=>{attr['50% off HydraFacial'][1]++;attrT();feed('Package started from 50% off ad',BR[saraBranch].n+' · just now');beadsLit=1;go(6)};
+  drawer(`<b>Step 6.</b> The offer arrives while the result is on her face, with times already held. No front desk has to remember to ask.`)}
+ if(s===6){clear();stage.innerHTML=`<div style="text-align:center;margin-top:6px"><b style="font:400 20px Fraunces">Sara's HydraFacial</b><div style="font-size:12px;color:var(--mute)">${BR[saraBranch].n} · in the Glow app</div></div><div class="ring" id="ringsvg"></div><div class="pk"><span>Sessions used</span><b id="used"></b></div><div class="pk"><span>Next session</span><b id="nexts"></b></div><div class="chips"><button class="btn solid" id="sess" style="width:100%;justify-content:center">Complete next session</button></div><p class="note">Tap to move two weeks forward. Watch the ring behind the page.</p>`;
+  const upd=()=>{$('#ringsvg').innerHTML=ringSVG(beadsLit);$('#used').textContent=beadsLit+' of 10';const d=new Date(2026,11,12+beadsLit*14);$('#nexts').textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · '+saraSlot};upd();
+  $('#sess').onclick=()=>{if(beadsLit<10)beadsLit++;upd();feed(`Sara · session ${beadsLit} of 10`,BR[saraBranch].n);
+   if(beadsLit===8){low.unshift(['Sara','HydraFacial','2 left','Renewal sent']);low.length=4;lowT();go(7)}};
+  drawer(`<b>Step 7.</b> Her package lives in the Glow app you already have. She sees what is left and books the next one herself. The ring behind the page is her package.`)}
+ if(s===7){clear();stage.innerHTML=`<div class="ring">${ringSVG(8)}</div>`;bub('them','Sara, you have 2 HydraFacials left ✨ Renew today and your next 10 continue with no gap, plus one session to gift a friend.','Mar 2027');
+  btnRow(`<button class="btn solid" id="ren">Renew and gift a friend</button>`);$('#ren').onclick=async()=>{beadsLit=10;feed('Sara renewed · gift sent to Lina','Package 2');low=low.filter(l=>l[0]!=='Sara');lowT();attr['50% off HydraFacial'][1]++;attrT();clear();stage.innerHTML=`<div style="text-align:center;font:400 18px Fraunces;margin-top:6px">Package two</div><div class="ring">${ringSVG(0)}</div>`;bub('them','Renewed ✨ Package two starts right after this one. Lina has your gift on WhatsApp.','Mar 2027');await wait(500);bub('them','<b>Lina</b> booked her first HydraFacial at Sahara Mall from your gift.','2 days later');feed('New client Lina, from Sara\'s gift','Sahara Mall');hiBranch=3;brCount[3]++;brs();toast('One ad. Two packages. A new client. Nobody at the desk chased anyone.');
+   btnRow(`<button class="chip" id="again">Run it again</button>`);$('#again').onclick=()=>{beadsLit=0;hiBranch=-1;go(0)}};
+  drawer(`<b>Step 8.</b> At two sessions left the renewal goes out by itself, with a gift that brings the next client. This is where packages stop depending on memory.`)}
+}
+let saraSlot='18:00';
+function ringSVG(n){let s='<svg viewBox="0 0 170 170">';for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2;const x=85+Math.cos(a)*62,y=85+Math.sin(a)*62;const lit=i<n;s+=`<circle cx="${x}" cy="${y}" r="${lit?9:7}" fill="${lit?(i>=8&&n<10?'#ffcf8a':'#e9b8a4'):'none'}" stroke="#e9b8a4" stroke-opacity=".5"/>`}s+=`<text x="85" y="82" text-anchor="middle" font-family="Fraunces" font-size="34" fill="#f6ece6">${10-n}</text><text x="85" y="104" text-anchor="middle" font-size="11" fill="#b9a7a3">sessions left</text></svg>`;return s}
+rail();brs();attrT();lowT();feed('Chat answered in 38s','Deira · 11 min');render();
+setInterval(()=>{const i=Math.random()*4|0;brCount[i]++;brs();const msgs=['Booking confirmed','Chat answered in 24s','Laser session booked','IV drip booked'];feed(msgs[Math.random()*4|0],BR[i].n+' · just now')},7000);
+
+/* ---------------- module mini visuals ---------------- */
+document.querySelectorAll('.mv').forEach(c=>{const g=c.getContext('2d');const dpr=Math.min(devicePixelRatio,2);const fit=()=>{c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr};c.style.width='100%';c.style.height='100%';fit();const k=c.dataset.k;let t=0;
+ (function f(){t+=.016;const W=c.width,H=c.height;g.clearRect(0,0,W,H);g.save();g.scale(dpr,dpr);const w=W/dpr,h=H/dpr;
+  if(k==='inbox'){const ys=[.2,.4,.6,.8];ys.forEach((y,i)=>{g.fillStyle='rgba(233,184,164,.15)';g.beginPath();g.arc(w*.82,h*y,10,0,7);g.fill();g.fillStyle='#e9b8a4';g.font='10px Inter';g.fillText(['Barsha','BurJuman','Deira','Sahara'][i],w*.82-60,h*y+3)});for(let i=0;i<6;i++){const p=((t*.4+i/6)%1);const yi=[.2,.4,.6,.8][i%4];g.fillStyle=`rgba(255,215,200,${1-p})`;g.beginPath();g.arc(w*.1+p*(w*.7),h*.5+(h*yi-h*.5)*p,3,0,7);g.fill()}g.fillStyle='#f6ece6';g.beginPath();g.arc(w*.1,h*.5,6,0,7);g.fill()}
+  if(k==='ring'){const n=Math.floor(t*1.5)%11;for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2;g.fillStyle=i<n?'#e9b8a4':'rgba(233,184,164,.15)';g.beginPath();g.arc(w/2+Math.cos(a)*48,h/2+Math.sin(a)*48,i<n?6:4,0,7);g.fill()}g.fillStyle='#f6ece6';g.font='300 24px Fraunces';g.textAlign='center';g.fillText(10-n,w/2,h/2+8)}
+  if(k==='funnel'){const st=[47,31,12];st.forEach((v,i)=>{const bw=(v/47)*(w-40)*(.8+.2*Math.sin(t+i));g.fillStyle=`rgba(233,184,164,${.25+i*.25})`;g.fillRect((w-bw)/2,18+i*38,bw,26);g.fillStyle='#f6ece6';g.font='11px Inter';g.textAlign='center';g.fillText(['ads','bookings','packages'][i],w/2,35+i*38)})}
+  if(k==='journal'){for(let i=0;i<5;i++){const x=16+i*((w-32)/4.5);const tone=180+i*15;g.fillStyle=`rgb(${tone},${120+i*18},${110+i*14})`;g.beginPath();g.arc(x+20,h/2+Math.sin(t*2+i)*3,20,0,7);g.fill();g.fillStyle='#b9a7a3';g.font='9px Inter';g.textAlign='center';g.fillText('S'+(i*2+1),x+20,h/2+36)}}
+  if(k==='rooms'){for(let r=0;r<4;r++)for(let c2=0;c2<8;c2++){const on=Math.sin(t*1.3+r*2+c2*.9)>-.2;g.fillStyle=on?'rgba(233,184,164,.65)':'rgba(233,184,164,.1)';g.fillRect(14+c2*((w-28)/8),16+r*28,(w-28)/8-4,22)}}
+  if(k==='owner'){g.strokeStyle='#e9b8a4';g.lineWidth=2;g.beginPath();for(let x=0;x<=w;x+=4){const y=h*.7-Math.sin(x/30+t)*10-x/w*50;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.fillStyle='#f6ece6';g.font='300 26px Fraunces';g.textAlign='left';g.fillText('+'+(18+Math.round(Math.sin(t)*3))+'%',14,34);g.fillStyle='#b9a7a3';g.font='10px Inter';g.fillText('renewals vs last month (sample)',14,50)}
+  g.restore();requestAnimationFrame(f)})()});
+</script>
+</body>
+</html>
