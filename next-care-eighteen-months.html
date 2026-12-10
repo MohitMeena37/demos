@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Next Care, eighteen months on one wire. A working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ind:#4a3fc0;--night:#211847;--lav:#f5f3ff;--lil:#e4dffc;--mint:#39c6a3;--rose:#ef6a7b;--mute:#655f85;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--lav);color:var(--night);font:500 17px/1.6 Urbanist,system-ui,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(245,243,255,.2) 0,rgba(245,243,255,.86) 42%,rgba(245,243,255,.94) 100%)}
+main,header,.note,footer{position:relative;z-index:1}
+h1,h2,h3{font-weight:800;margin:0;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,5.8vw,5rem);max-width:15ch}h1 span{color:var(--ind)}h2{font-size:clamp(1.8rem,3.5vw,3rem);max-width:19ch}h3{font-size:1.2rem}
+p{margin:.6em 0;max-width:58ch}
+.note{font-size:.78rem;background:var(--night);color:#fff;padding:.45rem 1rem;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1.2rem,5vw,4.5rem)}.mark{font-weight:800;font-size:1.35rem;color:var(--ind)}.by{font-size:.82rem;color:var(--mute)}
+section{padding:clamp(4rem,9vh,6.5rem) clamp(1.2rem,5vw,4.5rem)}
+.hero{min-height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}.hero p{font-size:1.14rem;color:#3d3566}
+.btn{display:inline-block;background:var(--ind);color:#fff;padding:.85rem 1.6rem;border-radius:16px;font-weight:700;font-size:.95rem;text-decoration:none;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -14px var(--ind)}.btn.g{background:#fff;color:var(--ind);box-shadow:inset 0 0 0 2px var(--lil)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;max-width:1100px;margin-top:2rem}
+.pk div{background:#fff;border-radius:22px;padding:1.2rem;box-shadow:0 20px 40px -30px rgba(33,24,71,.5);transition:transform .3s}.pk div:hover{transform:translateY(-6px)}
+.pk b{display:block;background:var(--lil);color:var(--ind);border-radius:12px;text-align:center;padding:.45rem;font-size:1.5rem;font-weight:800;margin-bottom:.7rem}.pk span{font-size:.9rem;color:var(--mute)}.pk em{display:block;font-style:normal;font-weight:700;margin-top:.5rem;font-size:.86rem;color:var(--rose)}
+.facts{margin-top:1.6rem;font-weight:600}.facts b{color:var(--ind)}
+.dark{background:var(--night);color:#e9e5ff}.dark h2,.dark h3{color:#fff}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:1100px;margin-top:2rem}
+.pc{border:1.5px solid rgba(228,223,252,.3);border-radius:22px;padding:1.3rem;transition:border-color .4s,transform .4s}.pc:hover{border-color:var(--mint);transform:translateY(-4px)}.pc p{font-size:.95rem;color:#cfc8f5}.pc .fix{color:var(--mint);font-weight:700;font-size:.92rem}
+.pc .mo{display:flex;gap:4px;margin-bottom:.9rem}.pc .mo i{flex:1;height:22px;border-radius:5px;background:rgba(228,223,252,.18)}.pc .mo i.a{background:var(--mint)}.pc .mo i.x{background:var(--rose)}
+.prod{background:rgba(255,255,255,.72);border-block:1.5px solid var(--lil)}
+.mode{display:inline-flex;background:var(--lil);border-radius:14px;padding:4px;margin-top:1rem}.mode button{border:0;background:transparent;padding:.5rem 1rem;border-radius:11px;font:700 .86rem Urbanist;color:var(--mute);cursor:pointer}.mode button.on{background:var(--ind);color:#fff}
+.wire{display:flex;gap:5px;align-items:flex-end;max-width:1150px;margin:1.6rem 0 1.2rem;padding:.8rem 0;position:relative}
+.wire::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ind),var(--mint));opacity:.5}
+.bk{flex:1;position:relative;height:38px;border-radius:9px;background:#fff;border:2px solid var(--lil);font:700 .7rem Urbanist;display:grid;place-items:center;color:var(--mute);transition:all .4s;z-index:1}
+.bk.d{background:var(--ind);border-color:var(--ind);color:#fff;transform:translateY(-3px)}.bk.x{background:var(--rose);border-color:var(--rose);color:#fff}.bk.c{box-shadow:0 0 0 5px rgba(74,63,192,.2)}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:1.3rem;max-width:1150px}
+.card{background:#fff;border-radius:26px;padding:1.6rem 1.7rem;min-height:400px;box-shadow:0 30px 60px -40px rgba(33,24,71,.55)}.card p{color:#4a4370;font-size:.96rem}.card h3{font-size:1.5rem}
+.when{font-size:.8rem;font-weight:800;color:var(--ind)}.q{font-weight:800;font-size:.86rem;margin-top:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0 .8rem}.chip{border:2px solid var(--lil);background:#fff;border-radius:12px;padding:.42rem .85rem;font:700 .84rem Urbanist;cursor:pointer;color:var(--night);transition:all .15s}.chip.on{background:var(--ind);color:#fff;border-color:var(--ind)}
+.go{background:var(--night);color:#fff;border:0;border-radius:14px;padding:.8rem 1.4rem;font:800 .92rem Urbanist;cursor:pointer;margin-top:.5rem}.go[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1.5px dashed var(--lil);padding:.45rem 0;font-size:.92rem}.row b{font-weight:800}
+.msg{background:#e5f8f2;border-radius:16px 16px 16px 4px;padding:.65rem .9rem;margin:.6rem 0;font-size:.9rem;max-width:90%;animation:pop .45s both}.msg b{display:block;font-size:.74rem;color:#1f8f73}.msg.me{background:var(--ind);color:#fff;border-radius:16px 16px 4px 16px;margin-left:auto;width:fit-content}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.ph{display:flex;gap:.7rem;margin:.7rem 0}.ph div{flex:1;border-radius:16px;background:var(--lav);border:2px solid var(--lil);padding:.6rem;text-align:center;font-size:.76rem;font-weight:700;animation:pop .5s both}.ph svg{width:100%;height:46px}
+.stars{font-size:1.5rem;letter-spacing:.2em;color:#f2b632}
+.desk{background:var(--night);color:#e9e5ff;border-radius:26px;padding:1.4rem 1.5rem}.desk h3{color:#fff;font-size:1.1rem}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1rem 0}.kp b{display:block;font-size:2rem;font-weight:800;line-height:1;color:#b9b0ff;transition:color .4s}.kp b.up{color:var(--mint)}.kp span{font-size:.78rem;color:#bdb5e6}
+.log{font-size:.8rem;color:#bdb5e6;border-top:1px solid rgba(228,223,252,.2);padding-top:.6rem}.log div{padding:.14rem 0;animation:pop .4s both}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;max-width:1150px;margin-top:1.8rem}
+.md{background:#fff;border-radius:20px;padding:1.1rem 1.2rem;border:2px solid transparent;transition:border-color .3s,transform .3s;position:relative;overflow:hidden}.md:hover{border-color:var(--ind);transform:translateY(-4px)}.md p{font-size:.88rem;color:var(--mute);margin:.3em 0 0}
+.md::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,var(--ind),var(--mint));transition:width .6s}.md:hover::after{width:100%}
+.steps{max-width:900px;margin-top:2rem;position:relative}.steps::before{content:"";position:absolute;left:58px;top:10px;bottom:10px;width:3px;background:linear-gradient(var(--ind),var(--mint));border-radius:3px}
+.yr{display:grid;grid-template-columns:118px 1fr;gap:1.4rem;padding:1rem 0;position:relative}.yr b{font-size:1.5rem;font-weight:800;background:#fff;border:3px solid var(--ind);border-radius:14px;text-align:center;padding:.3rem;height:fit-content;z-index:1;color:var(--ind)}.yr div{background:rgba(255,255,255,.88);border-radius:20px;padding:1.1rem 1.3rem}.yr p{margin:.2em 0;font-size:.96rem;color:#4a4370}
+.big{font-size:clamp(1.5rem,2.9vw,2.4rem);font-weight:800;line-height:1.25;max-width:24ch;letter-spacing:-.02em}.big b{color:var(--ind)}
+.wk{display:flex;gap:.6rem;max-width:620px;margin-top:1.5rem;align-items:flex-end;height:150px}.wk div{flex:1;text-align:center;font-size:.78rem;font-weight:700;color:var(--mute)}.wk i{display:block;border-radius:10px 10px 3px 3px;background:var(--ind);height:0;transition:height 1.2s cubic-bezier(.2,.7,.2,1);margin-bottom:.3rem}.wk.on i{height:calc(var(--h)*1px)}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:1050px;margin-top:1.5rem}.work>div{background:#fff;border-radius:22px;padding:1.2rem 1.3rem}.work p{color:var(--mute)}
+.letter{max-width:640px;background:var(--ind);color:#fff;border-radius:26px;padding:2.1rem}.letter p{color:#ebe8ff}
+footer{padding:2rem clamp(1.2rem,5vw,4.5rem);font-size:.8rem;color:var(--mute)}
+@media(max-width:860px){.pk{grid-template-columns:1fr 1fr}.three,.stage,.work{grid-template-columns:1fr}.grid8{grid-template-columns:1fr 1fr}.bk{font-size:0;height:26px}.yr{grid-template-columns:84px 1fr;gap:.8rem}.steps::before{left:41px}.hero{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<canvas id="gl"></canvas><div class="veil"></div>
+<div class="note">Concept prepared for Next Care Dental Clinic by The Beyond Horizon. Not affiliated. Sample data only. Not medical advice.</div>
+<header><div class="mark">Next Care</div><div class="by">a working concept by The Beyond Horizon</div></header>
+<main>
+<section class="hero" data-scene="hero">
+<h1 class="rv">AED 399 puts the braces on. <span>The next eighteen months decide everything.</span></h1>
+<p class="rv">The wire across this page is one patient's treatment. Each bracket is a monthly visit. It turns violet when she comes, and the wire straightens as her teeth do. A missed month shows up before she is lost.</p>
+<p class="rv"><a class="btn" href="#year">Follow one patient to her last bracket</a> <a class="btn g" href="#leaks">Where the months go missing</a></p>
+</section>
+
+<section data-scene="stakes">
+<h2 class="rv">Four packages that fill the chairs</h2>
+<div class="pk rv"><div><b>AED 299</b><span>Whitening, cleaning, scaling</span><em>one visit</em></div><div><b>AED 399</b><span>Braces installation, cleaning</span><em>then about 18 monthly visits</em></div><div><b>AED 4999</b><span>Veneers, cleaning, polishing, whitening</span><em>a decision she takes weeks over</em></div><div><b>AED 6000</b><span>Smart Aligners, cleaning, whitening</span><em>a new tray every two weeks</em></div></div>
+<p class="facts rv"><b>441</b> Google reviews, rated Excellent. Open <b>10 am to 9 pm</b>, seven days, opposite Deira City Centre.</p>
+</section>
+
+<section id="leaks" class="dark" data-scene="pain">
+<h2 class="rv">Where the months go missing</h2>
+<div class="three">
+<div class="pc rv"><div class="mo"><i class="a"></i><i></i><i></i><i></i><i></i><i></i></div><h3>The package ends at the door</h3><p>The price buys the first visit. Nothing on the site holds the eighteen that follow. There is no patient login and no plan she can open.</p><p class="fix">Her whole treatment as dates she can see</p></div>
+<div class="pc rv"><div class="mo"><i class="a"></i><i class="a"></i><i class="a"></i><i class="x"></i><i></i><i></i></div><h3>One missed month becomes three</h3><p>A braces patient who skips an adjustment is easy to lose and slow to notice. Each one is a year of visits gone.</p><p class="fix">A flag the same week, and a nudge that works</p></div>
+<div class="pc rv"><div class="mo"><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Booking by free text</h3><p>The Book Now form asks her to type a date and a time. Someone then checks the diary and calls back.</p><p class="fix">Real free times, ten to nine, all week</p></div>
+</div></section>
+
+<section id="year" class="prod" data-scene="prod">
+<h2 class="rv">Follow one patient to her last bracket</h2>
+<p class="rv">This part works. Each step moves the wire above, the brackets below and the clinic numbers.</p>
+<div class="mode"><button id="mA" class="on">With her treatment in her phone</button><button id="mB">The same months today</button></div>
+<div class="wire" id="wire"></div>
+<div class="stage"><div class="card" id="card"></div>
+<aside class="desk"><h3>Dr Maheen's clinic, today</h3>
+<div class="kp"><div><b id="k1">143</b><span>braces and aligner cases running</span></div><div><b id="k2">38</b><span>monthly visits due this week</span></div><div><b id="k3">11</b><span>missed last month, not rebooked</span></div><div><b id="k4">441</b><span>Google reviews</span></div></div>
+<div class="log" id="log"><div>Waiting for a new patient.</div></div></aside></div>
+</section>
+
+<section data-scene="mods">
+<h2 class="rv">Everything Next Care would run on</h2>
+<div class="grid8">
+<div class="md rv"><h3>Real booking</h3><p>Free times for every package, on the site and inside WhatsApp.</p></div>
+<div class="md rv"><h3>Treatment plan</h3><p>Every monthly visit and tray change as a date, set on day one.</p></div>
+<div class="md rv"><h3>Payment schedule</h3><p>Parts of a package collected by card on the right day, with a receipt.</p></div>
+<div class="md rv"><h3>Missed month flag</h3><p>The chair knows the same week, and the patient hears from you.</p></div>
+<div class="md rv"><h3>Progress photos</h3><p>A photo at each visit, so she sees her own teeth move.</p></div>
+<div class="md rv"><h3>Veneer follow up</h3><p>A smile preview and a gentle sequence for a big decision.</p></div>
+<div class="md rv"><h3>Reviews and referrals</h3><p>A review request on the best day, and a link she sends to her sister.</p></div>
+<div class="md rv"><h3>Dr Maheen's morning</h3><p>Cases, visits due, misses and cash expected, on one screen.</p></div>
+</div></section>
+
+<section data-scene="vision">
+<h2 class="rv">Next Care, three years from now</h2>
+<div class="steps">
+<div class="yr rv"><b>2027</b><div><h3>No patient falls off the wire</h3><p>Every braces and aligner patient holds her plan. A missed month is caught in days, and the chairs are full from ten to nine.</p></div></div>
+<div class="yr rv"><b>2028</b><div><h3>Aligners checked from home</h3><p>Patients send a photo with each new tray. Your dentists review ten cases in the time of one visit, so the same chairs carry twice the cases.</p></div></div>
+<div class="yr rv"><b>2029</b><div><h3>A second clinic, already known</h3><p>A thousand finished smiles and two thousand reviews. The next Next Care opens on the same system, with patients referred before the sign goes up.</p></div></div>
+</div></section>
+
+<section data-scene="monday">
+<h2 class="rv">Dr Maheen's morning</h2>
+<p class="big rv">This week <b>38</b> monthly visits are due, <b>11</b> patients need a call, and the diary shows which evening still has <b>free chairs</b>.</p>
+<div class="wk rv"><div><i style="--h:70"></i>Mon</div><div><i style="--h:92"></i>Tue</div><div><i style="--h:64"></i>Wed</div><div><i style="--h:110"></i>Thu</div><div><i style="--h:120"></i>Fri</div><div><i style="--h:118"></i>Sat</div><div><i style="--h:84"></i>Sun</div></div>
+</section>
+
+<section data-scene="work">
+<h2 class="rv">How we would build it with you</h2>
+<div class="work">
+<div class="rv"><h3>Braces first</h3><p>We start with real booking and the treatment plan for braces patients. You see the missed months drop before anything bigger.</p></div>
+<div class="rv"><h3>Working software every two weeks</h3><p>Your front desk uses it as it grows and tells us what slows them down.</p></div>
+<div class="rv"><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who writes the code himself. We want to be Next Care's technical team for years.</p></div>
+</div></section>
+
+<section data-scene="letter"><div class="letter rv">
+<h3>Dr Maheen,</h3>
+<p>We wrote to the clinic yesterday about your four packages. This page goes further. The packages, the hours and the review count are yours. The patient, her dates and every number on the board are samples.</p>
+<p>If one part is worth building first, tell us which, and we will send a plan for that part.</p>
+<p>Mohit Meena<br>Co-founder, The Beyond Horizon</p>
+</div></section>
+</main>
+<footer>The Beyond Horizon, QuantGPT Technologies Pvt. Ltd. This page is a concept and is not affiliated with Next Care Dental Clinic. Nothing here is medical advice.</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.6));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,120);
+sc.add(new THREE.AmbientLight(0xffffff,1.25));const dl=new THREE.DirectionalLight(0xffffff,1.9);dl.position.set(2,7,8);sc.add(dl);
+const NB=140,NK=18,M=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),S1=new THREE.Vector3(1,1,1),E=new THREE.Euler();
+const C0=new THREE.Color(0x9a92d6),C1=new THREE.Color(0x4a3fc0),C2=new THREE.Color(0xef6a7b),tmp=new THREE.Color();
+function wire(){const g=new THREE.Group();const b=new THREE.InstancedMesh(new THREE.SphereGeometry(.07,10,10),new THREE.MeshStandardMaterial({color:0x555c7a,metalness:.85,roughness:.3,transparent:true}),NB);
+ const k=new THREE.InstancedMesh(new THREE.BoxGeometry(.42,.42,.2),new THREE.MeshStandardMaterial({metalness:.5,roughness:.3,transparent:true}),NK);for(let i=0;i<NK;i++)k.setColorAt(i,C0);
+ g.add(b,k);g.userData={b,k,amp:1,tamp:1,cur:new Float32Array(NK),tg:new Float32Array(NK),miss:-1};return g;}
+function pos(t,amp,out){const x=(t-.5)*17;out.set(x,amp*.55*Math.sin(t*23+1)*(.35+.65*Math.sin(t*Math.PI)),-.035*x*x);return out;}
+function pose(g){const u=g.userData;for(let i=0;i<NB;i++){pos(i/(NB-1),u.amp,V);M.makeTranslation(V.x,V.y,V.z);u.b.setMatrixAt(i,M);}
+ for(let i=0;i<NK;i++){const t=(i+.5)/NK;pos(t,u.amp,V);E.set(0,-Math.atan(-.07*V.x),u.amp*.5*Math.cos(t*23+1));Q.setFromEuler(E);M.compose(V,Q,S1);u.k.setMatrixAt(i,M);}
+ u.b.instanceMatrix.needsUpdate=true;u.k.instanceMatrix.needsUpdate=true;}
+const main=wire();sc.add(main);pose(main);
+const crowd=[];for(let i=0;i<6;i++){const w=wire();w.userData.amp=w.userData.tamp=.15+(i%3)*.3;pose(w);w.position.set(0,5-i*2,-9-i);w.scale.setScalar(.7);for(let j=0;j<NK;j++)w.userData.k.setColorAt(j,j<5+i*2?C1:C0);w.userData.k.instanceColor.needsUpdate=true;w.userData.b.material.opacity=w.userData.k.material.opacity=0;crowd.push(w);sc.add(w);}
+const P={y:2.3,z:15,cy:3.2,ry:0,crowd:0,s:1},T={...P};let mobile=innerWidth<860;
+const VW={hero:[3.5,15,2.4,0,0,1],stakes:[3,18,2,.25,0,.9],pain:[2.6,11,1.2,-.3,0,1.1],prod:[3.3,19,2.2,0,0,.85],mods:[2.8,17,5,.2,.25,.9],vision:[1.5,24,4,.1,1,.75],monday:[3,16,7,-.2,.5,.9],work:[2.8,17,3,.3,.2,.9],letter:[2.4,16,3.2,0,.3,1]};
+window.__w={scene(n){const v=VW[n]||VW.hero;T.y=v[0];T.z=v[1]+(mobile?10:0);T.cy=v[2];T.ry=v[3];T.crowd=v[4];T.s=v[5]},set(done,miss,amp){const u=main.userData;u.miss=miss;for(let i=0;i<NK;i++)u.tg[i]=i<done?1:0;u.tamp=amp;u.dirty=true}};window.__w.scene('hero');window.__w.set(5,-1,.8);
+function size(){mobile=innerWidth<860;R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now();
+function frame(now){const dt=Math.min(.05,(now-t0)/1000);t0=now;const k=1-Math.pow(.03,dt);for(const p in P)P[p]+=(T[p]-P[p])*k;
+ const u=main.userData;if(Math.abs(u.tamp-u.amp)>.002){u.amp+=(u.tamp-u.amp)*Math.min(1,dt*1.8);pose(main);}
+ let ch=u.dirty;u.dirty=false;for(let i=0;i<NK;i++){const d=u.tg[i]-u.cur[i];if(Math.abs(d)>.005||ch){u.cur[i]+=d*Math.min(1,dt*4);tmp.copy(C0).lerp(C1,u.cur[i]);if(i===u.miss)tmp.copy(C2);u.k.setColorAt(i,tmp);ch=true;}}if(ch)u.k.instanceColor.needsUpdate=true;
+ main.position.y=P.y;main.scale.setScalar(P.s);main.rotation.y=P.ry+(still?0:Math.sin(now/3200)*.12);main.rotation.x=still?0:Math.sin(now/4100)*.05;
+ cam.position.set(0,P.cy,P.z);cam.lookAt(0,P.y*.6,0);
+ crowd.forEach((c,i)=>{c.visible=P.crowd>.02;c.userData.b.material.opacity=c.userData.k.material.opacity=P.crowd*.8;c.rotation.y=Math.sin(now/3000+i)*.15;});
+ R.render(sc,cam);requestAnimationFrame(frame);}requestAnimationFrame(frame);dispatchEvent(new Event('w-ready'));
+</script>
+<script>
+const $=s=>document.querySelector(s),W=()=>window.__w;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.2});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&W())W().scene(e.target.dataset.scene)}),{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('[data-scene]').forEach(e=>so.observe(e));
+const S={step:-1,mode:'A',tx:'',day:'',time:'',plan:false,done:0,miss:-1,nudged:false,photo:false,review:false,ref:false};
+$('#wire').innerHTML=Array.from({length:18},(_,i)=>'<div class="bk" id="b'+i+'">'+(i+1)+'</div>').join('');
+function log(t){const d=document.createElement('div');d.textContent=t;const L=$('#log');L.prepend(d);while(L.children.length>6)L.lastChild.remove()}
+function kp(id,v){const e=$(id);e.textContent=v;e.classList.add('up');setTimeout(()=>e.classList.remove('up'),900)}
+function paint(){const B=S.mode==='B';for(let i=0;i<18;i++){const e=$('#b'+i);e.className='bk'+(i<S.done?' d':'')+(i===S.miss?' x':'')+(i===S.done&&S.step>0&&S.step<6?' c':'')}
+ if(W())W().set(S.step<0?5:S.done,S.miss,S.step<0?.8:Math.max(.05,1-S.done/18))}
+const chips=(a,k)=>'<div class="chips">'+a.map(v=>'<button class="chip'+(S[k]===v?' on':'')+'" data-k="'+k+'" data-v="'+v+'">'+v+'</button>').join('')+'</div>';
+const sm=(c)=>'<svg viewBox="0 0 100 46"><path d="M12 14 Q50 '+(30+c)+' 88 14" fill="none" stroke="#4a3fc0" stroke-width="4" stroke-linecap="round"/>'+[0,1,2,3,4,5,6].map(i=>'<rect x="'+(17+i*10)+'" y="'+(17+Math.sin(i*2.1)*c*.5+(3-Math.abs(i-3))*2.4)+'" width="7" height="9" rx="2" fill="#fff" stroke="#b9b0ff" stroke-width="1.5" transform="rotate('+(Math.sin(i*3)*c*2)+' '+(20+i*10)+' 22)"/>').join('')+'</svg>';
+function view(){const s=S.step,B=S.mode==='B';let h='';
+ if(s<0)h='<span class="when">From your ad</span><h3>What did she come for?</h3><p>Pick one of your own packages.</p>'+chips(['Braces AED 399','Smart Aligners AED 6000'],'tx')+'<button class="go" id="next" '+(S.tx?'':'disabled')+'>Open her file</button>';
+ else if(s==0)h='<span class="when">Day one</span><h3>A real time, any day of the week</h3><p>'+(B?'Today she types a date and a time into the form and waits for a call.':'She sees what is free between 10 am and 9 pm and takes it.')+'</p>'+(B?'':'<div class="q">Day</div>'+chips(['Today','Tomorrow','Saturday'],'day')+'<div class="q">Time</div>'+chips(['13:30','18:00','20:15'],'time'))+'<button class="go" id="next" '+(B||S.day&&S.time?'':'disabled')+'>'+(B?'She waits for a call':'Confirm on WhatsApp')+'</button>';
+ else if(s==1)h='<span class="when">The first visit</span><h3>Eighteen dates, set in one tap</h3><p>'+(B?'Today the next visit is written on a card.':'Her whole treatment becomes a plan she can open, with the payment dates beside it. Sample plan.')+'</p>'+(S.plan&&!B?'<div class="row"><span>Treatment</span><b>'+S.tx+'</b></div><div class="row"><span>Monthly visits</span><b>18, every fourth '+(S.day==='Saturday'?'Saturday':'week')+' at '+S.time+'</b></div><div class="row"><span>Reminders</span><b>two days before, on WhatsApp</b></div><div class="row"><span>Payments</span><b>by card on each visit day</b></div>':'')+'<button class="go" id="next">'+(S.plan||B?'Months one to six':'Create her plan')+'</button>';
+ else if(s==2)h='<span class="when">Months one to six</span><h3>She comes because she is reminded</h3><p>'+(B?'Today the months pass if she remembers.':'Two days before each visit she gets a message and confirms with one tap.')+'</p>'+(S.done>0&&!B?'<div class="msg"><b>Next Care</b>Visit '+S.done+' of 18 is done. Your next adjustment is in four weeks at '+S.time+'.</div><div class="msg me">See you then</div>':'')+'<button class="go" id="next">'+(S.done<6?'Run two months':'Month seven')+'</button>';
+ else if(s==3)h='<span class="when">Month seven</span><h3>She does not come</h3><p>'+(B?'Today nobody notices for weeks. By month ten she has stopped, with the braces still on.':'The bracket turns red the same day. The front desk sees it, and she gets the message that brings her back.')+'</p>'+(B?'':'<div class="msg"><b>Next Care</b>We missed you on Thursday. Your wire is due a change. Tap to take Saturday 18:00.</div>'+(S.nudged?'<div class="msg me">Saturday works</div>':''))+'<button class="go" id="'+(B?'again':'next')+'">'+(B?'Start with a new patient':S.nudged?'Month twelve':'She taps once')+'</button>';
+ else if(s>=4&&B)h='<span class="when">Today</span><h3>Lost at month ten, braces still on</h3><p>The care was right. Nobody saw the missed month in time, so a year of visits went with her. Switch back and follow her again.</p><button class="go" id="again">Start with a new patient</button>';
+ else if(s==4)h='<span class="when">Month twelve</span><h3>She can see her own teeth move</h3><p>A photo at each visit. Illustration only.</p>'+(S.photo?'<div class="ph"><div>'+sm(7)+'Month 1</div><div>'+sm(3.5)+'Month 7</div><div>'+sm(.6)+'Month 12</div></div><div class="msg me">Sent to my sister</div>':'')+'<button class="go" id="next">'+(S.photo?'The last bracket':'Open her photos')+'</button>';
+ else if(s==5)h='<span class="when">Month eighteen</span><h3>Braces off, and what happens next</h3><p>The last bracket comes off. On the best day of her treatment, three things happen by themselves.</p>'+(S.review?'<div class="row"><span>Retainers and whitening</span><b>booked for next week</b></div><div class="row"><span>Google review</span><b class="stars">★★★★★</b></div><div class="row"><span>Six month check</span><b>in her calendar</b></div>'+(S.ref?'<div class="msg"><b>New enquiry</b>Her sister booked a consultation from the link she shared.</div>':''):'')+'<button class="go" id="'+(S.ref?'again':'next')+'">'+(S.ref?'Start with a new patient':S.review?'Her sister books':'Finish her treatment')+'</button>';
+ $('#card').innerHTML=h;paint()}
+$('#card').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){S[c.dataset.k]=c.dataset.v;view();return}
+ if(e.target.id==='again'){Object.assign(S,{step:-1,tx:'',day:'',time:'',plan:false,done:0,miss:-1,nudged:false,photo:false,review:false,ref:false});log('Waiting for a new patient.');view();return}
+ if(e.target.id!=='next')return;const s=S.step,B=S.mode==='B';
+ if(s<0){log('New patient for '+S.tx+'.');S.step=0}
+ else if(s==0){if(!B)log('Booked '+S.day+' '+S.time+'.');S.done=1;S.step=1}
+ else if(s==1){if(!S.plan&&!B){S.plan=true;kp('#k1',144);log('Plan created, 18 visits dated.')}else S.step=2}
+ else if(s==2){if(S.done<6){S.done=Math.min(6,S.done+2);if(!B)log('Visit '+S.done+' done, reminder set.')}else{S.miss=6;kp('#k3',12);S.step=3;log(B?'Month seven missed.':'Month seven missed. Flagged today.')}}
+ else if(s==3){if(!S.nudged){S.nudged=true;S.miss=-1;S.done=7;kp('#k3',11);log('She rebooked from the nudge.')}else{S.done=12;S.step=4}}
+ else if(s==4){if(!S.photo){S.photo=true;log('Progress photos shared.')}else{S.done=18;S.step=5}}
+ else if(s==5){if(!S.review){S.review=true;kp('#k4',442);log('Treatment finished. Review received.')}else{S.ref=true;kp('#k1',145);log('Referral booked from her link.')}}
+ view()});
+$('#mA').onclick=()=>{S.mode='A';$('#mA').classList.add('on');$('#mB').classList.remove('on');view()};
+$('#mB').onclick=()=>{S.mode='B';$('#mB').classList.add('on');$('#mA').classList.remove('on');view()};
+view();addEventListener('w-ready',()=>{paint();W().scene('hero')});setTimeout(paint,600);
+</script>
+</body></html>
