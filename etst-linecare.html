@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The line keeps talking. A concept for ETST Engineering</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css">
+<style>
+:root{--bg:#0b0e10;--blu:#1c8ad6;--chalk:#ece9e1;--hi:#ffcc33;--red:#ff5a3c;--grn:#44d18a;--txt:#f1efe9;--mute:#959b9f;--line:#23292e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:.95;margin:0;letter-spacing:-.5px;text-wrap:balance}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,18px);background:linear-gradient(#0b0e10ee,#0b0e1000)}
+.mark{font-weight:600;font-size:17px}.mark i{font-style:normal;color:var(--hi)}
+.concept{font-size:12px;color:var(--mute);max-width:46ch;text-align:right}@media(max-width:760px){.concept{display:none}}
+#story{position:relative;z-index:2;height:900vh}
+.stick{position:sticky;top:0;height:100vh;height:100svh;pointer-events:none}
+.cap{position:absolute;left:max(4vw,18px);bottom:max(7vh,40px);max-width:min(560px,88vw);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.cap.on{opacity:1;transform:none}
+.cap .k{font-size:14px;font-weight:600;color:var(--hi);margin-bottom:10px}
+.cap h1{font-size:clamp(52px,7.6vw,124px)}
+.cap h2{font-size:clamp(40px,5.2vw,78px)}
+.cap p{font-size:18px;color:#d6d4cd;max-width:44ch;margin:14px 0 0}
+.cap.r .k{color:var(--red)}.cap.g .k{color:var(--grn)}.cap.b .k{color:#6cc2ff}
+.meter{position:absolute;right:max(4vw,18px);top:86px;text-align:right}
+.meter .lbl{font-size:13px;color:var(--mute)}
+.meter .num{font-family:"Barlow Condensed";font-size:clamp(56px,8vw,120px);font-weight:700;line-height:.9;font-variant-numeric:tabular-nums}
+.meter .sub{font-size:14px;color:var(--hi);min-height:20px;margin-top:4px}
+.tags{position:absolute;inset:0}
+.tag{position:absolute;left:0;top:0;font-size:12px;font-weight:600;padding:4px 8px;border-radius:4px;background:rgba(11,14,16,.84);border:1px solid #333b42;white-space:nowrap;opacity:0;transition:opacity .4s}
+.tag.on{opacity:1}.tag em{font-style:normal;color:var(--grn);margin-left:6px}.tag.w{border-color:var(--red)}.tag.w em{color:var(--red)}
+.prog{position:absolute;left:50%;top:84px;transform:translateX(-50%);display:flex;gap:6px}
+.prog i{width:28px;height:3px;background:#262d33;transition:background .4s}.prog i.on{background:var(--txt)}
+@media(max-width:760px){.meter{right:auto;left:max(4vw,18px);text-align:left;top:60px}.meter .num{font-size:52px}.cap p{font-size:16px}.prog{display:none}.tag{font-size:10px}}
+#care{position:relative;z-index:2;background:#111518;padding:clamp(70px,9vw,120px) max(4vw,18px);border-top:1px solid var(--line)}
+#care .w{max-width:1240px;margin:auto}#care h2{font-size:clamp(40px,5vw,70px)}
+#care .lead{color:#d6d4cd;max-width:62ch}
+#care .tabs{display:flex;gap:6px;margin-top:22px;flex-wrap:wrap}
+#care .tabs button{border:1px solid var(--line);background:transparent;color:var(--txt);padding:8px 14px;font:600 14px Barlow;cursor:pointer}
+#care .tabs button.on{background:var(--hi);color:#1b1500;border-color:var(--hi)}
+#care .g{display:grid;grid-template-columns:260px minmax(0,1fr) 320px;gap:14px;margin-top:18px}
+@media(max-width:1040px){#care .g{grid-template-columns:minmax(0,1fr)}}
+#care .p{background:#171c20;border:1px solid var(--line);padding:16px}
+#care .pl{display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--line);color:var(--txt);padding:10px 12px;margin-top:8px;cursor:pointer;font:600 15px Barlow}
+#care .pl.on{border-color:var(--hi);background:rgba(255,204,51,.06)}
+#care .pl small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+#care .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+#care .kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#care .kp div{background:#0f1316;border:1px solid var(--line);padding:10px}
+#care .kp span{display:block;font-size:12px;color:var(--mute)}
+#care .kp strong{font:700 30px "Barlow Condensed"}
+#care table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}#care td,#care th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}#care th{color:var(--mute);font-size:12px;font-weight:600}
+#care .bad{color:var(--red);font-weight:600}
+#care .btn{border:1px solid var(--hi);background:transparent;color:var(--hi);padding:6px 10px;font:600 13px Barlow;cursor:pointer}
+#care .btn:disabled{border-color:#2c3439;color:var(--grn);cursor:default}
+#care .tk{margin-top:12px;padding:12px;border:1px dashed #39424a;font-size:14px}
+#care .tk.on{border:1px solid var(--grn);background:rgba(68,209,138,.06)}
+#care .log{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.7;max-height:150px;overflow:auto}
+#care .chk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+#care .chk{list-style:none;margin:8px 0 0;padding:0}
+#care .chk small{display:block;color:var(--mute)}
+#care .gen{width:100%;margin-top:12px;border:0;background:var(--hi);color:#1b1500;min-height:44px;font:700 15px Barlow;cursor:pointer}
+#care .gen:disabled{background:#232a2f;color:var(--mute);cursor:not-allowed}
+#close{position:relative;z-index:2;background:var(--chalk);color:#14181b;padding:clamp(80px,10vw,140px) max(4vw,18px)}
+.letter{max-width:720px;margin:auto}.letter h2{font-size:clamp(42px,6vw,72px);margin-bottom:22px}.letter p{font-size:19px;line-height:1.6}
+.sig{font:600 52px Caveat,cursive;margin-top:14px}.fine{max-width:720px;margin:36px auto 0;font-size:13px;color:#6b6e70}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav><span class="mark">ETST Engineering<i>.</i> × The Beyond Horizon</span><span class="concept">A concept by The Beyond Horizon. Not affiliated. Plants, readings, parts and tickets are sample data.</span></nav>
+
+<section id="story"><div class="stick">
+  <div class="prog" id="prog"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="tags" id="tags"></div>
+  <div class="meter"><div class="lbl" id="mlbl">Dry mix mortar line</div><div class="num" id="mnum">0</div><div class="sub" id="msub"></div></div>
+  <div class="cap on" data-c="0"><div class="k">ETST Engineering, Abu Dhabi and Ajman</div><h1>The line keeps talking after handover.</h1><p>ETST designs, builds and commissions bulk handling lines. This is one of them, a dry mix mortar plant, seen from the day it is drawn to year three of running. Scroll.</p></div>
+  <div class="cap" data-c="1"><div class="k">Design to construction</div><h2>Silos, dosing, mixer, packer, palletizer.</h2><p>The same five blocks ETST puts together for mortar, calcium carbonate, polymers and food. Every one of them can report what it is doing.</p></div>
+  <div class="cap b" data-c="2"><div class="k">Commissioning, signed on the line</div><h2>FAT, SAT, as built. One record.</h2><p>Each check is signed at the machine with readings attached, and the as built pack builds itself from it. No binder assembled the week after.</p></div>
+  <div class="cap r" data-c="3"><div class="k">Year two, a Tuesday</div><h2>The micro dosing scale starts to drift.</h2><p>Additive goes 3 percent over. Bags still look fine. The plant owner finds out when a customer complains about setting time.</p></div>
+  <div class="cap g" data-c="4"><div class="k">Service, before the phone rings</div><h2>ETST knows first.</h2><p>The drift opens a ticket with the part, the recipe and the hours on the load cell. An engineer arrives with the spare. The line never stops.</p></div>
+  <div class="cap" data-c="5"><div class="k">Every plant ETST has ever built</div><h2>Eighteen years of lines, one screen.</h2><p>Each handover turns into a monthly care contract. The plants keep running, and ETST keeps earning from them.</p></div>
+</div></section>
+
+<section id="care">
+<div class="w">
+  <div style="font-size:14px;font-weight:600;color:var(--hi);margin-bottom:10px">Line Care, working</div>
+  <h2>Pick a plant. Catch a drift. Close the handover.</h2>
+  <p class="lead">What ETST could hand every client at commissioning and sell as a monthly service. Sample plants, sample readings.</p>
+  <div class="tabs" role="tablist"><button class="on" data-v="live" role="tab">Running plants</button><button data-v="hand" role="tab">Commissioning and handover</button></div>
+  <div class="g">
+    <div class="p"><b style="font-size:15px">Plants under care</b><div id="plants"></div></div>
+    <div class="p" id="mid"></div>
+    <div class="p"><div style="font-size:13px;color:var(--mute)">Service desk</div><div id="tk" class="tk"></div><div class="log" id="log" aria-live="polite"></div></div>
+  </div>
+</div></section>
+
+<section id="close">
+  <div class="letter">
+    <h2>We would like to be the software team behind every ETST line.</h2>
+    <p>You design, build and commission the plant. We would build what the owner logs into after you leave. Live line data, commissioning records that become the as built pack, and a service desk that tells ETST about a problem before the client does. As your engineering team on a monthly plan, sold with your handovers.</p>
+    <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage factory system we built is running in production today.</p>
+    <div class="sig">Mohit</div><div style="font-size:14px;color:#6b6e70">Mohit Meena, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+  </div>
+  <p class="fine">A concept made for ETST Engineering by The Beyond Horizon. Not affiliated. The turnkey scope, the bulk handling solutions, the industries, the Abu Dhabi and Ajman sites and the 18 years come from ETST's website. Every plant, client, reading, part number, engineer and ticket shown is sample data.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;gsap.registerPlugin(ScrollTrigger);
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();S.background=new THREE.Color(0x0b0e10);S.fog=new THREE.Fog(0x0b0e10,34,90);
+const cam=new THREE.PerspectiveCamera(36,1,.1,240);
+S.add(new THREE.HemisphereLight(0xfff6e6,0x101418,1.3));const dl=new THREE.DirectionalLight(0xffffff,1.5);dl.position.set(-10,18,10);S.add(dl);
+const grid=new THREE.GridHelper(90,90,0x1d2328,0x14191d);grid.position.y=-.01;S.add(grid);
+const steel=c=>new THREE.MeshStandardMaterial({color:c,roughness:.45,metalness:.15,emissive:0x000000});
+const plant=new THREE.Group();S.add(plant);const parts=[];
+function add(mesh,x,y,z,label){mesh.position.set(x,y,z);mesh.userData={x,y,z,label,d:parts.length};plant.add(mesh);parts.push(mesh);return mesh}
+/* silos: cylinder + cone */
+const silos=[];for(let i=0;i<4;i++){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CylinderGeometry(1,1,5,28),steel(0xd9dde0));body.position.y=4.2;const cone=new THREE.Mesh(new THREE.ConeGeometry(1,1.4,28),steel(0xc9ced2));cone.rotation.x=Math.PI;cone.position.y=1;g.add(body,cone);
+ const legs=new THREE.Mesh(new THREE.BoxGeometry(1.6,.1,1.6),steel(0x5f6a72));legs.position.y=.3;g.add(legs);add(g,-11+i*2.6,0,-3,['Sand','Cement','Lime','Filler'][i]+' silo');silos.push(g)}
+/* screw conveyors */
+for(let i=0;i<4;i++){const sc=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,3.2,10),steel(0x8a959c));sc.rotation.z=Math.PI/2.6;add(sc,-10.2+i*2.6,1.2,-1.3)}
+/* micro dosing hopper on scale */
+const dose=new THREE.Group();const hop=new THREE.Mesh(new THREE.CylinderGeometry(.9,.35,1.6,20),steel(0xe9ecee));hop.position.y=2.6;const scl=new THREE.Mesh(new THREE.BoxGeometry(1.8,.4,1.8),steel(0x1c8ad6));scl.position.y=1.6;dose.add(hop,scl);add(dose,-1.5,0,.4,'Micro dosing');
+/* mixer: horizontal drum */
+const mixer=new THREE.Group();const drum=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,3.4,26),steel(0xd2d7da));drum.rotation.z=Math.PI/2;drum.position.y=1.8;const base=new THREE.Mesh(new THREE.BoxGeometry(3.8,.9,2),steel(0x46525a));base.position.y=.45;mixer.add(drum,base);add(mixer,2.4,0,.4,'Mixer');
+/* packer carousel */
+const packer=new THREE.Group();const car=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,1.4,8),steel(0x1c8ad6));car.position.y=1.5;const pb=new THREE.Mesh(new THREE.BoxGeometry(2.6,.8,2.6),steel(0x46525a));pb.position.y=.4;packer.add(car,pb);add(packer,6.6,0,.4,'Packer');
+/* conveyor */
+const conv=new THREE.Mesh(new THREE.BoxGeometry(7,.2,.9),steel(0x2f383e));add(conv,11,.7,.4);
+/* palletizer frame */
+const pal=new THREE.Group();const fr=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.6,3,2.6)),new THREE.LineBasicMaterial({color:0xffcc33}));fr.position.y=1.5;const pallet=new THREE.Mesh(new THREE.BoxGeometry(2,.2,2),new THREE.MeshStandardMaterial({color:0x8a6a3c,roughness:.9}));pallet.position.y=.1;pal.add(fr,pallet);add(pal,16,0,.4,'Palletizer');
+/* bags */
+const bags=[];for(let i=0;i<14;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.7,.25,.45),new THREE.MeshStandardMaterial({color:0xece9e1,roughness:.95,emissive:0x000000}));b.userData.o=i/14;plant.add(b);bags.push(b)}
+/* stacked bags on pallet */
+const stack=[];for(let i=0;i<20;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.85,.24,.55),new THREE.MeshStandardMaterial({color:0xe2ded4,roughness:.95}));const l=Math.floor(i/4),k=i%4;b.position.set(16+(k%2-.5)*.9,.32+l*.26,.4+(Math.floor(k/2)-.5)*.6);b.visible=false;plant.add(b);stack.push(b)}
+/* powder flow particles from silos to dosing to mixer */
+const PN=700,pg=new THREE.BufferGeometry(),pp=new Float32Array(PN*3),ps=[];for(let i=0;i<PN;i++)ps.push([Math.floor(Math.random()*4),Math.random(),Math.random()*.3]);
+pg.setAttribute('position',new THREE.BufferAttribute(pp,3));const pm=new THREE.PointsMaterial({color:0xece9e1,size:.06,transparent:true,opacity:0,depthWrite:false});S.add(new THREE.Points(pg,pm));
+/* drift ring on dosing scale */
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.5,.05,8,48),new THREE.MeshBasicMaterial({color:0xff5a3c,transparent:true,opacity:0}));ring.rotation.x=Math.PI/2;ring.position.set(-1.5,1.6,.4);S.add(ring);
+/* service van path */
+const van=new THREE.Mesh(new THREE.BoxGeometry(1.4,.8,.8),new THREE.MeshStandardMaterial({color:0xffcc33,emissive:0xffcc33,emissiveIntensity:.3}));van.visible=false;S.add(van);
+/* other plants for finale */
+const fleet=new THREE.Group();S.add(fleet);const PL=[];
+for(let i=0;i<26;i++){const g=new THREE.Group();const a=i*2.399,r=22+((i*53)%17);const n=2+i%3;for(let k=0;k<n;k++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,2.6,12),new THREE.MeshStandardMaterial({color:0xd9dde0,transparent:true,opacity:0,emissive:0xffcc33,emissiveIntensity:0}));s.position.set(k*1.4,1.3,0);g.add(s)}
+ const beacon=new THREE.Mesh(new THREE.SphereGeometry(.25,10,10),new THREE.MeshBasicMaterial({color:i%7===3?0xff5a3c:0x44d18a,transparent:true,opacity:0}));beacon.position.set(0,3.2,0);g.add(beacon);g.position.set(Math.cos(a)*r,0,Math.sin(a)*r*.7);fleet.add(g);PL.push(g)}
+
+const TAGS=['Sand silo','Micro dosing','Mixer','Packer','Palletizer'];const TP=[[-11,8,-3],[-1.5,4.2,.4],[2.4,3.6,.4],[6.6,3,.4],[16,3.6,.4]];
+const tagBox=document.getElementById('tags');tagBox.innerHTML=TAGS.map((t,i)=>`<div class="tag">${t}<em></em></div>`).join('');const tags=[...tagBox.children];const v=new THREE.Vector3();
+const st={t:0};function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();st.m=innerWidth<760}addEventListener('resize',size);size();
+ScrollTrigger.create({trigger:'#story',start:'top top',end:'bottom bottom',scrub:RM?true:.6,onUpdate:s=>st.t=s.progress});
+const caps=[...document.querySelectorAll('.cap')],prog=[...document.querySelectorAll('#prog i')];let chap=-1;
+const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a))),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
+const mnum=document.getElementById('mnum'),mlbl=document.getElementById('mlbl'),msub=document.getElementById('msub');
+const COM=['level probes, FAT signed','load cell cal. 0.1 percent','mix time 180 s, SAT signed','bag 25.0 kg, sd 0.08','pattern 5 by 4, signed'];
+function frame(now){const c=now/1000,t=st.t,m=st.m;
+ const ch=t<.12?0:t<.3?1:t<.48?2:t<.64?3:t<.82?4:5;if(ch!==chap){chap=ch;caps.forEach(e=>e.classList.toggle('on',+e.dataset.c===ch));prog.forEach((e,i)=>e.classList.toggle('on',i<=ch))}
+ const intro=ease(Math.min(1,c/2.4)), build=ease(cl(t,.1,.26)), com=ease(cl(t,.3,.44)), drift=ease(cl(t,.5,.58)), fix=ease(cl(t,.66,.78)), all=ease(cl(t,.84,.97));
+ const asm=Math.max(.35*intro,build);
+ parts.forEach((p,i)=>{const k=ease(cl(asm,i/parts.length*.7,i/parts.length*.7+.3));p.position.y=p.userData.y+(1-k)*14;p.visible=k>.01;p.traverse(o=>{if(o.material&&o.material.emissive){o.material.emissive.set(0x1c8ad6);o.material.emissiveIntensity=com*.18*(1-drift)}})});
+ const running=build>.95;
+ /* powder flow */
+ const pa=pg.attributes.position.array;for(let i=0;i<PN;i++){const s=ps[i];const k=(c*.25+s[1])%1;let x,y,z;
+  if(k<.5){const q=k/.5;x=lerp(-11+s[0]*2.6,-1.5,q);y=lerp(1,3.4,q)+Math.sin(q*3.14)*.8;z=lerp(-3,.4,q)}else{const q=(k-.5)/.5;x=lerp(-1.5,2.4,q);y=lerp(2.2,1.9,q);z=.4+s[2]-.15}
+  pa[i*3]=x;pa[i*3+1]=y;pa[i*3+2]=z}pg.attributes.position.needsUpdate=true;pm.opacity=running?.6*(1-all):0;
+ drum.rotation.x=c*1.2*(running?1:0);car.rotation.y=c*.8*(running?1:0);
+ bags.forEach((b,i)=>{b.userData.o=(b.userData.o+(running?.0016:0))%1;const x=7.6+b.userData.o*7.4;b.position.set(x,.95,.4);b.visible=running&&all<.9;
+  const under=drift>.3&&fix<.5&&i%3===0;b.material.emissive.set(under?0xff5a3c:0x000000);b.material.emissiveIntensity=under?.7:0});
+ const nStack=Math.floor(((c*.5)%1)*20)*(running?1:0);stack.forEach((b,i)=>b.visible=running&&i<nStack&&all<.9);
+ ring.material.opacity=drift*(1-fix)*(.5+.5*Math.sin(c*6));ring.scale.setScalar(1+.15*Math.sin(c*6));
+ scl.material.emissive.set(drift>.2&&fix<.6?0xff5a3c:(fix>.6?0x44d18a:0x1c8ad6));scl.material.emissiveIntensity=drift>.2?.6:com*.18;
+ van.visible=fix>.02&&fix<.98;van.position.set(lerp(-24,-3,ease(cl(fix,0,.6))),.45,4);
+ PL.forEach((g,i)=>{const k=ease(cl(all,i/PL.length*.6,i/PL.length*.6+.4));g.children.forEach(o=>{o.material.opacity=k*(o.geometry.type==='SphereGeometry'?(.6+.4*Math.sin(c*3+i)):.75)})});
+ /* tags */
+ TAGS.forEach((n,i)=>{v.set(...TP[i]);v.project(cam);const el=tags[i];const show=t>.24&&t<.82&&(!m||i%2===1);el.classList.toggle('on',show&&v.z<1);
+  const w=i===1&&drift>.3&&fix<.6;el.classList.toggle('w',w);el.querySelector('em').textContent=w?'additive +3.1 percent':(i===1&&fix>.6?'load cell replaced, 0.1 percent':(com>.5?COM[i]:''));
+  el.style.transform=`translate(${(v.x*.5+.5)*innerWidth-30}px,${(-v.y*.5+.5)*innerHeight-20}px)`});
+ /* meter */
+ if(t<.12){mlbl.textContent='Dry mix mortar line';mnum.textContent='0';msub.textContent='tonnes per hour, not built yet';mnum.style.color=''}
+ else if(t<.3){mlbl.textContent='Line capacity';mnum.textContent=Math.round(lerp(0,30,build))+' t/h';msub.textContent='4 silos, 1 mixer, 1 packer';mnum.style.color=''}
+ else if(t<.48){mlbl.textContent='Commissioning checks signed';mnum.textContent=Math.round(lerp(0,64,com))+' / 64';msub.textContent=com>.95?'as built pack generated':'FAT and SAT';mnum.style.color=com>.95?'#44d18a':''}
+ else if(t<.66){mlbl.textContent='Additive dosing error';mnum.textContent='+'+lerp(.1,3.1,drift).toFixed(1)+'%';msub.textContent=drift>.4?'tolerance 1.0 percent, 2,140 bags affected':'tolerance 1.0 percent';mnum.style.color=drift>.4?'#ff5a3c':''}
+ else if(t<.84){mlbl.textContent='Service ticket ST 0418';mnum.textContent=fix>.7?'Closed':'Open';msub.textContent=fix>.7?'4 h 20 min, line never stopped':'load cell LC 3, spare dispatched';mnum.style.color=fix>.7?'#44d18a':'#ffcc33'}
+ else{mlbl.textContent='Plants under care';mnum.textContent=Math.round(lerp(1,26,all));msub.textContent='each one a monthly contract';mnum.style.color=''}
+ /* camera */
+ let ang=lerp(.95,.65,build)+lerp(0,.35,com)+lerp(0,-.5,drift)+lerp(0,.3,fix)+c*.012;
+ let dist=lerp(44,36,build)-drift*9+fix*5+all*30;let hy=lerp(18,13,build)-drift*5+fix*2+all*22;if(m){dist+=16;hy+=6}
+ const tx=lerp(3,4.5,build)+lerp(0,-5,drift)*(1-all)+lerp(0,3,fix)*(1-all)-all*3;
+ cam.position.set(Math.sin(ang)*dist+tx,hy,Math.cos(ang)*dist);cam.lookAt(tx,2-all,0);
+ R.render(S,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);window.__ready=true;
+}
+</script>
+
+<script>
+{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const P=[
+ {n:'Dry mix mortar, Ajman',c:'Client A, sample',k:{rate:'28.4 t/h',up:'97.1%',bag:'25.02 kg',sd:'0.08 kg'},rec:[['Tile adhesive C2TE','Cellulose ether',0.4,0.401],['Tile adhesive C2TE','Redispersible powder',2.0,2.004],['Skim coat','Lime',8.0,8.01],['Skim coat','Retarder',0.150,0.155]],alarm:{t:'Micro dosing load cell LC 3 drifting, retarder over by 3.1 percent',part:'Load cell LC 3, 50 kg, C3 class',eng:'Engineer R. Nair',eta:'today 14:30'}},
+ {n:'Calcium carbonate packing, KIZAD',c:'Client B, sample',k:{rate:'42.0 t/h',up:'98.6%',bag:'50.05 kg',sd:'0.11 kg'},rec:[['GCC 10 micron','Coating agent',1.0,1.0],['GCC 2 micron','Coating agent',1.2,1.21]],alarm:null},
+ {n:'Polymer compounding, Sharjah',c:'Client C, sample',k:{rate:'6.2 t/h',up:'93.4%',bag:'25.00 kg',sd:'0.05 kg'},rec:[['PE masterbatch','Pigment',3.0,3.02],['PE masterbatch','Stabiliser',0.5,0.5]],alarm:{t:'Dust collector differential pressure high, filter bags at 6,800 hours',part:'Filter bag set, 48 pcs, polyester',eng:'Engineer S. Khan',eta:'tomorrow 09:00'}}];
+const CH=[['Silo level probes','FAT, high and low trip tested'],['Screw conveyor rotation and rate','FAT, 4 of 4'],['Micro dosing load cell calibration','SAT, 0.1 percent with test weights'],['Mixer cycle time and homogeneity','SAT, 3 samples, CV under 5 percent'],['Packer bag weight check','SAT, 100 bags, sd 0.08 kg'],['Palletizer pattern and stretch wrap','SAT, 20 pallets'],['Dust emission at stack','under 20 mg per Nm³'],['Operator training','8 operators, signed']];
+let cur=0,view='live';const done=CH.map((x,i)=>i<5);const log=[];
+function say(x){log.unshift(new Date().toTimeString().slice(0,5)+'  '+x);$('#log').innerHTML=log.slice(0,8).join('<br>')}
+function draw(){
+ $('#plants').innerHTML=P.map((p,i)=>{const col=p.alarm&&!p.fixed?'var(--red)':'var(--grn)';return `<button class="pl ${i===cur?'on':''}" data-i="${i}"><span class="dot" style="background:${col}"></span>${p.n}<small>${p.c}, ${p.alarm&&!p.fixed?'1 alert':'running in limits'}</small></button>`}).join('');
+ $$('#care .pl').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw()});
+ const p=P[cur];
+ if(view==='live'){
+  $('#mid').innerHTML=`<b style="font-size:16px">${p.n}</b><div class="kp"><div><span>Output</span><strong>${p.k.rate}</strong></div><div><span>Uptime, 30 days</span><strong>${p.k.up}</strong></div><div><span>Mean bag</span><strong>${p.k.bag}</strong></div><div><span>Bag weight sd</span><strong>${p.k.sd}</strong></div></div>
+  <table><thead><tr><th>Recipe</th><th>Ingredient</th><th>Target %</th><th>Actual %</th></tr></thead><tbody>${p.rec.map(r=>{const err=Math.abs(r[3]-r[2])/r[2];const bad=err>.02&&!(p.fixed);return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2].toFixed(3)}</td><td class="${bad?'bad':''}">${(p.fixed?r[2]:r[3]).toFixed(3)}${bad?' ▲':''}</td></tr>`}).join('')}</tbody></table>`;
+ }else{
+  const n=done.filter(Boolean).length;
+  $('#mid').innerHTML=`<b style="font-size:16px">${p.n}, commissioning</b><div style="font-size:13px;color:var(--mute)">${n} of ${CH.length} checks signed</div><ul class="chk">${CH.map((x,i)=>`<li><span>${x[0]}<small>${done[i]?x[1]:'waiting at the machine'}</small></span><button class="btn" data-i="${i}" ${done[i]?'disabled':''}>${done[i]?'Signed':'Sign'}</button></li>`).join('')}</ul><button class="gen" id="gen" ${n<CH.length?'disabled':''}>${p.pack?'As built pack issued':'Generate as built pack'}</button>`;
+  $$('#mid .btn').forEach(b=>b.onclick=()=>{done[+b.dataset.i]=true;say(CH[+b.dataset.i][0]+' signed at the machine, readings attached');draw()});
+  const g=$('#gen');g.onclick=()=>{p.pack=true;g.disabled=true;say('As built pack issued, 64 pages, drawings, certificates and SAT records, sent to client');draw()};if(p.pack)g.disabled=true;
+ }
+ const tk=$('#tk');
+ if(!p.alarm){tk.className='tk on';tk.innerHTML='<b>No open alerts</b><br>Next preventive visit in 19 days.'}
+ else if(p.fixed){tk.className='tk on';tk.innerHTML='<b>Ticket closed</b><br>'+p.alarm.part+' replaced by '+p.alarm.eng+'. Readings back in limits.'}
+ else if(p.open){tk.className='tk';tk.innerHTML=`<b>Ticket ST 0418 open</b><br>${p.alarm.t}<br><br>Part: ${p.alarm.part}<br>${p.alarm.eng}, arriving ${p.alarm.eta}<br><br><button class="btn" id="fx">Mark fixed on site</button>`;$('#fx').onclick=()=>{p.fixed=true;say(p.n+': ticket closed, line back in limits');draw()}}
+ else{tk.className='tk';tk.innerHTML=`<b class="bad">Alert</b><br>${p.alarm.t}<br><br><button class="btn" id="op">Open service ticket</button>`;$('#op').onclick=()=>{p.open=true;say(p.n+': ticket opened, '+p.alarm.part+' reserved from ETST stock');draw()}}
+}
+$$('#care .tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;$$('#care .tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+say('Line Care, 3 plants connected');draw();
+}
+</script>
+</body>
+</html>
