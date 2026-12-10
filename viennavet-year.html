@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vienna Vet, a pet's whole year · a working demo by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1412;--ink:#eef2ea;--mute:#9fb0a8;--sage:#a9d3b8;--gold:#e8c98a;--cat:#c7b4f0;--dog:#f2b38c;--line:rgba(238,242,234,.12);--glass:rgba(11,20,18,.74)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;width:100vw;height:100vh;display:block}
+.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 40%,rgba(11,20,18,.9) 100%)}
+main{position:relative;z-index:2}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(46px,8.4vw,118px);line-height:.94}
+h2{font-size:clamp(34px,4.8vw,64px);line-height:1}
+h3{font-size:25px}
+em{font-style:italic;color:var(--sage)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{position:relative;padding:120px 0}
+.scrim{background:linear-gradient(180deg,rgba(11,20,18,0),rgba(11,20,18,.82) 16%,rgba(11,20,18,.82) 84%,rgba(11,20,18,0))}
+.kicker{font:700 11px Manrope;letter-spacing:.22em;text-transform:uppercase;color:var(--sage)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;background:linear-gradient(180deg,rgba(11,20,18,.9),transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+nav b{font:400 22px 'Instrument Serif'}
+nav span{font-size:12px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--sage);color:var(--ink);background:rgba(169,211,184,.08);padding:13px 22px;border-radius:999px;font:600 14px Manrope;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--sage);color:#0b1412}
+.btn.solid{background:var(--sage);color:#0b1412}
+#hero{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:12vh}
+#hero p{max-width:560px;margin:26px 0 34px;font-size:18px;color:var(--mute)}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(232,201,138,.4);color:var(--gold);padding:6px 12px;border-radius:999px;font:600 11px Manrope;letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.stat{background:rgba(11,20,18,.86);padding:30px 24px}
+.stat b{display:block;font:400 62px/1 'Instrument Serif'}
+.stat span{font-size:13px;color:var(--mute)}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:60px}
+.pin{position:sticky;top:120px;align-self:start}
+.gap{background:rgba(11,20,18,.76);border-left:1px solid var(--line);border-radius:0 16px 16px 0;padding:26px 24px 26px 28px;margin-bottom:36px;opacity:.3;transition:.5s}
+.gap.on{opacity:1;border-color:var(--sage)}
+.gap .n{font:400 18px 'Instrument Serif';color:var(--sage)}
+.gap p{color:var(--mute);margin-top:8px}
+.gap .fix{margin-top:12px;color:var(--gold);font-size:14px}
+/* product */
+.prod{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;margin-top:40px}
+.prod>*{min-width:0}
+.phone{width:100%;max-width:380px;background:#0f1a17;border:1px solid rgba(169,211,184,.25);border-radius:38px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.screen{border-radius:28px;background:linear-gradient(180deg,#14221e,#0d1714);min-height:610px;position:relative;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;padding:12px 20px 6px;font-size:11px;color:var(--mute)}
+.stage{padding:8px 18px 20px}
+.q{font:400 24px/1.15 'Instrument Serif';margin:6px 0 14px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:13px 14px;background:rgba(255,255,255,.02);cursor:pointer;color:var(--ink);font:500 14px Manrope;text-align:left;transition:.2s}
+.opt:hover{border-color:var(--sage);background:rgba(169,211,184,.07)}
+.opt i{font-style:normal;font-size:22px}
+.opt small{display:block;color:var(--mute);font-size:12px}
+.pet{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px}
+.pet .pic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:radial-gradient(circle at 30% 30%,#3a2f55,#1b1530)}
+.pet b{font:400 22px 'Instrument Serif'}
+.pet small{display:block;color:var(--mute);font-size:12px}
+.plan{display:grid;gap:7px}
+.pl{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.pl span{color:var(--mute);font-size:12px}
+.pl.done{border-color:rgba(169,211,184,.5)}
+.pl.done span{color:var(--sage)}
+.pl.due{border-color:rgba(232,201,138,.6)}
+.pl.due span{color:var(--gold)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.slot{padding:9px 0;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:12.5px;cursor:pointer;background:transparent;color:var(--ink)}
+.slot:hover{border-color:var(--sage)}
+.slot.busy{opacity:.25;text-decoration:line-through;pointer-events:none}
+.tog{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin:8px 0;font-size:13px;cursor:pointer}
+.tog .sw{width:38px;height:22px;border-radius:99px;background:#26332f;position:relative;transition:.3s}
+.tog .sw:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#cfd8d3;transition:.3s}
+.tog.on .sw{background:var(--sage)}
+.tog.on .sw:after{left:19px;background:#0b1412}
+.card{border-radius:20px;padding:18px;background:linear-gradient(135deg,#1f2b47,#3a2f55 60%,#5b4a7a);position:relative;overflow:hidden;margin:8px 0}
+.card:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07)}
+.card .row{display:flex;justify-content:space-between;font-size:12px;color:#d9d2ef;margin-top:6px}
+.card b{font:400 26px 'Instrument Serif'}
+.card .qr{position:absolute;right:16px;bottom:16px;width:46px;height:46px;background:repeating-conic-gradient(#fff 0 25%,#0000 0 50%) 0 0/9px 9px;border-radius:4px;opacity:.85}
+.msg{background:#1c2925;border-radius:16px;border-bottom-left-radius:4px;padding:11px 13px;font-size:13.5px;margin:8px 0;max-width:92%;animation:pop .35s}
+.msg .t{display:block;font-size:10px;color:var(--mute);margin-top:3px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.check{display:grid;gap:6px;margin:8px 0}
+.ck{display:flex;gap:10px;align-items:center;font-size:13px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.ck .b{width:18px;height:18px;border-radius:5px;border:1px solid var(--mute);flex:none;display:grid;place-items:center;font-size:12px}
+.ck.on .b{background:var(--sage);border-color:var(--sage);color:#0b1412}
+.ck span{margin-left:auto;font-size:11px;color:var(--mute)}
+.note{font-size:11.5px;color:var(--mute);margin-top:10px}
+.console{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.rail{display:flex}
+.st{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--mute);position:relative;padding-top:26px}
+.st:before{content:"";position:absolute;top:8px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:1px solid var(--mute);background:var(--bg)}
+.st:after{content:"";position:absolute;top:14px;left:calc(50% + 8px);right:calc(-50% + 8px);height:1px;background:var(--line)}
+.st:last-child:after{display:none}
+.st.done{color:var(--ink)}.st.done:before{background:var(--sage);border-color:var(--sage)}
+.st.now{color:var(--sage)}.st.now:before{border-color:var(--sage);box-shadow:0 0 0 5px rgba(169,211,184,.18)}
+.drawer{border:1px dashed rgba(169,211,184,.4);border-radius:16px;padding:16px;font-size:13.5px;color:var(--mute)}
+.drawer b{color:var(--ink)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(11,20,18,.5)}
+.box h4{font:700 11px Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:12px}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rm{border-radius:12px;padding:10px;font-size:12px;border:1px solid var(--line)}
+.rm b{display:block;font:400 22px 'Instrument Serif'}
+.rm.cat{border-color:rgba(199,180,240,.45)}.rm.dog{border-color:rgba(242,179,140,.45)}
+.rm.hl{box-shadow:0 0 0 2px var(--cat) inset}
+.fi{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;animation:pop .4s}
+.fi span{color:var(--mute);white-space:nowrap}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:90px}
+.months div{background:rgba(169,211,184,.25);border-radius:4px 4px 0 0;position:relative}
+.months div.now{background:var(--gold)}
+.months small{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font-size:9px;color:var(--mute)}
+.track{display:flex;gap:20px;overflow-x:auto;padding:40px 28px 20px;scroll-snap-type:x mandatory}
+.track>.mod:first-child{margin-left:max(0px,calc((100vw - 1180px)/2))}
+.mod{flex:0 0 330px;scroll-snap-align:start;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:360px}
+.mod .vis{height:140px;border-radius:14px;background:rgba(11,20,18,.6);border:1px solid var(--line);margin:16px 0;overflow:hidden}
+.mod p{color:var(--mute);font-size:14px}
+.mod .num{font:400 16px 'Instrument Serif';color:var(--sage)}
+.yr{display:grid;grid-template-columns:140px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line);opacity:.3;transition:.5s}
+.yr.on{opacity:1}
+.yr b{font:400 58px/1 'Instrument Serif';color:var(--sage)}
+.yr ul{list-style:none}
+.yr li{padding:6px 0 6px 20px;position:relative}
+.yr li:before{content:"";position:absolute;left:0;top:16px;width:8px;height:1px;background:var(--sage)}
+.yr li small{display:block;color:var(--mute);font-size:13.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.how div{border-top:1px solid var(--sage);padding-top:18px}
+.how p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.letter{max-width:720px;margin:0 auto;background:#f3efe4;color:#1c2622;border-radius:6px;padding:56px 60px;font:400 20px/1.6 'Instrument Serif';box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.letter p{margin-bottom:16px}
+.letter .sig{font-style:italic;font-size:30px;margin-top:24px}
+footer{position:relative;z-index:2;text-align:center;padding:60px 20px 80px;color:var(--mute);font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140px);z-index:9;background:var(--sage);color:#0b1412;padding:12px 20px;border-radius:999px;font:600 14px Manrope;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:10px}.pin{position:relative;top:0}.prod{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}.cg{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:1fr}.yr{grid-template-columns:1fr;gap:8px}.letter{padding:36px 26px;font-size:18px}section{padding:90px 0}.wrap{padding:0 20px}.stat b{font-size:44px}nav span{display:none}.st{font-size:9.5px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="vign"></div>
+<nav><b>Vienna Vet</b><span>A working demo by The Beyond Horizon</span></nav>
+<main>
+<section id="hero" data-cam="hero"><div class="wrap">
+ <div class="badge">✦ ISFM Gold Standard · Umm Suqeim 2</div>
+ <h1>Not one visit.<br>A pet's <em>whole year</em>.</h1>
+ <p>Every circle of light behind this page is a day in a pet's life with Vienna Vet. The vaccines, the boosters, the dental check, the summer trip home. This is what it looks like when the clinic plans that year with the owner, from the moment she sees your ad.</p>
+ <a class="btn solid" href="#luna">Plan Luna's year</a>
+</div></section>
+
+<section id="stakes" data-cam="stakes" class="scrim"><div class="wrap">
+ <div class="kicker">What Vienna Vet has built since 2013</div>
+ <h2>Trust that took <em>thirteen years</em>.</h2>
+ <div class="stats">
+  <div class="stat"><b data-c="463">0</b><span>Google reviews at 4.6 stars</span></div>
+  <div class="stat"><b data-c="13">0</b><span>years in Umm Suqeim</span></div>
+  <div class="stat"><b data-c="2">0</b><span>worlds under one roof, cat side and dog side</span></div>
+  <div class="stat"><b data-c="7">0</b><span>months the vaccine package ad has run</span></div>
+ </div>
+</div></section>
+
+<section id="gaps" data-cam="gaps" class="scrim"><div class="wrap split">
+ <div class="pin"><div class="kicker">Where the year breaks</div><h2>The ad sells a package.<br><em>The site forgets it.</em></h2><p style="color:var(--mute);margin-top:16px">We went through your ads, your site and the way a booking happens today.</p></div>
+ <div>
+  <div class="gap"><div class="n">01</div><h3>The package from the ad is not on the site</h3><p>Your vaccination packages ad has run since May. Someone who taps through and lands on viennavet.com finds pet boarding packages, and nothing about the vaccination package she just saw.</p><div class="fix">A package page for every ad, cat or dog, booked in one step.</div></div>
+  <div class="gap"><div class="n">02</div><h3>Booking happens somewhere else</h3><p>Book Now sends her to a separate booking site, and pet taxi to another. The visit, the package and the pet's record end up in three places.</p><div class="fix">One flow on your own site, with your cat-only and dog-only times.</div></div>
+  <div class="gap"><div class="n">03</div><h3>The year after the package</h3><p>A package pays off when the owner comes back for the booster, the dental check and next year's vaccines. Today that depends on someone at the clinic remembering to chase it.</p><div class="fix">A vaccine card with every due date, and a reminder before each one.</div></div>
+  <div class="gap"><div class="n">04</div><h3>The summer trip home</h3><p>Dubai pets travel with their families. Travel certificates have deadlines, and an owner who learns them too late misses the flight or the summer.</p><div class="fix">A travel plan that starts the countdown the day she books her ticket.</div></div>
+ </div>
+</div></section>
+
+<section id="luna" data-cam="luna" class="scrim"><div class="wrap">
+ <div class="kicker">The working part · tap through it</div>
+ <h2>Plan Luna's year,<br>from the ad to <em>Vienna in July</em>.</h2>
+ <p style="color:var(--mute);margin-top:14px;max-width:660px">Left is the owner's phone. Right is what your team sees. Behind the page, Luna's year turns into a ring of days, and each date you plan lights up on it.</p>
+ <div class="prod">
+  <div class="phone"><div class="screen"><div class="sbar"><span>09:14</span><span>viennavet.com</span></div><div class="stage" id="stage"></div></div></div>
+  <div class="console">
+   <div class="rail" id="rail"></div>
+   <div class="drawer" id="drawer"></div>
+   <div class="cg">
+    <div class="box"><h4>Today, both sides of the clinic</h4><div class="rooms" id="rooms"></div></div>
+    <div class="box"><h4>Due in the next 30 days</h4><div id="due"></div></div>
+    <div class="box"><h4>Package clients by month</h4><div class="months" id="months"></div></div>
+    <div class="box"><h4>Live</h4><div id="feed"></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="mods" data-cam="mods">
+ <div class="wrap"><div class="kicker">Everything Vienna Vet runs on</div><h2>Six systems around <em>one pet record</em>.</h2><p style="color:var(--mute);margin-top:14px">Drag sideways.</p></div>
+ <div class="track">
+  <div class="mod"><span class="num">01</span><h3>Packages that match the ads</h3><div class="vis"><canvas class="mv" data-k="pk"></canvas></div><p>Every ad has its own page. Cat or dog, what is included, booked and paid in one step.</p></div>
+  <div class="mod"><span class="num">02</span><h3>Calm hours booking</h3><div class="vis"><canvas class="mv" data-k="calm"></canvas></div><p>Your cat-only and dog-only spaces become bookable times, so a nervous cat never sits next to a barking dog.</p></div>
+  <div class="mod"><span class="num">03</span><h3>The vaccine card</h3><div class="vis"><canvas class="mv" data-k="card"></canvas></div><p>A digital card per pet with every vaccine, batch and due date, shareable with boarding, groomers and airlines.</p></div>
+  <div class="mod"><span class="num">04</span><h3>Reminders that bring them back</h3><div class="vis"><canvas class="mv" data-k="rem"></canvas></div><p>Booster, dental, annual check. Sent on WhatsApp before each due date, with one tap to book.</p></div>
+  <div class="mod"><span class="num">05</span><h3>Travel and relocation desk</h3><div class="vis"><canvas class="mv" data-k="trav"></canvas></div><p>A countdown per trip with every certificate step and deadline, so families fly on time.</p></div>
+  <div class="mod"><span class="num">06</span><h3>Cattery, taxi and grooming</h3><div class="vis"><canvas class="mv" data-k="cat"></canvas></div><p>Boarding, pet taxi and grooming in the same record, not separate sites, so one bill and one history.</p></div>
+ </div>
+</section>
+
+<section id="future" data-cam="future" class="scrim"><div class="wrap">
+ <div class="kicker">Vienna Vet, three years from now</div>
+ <h2>The clinic Dubai families<br><em>plan their pets' lives around</em>.</h2>
+ <div style="margin-top:48px">
+  <div class="yr"><b>2027</b><ul><li>Vienna Care Plans<small>A monthly plan per pet that covers the year's vaccines, checks and a dental. Revenue on the first of every month, and pets that never miss a booster.</small></li><li>Every pet's year in the owner's pocket<small>The family sees what is done, what is due and books it themselves.</small></li></ul></div>
+  <div class="yr"><b>2028</b><ul><li>The relocation desk becomes its own line of business<small>Families leaving or arriving in Dubai find you first, and every move starts a client for life.</small></li><li>AI triage before the visit<small>The owner describes what is wrong, the system sorts urgent from routine and books the right vet and the right side of the clinic.</small></li></ul></div>
+  <div class="yr"><b>2029</b><ul><li>A second Vienna Vet<small>Opens with every system already running on day one.</small></li><li>Your cat-friendly standard, licensed<small>The Gold Standard way of booking and handling cats, offered to other clinics through your software.</small></li></ul></div>
+ </div>
+</div></section>
+
+<section id="how" data-cam="how"><div class="wrap">
+ <div class="kicker">How we would work with Vienna Vet</div>
+ <h2>Not a website vendor.<br><em>Your tech team, for years.</em></h2>
+ <div class="how">
+  <div><h3>Start where it pays back</h3><p>The package pages and the reminder engine first. They turn the ads you already pay for into visits that repeat every year.</p></div>
+  <div><h3>Working software every two weeks</h3><p>Your vets and front desk use real screens from the first month and tell us what to change.</p></div>
+  <div><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who still writes the code himself, with a team behind him that has built production systems for years.</p></div>
+ </div>
+</div></section>
+
+<section id="letter" data-cam="letter"><div class="wrap"><div class="letter">
+ <p>Dear Dr. Michaela and the Vienna Vet team,</p>
+ <p>Families trust you with animals they think of as children, and they have for thirteen years. The Gold Standard, the cat-only spaces and four hundred reviews say that better than any ad could.</p>
+ <p>What is missing is the system that carries that care past the visit. The package from the ad, the booster in three weeks, the trip home in July. That is what we build, and we would like to build it with you for years.</p>
+ <p>If one part of this page made you think "we need that", tell me which one and we will start there.</p>
+ <p class="sig">Mohit</p><p style="font-size:15px;margin:0">The Beyond Horizon</p>
+</div></div></section>
+</main>
+<footer>Built for Vienna Veterinary Clinic by The Beyond Horizon. Clinic name, location, accreditation and services are Vienna Vet's own, as published. Pet names, dates, counts and travel steps are sample data, not veterinary or travel advice.</footer>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import * as THREE from 'three';
+history.scrollRestoration='manual';scrollTo(0,0);
+const mob=matchMedia('(max-width:900px)').matches;const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
+/* ---------- 3D: the year ring ---------- */
+const R=new THREE.WebGLRenderer({canvas:$('#bg'),antialias:!mob});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.6));R.setSize(innerWidth,innerHeight);R.setClearColor(0x0b1412);
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x0b1412,.018);
+const C=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,300);
+const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.3,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const RAD=22;
+// 365 day beads
+const D=365;const dp=new Float32Array(D*3),dc=new Float32Array(D*3),ds=new Float32Array(D);
+for(let i=0;i<D;i++){const a=i/D*Math.PI*2;dp[i*3]=Math.cos(a)*RAD;dp[i*3+1]=Math.sin(i*.9)*.15;dp[i*3+2]=Math.sin(a)*RAD;dc.set([.35,.45,.42],i*3);ds[i]=1}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));dg.setAttribute('color',new THREE.BufferAttribute(dc,3));dg.setAttribute('sz',new THREE.BufferAttribute(ds,1));
+const pm=(px)=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,uniforms:{tex:{value:tex},px:{value:R.getPixelRatio()},t:{value:0}},
+ vertexShader:`attribute float sz;varying vec3 vC;uniform float px;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=sz*${px.toFixed(1)}*px*(60./-mv.z);}`,
+ fragmentShader:`uniform sampler2D tex;varying vec3 vC;void main(){gl_FragColor=vec4(vC,texture2D(tex,gl_PointCoord).a);}`});
+const days=new THREE.Points(dg,pm(2.2));const ringG=new THREE.Group();ringG.add(days);S.add(ringG);
+// month ticks + labels sprites
+const MN=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+MN.forEach((m,i)=>{const a=i/12*Math.PI*2;const c=document.createElement('canvas');c.width=128;c.height=48;const g=c.getContext('2d');g.fillStyle='rgba(169,211,184,.75)';g.font='600 22px Manrope';g.textAlign='center';g.fillText(m,64,32);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));sp.position.set(Math.cos(a)*(RAD+3.2),0,Math.sin(a)*(RAD+3.2));sp.scale.set(4,1.5,1);ringG.add(sp)});
+// inner orbit dust: many pets
+const PN=mob?1600:3800;const pp=new Float32Array(PN*3),pc=new Float32Array(PN*3),pseed=[];
+for(let i=0;i<PN;i++){const r=4+Math.random()*15;const a=Math.random()*Math.PI*2;pseed.push([r,a,(Math.random()-.5)*3,.05+Math.random()*.15,Math.random()<.5]);const cat=pseed[i][4];pc.set(cat?[.55,.48,.75]:[.75,.55,.42],i*3)}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('color',new THREE.BufferAttribute(pc,3));pg.setAttribute('sz',new THREE.BufferAttribute(new Float32Array(PN).fill(1),1));
+S.add(new THREE.Points(pg,pm(1.3)));
+// clinic core: two halves (cat side lilac, dog side peach)
+const core=new THREE.Group();
+const half=(col,rot)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(2.6,48,32,0,Math.PI),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.18,wireframe:true}));m.rotation.y=rot;return m};
+const catH=half(0xc7b4f0,0),dogH=half(0xf2b38c,Math.PI);core.add(catH,dogH);
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xe8c98a,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));glow.scale.set(9,9,1);core.add(glow);S.add(core);
+// planned events on ring: markers
+const markers=new THREE.Group();ringG.add(markers);
+function marker(day,col){const a=day/365*Math.PI*2;const g=new THREE.Group();g.position.set(Math.cos(a)*RAD,0,Math.sin(a)*RAD);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:col,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(.1,.1,1);g.add(sp);
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,6,8),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.6,blending:THREE.AdditiveBlending}));beam.position.y=3;beam.scale.y=.01;g.add(beam);
+ g.userData={sp,beam,t:0};markers.add(g);return g}
+// travel arc to Vienna
+let arc=null;function travelArc(){if(arc)return;const a0=196/365*Math.PI*2;const p0=new THREE.Vector3(Math.cos(a0)*RAD,0,Math.sin(a0)*RAD);const p1=new THREE.Vector3(Math.cos(a0)*RAD*2.4,14,Math.sin(a0)*RAD*2.4-10);const mid=p0.clone().lerp(p1,.5);mid.y+=14;const cu=new THREE.QuadraticBezierCurve3(p0,mid,p1);const g=new THREE.TubeGeometry(cu,80,.07,8);arc=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xe8c98a,transparent:true,opacity:.9}));arc.geometry.setDrawRange(0,0);ringG.add(arc)}
+const CAM={hero:[0,26,46],stakes:[34,20,30],gaps:[-30,10,26],luna:[0,46,10],mods:[30,40,40],future:[0,14,62],how:[-40,30,30],letter:[0,70,6]};
+let target=new THREE.Vector3(...CAM.hero),mode='hero';C.position.copy(target);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mode=e.target.dataset.cam;target.set(...CAM[mode])}}),{threshold:.35});document.querySelectorAll('[data-cam]').forEach(s=>io.observe(s));
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+let litUntil=-1,todayDay=-1;const v=new THREE.Vector3();
+function tick(now){const t=now/1000;
+ C.position.lerp(v.set(target.x+mx*5,target.y-my*3,target.z),.03);C.lookAt(0,0,0);
+ ringG.rotation.y=mode==='luna'?ringG.rotation.y*.96:t*.03;
+ for(let i=0;i<D;i++){const on=i<=litUntil;const tg=i===todayDay;dc[i*3]=tg?1:on?.75:.42;dc[i*3+1]=tg?.85:on?.95:.56;dc[i*3+2]=tg?.55:on?.8:.5;ds[i]=tg?4.5:on?2:1.3}
+ dg.attributes.color.needsUpdate=true;dg.attributes.sz.needsUpdate=true;
+ for(let i=0;i<PN;i++){const s=pseed[i];s[1]+=s[3]*.01;pp[i*3]=Math.cos(s[1])*s[0];pp[i*3+1]=s[2]+Math.sin(t+s[0])*.3;pp[i*3+2]=Math.sin(s[1])*s[0]}pg.attributes.position.needsUpdate=true;
+ core.rotation.y=t*.15;glow.scale.setScalar(8+Math.sin(t*1.4)*.8);
+ const catOn=window.__side==='cat',dogOn=window.__side==='dog';catH.material.opacity+=((catOn?.55:.18)-catH.material.opacity)*.06;dogH.material.opacity+=((dogOn?.55:.18)-dogH.material.opacity)*.06;
+ markers.children.forEach(g=>{const u=g.userData;u.t=Math.min(1,u.t+.02);const e=1-Math.pow(1-u.t,3);u.sp.scale.setScalar(.1+e*3.2+Math.sin(t*3)*.2);u.beam.scale.y=Math.max(.01,e)});
+ if(arc){const n=arc.geometry.index.count;const cur=arc.geometry.drawRange.count;if(cur<n)arc.geometry.setDrawRange(0,Math.min(n,cur+60))}
+ R.render(S,C);requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+/* counters + reveals */
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('[data-c]').forEach(el=>{const to=+el.dataset.c;const st=performance.now();(function f(n){const k=Math.min(1,(n-st)/1400);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(st)});o.unobserve(e.target)}),{threshold:.4}).observe($('#stakes'));
+const rv=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.gap,.yr').forEach(x=>rv.observe(x));
+/* ---------- Luna's year ---------- */
+const STEPS=['Ad','Pet','Plan','Calm slot','Visit','Card','Booster','Travel'];let step=0;
+const stage=$('#stage');const pet={name:'Luna',kind:'cat',age:'Kitten, 4 months',life:'Indoor'};
+const rooms={cat:[6,9],dog:[8,10]};let feedL=[['Booster reminder sent · Milo','2 min'],['Grooming booked · Bruno','9 min'],['Cattery check in · Simba','14 min']];
+let dueL=[['Milo · cat','Booster in 6 days'],['Bruno · dog','Dental check in 11 days'],['Coco · dog','Rabies in 19 days']];const months=[12,15,14,18,21,26,24,19,22,25,28,31];
+function rail(){$('#rail').innerHTML=STEPS.map((s,i)=>`<div class="st ${i<step?'done':i===step?'now':''}">${s}</div>`).join('')}
+function roomsR(){$('#rooms').innerHTML=`<div class="rm cat ${window.__side==='cat'?'hl':''}">Cat side<b>${rooms.cat[0]} / ${rooms.cat[1]}</b>calm slots booked</div><div class="rm dog">Dog side<b>${rooms.dog[0]} / ${rooms.dog[1]}</b>slots booked</div>`}
+function feed(a,b){feedL.unshift([a,b]);feedL.length=5;$('#feed').innerHTML=feedL.map(f=>`<div class="fi">${f[0]}<span>${f[1]}</span></div>`).join('')}
+function dueR(){$('#due').innerHTML=dueL.map(d=>`<div class="fi">${d[0]}<span>${d[1]}</span></div>`).join('')}
+function monthsR(){const m=Math.max(...months);$('#months').innerHTML=months.map((v,i)=>`<div class="${i===11?'now':''}" style="height:${v/m*100}%"><small>${MN[i][0]}</small></div>`).join('')}
+function dr(h){$('#drawer').innerHTML=h}
+function go(n){step=n;rail();render()}
+const fmt=d=>new Date(2026,0,1+d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const START=343; // 10 Dec
+function render(){
+ if(step===0){window.__side=null;litUntil=-1;todayDay=-1;stage.innerHTML=`<div style="border-radius:18px;overflow:hidden;border:1px solid var(--line)"><div style="height:200px;background:radial-gradient(60% 70% at 40% 40%,#c7b4f0 0,#5b4a7a 45%,#14221e 85%);position:relative"><div style="position:absolute;left:16px;bottom:14px;font:400 30px 'Instrument Serif';line-height:1">New vaccination<br>packages</div><small style="position:absolute;right:12px;top:10px;font-size:10px;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:99px">Sponsored · Vienna Vet</small></div><div style="padding:12px 14px;font-size:13px;color:var(--mute)">Consultation, core vaccines, rabies, deworming and a full health check, all in one package.</div></div><button class="btn solid" id="b0" style="width:100%;margin-top:14px">See the package</button><p class="note">Nour has just adopted a kitten. She sees this ad on Instagram on a Wednesday morning.</p>`;
+  $('#b0').onclick=()=>{feed('Visitor from vaccination ad','just now');go(1)};dr('<b>Step 1.</b> The ad opens a package page on your own site that matches it exactly. No more landing on boarding packages.')}
+ if(step===1){stage.innerHTML=`<div class="q">Who is the package for?</div><div class="opts"><button class="opt" data-k="cat"><i>🐈</i><div>A cat<small>Booked into the cat-only side and calm hours</small></div></button><button class="opt" data-k="dog"><i>🐕</i><div>A dog<small>Dog side, any time</small></div></button></div><div class="q" style="font-size:19px;margin-top:18px">How old?</div><div class="opts"><button class="opt" id="age"><div>Under 6 months<small>Starter course with booster</small></div></button></div>`;
+  stage.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{stage.querySelectorAll('[data-k]').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--sage)';pet.kind=b.dataset.k;window.__side=pet.kind;roomsR()});
+  $('#age').onclick=()=>{if(!window.__side){window.__side='cat';pet.kind='cat'}roomsR();go(2)};
+  dr('<b>Step 2.</b> Two questions, and the clinic behind the page lights up the side of the building this pet will use. Cats never get booked into the dog side.')}
+ if(step===2){const P=[[START+7,'Consultation and first core vaccine',0xa9d3b8],[START+28,'Core booster',0xe8c98a],[START+35,'Rabies and microchip check',0xa9d3b8],[START+120,'Spay or neuter discussion',0xa9d3b8],[START+365,'Annual vaccines and health check',0xe8c98a]];
+  stage.innerHTML=`<div class="pet"><div class="pic">${pet.kind==='cat'?'🐈':'🐕'}</div><div><b>Luna</b><small>${pet.kind==='cat'?'Kitten':'Puppy'} · 4 months · indoor</small></div></div><div class="q" style="font-size:20px">Luna's first year, planned</div><div class="plan">${P.map(p=>`<div class="pl"><div>${p[1]}</div><span>${fmt(p[0]%365)}</span></div>`).join('')}</div><button class="btn solid" id="b2" style="width:100%;margin-top:14px">Book the first visit</button><p class="note">Watch the ring of days behind the page.</p>`;
+  P.forEach((p,i)=>setTimeout(()=>marker(p[0]%365,p[2]),i*260));todayDay=START;litUntil=-1;
+  $('#b2').onclick=()=>go(3);dr('<b>Step 3.</b> The package becomes a plan for the whole year. Every date appears on the ring behind the page, so the clinic and the owner both see what is coming.')}
+ if(step===3){const T=['09:30','10:15','11:00','14:30','15:15','16:00'];stage.innerHTML=`<div class="q">${pet.kind==='cat'?'Calm cat hours':'Dog side'} · Wed 17 Dec</div><div class="slots">${T.map((t,i)=>`<button class="slot ${[1,3].includes(i)?'busy':''}">${t}</button>`).join('')}</div><div class="tog" id="taxi"><div>Pet taxi from home<br><small style="color:var(--mute)">Picked up and returned in a carrier</small></div><div class="sw"></div></div><p class="note">${pet.kind==='cat'?'Only cats are booked in these hours, in the cat-only waiting area, as your Gold Standard requires.':'Dogs are seen on the dog side.'}</p>`;
+  $('#taxi').onclick=e=>e.currentTarget.classList.toggle('on');
+  stage.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{const taxi=$('#taxi').classList.contains('on');rooms[pet.kind][0]++;roomsR();feed(`Luna booked ${s.textContent}${taxi?' with pet taxi':''}`,'just now');months[11]++;monthsR();go(4)});
+  dr('<b>Step 4.</b> Your cat-only and dog-only spaces become bookable hours on your own site. Pet taxi is a switch on the same booking, not a different website.')}
+ if(step===4){stage.innerHTML=`<div class="msg">Hi Nour, Luna is all done ✨ She was calm the whole time in the cat room. First core vaccine given, weight 1.9 kg, next visit in three weeks.<span class="t">Wed 17 Dec · Dr. Michaela</span></div><div class="msg">Here is her vaccine card. Show it to any cattery, groomer or airline.<span class="t">11:20</span></div><button class="btn solid" id="b4" style="width:100%;margin-top:10px">Open Luna's card</button>`;litUntil=350;
+  $('#b4').onclick=()=>go(5);dr('<b>Step 5.</b> The vet writes one line after the visit and the owner gets a calm, personal update. The ring fills up to today.')}
+ if(step===5){stage.innerHTML=`<div class="card"><div style="font-size:11px;letter-spacing:.16em;color:#d9d2ef">VIENNA VET · VACCINE CARD</div><b>Luna</b><div class="row"><span>Cat · DSH · 4 months</span><span>Microchip on file</span></div><div class="row"><span>Core vaccine 1</span><span>17 Dec 2026</span></div><div class="row"><span>Core booster</span><span>Due 7 Jan 2027</span></div><div class="row"><span>Rabies</span><span>Due 14 Jan 2027</span></div><div class="qr"></div></div><div class="plan" style="margin-top:10px"><div class="pl done"><div>Consultation and first vaccine</div><span>Done</span></div><div class="pl due"><div>Core booster</div><span>in 21 days</span></div><div class="pl"><div>Rabies</div><span>14 Jan</span></div></div><button class="btn" id="b5" style="width:100%;margin-top:12px">Jump three weeks ahead →</button>`;
+  dueL.unshift(['Luna · cat','Booster in 21 days']);dueL.length=4;dueR();
+  $('#b5').onclick=()=>go(6);dr('<b>Step 6.</b> The card lives with the pet, not in a drawer. Luna now sits in "Due in the next 30 days" on your side.')}
+ if(step===6){todayDay=4;litUntil=364;stage.innerHTML=`<div class="msg">Hi Nour, Luna's core booster is due on Wed 7 Jan. We have kept her usual calm hour, 09:30 on the cat side. Shall we confirm?<span class="t">Fri 2 Jan · automatic</span></div><div class="opts" style="margin-top:8px"><button class="opt" id="cf"><div>Confirm 09:30 with pet taxi</div></button><button class="opt"><div>Pick another time</div></button></div>`;
+  $('#cf').onclick=()=>{dueL=dueL.filter(d=>!d[0].startsWith('Luna'));dueR();feed('Luna booster confirmed by Nour','automatic');rooms.cat[0]++;roomsR();go(7)};
+  dr('<b>Step 7.</b> Five days before, the reminder goes out by itself, already holding her usual slot. Nobody on your team had to remember Luna.')}
+ if(step===7){stage.innerHTML=`<div class="msg">Nour, you mentioned flying to Vienna for July. Here is Luna's travel plan, counted back from your flight.<span class="t">Mar 2027</span></div><div class="check" id="ck">${[['Microchip confirmed','Done',1],['Rabies vaccine','Done',1],['Travel health check','by 25 Jun',0],['Export certificate issued','by 1 Jul',0],['Airline pet booking','by 1 Jun',0]].map(c=>`<div class="ck ${c[2]?'on':''}"><div class="b">${c[2]?'✓':''}</div>${c[0]}<span>${c[1]}</span></div>`).join('')}</div><button class="btn solid" id="b7" style="width:100%;margin-top:8px">Book the travel check</button><p class="note">Steps are sample. Your vets set the real ones per country.</p>`;
+  travelArc();stage.querySelectorAll('.ck').forEach(c=>c.onclick=()=>{c.classList.toggle('on');c.querySelector('.b').textContent=c.classList.contains('on')?'✓':''});
+  $('#b7').onclick=()=>{feed('Travel check booked · Luna to Vienna','Jun 2027');toast('One ad. A whole year of visits. A family that flies on time. Nobody chased anyone.');stage.insertAdjacentHTML('beforeend','<button class="btn" id="again" style="width:100%;margin-top:10px">Start again</button>');$('#again').onclick=()=>{markers.clear();if(arc){ringG.remove(arc);arc=null}go(0)}};
+  dr('<b>Step 8.</b> The trip home becomes a countdown with every step and deadline, and the arc behind the page is Luna flying to Vienna. Relocation turns into a reason to stay with you for life.')}
+}
+rail();roomsR();dueR();monthsR();feed('Cattery check in · Simba','14 min');render();
+setInterval(()=>{const c=Math.random()<.5?'cat':'dog';if(rooms[c][0]<rooms[c][1]){rooms[c][0]++;roomsR();feed(c==='cat'?'Calm hour booked':'Dog side booked','just now')}},9000);
+/* module visuals */
+document.querySelectorAll('.mv').forEach(c=>{const g=c.getContext('2d');const dpr=Math.min(devicePixelRatio,2);c.style.width='100%';c.style.height='100%';c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr;const k=c.dataset.k;let t=0;
+ (function f(){t+=.016;g.setTransform(dpr,0,0,dpr,0,0);const w=c.width/dpr,h=c.height/dpr;g.clearRect(0,0,w,h);g.font='10px Manrope';
+ if(k==='pk'){['Cat','Dog'].forEach((n,i)=>{const x=20+i*(w/2-10),sel=Math.floor(t/1.5)%2===i;g.strokeStyle=sel?'#a9d3b8':'rgba(238,242,234,.2)';g.strokeRect(x,24,w/2-40,92);g.fillStyle=i?'#f2b38c':'#c7b4f0';g.beginPath();g.arc(x+(w/2-40)/2,58,14,0,7);g.fill();g.fillStyle='#eef2ea';g.textAlign='center';g.fillText(n+' package',x+(w/2-40)/2,96)})}
+ if(k==='calm'){for(let i=0;i<10;i++){const cat=i<5;const on=Math.sin(t*1.2+i)>0;g.fillStyle=cat?(on?'rgba(199,180,240,.75)':'rgba(199,180,240,.15)'):(on?'rgba(242,179,140,.75)':'rgba(242,179,140,.15)');g.fillRect(16+(i%5)*((w-32)/5),cat?22:76,(w-32)/5-6,40)}g.fillStyle='#9fb0a8';g.textAlign='left';g.fillText('cat side',16,16);g.fillText('dog side',16,130)}
+ if(k==='card'){g.save();g.translate(w/2,h/2);g.rotate(Math.sin(t)*.08);const gr=g.createLinearGradient(-90,-50,90,50);gr.addColorStop(0,'#1f2b47');gr.addColorStop(1,'#5b4a7a');g.fillStyle=gr;g.fillRect(-90,-50,180,100);g.fillStyle='#eef2ea';g.font='22px Instrument Serif';g.textAlign='left';g.fillText('Luna',-76,-14);g.font='10px Manrope';g.fillText('Booster due 7 Jan',-76,8);g.restore()}
+ if(k==='rem'){for(let i=0;i<4;i++){const p=(t*.35+i/4)%1;g.globalAlpha=1-p;g.fillStyle='#1c2925';g.fillRect(20,h-20-p*110,w-60,22);g.fillStyle='#a9d3b8';g.textAlign='left';g.fillText(['Booster due Wed','Dental check','Annual vaccines','Rabies in 5 days'][i],28,h-5-p*110);g.globalAlpha=1}}
+ if(k==='trav'){g.strokeStyle='#e8c98a';g.lineWidth=2;g.beginPath();g.moveTo(24,h-24);g.quadraticCurveTo(w/2,-10,w-24,h-40);g.stroke();const p=(t*.25)%1;const x=(1-p)*(1-p)*24+2*(1-p)*p*(w/2)+p*p*(w-24),y=(1-p)*(1-p)*(h-24)+2*(1-p)*p*(-10)+p*p*(h-40);g.fillStyle='#fff';g.beginPath();g.arc(x,y,4,0,7);g.fill();g.fillStyle='#9fb0a8';g.textAlign='left';g.fillText('Dubai',14,h-8);g.textAlign='right';g.fillText('Vienna',w-14,h-22)}
+ if(k==='cat'){['Cattery','Taxi','Grooming'].forEach((n,i)=>{const y=26+i*36;g.fillStyle='rgba(169,211,184,.15)';g.fillRect(16,y,w-32,24);g.fillStyle='#a9d3b8';g.fillRect(16,y,(w-32)*((Math.sin(t+i*1.7)+1)/2),24);g.fillStyle='#0b1412';g.textAlign='left';g.fillText(n,24,y+16)})}
+ requestAnimationFrame(f)})()});
+</script>
+</body>
+</html>
