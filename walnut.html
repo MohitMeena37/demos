@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Walnut Bakery · concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pl:#3d1f2e;--pl2:#28131e;--wn:#9a6a44;--su:#fdfaf6;--gd:#c9a45c;--rose:#e9c9cf;--mt:#6d5c62;--ln:rgba(61,31,46,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;background:var(--su);color:var(--pl);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button{cursor:pointer}
+.it{font-family:Italiana,serif;font-weight:400;line-height:1.02}
+.concept{position:fixed;top:0;left:0;right:0;z-index:70;background:var(--pl2);color:#dcc7cf;font-size:12px;text-align:center;padding:7px 12px}.concept b{color:#fff}
+#loader{position:fixed;inset:0;z-index:200;background:var(--pl);color:var(--gd);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#loader.gone{opacity:0;visibility:hidden}
+#loader .it{font-size:58px}
+nav{position:fixed;top:31px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;transition:transform .35s}nav.hide{transform:translateY(-160%)}
+.lg{font-family:Italiana;font-size:28px;color:var(--su)}
+.nb{background:var(--gd);color:var(--pl2);border:0;border-radius:2px;padding:10px 18px;font-weight:500;letter-spacing:.02em}
+
+#hero{position:relative;height:100vh;min-height:800px;overflow:hidden;background:radial-gradient(circle at 60% 60%,#5a2f43 0,var(--pl) 48%,var(--pl2) 100%);color:var(--su)}
+#log{position:absolute;inset:0}#log canvas{display:block}
+.hl{position:absolute;left:24px;top:110px;z-index:3;max-width:500px}
+.hl small{font-weight:500;color:var(--gd)}
+.hl h1{font-size:clamp(48px,5.6vw,96px);margin-top:10px}
+.hl p{font-size:17px;line-height:1.6;margin-top:14px;max-width:390px;color:#e2d1d7}
+.cf{position:absolute;right:24px;top:110px;z-index:4;width:320px;background:var(--su);color:var(--pl);padding:18px;box-shadow:0 30px 60px -26px rgba(0,0,0,.6);border-top:3px solid var(--gd)}
+.cf h4{font-weight:500;font-size:13px;color:var(--mt);margin:12px 0 6px}.cf h4:first-child{margin-top:0}
+.op{display:flex;flex-wrap:wrap;gap:5px}.op button{border:1px solid var(--ln);background:#fff;padding:6px 11px;font-size:13.5px;font-weight:500}.op button.on{background:var(--pl);color:var(--su);border-color:var(--pl)}
+.est{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}.est b{font-family:Italiana;font-size:34px}
+.cf .go{margin-top:10px;width:100%;background:var(--pl);color:var(--su);border:0;padding:13px;font-weight:500}
+
+h2.it{font-size:clamp(40px,4.8vw,76px)}
+.sub{color:var(--mt);font-size:17px;line-height:1.65;margin-top:16px;max-width:590px}
+section{padding:110px 24px}
+
+#search{background:var(--rose);display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+#search .sub{color:#5b3d48}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;max-width:520px}.tags span{background:#fff;padding:5px 10px;font-size:13px;color:var(--pl)}
+.serp{background:#fff;border-radius:14px;padding:18px;box-shadow:0 24px 50px -30px rgba(0,0,0,.4)}
+.q{display:flex;gap:6px;flex-wrap:wrap}.q button{border:1px solid #ddd;background:#fff;border-radius:99px;padding:8px 13px;font-size:13.5px;color:#333}.q button.on{background:#202124;color:#fff;border-color:#202124}
+.res{margin-top:12px;min-height:260px}
+.r{padding:11px 0;border-bottom:1px solid #eee}.r small{color:#3a6b3e;font-size:12.5px}.r b{display:block;color:#1a0dab;font-weight:400;font-size:17px;margin:2px 0}.r p{font-size:13.5px;color:#555}
+.r.you{background:#fbf6ef;margin:0 -10px;padding:11px 10px;border-radius:8px;border:0}
+.sw{display:flex;gap:6px;margin-top:12px}.sw button{flex:1;border:0;padding:10px;font-weight:500;background:#eee}.sw button.on{background:var(--pl);color:#fff}
+
+#cafes{background:var(--su)}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.cc{border:1px solid var(--ln);padding:20px;background:#fff;position:relative}
+.cc b.it{font-size:34px;display:block}
+.cc small{color:var(--mt)}
+.shelf{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.sl{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.bar{height:6px;background:#f1e9ec;margin-top:3px;position:relative}.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--wn);width:0}
+.meet{margin-top:22px;background:var(--pl);color:var(--su);padding:20px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.meet h4{font-family:Italiana;font-size:30px;font-weight:400}.meet p{color:#e2d1d7;font-size:15px;margin-top:4px}
+.meet .op button{background:transparent;color:var(--su);border-color:rgba(255,255,255,.3)}.meet .op button.on{background:var(--gd);color:var(--pl2);border-color:var(--gd)}
+.meet .go{background:var(--gd);color:var(--pl2);border:0;padding:12px 18px;font-weight:500;margin-top:10px}
+
+#years{background:var(--su)}
+.rings{display:flex;gap:40px;margin-top:50px;flex-wrap:wrap;align-items:flex-start}
+.rg{max-width:240px}
+.rg svg{width:120px;height:120px}
+.rg h4{font-family:Italiana;font-size:34px;font-weight:400;margin-top:8px}.rg p{color:var(--mt);font-size:15px;line-height:1.55;margin-top:4px}
+#close{background:var(--pl2);color:#fff;min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+#close h2{font-size:clamp(44px,6.4vw,104px);color:var(--gd)}#close p{font-size:18px;line-height:1.6;max-width:640px;margin-top:22px;color:#dcc7cf}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,260%);visibility:hidden;z-index:90;background:var(--pl2);color:#fff;padding:12px 18px;font-size:14px;transition:transform .4s,visibility .4s;max-width:90vw}
+.toast b{color:var(--gd)}.toast.on{transform:translate(-50%,0);visibility:visible}
+:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+@media(max-width:900px){#hero{height:auto;min-height:0;padding:110px 0 30px}#log{position:relative;height:44vh}.hl,.cf{position:relative;left:auto;right:auto;top:auto;margin:12px 16px;width:auto}
+#search,.cg,.meet{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="it">Walnut Bakery</div></div>
+<div class="concept">Concept prepared for <b>Walnut Bakery</b> by <b>The Beyond Horizon</b>. Not affiliated. Cakes, prices, stock levels and slots are samples. Cafés come from your Instagram.</div>
+<nav id="nav"><div class="lg">Walnut Bakery</div><button class="nb" id="nb">Reserve a Christmas cake</button></nav>
+
+<section id="hero" style="padding:0">
+ <div id="log"></div>
+ <div class="hl">
+  <small>Boulangerie · pâtisserie · café · Lucknow</small>
+  <h1 class="it">Christmas, reserved before it sells out.</h1>
+  <p>Choose the bûche, the size and the café. It is boxed and waiting for you on the 24th.</p>
+ </div>
+ <aside class="cf">
+  <h4>The bûche</h4><div class="op" id="fv"><button class="on" data-v="choc">Dark chocolate</button><button data-v="walnut">Walnut caramel</button><button data-v="matcha">Matcha</button></div>
+  <h4>Size</h4><div class="op" id="sz"><button data-v="6">Serves 6</button><button class="on" data-v="10">Serves 10</button><button data-v="16">Serves 16</button></div>
+  <h4>Pick up at</h4><div class="op" id="pc"><button class="on" data-v="Gomti Nagar">Gomti Nagar</button><button data-v="Indira Nagar">Indira Nagar</button><button data-v="Hazratganj">Hazratganj</button></div>
+  <div class="est"><span style="font-weight:500">Sample price</span><b id="pr">₹0</b></div>
+  <button class="go" id="go">Reserve for 24 December</button>
+ </aside>
+</section>
+
+<section id="search">
+ <div>
+  <h2 class="it">Your captions already ask Google for customers.</h2>
+  <p class="sub">Your posts end with search words like these. But there is no link in your bio and no Walnut website, so 32,000 followers and everyone searching have nowhere of yours to land, order or reserve.</p>
+  <div class="tags"><span>Walnut Bakery Lucknow</span><span>best cafe in Lucknow</span><span>Christmas cakes Lucknow</span><span>Belgian hot chocolate</span></div>
+ </div>
+ <div class="serp">
+  <div class="q" id="qq"><button class="on" data-q="0">christmas cakes lucknow</button><button data-q="1">best cafe in lucknow</button></div>
+  <div class="res" id="res"></div>
+  <div class="sw"><button class="on" data-s="0">Today</button><button data-s="1">With your own site</button></div>
+ </div>
+</section>
+
+<section id="cafes">
+ <h2 class="it">Three cafés, one counter to check.</h2>
+ <p class="sub">Before driving across Lucknow, people see what is still in the display at Gomti Nagar, Indira Nagar and Hazratganj, and set aside the last slice.</p>
+ <div class="cg" id="cg"></div>
+ <div class="meet">
+  <div><h4>Coffee meet up</h4><p>Your coffee meet ups, with seats people can claim instead of asking in the comments.</p>
+   <div class="op" style="margin-top:10px" id="mu"><button class="on" data-v="Sat 19 Dec, 5pm">Sat 19 Dec, 5pm</button><button data-v="Sun 20 Dec, 11am">Sun 20 Dec, 11am</button><button data-v="Sat 26 Dec, 5pm">Sat 26 Dec, 5pm</button></div></div>
+  <div style="text-align:right"><b class="it" style="font-size:44px" id="seats">8</b><br><small style="color:#e2d1d7">seats left</small><br><button class="go" id="mgo">Claim a seat</button></div>
+ </div>
+</section>
+
+<section id="years">
+ <h2 class="it">Like a walnut, it grows a ring a year.</h2>
+ <div class="rings">
+  <div class="rg"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="20" fill="none" stroke="#9a6a44" stroke-width="6" class="ring"/></svg><h4>2027</h4><p>A three month first phase. Your own site, Christmas and cake reservations, the live display and meet ups.</p></div>
+  <div class="rg"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="20" fill="none" stroke="#9a6a44" stroke-width="6"/><circle cx="60" cy="60" r="36" fill="none" stroke="#9a6a44" stroke-width="6" class="ring"/></svg><h4>2028</h4><p>A café card for regulars across all three cafés.</p></div>
+  <div class="rg"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="20" fill="none" stroke="#9a6a44" stroke-width="6"/><circle cx="60" cy="60" r="36" fill="none" stroke="#9a6a44" stroke-width="6"/><circle cx="60" cy="60" r="52" fill="none" stroke="#9a6a44" stroke-width="6" class="ring"/></svg><h4>2029</h4><p>Every new café on the same system from its first day.</p></div>
+ </div>
+</section>
+
+<section id="close">
+ <h2 class="it">Built for Walnut Bakery by The Beyond Horizon.</h2>
+ <p>We build and run the software behind growing food businesses, and stay on as their tech team for years. Every cake, price and slot here is a sample. The page is yours to keep.</p>
+</section>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+gsap.registerPlugin(ScrollTrigger);
+history.scrollRestoration='manual';scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));
+const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+setTimeout(()=>document.getElementById('loader').classList.add('gone'),1000);
+function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
+let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;document.getElementById('nav').classList.toggle('hide',y>ly&&y>200);ly=y},{passive:true});
+document.getElementById('nb').onclick=()=>lenis.scrollTo(0);
+const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+
+/* HERO yule log */
+const host=document.getElementById('log');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(30,1,.1,100);
+S.add(new THREE.AmbientLight(0xffe9f0,.35));const dl=new THREE.DirectionalLight(0xfff1e0,2.6);dl.position.set(-4,9,6);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);Object.assign(dl.shadow.camera,{left:-6,right:6,top:6,bottom:-6});S.add(dl);
+const G=new THREE.Group();S.add(G);
+const board=new THREE.Mesh(new THREE.BoxGeometry(6.4,.14,2.6),new THREE.MeshPhysicalMaterial({color:0xf4efe8,roughness:.25,clearcoat:1}));board.position.y=.07;board.receiveShadow=true;G.add(board);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.35}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;G.add(ground);
+const FL={choc:[0x3a1f14,0x5a3220,0xf3e3c8],walnut:[0x8a5a2e,0xb98652,0xf7ead3],matcha:[0x5f7d3a,0x86a457,0xf8f3e6]};
+function barkTex(c){const cv=document.createElement('canvas');cv.width=512;cv.height=256;const x=cv.getContext('2d');x.fillStyle='#'+new THREE.Color(c).getHexString();x.fillRect(0,0,512,256);for(let i=0;i<90;i++){x.strokeStyle=`rgba(0,0,0,${.08+Math.random()*.15})`;x.lineWidth=1+Math.random()*3;x.beginPath();let y=Math.random()*256;x.moveTo(0,y);for(let k=0;k<512;k+=32){y+=(Math.random()-.5)*10;x.lineTo(k,y)}x.stroke()}const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t}
+function swirlTex(a,b){const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d');x.fillStyle='#'+new THREE.Color(a).getHexString();x.fillRect(0,0,256,256);x.strokeStyle='#'+new THREE.Color(b).getHexString();x.lineWidth=16;x.beginPath();for(let t=0;t<26;t+=.1){const r=t*4.4;x.lineTo(128+Math.cos(t)*r,128+Math.sin(t)*r)}x.stroke();const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;return tx}
+const logG=new THREE.Group();G.add(logG);
+let fv='choc',sz=10;
+function build(){logG.clear();const L=sz===6?3:sz===10?4.2:5.4,r=.75;const c=FL[fv];
+ const bark=new THREE.MeshStandardMaterial({map:barkTex(c[0]),roughness:.7});const end=new THREE.MeshStandardMaterial({map:swirlTex(c[1],c[2]),roughness:.6});
+ const log=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,48,1),[bark,end,end]);log.rotation.z=Math.PI/2;log.position.y=.14+r;log.castShadow=true;logG.add(log);
+ const br=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.7,32),[bark,end,end]);br.position.set(L*.18,.14+r*1.55,.15);br.rotation.z=-.5;br.castShadow=true;logG.add(br);
+ // sugar snow
+ for(let i=0;i<120;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.025,5,4),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9}));const a=Math.random()*Math.PI*.8+.15*Math.PI;s.position.set((Math.random()-.5)*L,.14+r+Math.sin(a)*r*.98,Math.cos(a)*r*.98);logG.add(s)}
+ // meringue mushrooms
+ for(let i=0;i<3;i++){const g=new THREE.Group();const st=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,.28,12),new THREE.MeshStandardMaterial({color:0xfbf4ea}));const cap=new THREE.Mesh(new THREE.SphereGeometry(.2,20,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xd9b89a,roughness:.6}));cap.position.y=.13;g.add(st,cap);g.position.set(-L/2+.4+i*.5,.28,1.05-(i%2)*.15);logG.add(g)}
+ // walnuts
+ for(let i=0;i<5;i++){const w=new THREE.Mesh(new THREE.SphereGeometry(.13,12,10),new THREE.MeshStandardMaterial({color:0x9a6a44,roughness:.8}));w.scale.set(1.2,.8,1);w.position.set(-L*.3+i*L*.15,.14+r*1.97,(i%2-.5)*.18);logG.add(w)}
+ // holly
+ const hl=new THREE.Group();for(let i=0;i<2;i++){const lf=new THREE.Mesh(new THREE.SphereGeometry(.18,10,6),new THREE.MeshStandardMaterial({color:0x2f6b3a,roughness:.4}));lf.scale.set(1.6,.2,.7);lf.rotation.y=i?.7:-.7;lf.position.x=i?.18:-.18;hl.add(lf)}for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshStandardMaterial({color:0xb3122a,roughness:.3}));b.position.set((i-1)*.08,.06,.05);hl.add(b)}hl.position.set(-L*.25,.14+r*2,.1);logG.add(hl);
+ gsap.from(logG.scale,{x:.85,y:.85,z:.85,duration:.6,ease:'back.out(2)'});
+ const base={choc:1450,walnut:1550,matcha:1650}[fv];document.getElementById('pr').textContent=inr(Math.round(base*sz/6*.8/50)*50)}
+function fit(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h);C.aspect=w/h;const m=innerWidth>900;C.position.set(0,5,m?12.5:14);C.lookAt(m?-.6:0,.9,0);C.updateProjectionMatrix();G.position.set(m?-.9:0,m?-.5:0,0);G.scale.setScalar(m?1:.8)}fit();addEventListener('resize',fit);
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+// falling snow
+const snow=[];for(let i=0;i<70;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.03,5,4),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7}));s.position.set((Math.random()-.5)*9,Math.random()*6,(Math.random()-.5)*4);S.add(s);snow.push(s)}
+(function loop(t){requestAnimationFrame(loop);if(!vis)return;G.rotation.y=-.35+Math.sin(t/4200)*.18;snow.forEach((s,i)=>{s.position.y-=.008+(i%5)*.002;if(s.position.y<0)s.position.y=6});R.render(S,C)})(0);
+function op(id,cb){document.querySelectorAll(`#${id} button`).forEach(x=>x.onclick=()=>{document.querySelectorAll(`#${id} button`).forEach(y=>y.classList.toggle('on',y===x));cb(x.dataset.v)})}
+op('fv',v=>{fv=v;build()});op('sz',v=>{sz=+v;build()});op('pc',()=>{});
+document.fonts.ready.then(build);
+document.getElementById('go').onclick=()=>toast(`Reserved. Your bûche is boxed at <b>${document.querySelector('#pc .on').dataset.v}</b> on 24 December.`);
+
+/* SEARCH mock */
+const RES=[[[['instagram.com','Walnut Bakery (@walnutbakery_)','32K followers'],['zomato.com','Christmas cakes near you','A delivery app list'],['','No Walnut website','Nothing of yours to land on, reserve or order']],
+ [['walnutbakery','Christmas cakes, Walnut Bakery Lucknow','Reserve a bûche for pickup at Gomti Nagar, Indira Nagar or Hazratganj.',1],['instagram.com','Walnut Bakery (@walnutbakery_)','32K followers']]],
+ [[['instagram.com','Walnut Bakery (@walnutbakery_)','32K followers'],['a review site','Best cafes in Lucknow','A list someone else wrote'],['','No Walnut website','Nothing of yours to land on']],
+ [['walnutbakery','Walnut Bakery, café in Gomti Nagar, Indira Nagar, Hazratganj','Hot chocolate, matcha, cakes. See what is in the display now.',1],['instagram.com','Walnut Bakery (@walnutbakery_)','32K followers']]]];
+let qi=0,si=0;
+function serp(){document.getElementById('res').innerHTML=RES[qi][si].map(r=>r[0]?`<div class="r ${r[3]?'you':''}"><small>${r[0]}</small><b>${r[1]}</b><p>${r[2]}</p></div>`:`<div class="r"><p style="color:#9b1c35;font-weight:700">${r[1]}</p><p>${r[2]}</p></div>`).join('')+'<p style="font-size:11.5px;color:#999;margin-top:8px">Illustration, not a live search</p>';gsap.from('#res .r',{y:14,opacity:0,stagger:.08,duration:.4})}
+document.querySelectorAll('#qq button').forEach(b=>b.onclick=()=>{qi=+b.dataset.q;document.querySelectorAll('#qq button').forEach(x=>x.classList.toggle('on',x===b));serp()});
+document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{si=+b.dataset.s;document.querySelectorAll('.sw button').forEach(x=>x.classList.toggle('on',x===b));serp()});serp();
+ScrollTrigger.create({trigger:'#search',start:'top 40%',once:true,onEnter:()=>setTimeout(()=>document.querySelector('.sw button[data-s="1"]').click(),1800)});
+
+/* CAFES display (sample) */
+const CF=[['Gomti Nagar',[['Belgian chocolate slice',.7],['Walnut brownie',.25],['Almond croissant',.5]]],['Indira Nagar',[['Matcha cheesecake',.15],['Pain au chocolat',.6],['Christmas plum cake',.8]]],['Hazratganj',[['Red velvet slice',.45],['Butter croissant',.1],['Walnut brownie',.65]]]];
+document.getElementById('cg').innerHTML=CF.map((c,i)=>`<div class="cc"><b class="it">${c[0]}</b><small>In the display now, sample</small><div class="shelf">${c[1].map(s=>`<div><div class="sl"><span>${s[0]}</span><button data-c="${i}" data-n="${s[0]}" style="border:0;background:none;color:#9a6a44;font-weight:700">${s[1]<.2?'Last one, set aside':'Set aside'}</button></div><div class="bar"><i data-w="${s[1]}"></i></div></div>`).join('')}</div></div>`).join('');
+ScrollTrigger.create({trigger:'#cg',start:'top 80%',once:true,onEnter:()=>document.querySelectorAll('.bar i').forEach(x=>gsap.to(x,{width:x.dataset.w*100+'%',duration:1,ease:'power2.out'}))});
+document.querySelectorAll('.sl button').forEach(b=>b.onclick=()=>toast(`<b>${b.dataset.n}</b> set aside at ${CF[+b.dataset.c][0]} for 45 minutes.`));
+let seats={'Sat 19 Dec, 5pm':8,'Sun 20 Dec, 11am':3,'Sat 26 Dec, 5pm':12};let mu='Sat 19 Dec, 5pm';
+op('mu',v=>{mu=v;document.getElementById('seats').textContent=seats[mu]});
+document.getElementById('mgo').onclick=()=>{if(seats[mu]<=0){toast('This meet up is full.');return}seats[mu]--;document.getElementById('seats').textContent=seats[mu];toast(`Seat claimed for <b>${mu}</b>.`)};
+
+/* RINGS */
+document.querySelectorAll('.ring').forEach((c,i)=>{const L=c.getTotalLength();c.style.strokeDasharray=L;c.style.strokeDashoffset=L;gsap.to(c,{strokeDashoffset:0,duration:1.2,delay:i*.3,scrollTrigger:{trigger:'.rings',start:'top 80%'}})});
+gsap.utils.toArray('section h2').forEach(h=>{if(h.closest('#hero'))return;gsap.from(h,{y:50,opacity:0,duration:.9,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 86%'}})});
+</script>
+
+<script id="bgfx">window.BGFX={"motifs": ["star", "sparkle", "leaf", "cake"], "motion": "fall", "dark": "#3d1f2e", "light": "#fdfaf6"};/* BGFX: trade themed background motion for each section. Config injected as window.BGFX = {motifs:[], motion:'rise|fall|drift|steam', dark:'#hex', light:'#hex'} */
+(function(){
+var CFG=window.BGFX||{motifs:['sparkle'],motion:'drift',dark:'#333',light:'#fff'};
+var M={
+tooth:['f','M5 3c3-2 5 1 7 1s4-3 7-1c3 2 1 7 0 10-1 4-1 8-3 8s-2-5-4-5-2 5-4 5-2-4-3-8C4 10 2 5 5 3z'],
+bubble:['s','M12 4a8 8 0 1 0 .01 0z M8 9a3 3 0 0 1 3-3'],
+drop:['f','M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13z'],
+sparkle:['f','M12 1l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z'],
+star:['f','M12 2l3 7 7 .6-5.3 4.7 1.6 7L12 17.6 5.7 21.3l1.6-7L2 9.6 9 9z'],
+bottle:['f','M9 1h6v4H9z M7 6h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z'],
+dropper:['f','M10 1h4v5h-4z M9 6h6l1 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z'],
+leaf:['f','M3 21C3 9 11 3 21 3c0 10-6 18-18 18z'],
+smoke:['s','M7 22c4-4-4-8 0-12s-4-6 0-9 M15 22c4-4-4-8 0-12s-4-6 0-9'],
+date:['f','M12 3c4 0 7 4 7 9s-3 9-7 9-7-4-7-9 3-9 7-9z'],
+cake:['f','M2 15L20 7c1 0 2 1 2 2v12H2z'],
+sprinkle:['s','M7 12h10'],
+heart:['f','M12 21s-9-6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z'],
+hanger:['s','M10 5a2 2 0 1 1 3 2c-1 .7-1 1.3-1 2.5L21 17H3l9-7.5'],
+tag:['s','M3 3h9l9 9-9 9-9-9z M8 8m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0'],
+shirt:['f','M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3c-1 2-2.5 2.5-4 2.5S9 5 8 3z'],
+pot:['s','M3 9h18v3a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z M1 9h22 M9 5h6'],
+flame:['f','M12 2c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-6 0 3 2 4 2 4 0-4-1-7 2-11z'],
+cabinet:['s','M3 3h18v18H3z M12 3v18 M9.5 10v3 M14.5 10v3'],
+ruler:['s','M2 16L16 2l6 6L8 22z M6 12l2 2 M9 9l2 2 M12 6l2 2'],
+tile:['s','M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z'],
+swirl:['s','M12 12c0-3 3-3 3 0s-6 4-6 0 4-7 9-3 3 11-6 11-10-6-6-12'],
+chair:['s','M6 2v20 M6 12h12v10 M6 12V3h10v9'],
+fish:['f','M2 12c4-6 12-6 16 0-4 6-12 6-16 0z M18 12l4-4v8z'],
+wave:['s','M1 12c3-4 5-4 8 0s5 4 8 0 5-4 7 0'],
+crystal:['s','M12 2l6 6-6 14-6-14z M6 8h12'],
+dumbbell:['f','M2 10h3v4H2z M5 7h3v10H5z M8 11h8v2H8z M16 7h3v10h-3z M19 10h3v4h-3z'],
+plate:['s','M12 2a10 10 0 1 0 .01 0z M12 9a3 3 0 1 0 .01 0z'],
+bolt:['s','M12 2l9 5v10l-9 5-9-5V7z M12 9a3 3 0 1 0 .01 0z'],
+nail:['f','M9 1h6v7H9z M6 8h12v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z'],
+scissors:['s','M6 3a3 3 0 1 0 .01 0z M6 15a3 3 0 1 0 .01 0z M8 8l13 10 M8 16L21 6'],
+comb:['s','M3 7h18v3H3z M5 10v10 M8 10v10 M11 10v10 M14 10v10 M17 10v10 M20 10v10'],
+crown:['f','M2 18l2-12 5 6 3-8 3 8 5-6 2 12z'],
+dress:['f','M9 2h6l-1 6 6 14H4l6-14z'],
+cup:['s','M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z M17 10h2a2 2 0 0 1 0 4h-2 M8 2c0 2 2 2 2 4 M12 2c0 2 2 2 2 4'],
+basket:['s','M2 4h3l3 12h11l3-9H6.5 M9 20a1 1 0 1 0 .01 0z M18 20a1 1 0 1 0 .01 0z'],
+apple:['f','M12 7c-3-2-8-1-8 5s4 10 8 8c4 2 8-2 8-8s-5-7-8-5z M12 7c0-2 1-4 3-5'],
+container:['f','M2 14h20l-2 6H4z M4 8h5v6H4z M10 8h5v6h-5z M16 8h4v6h-4z'],
+dish:['s','M12 3a9 9 0 1 0 .01 0z M12 7a5 5 0 1 0 .01 0z'],
+mountain:['f','M1 20L9 8l4 6 3-4 7 10z'],
+bracket:['s','M5 8h14v8H5z M1 12h22'],
+tape:['s','M12 2a10 10 0 1 0 .01 0z M12 8a4 4 0 1 0 .01 0z M22 12h2'],
+ticket:['s','M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4z M9 6v12'],
+spool:['s','M5 3h14 M5 21h14 M7 3v18 M17 3v18 M7 8l10 3 M7 13l10 3']
+};
+var P={};for(var k in M){try{P[k]=new Path2D(M[k][1])}catch(e){}}
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DPR=Math.min(devicePixelRatio||1,1.5);
+function parseRGB(s){var m=s&&s.match(/rgba?\(([^)]+)\)/);if(!m)return null;var a=m[1].split(',').map(parseFloat);if(a.length>3&&a[3]<.05)return null;return a}
+function bgOf(el){while(el&&el!==document.documentElement){var cs=getComputedStyle(el);var c=parseRGB(cs.backgroundColor);if(c)return c;var g=parseRGB(cs.backgroundImage);if(g)return g;el=el.parentElement}return parseRGB(getComputedStyle(document.body).backgroundColor)||[255,255,255]}
+function lum(c){return (.299*c[0]+.587*c[1]+.114*c[2])/255}
+var scrollV=0,lastY=scrollY;addEventListener('scroll',function(){scrollV+=(scrollY-lastY);lastY=scrollY},{passive:true});
+var mouse={x:-1e4,y:-1e4};addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
+function setup(sec){
+ if(sec.querySelector(':scope > canvas.bgfx'))return;
+ var cs=getComputedStyle(sec);if(cs.position==='static')sec.style.position='relative';
+ var stg=null;for(var i=0;i<sec.children.length;i++){var ch=sec.children[i];var c2=getComputedStyle(ch);var isStage=ch.id==='stage'||(ch.children.length===1&&ch.firstElementChild&&ch.firstElementChild.tagName==='CANVAS'&&c2.position==='absolute');if(isStage){stg=ch;if(c2.zIndex==='auto')ch.style.zIndex='0';continue}if(c2.position==='static')ch.style.position='relative';if(c2.zIndex==='auto')ch.style.zIndex='1'}
+ var cv=document.createElement('canvas');cv.className='bgfx';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block';
+ if(stg)stg.after(cv);else sec.insertBefore(cv,sec.firstChild);
+ var ctx=cv.getContext('2d');var bg=bgOf(sec);var dark=lum(bg)<.5;var ink=dark?CFG.light:CFG.dark;var h=ink.replace('#','');var ir=[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];if(Math.abs(ir[0]-bg[0])+Math.abs(ir[1]-bg[1])+Math.abs(ir[2]-bg[2])<170)ink=dark?'#ffffff':'#000000';var baseA=dark?.2:.15;
+ var parts=[],W=0,H=0,vis=false;
+ function spawn(p,fresh){p.m=CFG.motifs[Math.floor(Math.random()*CFG.motifs.length)];p.s=20+Math.random()*30;p.z=.4+Math.random()*.9;p.x=Math.random()*W;
+  p.y=fresh?Math.random()*H:(CFG.motion==='fall'?-40:H+40);p.r=Math.random()*6.28;p.vr=(Math.random()-.5)*.01;p.a=baseA*(.6+Math.random()*.7);p.ph=Math.random()*6.28;p.g=0;
+  var mo=CFG.motion;p.vx=(Math.random()-.5)*.15;p.vy=mo==='rise'?-(.12+Math.random()*.25):mo==='fall'?(.15+Math.random()*.3):mo==='steam'?-(.18+Math.random()*.2):(Math.random()-.5)*.12;if(mo==='fall')p.vr*=2.5}
+ function size(){var r=sec.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.max(1,W*DPR);cv.height=Math.max(1,H*DPR);var n=Math.max(8,Math.min(46,Math.round(W*H/24000)));while(parts.length<n){var p={};spawn(p,true);parts.push(p)}parts.length=n;if(reduce)draw(0)}
+ function draw(t){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);ctx.strokeStyle=ink;ctx.fillStyle=ink;var rect=sec.getBoundingClientRect();
+  for(var i=0;i<parts.length;i++){var p=parts[i];
+   if(!reduce){var sway=CFG.motion==='steam'?Math.sin(t*.0012+p.ph)*.35:Math.sin(t*.0007+p.ph)*.12;p.x+=(p.vx+sway)*p.z;p.y+=p.vy*p.z-scrollV*.06*p.z;p.r+=p.vr;
+    var dx=p.x-(mouse.x-rect.left),dy=p.y-(mouse.y-rect.top),d=dx*dx+dy*dy;if(d<14400){var f=(1-d/14400)*1.6;p.x+=dx/Math.sqrt(d+1)*f;p.y+=dy/Math.sqrt(d+1)*f}
+    if(CFG.motion==='steam')p.g+=.0015;
+    if(p.y<-60||p.y>H+60||p.x<-60||p.x>W+60||p.g>.9)spawn(p,false)}
+   var a=p.a*(CFG.motion==='steam'?Math.max(0,1-p.g):1);var sc=p.s/24*(1+p.g);
+   ctx.save();ctx.globalAlpha=a;ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.scale(sc,sc);ctx.translate(-12,-12);var def=M[p.m];
+   if(def[0]==='f')ctx.fill(P[p.m],'evenodd');else{ctx.lineWidth=p.m==='sprinkle'?4:1.6;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(P[p.m])}ctx.restore()}}
+ size();new ResizeObserver(size).observe(sec);
+ new IntersectionObserver(function(e){vis=e[0].isIntersecting},{rootMargin:'100px'}).observe(sec);
+ if(!reduce)(function loop(t){if(vis)draw(t);requestAnimationFrame(loop)})(0);
+}
+function go(){document.querySelectorAll('section').forEach(setup);(function decay(){scrollV*=.85;requestAnimationFrame(decay)})()}
+if(document.readyState==='complete')go();else addEventListener('load',go);
+})();
+</script>
+</body>
+</html>
