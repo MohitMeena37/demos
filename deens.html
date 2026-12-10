@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Deen's Coffee Shop · concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#13294b;--ink2:#0b1a33;--ube:#b9a3e3;--mat:#8fb35a;--foam:#fbfaf7;--sky:#cfe3f5;--mt:#56627a;--ln:rgba(19,41,75,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--foam);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button{cursor:pointer}
+.d{font-weight:800;letter-spacing:-.02em;line-height:.98}
+.concept{position:fixed;top:0;left:0;right:0;z-index:70;background:var(--ink2);color:#c6d2e8;font-size:12px;text-align:center;padding:7px 12px}.concept b{color:#fff}
+#loader{position:fixed;inset:0;z-index:200;background:var(--ube);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#loader.gone{opacity:0;visibility:hidden}
+#loader .d{font-size:54px}
+nav{position:fixed;top:31px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;transition:transform .35s}nav.hide{transform:translateY(-160%)}
+.lg{font-weight:800;font-size:24px}
+.nb{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:600}
+
+#hero{position:relative;height:100vh;min-height:800px;overflow:hidden;background:var(--sky);transition:background .8s}
+#cup{position:absolute;inset:0}#cup canvas{display:block}
+.hl{position:absolute;left:24px;top:110px;z-index:3;max-width:480px}
+.hl small{font-weight:600;color:var(--mt)}
+.hl h1{font-size:clamp(46px,5.4vw,90px);margin-top:10px}
+.hl p{font-size:17px;line-height:1.55;margin-top:14px;max-width:380px;color:#2c3c5c}
+.dr{position:absolute;right:24px;top:110px;z-index:4;width:320px;background:#fff;border-radius:24px;padding:16px;box-shadow:0 30px 60px -30px rgba(11,26,51,.5)}
+.dr h4{font-weight:600;font-size:13px;color:var(--mt);margin:10px 0 6px}.dr h4:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips button{border:1.5px solid var(--ln);background:#fff;border-radius:99px;padding:6px 11px;font-size:13.5px;font-weight:600}.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.est{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}.est b{font-size:34px;font-weight:800}
+.dr .go{margin-top:10px;width:100%;background:var(--ink);color:#fff;border:0;border-radius:16px;padding:12px;font-weight:600}
+
+h2.d{font-size:clamp(38px,4.6vw,72px)}
+.sub{color:var(--mt);font-size:17px;line-height:1.6;margin-top:16px;max-width:580px}
+section{padding:110px 24px}
+
+#pdf{background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+#pdf .sub{color:#c6d2e8}
+.stat{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}.stat div{font-size:14px;color:#c6d2e8}.stat b{display:block;font-size:40px;color:#fff;font-weight:800}
+.phone{background:#fff;color:var(--ink);border-radius:30px;padding:14px;width:100%;max-width:380px;margin-left:auto;box-shadow:0 0 0 8px #24406b}
+.phone .top{display:flex;justify-content:space-between;font-size:12px;color:var(--mt);padding:2px 6px 10px}
+.load{height:6px;background:#eef1f6;border-radius:99px;overflow:hidden}.load i{display:block;height:100%;width:0;background:var(--ube)}
+.scr{height:420px;overflow:hidden;position:relative;margin-top:10px;border-radius:18px;background:#f3f4f7}
+.pages{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;color:#9aa3b5;text-align:center;padding:20px}
+.live{position:absolute;inset:0;background:#fff;overflow:auto;padding:12px;opacity:0;transform:translateY(20px)}
+.live input{width:100%;border:1.5px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.cat{display:flex;gap:5px;overflow:auto;margin-bottom:8px}.cat button{border:0;background:#eef1f6;border-radius:99px;padding:6px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}.cat button.on{background:var(--ink);color:#fff}
+.row{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid #f0f2f6;font-size:14px}.row span{color:var(--mt)}
+
+#tables{background:var(--foam)}
+.tg{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;margin-top:40px;align-items:start}
+.floor{background:#fff;border-radius:24px;padding:18px;border:1.5px solid var(--ln)}
+#fl{width:100%;aspect-ratio:1.5;display:block;border-radius:14px;background:#f3eee6;cursor:pointer}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mt);margin-top:10px;flex-wrap:wrap}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.bk{background:var(--ink);color:#fff;border-radius:24px;padding:18px}
+.bk h4{font-size:13px;color:#c6d2e8;font-weight:600;margin:12px 0 6px}.bk h4:first-child{margin-top:0}
+.bk .chips button{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}.bk .chips button.on{background:var(--ube);color:var(--ink);border-color:var(--ube)}
+.bk b.d{font-size:28px;display:block}
+.bk .go{margin-top:14px;width:100%;background:var(--mat);color:var(--ink);border:0;border-radius:14px;padding:12px;font-weight:800}
+
+#branch{background:var(--ube);color:var(--ink)}
+.guess{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px;max-width:900px}
+.guess button{background:#fff;border:0;border-radius:20px;padding:18px;text-align:left;font-weight:800;font-size:20px;position:relative;overflow:hidden}
+.guess button small{display:block;font-weight:600;font-size:13px;color:var(--mt);margin-top:4px;position:relative}
+.guess button i{position:absolute;left:0;bottom:0;height:6px;background:var(--ink);width:0;transition:width .8s}
+.wl{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;max-width:560px}
+.wl input{flex:1;min-width:200px;border:0;border-radius:14px;padding:12px 14px}
+.wl button{border:0;background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:600}
+
+#years{background:var(--foam)}
+.cups{display:flex;align-items:flex-end;gap:22px;margin-top:60px;flex-wrap:wrap}
+.cp{display:flex;flex-direction:column;align-items:center;max-width:220px;text-align:center}
+.cp .c{width:90px;border-radius:0 0 26px 26px;background:var(--ink);position:relative;overflow:hidden}
+.cp .c i{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--ube)}
+.cp h4{font-size:28px;font-weight:800;margin-top:12px}.cp p{color:var(--mt);font-size:14.5px;line-height:1.5;margin-top:4px}
+#close{background:var(--ink2);color:#fff;min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+#close h2{font-size:clamp(42px,6.2vw,100px);color:var(--ube)}#close p{font-size:18px;line-height:1.6;max-width:640px;margin-top:22px;color:#c6d2e8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,260%);visibility:hidden;z-index:90;background:var(--ink2);color:#fff;border-radius:14px;padding:12px 18px;font-size:14px;transition:transform .4s,visibility .4s;max-width:90vw}
+.toast b{color:var(--ube)}.toast.on{transform:translate(-50%,0);visibility:visible}
+:focus-visible{outline:3px solid var(--ube);outline-offset:2px}
+@media(max-width:900px){#hero{height:auto;min-height:0;padding:110px 0 30px}#cup{position:relative;height:44vh}.hl,.dr{position:relative;left:auto;right:auto;top:auto;margin:12px 16px;width:auto}
+#pdf,.tg{grid-template-columns:1fr}.guess{grid-template-columns:1fr 1fr}.phone{margin:0 auto}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="d">Deen's</div></div>
+<div class="concept">Concept prepared for <b>Deen's Coffee Shop</b> by <b>The Beyond Horizon</b>. Not affiliated. Drink prices come from your menu PDF. Tables, votes and branch areas are samples.</div>
+<nav id="nav"><div class="lg">Deen's</div><button class="nb" id="nb">Book a table</button></nav>
+
+<section id="hero" style="padding:0">
+ <div id="cup"></div>
+ <div class="hl">
+  <small>Deen's Coffee Shop · Tripoli · 8AM to 12AM</small>
+  <h1 class="d">Pick your cup before you walk in.</h1>
+  <p>Every drink from your menu, in the size you want, at your price. The cup fills as you choose.</p>
+ </div>
+ <aside class="dr">
+  <h4>Drink</h4><div class="chips" id="dk"></div>
+  <h4>Size</h4><div class="chips" id="sz"><button class="on" data-v="0">400 ml</button><button data-v="1">500 ml</button></div>
+  <div class="est"><span style="font-weight:600" id="dn">Iced Spanish</span><b id="dp">$0</b></div>
+  <button class="go" id="dgo">Have it ready when I arrive</button>
+ </aside>
+</section>
+
+<section id="pdf">
+ <div>
+  <h2 class="d">Your menu is a 2.7 MB PDF on someone else's website.</h2>
+  <p class="sub">The menu link in your bio opens a five page PDF hosted on your design studio's domain. On a phone with weak data that is a long wait before anyone sees a single drink, and there is no Deen's website to land on.</p>
+  <div class="stat"><div><b>2.7 MB</b>the PDF today</div><div><b>5</b>pages to scroll</div><div><b>0</b>pages of your own</div></div>
+ </div>
+ <div class="phone">
+  <div class="top"><span id="pt">machidiac.com/menus/Deens…pdf</span><span id="pk">3G</span></div>
+  <div class="load"><i id="ld"></i></div>
+  <div class="scr"><div class="pages" id="pg">Downloading the PDF…</div>
+   <div class="live" id="live"><input id="ms" placeholder="Search, try lotus or matcha"><div class="cat" id="ct"></div><div id="rows"></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="tables">
+ <h2 class="d">The study seat, booked before the exam.</h2>
+ <p class="sub">People come to Deen's to study, work and play games until midnight. Here they pick a seat on the floor plan, the hours, and walk in to a table that is theirs.</p>
+ <div class="tg">
+  <div class="floor"><canvas id="fl"></canvas>
+   <div class="legend"><span><i style="background:#13294b"></i>Study desk, with a socket</span><span><i style="background:#8fb35a"></i>Game table</span><span><i style="background:#b9a3e3"></i>Chill corner</span><span><i style="background:#d9dce3"></i>Taken</span></div>
+  </div>
+  <div class="bk">
+   <h4>Your seat</h4><b class="d" id="st">Tap a table</b>
+   <h4>From</h4><div class="chips" id="hr"><button data-v="10AM">10AM</button><button class="on" data-v="2PM">2PM</button><button data-v="6PM">6PM</button><button data-v="9PM">9PM</button></div>
+   <h4>For</h4><div class="chips" id="du"><button data-v="2">2 hours</button><button class="on" data-v="3">3 hours</button><button data-v="5">5 hours</button></div>
+   <button class="go" id="bgo">Hold the seat</button>
+  </div>
+ </div>
+</section>
+
+<section id="branch">
+ <h2 class="d">"Can you guess where?" Let them vote.</h2>
+ <p class="sub">You teased a new branch. Here followers guess the area, see the votes move, and join the opening day list, so the first week is already full.</p>
+ <div class="guess" id="gs"></div>
+ <div class="wl"><input id="wn" placeholder="Your name for the opening list"><button id="wgo">Join the list</button></div>
+ <p style="font-size:12px;margin-top:10px;color:#3d3566">Areas and votes are samples</p>
+</section>
+
+<section id="years">
+ <h2 class="d">Refills, year after year.</h2>
+ <div class="cups">
+  <div class="cp"><div class="c" style="height:90px"><i></i></div><h4>2027</h4><p>A three month first phase. Your own site, the live menu, order ahead and seat booking.</p></div>
+  <div class="cp"><div class="c" style="height:130px"><i></i></div><h4>2028</h4><p>A loyalty card for regulars who come every evening.</p></div>
+  <div class="cp"><div class="c" style="height:170px"><i></i></div><h4>2029</h4><p>Every new branch on the same system from its first day.</p></div>
+ </div>
+</section>
+
+<section id="close">
+ <h2 class="d">Built for Deen's by The Beyond Horizon.</h2>
+ <p>We build and run the software behind cafés and food brands, and stay on as their tech team for years. This page is a concept and it is yours to keep.</p>
+</section>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+gsap.registerPlugin(ScrollTrigger);
+history.scrollRestoration='manual';scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));
+const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+setTimeout(()=>document.getElementById('loader').classList.add('gone'),1000);
+function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
+let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;document.getElementById('nav').classList.toggle('hide',y>ly&&y>200);ly=y},{passive:true});
+document.getElementById('nb').onclick=()=>lenis.scrollTo('#tables');
+
+/* Drinks and prices from the Deen's menu PDF (400 ml, 500 ml); colour and bg are ours */
+const D=[['Iced Spanish',4.88,5.22,0xc89a6a,0xd9b48b,'#e8dcc9','iced'],['Iced Matcha',5.22,5.77,0x8fb35a,0xa9c97a,'#dfeccd','iced'],['Iced Ube',5,5.55,0x9b7fd1,0xb9a3e3,'#e6defa','iced'],["Deen's Blue",4.44,5,0x3f8fd6,0x7fb6ea,'#cfe3f5','iced'],['Lotus Frappe',5.55,6.11,0xb07a45,0xf4ead8,'#efe2cc','frappe'],['Iced Pistachio',5.22,5.77,0xa7b86b,0xcbd79a,'#e5ecd0','iced']];
+let di=0,si=0;
+/* HERO cup */
+const host=document.getElementById('cup');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(30,1,.1,100);
+S.add(new THREE.AmbientLight(0xffffff,.4));const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(-4,9,6);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);Object.assign(dl.shadow.camera,{left:-5,right:5,top:6,bottom:-4});S.add(dl);
+const G=new THREE.Group();S.add(G);
+const H=3.2,RT=1.15,RB=.85;
+const glass=new THREE.Mesh(new THREE.CylinderGeometry(RT,RB,H,64,1,true),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,roughness:.05,thickness:.15,ior:1.4,transparent:true,opacity:.35,side:THREE.DoubleSide}));glass.position.y=H/2;G.add(glass);
+const gb=new THREE.Mesh(new THREE.CylinderGeometry(RB,RB,.06,64),glass.material);gb.position.y=.03;G.add(gb);
+const liqG=new THREE.Group();G.add(liqG);
+const lower=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,64),new THREE.MeshPhysicalMaterial({color:0xc89a6a,roughness:.25,clearcoat:.6}));
+const upper=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,64),new THREE.MeshPhysicalMaterial({color:0xd9b48b,roughness:.3,clearcoat:.4}));
+liqG.add(lower,upper);
+const ice=[];for(let i=0;i<6;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(.42,.42,.42),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:.9,roughness:.15,thickness:.4,transparent:true,opacity:.7}));c.rotation.set(Math.random()*2,Math.random()*2,0);G.add(c);ice.push(c)}
+const cream=new THREE.Group();for(let i=0;i<5;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.7-i*.12,24,16),new THREE.MeshStandardMaterial({color:0xfffaf2,roughness:.6}));s.scale.y=.55;s.position.y=i*.22;cream.add(s)}G.add(cream);
+const straw=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,4.4,16),new THREE.MeshStandardMaterial({color:0x13294b,roughness:.4}));straw.position.set(.35,2.6,0);straw.rotation.z=-.18;G.add(straw);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.18}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;G.add(ground);
+glass.castShadow=true;
+const fill={v:0};
+function rAt(y){return RB+(RT-RB)*(y/H)}
+function shape(){const top=(si?.92:.78)*H*fill.v;const split=top*.55;
+ const r1=rAt(split/2)-.04;lower.scale.set(rAt(split)-.05,Math.max(split,.001),rAt(split)-.05);lower.position.y=split/2+.06;
+ upper.scale.set(rAt(top)-.05,Math.max(top-split,.001),rAt(top)-.05);upper.position.y=split+(top-split)/2+.06;
+ const fr=D[di][6]==='frappe';cream.visible=fr&&fill.v>.95;cream.position.y=top+.1;
+ ice.forEach((c,i)=>{c.visible=!fr;c.position.set(Math.cos(i*1.1)*.45,Math.min(top-.25,.6+i*.38),Math.sin(i*1.1)*.45)})}
+function pour(){const d=D[di];lower.material.color.setHex(d[3]);upper.material.color.setHex(d[4]);document.getElementById('hero').style.background=d[5];
+ fill.v=0;gsap.to(fill,{v:1,duration:1.4,ease:'power2.out',onUpdate:shape});document.getElementById('dn').textContent=d[0];document.getElementById('dp').textContent='$'+d[1+si].toFixed(2)}
+function fit(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h);C.aspect=w/h;const m=innerWidth>900;C.position.set(0,4.2,m?12:13);C.lookAt(m?-.6:0,1.9,0);C.updateProjectionMatrix();G.position.set(m?.2:0,m?-.4:0,0)}fit();addEventListener('resize',fit);
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+(function loop(t){requestAnimationFrame(loop);if(!vis)return;G.rotation.y=t/5000;ice.forEach((c,i)=>{c.rotation.x+=.002;c.position.y+=Math.sin(t/700+i)*.0008});R.render(S,C)})(0);
+document.getElementById('dk').innerHTML=D.map((d,i)=>`<button class="${i?'':'on'}" data-v="${i}">${d[0]}</button>`).join('');
+function chips(id,cb){document.querySelectorAll(`#${id} button`).forEach(x=>x.onclick=()=>{document.querySelectorAll(`#${id} button`).forEach(y=>y.classList.toggle('on',y===x));cb(x.dataset.v)})}
+chips('dk',v=>{di=+v;pour()});chips('sz',v=>{si=+v;pour()});
+setTimeout(pour,1100);
+document.getElementById('dgo').onclick=()=>toast(`Ordered. Your <b>${D[di][0]}</b> is made when you are five minutes away.`);
+
+/* PDF to live menu, prices from the PDF */
+const M={Hot:[['Espresso','$3'],['Americano','$3.55 / $4.22'],['V60','$6.11'],['Cortado','$4'],['Flat White','$4.4 / $5'],['Spanish Latte','$5 / $5.55'],['Hot Lotus','$5.55 / $6.11'],['Toffifo','$5.55 / $6.11']],
+ Iced:[['Iced Spanish','$4.88 / $5.22'],['Iced Tiramisu','$5.22 / $5.77'],['Iced Pistachio','$5.22 / $5.77'],['Iced Latte Ginger Bread','$4.88 / $5.22'],['Iced Caramelized Honey','$4.88 / $5.22']],
+ Frappe:[['Lotus Frappe','$5.55 / $6.11'],['Cinnamon Roll Frappe','$5.55 / $6.11'],["Deen's Frappe",'$5.55 / $6.11'],['Crème Brûlée Frappe','$5 / $5.55']],
+ Matcha:[['Iced Matcha','$5.22 / $5.77'],['Matcha Latte','$5.55 / $6.11'],['Iced Strawberry Matcha','$5.77 / $6.22']],
+ Refreshers:[['Iced Ube','$5 / $5.55'],["Deen's Blue",'$4.44 / $5'],["Deen's Wave",'$4.44 / $5'],['Red Diamond','$4.44 / $5'],['Mango Acai','$5 / $5.55']]};
+let cat='Hot',q='';
+document.getElementById('ct').innerHTML=Object.keys(M).map((k,i)=>`<button class="${i?'':'on'}" data-v="${k}">${k}</button>`).join('');
+function rows(){const L=q?Object.values(M).flat().filter(r=>r[0].toLowerCase().includes(q)):M[cat];document.getElementById('rows').innerHTML=L.length?L.map(r=>`<div class="row"><b>${r[0]}</b><span>${r[1]}</span></div>`).join(''):'<p style="color:#56627a;font-size:14px;padding:8px">Nothing matches. Try latte.</p>'}
+chips('ct',v=>{cat=v;rows()});document.getElementById('ms').addEventListener('input',e=>{q=e.target.value.toLowerCase().trim();rows()});rows();
+ScrollTrigger.create({trigger:'#pdf',start:'top 45%',once:true,onEnter:()=>{const tl=gsap.timeline();tl.to('#ld',{width:'38%',duration:2.2,ease:'none',onUpdate(){document.getElementById('pg').textContent='Downloading the PDF… '+Math.round(this.progress()*1.03*1000)/1000+' MB'}})
+ .call(()=>{document.getElementById('pt').textContent='Deen\'s menu, your own page';document.getElementById('pk').textContent='instant';document.getElementById('pg').textContent=''})
+ .to('#ld',{width:'100%',duration:.35}).to('#live',{opacity:1,y:0,duration:.5})}});
+
+/* FLOOR plan (sample) */
+const fc=document.getElementById('fl'),fx=fc.getContext('2d');
+const TB=[];for(let i=0;i<6;i++)TB.push({t:'Study desk '+(i+1),k:0,x:.06+i*.13,y:.12,w:.1,h:.12});for(let i=0;i<3;i++)TB.push({t:'Game table '+(i+1),k:1,x:.12+i*.26,y:.45,w:.16,h:.16});for(let i=0;i<2;i++)TB.push({t:'Chill corner '+(i+1),k:2,x:.12+i*.42,y:.76,w:.3,h:.14});
+TB.forEach((b,i)=>b.taken=[1,4,7].includes(i));let sel=-1;
+function floor(){const W=fc.width=fc.clientWidth*2,H=fc.height=fc.clientHeight*2;fx.fillStyle='#f3eee6';fx.fillRect(0,0,W,H);fx.fillStyle='#13294b';fx.fillRect(W*.86,H*.05,W*.1,H*.9);fx.fillStyle='#fff';fx.font=`600 ${H*.035}px "Bricolage Grotesque"`;fx.save();fx.translate(W*.92,H*.5);fx.rotate(-Math.PI/2);fx.textAlign='center';fx.fillText('BAR',0,8);fx.restore();
+ const col=['#13294b','#8fb35a','#b9a3e3'];TB.forEach((b,i)=>{fx.fillStyle=b.taken?'#d9dce3':col[b.k];fx.beginPath();fx.roundRect(b.x*W,b.y*H,b.w*W,b.h*H,16);fx.fill();if(i===sel){fx.strokeStyle='#e0a12a';fx.lineWidth=8;fx.stroke()}
+  if(b.k===0&&!b.taken){fx.fillStyle='#f7d36a';fx.beginPath();fx.arc((b.x+b.w-.015)*W,(b.y+.02)*H,7,0,7);fx.fill()}})}
+fc.addEventListener('click',e=>{const r=fc.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;const i=TB.findIndex(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h);if(i<0)return;if(TB[i].taken){toast('That table is taken at this hour.');return}sel=i;document.getElementById('st').textContent=TB[i].t;floor()});
+addEventListener('resize',floor);floor();
+chips('hr',()=>{});chips('du',()=>{});
+document.getElementById('bgo').onclick=()=>{if(sel<0){toast('Tap a free table first.');return}const h=document.querySelector('#hr .on').dataset.v,d=document.querySelector('#du .on').dataset.v;toast(`<b>${TB[sel].t}</b> is yours from ${h} for ${d} hours.`)};
+
+/* BRANCH guess (sample areas and votes) */
+const AR=[['Mina',34],['Dam w Farez',28],['Azmi Street',22],['Bahsas',16]];
+document.getElementById('gs').innerHTML=AR.map((a,i)=>`<button data-i="${i}">${a[0]}<small><span>${a[1]}</span>% of guesses</small><i></i></button>`).join('');
+ScrollTrigger.create({trigger:'#branch',start:'top 60%',once:true,onEnter:()=>document.querySelectorAll('.guess i').forEach((x,i)=>x.style.width=AR[i][1]+'%')});
+document.querySelectorAll('.guess button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;AR[i][1]+=3;const s=AR.reduce((a,x)=>a+x[1],0);document.querySelectorAll('.guess button').forEach((x,k)=>{const p=Math.round(AR[k][1]/s*100);x.querySelector('span').textContent=p;x.querySelector('i').style.width=p+'%'});toast(`Guess saved, <b>${AR[i][0]}</b>. The reveal goes to everyone on the list first.`)});
+document.getElementById('wgo').onclick=()=>toast(`You are on the opening day list${document.getElementById('wn').value?', <b>'+document.getElementById('wn').value+'</b>':''}. We message you the day it opens.`);
+
+/* YEARS */
+document.querySelectorAll('.cp .c i').forEach((x,i)=>gsap.to(x,{height:'85%',duration:1.2,delay:i*.3,ease:'power2.out',scrollTrigger:{trigger:'.cups',start:'top 80%'}}));
+gsap.utils.toArray('section h2').forEach(h=>{if(h.closest('#hero'))return;gsap.from(h,{y:50,opacity:0,duration:.9,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 86%'}})});
+</script>
+
+<script id="bgfx">window.BGFX={"motifs": ["cup", "drop", "star", "sparkle"], "motion": "drift", "dark": "#13294b", "light": "#fbfaf7"};/* BGFX: trade themed background motion for each section. Config injected as window.BGFX = {motifs:[], motion:'rise|fall|drift|steam', dark:'#hex', light:'#hex'} */
+(function(){
+var CFG=window.BGFX||{motifs:['sparkle'],motion:'drift',dark:'#333',light:'#fff'};
+var M={
+tooth:['f','M5 3c3-2 5 1 7 1s4-3 7-1c3 2 1 7 0 10-1 4-1 8-3 8s-2-5-4-5-2 5-4 5-2-4-3-8C4 10 2 5 5 3z'],
+bubble:['s','M12 4a8 8 0 1 0 .01 0z M8 9a3 3 0 0 1 3-3'],
+drop:['f','M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13z'],
+sparkle:['f','M12 1l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z'],
+star:['f','M12 2l3 7 7 .6-5.3 4.7 1.6 7L12 17.6 5.7 21.3l1.6-7L2 9.6 9 9z'],
+bottle:['f','M9 1h6v4H9z M7 6h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z'],
+dropper:['f','M10 1h4v5h-4z M9 6h6l1 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z'],
+leaf:['f','M3 21C3 9 11 3 21 3c0 10-6 18-18 18z'],
+smoke:['s','M7 22c4-4-4-8 0-12s-4-6 0-9 M15 22c4-4-4-8 0-12s-4-6 0-9'],
+date:['f','M12 3c4 0 7 4 7 9s-3 9-7 9-7-4-7-9 3-9 7-9z'],
+cake:['f','M2 15L20 7c1 0 2 1 2 2v12H2z'],
+sprinkle:['s','M7 12h10'],
+heart:['f','M12 21s-9-6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z'],
+hanger:['s','M10 5a2 2 0 1 1 3 2c-1 .7-1 1.3-1 2.5L21 17H3l9-7.5'],
+tag:['s','M3 3h9l9 9-9 9-9-9z M8 8m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0'],
+shirt:['f','M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3c-1 2-2.5 2.5-4 2.5S9 5 8 3z'],
+pot:['s','M3 9h18v3a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z M1 9h22 M9 5h6'],
+flame:['f','M12 2c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-6 0 3 2 4 2 4 0-4-1-7 2-11z'],
+cabinet:['s','M3 3h18v18H3z M12 3v18 M9.5 10v3 M14.5 10v3'],
+ruler:['s','M2 16L16 2l6 6L8 22z M6 12l2 2 M9 9l2 2 M12 6l2 2'],
+tile:['s','M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z'],
+swirl:['s','M12 12c0-3 3-3 3 0s-6 4-6 0 4-7 9-3 3 11-6 11-10-6-6-12'],
+chair:['s','M6 2v20 M6 12h12v10 M6 12V3h10v9'],
+fish:['f','M2 12c4-6 12-6 16 0-4 6-12 6-16 0z M18 12l4-4v8z'],
+wave:['s','M1 12c3-4 5-4 8 0s5 4 8 0 5-4 7 0'],
+crystal:['s','M12 2l6 6-6 14-6-14z M6 8h12'],
+dumbbell:['f','M2 10h3v4H2z M5 7h3v10H5z M8 11h8v2H8z M16 7h3v10h-3z M19 10h3v4h-3z'],
+plate:['s','M12 2a10 10 0 1 0 .01 0z M12 9a3 3 0 1 0 .01 0z'],
+bolt:['s','M12 2l9 5v10l-9 5-9-5V7z M12 9a3 3 0 1 0 .01 0z'],
+nail:['f','M9 1h6v7H9z M6 8h12v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z'],
+scissors:['s','M6 3a3 3 0 1 0 .01 0z M6 15a3 3 0 1 0 .01 0z M8 8l13 10 M8 16L21 6'],
+comb:['s','M3 7h18v3H3z M5 10v10 M8 10v10 M11 10v10 M14 10v10 M17 10v10 M20 10v10'],
+crown:['f','M2 18l2-12 5 6 3-8 3 8 5-6 2 12z'],
+dress:['f','M9 2h6l-1 6 6 14H4l6-14z'],
+cup:['s','M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z M17 10h2a2 2 0 0 1 0 4h-2 M8 2c0 2 2 2 2 4 M12 2c0 2 2 2 2 4'],
+basket:['s','M2 4h3l3 12h11l3-9H6.5 M9 20a1 1 0 1 0 .01 0z M18 20a1 1 0 1 0 .01 0z'],
+apple:['f','M12 7c-3-2-8-1-8 5s4 10 8 8c4 2 8-2 8-8s-5-7-8-5z M12 7c0-2 1-4 3-5'],
+container:['f','M2 14h20l-2 6H4z M4 8h5v6H4z M10 8h5v6h-5z M16 8h4v6h-4z'],
+dish:['s','M12 3a9 9 0 1 0 .01 0z M12 7a5 5 0 1 0 .01 0z'],
+mountain:['f','M1 20L9 8l4 6 3-4 7 10z'],
+bracket:['s','M5 8h14v8H5z M1 12h22'],
+tape:['s','M12 2a10 10 0 1 0 .01 0z M12 8a4 4 0 1 0 .01 0z M22 12h2'],
+ticket:['s','M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4z M9 6v12'],
+spool:['s','M5 3h14 M5 21h14 M7 3v18 M17 3v18 M7 8l10 3 M7 13l10 3']
+};
+var P={};for(var k in M){try{P[k]=new Path2D(M[k][1])}catch(e){}}
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DPR=Math.min(devicePixelRatio||1,1.5);
+function parseRGB(s){var m=s&&s.match(/rgba?\(([^)]+)\)/);if(!m)return null;var a=m[1].split(',').map(parseFloat);if(a.length>3&&a[3]<.05)return null;return a}
+function bgOf(el){while(el&&el!==document.documentElement){var cs=getComputedStyle(el);var c=parseRGB(cs.backgroundColor);if(c)return c;var g=parseRGB(cs.backgroundImage);if(g)return g;el=el.parentElement}return parseRGB(getComputedStyle(document.body).backgroundColor)||[255,255,255]}
+function lum(c){return (.299*c[0]+.587*c[1]+.114*c[2])/255}
+var scrollV=0,lastY=scrollY;addEventListener('scroll',function(){scrollV+=(scrollY-lastY);lastY=scrollY},{passive:true});
+var mouse={x:-1e4,y:-1e4};addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
+function setup(sec){
+ if(sec.querySelector(':scope > canvas.bgfx'))return;
+ var cs=getComputedStyle(sec);if(cs.position==='static')sec.style.position='relative';
+ var stg=null;for(var i=0;i<sec.children.length;i++){var ch=sec.children[i];var c2=getComputedStyle(ch);var isStage=ch.id==='stage'||(ch.children.length===1&&ch.firstElementChild&&ch.firstElementChild.tagName==='CANVAS'&&c2.position==='absolute');if(isStage){stg=ch;if(c2.zIndex==='auto')ch.style.zIndex='0';continue}if(c2.position==='static')ch.style.position='relative';if(c2.zIndex==='auto')ch.style.zIndex='1'}
+ var cv=document.createElement('canvas');cv.className='bgfx';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block';
+ if(stg)stg.after(cv);else sec.insertBefore(cv,sec.firstChild);
+ var ctx=cv.getContext('2d');var bg=bgOf(sec);var dark=lum(bg)<.5;var ink=dark?CFG.light:CFG.dark;var h=ink.replace('#','');var ir=[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];if(Math.abs(ir[0]-bg[0])+Math.abs(ir[1]-bg[1])+Math.abs(ir[2]-bg[2])<170)ink=dark?'#ffffff':'#000000';var baseA=dark?.2:.15;
+ var parts=[],W=0,H=0,vis=false;
+ function spawn(p,fresh){p.m=CFG.motifs[Math.floor(Math.random()*CFG.motifs.length)];p.s=20+Math.random()*30;p.z=.4+Math.random()*.9;p.x=Math.random()*W;
+  p.y=fresh?Math.random()*H:(CFG.motion==='fall'?-40:H+40);p.r=Math.random()*6.28;p.vr=(Math.random()-.5)*.01;p.a=baseA*(.6+Math.random()*.7);p.ph=Math.random()*6.28;p.g=0;
+  var mo=CFG.motion;p.vx=(Math.random()-.5)*.15;p.vy=mo==='rise'?-(.12+Math.random()*.25):mo==='fall'?(.15+Math.random()*.3):mo==='steam'?-(.18+Math.random()*.2):(Math.random()-.5)*.12;if(mo==='fall')p.vr*=2.5}
+ function size(){var r=sec.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.max(1,W*DPR);cv.height=Math.max(1,H*DPR);var n=Math.max(8,Math.min(46,Math.round(W*H/24000)));while(parts.length<n){var p={};spawn(p,true);parts.push(p)}parts.length=n;if(reduce)draw(0)}
+ function draw(t){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);ctx.strokeStyle=ink;ctx.fillStyle=ink;var rect=sec.getBoundingClientRect();
+  for(var i=0;i<parts.length;i++){var p=parts[i];
+   if(!reduce){var sway=CFG.motion==='steam'?Math.sin(t*.0012+p.ph)*.35:Math.sin(t*.0007+p.ph)*.12;p.x+=(p.vx+sway)*p.z;p.y+=p.vy*p.z-scrollV*.06*p.z;p.r+=p.vr;
+    var dx=p.x-(mouse.x-rect.left),dy=p.y-(mouse.y-rect.top),d=dx*dx+dy*dy;if(d<14400){var f=(1-d/14400)*1.6;p.x+=dx/Math.sqrt(d+1)*f;p.y+=dy/Math.sqrt(d+1)*f}
+    if(CFG.motion==='steam')p.g+=.0015;
+    if(p.y<-60||p.y>H+60||p.x<-60||p.x>W+60||p.g>.9)spawn(p,false)}
+   var a=p.a*(CFG.motion==='steam'?Math.max(0,1-p.g):1);var sc=p.s/24*(1+p.g);
+   ctx.save();ctx.globalAlpha=a;ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.scale(sc,sc);ctx.translate(-12,-12);var def=M[p.m];
+   if(def[0]==='f')ctx.fill(P[p.m],'evenodd');else{ctx.lineWidth=p.m==='sprinkle'?4:1.6;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(P[p.m])}ctx.restore()}}
+ size();new ResizeObserver(size).observe(sec);
+ new IntersectionObserver(function(e){vis=e[0].isIntersecting},{rootMargin:'100px'}).observe(sec);
+ if(!reduce)(function loop(t){if(vis)draw(t);requestAnimationFrame(loop)})(0);
+}
+function go(){document.querySelectorAll('section').forEach(setup);(function decay(){scrollV*=.85;requestAnimationFrame(decay)})()}
+if(document.readyState==='complete')go();else addEventListener('load',go);
+})();
+</script>
+</body>
+</html>
