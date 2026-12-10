@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pet Avenue, a clinic that reads the record for you · a working demo by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120d1f;--ink:#fbf6ff;--mute:#b3a8c4;--a:#ffb347;--b:#7ee0c3;--p:#c39bff;--line:rgba(251,246,255,.12);--glass:rgba(18,13,31,.78)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 'Nunito Sans',system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;width:100vw;height:100vh;display:block}
+.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(110% 90% at 50% 45%,transparent 40%,rgba(18,13,31,.92) 100%)}
+main{position:relative;z-index:2}
+h1,h2,h3{font-family:Fredoka,sans-serif;letter-spacing:-.01em;font-weight:500}
+h1{font-size:clamp(46px,8.4vw,116px);line-height:.95}
+h2{font-size:clamp(32px,4.6vw,60px);line-height:1.02}
+h3{font-size:21px}
+em{font-style:normal;color:var(--a)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{position:relative;padding:120px 0}
+.scrim{background:linear-gradient(180deg,rgba(18,13,31,0),rgba(18,13,31,.84) 16%,rgba(18,13,31,.84) 84%,rgba(18,13,31,0))}
+.kicker{font:700 11px 'Nunito Sans';letter-spacing:.22em;text-transform:uppercase;color:var(--a)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;background:linear-gradient(180deg,rgba(18,13,31,.9),transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+nav b{font:600 20px Fredoka}nav span{font-size:12px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--a);color:var(--ink);background:rgba(255,179,71,.08);padding:12px 22px;border-radius:999px;font:600 14px Fredoka;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--a);color:#201405}.btn.solid{background:var(--a);color:#201405}
+#hero{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:12vh}
+#hero p{max-width:560px;margin:26px 0 34px;font-size:18px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px;border-radius:18px;overflow:hidden}
+.stat{background:rgba(18,13,31,.9);padding:30px 24px}.stat b{display:block;font:500 56px/1 Fredoka}.stat span{font-size:13px;color:var(--mute)}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:60px}.pin{position:sticky;top:120px;align-self:start}
+.gap{background:rgba(18,13,31,.82);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:28px;opacity:.3;transition:.5s}
+.gap.on{opacity:1;border-color:var(--a)}.gap .n{font:600 14px Fredoka;color:var(--a)}
+.gap p{color:var(--mute);margin-top:8px}.gap .fix{margin-top:12px;color:var(--b);font-size:14px}
+.prod{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;margin-top:40px}.prod>*{min-width:0}
+.phone{width:100%;max-width:380px;background:#1a1330;border:2px solid rgba(255,179,71,.25);border-radius:40px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.screen{border-radius:30px;background:linear-gradient(180deg,#221a3b,#170f2a);min-height:610px;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;padding:12px 20px 6px;font-size:11px;color:var(--mute)}
+.stage{padding:8px 18px 20px}
+.q{font:500 21px/1.2 Fredoka;margin:6px 0 12px}
+.photo{position:relative;height:220px;border-radius:16px;overflow:hidden;background:#f2ead8;color:#3a3020;font:400 12px/1.5 ui-monospace,monospace;padding:14px 14px 0;transform:rotate(-1.5deg);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.photo .h{font:700 13px 'Nunito Sans';letter-spacing:.06em;margin-bottom:6px}
+.photo .ln{display:flex;justify-content:space-between;border-bottom:1px dotted #b9ab88;padding:4px 0;position:relative}
+.photo .ln.hit:after{content:"";position:absolute;inset:-2px -4px;border:2px solid var(--b);border-radius:6px;animation:pop .3s}
+.photo .scanline{position:absolute;left:0;right:0;height:3px;background:var(--b);box-shadow:0 0 18px var(--b);top:0;display:none}
+.photo.scan .scanline{display:block;animation:sc 1.6s linear 2}
+@keyframes sc{from{top:0}to{top:100%}}
+.due{display:grid;gap:7px;margin:10px 0}.du{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line);font-size:13.5px}.du span{font-size:12px;color:var(--mute)}.du.ok span{color:var(--b)}.du.go{border-color:var(--a)}.du.go span{color:var(--a)}
+.code{display:flex;justify-content:space-between;align-items:center;margin:8px 0;padding:12px;border-radius:14px;border:2px dashed var(--a);font:600 14px Fredoka}.code span{color:var(--b);font:600 12px 'Nunito Sans'}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}.slot{padding:10px 0;text-align:center;border:1px solid var(--line);border-radius:12px;font-size:12.5px;cursor:pointer;background:transparent;color:var(--ink)}.slot:hover{border-color:var(--a)}.slot.busy{opacity:.25;text-decoration:line-through;pointer-events:none}
+.msg{background:#2b2148;border-radius:16px;border-bottom-left-radius:4px;padding:11px 13px;font-size:13.5px;margin:8px 0;max-width:92%;animation:pop .35s}.msg .t{display:block;font-size:10px;color:var(--mute);margin-top:3px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.pet{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(195,155,255,.18),rgba(126,224,195,.1));border:1px solid var(--line);margin:8px 0}.pet .em{font-size:34px}.pet b{font:500 20px Fredoka;display:block}.pet small{color:var(--mute)}
+.note{font-size:11.5px;color:var(--mute);margin-top:10px}
+.console{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.rail{display:flex}.st{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--mute);position:relative;padding-top:26px}
+.st:before{content:"🐾";position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:13px;filter:grayscale(1);opacity:.4}
+.st.done{color:var(--ink)}.st.done:before{filter:none;opacity:1}.st.now{color:var(--a)}.st.now:before{filter:none;opacity:1;animation:bob 1s infinite}
+@keyframes bob{50%{transform:translate(-50%,-3px)}}
+.drawer{border:1px dashed rgba(255,179,71,.45);border-radius:16px;padding:16px;font-size:13.5px;color:var(--mute)}.drawer b{color:var(--ink)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(18,13,31,.5)}.box h4{font:700 11px 'Nunito Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--a);margin-bottom:12px}
+.fi{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;animation:pop .4s}.fi span{color:var(--mute);white-space:nowrap}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}.k b{display:block;font:500 26px Fredoka;color:var(--ink)}
+.track{display:flex;gap:20px;overflow-x:auto;padding:40px 28px 20px;scroll-snap-type:x mandatory}.track>.mod:first-child{margin-left:max(0px,calc((100vw - 1180px)/2))}
+.mod{flex:0 0 330px;scroll-snap-align:start;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:350px}
+.mod .vis{height:140px;border-radius:16px;background:rgba(18,13,31,.6);border:1px solid var(--line);margin:16px 0;overflow:hidden}.mod p{color:var(--mute);font-size:14px}.mod .num{font:600 14px Fredoka;color:var(--a)}
+.yr{display:grid;grid-template-columns:140px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line);opacity:.3;transition:.5s}.yr.on{opacity:1}
+.yr b{font:500 54px/1 Fredoka;color:var(--a)}.yr ul{list-style:none}.yr li{padding:6px 0 6px 24px;position:relative}.yr li:before{content:"🐾";position:absolute;left:0;top:7px;font-size:12px}.yr li small{display:block;color:var(--mute);font-size:13.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}.how div{border-top:2px solid var(--a);padding-top:18px}.how p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.letter{max-width:720px;margin:0 auto;background:#fbf6ef;color:#221a3b;border-radius:10px;padding:56px 60px;font:400 18px/1.7 'Nunito Sans';box-shadow:0 40px 100px rgba(0,0,0,.5)}.letter p{margin-bottom:16px}.letter .sig{font:500 30px Fredoka;margin-top:24px}
+footer{position:relative;z-index:2;text-align:center;padding:60px 20px 80px;color:var(--mute);font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140px);z-index:9;background:var(--a);color:#201405;padding:12px 20px;border-radius:999px;font:600 14px Fredoka;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:10px}.pin{position:relative;top:0}.prod{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}.cg{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:1fr}.yr{grid-template-columns:1fr;gap:8px}.letter{padding:36px 26px;font-size:16.5px}section{padding:90px 0}.wrap{padding:0 20px}.stat b{font-size:42px}nav span{display:none}.st{font-size:9.5px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="vign"></div>
+<nav><b>Pet Avenue</b><span>A working demo by The Beyond Horizon</span></nav>
+<main>
+<section id="hero" data-cam="hero"><div class="wrap">
+ <div class="kicker">Pet Avenue Clinic · UAE</div>
+ <h1>Send the record.<br><em>We read it.</em><br>Book in a minute.</h1>
+ <p>Today every booking from your ad waits for someone to open a photo of a vaccination record and reply. Behind this page is the avenue every pet walks down to your door. This is Pet Avenue when that walk takes one minute and nobody at the desk has to read a thing.</p>
+ <a class="btn solid" href="#coco">Try it with Coco's record</a>
+</div></section>
+
+<section id="stakes" data-cam="stakes" class="scrim"><div class="wrap">
+ <div class="kicker">What Pet Avenue already has</div>
+ <h2>An offer that works, and <em>people who follow you</em>.</h2>
+ <div class="stats">
+  <div class="stat"><b>1.3K</b><span>people following Pet Avenue on Facebook</span></div>
+  <div class="stat"><b data-c="199">0</b><span>AED annual vaccination package, incl. VAT</span></div>
+  <div class="stat"><b data-c="56">0</b><span>AED saved with VACCINE199</span></div>
+  <div class="stat"><b data-c="0">0</b><span>websites for the ad to land on, today</span></div>
+ </div>
+</div></section>
+
+<section id="gaps" data-cam="gaps" class="scrim"><div class="wrap split">
+ <div class="pin"><div class="kicker">Where bookings wait</div><h2>A photo in WhatsApp,<br><em>waiting to be read</em>.</h2><p style="color:var(--mute);margin-top:16px">We went through your ad, your page and how a booking happens today.</p></div>
+ <div>
+  <div class="gap"><div class="n">01</div><h3>Every booking needs a person to read</h3><p>The ad asks owners to send the vaccination record on WhatsApp so the vet can confirm what is due. Each one waits until someone opens a photo, reads it and replies.</p><div class="fix">The record is read the moment it is sent, and what is due is shown at once.</div></div>
+  <div class="gap"><div class="n">02</div><h3>The ad has nowhere to land</h3><p>There is no website. Everyone who taps goes straight into a chat, with no page that shows the package, the clinic or the team.</p><div class="fix">A real Pet Avenue site, built around booking.</div></div>
+  <div class="gap"><div class="n">03</div><h3>Owners who go quiet</h3><p>An owner who was ready to book at 9pm and got a reply at 11am has often moved on. The ad was paid for, the visit never happened.</p><div class="fix">Booking finished in a minute, any hour.</div></div>
+  <div class="gap"><div class="n">04</div><h3>Next year starts from zero</h3><p>This year's annual package should bring next year's visit. Nothing remembers the date.</p><div class="fix">A pet card with every due date and a reminder before each one.</div></div>
+ </div>
+</div></section>
+
+<section id="coco" data-cam="coco" class="scrim"><div class="wrap">
+ <div class="kicker">The working part · tap through it</div>
+ <h2>Book Coco's annual vaccines,<br>from a <em>photo of her record</em>.</h2>
+ <p style="color:var(--mute);margin-top:14px;max-width:660px">Left is the owner's phone. Right is what your vet sees. Behind the page, Coco walks down the avenue to your door, one step for every step she books.</p>
+ <div class="prod">
+  <div class="phone"><div class="screen"><div class="sbar"><span>21:40</span><span>petavenue.ae · sample</span></div><div class="stage" id="stage"></div></div></div>
+  <div class="console">
+   <div class="rail" id="rail"></div>
+   <div class="drawer" id="drawer"></div>
+   <div class="cg">
+    <div class="box"><h4>Vet approvals waiting</h4><div id="appr"></div></div>
+    <div class="box"><h4>Tonight</h4><div class="k" id="kpi"></div></div>
+    <div class="box"><h4>Due next 60 days</h4><div id="due2"></div></div>
+    <div class="box"><h4>Live</h4><div id="feed"></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="mods" data-cam="mods">
+ <div class="wrap"><div class="kicker">Everything Pet Avenue runs on</div><h2>Six systems, <em>built for a small clinic</em>.</h2><p style="color:var(--mute);margin-top:14px">Drag sideways.</p></div>
+ <div class="track">
+  <div class="mod"><span class="num">01</span><h3>A site that books</h3><div class="vis"><canvas class="mv" data-k="site"></canvas></div><p>Your packages, your team and your times, made for the people your ads send.</p></div>
+  <div class="mod"><span class="num">02</span><h3>Record reader</h3><div class="vis"><canvas class="mv" data-k="read"></canvas></div><p>A photo of any vaccination card is read in seconds and shows what is done and what is due.</p></div>
+  <div class="mod"><span class="num">03</span><h3>One tap vet approval</h3><div class="vis"><canvas class="mv" data-k="appr"></canvas></div><p>Your vet sees what the system read and approves with one tap, from a phone, between patients.</p></div>
+  <div class="mod"><span class="num">04</span><h3>Pet cards</h3><div class="vis"><canvas class="mv" data-k="card"></canvas></div><p>Every pet's vaccines and due dates, shareable with boarding, groomers and airlines.</p></div>
+  <div class="mod"><span class="num">05</span><h3>Reminders</h3><div class="vis"><canvas class="mv" data-k="rem"></canvas></div><p>Next year's package offered before it is due, with the code already applied.</p></div>
+  <div class="mod"><span class="num">06</span><h3>Your offers, measured</h3><div class="vis"><canvas class="mv" data-k="ads"></canvas></div><p>Which ad and which code brought which visit, so you spend where it works.</p></div>
+ </div>
+</section>
+
+<section id="future" data-cam="future" class="scrim"><div class="wrap">
+ <div class="kicker">Pet Avenue, three years from now</div>
+ <h2>From one clinic<br>to <em>the avenue every pet knows</em>.</h2>
+ <div style="margin-top:48px">
+  <div class="yr"><b>2027</b><ul><li>The Pet Avenue app<small>Every pet's card, reminders and booking in the owner's pocket, with the code already applied.</small></li><li>Pet Avenue Club<small>A monthly plan per pet with vaccines, a checkup and grooming included. Revenue on the first of every month.</small></li></ul></div>
+  <div class="yr"><b>2028</b><ul><li>A second branch<small>Opens with the site, the reader and every pet's history already connected.</small></li><li>Grooming, boarding and pet food in the same app<small>One owner, one account, everything their pet needs.</small></li></ul></div>
+  <div class="yr"><b>2029</b><ul><li>AI triage on WhatsApp<small>Owners describe what is wrong at midnight and are told whether to come in now or book the morning.</small></li><li>The neighbourhood's pet record<small>Every pet nearby, vaccinated on time, because Pet Avenue reminded them.</small></li></ul></div>
+ </div>
+</div></section>
+
+<section id="how" data-cam="how"><div class="wrap">
+ <div class="kicker">How we would work with Pet Avenue</div>
+ <h2>Not a vendor.<br><em>Your tech team, for years.</em></h2>
+ <div class="how">
+  <div><h3>Start small, start useful</h3><p>The booking site and the record reader first, sized for one clinic, so your ads finally land somewhere that books.</p></div>
+  <div><h3>Working software every two weeks</h3><p>Your vet uses real screens from the first month and tells us what to change.</p></div>
+  <div><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who still writes the code himself, with a team behind him that has built production systems for years.</p></div>
+ </div>
+</div></section>
+
+<section id="letter" data-cam="letter"><div class="wrap"><div class="letter">
+ <p>Dear Pet Avenue team,</p>
+ <p>You have an offer owners want, a clear code, and a vet who checks every pet's record properly before booking. That care is the right instinct.</p>
+ <p>What is missing is the system that does the reading for you, books the owner while she is still holding her phone, and remembers next year for her. That is what we build, and we would like to grow it with you for years, from one clinic to many.</p>
+ <p>If one part of this page made you think "we need that", tell me which one and we will start there.</p>
+ <p class="sig">Mohit</p><p style="font-size:14px;margin:0">The Beyond Horizon</p>
+</div></div></section>
+</main>
+<footer>Built for Pet Avenue Clinic by The Beyond Horizon. The package, its price, the code and the booking process are Pet Avenue's own, as published in its ad. Pet names, record contents, times and counts are sample data, not veterinary advice. petavenue.ae in the demo is illustrative.</footer>
+<div class="toast" id="toast"></div>
+<script type="module">
+import * as THREE from 'three';
+history.scrollRestoration='manual';scrollTo(0,0);
+const mob=matchMedia('(max-width:900px)').matches;const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
+/* ---------- 3D: the avenue ---------- */
+const R=new THREE.WebGLRenderer({canvas:$('#bg'),antialias:!mob});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.6));R.setSize(innerWidth,innerHeight);R.setClearColor(0x120d1f);
+const S=new THREE.Scene();S.fog=new THREE.Fog(0x120d1f,20,110);const C=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,200);
+S.add(new THREE.HemisphereLight(0xc39bff,0x120d1f,.8));
+const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.3,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const LEN=100;
+// road
+const road=new THREE.Mesh(new THREE.PlaneGeometry(10,LEN*2),new THREE.MeshStandardMaterial({color:0x2a2140}));road.rotation.x=-Math.PI/2;road.position.z=-LEN/2;S.add(road);
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(200,400),new THREE.MeshStandardMaterial({color:0x17112a}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.02;S.add(gnd);
+// dashed centre
+for(let z=0;z>-LEN*1.5;z-=4){const d=new THREE.Mesh(new THREE.PlaneGeometry(.25,1.8),new THREE.MeshBasicMaterial({color:0x5a4a80}));d.rotation.x=-Math.PI/2;d.position.set(0,.01,z);S.add(d)}
+// shopfronts both sides, warm windows
+const cols=[0xffb347,0xc39bff,0x7ee0c3,0xff8fa3];
+for(let i=0;i<26;i++){for(const side of [-1,1]){const z=-i*6;const h=4+Math.random()*7;const w=5;
+ const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,5),new THREE.MeshStandardMaterial({color:0x221a38,roughness:.9}));b.position.set(side*9,h/2,z);S.add(b);
+ const win=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.8),new THREE.MeshBasicMaterial({color:cols[(i+side+4)%4],transparent:true,opacity:.35+Math.random()*.4}));win.position.set(side*6.49,1.6,z);win.rotation.y=-side*Math.PI/2;S.add(win)}}
+// lanterns
+const lan=[];for(let i=0;i<18;i++)for(const side of [-1,1]){const z=-i*8-2;const p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,4,6),new THREE.MeshBasicMaterial({color:0x3a2e5a}));p.position.set(side*5.4,2,z);S.add(p);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xffd08a,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(2.2,2.2,1);s.position.set(side*5.4,4.1,z);S.add(s);lan.push(s)}
+// the clinic at the end: glowing door
+const clinic=new THREE.Group();clinic.position.set(0,0,-LEN);S.add(clinic);
+{const b=new THREE.Mesh(new THREE.BoxGeometry(14,9,4),new THREE.MeshStandardMaterial({color:0x2e2350}));b.position.y=4.5;clinic.add(b);
+ const door=new THREE.Mesh(new THREE.PlaneGeometry(3,5),new THREE.MeshBasicMaterial({color:0xffb347}));door.position.set(0,2.5,2.01);clinic.add(door);
+ const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xffb347,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));glow.scale.set(16,16,1);glow.position.set(0,3,3);clinic.add(glow);clinic.userData.glow=glow;
+ const c=document.createElement('canvas');c.width=512;c.height=96;const g=c.getContext('2d');g.fillStyle='#ffb347';g.font='600 60px Fredoka, sans-serif';g.textAlign='center';g.fillText('PET AVENUE',256,68);const sign=new THREE.Mesh(new THREE.PlaneGeometry(9,1.7),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));sign.position.set(0,7.4,2.02);clinic.add(sign)}
+// paw-print pets: glowing dots walking down the avenue
+const PN=mob?40:90;const pp=new Float32Array(PN*3);const pets=[];for(let i=0;i<PN;i++)pets.push({x:(Math.random()-.5)*6,z:Math.random()*-LEN,v:.04+Math.random()*.08,c:Math.random()});
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));S.add(new THREE.Points(pg,new THREE.PointsMaterial({map:tex,size:1.1,color:0xc39bff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})));
+// Coco: a bright sprite with trail
+const coco=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xffffff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));coco.scale.set(3,3,1);coco.position.set(0,.8,0);S.add(coco);
+const trailN=40;const tp=new Float32Array(trailN*3);const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(tp,3));S.add(new THREE.Points(tg,new THREE.PointsMaterial({map:tex,size:.8,color:0xffb347,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})));const trail=[];
+let cocoZ=0;window.__coco=n=>{cocoZ=-n/8*LEN*.92};
+const CAM={hero:{p:[0,4,14],l:[0,3,-40]},stakes:{p:[-6,10,-20],l:[0,3,-60]},gaps:{p:[6,18,-30],l:[0,0,-60]},coco:{p:[0,6,12],l:[0,2,-30]},mods:{p:[-3,4,-60],l:[0,3,-100]},future:{p:[0,30,20],l:[0,0,-60]},how:{p:[4,5,-80],l:[0,4,-100]},letter:{p:[0,40,-60],l:[0,0,-100]}};
+let mode='hero';const pT=new THREE.Vector3(...CAM.hero.p),lT=new THREE.Vector3(...CAM.hero.l),lk=lT.clone();C.position.copy(pT);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mode=e.target.dataset.cam;pT.set(...CAM[mode].p);lT.set(...CAM[mode].l)}}),{threshold:.35});document.querySelectorAll('[data-cam]').forEach(s=>io.observe(s));
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+const v3=new THREE.Vector3();
+function tick(now){const t=now/1000;
+ const follow=mode==='coco';const cz=coco.position.z;
+ const tp2=follow?v3.set(mx*3,6-my*2,cz+12):v3.set(pT.x+mx*3,pT.y-my*2,pT.z);C.position.lerp(tp2,.03);
+ lk.lerp(follow?new THREE.Vector3(0,2,cz-30):lT,.04);C.lookAt(lk);
+ pets.forEach((p,i)=>{p.z-=p.v;if(p.z<-LEN+2)p.z=0;pp[i*3]=p.x+Math.sin(t*3+i)*.15;pp[i*3+1]=.5+Math.abs(Math.sin(t*6+i))*.3;pp[i*3+2]=p.z});pg.attributes.position.needsUpdate=true;
+ coco.position.z+=(cocoZ-coco.position.z)*.03;coco.position.y=.9+Math.abs(Math.sin(t*7))*.4;coco.scale.setScalar(3+Math.sin(t*4)*.3);
+ trail.unshift(coco.position.clone());trail.length=trailN;trail.forEach((q,i)=>{tp[i*3]=q.x+Math.sin(i)*.1;tp[i*3+1]=.2;tp[i*3+2]=q.z});tg.attributes.position.needsUpdate=true;
+ lan.forEach((s,i)=>s.material.opacity=.7+Math.sin(t*2+i)*.25);clinic.userData.glow.scale.setScalar(16+Math.sin(t*2)*2+(cocoZ<-LEN*.85?10:0));
+ R.render(S,C);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('[data-c]').forEach(el=>{const to=+el.dataset.c;const st=performance.now();(function f(n){const q=Math.min(1,(n-st)/1400);el.textContent=Math.round(to*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f)})(st)});o.unobserve(e.target)}),{threshold:.4}).observe($('#stakes'));
+const rv=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.gap,.yr').forEach(x=>rv.observe(x));
+/* ---------- Coco ---------- */
+const STEPS=['Ad','Photo','Read','Due','Code','Vet','Slot','Next year'];let step=0;const stage=$('#stage');
+let appr=[['Bruno · dog','Rabies and DHPPI+L due'],['Mishmish · cat','Rabies due']];const kpi={'Bookings tonight':6,'Records read':9,'Waiting on staff':0,'Code used':5};
+let due2=[['Simba · cat','Annual in 12 days'],['Max · dog','Rabies in 40 days']];let feedL=[['Record read in 4s · Bruno','just now'],['Booked 10:30 · Mishmish','6 min']];
+function rail(){$('#rail').innerHTML=STEPS.map((s,i)=>`<div class="st ${i<step?'done':i===step?'now':''}">${s}</div>`).join('')}
+function apprR(){$('#appr').innerHTML=appr.map(a=>`<div class="fi">${a[0]}<span>${a[1]}</span></div>`).join('')||'<div class="fi">All approved<span>✓</span></div>'}
+function kpiR(){$('#kpi').innerHTML=Object.entries(kpi).map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}
+function dueR(){$('#due2').innerHTML=due2.map(d=>`<div class="fi">${d[0]}<span>${d[1]}</span></div>`).join('')}
+function feed(a,b){feedL.unshift([a,b]);feedL.length=5;$('#feed').innerHTML=feedL.map(f=>`<div class="fi">${f[0]}<span>${f[1]}</span></div>`).join('')}
+function dr(h){$('#drawer').innerHTML=h}function go(n){step=n;rail();render();window.__coco(n)}
+const REC=`<div class="h">VACCINATION RECORD · COCO · CAT · DSH</div><div class="ln" data-l="0"><span>Rabies</span><span>14 Dec 2025</span></div><div class="ln" data-l="1"><span>PCH (Tricat)</span><span>14 Dec 2025</span></div><div class="ln" data-l="2"><span>Deworming</span><span>02 Sep 2026</span></div><div class="ln" data-l="3"><span>Microchip</span><span>784 0981 ···</span></div><div class="scanline"></div>`;
+function render(){
+ if(step===0){stage.innerHTML=`<div style="border-radius:18px;overflow:hidden;border:1px solid var(--line)"><div style="height:190px;background:radial-gradient(60% 70% at 50% 35%,#ffb347 0,#8a4a1a 45%,#1a1330 85%);position:relative"><div style="position:absolute;left:16px;bottom:14px;font:600 26px Fredoka;line-height:1.05">Annual vaccination<br>package · AED 199</div><small style="position:absolute;right:12px;top:10px;font-size:10px;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:99px">Sponsored · Pet Avenue</small></div><div style="padding:12px 14px;font-size:13px;color:var(--mute)">Code VACCINE199. For cats, consultation, rabies and PCH. For dogs, consultation, rabies and DHPPI+L.</div></div><button class="btn solid" id="b0" style="width:100%;margin-top:14px">Book with my pet's record</button><p class="note">Reem, 21:40, on the sofa with Coco. Today this tap opens a WhatsApp chat and waits.</p>`;
+  $('#b0').onclick=()=>{feed('Visitor from VACCINE199 ad','just now');go(1)};dr('<b>Step 1.</b> The ad lands on a Pet Avenue page made for booking. Behind the page, Coco starts walking down the avenue.')}
+ if(step===1){stage.innerHTML=`<div class="q">Snap Coco's vaccination record</div><div class="photo" id="ph">${REC}</div><button class="btn solid" id="b1" style="width:100%;margin-top:16px">Send this photo</button><p class="note">Any card or booklet works. This one is sample.</p>`;
+  $('#b1').onclick=()=>{$('#ph').classList.add('scan');let i=0;const iv=setInterval(()=>{const l=$('#ph .ln[data-l="'+i+'"]');l&&l.classList.add('hit');i++;if(i>3){clearInterval(iv);kpi['Records read']++;kpiR();feed('Record read in 3s · Coco','automatic');setTimeout(()=>go(2),500)}},700)};
+  dr('<b>Step 2.</b> The owner sends the same photo she would send on WhatsApp, but nobody has to open it.')}
+ if(step===2){stage.innerHTML=`<div class="pet"><div class="em">🐈</div><div><b>Coco</b><small>Cat · DSH · microchipped</small></div></div><div class="q" style="font-size:17px">What we read</div><div class="due"><div class="du ok">Rabies, last given<span>14 Dec 2025</span></div><div class="du ok">PCH, last given<span>14 Dec 2025</span></div><div class="du ok">Deworming<span>2 Sep 2026</span></div></div><button class="btn solid" id="b2" style="width:100%">What is due?</button>`;
+  $('#b2').onclick=()=>go(3);dr('<b>Step 3.</b> In three seconds the record becomes a pet profile with every date, shown to the owner and to your vet.')}
+ if(step===3){stage.innerHTML=`<div class="q" style="font-size:18px">Due for Coco now</div><div class="due"><div class="du go">Rabies booster<span>due 14 Dec</span></div><div class="du go">PCH booster<span>due 14 Dec</span></div><div class="du">Consultation<span>included</span></div></div><div class="msg">Good news, this is exactly the annual package.<span class="t">automatic</span></div><button class="btn solid" id="b3" style="width:100%">Apply the package</button>`;
+  $('#b3').onclick=()=>go(4);dr('<b>Step 4.</b> What is due matches the package from the ad. Your vet still confirms, but the reading is already done.')}
+ if(step===4){stage.innerHTML=`<div class="code">VACCINE199<span>applied ✓</span></div><div class="due"><div class="du">Regular price<span>AED 255</span></div><div class="du ok">With your code<span>AED 199 incl. VAT</span></div></div><button class="btn solid" id="b4" style="width:100%">Send to the vet</button>`;
+  $('#b4').onclick=()=>{appr.unshift(['Coco · cat','Rabies and PCH due · code applied']);apprR();kpi['Code used']++;kpiR();go(5)};dr('<b>Step 5.</b> The price and the code from your ad, applied for her. No "what does the code do" messages.')}
+ if(step===5){stage.innerHTML=`<div class="msg">Dr. Lina is checking Coco's record now 🐾<span class="t">21:42</span></div><div class="note">On the right, your vet sees Coco in "Vet approvals waiting". Tap approve there, or here to simulate it.</div><button class="btn" id="b5" style="width:100%;margin-top:10px">Vet approves</button>`;
+  $('#b5').onclick=()=>{appr=appr.filter(a=>!a[0].startsWith('Coco'));apprR();feed('Approved by Dr. Lina in one tap · Coco','21:43');go(6)};dr('<b>Step 6.</b> Your vet keeps the final say. She approves with one tap between patients instead of reading a photo and typing a reply.')}
+ if(step===6){stage.innerHTML=`<div class="msg">Approved ✓ Pick a time for Coco:<span class="t">21:43</span></div><div class="slots">${['10:00','11:30','13:00','16:00','17:30','19:00'].map((t,i)=>`<button class="slot ${i===1?'busy':''}">${t}</button>`).join('')}</div>`;
+  stage.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{kpi['Bookings tonight']++;kpiR();feed('Booked '+s.textContent+' · Coco','VACCINE199');stage.insertAdjacentHTML('beforeend',`<div class="msg">Booked ✓ Coco, tomorrow ${s.textContent}. Bring her in a carrier. See you soon 🐾<span class="t">21:43</span></div><button class="btn" id="b6" style="width:100%;margin-top:6px">A year later →</button>`);$('#b6').onclick=()=>go(7)});
+  dr('<b>Step 7.</b> From the ad to a confirmed time in about three minutes, at 9:40 at night, with no one at the desk.')}
+ if(step===7){stage.innerHTML=`<div class="pet"><div class="em">🐈</div><div><b>Coco's card</b><small>Rabies and PCH · next due 14 Dec 2027</small></div></div><div class="msg">Hi Reem, Coco's annual vaccines are due in two weeks. Your code is already applied. Book the same time as last year?<span class="t">Dec 2027 · automatic</span></div><button class="btn solid" id="b7" style="width:100%">Yes, same time</button>`;
+  $('#b7').onclick=()=>{due2.unshift(['Coco · cat','Booked for next year']);due2.length=3;dueR();feed('Coco rebooked a year later','automatic');toast('One photo, one minute, one tap for the vet. And Coco comes back every year.');stage.insertAdjacentHTML('beforeend','<button class="btn" id="again" style="width:100%;margin-top:8px">Start again</button>');$('#again').onclick=()=>go(0)};
+  dr('<b>Step 8.</b> Next year books itself. Coco has reached the door at the end of the avenue, and she will walk it again every December.')}
+}
+rail();apprR();kpiR();dueR();feed('Booked 10:30 · Mishmish','6 min');render();
+setInterval(()=>{kpi['Records read']++;kpiR();feed(['Record read in 4s','Approved in one tap','Booked with code','Reminder sent'][Math.random()*4|0],['Luna','Max','Simba','Zizi','Oscar'][Math.random()*5|0])},9000);
+/* module visuals */
+document.querySelectorAll('.mv').forEach(c=>{const g=c.getContext('2d');const dpr=Math.min(devicePixelRatio,2);c.style.width='100%';c.style.height='100%';c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr;const kk=c.dataset.k;let t=0;
+ (function f(){t+=.016;g.setTransform(dpr,0,0,dpr,0,0);const w=c.width/dpr,h=c.height/dpr;g.clearRect(0,0,w,h);g.font='10px Nunito Sans';g.textAlign='left';
+ if(kk==='site'){g.fillStyle='rgba(255,179,71,.2)';g.fillRect(16,16,w-32,22);g.fillStyle='#ffb347';g.fillRect(16,48,90,60);g.fillStyle='rgba(195,155,255,.3)';g.fillRect(116,48,w-132,26);g.fillRect(116,82,(w-132)*((Math.sin(t)+1)/2),26)}
+ if(kk==='read'){g.fillStyle='#f2ead8';g.fillRect(30,20,w-60,100);for(let i=0;i<4;i++){g.fillStyle='#b9ab88';g.fillRect(40,34+i*20,w-80,2)}const y=20+((t*60)%100);g.fillStyle='#7ee0c3';g.fillRect(30,y,w-60,3)}
+ if(kk==='appr'){const on=Math.floor(t)%2;g.strokeStyle='#7ee0c3';g.lineWidth=3;g.beginPath();g.arc(w/2,h/2,30,0,7);g.stroke();if(on){g.beginPath();g.moveTo(w/2-14,h/2);g.lineTo(w/2-4,h/2+10);g.lineTo(w/2+16,h/2-12);g.stroke()}}
+ if(kk==='card'){g.save();g.translate(w/2,h/2);g.rotate(Math.sin(t)*.06);const gr=g.createLinearGradient(-90,-50,90,50);gr.addColorStop(0,'#c39bff');gr.addColorStop(1,'#7ee0c3');g.fillStyle=gr;g.fillRect(-90,-48,180,96);g.fillStyle='#120d1f';g.font='600 20px Fredoka';g.fillText('Coco 🐈',-76,-12);g.font='10px Nunito Sans';g.fillText('Next due 14 Dec',-76,10);g.restore()}
+ if(kk==='rem'){for(let i=0;i<3;i++){const p=(t*.3+i/3)%1;g.globalAlpha=1-p;g.fillStyle='#2b2148';g.fillRect(16,h-24-p*110,w-32,20);g.fillStyle='#ffb347';g.fillText('Annual vaccines due · code applied',24,h-10-p*110);g.globalAlpha=1}}
+ if(kk==='ads'){[['VACCINE199',.8],['Grooming offer',.4],['New pet',.25]].forEach((a,i)=>{g.fillStyle='rgba(255,179,71,.15)';g.fillRect(16,20+i*36,w-32,22);g.fillStyle='#ffb347';g.fillRect(16,20+i*36,(w-32)*a[1]*(.85+.15*Math.sin(t+i)),22);g.fillStyle='#120d1f';g.fillText(a[0],22,35+i*36)})}
+ requestAnimationFrame(f)})()});
+</script>
+</body>
+</html>
