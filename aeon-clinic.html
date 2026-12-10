@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AEON, one guest held for a whole year. A working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mocha:#2a2420;--bark:#3a322c;--taupe:#7b7168;--stone:#b9ada0;--ivory:#f4efe6;--champ:#d9c08f;--sage:#a9c4ad;--ink:#2a2420}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#4a413a 0,#2a2420 38%,#2a2420 100%);color:var(--ivory);font:300 17px/1.65 Mulish,system-ui,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.scrim{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(42,36,32,.92) 0,rgba(42,36,32,.72) 38%,rgba(42,36,32,.08) 72%)}
+main,header,.note{position:relative;z-index:1}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;letter-spacing:.01em;margin:0;line-height:1.12}
+h1{font-size:clamp(2.5rem,6vw,5.2rem);max-width:13ch}h2{font-size:clamp(1.9rem,3.6vw,3.1rem);max-width:18ch}h3{font-size:1.35rem}
+p{margin:.7em 0;max-width:58ch}a{color:var(--champ)}
+.note{font-size:.78rem;background:rgba(244,239,230,.94);color:var(--ink);padding:.45rem 1rem;text-align:center;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1.2rem,5vw,4.5rem)}
+.mark{font-family:Marcellus,serif;font-size:1.5rem;letter-spacing:.42em}.by{font-size:.82rem;color:var(--stone)}
+section{padding:clamp(4rem,9vh,7rem) clamp(1.2rem,5vw,4.5rem)}
+.hero{min-height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:center;padding-top:1rem}
+.hero p{font-size:1.15rem;color:#e6ddd0}
+.btn{display:inline-block;border:1px solid var(--champ);color:var(--mocha);background:var(--champ);padding:.8rem 1.5rem;border-radius:999px;font:600 .95rem Mulish;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#e7d2a6}.btn.ghost{background:transparent;color:var(--ivory);border-color:rgba(244,239,230,.45)}
+.btn:focus-visible,.chip:focus-visible,button:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+/* stakes */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;max-width:880px;margin-top:2.4rem}
+.nums b{display:block;font:400 clamp(2.4rem,5vw,4rem)/1 Marcellus,serif;color:var(--champ)}.nums span{font-size:.92rem;color:#d8cfc2}
+.mq{margin:3rem calc(-1*clamp(1.2rem,5vw,4.5rem)) 0;overflow:hidden;border-block:1px solid rgba(244,239,230,.16);padding:.9rem 0;background:rgba(42,36,32,.55)}
+.mq div{display:inline-block;white-space:nowrap;animation:mq 46s linear infinite;font-family:Marcellus,serif;font-size:1.15rem;color:var(--stone)}
+.mq i{font-style:normal;color:var(--champ);margin:0 1.1rem}@keyframes mq{to{transform:translateX(-50%)}}
+/* pain */
+.pain{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);max-width:1180px}
+.pain .pin{position:sticky;top:18vh;align-self:start}
+.leak{padding:1.6rem 0 1.6rem 1.4rem;border-left:1px solid rgba(244,239,230,.2);opacity:.38;transition:opacity .5s,border-color .5s}
+.leak.on{opacity:1;border-color:var(--champ)}.leak h3{margin-bottom:.4rem}.leak .fix{color:var(--sage);font-weight:600;font-size:.95rem}
+.leak small{display:block;color:var(--stone);font-size:.8rem;margin-top:.3rem}
+/* product */
+.prod{background:rgba(42,36,32,.62);backdrop-filter:blur(3px);border-block:1px solid rgba(244,239,230,.14)}
+.thread{position:relative;height:74px;margin:2.2rem 0 1.4rem;max-width:1180px}
+.thread .line{position:absolute;left:0;right:0;top:30px;height:2px;background:rgba(244,239,230,.18)}
+.thread .fill{position:absolute;left:0;top:30px;height:2px;background:var(--champ);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.thread .gap{position:absolute;top:24px;height:14px;background:repeating-linear-gradient(90deg,rgba(214,120,100,.75) 0 6px,transparent 6px 12px);opacity:0;transition:opacity .6s}
+.node{position:absolute;top:19px;width:24px;height:24px;margin-left:-12px;border-radius:50%;border:1px solid rgba(244,239,230,.4);background:var(--bark);cursor:pointer;transition:all .4s;padding:0}
+.node.done{background:var(--champ);border-color:var(--champ)}.node.now{box-shadow:0 0 0 7px rgba(217,192,143,.22);background:var(--ivory)}
+.node span{position:absolute;top:32px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.74rem;color:var(--stone)}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:1.6rem;max-width:1180px}
+.plate{background:var(--ivory);color:var(--ink);border-radius:26px;padding:1.6rem 1.7rem;min-height:400px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.plate h3{font-size:1.6rem;margin-bottom:.2rem}.plate p{color:#5b534b;font-size:.96rem;font-weight:400}
+.when{font-size:.82rem;color:var(--taupe);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem}
+.chip{border:1px solid #cfc5b8;background:#fff;color:var(--ink);border-radius:999px;padding:.45rem .95rem;font:600 .86rem Mulish;cursor:pointer;transition:all .2s}
+.chip.on{background:var(--mocha);color:var(--ivory);border-color:var(--mocha)}.chip:hover{border-color:var(--mocha)}
+.go{background:var(--mocha);color:var(--ivory);border:0;border-radius:999px;padding:.75rem 1.4rem;font:700 .92rem Mulish;cursor:pointer;margin-top:.6rem}
+.go[disabled]{opacity:.35;cursor:not-allowed}.q{font-weight:700;font-size:.9rem;margin-top:.5rem}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin:.8rem 0}
+.day{background:#fff;border:1px solid #ded5c9;border-radius:16px;min-height:150px;padding:.5rem}.day b{font-size:.78rem;color:var(--taupe)}
+.ses{display:block;background:var(--mocha);color:var(--ivory);border-radius:10px;padding:.34rem .5rem;font-size:.72rem;font-weight:600;margin-top:.35rem;animation:pop .5s both}
+.ses.d{background:#8a6d3b}.ses.r{background:#4d6a55}@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.9)}}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0}.fork div{border-radius:16px;padding:.9rem;border:1px solid #ded5c9;background:#fff;font-size:.86rem;font-weight:400}
+.fork .bad{border-color:#d67864}.fork .good{border-color:#4d6a55}.fork b{display:block;margin-bottom:.3rem}
+.track{position:relative;height:78px;margin:1.4rem .8rem .4rem}.track i{position:absolute;left:0;right:0;top:20px;height:2px;background:#cfc5b8}
+.track u{position:absolute;left:0;top:20px;height:2px;background:var(--mocha);transition:width .7s}
+.track em{position:absolute;top:8px;width:26px;height:26px;margin-left:-13px;border-radius:8px;background:var(--champ);border:2px solid var(--mocha);transition:left .7s;font-style:normal;text-align:center;font-size:.8rem;line-height:22px}
+.track span{position:absolute;top:36px;transform:translateX(-50%);font-size:.74rem;font-weight:600;color:var(--taupe);white-space:nowrap}
+.band{display:grid;grid-template-columns:118px 1fr;gap:.7rem;align-items:center;margin:.55rem 0;font-size:.82rem;font-weight:600}
+.band div{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#e9c2b6 0 22%,#e7dcc3 22% 45%,#c9dccb 45% 100%)}
+.band s{position:absolute;top:-3px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:2px solid var(--taupe);background:#fff;transition:left 1.2s cubic-bezier(.2,.7,.2,1)}
+.band s.n{background:var(--mocha);border-color:var(--mocha)}
+.chat{display:flex;flex-direction:column;gap:.45rem;margin:.6rem 0;min-height:150px}
+.bub{max-width:82%;padding:.55rem .85rem;border-radius:16px;font-size:.86rem;font-weight:400;animation:pop .4s both}
+.bub.m{align-self:flex-end;background:var(--mocha);color:var(--ivory)}.bub.a{background:#fff;border:1px solid #ded5c9}.bub.sys{align-self:center;background:#e4efe5;color:#2f4a36;font-size:.76rem;font-weight:700}
+.vch{background:linear-gradient(135deg,#3a322c,#6f665e);color:var(--ivory);border-radius:18px;padding:1.1rem 1.3rem;margin:.8rem 0;font-family:Marcellus,serif;animation:pop .6s both}
+.vch small{display:block;font:400 .78rem Mulish;color:var(--stone)}
+.desk{border:1px solid rgba(244,239,230,.2);border-radius:26px;padding:1.4rem 1.5rem;background:rgba(58,50,44,.72)}
+.desk h3{font-size:1.2rem}.kp{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1rem 0}
+.kp b{display:block;font:400 2rem/1 Marcellus,serif;color:var(--champ);transition:color .4s}.kp b.up{color:var(--sage)}.kp span{font-size:.78rem;color:#d8cfc2}
+.log{font-size:.8rem;color:#d8cfc2;border-top:1px solid rgba(244,239,230,.16);padding-top:.7rem;max-height:150px;overflow:hidden}.log div{padding:.16rem 0;animation:pop .4s both}
+.mode{display:inline-flex;border:1px solid rgba(244,239,230,.3);border-radius:999px;padding:3px;margin-top:1rem}
+.mode button{border:0;background:transparent;color:var(--ivory);padding:.45rem 1rem;border-radius:999px;font:600 .84rem Mulish;cursor:pointer}.mode button.on{background:var(--ivory);color:var(--ink)}
+/* modules */
+.mods{height:300vh;padding:0}.mods .hold{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:0 clamp(1.2rem,5vw,4.5rem)}
+.rail{display:flex;gap:1.3rem;margin-top:2rem;will-change:transform}
+.mod{flex:0 0 300px;background:rgba(244,239,230,.07);border:1px solid rgba(244,239,230,.2);border-radius:24px;padding:1.3rem;backdrop-filter:blur(4px)}
+.mod p{font-size:.9rem;color:#ddd3c6}.viz{height:74px;margin-bottom:.8rem;position:relative;border-radius:14px;background:rgba(42,36,32,.6);overflow:hidden}
+.viz i{position:absolute;border-radius:99px;background:var(--champ)}
+.v1 i{left:12px;height:8px;animation:grow 3s ease-in-out infinite alternate}@keyframes grow{from{width:12%}to{width:78%}}
+.v2 i{width:9px;height:9px;top:32px;animation:hop 2.4s infinite}@keyframes hop{50%{transform:translateY(-16px);background:var(--sage)}}
+.v3 i{top:33px;left:8%;width:12px;height:12px;animation:run 4s linear infinite}@keyframes run{to{left:88%;background:var(--sage)}}
+.v4 i{height:9px;left:12px;border-radius:9px 9px 9px 2px;animation:blink 2.6s infinite}@keyframes blink{0%,30%{opacity:0;transform:translateY(8px)}45%,100%{opacity:1;transform:none}}
+/* vision */
+.tl{max-width:860px;margin-top:2rem;background:rgba(42,36,32,.74);border:1px solid rgba(244,239,230,.14);border-radius:26px;padding:.2rem 1.7rem;backdrop-filter:blur(3px)}.yr:first-child{border-top:0}.yr{display:grid;grid-template-columns:110px 1fr;gap:1.4rem;padding:1.4rem 0;border-top:1px solid rgba(244,239,230,.18)}
+.yr b{font:400 2rem Marcellus,serif;color:var(--champ)}.yr p{margin:.2em 0}
+/* monday */
+.big{font:400 clamp(1.5rem,2.9vw,2.5rem)/1.3 Marcellus,serif;max-width:24ch;color:#e9e0d3}.big b{color:var(--champ);font-weight:400}
+.cities{max-width:620px;margin-top:1.6rem;background:rgba(42,36,32,.74);border:1px solid rgba(244,239,230,.14);border-radius:22px;padding:1rem 1.4rem}.cities div{display:grid;grid-template-columns:120px 1fr 34px;gap:.8rem;align-items:center;padding:.32rem 0;font-size:.88rem}.cities i{height:8px;border-radius:9px;background:var(--champ);width:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}.cities.on i{width:calc(var(--w)*1.3%)}.cities em{font-style:normal;color:var(--stone);text-align:right}
+.mon{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem;max-width:1100px;margin-top:2rem}
+.mon div{border-radius:20px;border:1px solid rgba(244,239,230,.2);padding:1rem;background:rgba(42,36,32,.66);transition:transform .3s,border-color .3s}
+.mon div:hover{transform:translateY(-6px);border-color:var(--champ)}.mon b{display:block;font:400 2rem Marcellus,serif;color:var(--champ)}.mon span{font-size:.82rem;color:#d8cfc2}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;max-width:1050px;margin-top:1.6rem}.work>div{background:rgba(42,36,32,.74);border:1px solid rgba(244,239,230,.14);border-radius:22px;padding:1.3rem 1.4rem}
+.letter{max-width:680px;background:var(--ivory);color:var(--ink);border-radius:26px;padding:2.2rem;font-weight:400}.letter p{color:#463e37}
+footer{position:relative;z-index:1;padding:2rem clamp(1.2rem,5vw,4.5rem);font-size:.8rem;color:var(--stone)}
+@media(max-width:860px){.scrim{background:rgba(42,36,32,.78)}.pain,.stage{grid-template-columns:1fr}.pain .pin{position:static}.nums{grid-template-columns:1fr 1fr}.mon{grid-template-columns:1fr 1fr}.work{grid-template-columns:1fr}.days{grid-template-columns:repeat(5,minmax(96px,1fr));overflow-x:auto}.node span{display:none}.node.now span{display:block}.mods{height:auto}.mods .hold{position:static;height:auto;padding-block:4rem}.rail{overflow-x:auto;transform:none!important;padding-bottom:1rem}.yr{grid-template-columns:70px 1fr}.fork{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<canvas id="gl"></canvas><div class="scrim"></div>
+<div class="note">Concept prepared for AEON Clinic by The Beyond Horizon. Not affiliated. Sample data only. Not medical advice.</div>
+<header><div class="mark">AEON</div><div class="by">a working concept by The Beyond Horizon</div></header>
+<main>
+<section class="hero" data-scene="hero">
+<h1 class="rv">She checks out on Sunday. Her programme should not.</h1>
+<p class="rv">Your concierge can fly a guest in and fill her days at Atlantis The Royal. This is what holds her for the other fifty weeks. Every rung of the strand behind this page is one week of her year. Lit means AEON is with her.</p>
+<p class="rv"><a class="btn" href="#year">Follow one guest for a year</a> <a class="btn ghost" href="#leaks">Where the year breaks today</a></p>
+</section>
+
+<section data-scene="stakes">
+<h2 class="rv">What AEON has already built</h2>
+<div class="nums rv"><div><b data-n="74">0</b><span>treatment pages on your site</span></div><div><b data-n="15">0</b><span>programmes, from Hormonal Harmony to Longevity Optimisation</span></div><div><b data-n="3">0</b><span>awards since 2024</span></div><div><b data-n="1">0</b><span>form that all of it goes through</span></div></div>
+<div class="mq"><div>Longevity Optimisation<i>✦</i>Hormonal Harmony<i>✦</i>Gut Health Optimisation<i>✦</i>Cognitive Enhancement<i>✦</i>Joint Health and Mobility<i>✦</i>Cardiovascular Health Optimisation<i>✦</i>Sports Performance Optimisation<i>✦</i>Foundational Wellness<i>✦</i>Longevity Optimisation<i>✦</i>Hormonal Harmony<i>✦</i>Gut Health Optimisation<i>✦</i>Cognitive Enhancement<i>✦</i>Joint Health and Mobility<i>✦</i>Cardiovascular Health Optimisation<i>✦</i>Sports Performance Optimisation<i>✦</i>Foundational Wellness<i>✦</i></div></div>
+</section>
+
+<section id="leaks" data-scene="pain"><div class="pain">
+<div class="pin"><h2>Where a year with AEON breaks today</h2><p>A longevity programme is months long. Each of these is a place where the guest is left holding nothing.</p></div>
+<div>
+<div class="leak"><h3>One form for everything</h3><p>Book an Appointment asks for a name, an email, a phone number and a message. It does not ask which of the 15 programmes she wants, or which days she is in Dubai.</p><p class="fix">With this: a short assessment and a real consultation time before she lands.</p></div>
+<div class="leak"><h3>Flown in, then on her own</h3><p>Your VIP concierge arranges airline bookings, private jets and visas, and the Longevity Stay Package fills her days at the hotel. Then she flies home.</p><p class="fix">With this: the programme travels with her.</p></div>
+<div class="leak"><h3>Home testing stops at the city limits</h3><p>Your at home blood tests are offered in Dubai. The guest who lives in London or Riyadh cannot use them.</p><p class="fix">With this: tracked kits and partner labs where your members live.</p></div>
+<div class="leak"><h3>Nothing in her hand</h3><p>There is no member login anywhere on the site. Between visits she has a phone number and a WhatsApp chat.</p><p class="fix">With this: her own AEON, with her plan, her results and her concierge.</p></div>
+</div></div></section>
+
+<section id="year" class="prod" data-scene="prod">
+<h2 class="rv">Take one guest through a year</h2>
+<p class="rv">This part works. Make each choice and watch her strand, her year and the concierge desk change.</p>
+<div class="mode" role="group" aria-label="Compare"><button id="mA" class="on">With AEON's own system</button><button id="mB">The same year today</button></div>
+<div class="thread" id="thread"><div class="line"></div><div class="gap" id="gap"></div><div class="fill" id="fill"></div></div>
+<div class="stage"><div class="plate" id="plate"></div>
+<aside class="desk"><h3>The concierge desk, live</h3>
+<div class="kp"><div><b id="k1">14</b><span>guests in house this week</span></div><div><b id="k2">212</b><span>members abroad on a programme</span></div><div><b id="k3">9</b><span>home kits in transit</span></div><div><b id="k4">6</b><span>renewals due this month</span></div></div>
+<div class="log" id="log"><div>Waiting for a new guest.</div></div></aside></div>
+</section>
+
+<section class="mods" data-scene="mods" id="mods"><div class="hold">
+<h2>Everything AEON would run on</h2>
+<div class="rail" id="rail">
+<div class="mod"><div class="viz v1"><i style="top:16px"></i><i style="top:33px;animation-delay:.5s"></i><i style="top:50px;animation-delay:1s"></i></div><h3>Member app</h3><p>Her programme timeline, her next session and her results in plain words, in English and Arabic.</p></div>
+<div class="mod"><div class="viz v2"><i style="left:14%"></i><i style="left:32%;animation-delay:.3s"></i><i style="left:50%;animation-delay:.6s"></i><i style="left:68%;animation-delay:.9s"></i><i style="left:86%;animation-delay:1.2s"></i></div><h3>Stay planner</h3><p>Diagnostics and sessions placed around a guest's nights at Atlantis The Royal, with your doctors' rules built in.</p></div>
+<div class="mod"><div class="viz v3"><i></i></div><h3>Kits and partner labs</h3><p>Home tests tracked door to door in every city your members live in, not only Dubai.</p></div>
+<div class="mod"><div class="viz v4"><i style="top:14px;width:46%"></i><i style="top:32px;width:62%;left:30%;animation-delay:.8s;background:#a9c4ad"></i><i style="top:50px;width:38%;animation-delay:1.6s"></i></div><h3>Concierge with AI inside</h3><p>Books, moves and reminds at any hour. Every medical question goes to a doctor, never to the AI.</p></div>
+<div class="mod"><div class="viz v1"><i style="top:22px;background:#a9c4ad"></i><i style="top:44px;animation-delay:.7s"></i></div><h3>Results room</h3><p>Each marker against where she started, with her doctor's note beside it.</p></div>
+<div class="mod"><div class="viz v2"><i style="left:22%"></i><i style="left:50%;animation-delay:.4s"></i><i style="left:78%;animation-delay:.8s"></i></div><h3>Protocol builder</h3><p>Your doctors build a programme once from the 74 treatments, then issue it to a member in a minute.</p></div>
+<div class="mod"><div class="viz v3"><i style="background:#a9c4ad"></i></div><h3>Vouchers and family</h3><p>An e gift voucher that opens a membership for a husband, a mother or a whole board.</p></div>
+<div class="mod"><div class="viz v4"><i style="top:22px;width:54%"></i><i style="top:44px;width:40%;left:44%;animation-delay:1s"></i></div><h3>Dr Khan's Monday screen</h3><p>Every guest, every member abroad, every kit and every renewal on one page.</p></div>
+</div></div></section>
+
+<section data-scene="vision">
+<h2 class="rv">AEON, three years from now</h2>
+<div class="tl">
+<div class="yr rv"><b>2027</b><div><h3>Nobody leaves without their AEON</h3><p>Every guest of the Longevity Stay Package checks out with her plan, her results and her concierge in her pocket. The form becomes an assessment.</p></div></div>
+<div class="yr rv"><b>2028</b><div><h3>Two thousand members in thirty countries</h3><p>Kits travel to them, results come back to you, and the return visit is planned around their next trip to Dubai. Family and company memberships open from a single voucher.</p></div></div>
+<div class="yr rv"><b>2029</b><div><h3>The second AEON opens in a week</h3><p>A partner hotel in London or Riyadh gets an AEON suite, and the whole clinic arrives with it, because the system already is the clinic. Ten years of every member's markers live in one record that no other clinic can match.</p></div></div>
+</div></section>
+
+<section data-scene="monday">
+<h2 class="rv">One page for Dr Khan on a Monday</h2>
+<p class="big rv">On this Monday AEON holds <b>14</b> guests in house, <b>212</b> members abroad, <b>9</b> kits in the air and <b>6</b> renewals already drafted.</p>
+<div class="cities rv"><div><span>London</span><i style="--w:41"></i><em>41</em></div><div><span>Riyadh</span><i style="--w:38"></i><em>38</em></div><div><span>Mumbai</span><i style="--w:27"></i><em>27</em></div><div><span>Zurich</span><i style="--w:19"></i><em>19</em></div><div><span>Lagos</span><i style="--w:12"></i><em>12</em></div><div><span>25 more cities</span><i style="--w:75"></i><em>75</em></div></div>
+</section>
+
+<section data-scene="work">
+<h2 class="rv">How we would build it with you</h2>
+<div class="work">
+<div class="rv"><h3>One phase at a time</h3><p>We start with the assessment and the stay planner. You judge that before anything bigger.</p></div>
+<div class="rv"><h3>Working software every two weeks</h3><p>Your doctors and concierge use it as it grows and tell us what is wrong.</p></div>
+<div class="rv"><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who writes the code himself. We want to be AEON's technical team for years.</p></div>
+</div></section>
+
+<section data-scene="letter"><div class="letter rv">
+<h3>Dr Khan,</h3>
+<p>We built this page for AEON only. The programmes, the treatments, the concierge and the stay package are yours. The guest, her markers and every number on the desk are samples.</p>
+<p>If one part of it is worth building first, tell us which, and we will send a plan for that part.</p>
+<p>Mohit Meena<br>Co-founder, The Beyond Horizon</p>
+</div></section>
+</main>
+<footer>The Beyond Horizon, QuantGPT Technologies Pvt. Ltd. This page is a concept and is not affiliated with AEON Clinic or Atlantis The Royal. Nothing here is medical advice.</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const cv=document.getElementById('gl'),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.6));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,200);cam.position.set(0,0,13);
+sc.add(new THREE.AmbientLight(0xfff1dc,.9));const dl=new THREE.DirectionalLight(0xffe7c2,1.5);dl.position.set(4,6,8);sc.add(dl);
+const DIM=new THREE.Color(0x3d342d),LIT=new THREE.Color(0xffe2a3),SD=new THREE.Color(0x6a5f55),SL=new THREE.Color(0xfff3d6),tmp2=new THREE.Color(),SAGE=new THREE.Color(0xa9c4ad),tmp=new THREE.Color(),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0);
+function helix(N,rad,H,seg){const g=new THREE.Group();
+ const sm=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.45,metalness:.1,transparent:true});
+ const st=new THREE.InstancedMesh(new THREE.SphereGeometry(.12,seg,seg),sm,N*2);
+ const rm=new THREE.MeshBasicMaterial({transparent:true});const ru=new THREE.InstancedMesh(new THREE.CylinderGeometry(.04,.04,1,6),rm,N);
+ for(let i=0;i<N;i++){const a=i*.4,y=(.5-i/(N-1))*H,x=Math.cos(a)*rad,z=Math.sin(a)*rad;
+  M.makeTranslation(x,y,z);st.setMatrixAt(i*2,M);M.makeTranslation(-x,y,-z);st.setMatrixAt(i*2+1,M);st.setColorAt(i*2,SD);st.setColorAt(i*2+1,SD);
+  Q.setFromUnitVectors(UP,new THREE.Vector3(x,0,z).normalize());M.compose(new THREE.Vector3(0,y,0),Q,new THREE.Vector3(1,rad*2,1));ru.setMatrixAt(i,M);ru.setColorAt(i,DIM);}
+ ru.instanceColor.needsUpdate=true;st.instanceColor.needsUpdate=true;g.add(st,ru);g.userData={ru,st,sm,rm,N,H};return g;}
+const N=52,main=helix(N,1.55,15,14);sc.add(main);
+const cap=new THREE.Mesh(new THREE.TorusGeometry(1.75,.05,10,60),new THREE.MeshBasicMaterial({color:0xf2d79d,transparent:true,opacity:0}));cap.rotation.x=Math.PI/2;cap.position.y=-7.9;main.add(cap);
+const second=helix(N,1.1,11,10);second.position.set(-3.4,-1,-2.5);second.userData.sm.opacity=0;second.userData.rm.opacity=0;sc.add(second);
+const crowd=[];for(let i=0;i<9;i++){const h=helix(22,.55,5,8);h.position.set(4+(i%3)*5.2+Math.sin(i*2.1)*1.6,(Math.floor(i/3)-1)*6.5,-8-(i%4)*2.5);h.userData.sm.opacity=0;h.userData.rm.opacity=0;for(let k=0;k<22;k++){h.userData.ru.setColorAt(k,k%5==3?SAGE:LIT);h.userData.st.setColorAt(k*2,SL);h.userData.st.setColorAt(k*2+1,SL);}h.userData.ru.instanceColor.needsUpdate=true;h.userData.st.instanceColor.needsUpdate=true;crowd.push(h);sc.add(h);}
+const pg=new THREE.BufferGeometry(),pp=new Float32Array(900);for(let i=0;i<900;i++)pp[i]=(Math.random()-.5)*(i%3==2?24:38);pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xe9dfd0,size:.05,transparent:true,opacity:.55}));sc.add(dust);
+const cur=new Float32Array(N),tgt=new Float32Array(N),cur2=new Float32Array(N);
+const S={gx:3.3,cy:0,cz:13,crowd:0,sec:0,cap:0,spin:.12},T={...S};
+const scenes={hero:{gx:3.3,cy:0,cz:13,crowd:0},stakes:{gx:3.9,cy:1.5,cz:15,crowd:0},pain:{gx:4.6,cy:-3.4,cz:9.6,crowd:0},prod:{gx:5.2,cy:0,cz:14.5,crowd:0},mods:{gx:0,cy:0,cz:19,crowd:.35},vision:{gx:2.6,cy:0,cz:22,crowd:1},monday:{gx:6.2,cy:4,cz:24,crowd:.8},work:{gx:3.8,cy:-1,cz:15,crowd:.2},letter:{gx:4.4,cy:0,cz:17,crowd:.4}};
+let prodY=0,mobile=innerWidth<860;
+window.__helix={weeks(a){for(let i=0;i<N;i++)tgt[i]=a[i]||0},focus(w){prodY=(.5-w/(N-1))*15},second(v){T.sec=v},cap(v){T.cap=v},scene(n){const s=scenes[n]||scenes.hero;T.gx=mobile?0:s.gx;T.cy=n==='prod'?prodY:s.cy;T.cz=s.cz+(mobile?5:0);T.crowd=s.crowd;window.__helix.name=n}};
+window.__helix.scene('hero');for(let i=0;i<2;i++)tgt[i]=1;
+function size(){const w=innerWidth,h=innerHeight;mobile=w<860;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now();
+function frame(now){const dt=Math.min(.05,(now-t0)/1000);t0=now;const k=1-Math.pow(.02,dt);
+ if(window.__helix.name==='prod')T.cy=prodY;
+ for(const p of ['gx','cy','cz','crowd','sec','cap'])S[p]+=(T[p]-S[p])*k;
+ main.position.x=S.gx;if(!still)main.rotation.y+=dt*S.spin;main.rotation.z=.12;
+ cam.position.set(0,S.cy,S.cz);cam.lookAt(S.gx*.35,S.cy,0);
+ let ch=false;for(let i=0;i<N;i++){const d=tgt[i]-cur[i];if(Math.abs(d)>.004){cur[i]+=d*Math.min(1,dt*3.2);tmp.copy(DIM).lerp(LIT,cur[i]);main.userData.ru.setColorAt(i,tmp);tmp2.copy(SD).lerp(SL,cur[i]);main.userData.st.setColorAt(i*2,tmp2);main.userData.st.setColorAt(i*2+1,tmp2);ch=true;}}
+ if(ch){main.userData.ru.instanceColor.needsUpdate=true;main.userData.st.instanceColor.needsUpdate=true;}
+ cap.material.opacity=S.cap;cap.scale.setScalar(1+Math.sin(now/600)*.03);
+ second.userData.sm.opacity=second.userData.rm.opacity=S.sec;second.rotation.y-=dt*.2;
+ if(S.sec>.02){let c2=false;for(let i=0;i<N;i++){const want=i<Math.floor(S.sec*10)?1:0;if(Math.abs(want-cur2[i])>.01){cur2[i]+=(want-cur2[i])*.08;tmp.copy(DIM).lerp(SAGE,cur2[i]);second.userData.ru.setColorAt(i,tmp);c2=true;}}if(c2)second.userData.ru.instanceColor.needsUpdate=true;}
+ crowd.forEach((h,i)=>{h.userData.sm.opacity=h.userData.rm.opacity=S.crowd*.85;h.visible=S.crowd>.02;if(!still)h.rotation.y+=dt*(.1+i*.02);});
+ if(!still)dust.rotation.y+=dt*.01;R.render(sc,cam);requestAnimationFrame(frame);}
+requestAnimationFrame(frame);dispatchEvent(new Event('helix-ready'));
+</script>
+<script>
+const $=s=>document.querySelector(s),H=()=>window.__helix;
+// reveals, counters, scenes
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');const b=e.target.querySelectorAll?e.target.querySelectorAll('[data-n]'):[];b.forEach(count);}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+function count(b){if(b.dataset.done)return;b.dataset.done=1;const n=+b.dataset.n,t=performance.now();(function f(now){const p=Math.min(1,(now-t)/1100);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t);}
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&H())H().scene(e.target.dataset.scene)}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('[data-scene]').forEach(e=>so.observe(e));
+const lo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});
+document.querySelectorAll('.leak').forEach(e=>lo.observe(e));
+// sideways modules
+const mods=$('#mods'),rail=$('#rail');addEventListener('scroll',()=>{if(innerWidth<860)return;const r=mods.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));rail.style.transform='translateX('+(-p*(rail.scrollWidth-innerWidth+140))+'px)';},{passive:true});
+// the year
+const STEPS=[{w:0,l:'Before she lands'},{w:1,l:'Her stay'},{w:2,l:'Checkout'},{w:8,l:'Kit at home'},{w:14,l:'Results'},{w:20,l:'2 am'},{w:26,l:'Month six'},{w:51,l:'One year'}];
+const ST={step:-1,mode:'A',prog:'',city:'',goal:'',time:'',planned:false,kit:0,res:false,chat:0,gift:false};
+const POS=[0,10,20,35,49,63,77,100];function wp(w){for(let i=1;i<8;i++){if(w<=STEPS[i].w){const a=STEPS[i-1],b=STEPS[i];return POS[i-1]+(POS[i]-POS[i-1])*(w-a.w)/(b.w-a.w)}}return 100}
+const th=$('#thread');STEPS.forEach((s,i)=>{const b=document.createElement('button');b.className='node';b.style.left=POS[i]+'%';b.setAttribute('aria-label',s.l);b.innerHTML='<span>'+s.l+'</span>';b.onclick=()=>{if(i<=ST.max)go(i)};th.appendChild(b);});ST.max=-1;
+function log(t){const d=document.createElement('div');d.textContent=t;const L=$('#log');L.prepend(d);while(L.children.length>6)L.lastChild.remove();}
+function kp(id,v){const e=$(id);e.textContent=v;e.classList.add('up');setTimeout(()=>e.classList.remove('up'),900);}
+function weeks(){const a=new Array(52).fill(0);const s=ST.step;if(s>=0)a[0]=1;if(ST.planned){a[0]=a[1]=1}
+ if(ST.mode==='A'){const upto=s<3?1:s==3?2+ST.kit:s==4?(ST.res?19:13):s==5?20+ST.chat*2:s==6?(ST.gift?40:30):51;for(let i=0;i<=upto&&s>=1;i++)a[i]=1;if(s<1)a[1]=0;}
+ return a;}
+function paint(){const s=ST.step,w=s<0?0:STEPS[Math.min(s,7)].w;
+ document.querySelectorAll('.node').forEach((n,i)=>{n.classList.toggle('done',i<s&&ST.mode==='A'||i<Math.min(s,2));n.classList.toggle('now',i===s);});
+ const lit=weeks(),last=lit.lastIndexOf(1);$('#fill').style.width=wp(Math.max(0,last))+'%';
+ const g=$('#gap');if(ST.mode==='B'&&s>=2){g.style.left=POS[2]+'%';g.style.width=(wp(w)-POS[2])+'%';g.style.opacity=w>2?1:0}else g.style.opacity=0;
+ if(H()){H().weeks(lit);H().focus(w);H().second(ST.gift&&ST.mode==='A'?1:0);H().cap(s>=7&&ST.mode==='A'?.9:0);}}
+const chips=(arr,key)=>'<div class="chips">'+arr.map(v=>'<button class="chip'+(ST[key]===v?' on':'')+'" data-k="'+key+'" data-v="'+v+'">'+v+'</button>').join('')+'</div>';
+function view(){const s=ST.step,P=$('#plate'),B=ST.mode==='B';let h='';
+ if(s<0)h='<span class="when">A new guest</span><h3>Who is she?</h3><p>Pick one of your own programmes and where she lives.</p><div class="q">Programme</div>'+chips(['Longevity Optimisation','Hormonal Harmony','Gut Health','Cognitive Enhancement','Joint Health and Mobility'],'prog')+'<div class="q">Home</div>'+chips(['London','Riyadh','Mumbai','Zurich','Lagos'],'city')+'<button class="go" id="next" '+(ST.prog&&ST.city?'':'disabled')+'>Start her year</button>';
+ else if(s==0)h='<span class="when">Two weeks before she lands</span><h3>An assessment, not a phone number</h3><p>'+(B?'Today she fills in a name, an email, a phone number and a message. Someone calls her back.':'She answers on her phone at home in '+ST.city+'. Dr Khan\'s team reads it before she arrives.')+'</p>'+(B?'':'<div class="q">What matters most to her</div>'+chips(['More energy','Sleep','Healthy ageing','Recovery'],'goal')+'<div class="q">First consultation, day one of her stay</div>'+chips(['10:00','12:30','16:00'],'time'))+'<button class="go" id="next" '+(B||ST.goal&&ST.time?'':'disabled')+'>'+(B?'She waits for a call':'Book it')+'</button>';
+ else if(s==1){const plan=[['Advanced diagnostics','d'],['Doctor review','r'],['Hyperbaric Oxygen Therapy',''],['IV Therapy Drips',''],['Red Light Therapy','']];const D=['Mon','Tue','Wed','Thu','Fri'],slot=[[0],[1],[2,3],[4],[]];
+  h='<span class="when">Five nights at Atlantis The Royal</span><h3>Her stay, planned around her</h3><p>'+(B?'Today the Longevity Stay Package is arranged by hand over WhatsApp.':'One tap places her '+ST.prog+' sessions around her nights. Diagnostics first, the doctor reviews before any treatment, nothing on her departure morning.')+'</p><div class="days">'+D.map((d,i)=>'<div class="day"><b>'+d+'</b>'+(ST.planned?slot[i].map((j,n)=>'<span class="ses '+plan[j][1]+'" style="animation-delay:'+(i*.18+n*.1)+'s">'+plan[j][0]+'</span>').join('')+(i==4?'<span class="ses r" style="animation-delay:.9s">Car to the airport</span>':''):'')+'</div>').join('')+'</div><button class="go" id="next">'+(ST.planned?'She checks out':(B?'Arrange it by hand':'Plan around her stay'))+'</button>';}
+ else if(s==2)h='<span class="when">Sunday, checkout</span><h3>She flies home to '+ST.city+'</h3><p>This is the moment the year is won or lost.</p><div class="fork"><div class="bad"><b>Today</b>She leaves with a folder and a phone number. Your home tests do not reach '+ST.city+'. The next contact is when she remembers.</div><div class="good"><b>With AEON\'s own system</b>She leaves with her AEON. Her plan for the next six months is already in it.</div></div><button class="go" id="next">'+(B?'Six quiet months':'Send her first kit')+'</button>';
+ else if(s==3){const st=['Packed at AEON','On its way','At her door','Sample collected','At the partner lab','Results with her doctor'];h='<span class="when">Month two, '+ST.city+'</span><h3>The kit comes to her</h3><p>'+(B?'Nothing happens this month. There is no way to test her from here.':'A tracked kit and a partner lab in '+ST.city+'. She does nothing but open the door.')+'</p>'+(B?'':'<div class="track"><i></i><u style="width:'+(ST.kit/5*100)+'%"></u><em style="left:'+(ST.kit/5*100)+'%">✦</em>'+st.map((x,i)=>'<span style="left:'+(i/5*100)+'%;'+(i%2?'top:52px;':'')+(i==0?'transform:none;':i==5?'transform:translateX(-100%);':'')+'">'+x+'</span>').join('')+'</div>')+'<button class="go" id="next" style="margin-top:1.6rem">'+(B?'Skip ahead':ST.kit<5?'Next stop':'Open her results')+'</button>';}
+ else if(s==4){const mk=[['Energy',30,64],['Sleep',38,58],['Inflammation marker',26,52],['Vitamin D',20,70],['Telomere length',44,50]];h='<span class="when">Month three</span><h3>Her results, in plain words</h3><p>'+(B?'Today a result is a PDF and a call. She cannot see what moved.':'Each marker against where she started. Illustrative sample, not medical advice.')+'</p>'+(B?'':mk.map(m=>'<div class="band"><span>'+m[0]+'</span><div><s style="left:'+m[1]+'%"></s><s class="n" style="left:'+(ST.res?m[2]:m[1])+'%"></s></div></div>').join('')+(ST.res?'<p><b>Doctor\'s note.</b> Good progress. We keep the plan and look again when you are back in Dubai.</p>':''))+'<button class="go" id="next">'+(B?'Skip ahead':ST.res?'Later that month':'Show what moved')+'</button>';}
+ else if(s==5){const c=[['m','Can I move my IV session to Thursday when I am back?'],['a','Done. Thursday 11:00 at Atlantis The Royal. I have told your doctor.'],['sys','Booked by the concierge AI in 4 seconds'],['m','Is it fine to take the new supplement with my medication?'],['a','That is a question for your doctor. I have sent it to the doctor on call and you will hear back this morning.'],['sys','Medical question. Passed to a doctor, not answered by AI']];h='<span class="when">2 am in Dubai, evening in '+ST.city+'</span><h3>A concierge that never sleeps</h3><p>'+(B?'Today her message waits for the morning shift.':'It books, moves and reminds. It never answers a medical question.')+'</p>'+(B?'':'<div class="chat">'+c.slice(0,ST.chat*3).map(x=>'<div class="bub '+x[0]+'">'+x[1]+'</div>').join('')+'</div>')+'<button class="go" id="next">'+(B?'Skip ahead':ST.chat==0?'She asks to move a session':ST.chat==1?'She asks a medical question':'Month six')+'</button>';}
+ else if(s==6)h='<span class="when">Month six, back in Dubai</span><h3>She returns, and brings someone</h3><p>'+(B?'Today renewal depends on whether she remembers how the first visit felt.':'Her return visit was planned around her trip. She renews, and gifts a programme with one of your e gift vouchers.')+'</p>'+(ST.gift&&!B?'<div class="vch">AEON e gift voucher<small>Hormonal Harmony Programme, for her husband. His own strand has started beside hers.</small></div>':'')+'<button class="go" id="next">'+(B?'End of the year':ST.gift?'See her whole year':'Renew and gift a programme')+'</button>';
+ else h='<span class="when">One year</span><h3>'+(B?'Two weeks held out of fifty two':'Fifty two weeks, every one of them held')+'</h3><p>'+(B?'The stay was perfect. The other fifty weeks belonged to nobody. Switch to AEON\'s own system and walk the same year again.':'One guest from '+ST.city+', one '+ST.prog+' programme, one renewal and one new member from a voucher. Now picture the desk on the right with two thousand of her.')+'</p><button class="go" id="again">Start with a new guest</button>';
+ P.innerHTML=h;paint();}
+function go(i){ST.step=i;ST.max=Math.max(ST.max,i);view();}
+$('#plate').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){ST[c.dataset.k]=c.dataset.v;view();return;}
+ if(e.target.id==='again'){Object.assign(ST,{step:-1,max:-1,prog:'',city:'',goal:'',time:'',planned:false,kit:0,res:false,chat:0,gift:false});log('Waiting for a new guest.');view();return;}
+ if(e.target.id!=='next')return;const s=ST.step,B=ST.mode==='B';
+ if(s<0){log('New guest from '+ST.city+', '+ST.prog+'.');go(0)}
+ else if(s==0){if(!B){log('Assessment read. Consultation Monday '+ST.time+'.')}go(1)}
+ else if(s==1){if(!ST.planned){ST.planned=true;if(!B){kp('#k1',15);log('Stay planned, 5 sessions over 5 nights.')}view()}else go(2)}
+ else if(s==2){if(!B){kp('#k1',14);kp('#k2',213);kp('#k3',10);log('Checked out. Now a member abroad, kit packed.')}go(3)}
+ else if(s==3){if(B){go(4)}else if(ST.kit<5){ST.kit++;if(ST.kit==5){kp('#k3',9);log('Kit resulted at the partner lab in '+ST.city+'.')}view()}else go(4)}
+ else if(s==4){if(B||ST.res)go(5);else{ST.res=true;log('Results explained. Doctor\'s note sent.');view();requestAnimationFrame(()=>view())}}
+ else if(s==5){if(B||ST.chat>=2)go(6);else{ST.chat++;log(ST.chat==1?'Session moved by the concierge AI.':'Medical question passed to the doctor on call.');view()}}
+ else if(s==6){if(B||ST.gift)go(7);else{ST.gift=true;kp('#k4',5);kp('#k2',214);log('Renewed. Voucher opened by her husband.');view()}}
+});
+$('#mA').onclick=()=>{ST.mode='A';$('#mA').classList.add('on');$('#mB').classList.remove('on');view()};
+$('#mB').onclick=()=>{ST.mode='B';$('#mB').classList.add('on');$('#mA').classList.remove('on');view()};
+view();addEventListener('helix-ready',()=>{paint();H().scene('hero')});setTimeout(paint,600);
+</script>
+</body></html>
