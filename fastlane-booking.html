@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fastlane · a working booking system built for Fastlane Luxury Car Rental</title>
+<meta name="description" content="Pick the car, pick the dates, see it is free, hold it with a deposit and upload documents in one go. Built by The Beyond Horizon for Fastlane. Sample data.">
+<meta property="og:title" content="Fastlane · a working booking system built for Fastlane Luxury Car Rental">
+<meta property="og:description" content="Tap through it like a renter. Sample data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0c;--ink2:#141416;--ink3:#1c1c1f;--line:#2a2a2e;--mute:#8d8d95;--txt:#ececef;--gold:#d4b26a;--gold2:#f0d79b;--ok:#47c98a;--busy:#3a2a2a;--busyb:#7a3b3b;--you:#d4b26a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--ink);color:var(--txt);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.serif{font-family:'Bodoni Moda',Georgia,serif}
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:800;letter-spacing:.02em}
+.brand b{color:var(--gold)}
+.tag{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.hero{padding:84px 0 56px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(212,178,106,.18),transparent);pointer-events:none}
+.kicker{color:var(--gold);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.hero h1{font-family:'Bodoni Moda',serif;font-weight:500;font-size:clamp(40px,6.4vw,84px);line-height:1.02;margin:18px 0 22px;max-width:14ch}
+.hero h1 i{color:var(--gold2)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#c9c9cf;max-width:60ch}
+.clock{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px}
+.clock div{border-left:2px solid var(--gold);padding-left:14px}
+.clock b{display:block;font-size:28px;font-family:'Bodoni Moda',serif;font-weight:500}
+.clock span{font-size:13px;color:var(--mute)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-family:'Bodoni Moda',serif;font-weight:500;font-size:clamp(30px,3.6vw,46px);line-height:1.1;margin-bottom:14px}
+.sub{color:#b7b7bf;max-width:64ch;margin-bottom:34px}
+/* compare */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.card.today h3{color:#d98b8b}.card.with h3{color:var(--ok)}
+.step{display:flex;gap:12px;padding:10px 0;border-top:1px dashed var(--line);font-size:15px}
+.step:first-of-type{border-top:0}
+.step em{font-style:normal;color:var(--mute);min-width:62px;font-variant-numeric:tabular-nums}
+/* product */
+.prod{display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start}
+.phone{background:#000;border:1px solid #333;border-radius:36px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 6px #111}
+.screen{background:#f6f3ec;color:#141414;border-radius:24px;overflow:hidden;height:680px;display:flex;flex-direction:column}
+.sbar{background:#0b0b0c;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.sbar b{font-weight:800}.sbar b i{font-style:normal;color:var(--gold)}
+.sbar small{color:#aaa;font-size:12px}
+.prog{display:flex;gap:4px;padding:10px 18px;background:#0b0b0c}
+.prog span{flex:1;height:3px;background:#333;border-radius:3px}
+.prog span.on{background:var(--gold)}
+.pane{flex:1;overflow-y:auto;padding:18px}
+.pane h4{font-size:18px;margin-bottom:4px}
+.pane .hint{font-size:13px;color:#6b6b70;margin-bottom:14px}
+.car{display:flex;gap:12px;align-items:center;border:1.5px solid #e2ddd1;background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer;transition:.15s}
+.car:hover{border-color:#bfa86e}.car.sel{border-color:#0b0b0c;box-shadow:0 0 0 2px #0b0b0c inset}
+.car .pic{width:74px;height:48px;border-radius:9px;background:linear-gradient(135deg,#1a1a1c,#3a3a40);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.06em;flex:none}
+.car .nm{font-weight:700;font-size:15px;line-height:1.2}
+.car .pr{font-size:13px;color:#555}
+.car .pr b{color:#0b0b0c}
+.badge{display:inline-block;white-space:nowrap;font-size:11px;background:#0b0b0c;color:var(--gold2);border-radius:99px;padding:2px 8px;margin-left:6px;font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0 12px}
+.cal .dh{font-size:11px;color:#888;text-align:center}
+.cal button{border:0;background:#fff;border:1px solid #e5e0d4;border-radius:9px;height:40px;font:600 14px Manrope;cursor:pointer;color:#1a1a1a}
+.cal button.busy{background:#eee;color:#bbb;text-decoration:line-through;cursor:not-allowed}
+.cal button.in{background:#0b0b0c;color:#fff;border-color:#0b0b0c}
+.cal button.end{background:#d4b26a;color:#0b0b0c;border-color:#d4b26a}
+.sum{background:#fff;border:1px solid #e5e0d4;border-radius:14px;padding:12px 14px;font-size:14px}
+.sum .r{display:flex;justify-content:space-between;padding:4px 0}
+.sum .r.t{border-top:1px solid #eee;margin-top:6px;padding-top:8px;font-weight:800}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12px;color:#666;margin-bottom:4px;font-weight:600}
+.field select,.field input{width:100%;border:1px solid #ddd6c6;border-radius:10px;height:42px;padding:0 12px;font:500 14px Manrope;background:#fff}
+.doc{display:flex;justify-content:space-between;align-items:center;border:1.5px dashed #cfc6b0;border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;background:#fff;font-size:14px;font-weight:600}
+.doc.done{border-style:solid;border-color:#47c98a;background:#effaf4}
+.doc span{font-size:12px;color:#888;font-weight:500}
+.doc.done span{color:#1d8a55}
+.btn{display:block;width:100%;border:0;border-radius:12px;height:50px;font:800 15px Manrope;background:#0b0b0c;color:#fff;cursor:pointer;margin-top:12px}
+.btn.gold{background:#d4b26a;color:#0b0b0c}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.back{background:none;border:0;color:#666;font:600 13px Manrope;cursor:pointer;margin-top:8px}
+.wa{background:#e7ddd0;border-radius:14px;padding:12px}
+.bub{background:#fff;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:8px;max-width:92%;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.bub.me{background:#d9fdd3;margin-left:auto}
+.bub small{display:block;color:#999;font-size:11px;margin-top:4px;text-align:right}
+.ok{display:flex;align-items:center;gap:10px;background:#effaf4;border:1px solid #bfe9d2;border-radius:12px;padding:12px;margin-bottom:12px;font-weight:700;font-size:14px;color:#1d6b46}
+/* console */
+.con{background:var(--ink2);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.con .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.con .hd b{font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.con .hd span{font-size:12px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.kpis div{padding:14px 18px;border-right:1px solid var(--line)}
+.kpis div:last-child{border-right:0}
+.kpis b{display:block;font-size:24px;font-family:'Bodoni Moda',serif;font-weight:500;font-variant-numeric:tabular-nums}
+.kpis span{font-size:12px;color:var(--mute)}
+.fleet{padding:14px 18px;overflow-x:auto}
+.fleet table{border-collapse:separate;border-spacing:3px;font-size:12px;min-width:620px;width:100%}
+.fleet th{color:var(--mute);font-weight:600;text-align:center;font-size:11px}
+.fleet th:first-child,.fleet td:first-child{text-align:left;white-space:nowrap;padding-right:8px;color:#cfcfd6}
+.fleet td.c{height:22px;border-radius:4px;background:#1f2a22}
+.fleet td.c.b{background:var(--busy);box-shadow:inset 0 0 0 1px var(--busyb)}
+.fleet td.c.n{background:var(--gold);animation:pulse 1.2s ease 3}
+@keyframes pulse{50%{filter:brightness(1.5)}}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);padding:0 18px 12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.cols>div{padding:14px 18px}
+.cols>div:first-child{border-right:1px solid var(--line)}
+.cols h5{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.feed .it{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-top:1px solid var(--line)}
+.feed .it:first-of-type{border-top:0}
+.feed .it.new{color:var(--gold2)}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px}
+.bar .lb{width:120px;color:#cfcfd6}
+.bar .tr{flex:1;height:8px;background:#232327;border-radius:9px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .6s}
+.bar .v{width:92px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.vip{border-top:1px solid var(--line);padding:14px 18px}
+.vip .it{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:7px 0;border-top:1px solid var(--line)}
+.vip .it:first-of-type{border-top:0}
+.vip button{background:none;border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:4px 12px;font:700 12px Manrope;cursor:pointer}
+.vip button.sent{border-color:var(--ok);color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#0b0b0c;border:1px solid var(--gold);color:var(--txt);padding:12px 18px;border-radius:12px;font-size:14px;transition:.35s;z-index:50;max-width:92vw}
+.toast.on{transform:translateX(-50%) translateY(0)}
+/* ideas */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.idea{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.idea b{display:block;font-size:17px;margin-bottom:8px}
+.idea p{color:#b7b7bf;font-size:15px}
+.idea .n{color:var(--gold);font-family:'Bodoni Moda',serif;font-size:30px;line-height:1;margin-bottom:10px}
+.years{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.years div{padding:24px;border-right:1px solid var(--line)}
+.years div:last-child{border-right:0}
+.years em{font-style:normal;color:var(--gold);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.years p{margin-top:8px;color:#c9c9cf}
+footer{padding:80px 0 100px;border-top:1px solid var(--line)}
+footer h2{max-width:20ch}
+.note{color:var(--mute);font-size:14px;margin-top:22px}
+@media (max-width:600px){.tag{display:none}.kpis b{font-size:19px}.car .nm{font-size:14px}.phone{padding:10px;border-radius:30px}.screen{height:640px}}
+@media (max-width:980px){.prod{grid-template-columns:1fr}.phone{max-width:420px;margin:0 auto}.two,.grid3,.years{grid-template-columns:1fr}.years div{border-right:0;border-bottom:1px solid var(--line)}.kpis{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.cols>div:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand">FAST<b>LANE</b></div><div class="tag">Built for Fastlane by The Beyond Horizon · sample data</div></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">Luxury car rental, Dubai</div>
+  <h1>The G&#8209;Class is <i>booked</i> before the first reply.</h1>
+  <p class="lead">Your ads already bring renters for the G&#8209;Class at 849 and the Escalade at 599. Today each one becomes a chat that someone has to answer. This is the same renter booking on their own, in about a minute, with the car held and the documents in.</p>
+  <div class="clock">
+    <div><b>1 min</b><span>from the ad to a held car</span></div>
+    <div><b>0 chats</b><span>needed to confirm dates</span></div>
+    <div><b>20 min</b><span>delivery starts when they pay</span></div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>11 at night, a tourist wants the G&#8209;Class tomorrow.</h2>
+  <p class="sub">Same renter, same ad. Left is how it goes today, right is with this system.</p>
+  <div class="two">
+    <div class="card today"><h3>Today</h3>
+      <div class="step"><em>23:02</em>Taps the ad, opens WhatsApp, asks if the G&#8209;Class is free tomorrow</div>
+      <div class="step"><em>23:05</em>Checks your site, Booking request shows another number, messages that one too</div>
+      <div class="step"><em>23:20</em>No reply yet, messages two other companies</div>
+      <div class="step"><em>23:41</em>One of them confirms a G&#8209;Class first and asks for a deposit</div>
+      <div class="step"><em>09:30</em>Your team replies. The renter already paid someone else</div>
+    </div>
+    <div class="card with"><h3>With this system</h3>
+      <div class="step"><em>23:02</em>Taps the ad, lands on the G&#8209;Class with tomorrow already shown as free</div>
+      <div class="step"><em>23:03</em>Picks dates and the hotel for delivery, sees the full price</div>
+      <div class="step"><em>23:04</em>Uploads passport and licence from the phone</div>
+      <div class="step"><em>23:04</em>Holds the car with a deposit. WhatsApp confirmation arrives</div>
+      <div class="step"><em>09:00</em>Your team opens the day with the booking ready to deliver</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="product"><div class="wrap">
+  <h2>Tap through it like a renter.</h2>
+  <p class="sub">This is working. Book on the phone and watch the owner screen on the right change with every step. Cars and prices are from your own ads and website. Bookings and renters are sample data.</p>
+  <div class="prod">
+    <div class="phone"><div class="screen">
+      <div class="sbar"><b>FAST<i>LANE</i></b><small id="stepname">Choose your car</small></div>
+      <div class="prog"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+      <div class="pane" id="pane"></div>
+    </div></div>
+
+    <div class="con">
+      <div class="hd"><b>Fastlane · owner screen</b><span id="now">Live</span></div>
+      <div class="kpis">
+        <div><b id="k1">4</b><span>bookings this week</span></div>
+        <div><b id="k2">AED 19,489</b><span>booked revenue</span></div>
+        <div><b id="k3">AED 4,000</b><span>deposits held</span></div>
+        <div><b id="k4">1</b><span>deliveries tomorrow</span></div>
+      </div>
+      <div class="fleet"><table id="fleet"></table></div>
+      <div class="legend"><span><i style="background:#1f2a22"></i>free</span><span><i style="background:var(--busy);box-shadow:inset 0 0 0 1px var(--busyb)"></i>booked</span><span><i style="background:var(--gold)"></i>new booking</span></div>
+      <div class="cols">
+        <div><h5>Live bookings</h5><div class="feed" id="feed"></div></div>
+        <div><h5>Revenue by ad</h5><div id="ads"></div></div>
+      </div>
+      <div class="vip"><h5 style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px">VIP renters · message before their next trip</h5><div id="vip"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What else it does for Fastlane</h2>
+  <p class="sub">The booking is the start. These are the parts that make renters come back and keep the fleet earning.</p>
+  <div class="grid3">
+    <div class="idea"><div class="n">01</div><b>One number, one history</b><p>The ad number and the site number land in one inbox. Whoever answers sees the whole conversation, the car they asked about and any booking they made.</p></div>
+    <div class="idea"><div class="n">02</div><b>No car promised twice</b><p>Every booking, walk in and phone deal goes on the same fleet calendar. The site only shows what is really free, so a Rolls is never sold for the same weekend twice.</p></div>
+    <div class="idea"><div class="n">03</div><b>Renters who come back</b><p>Everyone who rented a supercar goes on the VIP list. A message before their next Dubai trip, or when a new car arrives, brings them straight back without an ad.</p></div>
+    <div class="idea"><div class="n">04</div><b>Longer rentals sell themselves</b><p>The Range Rover drops from 1,499 to 1,264 a day at 30 days. The booking shows the saving as they add days, so a 3 day rental quietly becomes a week.</p></div>
+    <div class="idea"><div class="n">05</div><b>Deposits and returns, clean</b><p>Deposit held on booking, released after return. Salik, fines and the 260 km daily limit on one clear statement, so there is no argument at drop off.</p></div>
+    <div class="idea"><div class="n">06</div><b>Know which ad pays</b><p>Every booking carries the ad it came from. You see whether the G&#8209;Class ad or the Escalade ad brings revenue, not just chats, and move the budget.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Where this goes</h2>
+  <p class="sub">We would like to be Fastlane's tech team for years, not a one time vendor. Our CTO is an IIT Roorkee graduate who still writes the code himself.</p>
+  <div class="years">
+    <div><em>First month</em><p>Booking on the site and in WhatsApp for your top cars, deposit and documents, one inbox, the fleet calendar.</p></div>
+    <div><em>First year</em><p>The whole fleet bookable in every language your site already speaks, VIP list running, every ad measured by revenue.</p></div>
+    <div><em>After that</em><p>Corporate accounts with monthly cars, a renter app, and new branches or cities on the same system.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="kicker">The Beyond Horizon</div>
+  <h2 style="margin-top:14px">Which part would help Fastlane most?</h2>
+  <p class="sub" style="margin-top:8px">Reply in the same chat. We are a software team in India building for businesses in the UAE.</p>
+  <p class="note">Everything here is sample data. Car names and prices come from Fastlane's own ads and website. Bookings, renters and numbers are invented to show how it works.</p>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+history.scrollRestoration='manual';
+window.addEventListener('load',function(){window.scrollTo(0,0)});
+window.addEventListener('pageshow',function(){window.scrollTo(0,0)});
+
+var CARS=[
+ {id:'g',name:'Mercedes G-Class',tag:'G63',ad:'G-Class ad',tiers:[[1,849]],badge:'Hot deal'},
+ {id:'e',name:'Cadillac Escalade',tag:'ESC',ad:'Escalade ad',tiers:[[1,599]],badge:'Ad price'},
+ {id:'r',name:'Range Rover Vogue 2024',tag:'RRV',ad:'Website',tiers:[[1,1499],[3,1449],[7,1349],[30,1264]]},
+ {id:'p',name:'Porsche 911 Carrera GTS 2024',tag:'911',ad:'Website',tiers:[[1,1899]]},
+ {id:'rr',name:'Rolls Royce Ghost Black Badge',tag:'RR',ad:'Website',tiers:[[1,2999]]}
+];
+var DAYS=14;
+var start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()+1);
+function dAt(i){var d=new Date(start);d.setDate(d.getDate()+i);return d}
+var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmt(d){return DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]}
+// sample busy days per car (index from tomorrow)
+var BUSY={g:[2,3,4,9,10],e:[0,5,6,7],r:[1,2,11,12,13],p:[4,5,8],rr:[6,7,8,9]};
+var NEW={};
+function price(car,n){var p=car.tiers[0][1];car.tiers.forEach(function(t){if(n>=t[0])p=t[1]});return p}
+function aed(n){return 'AED '+n.toLocaleString('en-US')}
+
+// console fleet
+function drawFleet(){
+ var h='<tr><th>Car</th>';for(var i=0;i<DAYS;i++){var d=dAt(i);h+='<th>'+d.getDate()+'</th>'}h+='</tr>';
+ CARS.forEach(function(c){h+='<tr><td>'+c.name.replace(' 2024','')+'</td>';for(var i=0;i<DAYS;i++){var cls='c';if(BUSY[c.id].indexOf(i)>=0)cls+=' b';if(NEW[c.id]&&NEW[c.id].indexOf(i)>=0)cls+=' n';h+='<td class="'+cls+'"></td>'}h+='</tr>'});
+ document.getElementById('fleet').innerHTML=h;
+}
+var feed=[
+ ['Rolls Royce Ghost · 4 days','Website · AED 11,996'],
+ ['Range Rover Vogue · 3 days','Website · AED 4,347'],
+ ['Mercedes G-Class · 3 days','G-Class ad · AED 2,547'],
+ ['Cadillac Escalade · 1 day','Escalade ad · AED 599']
+];
+function drawFeed(newItem){
+ var f=document.getElementById('feed');var h='';
+ if(newItem)h+='<div class="it new"><span>'+newItem[0]+'</span><span>'+newItem[1]+'</span></div>';
+ feed.forEach(function(x){h+='<div class="it"><span>'+x[0]+'</span><span style="color:var(--mute)">'+x[1]+'</span></div>'});
+ f.innerHTML=h;
+}
+var ADS={'G-Class ad':2547,'Escalade ad':599,'Website':16343};
+function drawAds(){
+ var max=0;for(var k in ADS)max=Math.max(max,ADS[k]);
+ var h='';for(var k in ADS){h+='<div class="bar"><span class="lb">'+k+'</span><span class="tr"><i style="width:'+Math.round(ADS[k]/max*100)+'%"></i></span><span class="v">'+aed(ADS[k])+'</span></div>'}
+ document.getElementById('ads').innerHTML=h;
+}
+var VIP=[['Khalid R. · Riyadh','Rolls Ghost x3 this year','Next trip in 9 days'],['Anna M. · London','Porsche 911, 6 days','Usually visits in December'],['Rahul S. · Mumbai','G-Class, 3 rentals','New G63 arrived']];
+function drawVip(){
+ var h='';VIP.forEach(function(v,i){h+='<div class="it"><span><b style="font-weight:700">'+v[0]+'</b><br><span style="color:var(--mute);font-size:12px">'+v[1]+' · '+v[2]+'</span></span><button data-v="'+i+'">Send offer</button></div>'});
+ document.getElementById('vip').innerHTML=h;
+ [].forEach.call(document.querySelectorAll('#vip button'),function(b){b.onclick=function(){b.textContent='Sent on WhatsApp';b.className='sent';toast('VIP message sent to '+VIP[b.dataset.v][0].split(' ·')[0]+' with a returning renter rate')}});
+}
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},2600)}
+function bump(id,v){var el=document.getElementById(id);el.textContent=v;el.style.color='var(--gold2)';setTimeout(function(){el.style.color=''},1200)}
+
+// renter flow
+var S={step:0,car:null,a:null,b:null,loc:'Downtown Dubai hotel',time:'10:00',docs:{p:0,l:0,v:0}};
+var NAMES=['Choose your car','Pick your dates','Delivery','Documents','Hold the car'];
+function setProg(){var sp=document.querySelectorAll('.prog span');for(var i=0;i<sp.length;i++)sp[i].className=i<=S.step?'on':'';document.getElementById('stepname').textContent=S.step<5?NAMES[S.step]:'Booked'}
+function days(){if(S.a==null)return 0;return (S.b==null?S.a:S.b)-S.a+1}
+function render(){
+ setProg();var p=document.getElementById('pane');var c=S.car;var h='';
+ if(S.step===0){
+  h+='<h4>Which car?</h4><div class="hint">Prices from your ads and site. Tap one.</div>';
+  CARS.forEach(function(x){h+='<div class="car'+(c&&c.id===x.id?' sel':'')+'" data-c="'+x.id+'"><div class="pic">'+x.tag+'</div><div><div class="nm">'+x.name+(x.badge?'<span class="badge">'+x.badge+'</span>':'')+'</div><div class="pr"><b>'+aed(x.tiers[0][1])+'</b> a day'+(x.tiers.length>1?' · from '+aed(x.tiers[x.tiers.length-1][1])+' at 30 days':'')+'</div></div></div>'});
+  h+='<button class="btn" id="nx" '+(c?'':'disabled')+'>Next</button>';
+ } else if(S.step===1){
+  h+='<h4>'+c.name+'</h4><div class="hint">Grey days are already booked. Tap a start day, then an end day.</div><div class="cal">';
+  for(var i=0;i<7;i++)h+='<div class="dh">'+DN[dAt(i).getDay()].slice(0,2)+'</div>';
+  for(var i=0;i<DAYS;i++){var busy=BUSY[c.id].indexOf(i)>=0;var cls=busy?'busy':'';if(S.a!=null&&i>=S.a&&i<=(S.b==null?S.a:S.b))cls=(i===S.a||i===S.b)?'end':'in';h+='<button class="'+cls+'" data-d="'+i+'" '+(busy?'disabled':'')+'>'+dAt(i).getDate()+'</button>'}
+  h+='</div>';
+  var n=days();
+  if(n){var pp=price(c,n);h+='<div class="sum"><div class="r"><span>'+fmt(dAt(S.a))+' to '+fmt(dAt(S.b==null?S.a:S.b))+'</span><span>'+n+' day'+(n>1?'s':'')+'</span></div><div class="r"><span>Daily rate</span><span>'+aed(pp)+'</span></div>'+(pp<c.tiers[0][1]?'<div class="r" style="color:#1d8a55"><span>Longer rental saving</span><span>'+aed((c.tiers[0][1]-pp)*n)+'</span></div>':'')+'<div class="r"><span>Delivery</span><span>Free</span></div><div class="r t"><span>Total</span><span>'+aed(pp*n)+'</span></div></div>'}
+  h+='<button class="btn" id="nx" '+(n?'':'disabled')+'>Next</button><button class="back" id="bk">Back</button>';
+ } else if(S.step===2){
+  h+='<h4>Where should we bring it?</h4><div class="hint">Free delivery, the car arrives in about 20 minutes from confirmation.</div>';
+  h+='<div class="field"><label>Delivery to</label><select id="loc"><option>Downtown Dubai hotel</option><option>Dubai Marina</option><option>DXB Terminal 3</option><option>Palm Jumeirah</option><option>Business Bay</option></select></div>';
+  h+='<div class="field"><label>Time on '+fmt(dAt(S.a))+'</label><select id="tm"><option>09:00</option><option selected>10:00</option><option>12:00</option><option>15:00</option><option>18:00</option></select></div>';
+  h+='<div class="field"><label>Name</label><input value="Sample renter" readonly></div>';
+  h+='<button class="btn" id="nx">Next</button><button class="back" id="bk">Back</button>';
+ } else if(S.step===3){
+  h+='<h4>Documents</h4><div class="hint">Tap each to upload from the phone. Tourists need passport, visit visa and licence.</div>';
+  [['p','Passport'],['v','Visa or Emirates ID'],['l','Driving licence']].forEach(function(d){var done=S.docs[d[0]];h+='<div class="doc'+(done?' done':'')+'" data-k="'+d[0]+'">'+d[1]+'<span>'+(done?'Uploaded ✓':'Tap to upload')+'</span></div>'});
+  var all=S.docs.p&&S.docs.l&&S.docs.v;
+  h+='<button class="btn" id="nx" '+(all?'':'disabled')+'>Next</button><button class="back" id="bk">Back</button>';
+ } else if(S.step===4){
+  var n=days(),pp=price(c,n);
+  h+='<h4>Hold the car</h4><div class="hint">A refundable deposit holds the car for these dates. The rest is paid at delivery.</div>';
+  h+='<div class="sum"><div class="r"><span>'+c.name+'</span><span>'+n+' day'+(n>1?'s':'')+'</span></div><div class="r"><span>'+fmt(dAt(S.a))+', '+S.time+'</span><span>'+S.loc+'</span></div><div class="r t"><span>Total</span><span>'+aed(pp*n)+'</span></div><div class="r"><span>Deposit now</span><span><b>AED 1,000</b></span></div></div>';
+  h+='<button class="btn gold" id="pay">Pay AED 1,000 deposit</button><button class="back" id="bk">Back</button><div class="hint" style="margin-top:10px">Demo only, no real payment.</div>';
+ } else {
+  var n=days(),pp=price(c,n);
+  h+='<div class="ok">✓ '+c.name+' is yours for '+fmt(dAt(S.a))+'</div>';
+  h+='<div class="hint">This arrives on WhatsApp straight away, from your one business number.</div>';
+  h+='<div class="wa"><div class="bub">Hi Sample, your <b>'+c.name+'</b> is confirmed for '+fmt(dAt(S.a))+(n>1?' to '+fmt(dAt(S.b)):'')+'. Delivery to '+S.loc+' at '+S.time+'. Deposit AED 1,000 received, balance '+aed(pp*n-1000)+' at delivery. Daily limit 260 km.<small>Fastlane · 23:04</small></div><div class="bub">Your driver will share live location 20 minutes before arrival.<small>Fastlane · 23:04</small></div><div class="bub me">Perfect, thank you<small>23:05</small></div></div>';
+  h+='<button class="btn" id="again">Book another car</button>';
+ }
+ p.innerHTML=h;p.scrollTop=0;bind();
+}
+function bind(){
+ var q=function(s){return document.querySelector(s)};
+ [].forEach.call(document.querySelectorAll('.car'),function(el){el.onclick=function(){S.car=CARS.filter(function(x){return x.id===el.dataset.c})[0];S.a=S.b=null;render();toast('Renter is looking at the '+S.car.name)}});
+ [].forEach.call(document.querySelectorAll('.cal button:not(.busy)'),function(el){el.onclick=function(){var d=+el.dataset.d;
+   if(S.a==null||S.b!=null){S.a=d;S.b=null}
+   else if(d<S.a){S.a=d}
+   else{var ok=true;for(var i=S.a;i<=d;i++)if(BUSY[S.car.id].indexOf(i)>=0)ok=false;if(ok)S.b=d;else{toast('Those dates cross a booked day. Pick a shorter range');}}
+   render()}});
+ [].forEach.call(document.querySelectorAll('.doc'),function(el){el.onclick=function(){S.docs[el.dataset.k]=1;render()}});
+ if(q('#nx'))q('#nx').onclick=function(){
+   if(S.step===1&&S.b==null)S.b=S.a;
+   if(S.step===2){S.loc=q('#loc').value;S.time=q('#tm').value}
+   S.step++;render();
+   if(S.step===2)toast('Dates held for 10 minutes while the renter finishes');
+   if(S.step===4)toast('Documents checked and attached to the booking');
+ };
+ if(q('#bk'))q('#bk').onclick=function(){S.step--;render()};
+ if(q('#pay'))q('#pay').onclick=function(){
+   var n=days(),pp=price(S.car,n);NEW[S.car.id]=(NEW[S.car.id]||[]);for(var i=S.a;i<=S.b;i++){NEW[S.car.id].push(i);BUSY[S.car.id].push(i)}
+   drawFleet();drawFeed([S.car.name+' · '+n+' day'+(n>1?'s':''),S.car.ad+' · '+aed(pp*n)]);
+   ADS[S.car.ad]=(ADS[S.car.ad]||0)+pp*n;drawAds();
+   var k1=+document.getElementById('k1').textContent+1;bump('k1',k1);
+   var k2=parseInt(document.getElementById('k2').textContent.replace(/\D/g,''))+pp*n;bump('k2',aed(k2));
+   var k3=parseInt(document.getElementById('k3').textContent.replace(/\D/g,''))+1000;bump('k3',aed(k3));
+   if(S.a===0)bump('k4',+document.getElementById('k4').textContent+1);
+   S.step=5;render();toast('New booking on the owner screen · '+S.car.name+' from the '+S.car.ad);
+ };
+ if(q('#again'))q('#again').onclick=function(){S={step:0,car:null,a:null,b:null,loc:'Downtown Dubai hotel',time:'10:00',docs:{p:0,l:0,v:0}};render()};
+}
+drawFleet();drawFeed();drawAds();drawVip();render();
+})();
+</script>
+</body>
+</html>
