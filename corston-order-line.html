@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Corston, one order line from checkout to doorstep. A working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#232a22;--deep:#2d362b;--line:#465243;--brass:#c9a45c;--stone:#ebe7dd;--mute:#a4ad9d;--red:#d9735f;--ok:#8fbf8a;--ink:#1a2019}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--stone);font:400 17.5px/1.6 Newsreader,Georgia,serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(35,42,34,0) 0,rgba(35,42,34,.1) 42%,rgba(35,42,34,.9) 58%,rgba(35,42,34,.97) 100%)}
+.veil2{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--bg);opacity:0;transition:opacity .9s}
+main,header,.note,footer{position:relative;z-index:1}
+h1,h2,h3,.sg{font-family:"Schibsted Grotesk",sans-serif}
+h1,h2,h3{font-weight:800;margin:0;line-height:1.06;letter-spacing:-.025em}
+h1{font-size:clamp(2.2rem,4.6vw,3.9rem);max-width:21ch}h2{font-size:clamp(1.8rem,3.2vw,2.7rem);max-width:22ch}h3{font-size:1.12rem;font-weight:700;letter-spacing:-.01em}
+p{margin:.6em 0;max-width:60ch}
+.note{font:500 .78rem "Schibsted Grotesk";background:var(--ink);color:#cfd5c9;padding:.45rem 1rem;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1.2rem,5vw,4.5rem)}.mark{font:500 1.15rem "Schibsted Grotesk";letter-spacing:.32em}.by{font:500 .82rem "Schibsted Grotesk";color:var(--mute)}
+section{padding:clamp(4rem,9vh,6.5rem) clamp(1.2rem,5vw,4.5rem)}
+.hero{min-height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6vh}.hero p{font-size:1.14rem;color:#d6d9cd}
+.btn{display:inline-block;background:var(--brass);color:var(--ink);padding:.8rem 1.5rem;font:700 .92rem "Schibsted Grotesk";text-decoration:none;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px);background:#dcb970}.btn.g{background:transparent;color:var(--stone);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.g:hover{box-shadow:inset 0 0 0 1.5px var(--brass);background:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+.ask{max-width:1100px;margin-top:2rem;columns:2;column-gap:2.4rem}.ask div{break-inside:avoid;border-top:1px solid var(--line);padding:.7rem 0;display:flex;gap:1rem;align-items:baseline}.ask b{font:700 .8rem "Schibsted Grotesk";color:var(--brass);min-width:1.6rem}.ask span{font-size:1rem}
+.facts{margin-top:1.4rem;font:500 .98rem "Schibsted Grotesk";color:#d6d9cd}.facts b{color:var(--brass)}
+.light{background:var(--stone);color:var(--ink)}.light h2,.light h3{color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;max-width:1100px;margin-top:2rem}
+.pc{border-top:3px solid var(--ink);padding-top:1rem}.pc p{font-size:1rem;color:#454d42}.pc .fix{font:700 .9rem "Schibsted Grotesk";color:#6b5a2b}
+.prod{background:rgba(45,54,43,.55);border-block:1px solid var(--line)}.prod>h2,.prod>p{background:rgba(35,42,34,.85);display:table;padding:.15rem .7rem;margin-left:-.7rem}
+.mode{display:inline-flex;border:1.5px solid var(--line);margin-top:1rem}.mode button{border:0;background:transparent;padding:.55rem 1.1rem;font:700 .84rem "Schibsted Grotesk";color:var(--mute);cursor:pointer}.mode button.on{background:var(--brass);color:var(--ink)}
+.rail{max-width:1150px;margin:1.5rem 0 1.2rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;position:relative}
+.st{border:1.5px solid var(--line);background:var(--bg);padding:.6rem .7rem;font:700 .8rem "Schibsted Grotesk";color:var(--mute);transition:all .45s;position:relative}.st small{display:block;font:400 .78rem Newsreader;color:var(--mute);margin-top:.15rem}
+.st.d{border-color:var(--brass);color:var(--brass)}.st.c{background:var(--brass);border-color:var(--brass);color:var(--ink)}.st.c small{color:#3d3a26}.st.m{border-color:var(--red);color:var(--red)}.st.m.c{background:var(--red);color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:1.3rem;max-width:1150px}
+.card{background:var(--stone);color:var(--ink);padding:1.6rem 1.7rem;min-height:430px}.card p{color:#3f473c;font-size:1rem}.card h3{font-size:1.5rem;font-weight:800}
+.when{font:700 .76rem "Schibsted Grotesk";letter-spacing:.06em;color:#7a6630}.q{font:700 .84rem "Schibsted Grotesk";margin-top:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0 .8rem}.chip{border:1.5px solid #c9c4b6;background:transparent;padding:.42rem .85rem;font:700 .82rem "Schibsted Grotesk";cursor:pointer;color:var(--ink);transition:all .15s}.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:var(--stone);border-color:var(--ink)}
+.go{background:var(--ink);color:var(--stone);border:0;padding:.8rem 1.5rem;font:700 .9rem "Schibsted Grotesk";cursor:pointer;margin-top:.6rem}.go[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #d2cdbf;padding:.45rem 0;font-size:.97rem}.row b{font:700 .86rem "Schibsted Grotesk";text-align:right}.row.bad b{color:#a8432f}
+.tag{display:inline-block;font:700 .72rem "Schibsted Grotesk";background:var(--ink);color:var(--brass);padding:.15rem .5rem;margin:.6rem .3rem 0 0}
+.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:.9rem 0}.sum div{background:#dcd7ca;padding:.7rem;text-align:center;font:500 .76rem "Schibsted Grotesk";color:#565e52}.sum b{display:block;font:800 1.7rem "Schibsted Grotesk";color:var(--ink)}
+.desk{background:var(--ink);border:1px solid var(--line);padding:1.4rem 1.5rem}.desk h3{font-size:1.1rem}.desk small{font:500 .78rem "Schibsted Grotesk";color:var(--mute)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1rem 0}.kp b{display:block;font:800 2rem/1 "Schibsted Grotesk";color:var(--brass);transition:color .4s}.kp b.up{color:var(--ok)}.kp b.dn{color:var(--red)}.kp span{font:500 .76rem "Schibsted Grotesk";color:var(--mute)}
+.log{font:500 .78rem "Schibsted Grotesk";color:var(--mute);border-top:1px solid var(--line);padding-top:.6rem}.log div{padding:.14rem 0;animation:pop .4s both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:1150px;margin-top:1.8rem}
+.md{background:rgba(45,54,43,.95);border:1px solid var(--line);padding:1.1rem 1.2rem;transition:border-color .3s}.md:hover{border-color:var(--brass)}.md p{font-size:.95rem;color:#c6ccbe;margin:.3em 0 0}.md h3{color:var(--brass)}
+.steps{max-width:900px;margin-top:2rem}
+.yr{display:grid;grid-template-columns:110px 1fr;gap:1.3rem;padding:1rem 0;border-top:1px solid var(--line)}.yr b{font:800 1.6rem "Schibsted Grotesk";color:var(--brass)}.yr div{background:rgba(35,42,34,.88);padding:.1rem .5rem}.yr p{margin:.2em 0;color:#cfd5c9}
+.big{font:800 clamp(1.5rem,2.7vw,2.25rem)/1.22 "Schibsted Grotesk";max-width:26ch;letter-spacing:-.02em}.big b{color:var(--brass)}
+.mk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:680px;margin-top:1.5rem}.mk div{background:rgba(45,54,43,.95);border:1px solid var(--line);padding:.8rem;font:500 .78rem "Schibsted Grotesk";color:var(--mute)}.mk b{display:block;font:800 1.5rem "Schibsted Grotesk";color:var(--stone)}.mk i{display:block;height:4px;background:var(--line);margin-top:.5rem;position:relative}.mk i::after{content:"";position:absolute;inset:0;width:0;background:var(--brass);transition:width 1.2s}.mk.on i::after{width:calc(var(--w)*1%)}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;max-width:1050px;margin-top:1.5rem}.work>div{border-top:1px solid var(--brass);padding-top:.9rem;background:rgba(35,42,34,.85)}.work p{color:#c6ccbe}
+.letter{max-width:640px;background:var(--stone);color:var(--ink);padding:2.2rem}.letter p{color:#3f473c}
+footer{padding:2rem clamp(1.2rem,5vw,4.5rem);font:500 .78rem "Schibsted Grotesk";color:var(--mute)}
+@media(max-width:860px){.ask{columns:1}.three,.stage,.work{grid-template-columns:1fr}.grid8,.mk{grid-template-columns:1fr 1fr}.rail{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.st{padding:.4rem .3rem;font-size:.6rem}.st small{display:none}.yr{grid-template-columns:70px 1fr;gap:.7rem}.yr b{font-size:1.2rem}.by{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<canvas id="gl"></canvas><div class="veil"></div><div class="veil2" id="v2"></div>
+<div class="note">Concept prepared for Corston Architectural Detail by The Beyond Horizon. Not affiliated. Sample data only.</div>
+<header><div class="mark">CORSTON</div><div class="by">a working concept by The Beyond Horizon</div></header>
+<main>
+<section class="hero" data-scene="hero">
+<h1 class="rv">Your posting asks one developer to carry every order, in four regions.</h1>
+<p class="rv">The line above is the journey your Backend Developer role describes. An order enters at checkout, passes through rules, stock and packing, and leaves for the United Kingdom, mainland Europe, the USA or the UAE. Follow one order along it, and see what a team would build at each station.</p>
+<p class="rv"><a class="btn" href="#year">Follow one order to the doorstep</a> <a class="btn g" href="#leaks">Why this is a team's work</a></p>
+</section>
+
+<section data-scene="stakes">
+<h2 class="rv">What the posting asks for, in your words</h2>
+<div class="ask rv">
+<div><b>01</b><span>Custom apps, Shopify Functions and checkout extensions</span></div>
+<div><b>02</b><span>API integrations between Shopify and other business systems</span></div>
+<div><b>03</b><span>Order management, fulfilment, inventory and post purchase workflows</span></div>
+<div><b>04</b><span>Logistics and delivery journeys</span></div>
+<div><b>05</b><span>Manual processes automated across the business</span></div>
+<div><b>06</b><span>Performance, uptime, error rates and API limits monitored</span></div>
+<div><b>07</b><span>Security, GDPR and PCI DSS for every app and integration</span></div>
+<div><b>08</b><span>The future architecture of the whole eCommerce ecosystem</span></div>
+</div>
+<p class="facts rv">One full time role, onsite at Kingsway. Open roles in <b>four</b> regions. Still listed on <b>10 December</b>, and we first wrote about it on 28 November.</p>
+</section>
+
+<section id="leaks" class="light" data-scene="pain">
+<h2 class="rv">Why this is a team's work</h2>
+<div class="three">
+<div class="pc rv"><h3>Eight jobs in one description</h3><p>Checkout logic, integrations, fulfilment, monitoring and compliance are different crafts. One person can own the architecture. One person cannot also build and watch all of it.</p><p class="fix">An architect, with a team that ships</p></div>
+<div class="pc rv"><h3>Every week it stays open has a cost</h3><p>The manual processes the posting wants removed are being done by hand today, on every order, while the search goes on.</p><p class="fix">The first automation live in two weeks</p></div>
+<div class="pc rv"><h3>One person is one point of failure</h3><p>Business critical integrations need cover on a bank holiday, in the sale week and when someone is ill. A single hire cannot give that.</p><p class="fix">Cover that does not depend on one name</p></div>
+</div></section>
+
+<section id="year" class="prod" data-scene="prod">
+<h2 class="rv">Follow one order to the doorstep</h2>
+<p class="rv">This part works. Each step moves the order on the line above, the stations below and the operations numbers.</p>
+<div class="mode"><button id="mA" class="on">With the line built</button><button id="mB">The same order with manual steps</button></div>
+<div class="rail" id="rail"></div>
+<div class="stage"><div class="card" id="card"></div>
+<aside class="desk"><h3>Operations, right now</h3><small>Sample numbers</small>
+<div class="kp"><div><b id="k1">412</b><span>orders today, four regions</span></div><div><b id="k2">7</b><span>stuck for more than 24 hours</span></div><div><b id="k3">0</b><span>manual touches on this order</span></div><div><b id="k4">38%</b><span>of the API limit in use</span></div></div>
+<div class="log" id="log"><div>Waiting for an order.</div></div></aside></div>
+</section>
+
+<section data-scene="mods">
+<h2 class="rv">What we would build on the line</h2>
+<div class="grid8">
+<div class="md rv"><h3>Checkout rules</h3><p>Trade pricing, project discounts, duties and delivery promises as Shopify Functions.</p></div>
+<div class="md rv"><h3>Stock allocation</h3><p>Each line assigned to a warehouse the moment it is paid, with back orders dated.</p></div>
+<div class="md rv"><h3>Split shipments</h3><p>One order, several parcels and dates, and the customer chooses how.</p></div>
+<div class="md rv"><h3>Systems bridge</h3><p>Shopify, finance, warehouse and carriers kept in step through one integration layer.</p></div>
+<div class="md rv"><h3>Customs and labels</h3><p>Paperwork for Europe, the USA and the UAE produced with the label.</p></div>
+<div class="md rv"><h3>Order line</h3><p>One view from payment to doorstep for customer services and for the customer.</p></div>
+<div class="md rv"><h3>Watchtower</h3><p>Uptime, error rates and API limits, with an alert before a customer notices.</p></div>
+<div class="md rv"><h3>Compliance</h3><p>GDPR and PCI DSS checks built into how every app is released.</p></div>
+</div></section>
+
+<section data-scene="vision">
+<h2 class="rv">Corston, three years from now</h2>
+<div class="steps">
+<div class="yr rv"><b>2027</b><div><h3>No order is touched by hand</h3><p>From checkout to doorstep every step runs itself in all four regions, and customer services open one line to answer any question.</p></div></div>
+<div class="yr rv"><b>2028</b><div><h3>A whole house in one order</h3><p>An architect specifies a project room by room in one finish. It is priced for trade, ordered once and delivered in phases to match the build.</p></div></div>
+<div class="yr rv"><b>2029</b><div><h3>A new market is a setting</h3><p>Ten markets run on one backbone. Opening the next one means a currency, a warehouse and a carrier, and no rebuild.</p></div></div>
+</div></section>
+
+<section data-scene="monday">
+<h2 class="rv">Monday morning, for whoever runs eCommerce</h2>
+<p class="big rv">The weekend took <b>1,280</b> orders. <b>4</b> need a person, and each one already says why.</p>
+<div class="mk rv"><div><b>612</b>United Kingdom<i style="--w:98"></i></div><div><b>301</b>Mainland Europe<i style="--w:96"></i></div><div><b>244</b>USA<i style="--w:97"></i></div><div><b>123</b>UAE<i style="--w:94"></i></div></div>
+</section>
+
+<section data-scene="work">
+<h2 class="rv">How we would work with you</h2>
+<div class="work">
+<div class="rv"><h3>Beside your hire, or before</h3><p>We start now, while the search continues. When your developer arrives, they lead the architecture and we are the team behind them.</p></div>
+<div class="rv"><h3>Working software every two weeks</h3><p>One station at a time, starting with the manual step that costs you most.</p></div>
+<div class="rv"><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who writes the code himself. We want to be Corston's technical team for years.</p></div>
+</div></section>
+
+<section data-scene="letter"><div class="letter rv">
+<h3>Rob,</h3>
+<p>The eight lines above are from your own posting, and the four regions are from your careers page. The order, the stock figures and the numbers on the board are samples. We have not seen inside your systems, so the manual steps shown are typical ones and may not be yours.</p>
+<p>If one station is worth building first, tell us which, and we will send a plan for that part.</p>
+<p>Mohit Meena<br>Co-founder, The Beyond Horizon</p>
+</div></section>
+</main>
+<footer>The Beyond Horizon, QuantGPT Technologies Pvt. Ltd. This page is a concept and is not affiliated with Corston Architectural Detail or with Shopify.</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.6));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,220);
+sc.add(new THREE.AmbientLight(0xffffff,1.7));const dl=new THREE.DirectionalLight(0xfff1d6,2);dl.position.set(4,12,9);sc.add(dl);
+const BR=0xc9a45c,mB=new THREE.MeshStandardMaterial({color:BR,roughness:.3,metalness:.75}),mD=new THREE.MeshStandardMaterial({color:0x3a4637,roughness:.8}),mL=new THREE.MeshStandardMaterial({color:0x8d9a84,roughness:.6});
+const main=new THREE.Group();sc.add(main);
+function bx(m,w,h,d,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);main.add(o);return o}
+function label(t,x,y,z,s){const cv=document.createElement('canvas');cv.width=512;cv.height=96;const c=cv.getContext('2d');c.font='700 46px system-ui,sans-serif';c.fillStyle='#ebe7dd';c.textAlign='center';c.fillText(t,256,62);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false,opacity:.9}));sp.scale.set(4.2*(s||1),.79*(s||1),1);sp.position.set(x,y,z);main.add(sp);return sp}
+const SX=[-9,-5.6,-2.2,1.2],SN=['Checkout','Rules','Stock','Pack'],PZ=[-4.8,-1.6,1.6,4.8],PN=['United Kingdom','Mainland Europe','USA','UAE'];
+bx(mL,11.4,.08,.5,-3.9,0,0);
+SX.forEach((x,i)=>{bx(mB,.16,1.7,.16,x,.85,-.95);bx(mB,.16,1.7,.16,x,.85,.95);bx(mB,.3,.16,2.2,x,1.75,0);label(SN[i],x,2.6,0,1.05)});
+const pads=PZ.map((z,i)=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,.14,40),new THREE.MeshStandardMaterial({color:0x9aa790,roughness:.5,metalness:.2}));p.position.set(8.4,.07,z);main.add(p);label(PN[i],12,.5,z,1.05);
+ const pts=[new THREE.Vector3(1.8,0,0),new THREE.Vector3(4.6,0,z*.45),new THREE.Vector3(7.3,0,z)];const tb=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),20,.05,6),mL);main.add(tb);return p});
+const N=56,par=new THREE.InstancedMesh(new THREE.BoxGeometry(.36,.3,.36),new THREE.MeshStandardMaterial({roughness:.35,metalness:.6}),N);main.add(par);
+const hero=new THREE.Mesh(new THREE.BoxGeometry(.8,.62,.8),new THREE.MeshStandardMaterial({color:0xf0dba6,roughness:.25,metalness:.8,emissive:0x6b5320,emissiveIntensity:.6}));main.add(hero);
+const cB=new THREE.Color(BR),cA=new THREE.Color(0xd9735f),cP=new THREE.Color(0x9aa790),cH=new THREE.Color(0xe7c987),tmp=new THREE.Color(),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),SV=new THREE.Vector3(),E=new THREE.Euler();
+function path(u,lane,o){if(u<.62){o.set(-11+u/.62*12.8,.35,0)}else{const t=(u-.62)/.38,z=PZ[lane];o.set(1.8+t*5.6,.35,z*(t<.5?t*.9:.45+(t-.5)*1.1))}}
+const off=[],rk=[];for(let i=0;i<N;i++){off.push((i*.618034)%1);rk.push((i*.3819+.07)%1)}
+const P={cy:22,z:30,lz:8,ry:0,ox:-1.6,auto:1,boost:0,hx:-11,hz:0,sel:-1},T={...P};let mobile=innerWidth<860,jam=0;
+const VW={hero:[22,30,8,0,-1.6,0,0],stakes:[22,36,7,.2,8,.72,0],pain:[20,30,8,0,0,.5,0],prod:[26,40,12.5,0,7,0,0],mods:[20,36,7,.25,0,.74,1],vision:[22,48,7,.12,6,.64,1],monday:[24,36,9,-.15,9,.7,1],work:[20,36,7,.25,0,.76,1],letter:[18,32,8,0,7,.5,1]};
+const v2=document.getElementById('v2');
+window.__c={scene(n){const v=VW[n]||VW.hero,m=mobile?2.7:1;T.cy=v[0]*m;T.z=v[1]*m;T.lz=v[2]*(mobile?2.7:1);T.ry=v[3];T.ox=mobile?0:v[4];v2.style.opacity=v[5];T.boost=v[6]},set(auto,st,lane){T.auto=auto;T.sel=lane;const hx=st<0?-11:st<4?SX[st]:st===4?5:8.4;T.hx=hx;T.hz=st>=4&&lane>=0?(st===4?PZ[lane]*.5:PZ[lane]):0}};window.__c.scene('hero');
+function size(){mobile=innerWidth<860;R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now(),clock=2;
+function frame(now){const d=Math.min(.05,(now-t0)/1000);t0=now;const k=1-Math.pow(.03,d);for(const p in P)P[p]+=(T[p]-P[p])*k;if(!still)clock+=d;
+ const au=Math.max(P.auto,P.boost);
+ for(let i=0;i<N;i++){const lane=i%4,slow=rk[i]>au;let u=(clock/(slow?46:17)+off[i])%1;if(slow)u=.22+u*.22;path(u,lane,V);if(slow){V.z+=((i*7)%5-2)*.34;V.x+=((i*3)%4-1.5)*.3;V.y+=((i*5)%3)*.3}
+  E.set(0,clock*.4+i,0);Q.setFromEuler(E);const sel=Math.round(P.sel)===lane&&u>.62;SV.setScalar(sel?1.25:1);M.compose(V,Q,SV);par.setMatrixAt(i,M);par.setColorAt(i,slow?cA:sel?cH:cB)}
+ par.instanceMatrix.needsUpdate=true;par.instanceColor.needsUpdate=true;
+ hero.position.set(P.hx,.75+(still?0:Math.sin(now/600)*.08),P.hz);hero.rotation.y=now/1600;hero.visible=P.hx>-10.5;
+ pads.forEach((p,i)=>{p.material.color.copy(cP).lerp(cB,Math.round(P.sel)===i?1:0)});
+ main.position.x=P.ox-1;main.rotation.y=P.ry+(still?0:Math.sin(now/5200)*.05);
+ cam.position.set(0,P.cy,P.z);cam.lookAt(0,0,P.lz);
+ R.render(sc,cam);requestAnimationFrame(frame);}requestAnimationFrame(frame);dispatchEvent(new Event('c-ready'));
+</script>
+<script>
+const $=s=>document.querySelector(s),W=()=>window.__c;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.2});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&W())W().scene(e.target.dataset.scene)}),{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('[data-scene]').forEach(e=>so.observe(e));
+const NEW={step:-1,touch:0},S={mode:'A',mkt:'',ord:'',...NEW};
+const ST=[['Checkout','rules and prices'],['Stock','allocation'],['Pack','label and customs'],['In transit','tracking'],['Doorstep','and after']],MK=['United Kingdom','Mainland Europe','USA','UAE'];
+$('#rail').innerHTML=ST.map((s,i)=>'<div class="st" id="s'+i+'">'+s[0]+'<small>'+s[1]+'</small></div>').join('');
+function log(t){const d=document.createElement('div');d.textContent=t;const L=$('#log');L.prepend(d);while(L.children.length>6)L.lastChild.remove()}
+function kp(id,v,c){const e=$(id);e.textContent=v;e.classList.add(c||'up');setTimeout(()=>e.classList.remove(c||'up'),900)}
+const lane=()=>MK.indexOf(S.mkt),abroad=()=>lane()>0,trade=()=>S.ord.startsWith('A trade'),back=()=>S.ord.startsWith('One finish');
+function paint(){const B=S.mode==='B';for(let i=0;i<5;i++)$('#s'+i).className='st'+(B?' m':'')+(i<S.step?' d':'')+(i===S.step?' c':'');
+ if(W())W().set(B?.35:1,S.step<0?-1:[0,2,3,4,5][S.step],S.step<0?-1:lane())}
+const chips=(a,k)=>'<div class="chips">'+a.map(v=>'<button class="chip'+(S[k]===v?' on':'')+'" data-k="'+k+'" data-v="'+v+'">'+v+'</button>').join('')+'</div>';
+const row=(a,b,bad)=>'<div class="row'+(bad?' bad':'')+'"><span>'+a+'</span><b>'+b+'</b></div>',tags=a=>a.map(t=>'<span class="tag">'+t+'</span>').join('');
+function view(){const s=S.step,B=S.mode==='B',n=trade()?'62 items':back()?'9 items':'6 plates';let h='';
+ if(s<0)h='<span class="when">A NEW ORDER</span><h3>Where is it going, and what is in it?</h3><div class="q">Market</div>'+chips(MK,'mkt')+'<div class="q">Order</div>'+chips(['A homeowner, 6 plates','A trade project, 62 items','One finish on back order'],'ord')+'<button class="go" id="next" '+(S.mkt&&S.ord?'':'disabled')+'>Place the order</button>';
+ else if(s==0)h='<span class="when">STATION ONE, CHECKOUT</span><h3>'+(B?'Checkout takes the money and little else':'The rules run inside checkout')+'</h3><p>'+(B?'A typical manual version. Prices and duties are settled afterwards by email.':'Before she pays, the order is priced and promised correctly for '+S.mkt+'.')+'</p>'+(B?row('Trade price','a code typed by hand',1)+row('Duties and taxes',abroad()?'a surprise at the door':'shown',abroad())+row('Delivery date','a general estimate',1):row('Price',trade()?'trade terms applied to all 62 items':'retail, with engraving priced per plate')+row('Duties and taxes',abroad()?'calculated and shown for '+S.mkt:'not needed')+row('Delivery promise','from live stock, by finish')+tags(['Shopify Function','Checkout extension']))+'<button class="go" id="next">Take payment</button>';
+ else if(s==1)h='<span class="when">STATION TWO, STOCK</span><h3>'+(B?'Someone checks stock in another system':'Every line finds its warehouse in the same second')+'</h3><p>'+(B?'A typical manual version. The order is exported, checked against a stock sheet, and the customer is emailed about anything missing.':'The order is split by what is on the shelf, and the customer decides how she wants it.')+'</p>'+(B?row('Allocation','by export and spreadsheet',1)+row(trade()||back()?'Missing items':'Stock check',trade()||back()?'found a day later':'done by eye',1):row('In stock today',trade()?'48 of 62 items':back()?'5 of 9 items':'all 6 plates')+(trade()||back()?row('On back order',(trade()?'14 items':'4 items')+', due in 9 days')+row('Her choice','one delivery, or two with no extra charge'):'')+tags(['Custom app','Inventory integration']))+'<button class="go" id="next">Send to the warehouse</button>';
+ else if(s==2)h='<span class="when">STATION THREE, PACK</span><h3>'+(B?'The paperwork is typed again':'Pick list, label and customs print together')+'</h3><p>'+(B?'A typical manual version. Order details are re-entered for the carrier'+(abroad()?' and again for customs.':'.'):'The warehouse sees '+n+' grouped by finish. The carrier is chosen by rule'+(abroad()?', and the customs papers for '+S.mkt+' come with the label.':'.'))+'</p>'+(B?row('Carrier booking','entered by hand',1)+(abroad()?row('Customs papers','entered by hand',1):''):row('Pick list','grouped by finish')+row('Carrier','chosen by weight, market and promise')+(abroad()?row('Customs','commercial invoice produced'):'')+tags(['Carrier integration','Automation']))+'<button class="go" id="next">Hand to the carrier</button>';
+ else if(s==3)h='<span class="when">STATION FOUR, IN TRANSIT</span><h3>'+(B?'She asks where her order is':'A delay is seen before she asks')+'</h3><p>'+(B?'A typical manual version. Customer services look in three places to answer one email.':'Customer services and the customer share one line. When a parcel stops moving, it raises its own flag.')+'</p>'+(B?row('Where is my order','answered from three systems',1):row('Tracking','one line, every parcel')+row('Parcel held for 20 hours','flagged, customer told, carrier chased')+tags(['Order line','Watchtower']))+'<button class="go" id="next">Deliver it</button>';
+ else if(s==4)h='<span class="when">STATION FIVE, DOORSTEP</span><h3>'+(B?'Delivered, after '+S.touch+' manual touches':'Delivered, and nobody touched it')+'</h3><p>'+(B?'Each touch is small. Across four hundred orders a day they are a department.':'The same line then handles what comes next without a new project.')+'</p>'+(B?'':row('Second parcel',trade()||back()?'ships by itself when stock lands':'none needed')+row('Returns','label and refund from one link')+row(trade()?'Phase two of the project':'Review','offered at the right time'))+'<div class="sum"><div><b>'+(B?S.touch:0)+'</b>manual touches</div><div><b>'+(B?3:0)+'</b>emails from her</div><div><b>'+(B?'none':'all')+'</b>of it measured</div></div><button class="go" id="again">Start with a new order</button>';
+ $('#card').innerHTML=h;paint()}
+$('#card').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){S[c.dataset.k]=c.dataset.v;view();return}
+ if(e.target.id==='again'){Object.assign(S,NEW,{mkt:'',ord:''});kp('#k3',0);log('Waiting for an order.');view();return}
+ if(e.target.id!=='next')return;const s=S.step,B=S.mode==='B',add=n=>{S.touch+=n;kp('#k3',S.touch,'dn')};
+ if(s<0){kp('#k1',413);log('Order placed for '+S.mkt+'.');S.step=0}
+ else if(s==0){if(B)add(abroad()?2:1);log(B?'Paid. Price to be confirmed by email.':'Paid. Priced and promised in checkout.');S.step=1}
+ else if(s==1){if(B){add(2);kp('#k2',8,'dn')}log(B?'Stock checked by hand.':'Allocated. '+(trade()||back()?'Split into two shipments.':'One shipment.'));S.step=2}
+ else if(s==2){if(B)add(abroad()?2:1);else kp('#k4','39%');log(B?'Carrier booked by hand.':'Label'+(abroad()?' and customs papers':'')+' printed.');S.step=3}
+ else if(s==3){if(B)add(1);else kp('#k2',6);log(B?'Where is my order, answered by hand.':'Held parcel flagged and released.');S.step=4}
+ view()});
+function sw(m){if(S.mode===m)return;const keep=S.mkt&&S.ord;Object.assign(S,NEW,{mode:m,step:keep?0:-1});$('#mA').classList.toggle('on',m==='A');$('#mB').classList.toggle('on',m==='B');kp('#k3',0);if(keep)log(m==='B'?'The same order, with manual steps.':'The same order, with the line built.');view()}
+$('#mA').onclick=()=>sw('A');$('#mB').onclick=()=>sw('B');
+view();addEventListener('c-ready',()=>paint());setTimeout(paint,600);
+</script>
+</body></html>
