@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spec it. Win it. Keep it breathing. A concept for VTS in the Middle East</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css">
+<style>
+:root{--bg:#f3f5f4;--ink:#0d1b14;--blue:#2d5bff;--cu:#c46a3a;--soft:#4f5d56;--line:#cfd6d2;--red:#e0442f;--grn:#1f9d63}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:.98;margin:0;letter-spacing:-1.5px;text-wrap:balance}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,18px);background:linear-gradient(#f3f5f4f0,#f3f5f400)}
+.mark{font-weight:800}.mark b{color:var(--blue)}.concept{font-size:12px;color:var(--soft);max-width:44ch;text-align:right}@media(max-width:760px){.concept{display:none}}
+section{position:relative;z-index:2}.pad{padding:clamp(80px,10vw,140px) max(4vw,18px)}.w{max-width:1300px;margin:auto}
+.k{font-weight:600;font-size:13px;color:var(--blue);margin-bottom:12px}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#hero{min-height:94vh;min-height:94svh;display:flex;align-items:flex-end;padding:0 max(4vw,18px) 8vh}
+#hero h1{font-size:clamp(52px,8vw,132px)}#hero h1 span{color:var(--blue)}
+#hero p{font-size:18px;max-width:44ch;margin:18px 0 26px;color:#26332c}#hero a{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:40px}
+#life{background:var(--ink);color:#e6ece9}
+#life h2{font-size:clamp(40px,5vw,78px);max-width:18ch}
+#life .tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:44px;position:relative}@media(max-width:900px){#life .tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
+#life .tl:before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--blue),var(--cu))}@media(max-width:900px){#life .tl:before{display:none}}
+#life .s i{display:block;width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--blue);margin-bottom:14px}
+#life .s b{display:block;font-size:18px}#life .s span{color:#9fb0a8;font-size:14px}
+#life .s.risk i{border-color:var(--red)}#life .s.risk b{color:#ff8a77}
+#leak{background:linear-gradient(90deg,rgba(243,245,244,.95),rgba(243,245,244,.6))}
+#leak .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw}@media(max-width:900px){#leak .w{grid-template-columns:minmax(0,1fr)}}
+#leak .st{position:sticky;top:110px;align-self:start}#leak h2{font-size:clamp(42px,5.4vw,84px)}#leak .st p{font-size:18px;color:#26332c;max-width:38ch;margin-top:16px}
+#leak .it{border-top:1px solid var(--ink);padding:24px 0;opacity:.3;transition:opacity .5s}#leak .it.in{opacity:1}
+#leak .it h3{font-size:26px;letter-spacing:-.6px}#leak .it p{margin:6px 0 0;color:#3b4842}#leak .it .fx{margin-top:8px;color:var(--blue);font-weight:600}
+#radar{background:rgba(13,27,20,.94);color:#e6ece9;padding:clamp(70px,9vw,120px) 0 40px}
+#radar .hd{padding:0 max(4vw,18px)}#radar h2{font-size:clamp(42px,5.6vw,88px)}#radar .hd p{color:#9fb0a8;max-width:60ch}
+#radar .tabs{display:flex;margin-top:22px;border:1px solid #2c3d35;width:max-content;max-width:100%;border-radius:40px;overflow:hidden}
+#radar .tabs button{background:transparent;border:0;color:#9fb0a8;padding:10px 18px;font:600 14px Sora;cursor:pointer}#radar .tabs button.on{background:#e6ece9;color:var(--ink)}
+#board{display:grid;grid-template-columns:repeat(6,minmax(170px,1fr));gap:8px;padding:22px max(4vw,18px);overflow-x:auto}
+.col h4{margin:0 0 8px;font-size:12px;color:#9fb0a8;font-weight:600}
+.card{background:#16271e;border:1px solid #2c3d35;border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}.card.sel{border-color:#e6ece9}.card.risk{border-color:var(--red);box-shadow:0 0 0 2px #e0442f33}
+.card b{display:block;font-size:14px}.card small{color:#9fb0a8;font-size:12px}.card .u{font-size:12px;color:#8fb3ff;margin-top:4px}
+#detail{margin:0 max(4vw,18px);display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;border-top:1px solid #2c3d35}@media(max-width:1000px){#detail{grid-template-columns:minmax(0,1fr)}}
+#detail .c{padding:20px 20px 20px 0}#detail .c+ .c{padding-left:20px;border-left:1px solid #2c3d35}@media(max-width:1000px){#detail .c+.c{border-left:0;padding-left:0}}
+#detail h3{font-size:28px}#detail .r{display:flex;justify-content:space-between;border-bottom:1px solid #22332a;padding:7px 0;font-size:14px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.act button{border:0;border-radius:40px;padding:10px 16px;font:600 14px Sora;cursor:pointer;background:var(--blue);color:#fff}.act button.r{background:transparent;border:1.5px solid var(--red);color:#ff8a77}.act button:disabled{opacity:.35;cursor:not-allowed}
+.pack{margin-top:12px;background:#f3f5f4;color:var(--ink);border-radius:10px;padding:14px;font-size:14px;display:none}.pack.on{display:block}.pack b{font-size:16px}
+#unit{display:none;padding:22px max(4vw,18px);grid-template-columns:minmax(0,1fr) 380px;gap:24px}#unit.on{display:grid}@media(max-width:1000px){#unit{grid-template-columns:minmax(0,1fr)}}
+#ahu{width:100%;height:auto}
+.pass{background:#f3f5f4;color:var(--ink);border-radius:14px;padding:18px}.pass h3{font-size:24px}.pass .r{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}
+.dp{font:800 40px Sora;letter-spacing:-1px}
+#radar .log{font-size:12.5px;color:#9fb0a8;line-height:1.7;margin-top:10px;max-height:110px;overflow:auto}
+#ideas{background:var(--bg)}#ideas h2{font-size:clamp(46px,6vw,96px);max-width:13ch}
+#ideas ol{list-style:none;margin:40px 0 0;padding:0;counter-reset:i}
+#ideas li{counter-increment:i;display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr);gap:20px;border-top:1px solid var(--ink);padding:24px 0;align-items:baseline}@media(max-width:800px){#ideas li{grid-template-columns:minmax(0,1fr)}}
+#ideas li:before{content:"0" counter(i);font:800 40px Sora;color:var(--blue)}#ideas li h3{font-size:30px}#ideas li p{margin:0;color:#3b4842}
+#vis{background:var(--blue);color:#fff}#vis h2{font-size:clamp(54px,8vw,128px)}
+#vis .y{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid #fff;margin-top:40px}@media(max-width:900px){#vis .y{grid-template-columns:minmax(0,1fr)}}
+#vis .y div{padding:20px 20px 0 0}#vis .y b{font:800 46px Sora}#vis .y h3{font-size:24px;margin:6px 0}#vis .y p{margin:0;color:#dfe6ff;font-size:15px}
+#how{background:var(--ink);color:#e6ece9}#how h2{font-size:clamp(42px,5.4vw,84px);max-width:16ch}
+#how .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #2c3d35;margin-top:36px}@media(max-width:900px){#how .g{grid-template-columns:minmax(0,1fr)}}
+#how .g div{padding:22px 22px 0 0}#how .g b{display:block;font-size:20px;margin-bottom:6px}#how .g p{margin:0;color:#9fb0a8}
+#close{background:#fff}.letter{max-width:720px;margin:auto}.letter h2{font-size:clamp(42px,5.6vw,82px);margin-bottom:20px}.letter p{font-size:18px}.sig{font:600 54px Caveat,cursive;margin-top:12px}.fine{max-width:720px;margin:34px auto 0;font-size:12.5px;color:var(--soft)}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav><span class="mark"><b>VTS</b> Middle East × The Beyond Horizon</span><span class="concept">A concept by The Beyond Horizon. Not affiliated. Projects, consultants, units and readings are sample data.</span></nav>
+
+<section id="hero" data-scene="wide"><div>
+ <div class="k">For Iyad Dib, Managing Director, VTS Group, UAE</div>
+ <h1>Spec it. Win it. <span>Keep it breathing.</span></h1>
+ <p>Behind this page a VENTUS unit is moving air, section by section. Below is the system that follows every VTS unit in the region from the consultant's specification to its tenth filter change.</p>
+ <a href="#radar">Open the project radar</a>
+</div></section>
+
+<section id="life" class="pad" data-scene="wide"><div class="w">
+ <h2>The life of one VTS unit in the Gulf.</h2>
+ <div class="tl">
+  <div class="s"><i></i><b>Specified</b><span>Consultant writes VENTUS into the spec</span></div>
+  <div class="s"><i></i><b>Tendered</b><span>MEP contractors price the job</span></div>
+  <div class="s risk"><i></i><b>Value engineered</b><span>A cheaper unit is offered as equal</span></div>
+  <div class="s"><i></i><b>Ordered</b><span>Selection in ClimaCAD, order to Poland</span></div>
+  <div class="s"><i></i><b>Commissioned</b><span>On site, airflow and pressures signed</span></div>
+  <div class="s"><i></i><b>Fifteen years of service</b><span>Filters, belts, coils, upgrades</span></div>
+ </div>
+</div></section>
+
+<section id="leak" class="pad" data-scene="unit"><div class="w">
+ <div class="st"><h2>Where the region loses units.</h2><p>Not on product. VENTUS wins on engineering. It is lost in the months between the spec and the order, and in the years after commissioning.</p></div>
+ <div>
+  <div class="it"><h3>The spec is won, then quietly switched</h3><p>A contractor offers a cheaper unit as equal and approved. Nobody at VTS hears about it until the order goes elsewhere.</p><div class="fx">Every specified project is watched to award, with a spec defence pack ready the day a switch is proposed.</div></div>
+  <div class="it"><h3>The pipeline lives in spreadsheets</h3><p>Which consultants specify VTS, which contractors buy, which projects are at tender this month. Every engineer has their own list.</p><div class="fx">One radar for the whole region, by consultant, contractor and stage.</div></div>
+  <div class="it"><h3>After commissioning, silence</h3><p>The unit runs for fifteen years. Filters clog, belts wear, coils foul. Service goes to whoever the facility manager calls.</p><div class="fx">Every unit has a passport and a QR code. The building calls VTS first.</div></div>
+ </div>
+</div></section>
+
+<section id="radar" data-scene="radar">
+ <div class="hd"><div class="k" style="color:#8fb3ff">Interactive</div><h2>The project radar for the region.</h2><p>Click a project to open it. Move it forward, or have a contractor try to switch the units and watch the spec defence pack build itself. Then open the unit passport and see a filter clogging in real time. Sample projects, consultants and units.</p>
+  <div class="tabs" role="tablist"><button class="on" data-t="board" role="tab">Projects</button><button data-t="unit" role="tab">Unit passport</button></div></div>
+ <div id="boardwrap"><div id="board"></div>
+  <div id="detail"><div class="c" id="dl"></div><div class="c"><div style="font-size:13px;color:#9fb0a8">Activity</div><div class="log" id="log" aria-live="polite"></div></div></div></div>
+ <div id="unit"><svg id="ahu" viewBox="0 0 760 300" aria-label="Air handling unit sections"></svg><div class="pass" id="pass"></div></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="orbit"><div class="w">
+ <h2>Bigger things we would build with you.</h2>
+ <ol>
+  <li><h3>Consultant club</h3><p>A portal where MEP consultants select VENTUS units, download BIM objects and get answers from your engineers, so VTS is in the spec before anyone else is asked.</p></li>
+  <li><h3>Contractor app</h3><p>Order status from Gdańsk to site, delivery slots, and commissioning booked from the phone, so contractors prefer VTS because it is easier.</p></li>
+  <li><h3>Service network</h3><p>Every unit in the region on a service plan, filters and spares ordered from the unit passport, partners dispatched by area.</p></li>
+  <li><h3>Energy reports for owners</h3><p>Fan power and heat recovery from each unit turned into an energy report building owners can use for green certification, with VTS on the cover.</p></li>
+  <li><h3>Retrofit finder</h3><p>Every old unit in the installed base flagged for replacement when its efficiency drops, so the next sale finds you.</p></li>
+ </ol>
+</div></section>
+
+<section id="vis" class="pad" data-scene="city"><div class="w">
+ <h2>VTS in the Gulf, 2030.</h2>
+ <div class="y">
+  <div><b>2027</b><h3>One radar</h3><p>Every specified project tracked from consultant to award, switches caught early.</p></div>
+  <div><b>2028</b><h3>Every unit has a passport</h3><p>Commissioning and service history on a QR code on every VENTUS in the region.</p></div>
+  <div><b>2029</b><h3>Service pays monthly</h3><p>Installed base on service plans, spares and filters ordered from the unit itself.</p></div>
+  <div><b>2030</b><h3>The first name consultants write</h3><p>Because selection, delivery and fifteen years of service are easiest with VTS.</p></div>
+ </div>
+</div></section>
+
+<section id="how" class="pad" data-scene="wide"><div class="w">
+ <h2>How we would work with VTS in the region.</h2>
+ <div class="g">
+  <div><b>Start with the radar</b><p>Your pipeline and spec defence first, live in weeks, built around how your engineers already work in ClimaCAD.</p></div>
+  <div><b>Working software every two weeks</b><p>Your sales and service engineers use real screens on real projects, not slides.</p></div>
+  <div><b>A team that stays</b><p>The same engineers for years on a monthly plan, led by our CTO, an IIT Roorkee graduate who writes the code himself, with an experienced team behind him.</p></div>
+ </div>
+</div></section>
+
+<section id="close" class="pad">
+ <div class="letter"><h2>We would like to be the software team behind VTS in the Middle East.</h2>
+ <p>VTS builds some of the best air handling units in the world. We would build what wins them into specs, keeps them in orders and keeps them serviced for fifteen years, region wide. As your engineering team, for years.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage factory system we built is running in production today.</p>
+ <div class="sig">Mohit</div><div style="font-size:14px">Mohit Meena, The Beyond Horizon · contact@thebeyondhorizon.com</div></div>
+ <p class="fine">A concept made for VTS Group by The Beyond Horizon. Not affiliated. VENTUS, ClimaCAD and the Abu Dhabi office come from vtsgroup.com. Every project, consultant, contractor, unit, reading and figure shown is sample data.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.outputColorSpace=THREE.SRGBColorSpace;
+const S=new THREE.Scene();S.background=new THREE.Color(0xf3f5f4);S.fog=new THREE.Fog(0xf3f5f4,22,70);
+const cam=new THREE.PerspectiveCamera(34,1,.1,200);S.add(new THREE.HemisphereLight(0xffffff,0xb6c2bc,1.4));const dl=new THREE.DirectionalLight(0xffffff,1.3);dl.position.set(8,14,10);S.add(dl);
+S.add(new THREE.GridHelper(120,60,0xd3dad6,0xdfe5e2));
+/* AHU sections along x */
+const ahu=new THREE.Group();S.add(ahu);const SEC=[['Damper',1.2,0x9aa6a0],['Filter',1.4,0xffffff],['Rotor',1.8,0xc46a3a],['Coil',1.6,0xc46a3a],['Fan',2.2,0x2d5bff],['Silencer',1.4,0xdfe5e2]];
+let x=-5;const secs=SEC.map((s,i)=>{const g=new THREE.Group();const shell=new THREE.Mesh(new THREE.BoxGeometry(s[1],2.4,2.4),new THREE.MeshStandardMaterial({color:0xe9eeeb,transparent:true,opacity:.25,roughness:.3,depthWrite:false}));const ed=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s[1],2.4,2.4)),new THREE.LineBasicMaterial({color:0x0d1b14,transparent:true,opacity:.5}));g.add(shell,ed);
+ let core;if(s[0]==='Rotor'){core=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.4,40),new THREE.MeshStandardMaterial({color:s[2],metalness:.6,roughness:.4}));core.rotation.z=Math.PI/2}
+ else if(s[0]==='Fan'){core=new THREE.Mesh(new THREE.TorusGeometry(.75,.18,12,40),new THREE.MeshStandardMaterial({color:s[2],metalness:.4,roughness:.3}));core.rotation.y=Math.PI/2}
+ else if(s[0]==='Coil'){core=new THREE.Group();for(let k=0;k<12;k++){const f=new THREE.Mesh(new THREE.BoxGeometry(.04,2,2),new THREE.MeshStandardMaterial({color:s[2],metalness:.7,roughness:.3}));f.position.x=-.5+k*.09;core.add(f)}}
+ else if(s[0]==='Filter'){core=new THREE.Group();for(let k=0;k<5;k++){const f=new THREE.Mesh(new THREE.BoxGeometry(.12,2,.38),new THREE.MeshStandardMaterial({color:0xf6f1e3,roughness:.9,emissive:0,emissiveIntensity:0}));f.position.z=-.8+k*.4;core.add(f)}}
+ else{core=new THREE.Mesh(new THREE.BoxGeometry(s[1]*.6,2,2),new THREE.MeshStandardMaterial({color:s[2],roughness:.6}))}
+ g.add(core);g.userData={core,base:x+s[1]/2};g.position.x=x+s[1]/2;x+=s[1]+.05;ahu.add(g);return g});
+ahu.position.y=1.4;
+/* airflow particles */
+const N=900,gg=new THREE.BufferGeometry(),pa=new Float32Array(N*3),sd=[];for(let i=0;i<N;i++)sd.push([Math.random(),(Math.random()-.5)*2,(Math.random()-.5)*2,.6+Math.random()*.6]);gg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+const pm=new THREE.PointsMaterial({color:0x2d5bff,size:.05,transparent:true,opacity:.6,depthWrite:false});S.add(new THREE.Points(gg,pm));
+/* buildings for finale */
+const city=new THREE.Group();S.add(city);const B=[];for(let i=0;i<40;i++){const h=2+((i*37)%9);const m=new THREE.Mesh(new THREE.BoxGeometry(1.6,h,1.6),new THREE.MeshStandardMaterial({color:0xdfe5e2,transparent:true,opacity:0}));const a=i*2.399,r=16+(i*13)%14;m.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r);city.add(m);B.push(m)}
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+const lerp=(a,b,t)=>a+(b-a)*t;const cp=[-4.5,.75,18,5];let ex=0,cty=0;
+function frame(now){const c=now/1000,M=window.SCENE||'wide',V=window.VTS||{};
+ ex=lerp(ex,M==='unit'||M==='radar'?1:0,.04);cty=lerp(cty,M==='city'?1:0,.03);
+ secs.forEach((g,i)=>{g.position.x=g.userData.base+(i-2.5)*ex*.9});secs[2].userData.core.rotation.x=c*1.5;secs[4].userData.core.rotation.x=c*(V.dp>200?2:5);
+ const clog=Math.min(1,Math.max(0,((V.dp||120)-120)/180));secs[1].userData.core.children.forEach(f=>{f.material.color.setRGB(lerp(.96,.55,clog),lerp(.94,.5,clog),lerp(.89,.42,clog))});
+ const sp=1-clog*.6;const len=12+ex*4.5;
+ for(let i=0;i<N;i++){const s=sd[i];const k=(c*.18*s[3]*sp+s[0])%1;pa[i*3]=-6.5+k*len;pa[i*3+1]=1.4+s[1]*1.0*(1-Math.abs(.5-k)*.4);pa[i*3+2]=s[2]*1.0}gg.attributes.position.needsUpdate=true;pm.color.set(clog>.6?0xe0442f:0x2d5bff);pm.opacity=.6*(1-cty*.8);
+ B.forEach((b,i)=>b.material.opacity=Math.min(1,Math.max(0,cty*1.6-i*.02))*.85);
+ const T={wide:[-4.5,.75+Math.sin(c*.05)*.15,18,5],unit:[2,.35,14,4],radar:[2,1.1,17,6],orbit:[2,c*.06,18,6],city:[0,.5,44,26]}[M]||[2,.7,16,5];
+ for(let k=0;k<4;k++)cp[k]=lerp(cp[k],T[k],.035);cam.position.set(cp[0]+Math.sin(cp[1])*cp[2],cp[3],Math.cos(cp[1])*cp[2]);cam.lookAt(cp[0],1.4,0);
+ R.render(S,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+<script>
+{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)window.SCENE=e.target.dataset.scene}),{rootMargin:'-45% 0px -45% 0px'});$$('[data-scene]').forEach(x=>io.observe(x));
+const ro=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});$$('#leak .it').forEach(l=>ro.observe(l));
+const ST=['Specified','Tender','Contractor award','Ordered','Commissioned','Service'];
+const P=[{n:'Hospital extension, Abu Dhabi',cons:'Consultant A',con:'',u:14,cfm:'210,000 m³/h',s:0},{n:'Mixed use tower, Dubai Marina',cons:'Consultant B',con:'MEP contractor C',u:22,cfm:'340,000 m³/h',s:1},{n:'Data hall, KIZAD',cons:'Consultant A',con:'MEP contractor D',u:8,cfm:'160,000 m³/h',s:2},{n:'School campus, Sharjah',cons:'Consultant E',con:'MEP contractor C',u:11,cfm:'120,000 m³/h',s:3},{n:'Hotel, Riyadh',cons:'Consultant F',con:'MEP contractor G',u:18,cfm:'260,000 m³/h',s:4},{n:'Mall, Muscat',cons:'Consultant B',con:'MEP contractor H',u:26,cfm:'410,000 m³/h',s:5},{n:'Lab building, Doha',cons:'Consultant E',con:'',u:6,cfm:'90,000 m³/h',s:0}];
+let sel=1;const V={dp:120};window.VTS=V;const log=[];const say=x=>{log.unshift(new Date().toTimeString().slice(0,5)+'  '+x);$('#log').innerHTML=log.slice(0,7).join('<br>')};
+function board(){$('#board').innerHTML=ST.map((s,k)=>`<div class="col"><h4>${s}</h4>${P.map((p,i)=>p.s===k?`<div class="card ${i===sel?'sel':''} ${p.risk&&!p.def?'risk':''}" data-i="${i}" tabindex="0"><b>${p.n}</b><small>${p.cons}${p.con?', '+p.con:''}</small><div class="u">${p.u} VENTUS units</div></div>`:'').join('')}</div>`).join('');$$('.card').forEach(c=>{c.onclick=()=>{sel=+c.dataset.i;draw()};c.onkeydown=e=>{if(e.key==='Enter')c.onclick()}})}
+function detail(){const p=P[sel];$('#dl').innerHTML=`<h3>${p.n}</h3><div class="r"><span>Stage</span><b>${ST[p.s]}</b></div><div class="r"><span>Consultant</span><b>${p.cons}</b></div><div class="r"><span>Contractor</span><b>${p.con||'not awarded yet'}</b></div><div class="r"><span>Units</span><b>${p.u} VENTUS, ${p.cfm}</b></div>
+ <div class="act"><button id="adv" ${p.s>=5||(p.risk&&!p.def)?'disabled':''}>Move to ${ST[Math.min(5,p.s+1)]}</button><button class="r" id="sw" ${p.s>2||p.risk?'disabled':''}>Contractor proposes a cheaper unit</button></div>
+ <div class="pack ${p.risk?'on':''}" id="pack"><b>Spec defence pack, ${p.n}</b><br>Energy over 15 years: VENTUS with rotor recovery saves an estimated 18 percent fan and cooling energy against the offered unit, sample calculation. Casing class, leakage, acoustic data and BIM object attached. Sent to ${p.cons} and the client's PM. ${p.def?'<br><b style="color:#1f9d63">Consultant rejected the alternative. VENTUS stays in.</b>':'<div class="act"><button id="def">Send to consultant</button></div>'}</div>`;
+ const a=$('#adv');if(a)a.onclick=()=>{p.s++;say(p.n+' moved to '+ST[p.s]);draw()};
+ const sw=$('#sw');if(sw)sw.onclick=()=>{p.risk=true;say((p.con||'A contractor')+' proposed an alternative unit as equal and approved on '+p.n+'. Spec defence pack built');draw()};
+ const d=$('#def');if(d)d.onclick=()=>{p.def=true;say(p.cons+' rejected the alternative on '+p.n+'. VENTUS stays in the spec');draw()}}
+function draw(){board();detail()}
+/* unit passport */
+function unit(){const dp=Math.round(V.dp),bad=dp>250;
+ const secs=[['Damper',60],['Filter F7',90],['Rotor',120],['Coil',110],['Fan EC',140],['Silencer',80]];let x=10;
+ $('#ahu').innerHTML=secs.map(s=>{const g=`<rect x="${x}" y="60" width="${s[1]}" height="170" rx="6" fill="${s[0].startsWith('Filter')?(bad?'#f4c6bd':'#eef1ef'):'#16271e'}" stroke="${s[0].startsWith('Filter')&&bad?'#e0442f':'#2c3d35'}" stroke-width="2"/><text x="${x+s[1]/2}" y="250" text-anchor="middle" fill="#9fb0a8" font-size="12" font-family="Sora">${s[0]}</text>`;x+=s[1]+6;return g}).join('')+`<path d="M0 145 H750" stroke="#2d5bff" stroke-width="3" stroke-dasharray="10 8"><animate attributeName="stroke-dashoffset" from="${bad?36:72}" to="0" dur="1s" repeatCount="indefinite"/></path><text x="120" y="40" fill="${bad?'#ff8a77':'#e6ece9'}" font-size="15" font-family="Sora">Filter pressure drop ${dp} Pa ${bad?'above 250, change now':''}</text>`;
+ $('#pass').innerHTML=`<div style="font-size:12px;color:#4f5d56">Unit passport, scanned on site</div><h3>VENTUS VS 150, AHU 07</h3><div class="r"><span>Project</span><b>Mall, Muscat</b></div><div class="r"><span>Commissioned</span><b>March 2026</b></div><div class="r"><span>Airflow</span><b>15,600 m³/h</b></div><div class="r"><span>Last service</span><b>${V.served?'today':'June 2026'}</b></div><div style="margin-top:10px;font-size:13px;color:#4f5d56">Filter pressure drop</div><div class="dp" style="color:${bad?'#e0442f':'#0d1b14'}">${dp} Pa</div>
+ <div class="act"><button id="clog" style="background:#0d1b14">Fast forward 4 months</button><button id="svc" ${bad?'':'disabled'}>Book filter change</button></div>`;
+ $('#clog').onclick=()=>{let t0=null;const go=n=>{t0=t0||n;const k=Math.min(1,(n-t0)/2500);V.dp=120+k*170;unit();if(k<1)requestAnimationFrame(go);else say('AHU 07 Muscat: filter at 290 Pa. Service partner and facility manager alerted')};requestAnimationFrame(go)};
+ const sv=$('#svc');if(sv)sv.onclick=()=>{V.dp=120;V.served=true;say('AHU 07 Muscat: F7 filter set ordered from the passport, partner booked tomorrow 09:00');unit()}}
+$$('#radar .tabs button').forEach(b=>b.onclick=()=>{$$('#radar .tabs button').forEach(x=>x.classList.toggle('on',x===b));const u=b.dataset.t==='unit';$('#boardwrap').style.display=u?'none':'';$('#unit').classList.toggle('on',u);if(u)unit()});
+say('Region radar, 7 sample projects, 105 units');draw();
+}
+</script>
+</body>
+</html>
