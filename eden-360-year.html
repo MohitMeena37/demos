@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>EDEN 360, the twelve months after the report. A working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14312a;--sage:#eef1ea;--line:#d5dccf;--gold:#b08d4f;--amber:#dd9a35;--ok:#3a9d78;--grey:#a9b0aa;--mute:#5f6f68;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--sage);color:var(--ink);font:400 17px/1.62 Jost,system-ui,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(238,241,234,0) 0,rgba(238,241,234,.1) 44%,rgba(238,241,234,.9) 60%,rgba(238,241,234,.97) 100%)}
+.veil2{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--sage);opacity:0;transition:opacity .9s}
+main,header,.note,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:700;margin:0;line-height:1.04;letter-spacing:-.01em}
+h1{font-size:clamp(2.5rem,5.2vw,4.5rem);max-width:19ch}h1 em{font-weight:600;color:var(--gold)}h2{font-size:clamp(2rem,3.7vw,3.2rem);max-width:20ch}h3{font-size:1.4rem}
+p{margin:.6em 0;max-width:58ch}
+.note{font-size:.78rem;background:var(--ink);color:#e7ede6;padding:.45rem 1rem;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1.2rem,5vw,4.5rem)}.mark{font:700 1.5rem "Cormorant Garamond";letter-spacing:.14em}.by{font-size:.82rem;color:var(--mute)}
+section{padding:clamp(4rem,9vh,6.5rem) clamp(1.2rem,5vw,4.5rem)}
+.hero{min-height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6vh}.hero p{font-size:1.1rem;color:#33493f}
+.key{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.88rem;font-weight:500;margin:.6rem 0 .1rem}.key span::before{content:"";display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.4rem;vertical-align:-.08rem}.key .a::before{background:var(--amber)}.key .g::before{background:var(--ok)}.key .o::before{background:var(--grey)}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:.85rem 1.6rem;border-radius:2px;font-weight:500;font-size:.95rem;letter-spacing:.03em;text-decoration:none;transition:background .25s}.btn:hover{background:var(--gold)}.btn.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.btn.g:hover{background:#fff}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
+.inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1100px;margin-top:2rem}
+.inc div{background:rgba(255,255,255,.93);padding:1.1rem 1.2rem}.inc b{display:block;font:700 1.25rem "Cormorant Garamond";margin-bottom:.2rem}.inc span{font-size:.86rem;color:var(--mute)}.inc .end{background:var(--ink);color:#e7ede6}.inc .end span{color:#b9c8bf}
+.facts{margin-top:1.4rem;font-weight:500}.facts b{color:var(--gold)}
+.dark{background:var(--ink);color:#e2e9e2}.dark h2,.dark h3{color:#fff}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;max-width:1100px;margin-top:2rem}
+.pc{border-top:1px solid rgba(255,255,255,.35);padding-top:1.1rem}.pc p{font-size:.96rem;color:#bccabf}.pc .fix{color:#dcc089;font-weight:500}.pc i{font:italic 600 2.6rem "Cormorant Garamond";color:#dcc089;display:block;line-height:1}
+.prod{background:rgba(255,255,255,.5);border-block:1px solid var(--line)}.prod>h2,.prod>p{background:rgba(238,241,234,.88);display:table;padding:.15rem .7rem;margin-left:-.7rem}
+.mode{display:inline-flex;border:1px solid var(--ink);margin-top:1rem}.mode button{border:0;background:transparent;padding:.55rem 1.1rem;font:500 .86rem Jost;color:var(--ink);cursor:pointer}.mode button.on{background:var(--ink);color:#fff}
+.yrow{max-width:1150px;margin:1.5rem 0 1.2rem;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.mo{height:46px;background:#fff;border:1px solid var(--line);font:500 .7rem Jost;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .45s;line-height:1.2}.mo b{font:700 1rem "Cormorant Garamond";color:var(--ink)}
+.mo.d{background:var(--ink);border-color:var(--ink);color:#b9c8bf}.mo.d b{color:#fff}.mo.r{background:var(--ok);border-color:var(--ok);color:#e9fff6}.mo.r b{color:#fff}.mo.q{background:#f1e4e1;border-color:#d4a59c}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:1.3rem;max-width:1150px}
+.card{background:#fff;border:1px solid var(--line);padding:1.7rem 1.8rem;min-height:430px}.card p{color:#3f544b;font-size:.97rem}.card h3{font-size:1.9rem}
+.when{font-size:.78rem;font-weight:600;letter-spacing:.08em;color:var(--gold)}.q{font-weight:600;font-size:.86rem;margin-top:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 .8rem}.chip{border:1px solid var(--line);background:#fff;padding:.42rem .9rem;font:500 .86rem Jost;cursor:pointer;color:var(--ink);transition:all .15s}.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.go{background:var(--gold);color:#fff;border:0;padding:.8rem 1.5rem;font:500 .92rem Jost;letter-spacing:.03em;cursor:pointer;margin-top:.6rem}.go[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.45rem 0;font-size:.93rem}.row b{font-weight:600;text-align:right}
+.rd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem .9rem;margin:.6rem 0}.rd span{font-size:.9rem;display:flex;align-items:center;gap:.5rem}.rd span::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--amber);flex:none}.rd .g::before{background:var(--ok)}.rd .o::before{background:var(--grey)}.rd .o{color:var(--grey)}
+.msg{background:#e9f3ee;padding:.7rem .95rem;margin:.6rem 0;font-size:.92rem;max-width:90%;border-left:3px solid var(--ok);animation:pop .45s both}.msg b{display:block;font-size:.74rem;font-weight:600;color:var(--ok)}.msg.me{background:var(--ink);color:#fff;border-left:0;margin-left:auto;width:fit-content}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:.9rem 0}.sum div{background:var(--sage);padding:.7rem;text-align:center;font-size:.78rem;color:var(--mute)}.sum b{display:block;font:700 2rem/1 "Cormorant Garamond";color:var(--ink)}
+.desk{background:var(--ink);color:#dfe7df;padding:1.5rem 1.6rem}.desk h3{color:#fff;font-size:1.5rem}.desk small{color:#9fb1a7}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}.kp b{display:block;font:700 2.5rem/1 "Cormorant Garamond";color:#dcc089;transition:color .4s}.kp b.up{color:#7fe0b6}.kp span{font-size:.78rem;color:#9fb1a7}
+.log{font-size:.82rem;color:#9fb1a7;border-top:1px solid rgba(255,255,255,.18);padding-top:.6rem}.log div{padding:.14rem 0;animation:pop .4s both}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1150px;margin-top:1.8rem}
+.md{background:rgba(255,255,255,.95);padding:1.2rem 1.3rem;transition:background .3s}.md:hover{background:#fff8ea}.md p{font-size:.9rem;color:var(--mute);margin:.3em 0 0}
+.steps{max-width:900px;margin-top:2rem}
+.yr{display:grid;grid-template-columns:120px 1fr;gap:1.3rem;padding:1rem 0;border-top:1px solid var(--ink)}.yr b{font:italic 600 2.4rem/1 "Cormorant Garamond";color:var(--gold)}.yr div{background:rgba(238,241,234,.9);padding:.2rem .6rem}.yr p{margin:.2em 0;font-size:.98rem;color:#3f544b}
+.big{font:600 clamp(1.7rem,3.1vw,2.6rem)/1.2 "Cormorant Garamond";max-width:26ch}.big b{color:var(--gold);font-weight:700}
+.due{max-width:640px;margin-top:1.4rem}.due div{display:flex;justify-content:space-between;gap:1rem;padding:.55rem .8rem;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);font-size:.93rem;opacity:0;transform:translateX(-14px);transition:all .6s}.due.on div{opacity:1;transform:none}.due div:nth-child(2){transition-delay:.12s}.due div:nth-child(3){transition-delay:.24s}.due div:nth-child(4){transition-delay:.36s}.due b{font-weight:600}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;max-width:1050px;margin-top:1.5rem}.work>div{border-top:1px solid var(--ink);padding-top:.9rem;background:rgba(238,241,234,.85)}.work p{color:var(--mute)}
+.letter{max-width:640px;background:#fff;border:1px solid var(--line);padding:2.2rem}.letter p{color:#3f544b}.letter h3{font-style:italic;font-weight:600}
+footer{padding:2rem clamp(1.2rem,5vw,4.5rem);font-size:.8rem;color:var(--mute)}
+@media(max-width:860px){.inc{grid-template-columns:1fr 1fr}.three,.stage,.work{grid-template-columns:1fr}.grid8{grid-template-columns:1fr 1fr}.yrow{grid-template-columns:repeat(6,minmax(0,1fr))}.yr{grid-template-columns:76px 1fr;gap:.7rem}.yr b{font-size:1.6rem}.by{display:none}.rd{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<canvas id="gl"></canvas><div class="veil"></div><div class="veil2" id="v2"></div>
+<div class="note">Concept prepared for EDEN AESTHETICS Clinic by The Beyond Horizon. Not affiliated. Sample data only. Not medical advice.</div>
+<header><div class="mark">EDEN 360</div><div class="by">a working concept by The Beyond Horizon</div></header>
+<main>
+<section class="hero" data-scene="hero">
+<h1 class="rv">EDEN 360 gives her a clear starting point. <em>Then the year begins.</em></h1>
+<div class="key rv"><span class="a">Needs work</span><span class="g">In range</span><span class="o">Not measured for months</span></div>
+<p class="rv">The system above is one EDEN 360 patient. Each small sphere is something you measured on her first day. It turns green when a new measurement shows it has improved, and it fades to grey when nobody has looked at it for months. Follow her through the twelve months of her plan.</p>
+<p class="rv"><a class="btn" href="#year">Follow her through the year</a> <a class="btn g" href="#leaks">Where the year goes quiet</a></p>
+</section>
+
+<section data-scene="stakes">
+<h2 class="rv">What EDEN 360 already measures</h2>
+<div class="inc rv">
+<div><b>Blood and heart</b><span>Comprehensive blood and cardiometabolic assessment</span></div>
+<div><b>Hormones</b><span>Hormone assessment</span></div>
+<div><b>True Age</b><span>Biological age analysis</span></div>
+<div><b>Vitality and Balance</b><span>OligoScan assessment</span></div>
+<div><b>Skin</b><span>Digital mole assessment</span></div>
+<div><b>Body</b><span>Body and metabolic assessment</span></div>
+<div><b>Dental</b><span>Dental health check</span></div>
+<div class="end"><b>Then</b><span>A physician consultation, a personalised report, a 12 month plan and one follow up after 8 to 12 weeks</span></div>
+</div>
+<p class="facts rv">Four times awarded for aesthetics and longevity. <b>Nine</b> doctors on your booking page. <b>Four</b> departments under one roof.</p>
+</section>
+
+<section id="leaks" class="dark" data-scene="pain">
+<h2 class="rv">Where the year goes quiet</h2>
+<div class="three">
+<div class="pc rv"><i>one</i><h3>The plan is a document</h3><p>Your own page says the 12 month plan provides direction, and that repeat tests and ongoing appointments are not included by default. After the report, the next step is hers to arrange.</p><p class="fix">The plan as this week's three actions, already booked</p></div>
+<div class="pc rv"><i>two</i><h3>One follow up, then nine silent months</h3><p>The programme includes one follow up consultation after 8 to 12 weeks. There is no patient login, so after that neither she nor her physician can see whether the plan is being lived.</p><p class="fix">A light check in, and a physician who sees it</p></div>
+<div class="pc rv"><i>three</i><h3>Nothing is measured twice</h3><p>A biological age only means something when it moves. Without a second measurement she cannot see what EDEN did for her, and she has no reason to renew.</p><p class="fix">Re measures at month six and month twelve, booked on day one</p></div>
+</div></section>
+
+<section id="year" class="prod" data-scene="prod">
+<h2 class="rv">Follow her through the year</h2>
+<p class="rv">This part works. Each step moves the system above, the twelve months below and the clinic numbers.</p>
+<div class="mode"><button id="mA" class="on">With EDEN beside her</button><button id="mB">The same year today</button></div>
+<div class="yrow" id="yrow"></div>
+<div class="stage"><div class="card" id="card"></div>
+<aside class="desk"><h3>EDEN 360, this month</h3><small>Sample numbers</small>
+<div class="kp"><div><b id="k1">184</b><span>patients inside their 12 months</span></div><div><b id="k2">23</b><span>re measures due this month</span></div><div><b id="k3">14</b><span>quiet for more than two weeks</span></div><div><b id="k4">61</b><span>have used a second department</span></div></div>
+<div class="log" id="log"><div>Waiting for a new patient.</div></div></aside></div>
+</section>
+
+<section data-scene="mods">
+<h2 class="rv">Everything EDEN 360 would run on</h2>
+<div class="grid8">
+<div class="md rv"><h3>Her EDEN</h3><p>Results, plan and bookings in one private place on her phone.</p></div>
+<div class="md rv"><h3>The living plan</h3><p>Twelve months turned into this week's actions, with each one booked.</p></div>
+<div class="md rv"><h3>Check ins</h3><p>Three taps a week, so her physician sees the plan being lived.</p></div>
+<div class="md rv"><h3>Re measure calendar</h3><p>Month six and month twelve booked on day one, and never missed.</p></div>
+<div class="md rv"><h3>One record</h3><p>Longevity, aesthetics, surgery and dental see the same patient.</p></div>
+<div class="md rv"><h3>Quiet patient list</h3><p>Anyone silent for two weeks appears before she is lost.</p></div>
+<div class="md rv"><h3>Renewal and gifting</h3><p>Year two offered with her own results, and an assessment she can gift.</p></div>
+<div class="md rv"><h3>The director's morning</h3><p>Who is due, who is quiet and what the year is worth, on one screen.</p></div>
+</div></section>
+
+<section data-scene="vision">
+<h2 class="rv">EDEN, three years from now</h2>
+<div class="steps">
+<div class="yr rv"><b>2027</b><div><h3>Every EDEN 360 is measured twice</h3><p>Each patient sees her own numbers move. The re measure at month six is the strongest sales conversation the clinic has, and it books itself.</p></div></div>
+<div class="yr rv"><b>2028</b><div><h3>EDEN 360 becomes a membership</h3><p>A yearly programme with the follow ups, the infusions and the re measures inside it. Renewal is the default, and one patient is known to all four departments.</p></div></div>
+<div class="yr rv"><b>2029</b><div><h3>The longevity record of Dubai</h3><p>Three years of results for thousands of patients, which no new clinic can copy. Families join together, and patients who fly in are followed at home between visits.</p></div></div>
+</div></section>
+
+<section data-scene="monday">
+<h2 class="rv">The director's morning</h2>
+<p class="big rv">This month <b>23</b> patients are due a re measure, <b>14</b> have gone quiet, and <b>9</b> finish their year with a renewal waiting.</p>
+<div class="due rv"><div><span>Re measure, month six</span><b>11 booked, 3 to confirm</b></div><div><span>Re measure, month twelve</span><b>9 booked</b></div><div><span>Quiet for two weeks</span><b>14, each with a suggested message</b></div><div><span>Ready for a second department</span><b>19</b></div></div>
+</section>
+
+<section data-scene="work">
+<h2 class="rv">How we would build it with you</h2>
+<div class="work">
+<div class="rv"><h3>The re measure first</h3><p>We start with her results on her phone and the month six booking. You see renewals rise before anything larger is built.</p></div>
+<div class="rv"><h3>Working software every two weeks</h3><p>Your physicians and front desk use it as it grows, and tell us what slows them down.</p></div>
+<div class="rv"><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who writes the code himself. We want to be EDEN's technical team for years.</p></div>
+</div></section>
+
+<section data-scene="letter"><div class="letter rv">
+<h3>Dr Farshad,</h3>
+<p>We wrote to the clinic yesterday about EDEN 360. This page goes further. The eight items, the follow up after 8 to 12 weeks and the wording about the plan are from your own page. The patient, her readings and the numbers on the board are samples.</p>
+<p>If one part is worth building first, tell us which, and we will send a plan for that part.</p>
+<p>Mohit Meena<br>Co-founder, The Beyond Horizon</p>
+</div></section>
+</main>
+<footer>The Beyond Horizon, QuantGPT Technologies Pvt. Ltd. This page is a concept and is not affiliated with EDEN AESTHETICS Clinic. Readings and ages are invented examples, and nothing here is medical advice.</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.6));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,220);
+sc.add(new THREE.AmbientLight(0xffffff,1.35));const dl=new THREE.DirectionalLight(0xffffff,1.9);dl.position.set(6,12,9);sc.add(dl);
+const cAm=new THREE.Color(0xdd9a35),cOk=new THREE.Color(0x3a9d78),cGr=new THREE.Color(0xb4bab4),cGo=new THREE.Color(0xb08d4f),cLi=new THREE.Color(0xcfd6c8),tmp=new THREE.Color();
+const main=new THREE.Group();sc.add(main);
+function sysCore(s){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.SphereGeometry(1.15,40,28),new THREE.MeshStandardMaterial({color:0xc9a866,roughness:.35,metalness:.55}));g.add(c);
+ [2.5,3.9,5.3].forEach((r,i)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,.022,8,120),new THREE.MeshStandardMaterial({color:0x7d8f84,roughness:.6}));t.rotation.x=Math.PI/2+[.16,-.1,.07][i];t.rotation.y=[.1,-.14,.05][i];g.add(t)});if(s)g.scale.setScalar(s);return g}
+main.add(sysCore());
+const ORB=[[2.5,.16,.1,.42,0],[2.5,.16,.1,.42,3.1],[3.9,-.1,-.14,.3,1],[3.9,-.1,-.14,.3,3.4],[3.9,-.1,-.14,.3,5.2],[5.3,.07,.05,.22,.6],[5.3,.07,.05,.22,3.9]];
+const mk=ORB.map(o=>{const pv=new THREE.Group();pv.rotation.x=o[1];pv.rotation.z=o[2];const m=new THREE.Mesh(new THREE.SphereGeometry(.3,22,16),new THREE.MeshStandardMaterial({roughness:.3,metalness:.15}));pv.add(m);main.add(pv);return m});
+const val=[0,0,0,1,1,0,1],cur=val.map(v=>v),months=new THREE.InstancedMesh(new THREE.BoxGeometry(.5,.14,1.1),new THREE.MeshStandardMaterial({roughness:.5}),12);main.add(months);
+const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),SV=new THREE.Vector3(1,1,1),E=new THREE.Euler(),mc=new Float32Array(12);
+for(let i=0;i<12;i++){const a=i/12*Math.PI*2;V.set(Math.sin(a)*6.9,-.1,-Math.cos(a)*6.9);E.set(0,-a,0);Q.setFromEuler(E);M.compose(V,Q,SV);months.setMatrixAt(i,M);months.setColorAt(i,cLi)}
+const cv=document.createElement('canvas');cv.width=512;cv.height=200;const cx=cv.getContext('2d'),tex=new THREE.CanvasTexture(cv);
+const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));lab.scale.set(4.6,1.8,1);lab.position.set(0,1.9,0);main.add(lab);
+function label(a,b){cx.clearRect(0,0,512,200);cx.textAlign='center';cx.fillStyle='#14312a';cx.font='700 92px Georgia,serif';cx.fillText(a,256,100);cx.fillStyle='#5f6f68';cx.font='500 38px system-ui,sans-serif';cx.fillText(b,256,160);tex.needsUpdate=true}label('49','True Age, sample');
+const crowd=[[-17,-14],[16,-12],[-2,-24],[26,-26]].map((p,i)=>{const c=sysCore(.7);c.position.set(p[0],0,p[1]);c.userData.s=.7;c.scale.setScalar(.001);sc.add(c);return c});
+const P={cy:26,z:46,lz:14,ry:0,crowd:0,ox:0,sp:1},T={...P};let month=0,mobile=innerWidth<860;
+const VW={hero:[26,46,14,0,0,0,0],stakes:[14,29,5,.3,0,8,.74],pain:[14,24,5,0,0,0,.5],prod:[18,32,10,0,0,9,0],mods:[13,28,5,.4,.3,0,.76],vision:[13,40,5,.2,1,7,.6],monday:[17,29,7,-.3,.4,10,.66],work:[13,28,5,.4,.2,0,.76],letter:[12,25,5.5,0,.3,8,.5]};
+const v2=document.getElementById('v2');
+window.__e={scene(n){const v=(mobile&&(n==='hero'||!VW[n]))?[17,30,10,0,0,0,0]:(VW[n]||VW.hero),m=mobile?2.5:1;T.cy=v[0]*m;T.z=v[1]*m;T.lz=v[2]*(mobile?2.5:1);T.ry=v[3];T.crowd=v[4];T.ox=mobile?0:v[5];v2.style.opacity=v[6]},set(vs,m,bio,sub,sp){for(let i=0;i<7;i++)val[i]=vs[i];month=m;label(bio,sub);T.sp=sp}};window.__e.scene('hero');
+function size(){mobile=innerWidth<860;R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now(),clock=3;
+function frame(now){const d=Math.min(.05,(now-t0)/1000);t0=now;const k=1-Math.pow(.03,d);for(const p in P)P[p]+=(T[p]-P[p])*k;if(!still)clock+=d*P.sp;
+ mk.forEach((m,i)=>{const o=ORB[i],a=clock*o[3]+o[4];m.position.set(Math.cos(a)*o[0],0,Math.sin(a)*o[0]);cur[i]+=(val[i]-cur[i])*Math.min(1,d*2.5);const c=cur[i];if(c>=0)tmp.copy(cAm).lerp(cOk,c);else tmp.copy(cAm).lerp(cGr,-c);m.material.color.copy(tmp);m.scale.setScalar(1+(c>0?.25*c:c<0?.25*c:0))});
+ for(let i=0;i<12;i++){const tg=i<month?1:0;mc[i]+=(tg-mc[i])*Math.min(1,d*4);tmp.copy(cLi).lerp(cGo,mc[i]);months.setColorAt(i,tmp)}months.instanceColor.needsUpdate=true;
+ main.position.x=P.ox;main.rotation.y=P.ry+(still?0:Math.sin(now/5200)*.08);main.rotation.x=still?0:Math.sin(now/6100)*.03;
+ cam.position.set(0,P.cy,P.z);cam.lookAt(0,0,P.lz);
+ crowd.forEach((c,i)=>{c.visible=P.crowd>.03;c.scale.setScalar(Math.max(.001,P.crowd*.7));c.rotation.y=now/8000+i});
+ R.render(sc,cam);requestAnimationFrame(frame);}requestAnimationFrame(frame);dispatchEvent(new Event('e-ready'));
+</script>
+<script>
+const $=s=>document.querySelector(s),W=()=>window.__e;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.2});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&W())W().scene(e.target.dataset.scene)}),{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('[data-scene]').forEach(e=>so.observe(e));
+const NEW={step:-1,first:'',started:false,m:0,nudged:false,re6:false,cross:false,re12:false,gift:false},S={mode:'A',goal:'',...NEW};
+const NM=['Blood and heart','Hormones','True Age','Vitality and Balance','Skin','Body and metabolism','Dental'],EV={1:'assessment',3:'follow up',6:'re measure',12:'re measure'};
+$('#yrow').innerHTML=Array.from({length:12},(_,i)=>'<div class="mo" id="o'+(i+1)+'"><b>'+(i+1)+'</b>'+(EV[i+1]||'')+'</div>').join('');
+function log(t){const d=document.createElement('div');d.textContent=t;const L=$('#log');L.prepend(d);while(L.children.length>6)L.lastChild.remove()}
+function kp(id,v){const e=$(id);e.textContent=v;e.classList.add('up');setTimeout(()=>e.classList.remove('up'),900)}
+function vals(){const B=S.mode==='B';if(B&&S.step>=3)return[-1,-1,-1,-1,-1,-1,-1];if(S.re12)return[1,1,1,1,1,1,1];if(S.re6)return[0,1,0,1,1,1,1];return[0,0,0,1,1,0,1]}
+const bio=()=>S.re12?'45':S.re6?'47':'49';
+function paint(){const B=S.mode==='B';for(let i=1;i<=12;i++)$('#o'+i).className='mo'+(i<=S.m?((i===6&&S.re6)||(i===12&&S.re12)?' r':' d'):'')+(B&&S.step>=3&&i>3&&i<=6?' q':'');
+ if(W())W().set(vals(),S.m,B&&S.step>=3?'49?':bio(),B&&S.step>=3?'last measured six months ago':'True Age, sample',B?(S.step>=3?.25:.6):1)}
+const chips=(a,k)=>'<div class="chips">'+a.map(v=>'<button class="chip'+(S[k]===v?' on':'')+'" data-k="'+k+'" data-v="'+v+'">'+v+'</button>').join('')+'</div>';
+const reads=v=>'<div class="rd">'+NM.map((n,i)=>'<span class="'+(v[i]>0?'g':v[i]<0?'o':'')+'">'+n+(i===2?', '+bio()+' against 46':'')+'</span>').join('')+'</div>';
+function view(){const s=S.step,B=S.mode==='B';let h='';
+ if(s<0)h='<span class="when">BEFORE DAY ONE</span><h3>Why did she come?</h3><p>Pick her main goal. Your page asks these questions.</p>'+chips(['More energy','Skin and ageing','Heart and metabolism'],'goal')+'<button class="go" id="next" '+(S.goal?'':'disabled')+'>Open her EDEN 360</button>';
+ else if(B&&s>=3)h='<span class="when">MONTH SIX, TODAY</span><h3>Nobody knows if it worked</h3><p>No second measurement was booked, so her biological age is still the number from day one. The care was excellent. She has nothing to show for it, and no reason to renew. Switch back and follow her again.</p>'+reads(vals())+'<div class="sum"><div><b>1</b>measurement</div><div><b>1</b>follow up</div><div><b>0</b>renewals</div></div><button class="go" id="again">Start with a new patient</button>';
+ else if(s==0)h='<span class="when">DAY ONE</span><h3>'+(B?'Her results, in a report':'Her results, in her hand')+'</h3><p>'+(B?'Today she leaves with a personalised report and a 12 month plan. Both are documents.':'The same results open on her phone, with her physician’s words beside each one. Sample readings.')+'</p>'+reads(vals())+'<button class="go" id="next">Her twelve month plan</button>';
+ else if(s==1)h='<span class="when">WEEK ONE</span><h3>'+(B?'The plan gives direction':'The plan becomes this week')+'</h3><p>'+(B?'Booking each step is left to her. Nobody at the clinic sees whether she starts.':'Twelve months is too far away to act on. She sees three things for this week, and the first is booked before she leaves.')+'</p>'+(B?'':'<div class="q">Her first step, for '+S.goal.toLowerCase()+'</div>'+chips(['EDEN Vitality Infusion','A nutrition session','A sleep routine'],'first')+(S.started?'<div class="row"><span>This week</span><b>'+S.first+', Thursday 6 pm</b></div><div class="row"><span>Follow up consultation</span><b>week ten, booked</b></div><div class="row"><span>Re measures</span><b>month six and month twelve, booked</b></div>':''))+'<button class="go" id="next" '+(B||S.first?'':'disabled')+'>'+(B||S.started?'The first months':'Book it')+'</button>';
+ else if(s==2)h='<span class="when">MONTHS ONE TO FIVE</span><h3>'+(B?'One follow up, then silence':'A plan that is being lived')+'</h3><p>'+(B?'She has her follow up consultation in week ten. After that, nothing is scheduled.':'Three taps a week tell her physician how it is going. When she goes quiet for two weeks, the clinic knows.')+'</p>'+(S.m>=3&&!B?'<div class="msg"><b>EDEN</b>Good to see you at your follow up. Your plan is adjusted. You have gone quiet since, so here is one small step for this week.</div>'+(S.nudged?'<div class="msg me">Back on it. Booked my infusion</div>':''):'')+'<button class="go" id="next">'+(S.m<3?'Run to the follow up':B?'Month six':S.nudged?'Month six':'She answers')+'</button>';
+ else if(s==3)h='<span class="when">MONTH SIX</span><h3>She watches her own numbers move</h3><p>The re measure was booked on day one, so it happens. This is the conversation that makes her stay.</p>'+(S.re6?reads(vals())+'<div class="msg"><b>EDEN</b>Your True Age has moved from 49 to 47. Hormones and body composition are now in range. Sample result.</div>':'')+'<button class="go" id="next">'+(S.re6?'The other departments':'Run her re measure')+'</button>';
+ else if(s==4)h='<span class="when">MONTH SEVEN</span><h3>One patient, four departments</h3><p>Her record is shared, so the next suggestion comes from what was measured and from her goal of '+S.goal.toLowerCase()+'.</p>'+(S.cross?'<div class="row"><span>Aesthetics</span><b>skin consultation, booked</b></div><div class="row"><span>Dental</span><b>hygiene visit after her dental check, booked</b></div>':'')+'<button class="go" id="next">'+(S.cross?'Month twelve':'Offer what fits her')+'</button>';
+ else if(s==5)h='<span class="when">MONTH TWELVE</span><h3>Year two begins before year one ends</h3><p>The second re measure closes the year with proof.</p>'+(S.re12?reads(vals())+'<div class="row"><span>EDEN 360, year two</span><b>renewed</b></div>'+(S.gift?'<div class="msg"><b>New patient</b>Her husband booked the Vitality and Balance Assessment she sent him.</div><div class="sum"><div><b>3</b>measurements</div><div><b>3</b>departments</div><div><b>1</b>new patient</div></div>':''):'')+'<button class="go" id="'+(S.gift?'again':'next')+'">'+(S.gift?'Start with a new patient':S.re12?'She gifts an assessment':'Run her re measure')+'</button>';
+ $('#card').innerHTML=h;paint()}
+$('#card').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){S[c.dataset.k]=c.dataset.v;view();return}
+ if(e.target.id==='again'){Object.assign(S,NEW,{goal:''});log('Waiting for a new patient.');view();return}
+ if(e.target.id!=='next')return;const s=S.step,B=S.mode==='B';
+ if(s<0){log('New EDEN 360 patient. Goal, '+S.goal.toLowerCase()+'.');S.step=0;S.m=1;kp('#k1',185)}
+ else if(s==0){S.step=1}
+ else if(s==1){if(B)S.step=2;else if(!S.started){S.started=true;log('First step booked. Re measures set for months 6 and 12.')}else S.step=2}
+ else if(s==2){if(S.m<3){S.m=3;log('Follow up consultation done, week ten.')}else if(B){S.m=6;kp('#k3',15);S.step=3;log('Month six. Nothing was booked.')}else if(!S.nudged){S.nudged=true;S.m=5;kp('#k3',13);log('Quiet for two weeks. One message, and she is back.')}else S.step=3}
+ else if(s==3){if(!S.re6){S.re6=true;S.m=6;kp('#k2',22);log('Re measure done. True Age 49 to 47.')}else S.step=4}
+ else if(s==4){if(!S.cross){S.cross=true;S.m=7;kp('#k4',62);log('Aesthetics and dental booked from her record.')}else{S.m=11;S.step=5}}
+ else if(s==5){if(!S.re12){S.re12=true;S.m=12;log('Second re measure. True Age 45. Year two renewed.')}else{S.gift=true;kp('#k1',186);log('Gifted assessment booked by her husband.')}}
+ view()});
+function sw(m){if(S.mode===m)return;const g=S.goal;Object.assign(S,NEW,{mode:m,step:g?0:-1,m:g?1:0});$('#mA').classList.toggle('on',m==='A');$('#mB').classList.toggle('on',m==='B');if(g)log(m==='B'?'The same patient, the way it runs today.':'The same patient, with EDEN beside her.');view()}
+$('#mA').onclick=()=>sw('A');$('#mB').onclick=()=>sw('B');
+view();addEventListener('e-ready',()=>paint());setTimeout(paint,600);
+</script>
+</body></html>
