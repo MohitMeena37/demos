@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Approved before it is built. A concept for Starbuilder</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gloock/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mulish/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mulish/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css">
+<style>
+:root{--grn:#1c2621;--brs:#c9a45c;--trv:#ebe4d6;--sto:#8b8273;--line:#34413a;--txt:#f1ece2}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:var(--grn);color:var(--txt);font:17px/1.6 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px max(4vw,18px);background:linear-gradient(#1c2621ee,#1c262100)}
+.mark{font:400 22px Gloock,serif}.mark i{font-style:normal;color:var(--brs)}.concept{font-size:12px;color:#a9a294;max-width:44ch;text-align:right}@media(max-width:760px){.concept{display:none}}
+section{position:relative;z-index:2}.pad{padding:clamp(80px,10vw,140px) max(4vw,18px)}.w{max-width:1300px;margin:auto}.k{font-weight:700;font-size:14px;color:var(--brs);margin-bottom:12px}
+:focus-visible{outline:2px solid var(--brs);outline-offset:3px}
+#hero{background:linear-gradient(90deg,rgba(28,38,33,.85),rgba(28,38,33,0) 55%);min-height:94vh;min-height:94svh;display:flex;align-items:flex-end;padding:0 max(4vw,18px) 8vh}
+#hero h1{font-size:clamp(56px,8.6vw,140px);max-width:10ch}#hero p{font-size:19px;max-width:44ch;margin:20px 0 26px;color:#ddd5c6}
+#hero a{display:inline-block;border:1px solid var(--brs);color:var(--brs);text-decoration:none;font-weight:700;padding:14px 22px}
+#craft{background:var(--trv);color:var(--grn)}#craft .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:end}@media(max-width:900px){#craft .w{grid-template-columns:minmax(0,1fr)}}
+#craft h2{font-size:clamp(44px,5.6vw,88px)}#craft p{font-size:19px;color:#4a4a40}
+#craft .tl{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--grn);margin-top:20px}@media(max-width:900px){#craft .tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#craft .tl div{padding:16px 14px 0 0;font-size:14px}#craft .tl b{display:block;font:400 26px Gloock,serif}
+#pain{background:linear-gradient(90deg,rgba(28,38,33,.95),rgba(28,38,33,.55))}
+#pain .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw}@media(max-width:900px){#pain .w{grid-template-columns:minmax(0,1fr)}}
+#pain .st{position:sticky;top:110px;align-self:start}#pain h2{font-size:clamp(46px,6vw,96px)}#pain .st p{font-size:19px;color:#ddd5c6;max-width:38ch;margin-top:16px}
+#pain .it{border-top:1px solid var(--line);padding:24px 0;opacity:.3;transition:opacity .5s}#pain .it.in{opacity:1}#pain .it h3{font-size:32px}#pain .it p{margin:6px 0 0;color:#bdb5a6}#pain .it .fx{margin-top:8px;color:var(--brs);font-weight:700}
+#lab{background:rgba(28,38,33,.92);padding:clamp(70px,9vw,120px) 0 40px}
+#lab .hd{padding:0 max(4vw,18px)}#lab h2{font-size:clamp(46px,6vw,96px)}#lab .hd p{color:#bdb5a6;max-width:64ch}
+.stg{display:flex;gap:0;margin-top:22px;border:1px solid var(--line);width:max-content;max-width:100%;flex-wrap:wrap}.stg button{background:transparent;border:0;border-right:1px solid var(--line);color:var(--txt);padding:11px 18px;font:700 15px Mulish;cursor:pointer}.stg button:last-child{border-right:0}.stg button.on{background:var(--brs);color:var(--grn)}
+#lab .g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 330px;margin-top:20px;border-top:1px solid var(--line)}@media(max-width:1100px){#lab .g{grid-template-columns:minmax(0,1fr)}}
+#lab .c{padding:22px max(2vw,16px);border-right:1px solid var(--line)}#lab .c:last-child{border-right:0}#lab .lb{font-size:13px;color:#a9a294;margin-bottom:10px}
+.opt{margin-bottom:16px}.opt h4{margin:0 0 8px;font:700 14px Mulish;color:#ddd5c6}.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--txt);padding:6px 10px 6px 6px;font:400 13px Mulish;cursor:pointer}.sw button i{width:26px;height:26px;display:block}.sw button.on{border-color:var(--brs);background:#26332c}
+#plan{width:100%;height:auto;display:block;background:#26332c}#plan .pin{cursor:pointer}
+.vo div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.vo .t{font:400 22px Gloock,serif;color:var(--brs)}.vo .neg{color:#9fd6a8}
+.go{width:100%;margin-top:12px;border:0;background:var(--brs);color:var(--grn);min-height:46px;font:700 15px Mulish;cursor:pointer}.go:disabled{background:#26332c;color:#a9a294;cursor:not-allowed}
+.sig2{font:600 34px Caveat,cursive;color:var(--brs);min-height:40px;margin-top:8px}
+.log{font-size:13px;color:#a9a294;margin-top:10px;line-height:1.7;max-height:120px;overflow:auto}
+#ideas{background:var(--trv);color:var(--grn)}#ideas h2{font-size:clamp(50px,6.4vw,104px);max-width:13ch}
+#ideas ol{list-style:none;margin:40px 0 0;padding:0;counter-reset:i}#ideas li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4vw;border-top:1px solid var(--grn);padding:24px 0}@media(max-width:900px){#ideas li{grid-template-columns:minmax(0,1fr)}}
+#ideas li h3{font-size:clamp(28px,3vw,42px)}#ideas li p{margin:0;color:#4a4a40;font-size:18px}
+#vis{background:var(--brs);color:var(--grn)}#vis h2{font-size:clamp(56px,8vw,130px)}
+#vis .y{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--grn);margin-top:40px}@media(max-width:900px){#vis .y{grid-template-columns:minmax(0,1fr)}}
+#vis .y div{padding:20px 20px 0 0}#vis .y b{font:400 44px Gloock,serif}#vis .y h3{font-size:26px;margin:6px 0}#vis .y p{margin:0;font-size:15px}
+#how{background:var(--grn)}#how h2{font-size:clamp(44px,5.6vw,88px);max-width:16ch}
+#how .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:36px}@media(max-width:900px){#how .g{grid-template-columns:minmax(0,1fr)}}
+#how .g div{padding:22px 22px 0 0}#how .g b{display:block;font-size:22px;margin-bottom:6px}#how .g p{margin:0;color:#bdb5a6}
+#close{background:var(--trv);color:var(--grn)}.letter{max-width:720px;margin:auto}.letter h2{font-size:clamp(44px,6vw,86px);margin-bottom:20px}.letter p{font-size:19px}.sig{font:600 54px Caveat,cursive;margin-top:12px}.fine{max-width:720px;margin:34px auto 0;font-size:13px;color:#5d5a50}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav><span class="mark">Starbuilder<i>.</i></span><span class="concept">A concept by The Beyond Horizon. Not affiliated. The villa, finishes, prices and snags are sample data.</span></nav>
+
+<section id="hero" data-scene="wide"><div>
+ <div class="k">For Rami Mahmoud, Starbuilder, UAE</div>
+ <h1>Approved before it is built.</h1>
+ <p>Behind this page is a majlis being fitted out. Below is the system that lets your client choose every finish on screen, signs every change as a variation the same minute, and closes the handover without a single snag left open.</p>
+ <a href="#lab">Fit out the majlis</a>
+</div></section>
+
+<section id="craft" class="pad" data-scene="wide"><div class="w">
+ <h2>Fifteen years from site to managing director.</h2>
+ <p>High-end interior fit-out across the UAE, from design to execution, with timely delivery, cost efficiency and client satisfaction as the brief. Joinery, aluminium and glass, insulation and fit-out on the way there.</p>
+ <div class="tl">
+  <div><b>2007</b>Aluminium and glass</div><div><b>2009</b>Fit-out division</div><div><b>2012</b>Insulation</div><div><b>2013</b>Carpentry and joinery</div><div><b>2020</b>Fit-out projects</div><div><b>2024</b>Starbuilder</div>
+ </div>
+</div></section>
+
+<section id="pain" class="pad" data-scene="raw"><div class="w">
+ <div class="st"><h2>Where a fit-out loses its margin.</h2><p>High-end clients change their minds. The work is in keeping every change approved, priced and built right.</p></div>
+ <div>
+  <div class="it"><h3>Finishes approved on WhatsApp</h3><p>A photo of a marble slab, a thumbs up, and three weeks later a dispute about which slab.</p><div class="fx">The client chooses on screen and signs the choice.</div></div>
+  <div class="it"><h3>Variations priced after the fact</h3><p>The upgrade is built, then priced, then argued. The margin goes into goodwill.</p><div class="fx">Every change becomes a priced variation before work starts.</div></div>
+  <div class="it"><h3>Snags that never close</h3><p>The handover walk finds forty items on paper, and the final payment waits on the last three.</p><div class="fx">Snags pinned on the plan, assigned, photographed closed.</div></div>
+ </div>
+</div></section>
+
+<section id="lab" data-scene="lab">
+ <div class="hd"><div class="k">Interactive</div><h2>Choose. Sign. Hand over.</h2><p>Sample villa majlis. In Choose, the client changes the floor, wall panel, ceiling and lighting and the room behind the page changes with them, while the variation prices itself. Sign it. Then in Snag, pin defects on the plan and close them to release the final payment. Sample prices in AED.</p>
+ <div class="stg" id="stg"></div></div>
+ <div class="g">
+  <div class="c" id="left"></div>
+  <div class="c" id="mid"></div>
+  <div class="c"><div class="lb" id="rl"></div><div class="vo" id="vo"></div><div class="sig2" id="sg"></div><button class="go" id="go"></button><div class="log" id="log" aria-live="polite"></div></div>
+ </div>
+</section>
+
+<section id="ideas" class="pad" data-scene="orbit"><div class="w">
+ <h2>Bigger things we would build with you.</h2>
+ <ol>
+  <li><h3>Client app from first sketch to keys</h3><p>Design approvals, finishes, payments and progress photos in one app with Starbuilder's name on it. High-end clients feel looked after, and they refer.</p></li>
+  <li><h3>Joinery shop drawing and production tracker</h3><p>Every wardrobe, vanity and wall panel from shop drawing to approval to workshop to install, so site never waits on joinery.</p></li>
+  <li><h3>Estimating from your own past jobs</h3><p>Rates for every finish and trade learned from what your projects actually cost, so the next quote is fast and right.</p></li>
+  <li><h3>Subcontractor and supplier portal</h3><p>Marble, glass, MEP and paint subcontractors see their scope, dates and snags without a phone call.</p></li>
+  <li><h3>Project showroom website</h3><p>Every finished villa and office as a page with real finishes and photos, winning the next client before the first meeting.</p></li>
+ </ol>
+</div></section>
+
+<section id="vis" class="pad" data-scene="city"><div class="w">
+ <h2>Starbuilder in 2030.</h2>
+ <div class="y">
+  <div><b>2027</b><h3>Every change signed</h3><p>No variation built before it is priced and approved.</p></div>
+  <div><b>2028</b><h3>Clients who refer</h3><p>The client app turns every villa owner into the next lead.</p></div>
+  <div><b>2029</b><h3>Quotes from real costs</h3><p>Estimates learned from your own finished projects.</p></div>
+  <div><b>2030</b><h3>The fit-out name owners ask for</h3><p>Known across the UAE for interiors delivered exactly as approved.</p></div>
+ </div>
+</div></section>
+
+<section id="how" class="pad" data-scene="wide"><div class="w">
+ <h2>How we would work with Starbuilder.</h2>
+ <div class="g">
+  <div><b>Start with one live project</b><p>Finishes, variations and snags for one villa or office you are running now, in weeks.</p></div>
+  <div><b>Working software every two weeks</b><p>Your project managers and clients use real screens, not slides.</p></div>
+  <div><b>A team that stays</b><p>The same engineers for years on a monthly plan, led by our CTO, an IIT Roorkee graduate who writes the code himself, with an experienced team behind him.</p></div>
+ </div>
+</div></section>
+
+<section id="close" class="pad">
+ <div class="letter"><h2>We would like to be the software team behind Starbuilder.</h2>
+ <p>You are building a high-end fit-out company. We would build what makes every client approval, every variation and every handover clean, as your engineering team, for years, while you grow.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage factory system we built is running in production today.</p>
+ <div class="sig">Mohit</div><div style="font-size:14px">Mohit Meena, The Beyond Horizon · contact@thebeyondhorizon.com</div></div>
+ <p class="fine">A concept made for Starbuilder by The Beyond Horizon. Not affiliated. The career timeline and the fit-out focus come from Rami Mahmoud's public LinkedIn profile. The villa, finishes, prices, variations and snags shown are sample data.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const S=new THREE.Scene();S.background=new THREE.Color(0x1c2621);
+const cam=new THREE.PerspectiveCamera(42,1,.1,200);S.add(new THREE.HemisphereLight(0xfff4e0,0x1c2621,.9));
+const key=new THREE.PointLight(0xffd9a0,40,30);key.position.set(0,5.6,0);S.add(key);const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(6,8,10);S.add(dl);
+const Rm=new THREE.Group();S.add(Rm);
+const floorM=new THREE.MeshStandardMaterial({color:0xe9e3d8,roughness:.25,metalness:.05});const floor=new THREE.Mesh(new THREE.BoxGeometry(14,.2,10),floorM);Rm.add(floor);
+const wallM=new THREE.MeshStandardMaterial({color:0xd8d0c0,roughness:.9});
+const back=new THREE.Mesh(new THREE.BoxGeometry(14,6,.2),wallM);back.position.set(0,3,-5);Rm.add(back);const side=new THREE.Mesh(new THREE.BoxGeometry(.2,6,10),wallM);side.position.set(-7,3,0);Rm.add(side);
+const slatM=new THREE.MeshStandardMaterial({color:0x7a5534,roughness:.6});const slats=[];for(let i=0;i<22;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(.18,5.2,.14),slatM);s.position.set(-4.2+i*.4,2.8,-4.85);Rm.add(s);slats.push(s)}
+const ceilM=new THREE.MeshStandardMaterial({color:0xf1ece2,roughness:.9});const ceil=new THREE.Mesh(new THREE.BoxGeometry(14,.2,10),ceilM);ceil.position.y=6.1;Rm.add(ceil);
+const coveM=new THREE.MeshStandardMaterial({color:0xffe2b0,emissive:0xffcf80,emissiveIntensity:1});const cove=new THREE.Mesh(new THREE.BoxGeometry(10,.08,6.4),coveM);cove.position.y=5.92;Rm.add(cove);
+const sofaM=new THREE.MeshStandardMaterial({color:0x2f4a3c,roughness:.8});
+[[0,-3.6,9,1.6],[-5.4,0,1.6,6]].forEach(s=>{const b=new THREE.Mesh(new THREE.BoxGeometry(s[2],.8,s[3]),sofaM);b.position.set(s[0],.5,s[1]);Rm.add(b);const bk=new THREE.Mesh(new THREE.BoxGeometry(s[2],1,s[3]>s[2]?.4:.4),sofaM);bk.position.set(s[0]+(s[3]>s[2]?-.6:0),1.2,s[1]+(s[3]>s[2]?0:-.6));if(s[3]>s[2])bk.scale.set(1,1,1);Rm.add(bk)});
+const table=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.3,.4,40),new THREE.MeshStandardMaterial({color:0xc9a45c,metalness:.8,roughness:.3}));table.position.set(-.5,.4,0);Rm.add(table);
+/* raw state overlay: scaffold + bare blocks */
+const raw=new THREE.Group();Rm.add(raw);const rawM=new THREE.MeshStandardMaterial({color:0x8b8273,roughness:1,transparent:true,opacity:0});
+for(let i=0;i<8;i++){const p=new THREE.Mesh(new THREE.BoxGeometry(.12,5.8,.12),rawM);p.position.set(-5+i*1.5,2.9,-3);raw.add(p)}const plank=new THREE.Mesh(new THREE.BoxGeometry(11,.12,.8),rawM);plank.position.set(0,3.2,-3);raw.add(plank);
+/* snag pins */
+const pins=[];for(let i=0;i<5;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.18,16,12),new THREE.MeshBasicMaterial({color:0xff6b5b}));p.position.set([-3,2,4,-6,1][i],[2,.1,3,2.4,6][i],[-4.7,1,-4.7,-1,-2][i]);p.scale.setScalar(.001);Rm.add(p);pins.push(p)}
+const city=[];for(let i=0;i<30;i++){const h=3+((i*37)%10);const m=new THREE.Mesh(new THREE.BoxGeometry(3,h,3),new THREE.MeshStandardMaterial({color:0x26332c,transparent:true,opacity:0,emissive:0xc9a45c,emissiveIntensity:.15}));const a=i*2.399,r=22+(i*13)%16;m.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r);S.add(m);city.push(m)}
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+const lerp=(a,b,t)=>a+(b-a)*t;const cp=[-6,2.4,.6,27,7];let rw=0,cy=0;const tc=new THREE.Color();
+function frame(now){const c=now/1000,M=window.SCENE||'wide',X=window.SBX||{floor:0xe9e3d8,slat:0x7a5534,ceil:0xf1ece2,light:0xffcf80,snags:[]};
+ floorM.color.lerp(tc.set(X.floor),.06);slatM.color.lerp(tc.set(X.slat),.06);ceilM.color.lerp(tc.set(X.ceil),.06);coveM.emissive.lerp(tc.set(X.light),.06);key.color.lerp(tc.set(X.light),.06);
+ rw=lerp(rw,M==='raw'?1:0,.04);rawM.opacity=rw;slats.forEach((s,i)=>s.scale.y=lerp(s.scale.y,M==='raw'?(i%3?0.01:.5):1,.05));
+ pins.forEach((p,i)=>{const st=X.snags[i];const on=M==='lab'&&st!==undefined;p.scale.setScalar(lerp(p.scale.x,on?1+.2*Math.sin(c*4+i):.001,.1));p.material.color.set(st===2?0x9fd6a8:0xff6b5b)});
+ cy=lerp(cy,M==='city'?1:0,.03);city.forEach((m,i)=>m.material.opacity=Math.min(1,Math.max(0,cy*1.6-i*.03))*.9);
+ const T={wide:[-6,2.4,.6+Math.sin(c*.06)*.06,27,7],raw:[0,2.6,.25,15,4.5],lab:[2,2.6,.45,15,4.6],orbit:[0,2.6,.3+Math.sin(c*.1)*.5,16,5],city:[0,2,.6,60,30]}[M]||[-6,2.4,.6,27,7];
+ for(let k=0;k<5;k++)cp[k]=lerp(cp[k],T[k],.04);cam.position.set(cp[0]+Math.sin(cp[2])*cp[3],cp[4],Math.cos(cp[2])*cp[3]);cam.lookAt(cp[0]-1,cp[1],-1);
+ R.render(S,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+<script>
+{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)window.SCENE=e.target.dataset.scene}),{rootMargin:'-45% 0px -45% 0px'});$$('[data-scene]').forEach(x=>io.observe(x));
+const ro=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});$$('#pain .it').forEach(l=>ro.observe(l));
+const OPT={floor:['Floor, 62 m²',[['Porcelain, base','#e9e3d8',0],['Statuario marble','#f4f1ec',34000],['Travertine','#d6c3a2',21000],['Nero Marquina','#2b2b2b',29000]]],
+ slat:['Feature wall panel',[['Oak veneer, base','#7a5534',0],['Walnut','#4a2f1f',8600],['Ash, white oiled','#cdbb9c',5200],['Brass inlay','#b88e45',17500]]],
+ ceil:['Ceiling',[['Gypsum, white, base','#f1ece2',0],['Gypsum, warm grey','#c9c1b3',2400],['Timber coffer','#8a6440',19800]]],
+ light:['Cove lighting',[['Warm 3000K, base','#ffcf80',0],['Neutral 4000K','#fff1d8',1900],['Tunable with scenes','#ffb060',6400]]]};
+const SN=[['Veneer joint visible on panel 4','Joinery'],['Floor tile lippage near door','Flooring'],['Paint touch up above slat wall','Paint'],['Sofa niche light not dimming','MEP'],['Access panel misaligned in ceiling','Gypsum']];
+const S={st:'choose',sel:{floor:0,slat:0,ceil:0,light:0},signed:0,vo:0,snags:{}};
+const X={floor:0xe9e3d8,slat:0x7a5534,ceil:0xf1ece2,light:0xffcf80,snags:[]};window.SBX=X;
+const log=[];const say=x=>{log.unshift(new Date().toTimeString().slice(0,5)+'  '+x);$('#log').innerHTML=log.slice(0,6).join('<br>')};
+const delta=()=>Object.keys(OPT).reduce((a,k)=>a+OPT[k][1][S.sel[k]][2],0);
+function sync(){Object.keys(OPT).forEach(k=>X[k]=parseInt(OPT[k][1][S.sel[k]][1].slice(1),16));X.snags=SN.map((_,i)=>S.snags[i]);}
+function stg(){$('#stg').innerHTML=[['choose','1. Choose finishes'],['snag','2. Snag and hand over']].map(s=>`<button class="${S.st===s[0]?'on':''}" data-s="${s[0]}">${s[1]}</button>`).join('');$$('#stg button').forEach(b=>b.onclick=()=>{S.st=b.dataset.s;say(S.st==='snag'?'Handover walk started':'Back to finishes');draw()})}
+function choose(){$('#left').innerHTML='<div class="lb">Client view, villa majlis, sample</div>'+Object.keys(OPT).slice(0,2).map(opt).join('');$('#mid').innerHTML='<div class="lb">&nbsp;</div>'+Object.keys(OPT).slice(2).map(opt).join('');
+ $$('.sw button').forEach(b=>b.onclick=()=>{if(S.signed){say('Variation already signed. Start a new one to change it');return}S.sel[b.dataset.k]=+b.dataset.i;say(OPT[b.dataset.k][0].split(',')[0]+' changed to '+OPT[b.dataset.k][1][+b.dataset.i][0]);draw()});
+ const d=delta();$('#rl').textContent='Variation order VO-07, sample';
+ $('#vo').innerHTML=Object.keys(OPT).filter(k=>S.sel[k]).map(k=>`<div><span>${OPT[k][1][S.sel[k]][0]}</span><span>+${OPT[k][1][S.sel[k]][2].toLocaleString()}</span></div>`).join('')+`<div><span>Programme impact</span><span>${d>40000?'+6 working days':d>0?'+2 working days':'none'}</span></div><div class="t"><span>Variation total</span><span>AED ${d.toLocaleString()}</span></div>`;
+ $('#sg').textContent=S.signed?'Signed by client':'';const b=$('#go');b.disabled=!d||S.signed;b.textContent=S.signed?'Approved, sent to procurement and joinery':d?'Client signs variation':'Change a finish to start a variation';
+ b.onclick=()=>{S.signed=1;S.vo=d;say('VO-07 signed on the client phone, AED '+d.toLocaleString()+'. Marble and veneer orders released');draw()}}
+function opt(k){return `<div class="opt"><h4>${OPT[k][0]}</h4><div class="sw">${OPT[k][1].map((o,i)=>`<button class="${S.sel[k]===i?'on':''}" data-k="${k}" data-i="${i}"><i style="background:${o[1]}"></i>${o[0]}</button>`).join('')}</div></div>`}
+function snag(){const pos=[[120,60],[60,220],[300,70],[60,150],[220,140]];
+ $('#left').innerHTML='<div class="lb">Majlis plan. Click a spot to pin the next snag</div><svg id="plan" viewBox="0 0 400 300"><rect x="20" y="20" width="360" height="260" fill="none" stroke="#c9a45c"/><rect x="40" y="30" width="320" height="16" fill="#7a5534" opacity=".6"/><rect x="30" y="80" width="30" height="170" fill="#2f4a3c"/><rect x="80" y="230" width="260" height="30" fill="#2f4a3c"/><circle cx="200" cy="150" r="34" fill="#c9a45c" opacity=".7"/><path d="M320 280 v-40 a40 40 0 0 1 40 40" fill="none" stroke="#a9a294"/>'+pos.map((p,i)=>S.snags[i]!==undefined?`<g class="pin" data-i="${i}"><circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${S.snags[i]===2?'#9fd6a8':'#ff6b5b'}"/><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" font-size="11" fill="#1c2621" font-weight="700">${i+1}</text></g>`:'').join('')+'</svg>';
+ $('#plan').onclick=e=>{if(e.target.closest('.pin'))return;const n=SN.findIndex((_,i)=>S.snags[i]===undefined);if(n<0){say('All snags pinned');return}S.snags[n]=1;say('Snag '+(n+1)+' pinned with photo, '+SN[n][0].toLowerCase()+', assigned to '+SN[n][1]);draw()};
+ $('#mid').innerHTML='<div class="lb">Snag list</div>'+SN.map((s,i)=>S.snags[i]===undefined?'':`<div class="fixs" style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px"><span><b>${i+1}.</b> ${s[0]}<br><small style="color:#a9a294">${s[1]}</small></span><button data-i="${i}" style="border:1px solid ${S.snags[i]===2?'#9fd6a8':'var(--brs)'};background:transparent;color:${S.snags[i]===2?'#9fd6a8':'var(--brs)'};font:700 13px Mulish;padding:6px 10px;cursor:pointer;align-self:start">${S.snags[i]===2?'Closed':'Close with photo'}</button></div>`).join('')||'<p style="color:#a9a294">Click the plan to pin snags found on the walk.</p>';
+ $$('#mid button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(S.snags[i]===2)return;S.snags[i]=2;say('Snag '+(i+1)+' closed by '+SN[i][1]+', after photo attached');draw()});
+ const open=SN.filter((_,i)=>S.snags[i]===1).length,closed=SN.filter((_,i)=>S.snags[i]===2).length;
+ $('#rl').textContent='Handover, sample';$('#vo').innerHTML=`<div><span>Snags pinned</span><span>${open+closed}</span></div><div><span>Open</span><span>${open}</span></div><div><span>Closed with photos</span><span class="neg">${closed}</span></div><div class="t"><span>Final payment</span><span>${open+closed&&!open?'Released':'Held'}</span></div>`;
+ $('#sg').textContent=(open+closed&&!open)?'Accepted by client':'';const b=$('#go');b.disabled=!(open+closed)||open>0;b.textContent=open>0?open+' snag'+(open>1?'s':'')+' still open':(open+closed)?'Handover certificate issued':'Pin snags on the plan first';b.onclick=()=>say('Handover certificate signed, final payment invoice sent, 12 month defects period started')}
+function draw(){sync();stg();S.st==='choose'?choose():snag()}say('Majlis loaded at base finishes');draw();
+}
+</script>
+</body>
+</html>
