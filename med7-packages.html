@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MED7 · package to booked visit at the right clinic, built by The Beyond Horizon</title>
+<meta name="description" content="Pick a package, the MED7 clinic that suits you and a real time, then a follow up after the visit. One WhatsApp that reaches a person. Built by The Beyond Horizon for MED7 Clinic. Sample data.">
+<meta property="og:title" content="MED7 · package to booked visit">
+<meta property="og:description" content="Tap through it like a patient from your package ads. Sample data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8f3;--card:#fff;--ink:#132017;--mute:#66756b;--g:#7bbf2a;--g2:#eef7e2;--t:#0aa5c7;--t2:#e0f5fa;--d:#1f4d2b;--line:#dfe8dc;--ok:#2a8a4f;--red:#c4472f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(244,248,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-weight:800;font-size:19px;color:var(--d)}
+.brand span{color:var(--g)}
+.tag{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.hero{padding:80px 0 60px}
+.kicker{color:var(--t);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+h1{font-weight:800;font-size:clamp(38px,5.6vw,78px);line-height:1.02;margin:18px 0 24px;max-width:16ch;letter-spacing:-.02em;color:var(--d)}
+h1 span{color:var(--t)}
+.lead{font-size:clamp(16px,1.4vw,19px);color:#3f5046;max-width:60ch}
+.fix{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.fix div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13.5px}
+.fix b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.fix .bad b{color:var(--red)}.fix .good b{color:var(--ok)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-weight:800;font-size:clamp(28px,3.6vw,46px);line-height:1.08;margin-bottom:12px;letter-spacing:-.01em;color:var(--d)}
+.sub{color:#4c5c52;max-width:64ch;margin-bottom:34px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.card.a h3{color:var(--red)}.card.b h3{color:var(--ok)}
+.step{display:flex;gap:12px;padding:10px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.step:first-of-type{border-top:0}
+.step em{font-style:normal;color:var(--mute);min-width:76px}
+.prod{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:start}
+.prod>*{min-width:0}
+.phone{width:100%;background:var(--d);border-radius:38px;padding:12px;box-shadow:0 30px 70px rgba(31,77,43,.22)}
+.screen{background:var(--bg);border-radius:28px;overflow:hidden;height:700px;display:flex;flex-direction:column;position:relative}
+.sbar{padding:16px 18px 12px;display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid var(--line)}
+.sbar small{font-size:12px;color:var(--mute)}
+.prog{display:flex;gap:4px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.prog i{flex:1;height:4px;border-radius:99px;background:#e3ebe0}
+.prog i.on{background:var(--g)}
+.pane{flex:1;overflow-y:auto;padding:16px 16px 80px}
+.q{font-weight:700;font-size:19px;line-height:1.2;margin-bottom:4px}
+.hint{font-size:12.5px;color:var(--mute);margin-bottom:12px}
+.pk{display:flex;justify-content:space-between;align-items:center;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:7px;cursor:pointer;font-family:inherit;color:inherit;text-align:left}
+.pk b{font-size:14px;font-weight:600}
+.pk small{display:block;font-size:11.5px;color:var(--mute)}
+.pk .p{text-align:right;font-weight:800;color:var(--d)}
+.pk .p s{display:block;font-weight:400;font-size:11px;color:#9aa79f}
+.pk.sel{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+.cl{display:grid;gap:7px}
+.cl button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:600 13px Sora;cursor:pointer;color:var(--ink);text-align:left}
+.cl button.sel{border-color:var(--t);background:#f0fbfd;box-shadow:inset 0 0 0 1px var(--t)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.slots button{border:1.5px solid var(--line);background:#fff;border-radius:10px;height:40px;font:700 13px Sora;cursor:pointer;color:var(--ink)}
+.slots button.sel{background:var(--t);border-color:var(--t);color:#fff}
+.slots button:disabled{color:#c3cdc6;text-decoration:line-through;cursor:not-allowed}
+.bt{width:100%;border:0;border-radius:12px;height:46px;font:700 14px Sora;cursor:pointer;background:var(--g);color:#0f2a12;margin-top:12px}
+.bt:disabled{opacity:.35;cursor:not-allowed}
+.bt.alt{background:#fff;color:var(--d);box-shadow:inset 0 0 0 1.5px var(--d)}
+.back{background:none;border:0;color:var(--mute);font:600 12.5px Sora;cursor:pointer;margin-top:10px}
+.done{background:#e8f6ec;border:1px solid #c3e5cd;color:#1d6a3a;border-radius:12px;padding:12px;font-weight:700;font-size:13.5px;margin-bottom:10px}
+.wa{background:#ece5dd;border-radius:14px;padding:12px;margin-top:10px}
+.bub{background:#fff;border-radius:10px;padding:9px 11px;font-size:13px;margin-bottom:8px}
+.bub.me{background:#d9fdd3;margin-left:auto;max-width:80%}
+.bub small{display:block;color:#999;font-size:11px;margin-top:3px;text-align:right}
+.float{position:absolute;right:14px;bottom:14px;background:#25d366;color:#fff;border:0;border-radius:99px;padding:10px 14px;font:700 12.5px Sora;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.con{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.con .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.con .hd b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--d)}
+.con .hd span{font-size:12px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.kpis div{padding:14px 18px;border-right:1px solid var(--line)}
+.kpis div:last-child{border-right:0}
+.kpis b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;transition:color .4s;color:var(--d)}
+.kpis span{font-size:11.5px;color:var(--mute)}
+.brs{padding:14px 18px;border-bottom:1px solid var(--line)}
+.brs h5,.cols h5{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.br{display:grid;grid-template-columns:190px 1fr 34px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:7px}
+.br .bar{height:10px;border-radius:99px;background:#eef3ec;overflow:hidden}
+.br .bar i{display:block;height:100%;background:var(--g);transition:width .5s}
+.br.fl .bar i{background:var(--t)}
+.br span:last-child{text-align:right;color:var(--mute)}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+.cols>div{padding:14px 18px}
+.cols>div:first-child{border-right:1px solid var(--line)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;padding:8px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}
+.li.new{background:var(--t2);margin:0 -8px;padding:8px;border-radius:8px}
+.li small{color:var(--mute)}
+.pill{font-size:11px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--g2);color:#3c6a12;white-space:nowrap}
+.pill.t{background:var(--t2);color:#077b94}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--d);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;transition:.35s;z-index:50;max-width:92vw}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.idea{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.idea .n{font-weight:800;color:var(--g);font-size:26px;line-height:1;margin-bottom:10px}
+.idea b{display:block;font-size:16px;margin-bottom:8px}
+.idea p{color:#4c5c52;font-size:14.5px}
+.years{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.years div{padding:24px;border-right:1px solid var(--line)}
+.years div:last-child{border-right:0}
+.years em{font-style:normal;color:var(--t);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.years p{margin-top:8px;color:#3f5046}
+footer{padding:80px 0 100px;border-top:1px solid var(--line)}
+.note{color:var(--mute);font-size:13.5px;margin-top:20px}
+@media (max-width:980px){.prod{grid-template-columns:minmax(0,1fr)}.phone{max-width:420px;margin:0 auto}.two,.grid3,.years{grid-template-columns:1fr}.years div{border-right:0;border-bottom:1px solid var(--line)}.kpis{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.cols>div:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:600px){.tag{display:none}.kpis b{font-size:22px}.phone{padding:9px;border-radius:32px}.screen{height:660px}.br{grid-template-columns:120px 1fr 30px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand">MED<span>7</span> Clinic</div><div class="tag">Built for MED7 by The Beyond Horizon · sample data</div></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">Packages across Dubai, Sharjah and Ajman</div>
+  <h1>The package ad works. Now let the <span>tap</span> work too.</h1>
+  <p class="lead">You already list 41 priced packages and run ads for them. Here a patient picks a package, then the MED7 clinic that suits her and a real time, in one flow. The green chat button reaches a person. And after the visit, she hears about the next step, so a 99 dirham check becomes a regular patient.</p>
+  <div class="fix">
+    <div class="bad"><b>Today</b>Chat with us opens WhatsApp to 971 800 6337</div>
+    <div class="good"><b>With this</b>Chat with us reaches a real WhatsApp inbox, routed to the right clinic</div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>From the Physio Spinal Care ad to the visit.</h2>
+  <p class="sub">Same patient, same ad. Left is today's path, right is with this system.</p>
+  <div class="two">
+    <div class="card a"><h3>Today</h3>
+      <div class="step"><em>Ad</em>Opens the site, taps the green chat button. The chat goes nowhere</div>
+      <div class="step"><em>Booking</em>Asked to choose one of 10 doctors, none shows a clinic</div>
+      <div class="step"><em>Ajman</em>She cannot tell if the doctor is near her and gives up</div>
+      <div class="step"><em>After</em>No follow up on the 3 sessions in the package</div>
+    </div>
+    <div class="card b"><h3>With this system</h3>
+      <div class="step"><em>Ad</em>Picks the package, then the clinic that suits her</div>
+      <div class="step"><em>Booking</em>Sees real times at that clinic and books in one go</div>
+      <div class="step"><em>Before</em>WhatsApp confirmation with the clinic address and map</div>
+      <div class="step"><em>After</em>Sessions 2 and 3 offered right after session 1</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="product"><div class="wrap">
+  <h2>Tap through it like a patient.</h2>
+  <p class="sub">This is working. Pick a package, a clinic and a time, then try the green chat button. Watch the owner screen. Packages, prices and clinic names come from your site. Times, patients and counts are sample data.</p>
+  <div class="prod">
+    <div class="phone"><div class="screen">
+      <div class="sbar"><div class="brand" style="font-size:17px">MED<span>7</span></div><small id="who">Packages</small></div>
+      <div class="prog" id="prog"><i></i><i></i><i></i></div>
+      <div class="pane" id="pane"></div>
+      <button class="float" id="chat">Need help? Chat with us</button>
+    </div></div>
+    <div class="con">
+      <div class="hd"><b>MED7 · owner screen</b><span>Today · all clinics</span></div>
+      <div class="kpis">
+        <div><b id="k1">47</b><span>packages booked</span></div>
+        <div><b id="k2">19</b><span>WhatsApp chats answered</span></div>
+        <div><b id="k3">12</b><span>follow up sessions booked</span></div>
+        <div><b id="k4">7</b><span>clinics on one screen</span></div>
+      </div>
+      <div class="brs"><h5>Bookings by clinic today</h5><div id="brs"></div></div>
+      <div class="cols">
+        <div><h5>Package bookings by ad</h5><div id="ads"></div></div>
+        <div><h5>WhatsApp inbox, routed</h5><div id="inbox"></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What else it does for MED7</h2>
+  <p class="sub">Small fixes first, then the pieces that make seven clinics feel like one.</p>
+  <div class="grid3">
+    <div class="idea"><div class="n">01</div><b>Every contact button works</b><p>The chat button, the call link and the patient portal link all go where they say, on every page, tested from a phone.</p></div>
+    <div class="idea"><div class="n">02</div><b>One Facebook page</b><p>The footer links to the MED7 Clinics page that runs your ads, so a patient who checks you out sees the same page.</p></div>
+    <div class="idea"><div class="n">03</div><b>Doctors with their clinic</b><p>Every doctor card shows the clinic and emirate, and the booking can start from the clinic or from the doctor.</p></div>
+    <div class="idea"><div class="n">04</div><b>Packages that lead somewhere</b><p>A wellness package result leads to the right specialist, a physio package to the next block of sessions.</p></div>
+    <div class="idea"><div class="n">05</div><b>Reviews for each clinic</b><p>After a good visit, one tap to review that clinic, so your page shows more than 0 reviews.</p></div>
+    <div class="idea"><div class="n">06</div><b>Each ad and its revenue</b><p>Every booked package traced back to the ad, so spend moves to the packages that pay.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Where this goes</h2>
+  <p class="sub">We would like to be MED7's tech team for years, not a one time vendor. Our CTO is an IIT Roorkee graduate who still writes the code himself.</p>
+  <div class="years">
+    <div><em>First week</em><p>The chat button, call link, portal link and Facebook link fixed on every page.</p></div>
+    <div><em>First quarter</em><p>Package booking with clinic and real time, one WhatsApp inbox routed to each clinic, follow ups after visits.</p></div>
+    <div><em>After that</em><p>A real patient portal with results and bookings, and every new clinic on the same system.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="kicker">The Beyond Horizon</div>
+  <h2 style="margin-top:14px">Which part would help MED7 most?</h2>
+  <p class="sub" style="margin-top:8px">Reply in the same chat. We are a software team in India building for businesses in the UAE.</p>
+  <p class="note">Packages, prices and the seven clinic names come from med7clinic.ae as checked on 10 December 2026. Times, patients and counts are sample data to show how it works.</p>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+history.scrollRestoration='manual';
+window.addEventListener('load',function(){window.scrollTo(0,0)});
+window.addEventListener('pageshow',function(){window.scrollTo(0,0)});
+var PK=[['sp','Physio Spinal Care Package','Physiotherapy',399,999],['ew','MED7 Essential Wellness Package','Health and wellness',99,1899],['hf','Hydra-Facial Package','Aesthetics',399,899],['wc','Women Care Package','Gynecology',199,699],['sc','Scaling and Polishing','Dental',99,599],['bj','Bone and Joint Care Package','Orthopedics',149,599]];
+var CL=['MED7 Medze Clinic','MED7 Nasser Clinic','MED7 Al Shifa Al Khaleeji, DIP','MED7 Lotus Medical Center','MED7 Faith Jabal Medical Centre','MED7 Al Arif Medical Centre','MED7 Cost Care Medical Center'];
+var BR=[9,7,6,8,5,7,5];
+var ADS=[['Physio Spinal Care ad',14],['Essential Wellness ad',19],['Hydra-Facial ad',8]];
+var INBOX=[['Is the spinal package still 399?','MED7 Nasser Clinic'],['Need a dentist Friday','MED7 Lotus Medical Center']];
+var S={i:0,pk:'sp',cl:null,slot:null,booked:false,chat:false};
+function $(s){return document.querySelector(s)}
+function pk(){return PK.filter(function(x){return x[0]===S.pk})[0]}
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},2600)}
+function bump(id,d){var el=$('#'+id);el.textContent=(+el.textContent+d);el.style.color='#0aa5c7';setTimeout(function(){el.style.color=''},1200)}
+function drawBR(f){var mx=Math.max.apply(null,BR);$('#brs').innerHTML=CL.map(function(c,i){return '<div class="br'+(i===f?' fl':'')+'"><span>'+c.replace('MED7 ','')+'</span><div class="bar"><i style="width:'+(BR[i]/mx*100)+'%"></i></div><span>'+BR[i]+'</span></div>'}).join('')}
+function drawAds(){$('#ads').innerHTML=ADS.map(function(a){return '<div class="li"><span>'+a[0]+'</span><span class="pill">'+a[1]+'</span></div>'}).join('')}
+function drawInbox(){$('#inbox').innerHTML=INBOX.map(function(m){return '<div class="li'+(m[2]?' new':'')+'"><span>'+m[0]+'<br><small>to '+m[1]+'</small></span><span class="pill t">'+(m[2]||'answered')+'</span></div>'}).join('')}
+function render(){
+ [].forEach.call(document.querySelectorAll('#prog i'),function(e,k){e.className=k<=Math.min(S.i,2)?'on':''});
+ $('#who').textContent=['Packages','Clinic','Time'][Math.min(S.i,2)];
+ var h='',x=pk();
+ if(S.i===0){h+='<div class="q">Choose a package</div><div class="hint">Prices from your packages page</div>';PK.forEach(function(p){h+='<button class="pk'+(S.pk===p[0]?' sel':'')+'" data-p="'+p[0]+'"><span><b>'+p[1]+'</b><small>'+p[2]+'</small></span><span class="p">AED '+p[3]+'<s>AED '+p[4].toLocaleString()+'</s></span></button>'});h+='<button class="bt" id="nx">Choose a clinic</button>'}
+ else if(S.i===1){h+='<div class="q">Which MED7 clinic suits you?</div><div class="hint">'+x[1]+' is available at all of them</div><div class="cl">'+CL.map(function(c,i){return '<button data-c="'+i+'" class="'+(S.cl===i?'sel':'')+'">'+c+'</button>'}).join('')+'</div><button class="bt" id="nx"'+(S.cl===null?' disabled':'')+'>See times</button><button class="back" id="bk">Back</button>'}
+ else if(!S.booked){h+='<div class="q">Tomorrow at '+CL[S.cl].replace('MED7 ','')+'</div><div class="hint">'+x[1]+' · AED '+x[3]+'</div><div class="slots">'+['09:00','10:30','12:00','16:00','18:30','20:00'].map(function(t,i){var busy=(i+S.cl)%4===0;return '<button data-s="'+t+'"'+(busy?' disabled':'')+' class="'+(S.slot===t?'sel':'')+'">'+t+'</button>'}).join('')+'</div><button class="bt" id="cf"'+(S.slot?'':' disabled')+'>Book for AED '+x[3]+'</button><button class="back" id="bk">Back</button>'}
+ else {h+='<div class="done">Booked · '+x[1]+', tomorrow '+S.slot+', '+CL[S.cl]+'</div><div class="wa"><div class="bub">Hello, your '+x[1]+' is booked for tomorrow at '+S.slot+' at '+CL[S.cl]+'. Here is the location on the map. Reply here if you need to change the time.<small>MED7 · now</small></div>'+(S.pk==='sp'?'<div class="bub">After your first session, we will hold sessions 2 and 3 for you in the same week.<small>MED7 · now</small></div>':'')+'</div><button class="bt alt" id="again">Book another</button>'}
+ if(S.chat)h+='<div class="wa"><div class="bub me">Hi, does the package include an X-ray?<small>now</small></div><div class="bub">Hello, this is MED7 '+(S.cl!==null?CL[S.cl].replace('MED7 ',''):'Nasser Clinic')+'. The physio package covers the sessions, and the doctor will advise if an X-ray is needed. Shall I book you?<small>MED7 · 1 min</small></div></div>';
+ $('#pane').innerHTML=h;bind();
+}
+function keep(){var p=$('#pane'),y=p.scrollTop;render();$('#pane').scrollTop=y}
+function bind(){
+ [].forEach.call(document.querySelectorAll('[data-p]'),function(b){b.onclick=function(){S.pk=b.dataset.p;keep()}});
+ [].forEach.call(document.querySelectorAll('[data-c]'),function(b){b.onclick=function(){S.cl=+b.dataset.c;keep()}});
+ [].forEach.call(document.querySelectorAll('[data-s]'),function(b){b.onclick=function(){S.slot=b.dataset.s;keep()}});
+ var nx=$('#nx');if(nx)nx.onclick=function(){S.i++;render();$('#pane').scrollTop=0};
+ var bk=$('#bk');if(bk)bk.onclick=function(){S.i--;render()};
+ var cf=$('#cf');if(cf)cf.onclick=function(){S.booked=true;BR[S.cl]++;drawBR(S.cl);bump('k1',1);var a=S.pk==='sp'?0:S.pk==='ew'?1:S.pk==='hf'?2:-1;if(a>=0){ADS[a][1]++;drawAds()}render();toast('Package booked at '+CL[S.cl].replace('MED7 ','')+', straight from the ad')};
+ var ag=$('#again');if(ag)ag.onclick=function(){S={i:0,pk:'ew',cl:null,slot:null,booked:false,chat:S.chat};render()};
+}
+$('#chat').onclick=function(){if(S.chat)return;S.chat=true;bump('k2',1);INBOX.unshift(['Does the package include an X-ray?',S.cl!==null?CL[S.cl]:'MED7 Nasser Clinic','answered in 1 min']);INBOX.pop();drawInbox();keep();var p=$('#pane');p.scrollTop=p.scrollHeight;toast('The chat button now reaches a person at the right clinic')};
+drawBR();drawAds();drawInbox();render();
+})();
+</script>
+</body>
+</html>
