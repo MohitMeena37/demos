@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Neurohab, every session a step the family can see. A working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#5a0f4e;--deep:#2e0a29;--gold:#c2903a;--cream:#fbf6f0;--sand:#efe4d8;--ink:#2a1a27;--mute:#6f5f6b;--ok:#2f7a5b;--warn:#c4553d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.62 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(251,246,240,.97) 0,rgba(251,246,240,.88) 40%,rgba(251,246,240,.05) 76%)}
+main,header,.note,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:"Young Serif",serif;font-weight:400;margin:0;line-height:1.13;color:var(--deep)}
+h1{font-size:clamp(2.4rem,5.4vw,4.7rem);max-width:14ch}h2{font-size:clamp(1.8rem,3.4vw,2.9rem);max-width:19ch}h3{font-size:1.25rem}
+p{margin:.65em 0;max-width:58ch}
+.note{font-size:.78rem;background:var(--deep);color:#f4e7d2;padding:.45rem 1rem;text-align:center;font-weight:500}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1.2rem,5vw,4.5rem)}
+.mark{font-family:"Young Serif",serif;color:var(--plum);font-size:1.25rem}.mark small{display:block;font:500 .72rem "Instrument Sans";color:var(--gold);letter-spacing:.2em}.by{font-size:.82rem;color:var(--mute)}
+section{padding:clamp(4rem,9vh,7rem) clamp(1.2rem,5vw,4.5rem)}
+.hero{min-height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:center;padding-top:1rem}.hero p{font-size:1.14rem;color:#4b3a47}
+.btn{display:inline-block;background:var(--plum);color:#fff;padding:.82rem 1.5rem;border-radius:14px;font:600 .95rem "Instrument Sans";text-decoration:none;border:2px solid var(--plum);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px var(--plum)}.btn.ln{background:transparent;color:var(--plum)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+.nums{display:flex;flex-wrap:wrap;gap:2.2rem 3rem;margin-top:2rem;max-width:900px}.nums div{max-width:170px}
+.nums b{display:block;font:400 clamp(2.3rem,4.6vw,3.6rem)/1 "Young Serif",serif;color:var(--plum)}.nums span{font-size:.9rem;color:var(--mute)}
+.mq{margin:2.6rem calc(-1*clamp(1.2rem,5vw,4.5rem)) 0;overflow:hidden;background:var(--plum);padding:.8rem 0}
+.mq div{display:inline-block;white-space:nowrap;animation:mq 50s linear infinite;color:#f4e7d2;font-family:"Young Serif",serif;font-size:1.05rem}.mq i{font-style:normal;color:var(--gold);margin:0 1rem}@keyframes mq{to{transform:translateX(-50%)}}
+.pain{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);max-width:1150px}.pain .pin{position:sticky;top:18vh;align-self:start}
+.lk{padding:1.4rem 1.5rem;border-radius:20px;background:rgba(255,255,255,.72);border:1px solid var(--sand);margin-bottom:1rem;opacity:.45;transform:scale(.98);transition:all .5s}
+.lk.on{opacity:1;transform:none;border-color:var(--plum);box-shadow:0 20px 40px -28px var(--plum)}.lk .fix{color:var(--ok);font-weight:600;font-size:.95rem}
+.prod{background:rgba(251,246,240,.8);backdrop-filter:blur(2px);border-block:1px solid var(--sand)}
+.mode{display:inline-flex;background:var(--sand);border-radius:14px;padding:4px;margin-top:1rem}.mode button{border:0;background:transparent;padding:.5rem 1rem;border-radius:11px;font:600 .86rem "Instrument Sans";color:var(--mute);cursor:pointer}.mode button.on{background:var(--plum);color:#fff}
+.weeks{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;max-width:1150px;margin:1.6rem 0 1.2rem}
+.wk{background:#fff;border:1px solid var(--sand);border-radius:12px;padding:.4rem .3rem .5rem;text-align:center;font-size:.7rem;color:var(--mute);transition:border-color .4s}
+.wk.cur{border-color:var(--plum)}.wk b{display:flex;gap:3px;justify-content:center;margin-top:.3rem}
+.wk i{width:9px;height:14px;border-radius:5px 5px 4px 4px;background:var(--sand);transition:background .5s,transform .5s}.wk i.d{background:var(--gold);transform:translateY(-2px)}.wk i.u{background:#d9b9b0}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:1.4rem;max-width:1150px}
+.card{background:#fff;border:1px solid var(--sand);border-radius:24px;padding:1.5rem 1.6rem;min-height:390px;box-shadow:0 30px 60px -40px rgba(46,10,41,.5)}
+.card p{color:#57465a;font-size:.96rem}.when{font-size:.8rem;font-weight:700;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 .9rem}.chip{border:1.5px solid var(--sand);background:var(--cream);border-radius:12px;padding:.45rem .85rem;font:600 .85rem "Instrument Sans";color:var(--ink);cursor:pointer;transition:all .2s}
+.chip.on{background:var(--plum);color:#fff;border-color:var(--plum)}.q{font-weight:700;font-size:.88rem;margin-top:.4rem}
+.go{background:var(--plum);color:#fff;border:0;border-radius:14px;padding:.75rem 1.3rem;font:700 .92rem "Instrument Sans";cursor:pointer;margin-top:.5rem}.go[disabled]{opacity:.35;cursor:not-allowed}
+.goal{display:grid;grid-template-columns:1fr 150px;gap:.8rem;align-items:center;padding:.5rem 0;border-bottom:1px dashed var(--sand);font-weight:600;font-size:.92rem}
+.goal div{height:10px;border-radius:9px;background:var(--sand);overflow:hidden}.goal u{display:block;height:100%;background:var(--ok);width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.sch{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem;margin:.8rem 0}.sch div{border-radius:12px;padding:.45rem .4rem;font-size:.72rem;font-weight:600;background:var(--cream);border:1px solid var(--sand);min-height:62px;animation:pop .5s both}
+.sch .p{background:#f3e3f0;border-color:#d9b6d3}.sch .s{background:#fbefd9;border-color:#e6cd98}.sch .o{background:#e2f1ea;border-color:#b5d8c7}.sch .h{background:var(--deep);color:#f4e7d2;border-color:var(--deep)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.nt{border-left:3px solid var(--gold);padding:.5rem .9rem;margin:.6rem 0;background:var(--cream);border-radius:0 14px 14px 0;font-size:.9rem;animation:pop .5s both}.nt b{color:var(--plum)}.nt small{display:block;color:var(--mute);font-size:.76rem}
+.clip{display:inline-flex;align-items:center;gap:.5rem;background:var(--deep);color:#f4e7d2;border-radius:12px;padding:.4rem .8rem;font-size:.78rem;font-weight:600;margin-top:.3rem}.clip::before{content:"";border-left:9px solid var(--gold);border-block:6px solid transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.7rem 0}.two div{border-radius:16px;padding:.8rem .9rem;font-size:.86rem;border:1.5px solid var(--sand)}.two .a{border-color:var(--warn)}.two .b{border-color:var(--ok)}
+.desk{background:var(--deep);color:#f4e7d2;border-radius:24px;padding:1.4rem 1.5rem}.desk h3{color:#fff;font-size:1.15rem}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1rem 0}.kp b{display:block;font:400 1.9rem/1 "Young Serif",serif;color:var(--gold);transition:color .4s}.kp b.up{color:#9fe0c0}.kp span{font-size:.78rem;color:#d9c5d4}
+.log{font-size:.8rem;color:#d9c5d4;border-top:1px solid rgba(244,231,210,.2);padding-top:.7rem}.log div{padding:.15rem 0;animation:pop .4s both}
+.mods{height:300vh;padding:0}.mods .hold{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:0 clamp(1.2rem,5vw,4.5rem)}
+.rail{display:flex;gap:1.1rem;margin-top:1.8rem;will-change:transform}
+.mod{flex:0 0 290px;background:#fff;border:1px solid var(--sand);border-radius:22px;padding:1.2rem 1.3rem;box-shadow:0 24px 48px -36px rgba(46,10,41,.6)}.mod p{font-size:.9rem;color:var(--mute)}
+.mod .n{font:400 2.2rem/1 "Young Serif",serif;color:var(--sand);-webkit-text-stroke:1px var(--gold);margin-bottom:.5rem}
+.tl{max-width:840px;margin-top:1.8rem}.yr{display:grid;grid-template-columns:104px 1fr;gap:1.2rem;padding:1.2rem 1.4rem;background:rgba(255,255,255,.82);border:1px solid var(--sand);border-radius:20px;margin-bottom:.8rem}.yr b{font:400 1.9rem "Young Serif",serif;color:var(--plum)}.yr p{margin:.2em 0;font-size:.96rem}
+.big{font:400 clamp(1.45rem,2.7vw,2.3rem)/1.3 "Young Serif",serif;max-width:25ch;color:var(--deep)}.big b{color:var(--plum);font-weight:400;border-bottom:3px solid var(--gold)}
+.bars{max-width:600px;margin-top:1.4rem;background:rgba(255,255,255,.85);border:1px solid var(--sand);border-radius:20px;padding:1rem 1.3rem}.bars div{display:grid;grid-template-columns:150px 1fr 30px;gap:.8rem;align-items:center;padding:.3rem 0;font-size:.88rem}
+.bars i{height:9px;border-radius:9px;background:var(--plum);width:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}.bars.on i{width:calc(var(--w)*1.5%)}.bars em{font-style:normal;color:var(--mute);text-align:right}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:1050px;margin-top:1.5rem}.work>div{background:rgba(255,255,255,.85);border:1px solid var(--sand);border-radius:20px;padding:1.2rem 1.3rem}
+.letter{max-width:660px;background:var(--deep);color:#f4e7d2;border-radius:24px;padding:2.1rem}.letter h3{color:var(--gold)}.letter p{color:#eadfe6}
+footer{padding:2rem clamp(1.2rem,5vw,4.5rem);font-size:.8rem;color:var(--mute)}
+@media(max-width:860px){.veil{background:rgba(251,246,240,.86)}.pain,.stage,.two{grid-template-columns:1fr}.pain .pin{position:static}.weeks{grid-template-columns:repeat(6,1fr)}.work{grid-template-columns:1fr}.mods{height:auto}.mods .hold{position:static;height:auto;padding-block:4rem}.rail{overflow-x:auto;transform:none!important;padding-bottom:1rem}.yr{grid-template-columns:64px 1fr}.sch{grid-template-columns:repeat(3,1fr)}.goal{grid-template-columns:1fr 90px}.bars div{grid-template-columns:110px 1fr 28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<canvas id="gl"></canvas><div class="veil"></div>
+<div class="note">Concept prepared for Dr Safeenas Wellness Clinic by The Beyond Horizon. Not affiliated. Sample data only. Not medical advice.</div>
+<header><div class="mark">Neurohab<small>DR SAFEENAS WELLNESS CLINIC</small></div><div class="by">a working concept by The Beyond Horizon</div></header>
+<main>
+<section class="hero" data-scene="hero">
+<h1 class="rv">Every session is a step. The family should see every one.</h1>
+<p class="rv">Neurohab brings physiotherapy, occupational therapy and speech therapy to a person relearning how to stand, walk and speak. The bars behind this page are his twelve weeks. Each footprint is one session, and it turns gold when his family has seen it.</p>
+<p class="rv"><a class="btn" href="#year">Walk one family through 12 weeks</a> <a class="btn ln" href="#leaks">Where families lose the thread</a></p>
+</section>
+
+<section data-scene="stakes">
+<h2 class="rv">What the clinic already carries</h2>
+<div class="nums rv"><div><b data-n="30">0</b><span>years of healthcare behind the name</span></div><div><b data-n="3">0</b><span>hospitals in Kochi it grew from</span></div><div><b data-n="13">0</b><span>conditions on the Neurohab page</span></div><div><b data-n="70">0</b><span>home care professionals, on call 24/7</span></div></div>
+<div class="mq"><div>Stroke Recovery and Rehabilitation<i>●</i>Physiotherapy<i>●</i>Occupational Therapy and Biofeedback<i>●</i>Speech and Swallowing Therapy<i>●</i>Parkinsons Disease Management<i>●</i>Post Accident Rehabilitation<i>●</i>Clinical Psychology<i>●</i>Treat U At Home<i>●</i>CANDLE<i>●</i>Stroke Recovery and Rehabilitation<i>●</i>Physiotherapy<i>●</i>Occupational Therapy and Biofeedback<i>●</i>Speech and Swallowing Therapy<i>●</i>Parkinsons Disease Management<i>●</i>Post Accident Rehabilitation<i>●</i>Clinical Psychology<i>●</i>Treat U At Home<i>●</i>CANDLE<i>●</i></div></div>
+</section>
+
+<section id="leaks" data-scene="pain"><div class="pain">
+<div class="pin"><h2>Where a family loses the thread</h2><p>Rehabilitation is weeks of small wins. Today most of them happen where the family cannot see.</p></div>
+<div>
+<div class="lk"><h3>Fifty characters to describe a stroke</h3><p>The free consultation form asks for a name, a phone number and a message that stops at 50 characters. The therapist learns nothing before the first call.</p><p class="fix">With this, an intake that asks what the team needs to know.</p></div>
+<div class="lk"><h3>Four therapies, no plan to hold</h3><p>Physiotherapy, occupational therapy, speech and swallowing, psychology. The site has no patient login, so the plan lives with each therapist.</p><p class="fix">With this, one plan with goals the whole family can read.</p></div>
+<div class="lk"><h3>The daughter abroad sees nothing</h3><p>A clinic with roots in Kochi treats families whose children live in another city or another country. They hear about progress on a phone call, if someone remembers to make it.</p><p class="fix">With this, a short note and a clip after every session.</p></div>
+<div class="lk"><h3>Home and clinic are two worlds</h3><p>Treat U At Home has its own number and its own email. A physiotherapy visit at home and a session at the clinic are booked in two places.</p><p class="fix">With this, one record wherever the session happens.</p></div>
+</div></div></section>
+
+<section id="year" class="prod" data-scene="prod">
+<h2 class="rv">Walk one family through twelve weeks</h2>
+<p class="rv">This part works. Make each choice and watch the weeks, the bars behind and the clinic desk change.</p>
+<div class="mode"><button id="mA" class="on">With the family in the loop</button><button id="mB">The same weeks today</button></div>
+<div class="weeks" id="weeks"></div>
+<div class="stage"><div class="card" id="card"></div>
+<aside class="desk"><h3>Neurohab desk, this morning</h3>
+<div class="kp"><div><b id="k1">38</b><span>programmes running</span></div><div><b id="k2">54</b><span>sessions today</span></div><div><b id="k3">9</b><span>home visits on the road</span></div><div><b id="k4">3</b><span>families who have gone quiet</span></div></div>
+<div class="log" id="log"><div>Waiting for a new enquiry.</div></div></aside></div>
+</section>
+
+<section class="mods" data-scene="mods" id="mods"><div class="hold">
+<h2>Everything the clinic would run on</h2>
+<div class="rail" id="rail">
+<div class="mod"><div class="n">1</div><h3>Family app</h3><p>The plan, the next session and a note after every visit, for everyone the family adds.</p></div>
+<div class="mod"><div class="n">2</div><h3>Intake that listens</h3><p>What happened, when, what he can do today and who decides. The therapist reads it before the first call.</p></div>
+<div class="mod"><div class="n">3</div><h3>Goal ladder</h3><p>Goals in the family's words, with the team's measure behind each one.</p></div>
+<div class="mod"><div class="n">4</div><h3>Session notes and clips</h3><p>Two lines and twenty seconds of video from the therapist's phone, sent with one tap.</p></div>
+<div class="mod"><div class="n">5</div><h3>Home visit board</h3><p>Treat U At Home requests with address and time, laid out as a route for 70 professionals.</p></div>
+<div class="mod"><div class="n">6</div><h3>CANDLE for parents</h3><p>The same thread for a child's speech and behaviour goals, with practice to do at home.</p></div>
+<div class="mod"><div class="n">7</div><h3>Therapist day sheet</h3><p>Who is next, what the last therapist noted, what the goal is this week.</p></div>
+<div class="mod"><div class="n">8</div><h3>The morning page</h3><p>Every department, every programme and every family that has gone quiet, on one screen.</p></div>
+</div></div></section>
+
+<section data-scene="vision">
+<h2 class="rv">The clinic, three years from now</h2>
+<div class="tl">
+<div class="yr rv"><b>2027</b><div><h3>No family is left guessing</h3><p>Every Neurohab patient has a plan the family can open, and every session leaves a footprint they can see.</p></div></div>
+<div class="yr rv"><b>2028</b><div><h3>Every department on the same thread</h3><p>CANDLE parents follow their child's goals, GynoCare mothers follow their months, and Treat U At Home runs across the Emirates from one board.</p></div></div>
+<div class="yr rv"><b>2029</b><div><h3>One record from Dubai to Kochi</h3><p>A patient who flies home continues with your hospitals in Kerala on the same plan. Neurologists refer to you because you can show them outcomes, programme by programme.</p></div></div>
+</div></section>
+
+<section data-scene="monday">
+<h2 class="rv">Dr Safeena's morning page</h2>
+<p class="big rv">This morning <b>222</b> people are on a programme with you, <b>9</b> therapists are on the road, and <b>3</b> families need a call before they drift.</p>
+<div class="bars rv"><div><span>GynoCare</span><i style="--w:61"></i><em>61</em></div><div><span>Aesthetix</span><i style="--w:52"></i><em>52</em></div><div><span>CANDLE</span><i style="--w:44"></i><em>44</em></div><div><span>Neurohab</span><i style="--w:38"></i><em>38</em></div><div><span>Treat U At Home</span><i style="--w:27"></i><em>27</em></div></div>
+</section>
+
+<section data-scene="work">
+<h2 class="rv">How we would build it with you</h2>
+<div class="work">
+<div class="rv"><h3>Neurohab first</h3><p>We start with intake, the plan and the session notes for one department. You judge that before anything bigger.</p></div>
+<div class="rv"><h3>Working software every two weeks</h3><p>Your therapists use it as it grows and tell us what gets in their way.</p></div>
+<div class="rv"><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who writes the code himself. We want to be the clinic's technical team for years.</p></div>
+</div></section>
+
+<section data-scene="letter"><div class="letter rv">
+<h3>Dr Safeena,</h3>
+<p>We built this page for your clinic only. The departments, the therapies and Treat U At Home are yours. The patient, his goals and every number on the desk are samples.</p>
+<p>If one part is worth building first, tell us which, and we will send a plan for that part.</p>
+<p>Mohit Meena<br>Co-founder, The Beyond Horizon</p>
+</div></section>
+</main>
+<footer>The Beyond Horizon, QuantGPT Technologies Pvt. Ltd. This page is a concept and is not affiliated with Dr Safeenas Wellness Clinic. Nothing here is medical advice.</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.6));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,200);
+sc.add(new THREE.AmbientLight(0xffffff,1.25));const dl=new THREE.DirectionalLight(0xfff0dd,1.6);dl.position.set(5,9,6);sc.add(dl);
+const N=36,L=N+3,plum=new THREE.MeshStandardMaterial({color:0x5a0f4e,roughness:.35,metalness:.35}),gold=new THREE.MeshStandardMaterial({color:0xc2903a,roughness:.3,metalness:.6});
+function lane(x,mat,op){const g=new THREE.Group();const m=op<1?mat.clone():mat;if(op<1){m.transparent=true;m.opacity=0;}
+ for(const s of[-1,1]){const r=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,L,12),m);r.rotation.x=Math.PI/2;r.position.set(s*.95,1,-L/2+2);g.add(r);
+  for(let z=2;z>-L+2;z-=3){const p=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1,8),m);p.position.set(s*.95,.5,z);g.add(p);}}
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(2.6,L),new THREE.MeshBasicMaterial({color:0xefe4d8,transparent:true,opacity:op<1?0:.75}));fl.rotation.x=-Math.PI/2;fl.position.set(0,0,-L/2+2);g.add(fl);
+ g.position.x=x;g.userData={m,fl};sc.add(g);return g;}
+const main=lane(0,plum,1),sideA=lane(-4.2,gold,.5),sideB=lane(4.2,gold,.5);
+const fg=new THREE.CylinderGeometry(.17,.2,.03,18);fg.scale(.85,1,1.7);
+const feet=new THREE.InstancedMesh(fg,new THREE.MeshBasicMaterial(),N),M=new THREE.Matrix4();
+const C0=new THREE.Color(0xdccbbd),C1=new THREE.Color(0xc2903a),C2=new THREE.Color(0xd9a59a),tmp=new THREE.Color();
+for(let i=0;i<N;i++){M.makeTranslation(i%2?.33:-.33,.02,1-i);feet.setMatrixAt(i,M);feet.setColorAt(i,C0);}feet.instanceColor.needsUpdate=true;sc.add(feet);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.34,.035,8,40),new THREE.MeshBasicMaterial({color:0x5a0f4e}));ring.rotation.x=Math.PI/2;ring.position.y=.05;sc.add(ring);
+const cur=new Float32Array(N),tg=new Float32Array(N);let unseen=false,at=0,name='hero',mobile=innerWidth<860;
+const P={x:5.6,y:4.3,z:8,lx:-2.6,ly:.6,lz:-6,side:0},T={...P};
+const views={hero:[5.6,4.3,8,-2.6,.6,-6,0],stakes:[7,5.2,3,-3,.4,-12,0],pain:[3.2,1.9,-9,-1.6,.5,-20,0],mods:[0,9,6,0,0,-12,.35],vision:[0,19,-6,-3.2,0,-15,1],monday:[-7,7,4,-4,0,-14,.8],work:[6,4.5,-4,-2.8,.5,-18,.3],letter:[5.6,4.3,8,-2.6,.6,-6,.2]};
+function scene(n){name=n;const v=n==='prod'?[4.2,3.3,(1-at)+7.5,-2.9,.4,(1-at)-4,0]:(views[n]||views.hero);['x','y','z','lx','ly','lz','side'].forEach((k,i)=>T[k]=v[i]);if(mobile){T.lx=0;T.x*=.4;T.y+=1.5;}}
+window.__path={scene,set(done,u,a){unseen=u;at=Math.min(N-1,a);for(let i=0;i<N;i++)tg[i]=i<done?1:0;if(name==='prod')scene('prod');}};scene('hero');
+function size(){mobile=innerWidth<860;R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}size();addEventListener('resize',size);
+let t0=performance.now();function frame(now){const dt=Math.min(.05,(now-t0)/1000);t0=now;const k=1-Math.pow(.03,dt);
+ for(const p in P)P[p]+=(T[p]-P[p])*k;cam.position.set(P.x,P.y,P.z);cam.lookAt(P.lx,P.ly,P.lz);
+ let ch=false;for(let i=0;i<N;i++){const d=tg[i]-cur[i];if(Math.abs(d)>.005){cur[i]+=d*Math.min(1,dt*4);tmp.copy(C0).lerp(unseen&&i>=3?C2:C1,cur[i]);feet.setColorAt(i,tmp);ch=true;}}
+ if(ch)feet.instanceColor.needsUpdate=true;
+ ring.position.x+=((at%2?.33:-.33)-ring.position.x)*k;ring.position.z+=((1-at)-ring.position.z)*k;ring.scale.setScalar(1+Math.sin(now/350)*.08);
+ for(const s of[sideA,sideB]){s.userData.m.opacity=P.side*.9;s.userData.fl.material.opacity=P.side*.6;s.visible=P.side>.02;}
+ R.render(sc,cam);requestAnimationFrame(frame);}requestAnimationFrame(frame);dispatchEvent(new Event('path-ready'));
+</script>
+<script>
+const $=s=>document.querySelector(s),PA=()=>window.__path;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('[data-n]').forEach(count)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+function count(b){if(b.dataset.d)return;b.dataset.d=1;const n=+b.dataset.n,t=performance.now();(function f(now){const p=Math.min(1,(now-t)/1100);b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(n>=30?'+':'');if(p<1)requestAnimationFrame(f)})(t)}
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&PA())PA().scene(e.target.dataset.scene)}),{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('[data-scene]').forEach(e=>so.observe(e));
+const lo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-36% 0px -36% 0px'});document.querySelectorAll('.lk').forEach(e=>lo.observe(e));
+const mods=$('#mods'),rail=$('#rail');addEventListener('scroll',()=>{if(innerWidth<860)return;const r=mods.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));rail.style.transform='translateX('+(-p*(rail.scrollWidth-innerWidth+140))+'px)'},{passive:true});
+// twelve weeks
+const W=$('#weeks');for(let i=0;i<12;i++){W.insertAdjacentHTML('beforeend','<div class="wk">Week '+(i+1)+'<b><i></i><i></i><i></i></b></div>')}
+const S={step:-1,mode:'A',cond:'',home:'',stand:'',slot:'',shared:false,logged:0,visit:false,review:false,done:0,ref:false};
+const NOTES=[['Physiotherapy','Stood at the bars for 40 seconds with one hand. Last week it was 15.'],['Speech and swallowing','Said his granddaughter\'s name clearly, twice.'],['Occupational therapy','Held a cup and drank without help.']];
+function log(t){const d=document.createElement('div');d.textContent=t;const L=$('#log');L.prepend(d);while(L.children.length>6)L.lastChild.remove()}
+function kp(id,v){const e=$(id);e.textContent=v;e.classList.add('up');setTimeout(()=>e.classList.remove('up'),900)}
+function paint(){const B=S.mode==='B',d=S.done;document.querySelectorAll('.wk').forEach((w,i)=>{w.classList.toggle('cur',Math.floor(Math.max(0,d-1)/3)===i&&d>0);w.querySelectorAll('i').forEach((f,j)=>{const k=i*3+j;f.className=k<d?(B&&k>=3?'u':'d'):''})});if(PA()){const dd=S.step<0?9:d;PA().set(dd,B&&S.step>=0,dd)}}
+const chips=(a,k)=>'<div class="chips">'+a.map(v=>'<button class="chip'+(S[k]===v?' on':'')+'" data-k="'+k+'" data-v="'+v+'">'+v+'</button>').join('')+'</div>';
+function view(){const s=S.step,B=S.mode==='B';let h='';
+ if(s<0)h='<span class="when">A new enquiry from your Neurohab ad</span><h3>Who is he?</h3><p>Choose from your own Neurohab list, and where his family lives.</p><div class="q">Condition</div>'+chips(['Stroke recovery','Parkinsons management','Post accident rehabilitation','Spinal decompression'],'cond')+'<div class="q">His daughter lives in</div>'+chips(['Dubai','Sharjah','Kochi','London'],'home')+'<button class="go" id="next" '+(S.cond&&S.home?'':'disabled')+'>Open his file</button>';
+ else if(s==0)h='<span class="when">Day one</span><h3>An intake that listens</h3><p>'+(B?'Today the form takes a name, a phone number and 50 characters. The rest is asked again on every call.':'His daughter in '+S.home+' fills this in on her phone. The therapist reads it before the first call.')+'</p>'+(B?'':'<div class="q">Can he stand with support today</div>'+chips(['Yes','With two people','Not yet'],'stand')+'<div class="q">Assessment at the clinic</div>'+chips(['Tomorrow 10:00','Tomorrow 16:30','Saturday 11:00'],'slot'))+'<button class="go" id="next" '+(B||S.stand&&S.slot?'':'disabled')+'>'+(B?'Wait for a callback':'Book the assessment')+'</button>';
+ else if(s==1)h='<span class="when">Week one</span><h3>One plan, three goals</h3><p>'+(B?'Today each therapist keeps a plan. The family hears it in the corridor.':'Set with the family, in their words. Sample goals, set by your team.')+'</p>'+['Sit to stand without help','Walk ten metres with a frame','Say a full sentence'].map(g=>'<div class="goal"><span>'+g+'</span><div><u style="width:'+(S.review?[100,60,45][['Sit to stand without help','Walk ten metres with a frame','Say a full sentence'].indexOf(g)]:S.shared?8:0)+'%"></u></div></div>').join('')+(S.shared?'<div class="sch"><div class="p">Mon<br>Physiotherapy</div><div class="s">Tue<br>Speech</div><div class="o">Wed<br>Occupational</div><div class="p">Thu<br>Physiotherapy</div><div>Fri<br>Rest</div><div class="h">Sat<br>Home visit</div></div>':'')+'<button class="go" id="next">'+(S.shared?'First week of sessions':(B?'Start without a shared plan':'Share the plan with the family'))+'</button>';
+ else if(s==2)h='<span class="when">Weeks one to four</span><h3>A note after every session</h3><p>'+(B?'Today the sessions happen and the family is told on a call, when there is time.':'Two lines from the therapist and a short clip. His daughter in '+S.home+' sees it the same hour.')+'</p>'+(B?'':NOTES.slice(0,S.logged).map(n=>'<div class="nt"><b>'+n[0]+'</b> '+n[1]+'<small>Seen by the family</small><span class="clip">20 second clip</span></div>').join(''))+'<button class="go" id="next">'+(S.logged<3?(B?'Run a session':'Log a session'):'Week five')+'</button>';
+ else if(s==3)h='<span class="when">Week five</span><h3>He cannot travel this week</h3><p>The programme should not stop because the car did.</p><div class="two"><div class="a"><b>Today</b><br>The family rings the home care number and explains everything again.</div><div class="b"><b>With one record</b><br>Treat U At Home sees his plan. A physiotherapist is sent with this week\'s goal.</div></div>'+(S.visit&&!B?'<div class="nt"><b>Home visit booked</b> Saturday 10:00, physiotherapist on the way with his plan.<small>Added to the same twelve weeks</small></div>':'')+'<button class="go" id="next">'+(S.visit||B?'Week six review':'Send the home visit')+'</button>';
+ else if(s==4)h='<span class="when">Week six</span><h3>The review the family can read</h3><p>'+(B?'Today progress is a feeling. Nobody can point to it.':'Each goal against where he started. Illustrative sample, not medical advice.')+'</p>'+(B?'':['Sit to stand without help','Walk ten metres with a frame','Say a full sentence'].map((g,i)=>'<div class="goal"><span>'+g+'</span><div><u style="width:'+(S.review?[100,60,45][i]:8)+'%"></u></div></div>').join(''))+'<button class="go" id="next">'+(B||S.review?'To week twelve':'Show six weeks of progress')+'</button>';
+ else if(s==5)h='<span class="when">Week twelve</span><h3>'+(B?'Nine weeks nobody saw':'Thirty six steps, every one seen')+'</h3><p>'+(B?'The work was done. The family could not see it, so they cannot tell anyone about it. Switch back and walk it again.':'He finishes the programme with a plan to keep going. His daughter sends the page to a neighbour whose father had a stroke last month.')+'</p>'+(S.ref&&!B?'<div class="nt"><b>New enquiry</b> Referred by the family. His intake is already filled in.<small>A second path begins</small></div>':'')+'<button class="go" id="'+(B||S.ref?'again':'next')+'">'+(B||S.ref?'Start with a new patient':'She refers a neighbour')+'</button>';
+ $('#card').innerHTML=h;paint()}
+function go(i){S.step=i;view()}
+$('#card').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){S[c.dataset.k]=c.dataset.v;view();return}
+ if(e.target.id==='again'){Object.assign(S,{step:-1,cond:'',home:'',stand:'',slot:'',shared:false,logged:0,visit:false,review:false,done:0,ref:false});log('Waiting for a new enquiry.');view();return}
+ if(e.target.id!=='next')return;const s=S.step,B=S.mode==='B';
+ if(s<0){log('New enquiry, '+S.cond.toLowerCase()+'. Family in '+S.home+'.');go(0)}
+ else if(s==0){if(!B)log('Intake read. Assessment '+S.slot+'.');S.done=1;go(1)}
+ else if(s==1){if(!S.shared){S.shared=true;if(!B){kp('#k1',39);log('Plan shared with 3 family members.')}view()}else{S.done=3;go(2)}}
+ else if(s==2){if(S.logged<3){S.logged++;S.done=3+S.logged*3;if(!B){kp('#k2',54+S.logged);log(NOTES[S.logged-1][0]+' note sent to the family.')}view()}else{S.done=13;go(3)}}
+ else if(s==3){if(!S.visit&&!B){S.visit=true;S.done=15;kp('#k3',10);log('Home visit sent with his plan.');view()}else{S.done=18;go(4)}}
+ else if(s==4){if(!B&&!S.review){S.review=true;log('Week six review shared.');view();requestAnimationFrame(view)}else{S.done=36;go(5)}}
+ else if(s==5){S.ref=true;kp('#k1',40);kp('#k4',2);log('Referral from the family. New file opened.');view()}});
+$('#mA').onclick=()=>{S.mode='A';$('#mA').classList.add('on');$('#mB').classList.remove('on');view()};
+$('#mB').onclick=()=>{S.mode='B';$('#mB').classList.add('on');$('#mA').classList.remove('on');view()};
+view();addEventListener('path-ready',()=>{paint();PA().scene('hero')});setTimeout(paint,600);
+</script>
+</body></html>
