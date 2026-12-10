@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Find the leak before the argument. A concept for Alpha Seal</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/familjen-grotesk/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/familjen-grotesk/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/familjen-grotesk/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css">
+<style>
+:root{--sl:#121820;--wet:#3ad1ff;--heat:#ff9f43;--txt:#eef2f6;--mute:#8693a3;--line:#253041;--pp:#eef2f6}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:var(--sl);color:var(--txt);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:.93;margin:0;letter-spacing:-1.4px;text-wrap:balance}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,18px);background:linear-gradient(#121820ee,#12182000)}
+.mark{font-weight:700;font-size:19px}.mark i{font-style:normal;color:var(--wet)}.concept{font-size:12px;color:var(--mute);max-width:44ch;text-align:right}@media(max-width:760px){.concept{display:none}}
+section{position:relative;z-index:2}.pad{padding:clamp(80px,10vw,140px) max(4vw,18px)}.w{max-width:1300px;margin:auto}.k{font-weight:600;font-size:14px;color:var(--wet);margin-bottom:12px}
+:focus-visible{outline:3px solid var(--wet);outline-offset:2px}
+#hero{background:linear-gradient(90deg,rgba(18,24,32,.88),rgba(18,24,32,0) 55%);min-height:94vh;min-height:94svh;display:flex;align-items:flex-end;padding:0 max(4vw,18px) 8vh}
+#hero h1{font-size:clamp(58px,9vw,146px);max-width:10ch}#hero p{font-size:19px;max-width:44ch;margin:18px 0 26px;color:#cdd5df}
+#hero a{display:inline-block;background:var(--wet);color:var(--sl);text-decoration:none;font-weight:600;padding:14px 22px}
+#two{background:var(--pp);color:var(--sl)}#two .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw}@media(max-width:900px){#two .w{grid-template-columns:minmax(0,1fr)}}
+#two h2{font-size:clamp(44px,5.6vw,88px);grid-column:1/-1}#two .b{border-top:3px solid var(--sl);padding-top:18px}#two .b h3{font-size:36px}#two .b p{color:#3f4a58}
+#pain{background:linear-gradient(90deg,rgba(18,24,32,.95),rgba(18,24,32,.55))}
+#pain .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw}@media(max-width:900px){#pain .w{grid-template-columns:minmax(0,1fr)}}
+#pain .st{position:sticky;top:110px;align-self:start}#pain h2{font-size:clamp(46px,6vw,96px)}#pain .st p{font-size:19px;color:#cdd5df;max-width:38ch;margin-top:16px}
+#pain .it{border-top:1px solid var(--line);padding:24px 0;opacity:.3;transition:opacity .5s}#pain .it.in{opacity:1}#pain .it h3{font-size:30px}#pain .it p{margin:6px 0 0;color:#aab5c3}#pain .it .fx{margin-top:8px;color:var(--wet);font-weight:600}
+#lab{background:rgba(18,24,32,.94);padding:clamp(70px,9vw,120px) 0 40px}
+#lab .hd{padding:0 max(4vw,18px)}#lab h2{font-size:clamp(46px,6vw,96px)}#lab .hd p{color:#aab5c3;max-width:64ch}
+.md{display:flex;gap:0;margin-top:20px;border:1px solid var(--line);width:max-content;max-width:100%;flex-wrap:wrap}.md button{background:transparent;border:0;border-right:1px solid var(--line);color:var(--txt);padding:10px 16px;font:600 15px "Familjen Grotesk";cursor:pointer}.md button:last-child{border-right:0}.md button.on{background:var(--wet);color:var(--sl)}.md button.h.on{background:var(--heat)}
+#lab .g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 310px;margin-top:18px;border-top:1px solid var(--line)}@media(max-width:1100px){#lab .g{grid-template-columns:minmax(0,1fr)}}
+#lab .c{padding:22px max(2vw,16px);border-right:1px solid var(--line)}#lab .c:last-child{border-right:0}#lab .lb{font-size:13px;color:var(--mute);margin-bottom:10px}
+#roof{width:100%;height:auto;display:block;cursor:crosshair}
+.lay{display:flex;flex-direction:column;gap:3px}.lay div{display:flex;justify-content:space-between;padding:9px 10px;font-size:13px;background:#1b2330}.lay div b{font-weight:600}.lay .bad{background:#3a2a1a;color:#ffcf9a}
+.row2{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.go{width:100%;margin-top:12px;border:0;background:var(--wet);color:var(--sl);min-height:46px;font:600 15px "Familjen Grotesk";cursor:pointer}.go:disabled{background:#1b2330;color:var(--mute);cursor:not-allowed}
+.log{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.7;max-height:120px;overflow:auto}
+#ideas{background:var(--pp);color:var(--sl)}#ideas h2{font-size:clamp(50px,6.4vw,104px);max-width:13ch}
+#ideas .g{margin-top:40px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:3px solid var(--sl)}@media(max-width:1000px){#ideas .g{grid-template-columns:minmax(0,1fr)}}
+#ideas .g div{padding:20px 18px 0 0}#ideas .g div:nth-child(1){color:#0a7fae}#ideas .g h3{font-size:26px;margin-bottom:10px}#ideas .g p{margin:0;color:#3f4a58;font-size:15px}
+#vis{background:var(--wet);color:var(--sl)}#vis h2{font-size:clamp(56px,8vw,130px)}
+#vis .y{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--sl);margin-top:40px}@media(max-width:900px){#vis .y{grid-template-columns:minmax(0,1fr)}}
+#vis .y div{padding:20px 20px 0 0}#vis .y b{font:700 48px "Familjen Grotesk"}#vis .y h3{font-size:26px;margin:6px 0}#vis .y p{margin:0;font-size:15px}
+#how{background:var(--sl)}#how h2{font-size:clamp(44px,5.6vw,88px);max-width:16ch}
+#how .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:36px}@media(max-width:900px){#how .g{grid-template-columns:minmax(0,1fr)}}
+#how .g div{padding:22px 22px 0 0}#how .g b{display:block;font-size:22px;margin-bottom:6px}#how .g p{margin:0;color:#aab5c3}
+#close{background:var(--pp);color:var(--sl)}.letter{max-width:720px;margin:auto}.letter h2{font-size:clamp(44px,6vw,86px);margin-bottom:20px}.letter p{font-size:19px}.sig{font:600 54px Caveat,cursive;margin-top:12px}.fine{max-width:720px;margin:34px auto 0;font-size:13px;color:#5a6676}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav><span class="mark">ALPHA SEAL<i>.</i></span><span class="concept">A concept by The Beyond Horizon. Not affiliated. The building, readings, layers and prices are sample data.</span></nav>
+
+<section id="hero" data-scene="wide"><div>
+ <div class="k">For Adel Kemary, Alpha Seal, Dubai</div>
+ <h1>Find the leak before the argument.</h1>
+ <p>Behind this page water finds its way through a roof. Below is the system that takes a leak call from a flat, traces it on the roof to the exact detail that failed, pulls up who applied which layer, and turns it into a repair, or an insulation upgrade the owner actually wants.</p>
+ <a href="#lab">Trace a leak</a>
+</div></section>
+
+<section id="two" class="pad" data-scene="wide"><div class="w">
+ <h2>Alpha Seal sells two things a roof needs.</h2>
+ <div class="b"><h3>Waterproofing</h3><p>Keeping water out of roofs, wet areas, basements and podiums.</p></div>
+ <div class="b"><h3>Insulation</h3><p>Keeping Dubai's heat out of the building below.</p></div>
+</div></section>
+
+<section id="pain" class="pad" data-scene="leak"><div class="w">
+ <div class="st"><h2>Where a leak call goes wrong.</h2><p>A stain on a ceiling in flat 1204 starts a week of guessing, blame and lost goodwill.</p></div>
+ <div>
+  <div class="it"><h3>Water travels</h3><p>The stain is under the AC plinth. The failure is at a drain four metres away. Crews open the wrong spot first.</p><div class="fx">Moisture readings on a roof grid point to the source.</div></div>
+  <div class="it"><h3>Whose layer was it</h3><p>Was it your membrane, the tiler, or the MEP crew who cut a sleeve after you left?</p><div class="fx">Every layer and every later penetration on record, with photos and dates.</div></div>
+  <div class="it"><h3>A repair, not a relationship</h3><p>The leak is fixed and the client is gone. Nobody offered the insulation that would cut their cooling bill.</p><div class="fx">Every leak visit ends with an upgrade quote the owner can see the saving of.</div></div>
+ </div>
+</div></section>
+
+<section id="lab" data-scene="lab">
+ <div class="hd"><div class="k">Interactive</div><h2>Trace it. Prove it. Upsell it.</h2><p>A leak is reported in flat 1204 of a sample tower. Click roof cells to take moisture readings. The wettest path leads to the source, and the roof behind the page lights up where you read. Then switch to Heat to see what insulation does to the roof and the cooling below. Readings and prices are sample.</p>
+ <div class="md" id="md"></div></div>
+ <div class="g">
+  <div class="c"><div class="lb" id="rl"></div><svg id="roof" viewBox="0 0 520 340" aria-label="Roof plan"></svg></div>
+  <div class="c"><div class="lb" id="ml"></div><div id="mid"></div></div>
+  <div class="c"><div class="lb" id="ql"></div><div id="q"></div><button class="go" id="go"></button><div class="log" id="log" aria-live="polite"></div></div>
+ </div>
+</section>
+
+<section id="ideas" class="pad" data-scene="orbit"><div class="w">
+ <h2>Bigger things we would build with you.</h2>
+ <div class="g">
+  <div><h3>Roof health portfolio for facility managers</h3><p>Every building they manage, every roof Alpha Seal did, warranties and last readings on one map.</p></div>
+  <div><h3>Leak hotline app</h3><p>Tenants and building managers report a leak with a photo, and it lands as a job with that roof's history.</p></div>
+  <div><h3>Cooling savings calculator</h3><p>Owners see AED saved by insulating, before you quote.</p></div>
+  <div><h3>Penetration permit</h3><p>Other trades request to cut through your membrane, and you approve and seal it, so warranties stay valid.</p></div>
+  <div><h3>Annual roof inspections</h3><p>Sold as a plan, with readings each year that prove the roof is still dry.</p></div>
+ </div>
+</div></section>
+
+<section id="vis" class="pad" data-scene="city"><div class="w">
+ <h2>Alpha Seal in 2030.</h2>
+ <div class="y">
+  <div><b>2027</b><h3>Leaks found first time</h3><p>Crews open the right spot on the first visit.</p></div>
+  <div><b>2028</b><h3>Every roof on record</h3><p>Layers, penetrations and readings for every roof you touch.</p></div>
+  <div><b>2029</b><h3>Leak calls become upgrades</h3><p>Insulation sold on proven cooling savings.</p></div>
+  <div><b>2030</b><h3>The roof name in the UAE</h3><p>Facility managers keep their whole portfolio with you.</p></div>
+ </div>
+</div></section>
+
+<section id="how" class="pad" data-scene="wide"><div class="w">
+ <h2>How we would work with Alpha Seal.</h2>
+ <div class="g">
+  <div><b>Start with leak calls</b><p>The leak report, roof readings and repair quote on your next jobs, in weeks.</p></div>
+  <div><b>Working software every two weeks</b><p>Your engineers use real screens on real roofs.</p></div>
+  <div><b>A team that stays</b><p>The same engineers for years on a monthly plan, led by our CTO, an IIT Roorkee graduate who writes the code himself, with an experienced team behind him.</p></div>
+ </div>
+</div></section>
+
+<section id="close" class="pad">
+ <div class="letter"><h2>We would like to be the software team behind Alpha Seal.</h2>
+ <p>Alpha Seal keeps water and heat out of buildings. We would build what makes every roof provable and every leak call the start of the next job, as your engineering team, for years.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage factory system we built is running in production today.</p>
+ <div class="sig">Mohit</div><div style="font-size:14px">Mohit Meena, The Beyond Horizon · contact@thebeyondhorizon.com</div></div>
+ <p class="fine">A concept made for Alpha Seal Insulation Contracting L.L.C by The Beyond Horizon. Not affiliated. The waterproofing and insulation focus comes from Alpha Seal's public LinkedIn page. The building, leak, moisture readings, layers, temperatures, cooling savings and prices shown are sample data.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const S=new THREE.Scene();S.background=new THREE.Color(0x121820);S.fog=new THREE.Fog(0x121820,26,70);
+const cam=new THREE.PerspectiveCamera(38,1,.1,200);S.add(new THREE.HemisphereLight(0xdde8ff,0x121820,1.1));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(-6,14,8);S.add(dl);
+const B=new THREE.Group();S.add(B);
+const tw=new THREE.Mesh(new THREE.BoxGeometry(10,14,7),new THREE.MeshStandardMaterial({color:0x1f2a38,roughness:.8}));tw.position.y=-7;B.add(tw);
+const winM=new THREE.MeshBasicMaterial({color:0x3d5578});for(let y=0;y<6;y++)for(let x=0;x<5;x++){const w=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1),winM);w.position.set(-4+x*2,-2-y*2,3.51);B.add(w)}
+const flat=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1),new THREE.MeshBasicMaterial({color:0x3ad1ff}));flat.position.set(2,-2,3.52);B.add(flat);
+const GX=13,GZ=9;const cells=[];for(let i=0;i<GX;i++)for(let j=0;j<GZ;j++){const m=new THREE.Mesh(new THREE.BoxGeometry(.72,.12,.72),new THREE.MeshStandardMaterial({color:0x5b6678,roughness:.7}));m.position.set(-4.4+i*.74,.06,-3+j*.74);B.add(m);cells.push(m)}
+const plinth=new THREE.Mesh(new THREE.BoxGeometry(2,.8,1.2),new THREE.MeshStandardMaterial({color:0x9aa6b6}));plinth.position.set(1.8,.5,-.5);B.add(plinth);
+const drain=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.2,16),new THREE.MeshStandardMaterial({color:0x111111}));drain.position.set(-1.4,.15,1.4);B.add(drain);
+const N=800,g=new THREE.BufferGeometry(),p=new Float32Array(N*3),sd=[];for(let i=0;i<N;i++)sd.push([Math.random()*12-6,Math.random(),Math.random()*8-4]);g.setAttribute('position',new THREE.BufferAttribute(p,3));const rm=new THREE.PointsMaterial({color:0x3ad1ff,size:.06,transparent:true,opacity:.6,depthWrite:false});S.add(new THREE.Points(g,rm));
+const city=[];for(let i=0;i<30;i++){const h=6+((i*41)%14);const m=new THREE.Mesh(new THREE.BoxGeometry(3,h,3),new THREE.MeshStandardMaterial({color:0x1b2330,transparent:true,opacity:0,emissive:0x3ad1ff,emissiveIntensity:.08}));const a=i*2.399,r=22+(i*11)%16;m.position.set(Math.cos(a)*r,h/2-14,Math.sin(a)*r);S.add(m);city.push(m)}
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+const lerp=(a,b,t)=>a+(b-a)*t;const cp=[-6,0,.7,20,9];let cy=0;const cBase=new THREE.Color(0x5b6678),tc=new THREE.Color();
+function frame(now){const c=now/1000,M=window.SCENE||'wide',X=window.AS||{read:{},mode:'leak',ins:0};
+ cells.forEach((m,k)=>{const i=Math.floor(k/GZ),j=k%GZ;let col=cBase;if(M==='lab'&&X.mode==='leak'&&X.read[k]!==undefined){const v=X.read[k];tc.setRGB(.2+v*.03,.4+v*.4,.5+v*.5);col=tc}else if(M==='lab'&&X.mode==='heat'){const h=X.ins?.25:.85;tc.setRGB(.4+h*.6,.35+h*.3*(1-h),.3-h*.2);col=tc}else if(M==='leak'){const d=Math.hypot(i-4,j-6);tc.setRGB(.25,.3+Math.max(0,1-d/4)*.5,.4+Math.max(0,1-d/4)*.6);col=tc}m.material.color.lerp(col,.08)});
+ const rain=M==='leak'||M==='wide';rm.opacity=lerp(rm.opacity,rain?.6:0,.05);for(let i=0;i<N;i++){const s=sd[i],k=(c*.5+s[1])%1;p[i*3]=s[0];p[i*3+1]=8-k*8;p[i*3+2]=s[2]}g.attributes.position.needsUpdate=true;
+ flat.material.color.set(Math.sin(c*4)>0?0x3ad1ff:0x3d5578);
+ cy=lerp(cy,M==='city'?1:0,.03);city.forEach((m,i)=>m.material.opacity=Math.min(1,Math.max(0,cy*1.6-i*.03))*.9);
+ B.rotation.y=Math.sin(c*.06)*.15;
+ const T={wide:[-8,-1,.6+Math.sin(c*.05)*.06,20,7],leak:[0,0,.3,12,9],lab:[3,0,.35,13,11],orbit:[0,-2,c*.07,20,6],city:[0,-6,.6,52,20]}[M]||[-8,-1,.6,20,7];
+ for(let k=0;k<5;k++)cp[k]=lerp(cp[k],T[k],.04);cam.position.set(cp[0]+Math.sin(cp[2])*cp[3],cp[4],Math.cos(cp[2])*cp[3]);cam.lookAt(cp[0],cp[1],0);
+ R.render(S,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+<script>
+{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)window.SCENE=e.target.dataset.scene}),{rootMargin:'-45% 0px -45% 0px'});$$('[data-scene]').forEach(x=>io.observe(x));
+const ro=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});$$('#pain .it').forEach(l=>ro.observe(l));
+const GX=13,GZ=9,SRC=[4,6];/* drain cell */
+const S={mode:'leak',read:{},found:0,fixed:0,ins:0,quoted:0};window.AS={read:{},mode:'leak',ins:0};
+const log=[];const say=x=>{log.unshift(new Date().toTimeString().slice(0,5)+'  '+x);$('#log').innerHTML=log.slice(0,6).join('<br>')};
+const val=(i,j)=>{const d=Math.hypot(i-SRC[0],j-SRC[1]);const d2=Math.hypot(i-9,j-4)*1.4;return Math.max(0,Math.round((10-Math.min(d*1.6,d2+2.5))*10)/10)};
+function md(){$('#md').innerHTML=`<button class="${S.mode==='leak'?'on':''}" data-m="leak">Leak</button><button class="h ${S.mode==='heat'?'on':''}" data-m="heat">Heat</button>`;$$('#md button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;draw()})}
+function roof(){const cw=36,ch=34,ox=26,oy=20;let s='';
+ for(let i=0;i<GX;i++)for(let j=0;j<GZ;j++){const k=i*GZ+j,x=ox+i*cw,y=oy+j*ch;let fill='#273142';
+  if(S.mode==='leak'&&S.read[k]!==undefined){const v=S.read[k];fill=`rgb(${30+v*6},${60+v*15},${90+v*16})`}
+  if(S.mode==='heat'){fill=S.ins?'#5a5b4a':'#c4652a'}
+  s+=`<rect class="cl" data-k="${k}" x="${x}" y="${y}" width="${cw-3}" height="${ch-3}" fill="${fill}"/>`;if(S.mode==='leak'&&S.read[k]!==undefined)s+=`<text x="${x+16}" y="${y+21}" text-anchor="middle" font-size="10" fill="#fff">${S.read[k]}</text>`}
+ s+=`<rect x="${ox+8*cw}" y="${oy+3*ch}" width="${cw*2-3}" height="${ch*2-3}" fill="none" stroke="#9aa6b6" stroke-width="2"/><text x="${ox+9*cw}" y="${oy+3*ch-6}" text-anchor="middle" font-size="11" fill="#9aa6b6">AC plinth, above 1204</text>`;
+ s+=`<circle cx="${ox+SRC[0]*cw+16}" cy="${oy+SRC[1]*ch+15}" r="7" fill="none" stroke="${S.found?'#3ad1ff':'#5d6a7c'}" stroke-width="2"/><text x="${ox+SRC[0]*cw+16}" y="${oy+SRC[1]*ch+44}" text-anchor="middle" font-size="11" fill="#9aa6b6">drain</text>`;
+ if(S.found&&S.mode==='leak')s+=`<path d="M${ox+SRC[0]*cw+16} ${oy+SRC[1]*ch+15} L${ox+9*cw} ${oy+4*ch}" stroke="#3ad1ff" stroke-width="3" stroke-dasharray="6 4"/>`;
+ $('#roof').innerHTML=s;$('#rl').textContent=S.mode==='leak'?'Roof plan, '+Object.keys(S.read).length+' moisture readings':'Roof surface at 2 pm in August, sample';
+ $$('#roof .cl').forEach(r=>r.onclick=()=>{if(S.mode!=='leak')return;const k=+r.dataset.k,i=Math.floor(k/GZ),j=k%GZ;if(S.read[k]!==undefined)return;
+  [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const ii=i+a,jj=j+b;if(ii>=0&&ii<GX&&jj>=0&&jj<GZ)S.read[ii*GZ+jj]=val(ii,jj)});
+  const n=Object.keys(S.read).length;const hit=S.read[SRC[0]*GZ+SRC[1]]!==undefined&&S.read[SRC[0]*GZ+SRC[1]]>=9;if(hit&&!S.found){S.found=1;say('Source found at the drain detail, 4 m from the stain. Water tracks under the screed to the AC plinth')}else say('Readings taken around cell '+(i+1)+','+(j+1)+', wettest so far '+Math.max(...Object.values(S.read)));draw()})}
+function mid(){if(S.mode==='leak'){$('#ml').textContent='Roof record at the drain';$('#mid').innerHTML=`<div class="lay"><div><span>Tiles, by tiling contractor</span><b>2023</b></div><div><span>Screed, 50 mm</span><b>2023</b></div><div><span>Protection board</span><b>2023</b></div><div><span>PU membrane, 2 coats, Alpha Seal crew 3</span><b>2023</b></div><div class="${S.found?'bad':''}"><span>Drain sleeve cut by MEP for AC condensate</span><b>2024</b></div><div><span>Primer, Alpha Seal</span><b>2023</b></div></div><p style="font-size:14px;color:#aab5c3">${S.found?'The failure is the 2024 sleeve added after handover, outside the original scope. Photos and dates attached.':'Take readings to find where the water comes in.'}</p>`}
+ else{$('#ml').textContent='Insulation upgrade, sample';$('#mid').innerHTML=`<div class="row2"><span>Roof surface, now</span><span style="color:#ff9f43">${S.ins?'52':'71'} °C</span></div><div class="row2"><span>Ceiling of top floor flats</span><span>${S.ins?'27':'34'} °C</span></div><div class="row2"><span>Top floor cooling load</span><span>${S.ins?'−31%':'baseline'}</span></div><div class="row2"><span>Roof area</span><span>640 m²</span></div><button class="go" id="ins" style="background:#ff9f43">${S.ins?'Remove insulation':'Add 75 mm insulation over the membrane'}</button>`;$('#ins').onclick=()=>{S.ins=S.ins?0:1;say(S.ins?'Insulation added, roof surface and top floor cooling drop':'Insulation removed');draw()}}}
+function q(){const b=$('#go');if(S.mode==='leak'){$('#ql').textContent='Repair';$('#q').innerHTML=`<div class="row2"><span>Open and reseal drain detail</span><span>AED 4,800</span></div><div class="row2"><span>Flood test, 48 hours</span><span>AED 900</span></div><div class="row2"><span>Under warranty</span><span>${S.found?'No, MEP sleeve 2024':'Unknown'}</span></div><div class="row2"><span>Back charge</span><span>${S.found?'To MEP contractor':'Unknown'}</span></div>`;
+  b.disabled=!S.found||S.fixed;b.textContent=S.fixed?'Repaired, flood test passed':S.found?'Send repair with proof':'Find the source first';b.onclick=()=>{S.fixed=1;say('Repair sent to the building manager with the layer record and photos. Flood test passed, 1204 closed');draw()}}
+ else{$('#ql').textContent='Upgrade quote';$('#q').innerHTML=`<div class="row2"><span>Insulation, 640 m², sample</span><span>AED 57,600</span></div><div class="row2"><span>Cooling saved a year, sample</span><span>AED ${S.ins?'18,900':'—'}</span></div><div class="row2"><span>Payback, sample</span><span>${S.ins?'about 3 years':'—'}</span></div>`;b.disabled=!S.ins||S.quoted;b.textContent=S.quoted?'Quote sent to the owner':S.ins?'Send upgrade quote':'Add insulation to see the saving';b.onclick=()=>{S.quoted=1;say('Upgrade quote sent to the owner with the before and after roof temperature');draw()}}}
+function draw(){window.AS={read:S.read,mode:S.mode,ins:S.ins};md();roof();mid();q()}say('Leak reported in flat 1204, stain under the AC plinth');draw();
+}
+</script>
+</body>
+</html>
