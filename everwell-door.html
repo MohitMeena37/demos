@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EverWell, care that comes to the door · a working demo by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07131a;--ink:#eef6f7;--mute:#93a9ae;--a:#ff9f5a;--b:#5fd4ff;--g:#8be0a4;--line:rgba(238,246,247,.12);--glass:rgba(7,19,26,.78)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;width:100vw;height:100vh;display:block}
+.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 40%,rgba(7,19,26,.92) 100%)}
+main{position:relative;z-index:2}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.025em}
+h1{font-size:clamp(46px,8.2vw,116px);line-height:.92;font-weight:300}
+h2{font-size:clamp(32px,4.6vw,62px);line-height:1;font-weight:300}
+h3{font-size:21px;font-weight:500}
+em{font-style:normal;color:var(--a)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{position:relative;padding:120px 0}
+.scrim{background:linear-gradient(180deg,rgba(7,19,26,0),rgba(7,19,26,.84) 16%,rgba(7,19,26,.84) 84%,rgba(7,19,26,0))}
+.kicker{font:600 11px Figtree;letter-spacing:.24em;text-transform:uppercase;color:var(--a)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;background:linear-gradient(180deg,rgba(7,19,26,.9),transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+nav b{font:500 20px 'Bricolage Grotesque'}nav span{font-size:12px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--a);color:var(--ink);background:rgba(255,159,90,.08);padding:13px 22px;border-radius:999px;font:600 14px Figtree;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--a);color:#1a0d04}.btn.solid{background:var(--a);color:#1a0d04}
+#hero{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:12vh}
+#hero p{max-width:580px;margin:26px 0 34px;font-size:18px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.stat{background:rgba(7,19,26,.88);padding:30px 24px}.stat b{display:block;font:300 60px/1 'Bricolage Grotesque'}.stat span{font-size:13px;color:var(--mute)}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:60px}.pin{position:sticky;top:120px;align-self:start}
+.gap{background:rgba(7,19,26,.8);border-left:2px solid var(--line);border-radius:0 14px 14px 0;padding:24px;margin-bottom:34px;opacity:.3;transition:.5s}
+.gap.on{opacity:1;border-color:var(--a)}.gap .n{font:700 12px Figtree;color:var(--a);letter-spacing:.2em}
+.gap p{color:var(--mute);margin-top:8px}.gap .fix{margin-top:12px;color:var(--g);font-size:14px}
+.prod{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;margin-top:40px}.prod>*{min-width:0}
+.phone{width:100%;max-width:380px;background:#0b1c24;border:1px solid rgba(255,159,90,.25);border-radius:38px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.screen{border-radius:28px;background:linear-gradient(180deg,#10252e,#0a1a21);min-height:610px;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;padding:12px 20px 6px;font-size:11px;color:var(--mute)}
+.stage{padding:8px 18px 20px}
+.q{font:500 21px/1.2 'Bricolage Grotesque';margin:6px 0 12px}
+.lang{display:flex;gap:6px;margin-bottom:10px}.lang button{flex:1;padding:7px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 12px Figtree;cursor:pointer}.lang button.on{background:var(--b);color:#04121a;border-color:var(--b)}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.area{padding:11px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:500 13px Figtree;cursor:pointer;text-align:left}
+.area:hover,.area.on{border-color:var(--a);background:rgba(255,159,90,.08)}
+.map{height:150px;border-radius:14px;margin:10px 0;position:relative;overflow:hidden;background:#0e2a33;background-image:linear-gradient(rgba(95,212,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(95,212,255,.08) 1px,transparent 1px);background-size:22px 22px;cursor:crosshair}
+.map .pinp{position:absolute;width:18px;height:18px;margin:-18px 0 0 -9px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--a);box-shadow:0 0 18px var(--a)}
+.map small{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--mute)}
+input.f{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:400 14px Figtree;margin:4px 0}
+.win{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.slot{padding:10px 0;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:12.5px;cursor:pointer;background:transparent;color:var(--ink)}.slot:hover{border-color:var(--a)}.slot.busy{opacity:.25;text-decoration:line-through;pointer-events:none}
+.msg{background:#15313b;border-radius:14px;border-bottom-left-radius:4px;padding:11px 13px;font-size:13.5px;margin:8px 0;max-width:92%;animation:pop .35s}.msg .t{display:block;font-size:10px;color:var(--mute);margin-top:3px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.eta{border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;font-size:13px}.eta b{font:500 28px 'Bricolage Grotesque';color:var(--a)}
+.etabar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}.etabar i{display:block;height:100%;width:0;background:var(--a);transition:width .6s}
+.res{display:grid;gap:6px;margin:8px 0}.r{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:9px 11px;border-radius:12px;border:1px solid var(--line);font-size:13px}
+.r span{color:var(--mute);font-size:11.5px;grid-column:1/-1}.r b{font-weight:600}.r.lo{border-color:rgba(255,159,90,.6)}.r.lo b{color:var(--a)}.r.ok b{color:var(--g)}
+.opts{display:grid;gap:8px;margin-top:8px}.opt{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:transparent;color:var(--ink);font:500 14px Figtree;cursor:pointer;text-align:left}.opt:hover{border-color:var(--a)}.opt small{display:block;color:var(--mute);font-size:12px;font-weight:400}.opt span{font-size:12px;color:var(--a)}
+.course{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.course div{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--mute)}.course div.on{background:var(--g);color:#06140c;border-color:var(--g)}
+.note{font-size:11.5px;color:var(--mute);margin-top:10px}
+.console{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.rail{display:flex}.st{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--mute);position:relative;padding-top:26px}
+.st:before{content:"";position:absolute;top:8px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:1px solid var(--mute);background:var(--bg)}
+.st:after{content:"";position:absolute;top:14px;left:calc(50% + 8px);right:calc(-50% + 8px);height:1px;background:var(--line)}.st:last-child:after{display:none}
+.st.done{color:var(--ink)}.st.done:before{background:var(--a);border-color:var(--a)}.st.now{color:var(--a)}.st.now:before{border-color:var(--a);box-shadow:0 0 0 5px rgba(255,159,90,.18)}
+.drawer{border:1px dashed rgba(255,159,90,.4);border-radius:14px;padding:16px;font-size:13.5px;color:var(--mute)}.drawer b{color:var(--ink)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(7,19,26,.5)}.box h4{font:600 11px Figtree;letter-spacing:.16em;text-transform:uppercase;color:var(--a);margin-bottom:12px}
+.stop{display:flex;gap:10px;align-items:center;font-size:12.5px;padding:5px 0}.stop i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 11px Figtree;font-style:normal;background:rgba(95,212,255,.15);color:var(--b);flex:none}.stop.me i{background:var(--a);color:#1a0d04}.stop span{margin-left:auto;color:var(--mute)}
+.fi{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;animation:pop .4s}.fi span{color:var(--mute);white-space:nowrap}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}.k b{display:block;font:300 26px 'Bricolage Grotesque';color:var(--ink)}
+.track{display:flex;gap:20px;overflow-x:auto;padding:40px 28px 20px;scroll-snap-type:x mandatory}.track>.mod:first-child{margin-left:max(0px,calc((100vw - 1180px)/2))}
+.mod{flex:0 0 330px;scroll-snap-align:start;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;padding:24px;min-height:350px}
+.mod .vis{height:140px;border-radius:12px;background:rgba(7,19,26,.6);border:1px solid var(--line);margin:16px 0;overflow:hidden}.mod p{color:var(--mute);font-size:14px}.mod .num{font:700 12px Figtree;color:var(--a);letter-spacing:.2em}
+.yr{display:grid;grid-template-columns:140px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line);opacity:.3;transition:.5s}.yr.on{opacity:1}
+.yr b{font:300 56px/1 'Bricolage Grotesque';color:var(--a)}.yr ul{list-style:none}.yr li{padding:6px 0 6px 20px;position:relative}.yr li:before{content:"";position:absolute;left:0;top:15px;width:8px;height:1px;background:var(--a)}.yr li small{display:block;color:var(--mute);font-size:13.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}.how div{border-top:1px solid var(--a);padding-top:18px}.how p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.letter{max-width:720px;margin:0 auto;background:#f5f1ea;color:#10222a;border-radius:6px;padding:56px 60px;font:400 18px/1.7 Figtree;box-shadow:0 40px 100px rgba(0,0,0,.5)}.letter p{margin-bottom:16px}.letter .sig{font:500 28px 'Bricolage Grotesque';margin-top:24px}
+footer{position:relative;z-index:2;text-align:center;padding:60px 20px 80px;color:var(--mute);font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140px);z-index:9;background:var(--a);color:#1a0d04;padding:12px 20px;border-radius:999px;font:600 14px Figtree;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:10px}.pin{position:relative;top:0}.prod{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}.cg{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:1fr}.yr{grid-template-columns:1fr;gap:8px}.letter{padding:36px 26px;font-size:16.5px}section{padding:90px 0}.wrap{padding:0 20px}.stat b{font-size:44px}nav span{display:none}.st{font-size:9.5px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="vign"></div>
+<nav><b>EverWell</b><span>A working demo by The Beyond Horizon</span></nav>
+<main>
+<section id="hero" data-cam="hero" style="background:linear-gradient(90deg,rgba(7,19,26,.0) 20%,rgba(7,19,26,.55) 45%,rgba(7,19,26,.0) 80%)"><div class="wrap">
+ <div class="kicker">EverWell Home Healthcare · Dubai Investment Park</div>
+ <h1>The clinic<br>that <em>comes to<br>the door</em>.</h1>
+ <p>Behind this page is Dubai at dawn, and every glowing line is a nurse on her way to someone's home. This is EverWell when every 99 dirham test is booked with an address, routed in minutes, and becomes care that keeps coming back.</p>
+ <a class="btn solid" href="#fatima">Follow one test to the door</a>
+</div></section>
+
+<section id="stakes" data-cam="stakes" class="scrim"><div class="wrap">
+ <div class="kicker">What EverWell already has</div>
+ <h2>An offer people <em>keep clicking</em>.</h2>
+ <div class="stats">
+  <div class="stat"><b data-c="27">0</b><span>active ads, English and Arabic</span></div>
+  <div class="stat"><b data-c="110">0</b><span>tests in the full body checkup</span></div>
+  <div class="stat"><b data-c="99">0</b><span>dirhams, collected at home</span></div>
+  <div class="stat"><b data-c="48">0</b><span>hours or less for results</span></div>
+ </div>
+</div></section>
+
+<section id="gaps" data-cam="gaps" class="scrim"><div class="wrap split">
+ <div class="pin"><div class="kicker">Where the day gets harder</div><h2>Every booking<br><em>needs a call back</em>.</h2><p style="color:var(--mute);margin-top:16px">We went through your ads, your landing page and the booking form.</p></div>
+ <div>
+  <div class="gap"><div class="n">01</div><h3>A home visit booked without a home</h3><p>The form asks for a first name, a phone number and a time, but not the address or even the area. Every booking needs a call back before a nurse can leave.</p><div class="fix">Area, pin and building at booking, routed the same minute.</div></div>
+  <div class="gap"><div class="n">02</div><h3>Physio ads with nowhere to land</h3><p>The physiotherapy at home ads have no page of their own. The site only shows the blood test, so someone who tapped for physio does not see physio.</p><div class="fix">A page and a booking flow for every service you advertise.</div></div>
+  <div class="gap"><div class="n">03</div><h3>One number for twenty seven ads</h3><p>Every lead from every ad, in two languages, arrives on one WhatsApp number.</p><div class="fix">One inbox that knows the ad, the language and what was booked.</div></div>
+  <div class="gap"><div class="n">04</div><h3>The line people check first</h3><p>The footer reads MOHAP LISENCE. A small thing, but it is the line people read to decide if a lab is real.</p><div class="fix">Trust shown properly, with the licence and the lab named clearly.</div></div>
+ </div>
+</div></section>
+
+<section id="fatima" data-cam="fatima" class="scrim"><div class="wrap">
+ <div class="kicker">The working part · tap through it</div>
+ <h2>Follow Fatima's test,<br>from the ad to <em>care at home</em>.</h2>
+ <p style="color:var(--mute);margin-top:14px;max-width:660px">Left is Fatima's phone. Right is your dispatch. Behind the page, her home lights up on the map and the nurse's route bends to reach it.</p>
+ <div class="prod">
+  <div class="phone"><div class="screen"><div class="sbar"><span>07:52</span><span>everwellcare.ae</span></div><div class="stage" id="stage"></div></div></div>
+  <div class="console">
+   <div class="rail" id="rail"></div>
+   <div class="drawer" id="drawer"></div>
+   <div class="cg">
+    <div class="box"><h4>Nurse Grace · today's route</h4><div id="route"></div></div>
+    <div class="box"><h4>Today</h4><div class="k" id="kpi"></div></div>
+    <div class="box"><h4>Which ad, which language</h4><div id="ads"></div></div>
+    <div class="box"><h4>Live</h4><div id="feed"></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="mods" data-cam="mods">
+ <div class="wrap"><div class="kicker">Everything EverWell runs on</div><h2>Six systems. <em>One trip to the door.</em></h2><p style="color:var(--mute);margin-top:14px">Drag sideways.</p></div>
+ <div class="track">
+  <div class="mod"><span class="num">01</span><h3>Booking with a real address</h3><div class="vis"><canvas class="mv" data-k="pin"></canvas></div><p>Area, map pin, building and time window in Arabic or English, so no booking needs a call back.</p></div>
+  <div class="mod"><span class="num">02</span><h3>Dispatch and routes</h3><div class="vis"><canvas class="mv" data-k="route"></canvas></div><p>Every nurse's day laid out as a route, rebuilt in seconds when a new booking lands.</p></div>
+  <div class="mod"><span class="num">03</span><h3>Live arrival for the patient</h3><div class="vis"><canvas class="mv" data-k="eta"></canvas></div><p>"Grace is 12 minutes away", so nobody waits at the door wondering.</p></div>
+  <div class="mod"><span class="num">04</span><h3>Results in plain words</h3><div class="vis"><canvas class="mv" data-k="res"></canvas></div><p>110 results explained simply on WhatsApp, with what to do next one tap away.</p></div>
+  <div class="mod"><span class="num">05</span><h3>From test to treatment</h3><div class="vis"><canvas class="mv" data-k="next"></canvas></div><p>A low result books a doctor, an IV or a physio at home, so a 99 dirham test leads to the next visit.</p></div>
+  <div class="mod"><span class="num">06</span><h3>One inbox for 27 ads</h3><div class="vis"><canvas class="mv" data-k="inbox"></canvas></div><p>Every chat tagged with its ad and language, answered by the right person.</p></div>
+ </div>
+</section>
+
+<section id="future" data-cam="future" class="scrim"><div class="wrap">
+ <div class="kicker">EverWell, three years from now</div>
+ <h2>Dubai's family health,<br><em>delivered</em>.</h2>
+ <div style="margin-top:48px">
+  <div class="yr"><b>2027</b><ul><li>EverWell at Home membership<small>A yearly plan per family with checkups, retests and member prices on every home visit. Revenue every month, before anyone calls.</small></li><li>Physio and nursing courses at home<small>Booked, routed and tracked session by session, like the tests.</small></li></ul></div>
+  <div class="yr"><b>2028</b><ul><li>Corporate wellness days<small>Companies across DIP and JAFZA book 200 checkups in one morning, and your routes handle it.</small></li><li>AI that reads the trend<small>Each family's results over years, with a nudge before a number becomes a problem.</small></li></ul></div>
+  <div class="yr"><b>2029</b><ul><li>Abu Dhabi and Sharjah on the same dispatch<small>New cities live on day one with nurses, routes and results already connected.</small></li><li>Elderly care at home<small>Daily visits, medication and family updates for parents who live alone.</small></li></ul></div>
+ </div>
+</div></section>
+
+<section id="how" data-cam="how"><div class="wrap">
+ <div class="kicker">How we would work with EverWell</div>
+ <h2>Not a vendor.<br><em>Your tech team, for years.</em></h2>
+ <div class="how">
+  <div><h3>Booking and dispatch first</h3><p>Address at booking and the nurse route in the first weeks, because every call back costs a nurse's morning.</p></div>
+  <div><h3>Working software every two weeks</h3><p>Your coordinators and nurses use real screens from the first month and tell us what to change.</p></div>
+  <div><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who still writes the code himself, with a team behind him that has built production systems for years.</p></div>
+ </div>
+</div></section>
+
+<section id="letter" data-cam="letter"><div class="wrap"><div class="letter">
+ <p>Dear EverWell team,</p>
+ <p>You have an offer people keep clicking, twenty seven ads in two languages, and nurses who go to people's homes every morning across Dubai.</p>
+ <p>What is missing is the system between the click and the door, and between the result and the next visit. That is what we build, and we would like to build it with you for years.</p>
+ <p>If one part of this page made you think "we need that", tell me which one and we will start there.</p>
+ <p class="sig">Mohit</p><p style="font-size:14px;margin:0">The Beyond Horizon</p>
+</div></div></section>
+</main>
+<footer>Built for EverWell Home Healthcare by The Beyond Horizon. The offer, ads, licence line and form findings are EverWell's own, as published. Patient names, nurse names, routes, results and counts are sample data, not medical advice.</footer>
+<div class="toast" id="toast"></div>
+<script type="module">
+import * as THREE from 'three';
+history.scrollRestoration='manual';scrollTo(0,0);
+const mob=matchMedia('(max-width:900px)').matches;const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
+/* ---------- 3D: city blocks and nurse routes ---------- */
+const R=new THREE.WebGLRenderer({canvas:$('#bg'),antialias:!mob});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.6));R.setSize(innerWidth,innerHeight);R.setClearColor(0x07131a);
+const S=new THREE.Scene();S.fog=new THREE.Fog(0x07131a,40,170);const C=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,.1,300);
+S.add(new THREE.HemisphereLight(0x8fd8ff,0x0a1a22,.9));const sun=new THREE.DirectionalLight(0xffb37a,1.1);sun.position.set(-40,30,-20);S.add(sun);
+const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.3,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+// instanced blocks
+const G=mob?18:26,SP=5;const cnt=G*G;const box=new THREE.BoxGeometry(1,1,1);box.translate(0,.5,0);
+const blocks=new THREE.InstancedMesh(box,new THREE.MeshStandardMaterial({color:0x1c4552,roughness:.7,metalness:.15,emissive:0x061418}),cnt);const m4=new THREE.Matrix4();const homes=[];
+let k=0;for(let i=0;i<G;i++)for(let j=0;j<G;j++){const x=(i-G/2)*SP,z=(j-G/2)*SP;const h=.6+Math.pow(Math.random(),3)*(Math.hypot(x,z)<30?14:5);m4.compose(new THREE.Vector3(x,0,z),new THREE.Quaternion(),new THREE.Vector3(3.2,h,3.2));blocks.setMatrixAt(k++,m4);homes.push([x,h,z])}
+S.add(blocks);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:0x0a1d24}));ground.rotation.x=-Math.PI/2;S.add(ground);
+// roads glow grid
+{const pts=[];const L=G*SP/2+4;for(let i=0;i<=G;i++){const x=(i-G/2)*SP-SP/2;pts.push(new THREE.Vector3(x,.05,-L),new THREE.Vector3(x,.05,L),new THREE.Vector3(-L,.05,x),new THREE.Vector3(L,.05,x))}const g=new THREE.BufferGeometry().setFromPoints(pts);S.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x1d5566,transparent:true,opacity:.6})))}
+// routes: polyline along grid between stops
+const snap=v=>Math.round(v/SP)*SP-SP/2;
+function routeFrom(stops){const pts=[];for(let i=0;i<stops.length-1;i++){const a=stops[i],b=stops[i+1];pts.push(new THREE.Vector3(snap(a[0]),.3,snap(a[1])),new THREE.Vector3(snap(b[0]),.3,snap(a[1])),new THREE.Vector3(snap(b[0]),.3,snap(b[1])))}return pts}
+function mkRoute(stops,col){const pts=routeFrom(stops);const cu=new THREE.CatmullRomCurve3(pts,false,'catmullrom',0.02);const geo=new THREE.TubeGeometry(cu,300,.32,6);const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.95,depthTest:false}));mesh.renderOrder=5;S.add(mesh);
+ const van=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:col,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false}));van.renderOrder=6;van.scale.set(4,4,1);S.add(van);
+ const pins=stops.slice(1).map(s=>{const p=new THREE.Mesh(new THREE.ConeGeometry(.7,2,12),new THREE.MeshBasicMaterial({color:col}));p.rotation.x=Math.PI;p.position.set(snap(s[0])+1.4,3.4,snap(s[1])+1.4);S.add(p);return p});
+ return {cu,mesh,van,pins,t:Math.random(),col}}
+const HQ=[-20,22];
+const routes=[mkRoute([HQ,[-10,10],[6,14],[20,-4],[28,-20]],0xff9f5a),mkRoute([HQ,[-26,0],[-14,-16],[4,-28]],0x5fd4ff),mkRoute([HQ,[-2,26],[16,24],[30,10]],0x8be0a4)];
+let grace=routes[0];let fatHome=null;
+function addFatima(){if(fatHome)return;S.remove(grace.mesh,grace.van,...grace.pins);grace=mkRoute([HQ,[-10,10],[6,14],[14,2],[20,-4],[28,-20]],0xff9f5a);routes[0]=grace;
+ fatHome=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,.2,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8}));fatHome.position.set(snap(14)+1.4,.2,snap(2)+1.4);S.add(fatHome);
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,30,8),new THREE.MeshBasicMaterial({color:0xff9f5a,transparent:true,opacity:.4,blending:THREE.AdditiveBlending}));beam.position.set(fatHome.position.x,15,fatHome.position.z);S.add(beam);fatHome.userData.beam=beam}
+// HQ marker
+{const hq=new THREE.Mesh(new THREE.OctahedronGeometry(2.2),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true}));hq.position.set(snap(HQ[0]),5,snap(HQ[1]));S.add(hq);window.__hq=hq}
+// future: extra route colours far away
+const futR=[];
+const CAM={hero:[-30,88,52],stakes:[50,40,50],gaps:[0,70,30],fatima:[24,70,46],mods:[-40,60,-10],future:[0,110,90],how:[60,40,-40],letter:[0,120,10]};
+let tgt=new THREE.Vector3(...CAM.hero),look=new THREE.Vector3(0,0,0),lookT=new THREE.Vector3(),mode='hero';C.position.copy(tgt);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mode=e.target.dataset.cam;tgt.set(...CAM[mode]);if(mode==='future'&&!futR.length){futR.push(mkRoute([[-60,-50],[-40,-60],[-20,-48]],0xc7a6ff),mkRoute([[50,50],[60,30],[44,20]],0xff7aa8))}}}),{threshold:.35});document.querySelectorAll('[data-cam]').forEach(s=>io.observe(s));
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+let graceProg=-1;const v=new THREE.Vector3();
+function tick(now){const t=now/1000;C.position.lerp(v.set(tgt.x+mx*6,tgt.y-my*4,tgt.z),.03);lookT.set(mode==='fatima'&&fatHome?fatHome.position.x*.6:0,0,mode==='fatima'&&fatHome?fatHome.position.z*.6:0);look.lerp(lookT,.04);C.lookAt(look);
+ [...routes,...futR].forEach((r,i)=>{if(r===grace&&graceProg>=0){r.t+=(graceProg-r.t)*.03}else r.t=(r.t+.0012*(1+i*.2))%1;r.van.position.copy(r.cu.getPoint(r.t));r.van.position.y=1.2;r.van.scale.setScalar(4+Math.sin(t*5)*.4);r.pins.forEach((p,j)=>p.position.y=3.4+Math.sin(t*2+j)*.3)});
+ if(fatHome){fatHome.scale.setScalar(1+((t*1.2)%1)*1.5);fatHome.material.opacity=.8*(1-((t*1.2)%1))}
+ window.__hq.rotation.y=t;R.render(S,C);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('[data-c]').forEach(el=>{const to=+el.dataset.c;const st=performance.now();(function f(n){const q=Math.min(1,(n-st)/1400);el.textContent=Math.round(to*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f)})(st)});o.unobserve(e.target)}),{threshold:.4}).observe($('#stakes'));
+const rv=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.gap,.yr').forEach(x=>rv.observe(x));
+/* ---------- Fatima ---------- */
+const STEPS=['Ad','Address','Window','Route','At door','Results','Next care','Plan'];let step=0;const stage=$('#stage');let lang='ar',area='',win='';
+let stops=[['Al Barsha South','08:10'],['JVC','08:45'],['Arjan','09:20'],['Dubai Hills','10:05']];const kpi={'Home visits':23,'Call backs':0,'Results sent':41,'Next visits booked':9};
+const ads={'99 AED checkup · Arabic':[11],'99 AED checkup · English':[8],'Physio at home':[3]};let feedL=[['Results sent · Ahmed','4 min'],['Nurse Joy left DIP','12 min']];
+function rail(){$('#rail').innerHTML=STEPS.map((s,i)=>`<div class="st ${i<step?'done':i===step?'now':''}">${s}</div>`).join('')}
+function routeR(){$('#route').innerHTML=stops.map((s,i)=>`<div class="stop ${s[0].includes('Fatima')?'me':''}"><i>${i+1}</i>${s[0]}<span>${s[1]}</span></div>`).join('')}
+function kpiR(){$('#kpi').innerHTML=Object.entries(kpi).map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}
+function adsR(){$('#ads').innerHTML=Object.entries(ads).map(([a,b])=>`<div class="fi">${a}<span>${b[0]} booked</span></div>`).join('')}
+function feed(a,b){feedL.unshift([a,b]);feedL.length=5;$('#feed').innerHTML=feedL.map(f=>`<div class="fi">${f[0]}<span>${f[1]}</span></div>`).join('')}
+function dr(h){$('#drawer').innerHTML=h}function go(n){step=n;rail();render()}
+const T=(ar,en)=>lang==='ar'?ar:en;
+function render(){
+ if(step===0){stage.innerHTML=`<div style="border-radius:16px;overflow:hidden;border:1px solid var(--line)"><div style="height:180px;background:radial-gradient(60% 70% at 40% 35%,#ff9f5a 0,#7a3b1d 45%,#0b1c24 85%);position:relative"><div style="position:absolute;left:16px;bottom:14px;font:500 30px 'Bricolage Grotesque';line-height:1">99 AED<br><span style="font-size:17px;font-weight:300">110 tests · at your home</span></div><small style="position:absolute;right:12px;top:10px;font-size:10px;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:99px">Sponsored · EverWell</small></div></div><div class="lang" style="margin-top:12px"><button data-l="ar" class="on">العربية</button><button data-l="en">English</button></div><button class="btn solid" id="b0" style="width:100%">${'احجز الآن'} · Book now</button><p class="note">Fatima, 41, Arjan. She has felt tired for months and wants a full check without taking a day off.</p>`;
+  stage.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;stage.querySelectorAll('[data-l]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#b0').onclick=()=>{const key='99 AED checkup · '+(lang==='ar'?'Arabic':'English');ads[key][0]++;adsR();feed('New booking from '+key,'just now');go(1)};dr('<b>Step 1.</b> The same ad, in the language she chose. Everything after this follows her language.')}
+ if(step===1){stage.innerHTML=`<div class="q" dir="${lang==='ar'?'rtl':'ltr'}">${T('أين نزورك؟','Where should we come?')}</div><div class="areas">${['Arjan','JVC','Al Barsha South','Dubai Hills'].map(a=>`<button class="area">${a}</button>`).join('')}</div><div class="map" id="map"><div class="pinp" style="left:62%;top:58%"></div><small>${T('اضغطي لتحديد الموقع','Tap to drop your pin')}</small></div><input class="f" placeholder="${T('المبنى والشقة','Building and flat')}" value="Vida Residence, 1407"><button class="btn solid" id="b1" style="width:100%;margin-top:6px">${T('التالي','Next')}</button>`;
+  stage.querySelectorAll('.area').forEach(a=>a.onclick=()=>{stage.querySelectorAll('.area').forEach(x=>x.classList.remove('on'));a.classList.add('on');area=a.textContent});
+  $('#map').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();const p=$('#map .pinp');p.style.left=(e.clientX-r.left)+'px';p.style.top=(e.clientY-r.top)+'px'};
+  $('#b1').onclick=()=>{area=area||'Arjan';go(2)};dr('<b>Step 2.</b> Area, pin and building at booking. The nurse knows exactly where to go, and nobody at EverWell has to call Fatima back.')}
+ if(step===2){stage.innerHTML=`<div class="q" dir="${lang==='ar'?'rtl':'ltr'}">${T('متى يناسبك؟ غداً','When suits you? Tomorrow')}</div><div class="win">${['07:30 to 08:30','08:30 to 09:30','09:30 to 10:30','10:30 to 11:30'].map((w,i)=>`<button class="slot ${i===0?'busy':''}">${w}</button>`).join('')}</div><p class="note">${T('صيام ٨ ساعات قبل الزيارة','Fast for 8 hours before the visit')}</p>`;
+  stage.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{win=s.textContent;kpi['Home visits']++;kpiR();addFatima();stops.splice(2,0,['Fatima · '+area,'09:05']);routeR();feed('Route rebuilt · Fatima added','Nurse Grace');go(3)});
+  dr('<b>Step 3.</b> Only windows a nurse can actually reach. Pick one and watch the orange route behind the page bend to include her home.')}
+ if(step===3){graceProg=.2;stage.innerHTML=`<div class="msg" dir="${lang==='ar'?'rtl':'ltr'}">${T('تم الحجز ✓ الممرضة جريس ستصل غداً بين ','Booked ✓ Nurse Grace will come tomorrow between ')}${win}. ${T('تذكري الصيام.','Remember to fast.')}<span class="t">07:54</span></div><button class="btn" id="b3" style="width:100%;margin-top:8px">${T('صباح الغد','Next morning')} →</button>`;
+  $('#b3').onclick=()=>go(4);dr('<b>Step 4.</b> Your dispatch already shows Fatima as stop 3 on Grace\'s route, with no phone call between the ad and the plan.')}
+ if(step===4){graceProg=.45;stage.innerHTML=`<div class="eta"><div style="color:var(--mute);font-size:12px">${T('جريس في الطريق','Grace is on her way')}</div><b id="eta">12 min</b><div class="etabar"><i id="eb"></i></div></div><button class="btn solid" id="b4" style="width:100%">${T('وصلت الممرضة','Nurse arrived')}</button>`;
+  let m=12;const iv=setInterval(()=>{if(m>2){m-=2;$('#eta')&&($('#eta').textContent=m+' min');$('#eb')&&($('#eb').style.width=(12-m)/12*100+'%');graceProg=.45+(12-m)/12*.12}},700);
+  $('#b4').onclick=()=>{clearInterval(iv);graceProg=.58;stops=stops.map(s=>s[0].startsWith('Fatima')?[s[0],'done ✓']:s);routeR();feed('Sample collected · Fatima','Grace · 09:07');go(5)};
+  dr('<b>Step 5.</b> Fatima sees Grace coming, the van moves along the route behind the page, and the stop ticks off for your coordinators.')}
+ if(step===5){stage.innerHTML=`<div class="msg" dir="${lang==='ar'?'rtl':'ltr'}">${T('نتائجك جاهزة، بكلمات بسيطة:','Your results are ready, in plain words:')}<span class="t">${T('بعد ٢٤ ساعة','24 hours later')}</span></div><div class="res"><div class="r lo"><b>Vitamin D</b><b>Low</b><span>${T('شائع في دبي، يسبب التعب','Common in Dubai, a usual cause of tiredness')}</span></div><div class="r lo"><b>Iron stores</b><b>Low</b><span>${T('قد يفسر الإرهاق','Can explain feeling drained')}</span></div><div class="r ok"><b>Thyroid, sugar, kidneys</b><b>Normal</b><span>107 other results normal</span></div></div><button class="btn solid" id="b5" style="width:100%">${T('ماذا أفعل الآن؟','What should I do now?')}</button>`;
+  kpi['Results sent']++;kpiR();$('#b5').onclick=()=>go(6);dr('<b>Step 6.</b> 110 results become three lines she understands, in her language. Sample values, explained the way a patient would want.')}
+ if(step===6){stage.innerHTML=`<div class="q" style="font-size:18px">${T('الخطوة التالية في منزلك','Next step, at home')}</div><div class="opts"><button class="opt" id="doc"><div>${T('استشارة طبيب عبر الفيديو','Doctor video consult')}<small>${T('اليوم ١٨:٠٠','Today 18:00')}</small></div><span>${T('احجزي','Book')}</span></button><button class="opt" id="iv"><div>${T('فيتامين بالوريد في المنزل','Vitamin IV at home')}<small>${T('بعد استشارة الطبيب','After the doctor consult')}</small></div><span>${T('لاحقاً','Later')}</span></button></div>`;
+  $('#doc').onclick=()=>{kpi['Next visits booked']++;kpiR();feed('Doctor consult booked from results · Fatima','automatic');stage.insertAdjacentHTML('beforeend',`<div class="msg">${T('تم ✓ الطبيب سيتصل الساعة ١٨:٠٠ ويقترح خطة.','Booked ✓ The doctor calls at 18:00 with a plan.')}<span class="t">now</span></div><button class="btn" id="b6" style="width:100%;margin-top:6px">${T('بعد شهر','A month later')} →</button>`);$('#b6').onclick=()=>go(7)};
+  dr('<b>Step 7.</b> A low result becomes a booked consult in one tap. This is where a 99 dirham test turns into the next visit, and the visit after that.')}
+ if(step===7){stage.innerHTML=`<div class="msg" dir="${lang==='ar'?'rtl':'ltr'}">${T('مرحباً فاطمة، حان وقت إعادة الفحص بعد ٣ أشهر. هل تريدين ضم زوجك ووالدتك إلى خطة العائلة؟','Hi Fatima, your 3 month retest is due. Would you like to add your husband and mother to a family plan?')}<span class="t">${T('بعد ٣ أشهر','3 months later')}</span></div><div class="opts"><button class="opt" id="fam"><div>${T('خطة العائلة · ٣ أشخاص','Family plan · 3 people')}<small>${T('فحوصات منزلية طوال السنة','Home checkups all year')}</small></div><span>${T('ابدئي','Start')}</span></button></div>`;
+  $('#fam').onclick=()=>{feed('Family plan started · Fatima +2','recurring');kpi['Next visits booked']+=2;kpiR();toast('One 99 dirham ad. No call backs. A family that comes back all year.');stage.insertAdjacentHTML('beforeend','<button class="btn" id="again" style="width:100%;margin-top:8px">Start again</button>');$('#again').onclick=()=>location.reload()};
+  dr('<b>Step 8.</b> The retest reminder arrives on time and grows into a family plan. That is revenue every month, from one ad.')}
+}
+rail();routeR();kpiR();adsR();feed('Results sent · Ahmed','4 min');render();
+setInterval(()=>{kpi['Results sent']++;kpiR();feed(['Results sent','Sample collected','Route updated','Physio at home booked'][Math.random()*4|0],['JVC','Arjan','DIP','Barsha'][Math.random()*4|0])},9000);
+/* module visuals */
+document.querySelectorAll('.mv').forEach(c=>{const g=c.getContext('2d');const dpr=Math.min(devicePixelRatio,2);c.style.width='100%';c.style.height='100%';c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr;const kk=c.dataset.k;let t=0;
+ (function f(){t+=.016;g.setTransform(dpr,0,0,dpr,0,0);const w=c.width/dpr,h=c.height/dpr;g.clearRect(0,0,w,h);g.font='10px Figtree';g.textAlign='left';
+ if(kk==='pin'){g.strokeStyle='rgba(95,212,255,.12)';for(let x=0;x<w;x+=18){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=0;y<h;y+=18){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}const y=h/2-Math.abs(Math.sin(t*2))*18;g.fillStyle='#ff9f5a';g.beginPath();g.arc(w/2,y,9,0,7);g.fill()}
+ if(kk==='route'){const P=[[20,110],[60,40],[120,90],[180,30],[w-20,80]];g.strokeStyle='#ff9f5a';g.lineWidth=2;g.beginPath();P.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();P.forEach(p=>{g.fillStyle='#5fd4ff';g.beginPath();g.arc(p[0],p[1],4,0,7);g.fill()});const s=(t*.2)%1*(P.length-1);const i=Math.floor(s),fr=s-i;const a=P[i],b=P[i+1];g.fillStyle='#fff';g.beginPath();g.arc(a[0]+(b[0]-a[0])*fr,a[1]+(b[1]-a[1])*fr,5,0,7);g.fill()}
+ if(kk==='eta'){const m=12-Math.floor(t*2)%12;g.fillStyle='#ff9f5a';g.font='300 40px Bricolage Grotesque';g.fillText(m+' min',16,70);g.fillStyle='rgba(238,246,247,.12)';g.fillRect(16,92,w-32,6);g.fillStyle='#ff9f5a';g.fillRect(16,92,(w-32)*(12-m)/12,6)}
+ if(kk==='res'){[['Vitamin D','Low',1],['Iron','Low',1],['Thyroid','Normal',0],['Sugar','Normal',0]].forEach((r,i)=>{g.fillStyle='#eef6f7';g.fillText(r[0],16,30+i*28);g.fillStyle=r[2]?'#ff9f5a':'#8be0a4';g.fillText(r[1],w-60,30+i*28)})}
+ if(kk==='next'){['Test','Doctor','IV at home','Retest'].forEach((n,i)=>{const on=Math.floor(t*.8)%5>i;g.fillStyle=on?'#ff9f5a':'rgba(255,159,90,.15)';g.beginPath();g.arc(30+i*((w-60)/3),h/2,14,0,7);g.fill();g.fillStyle='#93a9ae';g.textAlign='center';g.fillText(n,30+i*((w-60)/3),h/2+32)})}
+ if(kk==='inbox'){for(let i=0;i<5;i++){const p=(t*.35+i/5)%1;g.globalAlpha=1-p;g.fillStyle='#15313b';g.fillRect(16,h-24-p*110,w-32,20);g.fillStyle=i%2?'#5fd4ff':'#ff9f5a';g.fillText(i%2?'EN · 99 AED ad':'AR · 99 AED ad',24,h-10-p*110);g.globalAlpha=1}}
+ requestAnimationFrame(f)})()});
+</script>
+</body>
+</html>
