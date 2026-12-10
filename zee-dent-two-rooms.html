@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Zee Dent, two rooms and one patient file. A working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15130f;--por:#f5f4f0;--line:#e3dfd5;--gold:#b8862e;--gs:#f3e7cf;--rose:#cf6d82;--rs:#f9e1e6;--ok:#2f8f6d;--mute:#6b665c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--por);color:var(--ink);font:500 17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(245,244,240,0) 0,rgba(245,244,240,.1) 40%,rgba(245,244,240,.9) 56%,rgba(245,244,240,.97) 100%)}
+.veil2{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--por);opacity:0;transition:opacity .9s}
+main,header,.note,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;margin:0;line-height:1.05;letter-spacing:-.025em}
+h1{font-size:clamp(2.2rem,4.6vw,3.9rem);max-width:23ch}h2{font-size:clamp(1.8rem,3.4vw,2.9rem);max-width:20ch}h3{font-size:1.18rem;letter-spacing:-.01em}
+p{margin:.6em 0;max-width:58ch}
+.note{font-size:.78rem;background:var(--ink);color:#fff;padding:.45rem 1rem;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1.2rem,5vw,4.5rem)}.mark{font:800 1.3rem "Bricolage Grotesque";letter-spacing:.02em}.mark i{font-style:normal;color:var(--gold)}.by{font-size:.82rem;color:var(--mute)}
+section{padding:clamp(4rem,9vh,6.5rem) clamp(1.2rem,5vw,4.5rem)}
+.hero{min-height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:7vh}.hero p{font-size:1.1rem;color:#3a362e}
+.key{display:flex;gap:1.2rem;font-size:.86rem;font-weight:700;margin:.3rem 0 .2rem}.key span::before{content:"";display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.4rem;vertical-align:-.08rem}.key .t::before{background:var(--gold)}.key .s::before{background:var(--rose)}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:.85rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px);background:var(--gold)}.btn.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.g:hover{background:var(--gs)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+.lanes{display:grid;grid-template-columns:1fr 1.5fr;gap:1.2rem;max-width:1100px;margin-top:2rem}
+.lane{background:#fff;border-radius:24px;padding:1.3rem 1.4rem;border-top:6px solid var(--gold)}.lane.s{border-top-color:var(--rose)}.lane h3{margin-bottom:.7rem}
+.of{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.95rem}.of:last-child{border:0}.of b{white-space:nowrap}.of em{display:block;font-style:normal;font-size:.8rem;color:var(--mute)}
+.facts{margin-top:1.5rem;font-weight:700}.facts b{color:var(--gold)}
+.dark{background:var(--ink);color:#ece8df}.dark h2,.dark h3{color:#fff}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:1100px;margin-top:2rem}
+.pc{border:1.5px solid rgba(255,255,255,.18);border-radius:22px;padding:1.3rem;transition:border-color .4s,transform .4s}.pc:hover{border-color:var(--gold);transform:translateY(-4px)}.pc p{font-size:.95rem;color:#cfc9bc}.pc .fix{color:#e6b866;font-weight:700;font-size:.92rem}
+.door{display:flex;gap:6px;margin-bottom:1rem;height:34px}.door i{flex:1;border-radius:8px;background:rgba(255,255,255,.1)}.door i.t{background:var(--gold)}.door i.s{background:var(--rose)}.door i.o{background:transparent;border:1.5px dashed rgba(255,255,255,.35)}
+.prod{background:rgba(255,255,255,.5);border-block:1.5px solid var(--line)}.prod>h2,.prod>p{background:rgba(245,244,240,.88);display:table;padding:.15rem .7rem;border-radius:12px;margin-left:-.7rem}
+.mode{display:inline-flex;background:var(--line);border-radius:999px;padding:4px;margin-top:1rem}.mode button{border:0;background:transparent;padding:.5rem 1.1rem;border-radius:999px;font:700 .86rem "DM Sans";color:var(--mute);cursor:pointer}.mode button.on{background:var(--ink);color:#fff}
+.yearg{max-width:1150px;margin:1.5rem 0 1.2rem;display:grid;grid-template-columns:5.2rem repeat(12,minmax(0,1fr));gap:5px;align-items:center;font-size:.74rem;font-weight:700;color:var(--mute)}
+.yearg .lb{font-size:.8rem;color:var(--ink)}.yearg .mh{text-align:center}
+.cell{height:34px;border-radius:9px;background:#fff;border:1.5px solid var(--line);transition:all .45s}
+.cell.p{border-style:dashed}.cell.t.p{border-color:var(--gold);background:var(--gs)}.cell.s.p{border-color:var(--rose);background:var(--rs)}
+.cell.t.d{background:var(--gold);border-color:var(--gold);transform:translateY(-3px)}.cell.s.d{background:var(--rose);border-color:var(--rose);transform:translateY(-3px)}.cell.x{background:#fff;border-color:#c33;box-shadow:0 0 0 4px rgba(204,51,51,.15)}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:1.3rem;max-width:1150px}
+.card{background:#fff;border-radius:26px;padding:1.6rem 1.7rem;min-height:410px;box-shadow:0 30px 60px -42px rgba(21,19,15,.6)}.card p{color:#4b463c;font-size:.96rem}.card h3{font-size:1.5rem}
+.when{font-size:.8rem;font-weight:700;color:var(--gold)}.q{font-weight:700;font-size:.86rem;margin-top:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.45rem 0 .8rem}.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.42rem .9rem;font:700 .84rem "DM Sans";cursor:pointer;color:var(--ink);transition:all .15s}.chip:hover{border-color:var(--ink)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.go{background:var(--gold);color:#fff;border:0;border-radius:999px;padding:.8rem 1.5rem;font:700 .92rem "DM Sans";cursor:pointer;margin-top:.5rem}.go[disabled]{opacity:.35;cursor:not-allowed}
+.row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.45rem 0;font-size:.92rem}.row b{font-weight:700;text-align:right}
+.msg{background:#e7f5ee;border-radius:16px 16px 16px 4px;padding:.65rem .9rem;margin:.6rem 0;font-size:.9rem;max-width:90%;animation:pop .45s both}.msg b{display:block;font-size:.74rem;color:var(--ok)}.msg.me{background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px;margin-left:auto;width:fit-content}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.stars{letter-spacing:.2em;color:#e2a81f}
+.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin:.8rem 0}.sum div{background:var(--por);border-radius:16px;padding:.7rem;text-align:center;font-size:.78rem;color:var(--mute)}.sum b{display:block;font:800 1.7rem "Bricolage Grotesque";color:var(--ink)}
+.desk{background:#fff;border:1.5px solid var(--ink);border-radius:26px;padding:1.4rem 1.5rem}.desk h3{font-size:1.1rem}.desk small{color:var(--mute)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1rem 0}.kp b{display:block;font:800 2rem/1 "Bricolage Grotesque";transition:color .4s}.kp b.up{color:var(--ok)}.kp span{font-size:.78rem;color:var(--mute)}
+.log{font-size:.8rem;color:var(--mute);border-top:1px solid var(--line);padding-top:.6rem}.log div{padding:.14rem 0;animation:pop .4s both}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;max-width:1150px;margin-top:1.8rem}
+.md{background:#fff;border-radius:20px;padding:1.1rem 1.2rem;border:1.5px solid var(--line);transition:border-color .3s,transform .3s}.md:hover{border-color:var(--ink);transform:translateY(-4px)}.md p{font-size:.88rem;color:var(--mute);margin:.3em 0 0}.md h3::before{content:"";display:block;width:26px;height:5px;border-radius:3px;background:var(--gold);margin-bottom:.6rem}.md:nth-child(even) h3::before{background:var(--rose)}
+.steps{max-width:900px;margin-top:2rem}
+.yr{display:grid;grid-template-columns:110px 1fr;gap:1.3rem;padding:.8rem 0}.yr b{font:800 1.7rem "Bricolage Grotesque";color:var(--gold)}.yr div{background:rgba(255,255,255,.92);border-radius:20px;padding:1.1rem 1.3rem;border-left:5px solid var(--ink)}.yr p{margin:.2em 0;font-size:.96rem;color:#4b463c}
+.big{font:800 clamp(1.5rem,2.8vw,2.3rem)/1.25 "Bricolage Grotesque";max-width:25ch;letter-spacing:-.02em}.big b{color:var(--gold)}
+.wk{display:flex;gap:.6rem;max-width:620px;margin-top:1.5rem;align-items:flex-end;height:150px}.wk div{flex:1;text-align:center;font-size:.78rem;font-weight:700;color:var(--mute)}.wk i{display:block;border-radius:10px 10px 3px 3px;background:var(--gold);height:0;transition:height 1.2s cubic-bezier(.2,.7,.2,1)}.wk u{display:block;border-radius:3px 3px 10px 10px;background:var(--rose);height:0;transition:height 1.2s .2s cubic-bezier(.2,.7,.2,1);margin-bottom:.3rem}.wk.on i{height:calc(var(--h)*1px)}.wk.on u{height:calc(var(--g)*1px)}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:1050px;margin-top:1.5rem}.work>div{background:#fff;border-radius:22px;padding:1.2rem 1.3rem}.work p{color:var(--mute)}
+.letter{max-width:640px;background:var(--ink);color:#fff;border-radius:26px;padding:2.1rem}.letter p{color:#e5e0d4}.letter h3{color:#e6b866}
+footer{padding:2rem clamp(1.2rem,5vw,4.5rem);font-size:.8rem;color:var(--mute)}
+@media(max-width:860px){.lanes,.three,.stage,.work{grid-template-columns:1fr}.grid8{grid-template-columns:1fr 1fr}.yearg{grid-template-columns:3.2rem repeat(12,minmax(0,1fr));gap:3px}.yearg .mh{font-size:.6rem}.cell{height:24px;border-radius:6px}.yr{grid-template-columns:70px 1fr;gap:.7rem}.yr b{font-size:1.2rem}.sum b{font-size:1.3rem}.hero{justify-content:flex-end}.by{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<canvas id="gl"></canvas><div class="veil"></div><div class="veil2" id="v2"></div>
+<div class="note">Concept prepared for Zee Dent Polyclinic by The Beyond Horizon. Not affiliated. Sample data only. Not medical advice.</div>
+<header><div class="mark">ZEE <i>DENT</i></div><div class="by">a working concept by The Beyond Horizon</div></header>
+<main>
+<section class="hero" data-scene="hero">
+<h1 class="rv">Two rooms share one corridor. How many patients open both doors?</h1>
+<div class="key rv"><span class="t">Dental room</span><span class="s">Dermatology room</span></div>
+<p class="rv">The floor above is a sketch of Zee Dent. Each dot is a patient. Today a dot comes in for one offer, visits one room and leaves. Follow one of them through a year in which she uses both rooms and comes back on time.</p>
+<p class="rv"><a class="btn" href="#year">Follow one patient for a year</a> <a class="btn g" href="#leaks">Where the second visit is lost</a></p>
+</section>
+
+<section data-scene="stakes">
+<h2 class="rv">Ten offers bring people in. Each one has a second date.</h2>
+<div class="lanes">
+<div class="lane rv"><h3>Dental room</h3>
+<div class="of"><span>Scaling and Polishing<em>due again in about six months</em></span><b>AED 199</b></div>
+<div class="of"><span>Teeth Whitening</span><b>AED 699</b></div>
+<div class="of"><span>Dental Veneer</span><b>AED 750 + VAT</b></div>
+<div class="of"><span>Braces<em>then a visit every month</em></span><b>AED 1000</b></div></div>
+<div class="lane s rv"><h3>Dermatology room</h3>
+<div class="of"><span>Hydrafacial<em>a routine, not one visit</em></span><b>AED 200</b></div>
+<div class="of"><span>Salmon DNA, 1 ML</span><b>AED 350</b></div>
+<div class="of"><span>Fat Cutter Double Chin</span><b>AED 450</b></div>
+<div class="of"><span>PRP, face or hair<em>three sessions in the offer itself</em></span><b>AED 499</b></div>
+<div class="of"><span>Forehead Botox<em>a repeat visit every few months</em></span><b>AED 699</b></div>
+<div class="of"><span>Full Face Botox</span><b>AED 999</b></div></div>
+</div>
+<p class="facts rv"><b>4.9</b> from <b>873</b> Google reviews. <b>9,000+</b> happy patients and <b>20+</b> years, in your own words. <b>Seven</b> insurance partners on the homepage.</p>
+</section>
+
+<section id="leaks" class="dark" data-scene="pain">
+<h2 class="rv">Where the second visit is lost</h2>
+<div class="three">
+<div class="pc rv"><div class="door"><i class="t"></i><i class="o"></i><i class="o"></i><i class="o"></i></div><h3>The offer buys one visit</h3><p>Scaling is due again in six months and PRP is three sessions. Nothing on the site holds those dates. There is no patient login and no reminder.</p><p class="fix">Every treatment sets its own next date</p></div>
+<div class="pc rv"><div class="door"><i class="t"></i><i class="t"></i><i class="o"></i><i class="o"></i></div><h3>The other door stays closed</h3><p>A scaling patient walks past the dermatology room and out. A Hydrafacial patient never hears about whitening. Both rooms share one WhatsApp line and one form.</p><p class="fix">One file for her teeth and her skin</p></div>
+<div class="pc rv"><div class="door"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div><h3>Seven insurers, no answer online</h3><p>The logos are on the homepage. A patient cannot check whether her card works for her visit, so she asks in chat and waits.</p><p class="fix">Her plan checked before she arrives</p></div>
+</div></section>
+
+<section id="year" class="prod" data-scene="prod">
+<h2 class="rv">Follow one patient for a year</h2>
+<p class="rv">This part works. Each step moves the dots on the floor above, the two rows below and the clinic numbers.</p>
+<div class="mode"><button id="mA" class="on">With one file for both rooms</button><button id="mB">The same year today</button></div>
+<div class="yearg" id="yg"></div>
+<div class="stage"><div class="card" id="card"></div>
+<aside class="desk"><h3>Zee Dent, this month</h3><small>Sample numbers, apart from the review count</small>
+<div class="kp"><div><b id="k1">412</b><span>patients who used both rooms this year</span></div><div><b id="k2">268</b><span>recalls due this month</span></div><div><b id="k3">37</b><span>offer visits this week with no next date</span></div><div><b id="k4">873</b><span>Google reviews</span></div></div>
+<div class="log" id="log"><div>Waiting for a new patient.</div></div></aside></div>
+</section>
+
+<section data-scene="mods">
+<h2 class="rv">Everything Zee Dent would run on</h2>
+<div class="grid8">
+<div class="md rv"><h3>Real booking</h3><p>Free times for both rooms, on the site and inside WhatsApp.</p></div>
+<div class="md rv"><h3>One patient file</h3><p>Her teeth and her skin in one place, for every doctor she sees.</p></div>
+<div class="md rv"><h3>Recall engine</h3><p>Each treatment sets its own next date and reminds her.</p></div>
+<div class="md rv"><h3>The other door</h3><p>The right offer from the other room, on the day she is already here.</p></div>
+<div class="md rv"><h3>Insurance check</h3><p>Her plan matched to your seven partners before she arrives.</p></div>
+<div class="md rv"><h3>Courses and packages</h3><p>PRP sessions and braces visits counted, so none is forgotten.</p></div>
+<div class="md rv"><h3>Family file</h3><p>One number for the whole household, children's check ups included.</p></div>
+<div class="md rv"><h3>The owner's morning</h3><p>Recalls due, both rooms' diaries and cash expected, on one screen.</p></div>
+</div></section>
+
+<section data-scene="vision">
+<h2 class="rv">Zee Dent, three years from now</h2>
+<div class="steps">
+<div class="yr rv"><b>2027</b><div><h3>Every offer has a second date</h3><p>Recalls run by themselves. The scaling patient is back in six months, and half of them have tried the other room.</p></div></div>
+<div class="yr rv"><b>2028</b><div><h3>The Zee Dent membership</h3><p>One yearly plan for teeth and skin, for the whole family, paid monthly. Income you can count on before the month starts.</p></div></div>
+<div class="yr rv"><b>2029</b><div><h3>A second clinic, full from the first week</h3><p>You already serve eleven areas of Dubai from one tower. The next Zee Dent opens closer to them, on the same system, with its patients already on file.</p></div></div>
+</div></section>
+
+<section data-scene="monday">
+<h2 class="rv">The owner's morning</h2>
+<p class="big rv">This month <b>268</b> recalls are due, <b>41</b> dental patients are booked into the dermatology room, and <b>Thursday evening</b> still has free chairs.</p>
+<div class="wk rv"><div><i style="--h:60"></i><u style="--g:30"></u>Mon</div><div><i style="--h:72"></i><u style="--g:38"></u>Tue</div><div><i style="--h:55"></i><u style="--g:44"></u>Wed</div><div><i style="--h:40"></i><u style="--g:24"></u>Thu</div><div><i style="--h:78"></i><u style="--g:52"></u>Fri</div><div><i style="--h:84"></i><u style="--g:58"></u>Sat</div><div><i style="--h:66"></i><u style="--g:40"></u>Sun</div></div>
+</section>
+
+<section data-scene="work">
+<h2 class="rv">How we would build it with you</h2>
+<div class="work">
+<div class="rv"><h3>Recalls first</h3><p>We start with real booking and the six month scaling recall. You see patients return before anything bigger is built.</p></div>
+<div class="rv"><h3>Working software every two weeks</h3><p>Your front desk uses it as it grows and tells us what slows them down.</p></div>
+<div class="rv"><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who writes the code himself. We want to be Zee Dent's technical team for years.</p></div>
+</div></section>
+
+<section data-scene="letter"><div class="letter rv">
+<h3>To whoever runs Zee Dent,</h3>
+<p>We wrote yesterday about the appointment form. This page goes further. The ten offers, the review count and the seven insurers are from your own site. The patient, her dates and the numbers on the board are samples.</p>
+<p>If one part is worth building first, tell us which, and we will send a plan for that part.</p>
+<p>Mohit Meena<br>Co-founder, The Beyond Horizon</p>
+</div></section>
+</main>
+<footer>The Beyond Horizon, QuantGPT Technologies Pvt. Ltd. This page is a concept and is not affiliated with Zee Dent Polyclinic. Treatment intervals are typical examples, and nothing here is medical advice.</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.6));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,200);
+sc.add(new THREE.AmbientLight(0xffffff,1.55));const dl=new THREE.DirectionalLight(0xffffff,1.5);dl.position.set(6,14,8);sc.add(dl);
+const INK=0x15130f,GOLD=0xb8862e,ROSE=0xcf6d82;
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.75});
+const MI=mat(INK),MG=mat(GOLD),MR=mat(ROSE),MF=mat(0xffffff),MGS=mat(0xf3e7cf),MRS=mat(0xf9e1e6);
+function bx(g,m,w,h,d,x,y,z,rx){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);if(rx)o.rotation.x=rx;g.add(o);return o}
+function clinic(){const g=new THREE.Group();
+ bx(g,MF,17.4,.2,12.4,0,-.1,1.5);bx(g,MGS,8,.04,6.2,-4.3,.02,-1.3);bx(g,MRS,8,.04,6.2,4.3,.02,-1.3);
+ const W=(w,d,x,z)=>bx(g,MI,w,.75,d,x,.37,z);
+ W(17.4,.16,0,-4.6);W(.16,12.2,-8.6,1.5);W(.16,12.2,8.6,1.5);W(.16,6.6,0,-1.3);
+ W(2.6,.16,-7.3,2);W(3.2,.16,-1.6,2);W(3.2,.16,1.6,2);W(2.6,.16,7.3,2);W(7.2,.16,-5,7.6);W(7.2,.16,5,7.6);
+ bx(g,MG,.95,.3,2,-4.5,.15,-1.9);bx(g,MF,.85,.16,1.1,-4.5,.42,-1.3);bx(g,MF,.85,.16,1.2,-4.5,.72,-2.35,.6);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.6,8),MI);pole.position.set(-5.3,.8,-2.2);g.add(pole);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.2,14,10),MG);lamp.position.set(-4.9,1.6,-2);g.add(lamp);
+ bx(g,MR,1,.34,2.3,4.5,.17,-1.8);bx(g,MF,.9,.1,2.2,4.5,.39,-1.8);bx(g,MF,.7,.14,.5,4.5,.5,-2.6);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.48,.06,10,28),MR);ring.position.set(4.5,1.5,-2.5);ring.rotation.x=1.1;g.add(ring);
+ bx(g,MI,3.4,.8,.7,0,.4,4.7);bx(g,MG,3.5,.06,.8,0,.83,4.7);return g}
+function label(t,c){const cv=document.createElement('canvas');cv.width=512;cv.height=96;const x=cv.getContext('2d');x.font='700 54px system-ui,sans-serif';x.fillStyle=c;x.textAlign='center';x.fillText(t,256,66);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false}));s.scale.set(5,.94,1);return s}
+const main=new THREE.Group();main.add(clinic());sc.add(main);
+const la=label('Dental room','#8a6119');la.position.set(-4.3,2.5,-4.2);const lb=label('Dermatology room','#a94760');lb.position.set(4.3,2.5,-4.2);main.add(la,lb);
+const crowd=[[-23,-15],[23,-15]].map(p=>{const c=clinic();c.position.set(p[0],0,p[1]);c.scale.setScalar(.001);sc.add(c);return c});
+const N=72,dots=new THREE.InstancedMesh(new THREE.SphereGeometry(.19,12,10),new THREE.MeshStandardMaterial({roughness:.5}),N);main.add(dots);
+const PT=[[0,10],[0,6.2],[-1.6,4.2],[-4.5,3.2],[-4.5,-.1],[-4.5,3.2],[-1.9,5.2],[0,6.6],[0,10]],PS=PT.map(p=>[-p[0],p[1]]);
+const PX=[[0,10],[0,6.2],[-1.6,4.2],[-4.5,3.2],[-4.5,-.1],[-4.5,3.2],[0,3.3],[4.5,3.2],[4.5,-.1],[4.5,3.2],[1.9,5.2],[0,6.6],[0,10]],PY=PX.map(p=>[-p[0],p[1]]);
+const V=new THREE.Vector3(),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),SV=new THREE.Vector3(),cI=new THREE.Color(0x4a463e),cG=new THREE.Color(GOLD),cR=new THREE.Color(ROSE);
+function along(P,u,o){const n=P.length-1,f=Math.min(u,.9999)*n,i=f|0,t=f-i;o.set(P[i][0]+(P[i+1][0]-P[i][0])*t,.22,P[i][1]+(P[i+1][1]-P[i][1])*t)}
+const off=[],rk=[],jx=[];for(let i=0;i<N;i++){off.push((i*.618034)%1);rk.push((i*.3819+.13)%1);jx.push(((i*.754)%1-.5)*.7)}
+const P={cy:26,z:35,lz:9.5,ry:0,crowd:0,s:1,boost:0,ox:0,cross:0,ret:.2},T={...P};let mobile=innerWidth<860;
+const VW={hero:[26,35,9.5,0,0,1,0,0,0],stakes:[22,34,7,.2,0,1,0,6,.72],pain:[20,30,8,-.2,0,1,0,0,.5],prod:[25,37,12,0,0,1,0,8,0],mods:[20,34,7,.25,.3,1,.6,0,.74],vision:[20,46,7,.1,1,1,.8,6,.68],monday:[24,34,9,-.15,.4,1,.7,9,.72],work:[20,34,7,.25,.2,1,.5,0,.76],letter:[18,30,8,0,.3,1,.6,7,.55]};
+const v2=document.getElementById('v2');
+window.__z={scene(n){const v=VW[n]||VW.hero,m=mobile?2.6:1;T.cy=v[0]*m;T.z=v[1]*m;T.lz=v[2]*(mobile?2.6:1);T.ry=v[3];T.crowd=v[4];T.s=v[5];T.boost=v[6];T.ox=mobile?0:v[7];v2.style.opacity=v[8]},set(c,r){T.cross=c;T.ret=r}};window.__z.scene('hero');
+function size(){mobile=innerWidth<860;R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=performance.now(),clock=0;
+function frame(now){const dt=Math.min(.05,(now-t0)/1000);t0=now;if(!still)clock+=dt;const k=1-Math.pow(.03,dt);for(const p in P)P[p]+=(T[p]-P[p])*k;
+ const cr=Math.max(P.cross,P.boost),rt=Math.max(P.ret,P.boost),act=20+rt*52;
+ for(let i=0;i<N;i++){const x=rk[i]<cr,path=x?(i%2?PY:PX):(i%2?PS:PT),u=(clock/(x?34:24)+off[i])%1;along(path,u,V);V.x+=jx[i]*(V.z>5?.5:.25);V.z+=jx[i]*.4;
+  const sz=Math.max(0,Math.min(1,act-i));SV.setScalar(sz*(x?1.15:1));M.compose(V,Q,SV);dots.setMatrixAt(i,M);
+  dots.setColorAt(i,V.z<2.4?(V.x<0?cG:cR):(x?(u>.5?(i%2?cG:cR):(i%2?cR:cG)):cI));}
+ dots.instanceMatrix.needsUpdate=true;dots.instanceColor.needsUpdate=true;
+ main.scale.setScalar(P.s);main.position.x=P.ox;main.rotation.y=P.ry+(still?0:Math.sin(now/5200)*.07);
+ cam.position.set(0,P.cy,P.z);cam.lookAt(0,0,P.lz);
+ crowd.forEach((c,i)=>{c.visible=P.crowd>.03;c.scale.setScalar(Math.max(.001,P.crowd*.9));c.rotation.y=(i?-.3:.3)});
+ R.render(sc,cam);requestAnimationFrame(frame);}requestAnimationFrame(frame);dispatchEvent(new Event('z-ready'));
+</script>
+<script>
+const $=s=>document.querySelector(s),W=()=>window.__z;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.2});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&W())W().scene(e.target.dataset.scene)}),{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('[data-scene]').forEach(e=>so.observe(e));
+const Z={step:-1,mode:'A',tx:'',day:'',time:'',ins:'',cross:false,dates:false,ran:false,recall:false,fam:false,rev:false,v:[]};
+const S=Z,TM=[1,7],SM=[1,3,5,7,9,11];
+$('#yg').innerHTML='<span></span>'+Array.from({length:12},(_,i)=>'<span class="mh">'+(i+1)+'</span>').join('')+'<span class="lb">Teeth</span>'+Array.from({length:12},(_,i)=>'<div class="cell t" id="t'+(i+1)+'"></div>').join('')+'<span class="lb">Skin</span>'+Array.from({length:12},(_,i)=>'<div class="cell s" id="s'+(i+1)+'"></div>').join('');
+function log(t){const d=document.createElement('div');d.textContent=t;const L=$('#log');L.prepend(d);while(L.children.length>6)L.lastChild.remove()}
+function kp(id,v){const e=$(id);e.textContent=v;e.classList.add('up');setTimeout(()=>e.classList.remove('up'),900)}
+const first=()=>S.tx.startsWith('Scaling')?'t':'s',other=()=>first()==='t'?'s':'t';
+const nm=l=>l==='t'?'Scaling and Polishing':'Hydrafacial',pr=l=>l==='t'?'AED 199':'AED 200',room=l=>l==='t'?'dental room':'dermatology room';
+function paint(){const B=S.mode==='B';for(let m=1;m<=12;m++)for(const l of ['t','s']){const id=l+m,plan=S.dates&&!B&&(l==='t'?TM:SM).includes(m);$('#'+id).className='cell '+l+(S.v.includes(id)?' d':plan?' p':'')+(B&&S.step>=4&&m===7&&l===first()?' x':'')}
+ if(W()){const s=S.step;W().set(B?0:S.cross?(S.rev?.85:S.recall?.7:S.dates?.6:.5):0,B?(s>=4?.05:.15):s<0?.2:S.rev?1:S.recall?.85:S.dates?.6:S.cross?.4:.28)}}
+const chips=(a,k)=>'<div class="chips">'+a.map(v=>'<button class="chip'+(S[k]===v?' on':'')+'" data-k="'+k+'" data-v="'+v+'">'+v+'</button>').join('')+'</div>';
+function view(){const s=S.step,B=S.mode==='B',f=first(),o=other();let h='';
+ if(s<0)h='<span class="when">From your offers bar</span><h3>What did she come for?</h3><p>Pick one of your own offers.</p>'+chips(['Scaling and Polishing AED 199','Hydrafacial AED 200'],'tx')+'<button class="go" id="next" '+(S.tx?'':'disabled')+'>Open her file</button>';
+ else if(B&&s>=4)h='<span class="when">Month seven, today</span><h3>She is due, and nobody writes</h3><p>One visit, '+pr(f)+'. The care was good. When the six months are up she books the clinic whose offer she saw last. Switch back and follow her again.</p><div class="sum"><div><b>1</b>visit in the year</div><div><b>1</b>room</div><div><b>1</b>person</div></div><button class="go" id="again">Start with a new patient</button>';
+ else if(s==0)h='<span class="when">Day one</span><h3>A real time in the right room</h3><p>'+(B?'Today the Appointments button opens a WhatsApp chat, and the form asks for a name, an email and a message. She waits for a reply.':'She sees what is free in the '+room(f)+' and takes it.')+'</p>'+(B?'':'<div class="q">Day</div>'+chips(['Today','Tomorrow','Saturday'],'day')+'<div class="q">Time</div>'+chips(['13:00','18:30','20:00'],'time'))+'<button class="go" id="next" '+(B||S.day&&S.time?'':'disabled')+'>'+(B?'She waits for a reply':'Confirm on WhatsApp')+'</button>';
+ else if(s==1)h='<span class="when">Before she arrives</span><h3>Does her card work here?</h3><p>'+(B?'Today the seven logos sit on the homepage. She asks in chat which plan works and waits.':'She picks her plan from your seven partners. The front desk sees it before she walks in.')+'</p>'+(B?'':chips(['Sukoon','Bupa','NAS','Mednet','Neuron','Almadallah','Enaya','No insurance'],'ins')+(S.ins?'<div class="msg"><b>Zee Dent</b>'+(S.ins==='No insurance'?'No problem. Your '+nm(f)+' is '+pr(f)+' at the desk.':'We work with '+S.ins+'. Bring your card and Emirates ID, and the desk will confirm what your plan covers before you sit down.')+'</div>':''))+'<button class="go" id="next" '+(B||S.ins?'':'disabled')+'>Her visit</button>';
+ else if(s==2)h='<span class="when">The visit</span><h3>The other door</h3><p>'+(B?'Today she pays '+pr(f)+' and leaves. Nobody tells her about the '+room(o)+'.':'Her '+nm(f).toLowerCase()+' is done. The system knows she has never used the '+room(o)+', and that it has a free slot right now.')+'</p>'+(B?'':'<div class="msg"><b>Zee Dent</b>You are a few steps from our '+room(o)+'. '+nm(o)+' is '+pr(o)+' this month. Tap to take '+(S.time==='20:00'?'20:45':'the next free slot')+' today.</div>'+(S.cross?'<div class="msg me">Yes please</div>':''))+'<button class="go" id="next">'+(B?'Six months pass':S.cross?'Her next dates':'She taps once')+'</button>';
+ else if(s==3)h='<span class="when">Before she leaves</span><h3>Every offer has a second date</h3><p>'+(B?'Today no date is set. The next message she gets is another clinic’s ad.':'Each treatment sets its own next visit. Sample intervals, the clinic sets the real ones.')+'</p>'+(S.dates&&!B?'<div class="row"><span>Scaling and Polishing</span><b>again in month 7</b></div><div class="row"><span>Hydrafacial</span><b>every second month</b></div><div class="row"><span>Reminders</span><b>two days before, on WhatsApp</b></div><div class="row"><span>Her file</span><b>teeth and skin together</b></div>':'')+'<button class="go" id="next">'+(B?'Month seven':S.ran?'Month seven':S.dates?'Run six months':'Set her dates')+'</button>';
+ else if(s==4)h='<span class="when">Month seven</span><h3>Her scaling is due, and she hears from you</h3><p>The recall goes out by itself, with a real free time in it.</p><div class="msg"><b>Zee Dent</b>Six months since your scaling. Thursday 18:30 is free, and your Hydrafacial can follow at 19:15. Tap to take both.</div>'+(S.recall?'<div class="msg me">Booked</div>':'')+'<button class="go" id="next">'+(S.recall?'Her family':'She taps once')+'</button>';
+ else if(s==5)h='<span class="when">The rest of the year</span><h3>One patient becomes a household</h3><p>She adds her family to the same number. The year ends with a review on the right day.</p>'+(S.fam?'<div class="row"><span>Family file</span><b>4 people</b></div><div class="row"><span>Children’s check ups</span><b>booked for Saturday</b></div>':'')+(S.rev?'<div class="row"><span>Google review</span><b class="stars">★★★★★</b></div><div class="sum"><div><b>8</b>visits in the year</div><div><b>2</b>rooms</div><div><b>4</b>people</div></div>':'')+'<button class="go" id="'+(S.rev?'again':'next')+'">'+(S.rev?'Start with a new patient':S.fam?'End of her year':'She adds her family')+'</button>';
+ $('#card').innerHTML=h;paint()}
+$('#card').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){S[c.dataset.k]=c.dataset.v;view();return}
+ if(e.target.id==='again'){Object.assign(S,{step:-1,tx:'',day:'',time:'',ins:'',cross:false,dates:false,ran:false,recall:false,fam:false,rev:false,v:[]});log('Waiting for a new patient.');view();return}
+ if(e.target.id!=='next')return;const s=S.step,B=S.mode==='B',f=first(),o=other();
+ if(s<0){log('New patient for '+nm(f)+'.');S.step=0}
+ else if(s==0){if(!B)log('Booked '+S.day+' '+S.time+', '+room(f)+'.');S.step=1}
+ else if(s==1){if(!B)log(S.ins==='No insurance'?'Self pay noted.':'Plan noted: '+S.ins+'.');S.v.push(f+1);S.step=2}
+ else if(s==2){if(B)S.step=3;else if(!S.cross){S.cross=true;S.v.push(o+1);kp('#k1',413);log('She crossed to the '+room(o)+'.')}else S.step=3}
+ else if(s==3){if(B){S.step=4;kp('#k3',38);log('Month seven. No recall sent.')}else if(!S.dates){S.dates=true;kp('#k3',36);kp('#k2',269);log('Next dates set for both rooms.')}else if(!S.ran){S.ran=true;S.v.push('s3','s5');log('Two skin visits done, both reminded.')}else S.step=4}
+ else if(s==4){if(!S.recall){S.recall=true;S.v.push('t7','s7');kp('#k2',268);log('Recall became a visit, both rooms.')}else S.step=5}
+ else if(s==5){if(!S.fam){S.fam=true;log('Family of four on one file.')}else{S.rev=true;S.v.push('s9','s11');kp('#k4',874);log('Year closed. Review received.')}}
+ view()});
+function sw(m){if(S.mode===m)return;const tx=S.tx;Object.assign(S,{mode:m,step:tx?0:-1,day:'',time:'',ins:'',cross:false,dates:false,ran:false,recall:false,fam:false,rev:false,v:[]});$('#mA').classList.toggle('on',m==='A');$('#mB').classList.toggle('on',m==='B');if(tx)log(m==='B'?'The same patient, the way it runs today.':'The same patient, with one file.');view()}
+$('#mA').onclick=()=>sw('A');$('#mB').onclick=()=>sw('B');
+view();addEventListener('z-ready',()=>{paint();W().scene('hero')});setTimeout(paint,600);
+</script>
+</body></html>
