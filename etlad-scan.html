@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Scan first. Core once. A concept for Etlad Construction</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css">
+<style>
+:root{--con:#d9d6cf;--ink:#1c1c1f;--rust:#b5532b;--scan:#e0338a;--ok:#2b9f6a;--mute:#6e6a63;--line:#bdb8ae;--dk:#26262b}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;background:var(--con);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:.93;margin:0;letter-spacing:-1.4px;text-wrap:balance}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,18px);background:linear-gradient(#d9d6cfee,#d9d6cf00)}
+.mark{font-weight:800;font-size:19px;letter-spacing:2px}.mark i{font-style:normal;color:var(--scan)}.concept{font-size:12px;color:var(--mute);max-width:44ch;text-align:right}@media(max-width:760px){.concept{display:none}}
+section{position:relative;z-index:2}.pad{padding:clamp(80px,10vw,140px) max(4vw,18px)}.w{max-width:1300px;margin:auto}.k{font-weight:600;font-size:14px;color:var(--scan);margin-bottom:12px}
+:focus-visible{outline:3px solid var(--scan);outline-offset:2px}
+#hero{background:linear-gradient(90deg,rgba(217,214,207,.92),rgba(217,214,207,0) 55%);min-height:94vh;min-height:94svh;display:flex;align-items:flex-end;padding:0 max(4vw,18px) 8vh}
+#hero h1{font-size:clamp(58px,9vw,148px);max-width:9ch}#hero p{font-size:19px;max-width:44ch;margin:18px 0 26px}
+#hero a{display:inline-block;background:var(--ink);color:var(--con);text-decoration:none;font-weight:600;padding:14px 22px}
+#reach{background:var(--dk);color:#efece6}#reach h2{font-size:clamp(44px,5.6vw,90px);max-width:15ch}
+#reach .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#3a3a40;margin-top:44px}@media(max-width:900px){#reach .g{grid-template-columns:minmax(0,1fr)}}
+#reach .g div{background:var(--dk);padding:24px}#reach .g b{display:block;font:800 40px Rubik;color:var(--scan)}#reach .g span{color:#b8b3aa}
+#reach .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}#reach .tags span{border:1px solid #4a4a52;padding:6px 12px;font-size:14px;color:#d3cfc7}
+#pain{background:linear-gradient(90deg,rgba(217,214,207,.96),rgba(217,214,207,.6))}
+#pain .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw}@media(max-width:900px){#pain .w{grid-template-columns:minmax(0,1fr)}}
+#pain .st{position:sticky;top:110px;align-self:start}#pain h2{font-size:clamp(46px,6vw,96px)}#pain .st p{font-size:19px;max-width:38ch;margin-top:16px}
+#pain .it{border-top:2px solid var(--ink);padding:24px 0;opacity:.3;transition:opacity .5s}#pain .it.in{opacity:1}#pain .it h3{font-size:30px}#pain .it p{margin:6px 0 0;color:#46433e}#pain .it .fx{margin-top:8px;color:var(--scan);font-weight:600}
+#lab{background:rgba(28,28,31,.95);color:#efece6;padding:clamp(70px,9vw,120px) 0 40px}
+#lab .hd{padding:0 max(4vw,18px)}#lab h2{font-size:clamp(46px,6vw,96px)}#lab .hd p{color:#b8b3aa;max-width:64ch}
+.md{display:flex;gap:0;margin-top:20px;border:1px solid #4a4a52;width:max-content;max-width:100%;flex-wrap:wrap}.md button{background:transparent;border:0;border-right:1px solid #4a4a52;color:#efece6;padding:10px 16px;font:600 15px Rubik;cursor:pointer}.md button:last-child{border-right:0}.md button.on{background:var(--scan);color:#fff}
+#lab .g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) 300px;margin-top:18px;border-top:1px solid #3a3a40}@media(max-width:1100px){#lab .g{grid-template-columns:minmax(0,1fr)}}
+#lab .c{padding:22px max(2vw,16px);border-right:1px solid #3a3a40}#lab .c:last-child{border-right:0}#lab .lb{font-size:13px;color:#8e8980;margin-bottom:10px}
+#slab{width:100%;height:auto;display:block;cursor:crosshair}
+.hole{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #3a3a40;font-size:14px}.hole .bad{color:#ff7aa8}.hole .ok{color:#5fd39b}
+.row2{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid #3a3a40}
+.go{width:100%;margin-top:12px;border:0;background:var(--scan);color:#fff;min-height:46px;font:600 15px Rubik;cursor:pointer}.go:disabled{background:#2c2c32;color:#8e8980;cursor:not-allowed}
+.log{font-size:13px;color:#8e8980;margin-top:10px;line-height:1.7;max-height:130px;overflow:auto}
+#ideas{background:var(--con)}#ideas h2{font-size:clamp(50px,6.4vw,104px);max-width:13ch}
+#ideas .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:4vw;border-top:2px solid var(--ink);padding:22px 0}@media(max-width:900px){#ideas .row{grid-template-columns:minmax(0,1fr)}}#ideas .row:first-of-type{margin-top:40px}
+#ideas .row h3{font-size:clamp(28px,3vw,40px)}#ideas .row p{margin:0;color:#46433e;font-size:18px}
+#vis{background:var(--scan);color:#fff}#vis h2{font-size:clamp(56px,8vw,130px)}
+#vis .y{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid #fff;margin-top:40px}@media(max-width:900px){#vis .y{grid-template-columns:minmax(0,1fr)}}
+#vis .y div{padding:20px 20px 0 0}#vis .y b{font:800 48px Rubik}#vis .y h3{font-size:26px;margin:6px 0}#vis .y p{margin:0;font-size:15px;color:#ffe3ef}
+#how{background:var(--dk);color:#efece6}#how h2{font-size:clamp(44px,5.6vw,88px);max-width:16ch}
+#how .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #4a4a52;margin-top:36px}@media(max-width:900px){#how .g{grid-template-columns:minmax(0,1fr)}}
+#how .g div{padding:22px 22px 0 0}#how .g b{display:block;font-size:22px;margin-bottom:6px}#how .g p{margin:0;color:#b8b3aa}
+#close{background:#f1efea}.letter{max-width:720px;margin:auto}.letter h2{font-size:clamp(44px,6vw,86px);margin-bottom:20px}.letter p{font-size:19px}.sig{font:600 54px Caveat,cursive;margin-top:12px}.fine{max-width:720px;margin:34px auto 0;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav><span class="mark">ETLAD<i>.</i></span><span class="concept">A concept by The Beyond Horizon. Not affiliated. The slab, scans, holes and prices are sample data.</span></nav>
+
+<section id="hero" data-scene="wide"><div>
+ <div class="k">For Abdullah AlShami, Etlad Construction, Dubai</div>
+ <h1>Scan first. Core once.</h1>
+ <p>Behind this page a scanner sweeps a concrete slab and the steel inside it appears. Below is the system that maps what is in the slab, places every core where it misses the rebar and the tendons, and hands the client a signed safe to core report with the price.</p>
+ <a href="#lab">Scan a slab</a>
+</div></section>
+
+<section id="reach" class="pad" data-scene="wide"><div class="w">
+ <h2>Etlad works inside concrete in three countries.</h2>
+ <div class="g"><div><b>UAE</b><span>Nadd Hessa, Dubai</span></div><div><b>KSA</b><span>Riyadh</span></div><div><b>Jordan</b><span>Amman</span></div></div>
+ <div class="tags"><span>RCC scanning</span><span>Structural strengthening</span><span>Concrete repair and injection</span><span>Anchoring</span><span>Concrete and steel jacketing</span><span>Demolition</span><span>MEP works</span><span>Since 2007</span></div>
+</div></section>
+
+<section id="pain" class="pad" data-scene="hit"><div class="w">
+ <div class="st"><h2>Where a core goes wrong.</h2><p>Coring is quick. Hitting the wrong thing inside the slab is not.</p></div>
+ <div>
+  <div class="it"><h3>Scan results stay on the device</h3><p>The scanner shows rebar on its screen, chalk marks go on the slab, and the record is a photo on a phone.</p><div class="fx">Scans become a map of the slab that everyone can see.</div></div>
+  <div class="it"><h3>The MEP layout ignores the steel</h3><p>Holes are drawn where the pipes want them, not where the slab allows them. The crew moves them on site and nobody updates the drawing.</p><div class="fx">Each hole checked against the scan before the crew arrives.</div></div>
+  <div class="it"><h3>One tendon cut is a disaster</h3><p>On a post-tensioned slab a wrong core is a structural problem, a stop on site and a claim.</p><div class="fx">Holes near a tendon are blocked until moved and signed off.</div></div>
+ </div>
+</div></section>
+
+<section id="lab" data-scene="lab">
+ <div class="hd"><div class="k">Interactive</div><h2>Map the slab. Place the cores. Sign it off.</h2><p>A sample post-tensioned slab with 8 MEP holes drawn by the client. In Scan, click the slab to sweep a strip and reveal the rebar, conduits and tendons. In Place, pick a hole and click a new spot to move it off anything it hits. When all are clear, issue the report. The slab behind the page shows what you scanned. Sample layout and prices.</p>
+ <div class="md" id="md"></div></div>
+ <div class="g">
+  <div class="c"><div class="lb" id="sl"></div><svg id="slab" viewBox="0 0 600 360" aria-label="Slab plan"></svg></div>
+  <div class="c"><div class="lb">Holes, 150 mm cores</div><div id="holes"></div></div>
+  <div class="c"><div class="lb">Safe to core report</div><div id="rep"></div><button class="go" id="go"></button><div class="log" id="log" aria-live="polite"></div></div>
+ </div>
+</section>
+
+<section id="ideas" class="pad" data-scene="orbit"><div class="w">
+ <h2>Bigger things we would build with you.</h2>
+ <div class="row"><h3>Strengthening designer</h3><p>Load, existing section and target capacity in, jacketing or wrapping options with quantities and price out, for your engineers and the consultant.</p></div>
+ <div class="row"><h3>Anchor pull-test records</h3><p>Every anchor installed and tested, with load, result and photo, ready for the consultant.</p></div>
+ <div class="row"><h3>Three-country operations board</h3><p>Dubai, Riyadh and Amman crews, machines and jobs on one screen, moving equipment where the work is.</p></div>
+ <div class="row"><h3>Contractor self-booking</h3><p>Main contractors upload a layout and book a scan and core crew, with the price shown before they confirm.</p></div>
+ <div class="row"><h3>Structure health archive</h3><p>Every building you scanned or strengthened, kept on record, so the next repair starts from facts.</p></div>
+</div></section>
+
+<section id="vis" class="pad" data-scene="city"><div class="w">
+ <h2>Etlad in 2030.</h2>
+ <div class="y">
+  <div><b>2027</b><h3>No blind cores</h3><p>Every hole checked against a scan before the crew starts.</p></div>
+  <div><b>2028</b><h3>Booked online</h3><p>Contractors book scan and core crews in three countries.</p></div>
+  <div><b>2029</b><h3>Strengthening by design</h3><p>Options priced from the engineer's numbers in a day.</p></div>
+  <div><b>2030</b><h3>The concrete specialists of the region</h3><p>The name consultants trust inside structures from Amman to Dubai.</p></div>
+ </div>
+</div></section>
+
+<section id="how" class="pad" data-scene="wide"><div class="w">
+ <h2>How we would work with Etlad.</h2>
+ <div class="g">
+  <div><b>Start with scan to core</b><p>Scan maps and hole checks on your next jobs in Dubai, in weeks.</p></div>
+  <div><b>Working software every two weeks</b><p>Your engineers and crews use real screens on real slabs.</p></div>
+  <div><b>A team that stays</b><p>The same engineers for years on a monthly plan, led by our CTO, an IIT Roorkee graduate who writes the code himself, with an experienced team behind him.</p></div>
+ </div>
+</div></section>
+
+<section id="close" class="pad">
+ <div class="letter"><h2>We would like to be the software team behind Etlad.</h2>
+ <p>Etlad works where others should not guess, inside live structures. We would build what makes every scan, core and strengthening job provable, across all three countries, as your engineering team, for years.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage factory system we built is running in production today.</p>
+ <div class="sig">Mohit</div><div style="font-size:14px">Mohit Meena, The Beyond Horizon · contact@thebeyondhorizon.com</div></div>
+ <p class="fine">A concept made for Etlad Construction Company LLC by The Beyond Horizon. Not affiliated. Specialties, offices and founding year come from Etlad's public LinkedIn page. The slab, scan results, hole layout, clearances and prices shown are sample data.</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const S=new THREE.Scene();S.background=new THREE.Color(0xd9d6cf);S.fog=new THREE.Fog(0xd9d6cf,26,70);
+const cam=new THREE.PerspectiveCamera(36,1,.1,200);S.add(new THREE.HemisphereLight(0xffffff,0x8a857b,1.2));const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(-6,14,8);S.add(dl);
+const G=new THREE.Group();S.add(G);
+const slabM=new THREE.MeshStandardMaterial({color:0xbab5ab,roughness:.95,transparent:true,opacity:.92});const slab=new THREE.Mesh(new THREE.BoxGeometry(16,.6,10),slabM);G.add(slab);
+const reb=new THREE.Group();G.add(reb);const rm=new THREE.MeshStandardMaterial({color:0xb5532b,metalness:.6,roughness:.4});
+for(let i=0;i<=16;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,10,6),rm);b.rotation.x=Math.PI/2;b.position.set(-8+i,.05,0);reb.add(b)}for(let j=0;j<=10;j++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,16,6),rm);b.rotation.z=Math.PI/2;b.position.set(0,-.05,-5+j);reb.add(b)}
+const tm=new THREE.MeshStandardMaterial({color:0x2b6fb5,metalness:.3});[[-2.6,1.4],[2.8,-1.2]].forEach(t=>{const c=new THREE.CatmullRomCurve3([new THREE.Vector3(-8,-.15,t[0]),new THREE.Vector3(0,.15,t[0]+t[1]),new THREE.Vector3(8,-.15,t[0])]);reb.add(new THREE.Mesh(new THREE.TubeGeometry(c,40,.09,8,false),tm))});
+const cm=new THREE.MeshStandardMaterial({color:0xe0b13a});const cc=new THREE.CatmullRomCurve3([new THREE.Vector3(-8,0,3.6),new THREE.Vector3(-1,0,3.6),new THREE.Vector3(1,0,1),new THREE.Vector3(8,0,1)]);reb.add(new THREE.Mesh(new THREE.TubeGeometry(cc,40,.06,6,false),cm));
+const scanner=new THREE.Mesh(new THREE.BoxGeometry(.8,.3,.6),new THREE.MeshStandardMaterial({color:0xe0338a}));scanner.position.y=.5;G.add(scanner);
+const beam=new THREE.Mesh(new THREE.PlaneGeometry(.8,10),new THREE.MeshBasicMaterial({color:0xe0338a,transparent:true,opacity:.25,side:THREE.DoubleSide}));beam.rotation.x=-Math.PI/2;beam.position.y=.32;G.add(beam);
+const cores=[];for(let i=0;i<8;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.7,20),new THREE.MeshStandardMaterial({color:0x2b9f6a}));c.position.y=.05;c.scale.setScalar(.001);G.add(c);cores.push(c)}
+const city=[];for(let i=0;i<30;i++){const h=3+((i*37)%12);const m=new THREE.Mesh(new THREE.BoxGeometry(3,h,3),new THREE.MeshStandardMaterial({color:0xc9c4ba,transparent:true,opacity:0}));const a=i*2.399,r=22+(i*13)%16;m.position.set(Math.cos(a)*r,h/2-.3,Math.sin(a)*r);S.add(m);city.push(m)}
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+const lerp=(a,b,t)=>a+(b-a)*t;const cp=[-13,0,.5,22,11];let cy=0;
+function frame(now){const c=now/1000,M=window.SCENE||'wide',X=window.ET||{cov:0,holes:[]};
+ const sweep=M==='wide'||M==='hit'||M==='orbit';const sx=-8+((c*.25)%1)*16;scanner.position.x=sweep?sx:lerp(scanner.position.x,-9,.05);beam.position.x=scanner.position.x;beam.material.opacity=sweep||M==='lab'?.25:0;
+ const show=M==='lab'?X.cov:(sweep?1:0);slabM.opacity=lerp(slabM.opacity,1-show*.75,.05);
+ reb.children.forEach(b=>{b.visible=true});
+ cores.forEach((m,i)=>{const h=X.holes[i];const on=M==='lab'&&h;if(h){m.position.x=(h.x-300)/300*8;m.position.z=(h.y-180)/180*5;m.material.color.set(h.bad?0xe0338a:0x2b9f6a)}m.scale.setScalar(lerp(m.scale.x,on?1:.001,.1))});
+ cy=lerp(cy,M==='city'?1:0,.03);city.forEach((m,i)=>m.material.opacity=Math.min(1,Math.max(0,cy*1.6-i*.03))*.9);
+ G.rotation.y=Math.sin(c*.06)*.12;
+ const T={wide:[-13,0,.5+Math.sin(c*.05)*.06,22,11],hit:[0,0,.25,14,10],lab:[3,0,.5,18,13],orbit:[0,0,c*.07,18,10],city:[0,0,.6,56,28]}[M]||[-13,0,.5,22,11];
+ for(let k=0;k<5;k++)cp[k]=lerp(cp[k],T[k],.04);cam.position.set(cp[0]+Math.sin(cp[2])*cp[3],cp[4],Math.cos(cp[2])*cp[3]);cam.lookAt(cp[0],cp[1],0);
+ R.render(S,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+<script>
+{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)window.SCENE=e.target.dataset.scene}),{rootMargin:'-45% 0px -45% 0px'});$$('[data-scene]').forEach(x=>io.observe(x));
+const ro=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});$$('#pain .it').forEach(l=>ro.observe(l));
+/* slab 600x360, rebar every 37.5 x / 36 y; tendons as curves; conduit polyline */
+const RB_X=[...Array(17)].map((_,i)=>i*37.5),RB_Y=[...Array(11)].map((_,j)=>j*36);
+const tendon=(x,t)=>{const z=t[0]+t[1]*Math.sin(Math.PI*x/600);return 180+z/5*180};const TEN=[[-2.6,1.4],[2.8,-1.2]];
+const cond=[[0,180+3.6/5*180],[262,180+3.6/5*180],[337,180+1/5*180],[600,180+1/5*180]];
+function dSeg(px,py,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];const t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy)}
+const R=7;/* hole radius in px (150 mm at sample scale) */
+function hits(x,y){const out=[];if(RB_X.some(v=>Math.abs(x-v)<R+2)||RB_Y.some(v=>Math.abs(y-v)<R+2))out.push('rebar');if(TEN.some(t=>Math.abs(y-tendon(x,t))<R+14))out.push('tendon');for(let i=0;i<3;i++)if(dSeg(x,y,cond[i],cond[i+1])<R+6){out.push('conduit');break}return out}
+const S={mode:'scan',strips:[],holes:[[70,40],[150,130],[230,200],[300,70],[355,240],[430,110],[500,300],[560,170]].map(h=>({x:h[0],y:h[1]})),sel:0,sent:0};
+const log=[];const say=x=>{log.unshift(new Date().toTimeString().slice(0,5)+'  '+x);$('#log').innerHTML=log.slice(0,6).join('<br>')};
+const scanned=(x)=>S.strips.some(s=>x>=s&&x<s+100);const cov=()=>Math.min(1,new Set(S.strips).size/6);
+function md(){$('#md').innerHTML=`<button class="${S.mode==='scan'?'on':''}" data-m="scan">1. Scan</button><button class="${S.mode==='place'?'on':''}" data-m="place">2. Place holes</button>`;$$('#md button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;draw()})}
+function slab(){let s=`<rect x="0" y="0" width="600" height="360" fill="#3a3a40"/>`;
+ S.strips.forEach(x=>{s+=`<rect x="${x}" y="0" width="100" height="360" fill="#2a2a30"/>`});
+ s+=`<clipPath id="cp">${S.strips.map(x=>`<rect x="${x}" y="0" width="100" height="360"/>`).join('')}</clipPath><g clip-path="url(#cp)">`+RB_X.map(v=>`<line x1="${v}" y1="0" x2="${v}" y2="360" stroke="#b5532b" stroke-width="3"/>`).join('')+RB_Y.map(v=>`<line x1="0" y1="${v}" x2="600" y2="${v}" stroke="#b5532b" stroke-width="3"/>`).join('')+
+ TEN.map(t=>`<path d="${[...Array(31)].map((_,i)=>(i?'L':'M')+(i*20)+' '+tendon(i*20,t).toFixed(1)).join(' ')}" stroke="#4d93e0" stroke-width="6" fill="none"/>`).join('')+`<path d="M${cond.map(p=>p.join(' ')).join(' L')}" stroke="#e0b13a" stroke-width="4" fill="none"/></g>`;
+ S.holes.forEach((h,i)=>{const hz=scanned(h.x)?hits(h.x,h.y):null;h.bad=hz&&hz.length;const col=hz===null?'#efece6':hz.length?'#e0338a':'#5fd39b';s+=`<circle cx="${h.x}" cy="${h.y}" r="${R+2}" fill="none" stroke="${col}" stroke-width="${i===S.sel&&S.mode==='place'?4:2}"/><text x="${h.x}" y="${h.y-14}" text-anchor="middle" font-size="11" fill="${col}" font-weight="600">H${i+1}</text>`});
+ $('#slab').innerHTML=s;$('#sl').textContent=S.mode==='scan'?'Click to sweep a 1 m strip, '+Math.round(cov()*100)+'% scanned':'Select a hole on the right, then click a new spot';
+ $('#slab').onclick=e=>{const r=$('#slab').getBoundingClientRect();const x=(e.clientX-r.left)/r.width*600,y=(e.clientY-r.top)/r.height*360;
+  if(S.mode==='scan'){const sx=Math.floor(x/100)*100;if(!S.strips.includes(sx)){S.strips.push(sx);say('Strip '+(sx/100+1)+' scanned, '+S.holes.filter(h=>h.x>=sx&&h.x<sx+100&&hits(h.x,h.y).length).length+' clash found')}draw()}
+  else{const h=S.holes[S.sel];h.x=Math.round(x);h.y=Math.round(y);const hz=scanned(h.x)?hits(h.x,h.y):['not scanned'];say('H'+(S.sel+1)+' moved, '+(hz.length?hz.join(', '):'clear of steel and tendons'));S.sent=0;draw()}}}
+function holes(){$('#holes').innerHTML=S.holes.map((h,i)=>{const hz=scanned(h.x)?hits(h.x,h.y):null;return `<div class="hole" style="cursor:pointer;${i===S.sel&&S.mode==='place'?'font-weight:600':''}" data-i="${i}"><span>H${i+1}${i===S.sel&&S.mode==='place'?' · selected':''}</span><span class="${hz===null?'':hz.length?'bad':'ok'}">${hz===null?'not scanned':hz.length?'hits '+hz.join(', '):'clear'}</span></div>`}).join('');
+ $$('.hole').forEach(d=>d.onclick=()=>{S.sel=+d.dataset.i;S.mode='place';draw()})}
+function rep(){const n=S.holes.length;const sc=S.holes.filter(h=>scanned(h.x)).length;const bad=S.holes.filter(h=>scanned(h.x)&&hits(h.x,h.y).length).length;const ok=sc-bad;
+ $('#rep').innerHTML=`<div class="row2"><span>Slab area scanned</span><span>${Math.round(cov()*100)}%</span></div><div class="row2"><span>Holes clear</span><span style="color:#5fd39b">${ok} of ${n}</span></div><div class="row2"><span>Clashes to move</span><span style="color:#ff7aa8">${bad}</span></div><div class="row2"><span>Not scanned yet</span><span>${n-sc}</span></div><div class="row2"><span>Scan and 8 cores, sample</span><span>AED 6,400</span></div>`;
+ const b=$('#go');const ready=sc===n&&!bad;b.disabled=!ready||S.sent;b.textContent=S.sent?'Report signed, crew booked for Sunday':ready?'Issue safe to core report':'Scan all holes and clear every clash';b.onclick=()=>{S.sent=1;say('Safe to core report issued with scan map, hole positions and engineer sign-off. Client approved the price, crew booked');rep()}}
+function draw(){window.ET={cov:cov(),holes:S.holes.map(h=>({x:h.x,y:h.y,bad:scanned(h.x)&&hits(h.x,h.y).length>0}))};md();slab();holes();rep()}say('Slab loaded, 8 holes from the MEP layout, nothing scanned');draw();
+}
+</script>
+</body>
+</html>
