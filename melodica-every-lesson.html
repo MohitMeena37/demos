@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melodica, every lesson heard · a working demo by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c1c;--ink:#f6f2ea;--mute:#a7a6bd;--gold:#f2c46d;--mag:#ff5fa2;--cy:#6fd8ff;--line:rgba(246,242,234,.12);--glass:rgba(10,12,28,.78)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;width:100vw;height:100vh;display:block}
+.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(110% 90% at 50% 40%,transparent 40%,rgba(10,12,28,.93) 100%)}
+main{position:relative;z-index:2}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(46px,8.4vw,118px);line-height:.95}
+h2{font-size:clamp(32px,4.8vw,62px);line-height:1.02}
+h3{font-size:23px}
+em{font-style:italic;color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{position:relative;padding:120px 0}
+.scrim{background:linear-gradient(180deg,rgba(10,12,28,0),rgba(10,12,28,.84) 16%,rgba(10,12,28,.84) 84%,rgba(10,12,28,0))}
+.kicker{font:600 11px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;background:linear-gradient(180deg,rgba(10,12,28,.9),transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+nav b{font:600 20px 'Playfair Display'}nav span{font-size:12px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--gold);color:var(--ink);background:rgba(242,196,109,.08);padding:13px 22px;border-radius:999px;font:500 14px Inter;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold);color:#17120a}.btn.solid{background:var(--gold);color:#17120a}
+#hero{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:12vh}
+#hero p{max-width:580px;margin:26px 0 34px;font-size:18px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.stat{background:rgba(10,12,28,.9);padding:30px 24px}.stat b{display:block;font:400 58px/1 'Playfair Display'}.stat span{font-size:13px;color:var(--mute)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 40s linear infinite;font:italic 400 28px 'Playfair Display';color:var(--gold)}
+.marquee i{font-style:normal;color:var(--mute);margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:60px}.pin{position:sticky;top:120px;align-self:start}
+.gap{background:rgba(10,12,28,.8);border-left:1px solid var(--line);border-radius:0 16px 16px 0;padding:24px 24px 24px 28px;margin-bottom:34px;opacity:.3;transition:.5s}
+.gap.on{opacity:1;border-color:var(--mag)}.gap .n{font:italic 18px 'Playfair Display';color:var(--mag)}
+.gap p{color:var(--mute);margin-top:8px}.gap .fix{margin-top:12px;color:var(--gold);font-size:14px}
+.prod{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;margin-top:40px}.prod>*{min-width:0}
+.phone{width:100%;max-width:380px;background:#11142a;border:1px solid rgba(242,196,109,.25);border-radius:38px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.screen{border-radius:28px;background:linear-gradient(180deg,#171a36,#0e1024);min-height:620px;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;padding:12px 20px 6px;font-size:11px;color:var(--mute)}
+.stage{padding:8px 18px 20px}
+.q{font:400 23px/1.15 'Playfair Display';margin:6px 0 12px}
+.opts{display:grid;gap:8px}.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:transparent;color:var(--ink);font:500 14px Inter;cursor:pointer;text-align:left}.opt:hover{border-color:var(--gold)}.opt small{display:block;color:var(--mute);font-size:12px;font-weight:400}.opt span{font-size:12px;color:var(--gold);white-space:nowrap}
+.inst{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.inst button{padding:12px 6px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:500 12.5px Inter;cursor:pointer}.inst button i{display:block;font-style:normal;font-size:22px}.inst button.on{border-color:var(--gold);background:rgba(242,196,109,.1)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}.slot{padding:9px 0;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:12.5px;cursor:pointer;background:transparent;color:var(--ink)}.slot:hover{border-color:var(--gold)}.slot.busy{opacity:.25;text-decoration:line-through;pointer-events:none}
+.teacher{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;margin:8px 0}.teacher .a{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--mag),var(--gold));display:grid;place-items:center;font:600 16px 'Playfair Display';color:#17120a;flex:none}.teacher small{display:block;color:var(--mute);font-size:12px}
+.msg{background:#1f2242;border-radius:16px;border-bottom-left-radius:4px;padding:11px 13px;font-size:13.5px;margin:8px 0;max-width:92%;animation:pop .35s}.msg .t{display:block;font-size:10px;color:var(--mute);margin-top:3px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.staff{position:relative;height:96px;margin:10px 0;border-radius:12px;background:repeating-linear-gradient(180deg,transparent 0 15px,rgba(246,242,234,.18) 15px 16px);background-position:0 16px;background-size:100% 16px;overflow:hidden}
+.staff .nt{position:absolute;width:12px;height:12px;border-radius:50%;background:rgba(246,242,234,.18);transform:translate(-50%,-50%);transition:.4s}
+.staff .nt.on{background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.staff .nt.lo{background:var(--mag);box-shadow:0 0 14px var(--mag)}
+.pk{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:4px 0}.pk b{color:var(--ink)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--mag));transition:width .6s}
+.ticket{border-radius:16px;padding:16px;background:linear-gradient(135deg,#3a1d4a,#1b1f45);border:1px dashed rgba(242,196,109,.6);margin:8px 0}.ticket small{color:var(--gold);font-size:10px;letter-spacing:.18em}.ticket b{display:block;font:400 22px 'Playfair Display';margin:4px 0}
+.note{font-size:11.5px;color:var(--mute);margin-top:10px}
+.console{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.rail{display:flex}.st{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--mute);position:relative;padding-top:26px}
+.st:before{content:"♪";position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:15px;opacity:.35}
+.st.done{color:var(--ink)}.st.done:before{opacity:1;color:var(--gold)}.st.now{color:var(--gold)}.st.now:before{opacity:1;color:var(--mag);animation:bob 1s infinite}
+@keyframes bob{50%{transform:translate(-50%,-3px)}}
+.drawer{border:1px dashed rgba(242,196,109,.4);border-radius:16px;padding:16px;font-size:13.5px;color:var(--mute)}.drawer b{color:var(--ink)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(10,12,28,.5)}.box h4{font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.fi{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;animation:pop .4s}.fi span{color:var(--mute);white-space:nowrap}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}.k b{display:block;font:400 26px 'Playfair Display';color:var(--ink)}
+.track{display:flex;gap:20px;overflow-x:auto;padding:40px 28px 20px;scroll-snap-type:x mandatory}.track>.mod:first-child{margin-left:max(0px,calc((100vw - 1180px)/2))}
+.mod{flex:0 0 330px;scroll-snap-align:start;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:350px}
+.mod .vis{height:140px;border-radius:14px;background:rgba(10,12,28,.6);border:1px solid var(--line);margin:16px 0;overflow:hidden}.mod p{color:var(--mute);font-size:14px}.mod .num{font:italic 16px 'Playfair Display';color:var(--gold)}
+.yr{display:grid;grid-template-columns:140px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line);opacity:.3;transition:.5s}.yr.on{opacity:1}
+.yr b{font:400 56px/1 'Playfair Display';color:var(--gold)}.yr ul{list-style:none}.yr li{padding:6px 0 6px 22px;position:relative}.yr li:before{content:"♪";position:absolute;left:0;top:6px;color:var(--gold);font-size:13px}.yr li small{display:block;color:var(--mute);font-size:13.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}.how div{border-top:1px solid var(--gold);padding-top:18px}.how p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.letter{max-width:720px;margin:0 auto;background:#f6f1e6;color:#1a1730;border-radius:6px;padding:56px 60px;font:400 19px/1.7 'Playfair Display';box-shadow:0 40px 100px rgba(0,0,0,.5)}.letter p{margin-bottom:16px}.letter .sig{font-style:italic;font-size:30px;margin-top:24px}
+footer{position:relative;z-index:2;text-align:center;padding:60px 20px 80px;color:var(--mute);font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140px);z-index:9;background:var(--gold);color:#17120a;padding:12px 20px;border-radius:999px;font:500 14px Inter;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}.toast.on{transform:translate(-50%,0)}
+.sound{position:fixed;right:20px;bottom:20px;z-index:6;border:1px solid var(--line);background:rgba(10,12,28,.8);color:var(--mute);border-radius:999px;padding:8px 14px;font:500 12px Inter;cursor:pointer}
+.sound.on{color:var(--gold);border-color:var(--gold)}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:10px}.pin{position:relative;top:0}.prod{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}.cg{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:1fr}.yr{grid-template-columns:1fr;gap:8px}.letter{padding:36px 26px;font-size:17px}section{padding:90px 0}.wrap{padding:0 20px}.stat b{font-size:42px}nav span{display:none}.st{font-size:9.5px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="vign"></div>
+<nav><b>Melodica</b><span>A working demo by The Beyond Horizon</span></nav>
+<button class="sound" id="snd">♪ Sound off</button>
+<main>
+<section id="hero" data-cam="hero"><div class="wrap">
+ <div class="kicker">Melodica Music &amp; Dance Academy · UAE</div>
+ <h1>Every lesson,<br><em>heard</em> at home.</h1>
+ <p>Behind this page is a keyboard that runs through every Melodica branch. Each key that lights is a lesson a child actually played. This is Melodica when parents can hear the progress, see the lessons left, and renew before the last one.</p>
+ <a class="btn solid" href="#aarav">Follow one student's year</a>
+</div></section>
+
+<section id="stakes" data-cam="stakes" class="scrim"><div class="wrap">
+ <div class="kicker">What Melodica has built since 2013</div>
+ <h2>The largest music family<br>in the <em>UAE</em>.</h2>
+ <div class="stats">
+  <div class="stat"><b data-c="27">0</b><span>branches and more opening, Festival City, Town Square, KidZania</span></div>
+  <div class="stat"><b data-c="50000">0</b><span>students taught, as your site says</span></div>
+  <div class="stat"><b data-c="1500">0</b><span>students prepared for ABRSM, Trinity and MTB exams</span></div>
+  <div class="stat"><b data-c="30">0</b><span>classes in the biggest package parents buy</span></div>
+ </div>
+ </div>
+ <div class="marquee"><div>Piano <i>♪</i> Guitar <i>♪</i> Vocal <i>♪</i> Drums <i>♪</i> Violin <i>♪</i> Ballet <i>♪</i> Hip Hop <i>♪</i> Contemporary <i>♪</i> ABRSM <i>♪</i> Trinity <i>♪</i> Concerts <i>♪</i> Piano <i>♪</i> Guitar <i>♪</i> Vocal <i>♪</i> Drums <i>♪</i> Violin <i>♪</i> Ballet <i>♪</i> Hip Hop <i>♪</i> Contemporary <i>♪</i> ABRSM <i>♪</i> Trinity <i>♪</i> Concerts <i>♪</i></div></div>
+</section>
+
+<section id="gaps" data-cam="gaps" class="scrim"><div class="wrap split">
+ <div class="pin"><div class="kicker">Where families drift away</div><h2>A portal that takes payment,<br><em>and then goes quiet</em>.</h2><p style="color:var(--mute);margin-top:16px">We went through your site, your Students Portal and how a parent pays and books today.</p></div>
+ <div>
+  <div class="gap"><div class="n">i.</div><h3>The Students Portal is a page of links</h3><p>It sells packages of 10, 20 and 30 classes, concert fees and exams. After paying, a parent has no account. No lessons left, no schedule, no teacher, no notes.</p><div class="fix">A real family account, with every child, every lesson and every branch.</div></div>
+  <div class="gap"><div class="n">ii.</div><h3>Missed lessons cost everyone</h3><p>When a child misses lessons, the package runs out of time. Extending it costs AED 50 a week and cancelling it AED 100, and every case is a call to the branch while a teacher's slot sits empty.</p><div class="fix">Make-up lessons booked by the parent in free slots, any branch.</div></div>
+  <div class="gap"><div class="n">iii.</div><h3>Parents pay for progress they cannot see</h3><p>A child practises for months. The parent sees an invoice, and hears the progress only at a concert or an exam.</p><div class="fix">A short teacher note and a recording after lessons, in the family app.</div></div>
+  <div class="gap"><div class="n">iv.</div><h3>Renewal depends on the front desk</h3><p>With tens of thousands of students across more than 25 branches, the moment a package runs low is the moment a family decides whether to continue. Nobody can watch every one.</p><div class="fix">A renewal sent at two lessons left, with the same teacher and time held.</div></div>
+ </div>
+</div></section>
+
+<section id="aarav" data-cam="aarav" class="scrim"><div class="wrap">
+ <div class="kicker">The working part · tap through it</div>
+ <h2>Follow Aarav's first year,<br>from a trial to <em>Grade 1 on stage</em>.</h2>
+ <p style="color:var(--mute);margin-top:14px;max-width:680px">Left is his mum's phone. Right is what your branch sees. Behind the page, every lesson Aarav plays lights a key on the keyboard. Turn the sound on at the bottom right to hear it.</p>
+ <div class="prod">
+  <div class="phone"><div class="screen"><div class="sbar"><span>18:05</span><span>Melodica app · sample</span></div><div class="stage" id="stage"></div></div></div>
+  <div class="console">
+   <div class="rail" id="rail"></div>
+   <div class="drawer" id="drawer"></div>
+   <div class="cg">
+    <div class="box"><h4>Town Square branch today</h4><div class="k" id="kpi"></div></div>
+    <div class="box"><h4>Running low across Melodica</h4><div id="low"></div></div>
+    <div class="box"><h4>Teacher's week · Ms Lina</h4><div id="week"></div></div>
+    <div class="box"><h4>Live</h4><div id="feed"></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="mods" data-cam="mods">
+ <div class="wrap"><div class="kicker">Everything Melodica runs on</div><h2>Six systems around <em>one family</em>.</h2><p style="color:var(--mute);margin-top:14px">Drag sideways.</p></div>
+ <div class="track">
+  <div class="mod"><span class="num">i.</span><h3>The family account</h3><div class="vis"><canvas class="mv" data-k="fam"></canvas></div><p>Every child, instrument, teacher and branch in one place, with lessons left on the front screen.</p></div>
+  <div class="mod"><span class="num">ii.</span><h3>Make-up lessons, self booked</h3><div class="vis"><canvas class="mv" data-k="make"></canvas></div><p>Free slots across nearby branches, so a missed Tuesday becomes a Thursday, not a fee and a phone call.</p></div>
+  <div class="mod"><span class="num">iii.</span><h3>Teacher notes and recordings</h3><div class="vis"><canvas class="mv" data-k="wave"></canvas></div><p>One line and a short clip after lessons, so parents hear the progress they are paying for.</p></div>
+  <div class="mod"><span class="num">iv.</span><h3>Renewal engine</h3><div class="vis"><canvas class="mv" data-k="ren"></canvas></div><p>At two lessons left, the next package with the same teacher and time, paid in one tap or in four.</p></div>
+  <div class="mod"><span class="num">v.</span><h3>Exam and concert desk</h3><div class="vis"><canvas class="mv" data-k="exam"></canvas></div><p>ABRSM, Trinity and MTB entries, mock exams and concert tickets from the same account.</p></div>
+  <div class="mod"><span class="num">vi.</span><h3>The network screen</h3><div class="vis"><canvas class="mv" data-k="net"></canvas></div><p>Every branch, every teacher's week, renewals due and new branches filling, on one screen.</p></div>
+ </div>
+</section>
+
+<section id="future" data-cam="future" class="scrim"><div class="wrap">
+ <div class="kicker">Melodica, three years from now</div>
+ <h2>Where every child in the UAE<br><em>learns to play</em>.</h2>
+ <div style="margin-top:48px">
+  <div class="yr"><b>2027</b><ul><li>The Melodica family app<small>Lessons left, make-ups, notes, recordings, exams and concerts for every child, in English and Arabic.</small></li><li>Melodica Membership<small>A monthly plan instead of a package, so families never stop between packages and revenue arrives on the first of every month.</small></li></ul></div>
+  <div class="yr"><b>2028</b><ul><li>An AI practice partner at home<small>The child plays into the phone between lessons, the app listens, and the teacher sees what to work on before the lesson starts.</small></li><li>Schools on the same system<small>Melodica runs after school music in schools near each branch, with the same accounts and teachers.</small></li></ul></div>
+  <div class="yr"><b>2029</b><ul><li>Branch forty opens already full<small>A new branch starts with its teachers, timetable and families from nearby branches waiting.</small></li><li>Melodica beyond the UAE<small>The same system carries the academy into Saudi Arabia and the wider Gulf.</small></li></ul></div>
+ </div>
+</div></section>
+
+<section id="how" data-cam="how"><div class="wrap">
+ <div class="kicker">How we would work with Melodica</div>
+ <h2>Not a vendor.<br><em>Your tech team, for years.</em></h2>
+ <div class="how">
+  <div><h3>Start where families leave</h3><p>The family account and the renewal engine first, because every package that ends without a renewal is a family gone.</p></div>
+  <div><h3>Working software every two weeks</h3><p>Your branch managers and teachers use real screens from the first month and tell us what to change.</p></div>
+  <div><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who still writes the code himself, with a team behind him that has built production systems for years.</p></div>
+ </div>
+</div></section>
+
+<section id="letter" data-cam="letter"><div class="wrap"><div class="letter">
+ <p>Dear Mr Afshin and the Melodica team,</p>
+ <p>You built the largest music and dance academy in the UAE from one office in JLT. More than twenty five branches, tens of thousands of students, and new branches still opening.</p>
+ <p>What is missing is the part that happens between the lessons. The family who cannot see what is left, the missed Tuesday, the progress nobody at home hears, the package that ends quietly. That is what we build, and we would like to build it with you for years.</p>
+ <p>If one part of this page made you think "we need that", tell me which one and we will start there.</p>
+ <p class="sig">Mohit</p><p style="font-size:15px;margin:0">The Beyond Horizon</p>
+</div></div></section>
+</main>
+<footer>Built for Melodica Music &amp; Dance Academy by The Beyond Horizon. Branch count, packages, fees and exam boards are Melodica's own, as published on melodica.ae and its Students Portal. Student, parent and teacher names, times and counts are sample data.</footer>
+<div class="toast" id="toast"></div>
+<script type="module">
+import * as THREE from 'three';
+history.scrollRestoration='manual';scrollTo(0,0);
+const mob=matchMedia('(max-width:900px)').matches;const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
+/* ---------- sound ---------- */
+let AC=null,soundOn=false;$('#snd').onclick=()=>{soundOn=!soundOn;if(soundOn&&!AC)AC=new (window.AudioContext||window.webkitAudioContext)();$('#snd').classList.toggle('on',soundOn);$('#snd').textContent=soundOn?'♪ Sound on':'♪ Sound off';if(soundOn)play(60)};
+function play(m,d=.9){if(!soundOn||!AC)return;const f=440*Math.pow(2,(m-69)/12);const t=AC.currentTime;[1,2,3].forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18/(h*h),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)})}
+/* ---------- 3D: a keyboard ribbon ---------- */
+const R=new THREE.WebGLRenderer({canvas:$('#bg'),antialias:!mob});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.6));R.setSize(innerWidth,innerHeight);R.setClearColor(0x0a0c1c);
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x0a0c1c,.022);const C=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,.1,300);
+S.add(new THREE.AmbientLight(0x6670a0,.6));const sp1=new THREE.SpotLight(0xffd59a,60,90,.6,.5);sp1.position.set(0,30,10);S.add(sp1);const sp2=new THREE.PointLight(0xff5fa2,40,60);sp2.position.set(-14,8,-10);S.add(sp2);
+const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.3,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+// curve for the ribbon
+const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-60,-6,-40),new THREE.Vector3(-30,-2,-10),new THREE.Vector3(-8,0,4),new THREE.Vector3(14,1,-6),new THREE.Vector3(34,4,-28),new THREE.Vector3(50,8,-60)]);
+const NK=mob?60:96;const keys=[];const wM=new THREE.MeshStandardMaterial({color:0xf3efe6,roughness:.35,metalness:.05});const bM=new THREE.MeshStandardMaterial({color:0x14142a,roughness:.3,metalness:.3});
+const keyGeo=new THREE.BoxGeometry(.92,.45,4.2);const bGeo=new THREE.BoxGeometry(.55,.5,2.6);
+const blackPat=[1,1,0,1,1,1,0];
+for(let i=0;i<NK;i++){const u=i/(NK-1);const p=curve.getPoint(u);const tg=curve.getTangent(u);const ang=Math.atan2(tg.x,tg.z);
+ const k=new THREE.Mesh(keyGeo,wM.clone());k.position.copy(p);k.rotation.y=ang+Math.PI/2;S.add(k);
+ const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xf2c46d,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));glow.scale.set(4,4,1);glow.position.copy(p).add(new THREE.Vector3(0,1,0));S.add(glow);
+ keys.push({k,glow,p,lit:0,y0:p.y,midi:48+(i%24)});
+ if(blackPat[i%7]&&i<NK-1){const u2=(i+.5)/(NK-1);const p2=curve.getPoint(u2);const b=new THREE.Mesh(bGeo,bM);b.position.copy(p2);b.position.y+=.35;b.rotation.y=ang+Math.PI/2;b.translateX(0);b.translateZ(0);b.position.add(new THREE.Vector3(Math.sin(ang+Math.PI/2)*0,0,0));b.translateOnAxis(new THREE.Vector3(0,0,1),-.8);S.add(b)}}
+// branch markers: 27 every few keys, a gold rod
+const branches=[];for(let b=0;b<27;b++){const idx=Math.round(b/26*(NK-1));const p=keys[idx].p;const rod=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,6,6),new THREE.MeshBasicMaterial({color:0xf2c46d,transparent:true,opacity:.35}));rod.position.set(p.x,p.y+3.5,p.z-2.4);S.add(rod);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xf2c46d,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(1.6,1.6,1);s.position.set(p.x,p.y+6.6,p.z-2.4);S.add(s);branches.push({rod,s,idx})}
+// floating notes particles (staff dust)
+const NN=mob?400:1000;const np=new Float32Array(NN*3);const ns=[];for(let i=0;i<NN;i++){ns.push([(Math.random()-.5)*120,Math.random()*30,(Math.random()-.5)*90,Math.random()*6.28]);}
+const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.BufferAttribute(np,3));S.add(new THREE.Points(ng,new THREE.PointsMaterial({map:tex,size:.5,color:0xbfb6ff,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false})));
+// sound rings when a key is played
+const rings=[];function ring(p,col){const r=new THREE.Mesh(new THREE.RingGeometry(.6,.75,48),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));r.position.copy(p);r.position.y+=.4;r.rotation.x=-Math.PI/2;S.add(r);rings.push({r,t:0})}
+// Aarav's key range starts near branch "Town Square" (index ~ 40% along)
+const START=Math.round(NK*.42);
+window.__lesson=(n,low)=>{const kk=keys[Math.min(NK-1,START+n)];kk.lit=1;kk.low=!!low;ring(kk.p,low?0xff5fa2:0xf2c46d);play(kk.midi)};
+window.__chord=()=>{[0,4,7,12].forEach((d,i)=>setTimeout(()=>{play(60+d,1.6);const kk=keys[Math.min(NK-1,START+30+i*2)];kk.lit=1;ring(kk.p,0x6fd8ff)},i*140))};
+window.__reset=()=>keys.forEach(k=>{k.lit=0;k.low=false});
+const CAM={hero:{p:[-4,12,26],l:[6,0,-8]},stakes:{p:[30,20,20],l:[0,0,-10]},gaps:{p:[-30,14,20],l:[-10,0,-10]},aarav:{p:[0,9,16],l:[0,1,-2]},mods:{p:[40,16,10],l:[30,2,-30]},future:{p:[0,46,46],l:[0,0,-20]},how:{p:[-50,10,-10],l:[-30,0,-30]},letter:{p:[0,70,0],l:[0,0,-14]}};
+let mode='hero';const pT=new THREE.Vector3(...CAM.hero.p),lT=new THREE.Vector3(...CAM.hero.l),lk=lT.clone();C.position.copy(pT);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mode=e.target.dataset.cam;pT.set(...CAM[mode].p);lT.set(...CAM[mode].l);if(mode==='aarav'){const p=keys[START+6].p;pT.set(p.x-2,p.y+9,p.z+15);lT.set(p.x+4,p.y,p.z-2)}}}),{threshold:.35});document.querySelectorAll('[data-cam]').forEach(s=>io.observe(s));
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+// idle melody in background (visual only): random keys ripple
+let idleT=0;const v3=new THREE.Vector3();
+function tick(now){const t=now/1000;C.position.lerp(v3.set(pT.x+mx*4,pT.y-my*3,pT.z),.03);lk.lerp(lT,.04);C.lookAt(lk);
+ if(mode!=='aarav'&&t-idleT>.35){idleT=t;const i=Math.random()*NK|0;keys[i].idle=1}
+ keys.forEach(k=>{const press=k.lit?.25:(k.idle||0)*.18;k.k.position.y=k.y0-press;k.idle=(k.idle||0)*.92;const col=k.lit?(k.low?0xff5fa2:0xf2c46d):null;
+  if(col){k.k.material.emissive.setHex(col);k.k.material.emissiveIntensity=.55}else{k.k.material.emissive.setHex(0xf2c46d);k.k.material.emissiveIntensity=(k.idle||0)*.5}
+  k.glow.material.opacity=k.lit?.8:(k.idle||0)*.5});
+ rings.forEach((o,i)=>{o.t+=.02;o.r.scale.setScalar(1+o.t*6);o.r.material.opacity=Math.max(0,.9-o.t);if(o.t>1){S.remove(o.r);rings.splice(i,1)}});
+ ns.forEach((n,i)=>{np[i*3]=n[0]+Math.sin(t*.3+n[3])*1.5;np[i*3+1]=n[1]+Math.sin(t*.5+n[3])*1;np[i*3+2]=n[2]});ng.attributes.position.needsUpdate=true;
+ branches.forEach((b,i)=>b.s.scale.setScalar(1.6+Math.sin(t*2+i)*.3));
+ sp1.position.x=Math.sin(t*.2)*20;
+ R.render(S,C);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('[data-c]').forEach(el=>{const to=+el.dataset.c;const st=performance.now();(function f(n){const q=Math.min(1,(n-st)/1500);el.textContent=Math.round(to*(1-Math.pow(1-q,3))).toLocaleString('en-US');if(q<1)requestAnimationFrame(f)})(st)});o.unobserve(e.target)}),{threshold:.4}).observe($('#stakes'));
+const rv=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.gap,.yr').forEach(x=>rv.observe(x));
+/* ---------- Aarav ---------- */
+const STEPS=['Trial','Teacher','Package','Lessons','Make-up','Notes','Renewal','Grade 1'];let step=0;const stage=$('#stage');let inst='Piano',slot='Tue 17:30',used=0;const TOTAL=20;
+const kpi={'Lessons today':142,'Trials booked':9,'Make-ups self booked':6,'Renewals this week':31};let lowL=[['Zara · Ballet · JLT','2 left · renewal sent'],['Omar · Guitar · Mirdif','1 left · due today'],['Mia · Vocal · Al Ain','2 left · renewal sent']];
+let week=[['Tue 17:30','Aarav · Piano'],['Tue 18:15','Sana · Piano'],['Thu 17:30','Free'],['Thu 18:15','Leo · Keyboard']];let feedL=[['Trial booked · Hip Hop','Festival City'],['Renewal paid in 4 · Violin','Sharjah']];
+function rail(){$('#rail').innerHTML=STEPS.map((s,i)=>`<div class="st ${i<step?'done':i===step?'now':''}">${s}</div>`).join('')}
+function kpiR(){$('#kpi').innerHTML=Object.entries(kpi).map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}
+function lowR(){$('#low').innerHTML=lowL.map(l=>`<div class="fi">${l[0]}<span>${l[1]}</span></div>`).join('')}
+function weekR(){$('#week').innerHTML=week.map(w=>`<div class="fi">${w[0]}<span>${w[1]}</span></div>`).join('')}
+function feed(a,b){feedL.unshift([a,b]);feedL.length=5;$('#feed').innerHTML=feedL.map(f=>`<div class="fi">${f[0]}<span>${f[1]}</span></div>`).join('')}
+function dr(h){$('#drawer').innerHTML=h}function go(n){step=n;rail();render()}
+function staff(n){let h='<div class="staff">';for(let i=0;i<TOTAL;i++){const x=6+i*(88/(TOTAL-1));const y=20+((i*3)%5)*14;h+=`<div class="nt ${i<n?(n>=TOTAL-2&&i>=TOTAL-2?'lo':'on'):''}" style="left:${x}%;top:${y}px"></div>`}return h+'</div>'}
+function render(){
+ if(step===0){window.__reset();used=0;stage.innerHTML=`<div class="q">A free trial lesson for Aarav, 8</div><div class="inst">${[['🎹','Piano'],['🎸','Guitar'],['🥁','Drums'],['🎻','Violin'],['🎤','Vocal'],['🩰','Ballet']].map(i=>`<button data-i="${i[1]}" class="${i[1]===inst?'on':''}"><i>${i[0]}</i>${i[1]}</button>`).join('')}</div><div class="q" style="font-size:17px;margin-top:14px">Nearest branch</div><div class="opts"><button class="opt" id="b0"><div>Town Square<small>New branch · 2.1 km</small></div><span>Trial Sat 10:00</span></button></div><p class="note">Neha saw a Melodica ad on Instagram. Today this would be a form and a call back.</p>`;
+  stage.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{inst=b.dataset.i;stage.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#b0').onclick=()=>{kpi['Trials booked']++;kpiR();feed(`Trial booked · ${inst} · Aarav`,'Town Square');window.__lesson(0);go(1)};
+  dr('<b>Step 1.</b> Instrument and nearest branch in two taps, a trial time that is really free. Behind the page, the first key lights.')}
+ if(step===1){stage.innerHTML=`<div class="msg">Aarav loved it ✨ Ms Lina says he has a good ear and should start with two lessons a week.<span class="t">Sat 10:45 · after the trial</span></div><div class="teacher"><div class="a">L</div><div>Ms Lina<small>${inst} · ABRSM teacher · Town Square</small></div></div><div class="q" style="font-size:17px">Same teacher, regular time</div><div class="slots">${['Tue 17:30','Tue 18:15','Thu 17:30','Thu 18:15','Sat 10:00','Sat 11:00'].map((t,i)=>`<button class="slot ${[1,3].includes(i)?'busy':''}">${t}</button>`).join('')}</div>`;
+  stage.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{slot=s.textContent;go(2)});dr('<b>Step 2.</b> The teacher from the trial, with her real free times. The family keeps the person the child liked.')}
+ if(step===2){stage.innerHTML=`<div class="q">Choose a package</div><div class="opts">${[['10 classes','30 min, twice a week','AED 1,650'],['20 classes','Teacher recommended','AED 3,300'],['30 classes','Best for exam year','AED 4,950']].map((p,i)=>`<button class="opt" data-p="${i}"><div>${p[0]}<small>${p[1]}</small></div><span>${p[2]}</span></button>`).join('')}</div><p class="note">Packages and prices from your Students Portal, 30 minute lessons, plus VAT. Pay now or in four.</p>`;
+  stage.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{feed('20 class package · Aarav · paid in 4','Town Square');week[0]=[slot,'Aarav · '+inst];weekR();go(3)});dr('<b>Step 3.</b> Your own packages, chosen in the app. After paying, the family has an account, not just a receipt.')}
+ if(step===3){stage.innerHTML=`<div class="q">Aarav's ${inst} · ${slot} with Ms Lina</div>${staff(used)}<div class="pk"><span>Lessons played</span><b id="u">${used} of ${TOTAL}</b></div><div class="prog"><i id="pg" style="width:${used/TOTAL*100}%"></i></div><button class="btn solid" id="b3" style="width:100%;margin-top:10px">Play next lesson</button><p class="note">Each lesson lights a note here and a key behind the page. Sound on, bottom right, to hear it.</p>`;
+  $('#b3').onclick=()=>{used++;window.__lesson(used);$('#u').textContent=used+' of '+TOTAL;$('#pg').style.width=used/TOTAL*100+'%';stage.querySelector('.staff').outerHTML=staff(used);kpi['Lessons today']++;kpiR();feed(`Aarav · lesson ${used} of ${TOTAL}`,'Town Square');if(used===6)go(4)};
+  dr('<b>Step 4.</b> Every lesson attended is logged, and the family sees it. The notes on the staff and the keys behind the page are Aarav\'s actual lessons.')}
+ if(step===4){stage.innerHTML=`<div class="msg">Aarav is unwell 🤒 Cancel Tuesday's lesson?<span class="t">Tue 14:10 · Neha</span></div><div class="msg">Moved for free, it is more than 3 hours before (sample rule). Here are free ${inst} slots this week with teachers near you:<span class="t">14:10 · automatic</span></div><div class="opts"><button class="opt" id="mk"><div>Thu 17:30 · Ms Lina<small>Town Square, his own teacher</small></div><span>Book</span></button><button class="opt"><div>Fri 16:00 · Mr Sami<small>Arabian Ranches · 4 km</small></div><span>Book</span></button></div>`;
+  $('#mk').onclick=()=>{kpi['Make-ups self booked']++;kpiR();week[2]=['Thu 17:30','Aarav · make-up'];weekR();feed('Make-up self booked · Aarav','no call');go(5)};
+  dr('<b>Step 5.</b> A missed lesson becomes a make-up in an empty slot, chosen by the parent. No call, no paid extension, and Ms Lina\'s free Thursday slot is filled.')}
+ if(step===5){stage.innerHTML=`<div class="msg">From Ms Lina after today's lesson 🎹<br>"Aarav played the C major scale with both hands for the first time. Practise <i>Ode to Joy</i> slowly, 10 minutes a day."<span class="t">Thu 18:00</span></div><div class="teacher" style="cursor:pointer" id="rec"><div class="a">▶</div><div>Listen to today's clip<small>0:24 · recorded in class</small></div></div><button class="btn solid" id="b5" style="width:100%;margin-top:8px">Continue through the package</button>`;
+  $('#rec').onclick=()=>window.__chord();$('#b5').onclick=()=>{const iv=setInterval(()=>{used++;window.__lesson(used,used>=TOTAL-2);if(used>=TOTAL-2){clearInterval(iv);lowL.unshift(['Aarav · Piano · Town Square','2 left · renewal sent']);lowL.length=4;lowR();feed('Renewal offer sent · Aarav','automatic');go(6)}},180)};
+  dr('<b>Step 6.</b> One line and a 24 second clip from the teacher. Tap the clip to hear it. This is the moment a parent decides the money is worth it.')}
+ if(step===6){stage.innerHTML=`<div class="q">2 lessons left</div>${staff(used)}<div class="msg">Aarav has 2 lessons left. Ms Lina recommends Grade 1 ABRSM in March. Renew 30 classes with the same teacher and time, and we will enter him for the exam.<span class="t">automatic</span></div><button class="btn solid" id="b6" style="width:100%">Renew and enter Grade 1</button>`;
+  $('#b6').onclick=()=>{kpi['Renewals this week']++;kpiR();lowL=lowL.filter(l=>!l[0].startsWith('Aarav'));lowR();feed('Renewed 30 classes + Grade 1 entry · Aarav','Town Square');go(7)};
+  dr('<b>Step 7.</b> At two lessons left, the next package goes out with the same teacher and time held, and a goal attached. The keys behind the page turn pink at the end of a package.')}
+ if(step===7){window.__chord();stage.innerHTML=`<div class="ticket"><small>ABRSM · GRADE 1 PIANO · SAMPLE</small><b>Aarav · Passed with Merit</b><div class="pk"><span>Spring concert</span><b>2 tickets · Sat 18 Apr</b></div></div><div class="msg">Congratulations Aarav 🎉 His sister Diya can try Ballet at Town Square on the same family account.<span class="t">March 2027</span></div><button class="btn solid" id="b7" style="width:100%">Book Diya's ballet trial</button>`;
+  $('#b7').onclick=()=>{kpi['Trials booked']++;kpiR();feed('Sibling trial · Ballet · Diya','family account');toast('One trial. A year of lessons heard at home. Grade 1, a concert, and a sister on the same account.');stage.insertAdjacentHTML('beforeend','<button class="btn" id="again" style="width:100%;margin-top:8px">Start again</button>');$('#again').onclick=()=>go(0)};
+  dr('<b>Step 8.</b> The exam, the concert tickets and the next child, all from the same family account. The chord you heard is Grade 1.')}
+}
+rail();kpiR();lowR();weekR();feed('Trial booked · Hip Hop','Festival City');render();
+setInterval(()=>{kpi['Lessons today']++;kpiR();feed(['Lesson played','Make-up booked','Renewal paid','Trial booked'][Math.random()*4|0],['JLT','Mirdif','Al Ain','Sharjah','Dalma Mall','Festival City'][Math.random()*6|0])},8000);
+/* module visuals */
+document.querySelectorAll('.mv').forEach(c=>{const g=c.getContext('2d');const dpr=Math.min(devicePixelRatio,2);c.style.width='100%';c.style.height='100%';c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr;const kk=c.dataset.k;let t=0;
+ (function f(){t+=.016;g.setTransform(dpr,0,0,dpr,0,0);const w=c.width/dpr,h=c.height/dpr;g.clearRect(0,0,w,h);g.font='10px Inter';g.textAlign='left';
+ if(kk==='fam'){['Aarav · Piano · 6 left','Diya · Ballet · 12 left'].forEach((s,i)=>{g.fillStyle='rgba(242,196,109,.12)';g.fillRect(14,24+i*48,w-28,38);g.fillStyle='#f6f2ea';g.fillText(s,24,47+i*48)})}
+ if(kk==='make'){for(let i=0;i<12;i++){const on=Math.sin(t*1.4+i)>.3;g.fillStyle=on?'rgba(111,216,255,.7)':'rgba(111,216,255,.12)';g.fillRect(14+(i%6)*((w-28)/6),30+Math.floor(i/6)*44,(w-28)/6-6,34)}}
+ if(kk==='wave'){g.strokeStyle='#f2c46d';g.lineWidth=2;g.beginPath();for(let x=0;x<w;x+=2){const y=h/2+Math.sin(x/9+t*5)*Math.sin(x/40+t)*28;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+ if(kk==='ren'){const n=Math.floor(t*2)%21;for(let i=0;i<20;i++){g.fillStyle=i<n?(i>=18?'#ff5fa2':'#f2c46d'):'rgba(242,196,109,.12)';g.beginPath();g.arc(16+i*((w-32)/19),h/2+Math.sin(i)*14,5,0,7);g.fill()}}
+ if(kk==='exam'){['Grade 1','Grade 2','Grade 3'].forEach((s,i)=>{const on=Math.floor(t*.6)%4>i;g.fillStyle=on?'#f2c46d':'rgba(242,196,109,.15)';g.fillRect(14+i*((w-28)/3),h-24-(i+1)*26,(w-28)/3-8,(i+1)*26);g.fillStyle=on?'#17120a':'#a7a6bd';g.fillText(s,20+i*((w-28)/3),h-10)})}
+ if(kk==='net'){for(let i=0;i<27;i++){const a=i/27*Math.PI*2;const r=48+Math.sin(t+i)*4;g.fillStyle=`rgba(242,196,109,${.4+.5*Math.max(0,Math.sin(t*2+i))})`;g.beginPath();g.arc(w/2+Math.cos(a)*r*1.6,h/2+Math.sin(a)*r*.9,3,0,7);g.fill()}}
+ requestAnimationFrame(f)})()});
+</script>
+</body>
+</html>
