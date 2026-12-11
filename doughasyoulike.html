@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dough As You Like · concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f4a2d;--g2:#0a3520;--mint:#d9ecd5;--mint2:#eef7ec;--gold:#c79a3b;--ink:#17241c;--mt:#56685b;--ln:rgba(15,74,45,.15);--red:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--mint2);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button{cursor:pointer}
+.sc{font-family:'Dancing Script',cursive;font-weight:700;line-height:1}
+.concept{position:fixed;top:0;left:0;right:0;z-index:70;background:var(--g2);color:#cfe3d2;font-size:12px;text-align:center;padding:7px 12px}.concept b{color:#fff}
+#loader{position:fixed;inset:0;z-index:200;background:var(--g);color:#fff;display:grid;place-items:center;transition:opacity .7s,visibility .7s}#loader.gone{opacity:0;visibility:hidden}
+#loader .sc{font-size:62px}
+nav{position:fixed;top:31px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;transition:transform .35s}nav.hide{transform:translateY(-160%)}
+.lg{font-family:'Dancing Script';font-weight:700;font-size:30px;color:var(--g)}
+.nb{background:var(--g);color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:500}
+
+#hero{position:relative;height:100vh;min-height:800px;overflow:hidden;background:radial-gradient(circle at 60% 62%,#fff 0,var(--mint) 55%,#bcdcb6 100%)}
+#cake{position:absolute;inset:0}#cake canvas{display:block}
+.hl{position:absolute;left:24px;top:115px;z-index:3;max-width:470px}
+.hl small{font-weight:500;color:var(--g)}
+.hl h1{font-size:clamp(40px,4.6vw,76px);line-height:1.02;margin-top:10px;font-weight:700;color:var(--g2);letter-spacing:-.01em}
+.hl h1 .sc{font-size:1.15em;color:var(--g)}
+.hl p{font-size:17px;line-height:1.6;margin-top:14px;max-width:380px;color:#2d4535}
+.bd{position:absolute;right:24px;top:110px;z-index:4;width:330px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 30px 60px -30px rgba(10,53,32,.5)}
+.bd h4{font-weight:500;font-size:13px;color:var(--mt);margin:10px 0 6px}.bd h4:first-child{margin-top:0}
+.ch{display:flex;flex-wrap:wrap;gap:5px}.ch button{border:1.5px solid var(--ln);background:#fff;border-radius:99px;padding:6px 11px;font-size:13.5px;font-weight:500;color:var(--ink)}.ch button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.bd input{width:100%;border:1.5px solid var(--ln);border-radius:12px;padding:9px 12px;font-weight:500}
+.est{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}.est b{font-size:30px;font-weight:700;color:var(--g)}
+.bd .go{margin-top:10px;width:100%;background:var(--g);color:#fff;border:0;border-radius:14px;padding:12px;font-weight:500}
+
+h2{font-size:clamp(34px,4.2vw,64px);line-height:1.04;font-weight:700;color:var(--g2);letter-spacing:-.01em}
+h2 .sc{color:var(--g);font-size:1.12em}
+.sub{color:var(--mt);font-size:17px;line-height:1.65;margin-top:16px;max-width:600px}
+section{padding:110px 24px}
+
+#outlets{background:var(--g);color:#fff;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+#outlets h2{color:#fff}#outlets h2 .sc{color:var(--mint)}#outlets .sub{color:#cfe3d2}
+.cnt{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.cnt div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:13px;color:#cfe3d2}.cnt b{display:block;font-size:30px;color:#fff}
+.mapw{background:var(--mint2);border-radius:22px;padding:16px;color:var(--ink)}
+#mp{width:100%;aspect-ratio:1.2;display:block;border-radius:14px;background:#e6f2e3;cursor:crosshair}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}.mrow b{font-size:22px;color:var(--g)}
+
+#menu{background:var(--mint2)}
+.mtop{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;align-items:center}
+.mtop input{flex:1;min-width:220px;border:1.5px solid var(--ln);border-radius:14px;padding:12px 14px;background:#fff}
+.vg{display:flex;gap:6px}.vg button{border:1.5px solid var(--ln);background:#fff;border-radius:10px;padding:9px 12px;font-weight:500;display:flex;gap:6px;align-items:center}.vg button.on{border-color:var(--g);background:var(--mint)}
+.dot{width:12px;height:12px;border:1.5px solid;display:inline-grid;place-items:center}.dot i{width:6px;height:6px;border-radius:50%;display:block}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.cats button{border:0;background:#fff;border-radius:99px;padding:7px 13px;font-weight:500;color:var(--mt)}.cats button.on{background:var(--g);color:#fff}
+.ml{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.mi{background:#fff;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;border:1.5px solid transparent}
+.mi .n{display:flex;gap:8px;align-items:center;font-weight:500}.mi .p{font-weight:700;color:var(--g)}
+.mi button{border:0;background:var(--mint);color:var(--g);border-radius:9px;padding:6px 10px;font-weight:700}
+.bag{position:sticky;bottom:14px;margin-top:18px;background:var(--g2);color:#fff;border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bag button{background:var(--gold);color:var(--g2);border:0;border-radius:10px;padding:9px 14px;font-weight:700}
+
+#fr{background:#fff}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px;align-items:start}
+.fc{background:var(--mint2);border-radius:22px;padding:20px}
+.fc h4{font-size:13px;color:var(--mt);margin:12px 0 6px;font-weight:500}.fc h4:first-child{margin-top:0}
+.fc input[type=range]{width:100%;accent-color:var(--g)}
+.steps{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.st{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;opacity:.45;transition:opacity .4s}
+.st.on{opacity:1}.st i{width:26px;height:26px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--g);font-size:13px;flex:none}
+.st.on i{background:var(--g);color:#fff}
+.dash{background:var(--g2);color:#fff;border-radius:22px;padding:20px}
+.dash .r{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px}
+.bar{height:8px;background:rgba(255,255,255,.1);border-radius:99px;width:120px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint);width:0}
+
+#years{background:var(--mint2)}
+.tiers{display:flex;align-items:flex-end;gap:18px;margin-top:60px;flex-wrap:wrap}
+.tr{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:250px}
+.tr .c{background:var(--g);border-radius:14px 14px 4px 4px;box-shadow:inset 0 10px 0 #fff;transform-origin:bottom;transform:scaleY(0)}
+.tr h4{font-size:30px;font-weight:700;color:var(--g);margin-top:12px}.tr p{color:var(--mt);font-size:14.5px;line-height:1.55;margin-top:4px}
+#close{background:var(--g2);color:#fff;min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+#close h2{color:#fff;font-size:clamp(40px,6vw,96px)}#close h2 .sc{color:var(--mint)}#close p{font-size:18px;line-height:1.6;max-width:640px;margin-top:22px;color:#cfe3d2}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,260%);visibility:hidden;z-index:90;background:var(--g2);color:#fff;border-radius:14px;padding:12px 18px;font-size:14px;transition:transform .4s,visibility .4s;max-width:90vw}
+.toast b{color:var(--mint)}.toast.on{transform:translate(-50%,0);visibility:visible}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){#hero{height:auto;min-height:0;padding:110px 0 30px}#cake{position:relative;height:44vh}.hl,.bd{position:relative;left:auto;right:auto;top:auto;margin:12px 16px;width:auto}
+#outlets,.fg{grid-template-columns:1fr}.ml{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="sc">Dough as you like</div></div>
+<div class="concept">Concept prepared for <b>Dough As You Like</b> by <b>The Beyond Horizon</b>. Not affiliated. Menu prices come from your menu PDF. Shape cake prices, franchise figures and the map layout are samples.</div>
+<nav id="nav"><div class="lg">Dough as you like</div><button class="nb" id="nb">Make a dream shape</button></nav>
+
+<section id="hero" style="padding:0">
+ <div id="cake"></div>
+ <div class="hl">
+  <small>The Pâtisserie · Kolkata and West Bengal</small>
+  <h1>Your <span class="sc">Dream Shape</span> cake, shaped while you watch.</h1>
+  <p>Type a number or a letter, or pick a heart or a star. The cake takes that shape in front of you, and the nearest of your outlets bakes it.</p>
+ </div>
+ <aside class="bd">
+  <h4>Shape</h4><div class="ch" id="sh"><button class="on" data-v="num">Number or letter</button><button data-v="heart">Heart</button><button data-v="star">Star</button></div>
+  <h4>What to shape</h4><input id="tx" value="21" maxlength="2">
+  <h4>Flavour</h4><div class="ch" id="fl"><button class="on" data-v="0">Choco Belgian</button><button data-v="1">Strawberry</button><button data-v="2">Butterscotch</button><button data-v="3">Pineapple</button></div>
+  <div class="est"><span style="font-weight:500">Sample price</span><b id="pr">₹0</b></div>
+  <button class="go" id="go">Order from my nearest outlet</button>
+ </aside>
+</section>
+
+<section id="outlets">
+ <div>
+  <h2>Sixty outlets, <span class="sc">sixty phone numbers.</span></h2>
+  <p class="sub">Your locations page lists 59 outlets, each with its own number. The top of the site says 60+, the footer still says 40+. Online orders go out to Swiggy and Zomato, and the Dream Shape Cakes link in the menu bar points nowhere.</p>
+  <div class="cnt"><div><b>59</b>outlets listed</div><div><b>59</b>phone numbers</div><div><b>0</b>orders on your own site</div></div>
+ </div>
+ <div class="mapw">
+  <canvas id="mp"></canvas>
+  <div class="mrow"><div><small style="color:var(--mt)">Tap where you are</small><br><b id="nn">Jadavpur</b></div><button class="nb" id="mgo">Order from here</button></div>
+  <p style="font-size:11.5px;color:#7a8a7e;margin-top:6px">Outlet names from your locations page. Positions are an illustrative layout, not a map.</p>
+ </div>
+</section>
+
+<section id="menu">
+ <h2>The menu, <span class="sc">out of the PDF.</span></h2>
+ <p class="sub">Today the menu is one picture inside a PDF. Here every cake, pastry and puff is searchable, filtered veg or non veg, and ready for pickup at the outlet down the road.</p>
+ <div class="mtop"><input id="ms" placeholder="Search, try cheesecake or patty"><div class="vg"><button data-v="v"><span class="dot" style="border-color:#2e8b3d"><i style="background:#2e8b3d"></i></span>Veg</button><button data-v="n"><span class="dot" style="border-color:#c0392b"><i style="background:#c0392b"></i></span>Non veg</button></div></div>
+ <div class="cats" id="ct"></div>
+ <div class="ml" id="ml"></div>
+ <div class="bag"><span id="bg">Your box is empty</span><button id="bgo">Pick up at Jadavpur</button></div>
+</section>
+
+<section id="fr">
+ <h2>Franchise, <span class="sc">without the PDF deck.</span></h2>
+ <p class="sub">The Franchising link opens a PDF and the form sits at the bottom of the home page. Here an investor picks an area, sees where outlets already are, and follows their application step by step. Once open, every owner gets their own sales view.</p>
+ <div class="fg">
+  <div class="fc">
+   <h4>Area you want to open in</h4><div class="ch" id="ar"><button class="on" data-v="Howrah">Howrah</button><button data-v="Barasat">Barasat</button><button data-v="Salt Lake">Salt Lake</button><button data-v="Siliguri">Siliguri</button></div>
+   <h4>Shop size <span id="szv">400</span> sq ft</h4><input type="range" id="sz" min="200" max="1200" step="50" value="400">
+   <h4>Your application</h4>
+   <div class="steps" id="steps">
+    <div class="st on"><i>1</i>Enquiry received</div>
+    <div class="st"><i>2</i>Area check, nearest outlet <b id="nr" style="margin-left:4px">Andul</b></div>
+    <div class="st"><i>3</i>Site visit booked</div>
+    <div class="st"><i>4</i>Agreement and fit out</div>
+    <div class="st"><i>5</i>Opening day</div>
+   </div>
+   <button class="nb" id="fgo" style="margin-top:14px">Move to the next step</button>
+  </div>
+  <div class="dash">
+   <b style="font-size:20px">Owner view, today</b><p style="color:#cfe3d2;font-size:13px;margin:4px 0 8px">Sample figures</p>
+   <div id="dr"></div>
+  </div>
+ </div>
+</section>
+
+<section id="years">
+ <h2>Layer by layer, <span class="sc">year after year.</span></h2>
+ <div class="tiers">
+  <div class="tr"><div class="c" style="width:120px;height:60px"></div><h4>2027</h4><p>A first phase of three months. Your own ordering for every outlet, the live menu and Dream Shape cakes.</p></div>
+  <div class="tr"><div class="c" style="width:150px;height:100px"></div><h4>2028</h4><p>The franchise portal and an owner view for every outlet.</p></div>
+  <div class="tr"><div class="c" style="width:180px;height:140px"></div><h4>2029</h4><p>A loyalty card across all outlets, and every new outlet on the same system from its first day.</p></div>
+ </div>
+</section>
+
+<section id="close">
+ <h2>Built for <span class="sc">Dough As You Like</span> by The Beyond Horizon.</h2>
+ <p>We build and run the software behind growing food brands, and stay on as their tech team for years. This page is a concept, the samples are labelled, and it is yours to keep.</p>
+</section>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {FontLoader} from 'three/addons/loaders/FontLoader.js';
+gsap.registerPlugin(ScrollTrigger);
+history.scrollRestoration='manual';scrollTo(0,0);addEventListener('pageshow',()=>scrollTo(0,0));
+const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+setTimeout(()=>document.getElementById('loader').classList.add('gone'),1000);
+function toast(h){const t=document.getElementById('toast');t.innerHTML=h;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
+let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;document.getElementById('nav').classList.toggle('hide',y>ly&&y>200);ly=y},{passive:true});
+document.getElementById('nb').onclick=()=>lenis.scrollTo(0);
+const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+const OUT=['Airport','Ajoy Nagar','Andul','Ashwini Nagar','Axis Mall','Baghajatin','Ballygunge','Barasat','Belghoria','Beliaghata','Birati','Boral','Dum Dum','Dunlop','Garia','Jadavpur','James Long','Kestopur','Khidderpore','Loudon Street','Mukundapur','Naktala','Picnic Garden','Rashbehari','Santoshpur','Selimpur','Sodepur','Sreerampore','Thakurpukur','Uttarpara'];
+let near=15;
+
+/* HERO dream shape cake */
+const host=document.getElementById('cake');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.9;R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(R.domElement);
+const S=new THREE.Scene();S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const C=new THREE.PerspectiveCamera(30,1,.1,100);
+S.add(new THREE.AmbientLight(0xffffff,.35));const dl=new THREE.DirectionalLight(0xfff3e0,2.5);dl.position.set(-4,10,6);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);Object.assign(dl.shadow.camera,{left:-6,right:6,top:6,bottom:-6});S.add(dl);
+const G=new THREE.Group();S.add(G);
+const board=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,.12,80),new THREE.MeshStandardMaterial({color:0x0f4a2d,roughness:.5}));board.position.y=.06;board.receiveShadow=true;G.add(board);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(3.4,.05,8,80),new THREE.MeshStandardMaterial({color:0xc79a3b,metalness:.8,roughness:.3}));rim.rotation.x=Math.PI/2;rim.position.y=.12;G.add(rim);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.22}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;G.add(ground);
+const cakeG=new THREE.Group();cakeG.position.y=.12;G.add(cakeG);
+const FL=[[0x3b2214,0x5a3220,0x8a5530,'Choco Belgian',1.25],[0xf7d6dc,0xe35d78,0xffffff,'Strawberry',1.0],[0xf3dcae,0xc98a3e,0xffffff,'Butterscotch',1.0],[0xfff3d6,0xf2c94c,0xffffff,'Pineapple',.95]];
+let shape='num',fl=0,font=null;
+function heart(){const s=new THREE.Shape();s.moveTo(0,-1.6);s.bezierCurveTo(-.4,-1.1,-2.2,-.2,-2.2,.7);s.bezierCurveTo(-2.2,1.6,-1.4,2.1,-.8,2.1);s.bezierCurveTo(-.3,2.1,0,1.7,0,1.4);s.bezierCurveTo(0,1.7,.3,2.1,.8,2.1);s.bezierCurveTo(1.4,2.1,2.2,1.6,2.2,.7);s.bezierCurveTo(2.2,-.2,.4,-1.1,0,-1.6);return [s]}
+function star(){const s=new THREE.Shape();for(let i=0;i<10;i++){const r=i%2?1.05:2.3,a=i/10*Math.PI*2+Math.PI/2;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?s.lineTo(x,y):s.moveTo(x,y)}s.closePath();return [s]}
+function shapes(){if(shape==='heart')return heart();if(shape==='star')return star();const t=(document.getElementById('tx').value||'1').toUpperCase().slice(0,2);if(!font)return heart();const sh=font.generateShapes(t,2.6);return sh}
+function build(drop=true){cakeG.clear();const f=FL[fl];const sh=shapes();
+ const sponge=new THREE.ExtrudeGeometry(sh,{depth:.9,bevelEnabled:true,bevelThickness:.08,bevelSize:.06,bevelSegments:3,curveSegments:24});
+ sponge.computeBoundingBox();const bb=sponge.boundingBox;const cx=(bb.max.x+bb.min.x)/2,cy=(bb.max.y+bb.min.y)/2;sponge.translate(-cx,-cy,0);
+ const body=new THREE.Mesh(sponge,[new THREE.MeshPhysicalMaterial({color:f[1],roughness:.45,clearcoat:.3}),new THREE.MeshPhysicalMaterial({color:f[0],roughness:.5,clearcoat:.4})]);
+ body.rotation.x=-Math.PI/2;body.castShadow=true;cakeG.add(body);
+ // cream dollops along top edge
+ const pts=[];sh.forEach(s=>{const p=s.getSpacedPoints(Math.max(18,Math.round(s.getLength()*3.2)));p.forEach(q=>pts.push(q))});
+ const cream=new THREE.MeshStandardMaterial({color:f[2],roughness:.55});
+ pts.forEach((q,i)=>{if(i%2)return;const d=new THREE.Mesh(new THREE.ConeGeometry(.13,.22,8),cream);d.position.set(q.x-cx,1.05,-(q.y-cy));cakeG.add(d);const b=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),cream);b.position.set(q.x-cx,.98,-(q.y-cy));cakeG.add(b)});
+ // berries / sprinkles on top
+ for(let i=0;i<14;i++){const q=pts[Math.floor(Math.random()*pts.length)];if(!q)continue;const s=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshStandardMaterial({color:[0xc0392b,0xc79a3b,0x2e8b3d][i%3],roughness:.3}));s.position.set((q.x-cx)*.8,1.0,-(q.y-cy)*.8);cakeG.add(s)}
+ const sc=shape==='num'?Math.min(1,3.6/Math.max(bb.max.x-bb.min.x,1)):1;cakeG.scale.setScalar(sc);
+ if(drop){gsap.fromTo(cakeG.scale,{x:sc,y:.01,z:sc},{y:sc,duration:.9,ease:'elastic.out(1,.6)'})}
+ const base=shape==='num'?(document.getElementById('tx').value.length>1?1450:900):1100;document.getElementById('pr').textContent=inr(Math.round(base*f[4]/50)*50)}
+function fit(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h);C.aspect=w/h;const m=innerWidth>900;C.position.set(0,7.2,m?12:13.5);C.lookAt(m?-.8:0,.6,0);C.updateProjectionMatrix();G.position.set(m?-.3:0,m?-.6:-.2,0);G.scale.setScalar(m?1:.8)}fit();addEventListener('resize',fit);
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);
+(function loop(t){requestAnimationFrame(loop);if(!vis)return;G.rotation.y=Math.sin(t/3600)*.35;R.render(S,C)})(0);
+function chips(id,cb){document.querySelectorAll(`#${id} button`).forEach(x=>x.onclick=()=>{document.querySelectorAll(`#${id} button`).forEach(y=>y.classList.toggle('on',y===x));cb(x.dataset.v)})}
+chips('sh',v=>{shape=v;document.getElementById('tx').disabled=v!=='num';build()});chips('fl',v=>{fl=+v;build()});
+let tt;document.getElementById('tx').addEventListener('input',()=>{clearTimeout(tt);tt=setTimeout(()=>build(),250)});
+new FontLoader().load('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/helvetiker_bold.typeface.json',f=>{font=f;setTimeout(()=>build(),900)},undefined,()=>{shape='heart';build()});
+document.getElementById('go').onclick=()=>toast(`Ordered. Your <b>${FL[fl][3]}</b> cake is baked at <b>${OUT[near]}</b>, ready tomorrow.`);
+
+/* MAP */
+const POS=OUT.map((n,i)=>{const a=i*2.399,r=.12+.36*Math.sqrt(i/OUT.length);return [.5+Math.cos(a)*r,.5+Math.sin(a)*r*.95]});
+const mc=document.getElementById('mp'),mx=mc.getContext('2d');let you=[.5,.52];
+function draw(){const W=mc.width=mc.clientWidth*2,H=mc.height=mc.clientHeight*2;mx.fillStyle='#e6f2e3';mx.fillRect(0,0,W,H);
+ mx.strokeStyle='rgba(60,120,180,.35)';mx.lineWidth=16;mx.beginPath();mx.moveTo(W*.42,0);mx.bezierCurveTo(W*.38,H*.35,W*.5,H*.6,W*.36,H);mx.stroke();
+ const n=POS[near];mx.strokeStyle='#0f4a2d';mx.lineWidth=5;mx.setLineDash([12,10]);mx.beginPath();mx.moveTo(you[0]*W,you[1]*H);mx.lineTo(n[0]*W,n[1]*H);mx.stroke();mx.setLineDash([]);
+ POS.forEach((p,i)=>{mx.fillStyle=i===near?'#c79a3b':'#0f4a2d';mx.beginPath();mx.arc(p[0]*W,p[1]*H,i===near?15:8,0,7);mx.fill();if(i===near){mx.fillStyle='#0a3520';mx.font='600 28px Outfit';mx.fillText(OUT[i],p[0]*W+20,p[1]*H+9)}});
+ mx.fillStyle='#fff';mx.strokeStyle='#0a3520';mx.lineWidth=5;mx.beginPath();mx.arc(you[0]*W,you[1]*H,15,0,7);mx.fill();mx.stroke()}
+function nearest(){let b=1e9;POS.forEach((p,i)=>{const d=(p[0]-you[0])**2+(p[1]-you[1])**2;if(d<b){b=d;near=i}});document.getElementById('nn').textContent=OUT[near];document.getElementById('bgo').textContent='Pick up at '+OUT[near];draw()}
+mc.addEventListener('click',e=>{const r=mc.getBoundingClientRect();you=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];nearest()});addEventListener('resize',draw);nearest();
+document.getElementById('mgo').onclick=()=>{lenis.scrollTo('#menu');toast(`Pickup set to <b>${OUT[near]}</b>.`)};
+
+/* MENU, prices from the Dough As You Like menu PDF */
+const M=[['Celebration Cakes',[['Choco Cherry',525,'v'],['Apple Sea Salt Caramel',375,'n'],['Butterscotch Praline Torte',325,'n'],['Choco Belgian Torte',625,'n'],['Black Forest',350,'n'],['Chocolate Fresh Cream',475,'v'],['Double Truffle Heart',450,'n'],['Strawberry Heart',350,'n'],['French Vanilla',300,'v'],['Choco Espresso',395,'n'],['Bento',145,'n']]],
+ ['Pastries',[['Lemon Tart',50,'n'],['Choco Belgian',69,'n'],['Blueberry Cheesecake',100,'n'],['Oreo Cheesecake',100,'n'],['Choco Royale',50,'n'],['Pineapple Fresh Cream',35,'v']]],
+ ['Savouries',[['Chicken Leek Quiche',85,'n'],['Vol-Au-Vent',40,'v'],['Jamaican Chicken Puff',40,'n'],['Veg Patty',25,'v'],['Achari Paneer Bomb',50,'v'],['Chicken Neapolitan Pizza',60,'n'],['Mustard Fish Sub',70,'n'],['Veg Mexican Fold',35,'v'],['Chicken Spring Roll',55,'n']]],
+ ['Mousse & Muffins',[['Almond Fudge Brownie',65,'n'],['Tres Leches',60,'v'],['Black Forest Mousse',50,'v'],['Choco Chips Muffin',35,'n'],['Fruit Bar Cake',225,'n']]],
+ ['Cookies & Nom Noms',[['Cranberry Marble',25,'v'],['Almond Marble',25,'v'],['Cheese Eatz',80,'v'],['Cheese Onion Snaps',70,'v'],['Choco Tips',80,'v']]]];
+let cat=0,q='',vf=null,bag=[];
+document.getElementById('ct').innerHTML=M.map((c,i)=>`<button class="${i?'':'on'}" data-v="${i}">${c[0]}</button>`).join('');
+function list(){const L=(q?M.flatMap(c=>c[1]):M[cat][1]).filter(it=>it[0].toLowerCase().includes(q)&&(!vf||it[2]===vf));
+ document.getElementById('ml').innerHTML=L.length?L.map(it=>`<div class="mi"><span class="n"><span class="dot" style="border-color:${it[2]==='v'?'#2e8b3d':'#c0392b'}"><i style="background:${it[2]==='v'?'#2e8b3d':'#c0392b'}"></i></span>${it[0]}</span><span style="display:flex;gap:8px;align-items:center"><span class="p">${inr(it[1])}</span><button data-n="${it[0]}" data-p="${it[1]}">Add</button></span></div>`).join(''):'<p style="color:var(--mt)">Nothing matches. Try cake or puff.</p>';
+ document.querySelectorAll('#ml button').forEach(b=>b.onclick=()=>{bag.push(+b.dataset.p);document.getElementById('bg').innerHTML=`${bag.length} item${bag.length>1?'s':''} · <b>${inr(bag.reduce((a,x)=>a+x,0))}</b>`;gsap.fromTo('.bag',{scale:1.03},{scale:1,duration:.3})})}
+chips('ct',v=>{cat=+v;list()});document.getElementById('ms').addEventListener('input',e=>{q=e.target.value.toLowerCase().trim();list()});
+document.querySelectorAll('.vg button').forEach(b=>b.onclick=()=>{const on=!b.classList.contains('on');document.querySelectorAll('.vg button').forEach(x=>x.classList.remove('on'));if(on)b.classList.add('on');vf=on?b.dataset.v:null;list()});list();
+document.getElementById('bgo').onclick=()=>toast(bag.length?`Box placed. Ready at <b>${OUT[near]}</b> in 15 minutes.`:'Add something to the box first.');
+
+/* FRANCHISE */
+const NR={Howrah:'Andul','Barasat':'Barasat','Salt Lake':'Kestopur','Siliguri':'None yet, open area'};let step=1;
+chips('ar',v=>{document.getElementById('nr').textContent=NR[v]});
+document.getElementById('sz').oninput=e=>document.getElementById('szv').textContent=e.target.value;
+document.getElementById('fgo').onclick=()=>{if(step>=5){toast('Opening day booked. Your outlet appears on the map that morning.');return}step++;document.querySelectorAll('.st').forEach((s,i)=>s.classList.toggle('on',i<step));toast(['','','Area checked against nearby outlets.','Site visit booked for Monday.','Agreement sent, fit out scheduled.','Opening day set.'][step])};
+const DR=[['Jadavpur',.82],['Axis Mall',.94],['Andul',.55],['Barasat',.71],['Sodepur',.48],['Rashbehari',.77]];
+document.getElementById('dr').innerHTML=DR.map(d=>`<div class="r"><span>${d[0]}</span><span style="display:flex;gap:10px;align-items:center"><span class="bar"><i data-w="${d[1]}"></i></span><b>${inr(d[1]*42000)}</b></span></div>`).join('');
+ScrollTrigger.create({trigger:'.dash',start:'top 80%',once:true,onEnter:()=>document.querySelectorAll('.dash .bar i').forEach(x=>gsap.to(x,{width:x.dataset.w*100+'%',duration:1}))});
+
+gsap.to('.tr .c',{scaleY:1,stagger:.25,duration:.9,ease:'back.out(1.6)',scrollTrigger:{trigger:'.tiers',start:'top 80%'}});
+gsap.utils.toArray('section h2').forEach(h=>{if(h.closest('#hero'))return;gsap.from(h,{y:50,opacity:0,duration:.9,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 86%'}})});
+</script>
+
+<script id="bgfx">window.BGFX={"motifs": ["cake", "heart", "star", "sparkle"], "motion": "drift", "dark": "#0f4a2d", "light": "#eef7ec"};/* BGFX: trade themed background motion for each section. Config injected as window.BGFX = {motifs:[], motion:'rise|fall|drift|steam', dark:'#hex', light:'#hex'} */
+(function(){
+var CFG=window.BGFX||{motifs:['sparkle'],motion:'drift',dark:'#333',light:'#fff'};
+var M={
+tooth:['f','M5 3c3-2 5 1 7 1s4-3 7-1c3 2 1 7 0 10-1 4-1 8-3 8s-2-5-4-5-2 5-4 5-2-4-3-8C4 10 2 5 5 3z'],
+bubble:['s','M12 4a8 8 0 1 0 .01 0z M8 9a3 3 0 0 1 3-3'],
+drop:['f','M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13z'],
+sparkle:['f','M12 1l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z'],
+star:['f','M12 2l3 7 7 .6-5.3 4.7 1.6 7L12 17.6 5.7 21.3l1.6-7L2 9.6 9 9z'],
+bottle:['f','M9 1h6v4H9z M7 6h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z'],
+dropper:['f','M10 1h4v5h-4z M9 6h6l1 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z'],
+leaf:['f','M3 21C3 9 11 3 21 3c0 10-6 18-18 18z'],
+smoke:['s','M7 22c4-4-4-8 0-12s-4-6 0-9 M15 22c4-4-4-8 0-12s-4-6 0-9'],
+date:['f','M12 3c4 0 7 4 7 9s-3 9-7 9-7-4-7-9 3-9 7-9z'],
+cake:['f','M2 15L20 7c1 0 2 1 2 2v12H2z'],
+sprinkle:['s','M7 12h10'],
+heart:['f','M12 21s-9-6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z'],
+hanger:['s','M10 5a2 2 0 1 1 3 2c-1 .7-1 1.3-1 2.5L21 17H3l9-7.5'],
+tag:['s','M3 3h9l9 9-9 9-9-9z M8 8m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0'],
+shirt:['f','M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3c-1 2-2.5 2.5-4 2.5S9 5 8 3z'],
+pot:['s','M3 9h18v3a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z M1 9h22 M9 5h6'],
+flame:['f','M12 2c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-6 0 3 2 4 2 4 0-4-1-7 2-11z'],
+cabinet:['s','M3 3h18v18H3z M12 3v18 M9.5 10v3 M14.5 10v3'],
+ruler:['s','M2 16L16 2l6 6L8 22z M6 12l2 2 M9 9l2 2 M12 6l2 2'],
+tile:['s','M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z'],
+swirl:['s','M12 12c0-3 3-3 3 0s-6 4-6 0 4-7 9-3 3 11-6 11-10-6-6-12'],
+chair:['s','M6 2v20 M6 12h12v10 M6 12V3h10v9'],
+fish:['f','M2 12c4-6 12-6 16 0-4 6-12 6-16 0z M18 12l4-4v8z'],
+wave:['s','M1 12c3-4 5-4 8 0s5 4 8 0 5-4 7 0'],
+crystal:['s','M12 2l6 6-6 14-6-14z M6 8h12'],
+dumbbell:['f','M2 10h3v4H2z M5 7h3v10H5z M8 11h8v2H8z M16 7h3v10h-3z M19 10h3v4h-3z'],
+plate:['s','M12 2a10 10 0 1 0 .01 0z M12 9a3 3 0 1 0 .01 0z'],
+bolt:['s','M12 2l9 5v10l-9 5-9-5V7z M12 9a3 3 0 1 0 .01 0z'],
+nail:['f','M9 1h6v7H9z M6 8h12v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z'],
+scissors:['s','M6 3a3 3 0 1 0 .01 0z M6 15a3 3 0 1 0 .01 0z M8 8l13 10 M8 16L21 6'],
+comb:['s','M3 7h18v3H3z M5 10v10 M8 10v10 M11 10v10 M14 10v10 M17 10v10 M20 10v10'],
+crown:['f','M2 18l2-12 5 6 3-8 3 8 5-6 2 12z'],
+dress:['f','M9 2h6l-1 6 6 14H4l6-14z'],
+cup:['s','M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z M17 10h2a2 2 0 0 1 0 4h-2 M8 2c0 2 2 2 2 4 M12 2c0 2 2 2 2 4'],
+basket:['s','M2 4h3l3 12h11l3-9H6.5 M9 20a1 1 0 1 0 .01 0z M18 20a1 1 0 1 0 .01 0z'],
+apple:['f','M12 7c-3-2-8-1-8 5s4 10 8 8c4 2 8-2 8-8s-5-7-8-5z M12 7c0-2 1-4 3-5'],
+container:['f','M2 14h20l-2 6H4z M4 8h5v6H4z M10 8h5v6h-5z M16 8h4v6h-4z'],
+dish:['s','M12 3a9 9 0 1 0 .01 0z M12 7a5 5 0 1 0 .01 0z'],
+mountain:['f','M1 20L9 8l4 6 3-4 7 10z'],
+bracket:['s','M5 8h14v8H5z M1 12h22'],
+tape:['s','M12 2a10 10 0 1 0 .01 0z M12 8a4 4 0 1 0 .01 0z M22 12h2'],
+ticket:['s','M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4z M9 6v12'],
+spool:['s','M5 3h14 M5 21h14 M7 3v18 M17 3v18 M7 8l10 3 M7 13l10 3']
+};
+var P={};for(var k in M){try{P[k]=new Path2D(M[k][1])}catch(e){}}
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DPR=Math.min(devicePixelRatio||1,1.5);
+function parseRGB(s){var m=s&&s.match(/rgba?\(([^)]+)\)/);if(!m)return null;var a=m[1].split(',').map(parseFloat);if(a.length>3&&a[3]<.05)return null;return a}
+function bgOf(el){while(el&&el!==document.documentElement){var cs=getComputedStyle(el);var c=parseRGB(cs.backgroundColor);if(c)return c;var g=parseRGB(cs.backgroundImage);if(g)return g;el=el.parentElement}return parseRGB(getComputedStyle(document.body).backgroundColor)||[255,255,255]}
+function lum(c){return (.299*c[0]+.587*c[1]+.114*c[2])/255}
+var scrollV=0,lastY=scrollY;addEventListener('scroll',function(){scrollV+=(scrollY-lastY);lastY=scrollY},{passive:true});
+var mouse={x:-1e4,y:-1e4};addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
+function setup(sec){
+ if(sec.querySelector(':scope > canvas.bgfx'))return;
+ var cs=getComputedStyle(sec);if(cs.position==='static')sec.style.position='relative';
+ var stg=null;for(var i=0;i<sec.children.length;i++){var ch=sec.children[i];var c2=getComputedStyle(ch);var isStage=ch.id==='stage'||(ch.children.length===1&&ch.firstElementChild&&ch.firstElementChild.tagName==='CANVAS'&&c2.position==='absolute');if(isStage){stg=ch;if(c2.zIndex==='auto')ch.style.zIndex='0';continue}if(c2.position==='static')ch.style.position='relative';if(c2.zIndex==='auto')ch.style.zIndex='1'}
+ var cv=document.createElement('canvas');cv.className='bgfx';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block';
+ if(stg)stg.after(cv);else sec.insertBefore(cv,sec.firstChild);
+ var ctx=cv.getContext('2d');var bg=bgOf(sec);var dark=lum(bg)<.5;var ink=dark?CFG.light:CFG.dark;var h=ink.replace('#','');var ir=[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];if(Math.abs(ir[0]-bg[0])+Math.abs(ir[1]-bg[1])+Math.abs(ir[2]-bg[2])<170)ink=dark?'#ffffff':'#000000';var baseA=dark?.2:.15;
+ var parts=[],W=0,H=0,vis=false;
+ function spawn(p,fresh){p.m=CFG.motifs[Math.floor(Math.random()*CFG.motifs.length)];p.s=20+Math.random()*30;p.z=.4+Math.random()*.9;p.x=Math.random()*W;
+  p.y=fresh?Math.random()*H:(CFG.motion==='fall'?-40:H+40);p.r=Math.random()*6.28;p.vr=(Math.random()-.5)*.01;p.a=baseA*(.6+Math.random()*.7);p.ph=Math.random()*6.28;p.g=0;
+  var mo=CFG.motion;p.vx=(Math.random()-.5)*.15;p.vy=mo==='rise'?-(.12+Math.random()*.25):mo==='fall'?(.15+Math.random()*.3):mo==='steam'?-(.18+Math.random()*.2):(Math.random()-.5)*.12;if(mo==='fall')p.vr*=2.5}
+ function size(){var r=sec.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.max(1,W*DPR);cv.height=Math.max(1,H*DPR);var n=Math.max(8,Math.min(46,Math.round(W*H/24000)));while(parts.length<n){var p={};spawn(p,true);parts.push(p)}parts.length=n;if(reduce)draw(0)}
+ function draw(t){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);ctx.strokeStyle=ink;ctx.fillStyle=ink;var rect=sec.getBoundingClientRect();
+  for(var i=0;i<parts.length;i++){var p=parts[i];
+   if(!reduce){var sway=CFG.motion==='steam'?Math.sin(t*.0012+p.ph)*.35:Math.sin(t*.0007+p.ph)*.12;p.x+=(p.vx+sway)*p.z;p.y+=p.vy*p.z-scrollV*.06*p.z;p.r+=p.vr;
+    var dx=p.x-(mouse.x-rect.left),dy=p.y-(mouse.y-rect.top),d=dx*dx+dy*dy;if(d<14400){var f=(1-d/14400)*1.6;p.x+=dx/Math.sqrt(d+1)*f;p.y+=dy/Math.sqrt(d+1)*f}
+    if(CFG.motion==='steam')p.g+=.0015;
+    if(p.y<-60||p.y>H+60||p.x<-60||p.x>W+60||p.g>.9)spawn(p,false)}
+   var a=p.a*(CFG.motion==='steam'?Math.max(0,1-p.g):1);var sc=p.s/24*(1+p.g);
+   ctx.save();ctx.globalAlpha=a;ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.scale(sc,sc);ctx.translate(-12,-12);var def=M[p.m];
+   if(def[0]==='f')ctx.fill(P[p.m],'evenodd');else{ctx.lineWidth=p.m==='sprinkle'?4:1.6;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(P[p.m])}ctx.restore()}}
+ size();new ResizeObserver(size).observe(sec);
+ new IntersectionObserver(function(e){vis=e[0].isIntersecting},{rootMargin:'100px'}).observe(sec);
+ if(!reduce)(function loop(t){if(vis)draw(t);requestAnimationFrame(loop)})(0);
+}
+function go(){document.querySelectorAll('section').forEach(setup);(function decay(){scrollV*=.85;requestAnimationFrame(decay)})()}
+if(document.readyState==='complete')go();else addEventListener('load',go);
+})();
+</script>
+</body>
+</html>
