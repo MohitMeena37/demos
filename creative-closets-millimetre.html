@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creative Closets, built to the millimetre · a working demo by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14110e;--ink:#f5efe6;--mute:#ab9f90;--gold:#d8a75c;--red:#e0603a;--cy:#9cc7b4;--line:rgba(245,239,230,.13);--glass:rgba(20,17,14,.8)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;width:100vw;height:100vh;display:block}
+.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(110% 90% at 50% 40%,transparent 38%,rgba(20,17,14,.94) 100%)}
+main{position:relative;z-index:2}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.005em;}
+h1{font-size:clamp(50px,8.6vw,124px);line-height:.92;font-weight:500;font-style:normal}
+h2{font-size:clamp(34px,5vw,66px);line-height:1;font-weight:500}
+h3{font-size:25px;line-height:1.1;font-weight:600}
+em{font-style:italic;color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{position:relative;padding:120px 0}
+.scrim{background:linear-gradient(180deg,rgba(20,17,14,0),rgba(20,17,14,.86) 16%,rgba(20,17,14,.86) 84%,rgba(20,17,14,0))}
+.kicker{font:600 11px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--cy)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:linear-gradient(180deg,rgba(20,17,14,.92),transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+nav b{font:900 22px 'Cormorant Garamond';letter-spacing:.06em;text-transform:uppercase}nav b i{font-style:normal;color:var(--gold)}nav span{font-size:12px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--gold);color:var(--ink);background:rgba(255,201,74,.08);padding:13px 22px;border-radius:999px;font:600 14px Inter;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold);color:#1a1300}.btn.solid{background:var(--gold);color:#1a1300}
+#hero{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:12vh}
+#hero p{max-width:590px;margin:26px 0 34px;font-size:18px;color:var(--mute)}
+.lane{display:inline-block;font:700 13px Inter;letter-spacing:.2em;color:#1a1300;background:var(--gold);padding:4px 10px;border-radius:4px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.stat{background:rgba(20,17,14,.92);padding:30px 24px}.stat b{display:block;font:900 64px/1 'Cormorant Garamond';color:var(--ink)}.stat span{font-size:13px;color:var(--mute)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;padding:16px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 36s linear infinite;font:700 30px 'Cormorant Garamond';text-transform:uppercase;letter-spacing:.04em;color:var(--cy)}
+.marquee i{font-style:normal;color:var(--red);margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:60px}.pin{position:sticky;top:120px;align-self:start}
+.gap{background:rgba(20,17,14,.82);border-left:3px solid var(--line);border-radius:0 16px 16px 0;padding:24px 24px 24px 28px;margin-bottom:34px;opacity:.3;transition:.5s}
+.gap.on{opacity:1;border-color:var(--red)}.gap .n{font:700 15px Inter;letter-spacing:.2em;color:var(--red)}
+.gap p{color:var(--mute);margin-top:8px}.gap .fix{margin-top:12px;color:var(--gold);font-size:14px}
+.dead{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#20303c;padding:14px 16px;font-size:13px}.dead b{display:block;font-size:15px;margin-bottom:2px}.dead small{color:#7a8a96}
+.prod{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;margin-top:40px}.prod>*{min-width:0}
+.phone{width:100%;max-width:380px;background:#1f1a15;border:1px solid rgba(156,199,180,.25);border-radius:38px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.screen{border-radius:28px;background:linear-gradient(180deg,#221d17,#15120e);min-height:620px;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;padding:12px 20px 6px;font-size:11px;color:var(--mute)}
+.stage{padding:8px 18px 20px}
+.q{font:700 26px/1 'Cormorant Garamond';text-transform:uppercase;margin:6px 0 12px}
+.q.s{font-size:19px;margin-top:14px}
+.opts{display:grid;gap:8px}.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:transparent;color:var(--ink);font:500 14px Inter;cursor:pointer;text-align:left}.opt:hover,.opt.on{border-color:var(--gold)}.opt small{display:block;color:var(--mute);font-size:12px;font-weight:400}.opt span{font-size:12px;color:var(--gold);white-space:nowrap}
+.inst{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.inst button{padding:12px 6px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:500 13px Inter;cursor:pointer}.inst button i{display:block;font-style:normal;font-size:22px}.inst button.on{border-color:var(--gold);background:rgba(255,201,74,.1)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}.slot{padding:9px 0;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:12.5px;cursor:pointer;background:transparent;color:var(--ink)}.slot:hover{border-color:var(--gold)}.slot.busy{opacity:.25;text-decoration:line-through;pointer-events:none}
+.coach{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;margin:8px 0}.coach .a{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--cy),var(--gold));display:grid;place-items:center;font:900 19px 'Cormorant Garamond';color:#04141f;flex:none}.coach small{display:block;color:var(--mute);font-size:12px}
+.msg{background:#2a241d;border-radius:16px;border-bottom-left-radius:4px;padding:11px 13px;font-size:13.5px;margin:8px 0;max-width:94%;animation:pop .35s}.msg .t{display:block;font-size:10px;color:var(--mute);margin-top:3px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.pool{position:relative;height:92px;margin:10px 0;border-radius:10px;background:linear-gradient(180deg,#0f5f7d,#0b4a63);overflow:hidden;border:1px solid rgba(156,199,180,.3)}
+.pool:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.12) calc(10% - 1px) 10%)}
+.pool .rope{position:absolute;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,#fff 8px 16px);opacity:.7}
+.pool .me{position:absolute;top:38px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold);transform:translateX(-50%);transition:left .9s cubic-bezier(.4,0,.2,1)}
+.skills{display:grid;gap:5px;margin:8px 0}.sk{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--mute)}.sk i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:11px}.sk.on{color:var(--ink)}.sk.on i{background:var(--gold);border-color:var(--gold);color:#1a1300}
+.pk{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:4px 0}.pk b{color:var(--ink)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gold));transition:width .6s}
+.badge{border-radius:18px;padding:18px;background:radial-gradient(120% 120% at 20% 0%,#4a3820,#1a140e);border:1px solid rgba(255,201,74,.6);margin:8px 0;text-align:center}.badge small{color:var(--gold);font-size:10px;letter-spacing:.2em}.badge b{display:block;font:900 54px/1 'Cormorant Garamond';color:var(--gold);margin:6px 0 2px}
+.note{font-size:11.5px;color:var(--mute);margin-top:10px}
+.console{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.rail{display:flex}.st{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--mute);position:relative;padding-top:24px}
+.st:before{content:"";position:absolute;top:4px;left:50%;width:12px;height:12px;border-radius:50%;border:2px solid rgba(239,250,255,.25);transform:translateX(-50%)}
+.st.done{color:var(--ink)}.st.done:before{background:var(--cy);border-color:var(--cy)}.st.now{color:var(--gold)}.st.now:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px var(--gold)}
+.drawer{border:1px dashed rgba(255,201,74,.45);border-radius:16px;padding:16px;font-size:13.5px;color:var(--mute)}.drawer b{color:var(--ink)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(20,17,14,.55)}.box h4{font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--cy);margin-bottom:12px}
+.fi{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;animation:pop .4s}.fi span{color:var(--mute);white-space:nowrap}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}.k b{display:block;font:900 30px 'Cormorant Garamond';color:var(--ink)}
+.vbar{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:12px;padding:4px 0}.vbar div{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.vbar div i{display:block;height:100%;background:var(--cy);transition:width .6s}.vbar span{color:var(--mute);text-align:right}
+.track{display:flex;gap:20px;overflow-x:auto;padding:40px 28px 20px;scroll-snap-type:x mandatory}.track>.mod:first-child{margin-left:max(0px,calc((100vw - 1180px)/2))}
+.mod{flex:0 0 330px;scroll-snap-align:start;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:350px}
+.mod .vis{height:140px;border-radius:14px;background:rgba(20,17,14,.6);border:1px solid var(--line);margin:16px 0;overflow:hidden}.mod p{color:var(--mute);font-size:14px}.mod .num{font:700 13px Inter;letter-spacing:.2em;color:var(--red)}
+.yr{display:grid;grid-template-columns:150px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line);opacity:.3;transition:.5s}.yr.on{opacity:1}
+.yr b{font:900 66px/1 'Cormorant Garamond';color:var(--gold)}.yr ul{list-style:none}.yr li{padding:6px 0 6px 22px;position:relative}.yr li:before{content:"";position:absolute;left:0;top:13px;width:10px;height:3px;background:var(--cy)}.yr li small{display:block;color:var(--mute);font-size:13.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}.how div{border-top:3px solid var(--gold);padding-top:18px}.how p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.letter{max-width:720px;margin:0 auto;background:#f3fbff;color:#0b2230;border-radius:6px;padding:56px 60px;font:400 18px/1.75 Georgia,serif;box-shadow:0 40px 100px rgba(0,0,0,.5);border-top:8px solid var(--gold)}.letter p{margin-bottom:16px}.letter .sig{font:900 34px 'Cormorant Garamond';text-transform:uppercase;margin-top:24px}
+footer{position:relative;z-index:2;text-align:center;padding:60px 20px 80px;color:var(--mute);font-size:12.5px;max-width:900px;margin:0 auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,160px);z-index:9;background:var(--gold);color:#1a1300;padding:12px 20px;border-radius:999px;font:600 14px Inter;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:10px}.pin{position:relative;top:0}.prod{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}.cg{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:1fr}.yr{grid-template-columns:1fr;gap:8px}.letter{padding:36px 26px;font-size:16.5px}section{padding:90px 0}.wrap{padding:0 20px}.stat b{font-size:46px}nav span{display:none}.st{font-size:9.5px}.vbar{grid-template-columns:90px 1fr 40px}}
+
+.meas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0}.meas div{border:1px solid var(--line);border-radius:10px;padding:8px;font-size:11px;color:var(--mute);text-align:center}.meas b{display:block;font:600 20px 'Cormorant Garamond';color:var(--ink)}.meas div.on{border-color:var(--red)}
+.sw{display:flex;gap:8px;margin:8px 0}.sw button{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);cursor:pointer}.sw button.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,167,92,.25)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="vign"></div>
+<nav><b>Creative <i>Closets</i></b><span>A working demo by The Beyond Horizon</span></nav>
+<main>
+<section id="hero" data-cam="hero"><div class="wrap">
+ <div class="lane">UMM AL QUWAIN · 20 SHOWROOMS</div>
+ <div class="kicker">Creative Closets · custom storage since 1997</div>
+ <h1>Built to the<br><em>millimetre.</em></h1>
+ <p>Behind this page is an empty dressing room. Follow one closet through your own process and watch it happen. The designer's lasers measure the walls, the design appears as glass, every panel is cut in Umm Al Quwain, and on installation day the panels fly into place. Every step is one the family can see.</p>
+ <a class="btn solid" href="#mariam">Build Mariam's closet</a>
+</div></section>
+
+<section id="stakes" data-cam="stakes" class="scrim"><div class="wrap">
+ <div class="kicker">What Creative Closets has built</div>
+ <h2>The company that brought<br>the custom closet to <em>the Gulf</em>.</h2>
+ <div class="stats">
+  <div class="stat"><b data-c="1997">0</b><span>founded in Saudi Arabia, the first custom closet in the region</span></div>
+  <div class="stat"><b data-c="20">0</b><span>showrooms across the GCC, as your site says</span></div>
+  <div class="stat"><b data-c="120000">0</b><span>customers using your products</span></div>
+  <div class="stat"><b data-c="25">0</b><span>year warranty, and a refund within 7 days if a family is not satisfied</span></div>
+ </div>
+ </div>
+ <div class="marquee"><div>Walk-in closets <i>/</i> Dressing rooms <i>/</i> Bedrooms <i>/</i> Vanities <i>/</i> HOMAG <i>/</i> Biesse <i>/</i> Altendorf <i>/</i> ISO 9001 <i>/</i> Walk-in closets <i>/</i> Dressing rooms <i>/</i> Bedrooms <i>/</i> Vanities <i>/</i> HOMAG <i>/</i> Biesse <i>/</i> Altendorf <i>/</i> ISO 9001 <i>/</i></div></div>
+</section>
+
+<section id="gaps" data-cam="gaps" class="scrim"><div class="wrap split">
+ <div class="pin"><div class="kicker">Where a custom closet goes quiet</div><h2>Every closet is unique.<br><em>The journey is invisible</em>.</h2><p style="color:var(--mute);margin-top:16px">We went through your site, your campaign pages, your process and your customer care promises.</p></div>
+ <div>
+  <div class="gap"><div class="n">01</div><h3>"Start designing" opens a form</h3><p>Your campaign page says start designing your dream closet. It asks for a name, a phone, a branch and a budget. The family designs nothing, and waits for a call to book the home visit.</p><div class="fix">A home visit booked in the designer's real calendar, with the room and budget already in the brief.</div></div>
+  <div class="gap"><div class="n">02</div><h3>After approval, the family sees nothing</h3><p>Your process goes from design, to production on HOMAG, Altendorf and Biesse, to installation day. Nothing on your site lets a family see where their closet is between paying and the doorbell.</p><div class="fix">A live order page. Approved, cutting, checked, loaded, crew on the way.</div></div>
+  <div class="gap"><div class="n">03</div><h3>A millimetre wrong costs a remake</h3><p>A designer measures a slanted wall in a villa, the design is drawn, and the factory cuts from it. Every hand-off between the tape measure and the CNC is a place a number can change.</p><div class="fix">Measurements, design and cut list as one record, sent straight to the machines.</div></div>
+  <div class="gap"><div class="n">04</div><h3>Promises that need a system</h3><p>A 25 year warranty, a 7 day refund and a maintenance visit within 3 business days. Across 120,000 customers and twenty showrooms, every closet needs its own record for 25 years.</p><div class="fix">Each closet's design, panels, photos and warranty on one record the family can open.</div></div>
+ </div>
+</div></section>
+
+<section id="mariam" data-cam="mariam" class="scrim"><div class="wrap">
+ <div class="kicker">The working part · tap through it</div>
+ <h2>Follow Mariam's walk-in closet,<br>from a visit to <em>year three</em>.</h2>
+ <p style="color:var(--mute);margin-top:14px;max-width:680px">Left is Mariam's phone. Right is what your showroom and your factory see. Behind the page, her dressing room fills panel by panel as the order moves.</p>
+ <div class="prod">
+  <div class="phone"><div class="screen"><div class="sbar"><span>10:20</span><span>Creative Closets · sample</span></div><div class="stage" id="stage"></div></div></div>
+  <div class="console">
+   <div class="rail" id="rail"></div>
+   <div class="drawer" id="drawer"></div>
+   <div class="cg">
+    <div class="box"><h4>Umm Al Quwain factory</h4><div id="fac"></div></div>
+    <div class="box"><h4>Orders across the GCC</h4><div class="k" id="kpi"></div></div>
+    <div class="box"><h4>Mariam's order</h4><div id="ord"></div></div>
+    <div class="box"><h4>Live</h4><div id="feed"></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="mods" data-cam="mods">
+ <div class="wrap"><div class="kicker">Everything Creative Closets runs on</div><h2>Six systems around <em>one closet</em>.</h2><p style="color:var(--mute);margin-top:14px">Drag sideways.</p></div>
+ <div class="track">
+  <div class="mod"><span class="num">01</span><h3>Visit booking</h3><div class="vis"><canvas class="mv" data-k="visit"></canvas></div><p>The family picks a real designer slot at home, and the room, photos and budget arrive with the booking.</p></div>
+  <div class="mod"><span class="num">02</span><h3>Measure and design</h3><div class="vis"><canvas class="mv" data-k="meas"></canvas></div><p>Laser measurements on the designer's tablet, flags for slanted walls and uneven floors, and the design drawn on the same numbers.</p></div>
+  <div class="mod"><span class="num">03</span><h3>Cut list to the machines</h3><div class="vis"><canvas class="mv" data-k="cut"></canvas></div><p>Approved designs become cut lists for HOMAG and Biesse, nested and queued, with nobody typing a dimension twice.</p></div>
+  <div class="mod"><span class="num">04</span><h3>Live order page</h3><div class="vis"><canvas class="mv" data-k="live"></canvas></div><p>Approved, cutting, checked, loaded, crew on the way. The family stops calling the showroom to ask.</p></div>
+  <div class="mod"><span class="num">05</span><h3>Install crews</h3><div class="vis"><canvas class="mv" data-k="crew"></canvas></div><p>Crews, vans and time windows across every emirate, planned from what the factory has actually finished.</p></div>
+  <div class="mod"><span class="num">06</span><h3>25 year closet record</h3><div class="vis"><canvas class="mv" data-k="war"></canvas></div><p>Every closet's design, panels, photos and warranty, so a hinge in year three is fixed in one visit with the right part.</p></div>
+ </div>
+</section>
+
+<section id="future" data-cam="future" class="scrim"><div class="wrap">
+ <div class="kicker">Creative Closets, three years from now</div>
+ <h2>Every room in the Gulf,<br><em>designed with you</em>.</h2>
+ <div style="margin-top:48px">
+  <div class="yr"><b>2027</b><ul><li>One system from showroom to installation<small>Visit, measure, design, cut, install and warranty on one record, in Riyadh, Dubai, Manama and Muscat.</small></li><li>The family app<small>Every closet a family owns, its live order page, its warranty and one tap maintenance, in Arabic and English.</small></li></ul></div>
+  <div class="yr"><b>2028</b><ul><li>Design it yourself, in 3D<small>A family sketches the room on the phone, sees your modules and finishes in 3D, and books the designer with a design already started.</small></li><li>The designer and architect portal<small>Interior designers specify Creative Closets for whole villa projects, with shop drawings and status for every room.</small></li></ul></div>
+  <div class="yr"><b>2029</b><ul><li>Whole homes, not only closets<small>Bedrooms, dressing rooms, vanities and living areas planned together, because the system already knows every wall of the house.</small></li><li>A factory that plans itself<small>Orders from twenty showrooms nested onto the machines overnight, and every crew's day planned from what was finished.</small></li></ul></div>
+ </div>
+</div></section>
+
+<section id="how" data-cam="how"><div class="wrap">
+ <div class="kicker">How we would work with Creative Closets</div>
+ <h2>Not a vendor.<br><em>Your tech team, for years.</em></h2>
+ <div class="how">
+  <div><h3>Start where families wait</h3><p>The live order page first, fed from your factory, because the weeks between paying and installation are when a family calls, worries and judges you.</p><p style="margin-top:10px">We have built and run a nine stage factory system in production, so the shop floor is familiar ground.</p></div>
+  <div><h3>Working software every two weeks</h3><p>Your designers, factory and crews use real screens from the first month and tell us what to change.</p></div>
+  <div><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who still writes the code himself, with a team behind him that has built production systems for years.</p></div>
+ </div>
+</div></section>
+
+<section id="letter" data-cam="letter"><div class="wrap"><div class="letter">
+ <p>Dear Mr Ahmed and the Creative Closets team,</p>
+ <p>You brought the custom closet to the Gulf in 1997. Twenty showrooms, a factory in Umm Al Quwain on HOMAG and Biesse, more than 120,000 families, and a warranty nobody else dares to give.</p>
+ <p>What is missing is the part the family never sees. The weeks between approving a design and the crew at the door, the numbers that travel from a tape measure to a machine, the record a 25 year promise needs. That is what we build, and we would like to build it with you for years.</p>
+ <p>If one part of this page made you think "we need that", tell me which one and we will start there.</p>
+ <p class="sig">Mohit</p><p style="font-size:15px;margin:0">The Beyond Horizon</p>
+</div></div></section>
+</main>
+<footer>Built for Creative Closets by The Beyond Horizon. Founding year, showrooms, customers, factory and machines, process, warranty, refund and maintenance promises are taken from creativeclosetsme.com. Customer, designer and crew names, measurements, panel counts, dates and order numbers are sample data.</footer>
+<div class="toast" id="toast"></div>
+<script type="module">
+import * as THREE from 'three';
+history.scrollRestoration='manual';scrollTo(0,0);
+const mob=matchMedia('(max-width:900px)').matches;const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
+/* ---------- 3D: the dressing room ---------- */
+const R=new THREE.WebGLRenderer({canvas:$('#bg'),antialias:!mob});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.6));R.setSize(innerWidth,innerHeight);R.setClearColor(0x14110e);
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x14110e,.035);const C=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,200);
+S.add(new THREE.AmbientLight(0xb8a890,.55));const key=new THREE.DirectionalLight(0xfff1dc,1.4);key.position.set(6,10,8);S.add(key);const warm=new THREE.PointLight(0xffc27a,14,14);warm.position.set(1.5,2.6,1.5);S.add(warm);
+const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.3,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+// room: floor, two walls (corner at origin, wall A along +x at z=0, wall B along +z at x=0)
+const WA=3.2,WB=2.6,H=2.85;
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.MeshStandardMaterial({color:0x2a231c,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.set(2.5,0,2.5);S.add(floor);
+const wallM=new THREE.MeshStandardMaterial({color:0x3a3128,roughness:.95});
+const wA=new THREE.Mesh(new THREE.PlaneGeometry(6,H),wallM);wA.position.set(3,H/2,0);S.add(wA);
+const wB=new THREE.Mesh(new THREE.PlaneGeometry(6,H),wallM);wB.rotation.y=Math.PI/2;wB.position.set(0,H/2,3);S.add(wB);
+// closet modules
+const D=.6,TH=.018*2;const panels=[];
+const woodColors={Oak:0xb98a57,Walnut:0x6b4a32,Ivory:0xe9e1d2};let wood=0xb98a57;
+function addModule(origin,dir,width){// dir: 'A' along x, 'B' along z
+ const parts=[];const h=2.6;const sh=[.0,.55,1.1,1.65,2.2];
+ const mk=(w,hh,d,x,y,z)=>{parts.push({w,hh,d,x,y,z})};
+ mk(TH,h,D,-width/2,h/2,0);mk(TH,h,D,width/2,h/2,0);mk(width,TH,D,0,h,0);mk(width,TH,D,0,.05,0);mk(width,h,TH*.5,0,h/2,-D/2);
+ sh.slice(1).forEach(y=>mk(width-TH,TH,D*.92,0,y,0));
+ parts.forEach(p=>{const geo=new THREE.BoxGeometry(p.w,p.hh,p.d);const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:wood,roughness:.55,transparent:true,opacity:0}));
+  const edge=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x9cc7b4,transparent:true,opacity:0}));m.add(edge);
+  let pos;if(dir==='A'){pos=new THREE.Vector3(origin+p.x,p.y,D/2+.01+p.z)}else{pos=new THREE.Vector3(D/2+.01+p.z,p.y,origin+p.x);m.rotation.y=Math.PI/2}
+  m.position.copy(pos);S.add(m);panels.push({m,edge,home:pos.clone(),state:0,t:0,pile:null})})}
+// wall A: 4 modules of 0.75 starting after the corner unit; wall B: 3 modules
+[.95,1.7,2.45,3.2].forEach(x=>addModule(x-.375+.2,'A',.75));[.95,1.7].forEach(z=>addModule(z-.375+.2,'B',.75));
+// factory pile position (off to the side, the "UAQ factory")
+const PILE=new THREE.Vector3(5.6,0,4.2);panels.forEach((p,i)=>{p.pile=new THREE.Vector3(PILE.x+(i%4)*.25,.05+Math.floor(i/4)*.04,PILE.z)});
+// lasers
+const lasers=[];function laser(a,b){const g=new THREE.BufferGeometry().setFromPoints([a,b]);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xff3b2f,transparent:true,opacity:0}));S.add(l);const d=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xff3b2f,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));d.scale.set(.25,.25,1);d.position.copy(b);S.add(d);lasers.push({l,d,o:0})}
+laser(new THREE.Vector3(0,.4,.05),new THREE.Vector3(WA,.4,.05));laser(new THREE.Vector3(.05,.4,0),new THREE.Vector3(.05,.4,WB));laser(new THREE.Vector3(.05,0,.05),new THREE.Vector3(.05,H,.05));
+// dust
+const NP=mob?160:320;const dp=new Float32Array(NP*3);const ds=[];for(let i=0;i<NP;i++)ds.push([Math.random()*6,Math.random()*3,Math.random()*6,Math.random()*6.28]);const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));S.add(new THREE.Points(dg,new THREE.PointsMaterial({map:tex,size:.05,color:0xffd9a0,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false})));
+// spark when a panel is cut
+const sparks=[];function spark(p){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xffc27a,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false}));s.position.copy(p);s.scale.set(.6,.6,1);S.add(s);sparks.push({s,t:0})}
+// state API: 0 hidden, 1 ghost (design), 2 cut (in pile), 3 installed
+let stage3D=0;
+window.__measure=()=>{lasers.forEach(l=>l.o=1)};
+window.__design=()=>{lasers.forEach(l=>l.o=0);panels.forEach(p=>{p.state=1})};
+window.__wood=c=>{wood=c;panels.forEach(p=>p.m.material.color.setHex(c))};
+let cutN=0;window.__cut=n=>{for(let i=cutN;i<Math.min(panels.length,n);i++){panels[i].state=2;spark(panels[i].pile)}cutN=Math.min(panels.length,n)};
+window.__install=()=>{panels.forEach((p,i)=>setTimeout(()=>{p.state=3;p.t=0},i*35))};
+window.__reset=()=>{cutN=0;lasers.forEach(l=>l.o=0);panels.forEach(p=>{p.state=0;p.m.position.copy(p.home)})};
+window.__panels=()=>({total:panels.length,installed:panels.filter(p=>p.state===3).length});
+const CAM={hero:{p:[6.2,2.6,6.4],l:[1.4,1.2,1.2]},stakes:{p:[3.2,5.5,7],l:[2,.8,1.5]},gaps:{p:[7.5,1.8,3],l:[2,1.2,1]},mariam:{p:[6.4,3.2,6.8],l:[2.4,1.1,1.8]},mods:{p:[1.6,1.6,5.4],l:[1.6,1.3,0]},future:{p:[9,6,9],l:[2.5,1,2]},how:{p:[5.4,1.4,1.2],l:[1.2,1.3,0]},letter:{p:[2.5,11,3],l:[2.5,0,2.5]}};
+let mode='hero';const pT=new THREE.Vector3(...CAM.hero.p),lT=new THREE.Vector3(...CAM.hero.l),lk=lT.clone();C.position.copy(pT);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mode=e.target.dataset.cam;pT.set(...CAM[mode].p);lT.set(...CAM[mode].l);if(mob&&mode!=='letter'){pT.sub(lT).multiplyScalar(1.35).add(lT)}}}),{threshold:.35});document.querySelectorAll('[data-cam]').forEach(s=>io.observe(s));
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+// hero idle: ghost closet breathing until the story starts
+let started=false;const v3=new THREE.Vector3(),tmp=new THREE.Vector3();
+function tick(now){const t=now/1000;C.position.lerp(v3.set(pT.x+mx*.8,pT.y-my*.6,pT.z),.035);lk.lerp(lT,.045);C.lookAt(lk);
+ lasers.forEach(l=>{const o=l.o*(.7+.3*Math.sin(t*12));l.l.material.opacity+=(o-l.l.material.opacity)*.2;l.d.material.opacity=l.l.material.opacity});
+ panels.forEach((p,i)=>{const mm=p.m.material,em=p.edge.material;let op=0,eo=0;
+  if(p.state===0){op=0;eo=started?0:.12+.08*Math.sin(t*1.5+i*.2);p.m.position.lerp(p.home,.2)}
+  if(p.state===1){op=.06;eo=.6;p.m.position.lerp(p.home,.2)}
+  if(p.state===2){op=.95;eo=.15;p.m.position.lerp(p.pile,.12)}
+  if(p.state===3){op=1;eo=0;p.t=Math.min(1,p.t+.025);tmp.copy(p.pile).lerp(p.home,1-Math.pow(1-p.t,3));tmp.y+=Math.sin(p.t*Math.PI)*.8;p.m.position.copy(tmp)}
+  mm.opacity+=(op-mm.opacity)*.15;em.opacity+=(eo-em.opacity)*.15});
+ for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.t+=.03;s.s.scale.setScalar(.6+s.t*1.4);s.s.material.opacity=1-s.t;if(s.t>1){S.remove(s.s);sparks.splice(i,1)}}
+ ds.forEach((d,i)=>{dp[i*3]=d[0]+Math.sin(t*.2+d[3])*.2;dp[i*3+1]=(d[1]+t*.03)%3;dp[i*3+2]=d[2]+Math.cos(t*.15+d[3])*.2});dg.attributes.position.needsUpdate=true;
+ warm.intensity=12+Math.sin(t*.7)*2;
+ R.render(S,C);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('[data-c]').forEach(el=>{const to=+el.dataset.c;const st=performance.now();(function f(n){const q=Math.min(1,(n-st)/1500);const v=Math.round(to*(1-Math.pow(1-q,3)));el.textContent=(to===1997?String(v):v.toLocaleString('en-US'))+(to===120000&&q===1?'+':'');if(q<1)requestAnimationFrame(f)})(st)});o.unobserve(e.target)}),{threshold:.4}).observe($('#stakes'));
+const rv=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.gap,.yr').forEach(x=>rv.observe(x));
+/* ---------- Mariam ---------- */
+const STEPS=['Visit','Measure','Design','Approve','Cutting','Install','Handover','Year 3'];let step=0;const stage=$('#stage');let finish='Oak',cut=0;const NPAN=()=>panels.length;
+const kpi={'Designs approved today':14,'Visits booked':23,'On the road today':9,'Maintenance open':6};
+let ordL=[['Order','CC-UAE-48213'],['Showroom','Jumeirah'],['Status','Visit requested']];let feedL=[['Design approved · Dressing room','Riyadh'],['Install done · Walk-in','Muscat']];
+let fac={'Queued on HOMAG':128,'Panels cut today':1940,'Quality checked':1872,'Loaded for delivery':36};
+function rail(){$('#rail').innerHTML=STEPS.map((s,i)=>`<div class="st ${i<step?'done':i===step?'now':''}">${s}</div>`).join('')}
+function kpiR(){$('#kpi').innerHTML=Object.entries(kpi).map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}
+function facR(){$('#fac').innerHTML=Object.entries(fac).map(([a,b])=>`<div class="fi">${a}<span>${b.toLocaleString('en-US')}</span></div>`).join('')}
+function ordR(){$('#ord').innerHTML=ordL.map(o=>`<div class="fi">${o[0]}<span>${o[1]}</span></div>`).join('')}
+function setStatus(s){ordL[2]=['Status',s];ordR()}
+function feed(a,b){feedL.unshift([a,b]);feedL.length=5;$('#feed').innerHTML=feedL.map(f=>`<div class="fi">${f[0]}<span>${f[1]}</span></div>`).join('')}
+function dr(h){$('#drawer').innerHTML=h}function go(n){step=n;rail();render()}
+function render(){
+ if(step===0){window.__reset();started=false;cut=0;stage.innerHTML=`<div class="q">A walk-in closet for Mariam</div><div class="opts">${[['Walk-in closet','Master bedroom, villa in Al Barsha'],['Dressing room','With vanity'],['Kids room','Two children']].map((r,i)=>`<button class="opt ${i===0?'on':''}" data-r="${i}"><div>${r[0]}<small>${r[1]}</small></div><span>${i===0?'✓':''}</span></button>`).join('')}</div><div class="q s">Designer visit at home</div><div class="slots">${['Sat 10:00','Sat 16:00','Sun 11:00','Mon 18:00','Tue 10:00','Tue 17:00'].map((t,i)=>`<button class="slot ${[0,3].includes(i)?'busy':''}">${t}</button>`).join('')}</div><p class="note">Today the campaign page asks for a budget and waits for a call.</p>`;
+  stage.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>stage.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b)));
+  stage.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{started=true;kpi['Visits booked']++;kpiR();setStatus('Visit '+s.textContent);feed('Home visit booked · Walk-in','Jumeirah');go(1)});
+  dr('<b>Step 1.</b> The family books the designer into a real free slot. The room, photos and budget arrive with the booking, so the visit starts with a brief.')}
+ if(step===1){window.__measure();stage.innerHTML=`<div class="q">Designer Rania is measuring</div><div class="meas"><div class="on"><b>3.20 m</b>Wall A</div><div class="on"><b>2.60 m</b>Wall B</div><div class="on"><b>2.85 m</b>Ceiling</div></div><div class="msg">Wall B leans 8 mm over its height. Flagged for the factory, the side panel will be scribed.<span class="t">from the laser, automatic</span></div><button class="btn solid" id="b1" style="width:100%">Send measurements to design</button>`;
+  $('#b1').onclick=()=>{setStatus('Measured · 3 walls');feed('Laser measurements saved · 1 flag','Al Barsha');go(2)};
+  dr('<b>Step 2.</b> The lasers behind the page are the designer\'s. The numbers go straight onto the record, slanted walls flagged, nothing copied by hand.')}
+ if(step===2){window.__design();stage.innerHTML=`<div class="q">Mariam's design</div><p class="note" style="margin:0">Two walls, ${NPAN()} panels, rods, drawers and shelves</p><div class="q s">Finish</div><div class="sw">${Object.entries({Oak:'#b98a57',Walnut:'#6b4a32',Ivory:'#e9e1d2'}).map(([n,c])=>`<button data-w="${n}" class="${n===finish?'on':''}" style="background:${c}" title="${n}"></button>`).join('')}</div><button class="btn solid" id="b2" style="width:100%;margin-top:8px">Approve the design</button><p class="note">The glass outline behind the page is the design, drawn on the measured walls.</p>`;
+  stage.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{finish=b.dataset.w;window.__wood(({Oak:0xb98a57,Walnut:0x6b4a32,Ivory:0xe9e1d2})[finish]);stage.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#b2').onclick=()=>{kpi['Designs approved today']++;kpiR();go(3)};
+  dr('<b>Step 3.</b> The design is drawn on the measured walls. Pick a finish and the closet behind the page changes with it.')}
+ if(step===3){stage.innerHTML=`<div class="q">Approve and pay the deposit</div><div class="fi">Design<span>Walk-in · ${finish}</span></div><div class="fi">Panels<span>${NPAN()}</span></div><div class="fi">Warranty<span>25 years</span></div><div class="fi">Refund window<span>7 days after delivery</span></div><button class="btn solid" id="b3" style="width:100%;margin-top:10px">Approve and pay</button><p class="note">Price left out on purpose. It comes from your own quote.</p>`;
+  $('#b3').onclick=()=>{fac['Queued on HOMAG']+=NPAN();facR();setStatus('In the factory queue');feed(`Cut list sent to HOMAG · ${NPAN()} panels`,'Umm Al Quwain');go(4)};
+  dr('<b>Step 4.</b> On approval the cut list goes to the machines in Umm Al Quwain. Every panel size comes from the design, which came from the laser.')}
+ if(step===4){stage.innerHTML=`<div class="q">Your closet is being made</div><div class="pk"><span>Panels cut</span><b id="pc">0 of ${NPAN()}</b></div><div class="prog"><i id="pp"></i></div><div class="msg">Cutting on HOMAG, line 2. Quality check after the last panel.<span class="t">live from the factory</span></div><button class="btn solid" id="b4" style="width:100%">Watch it being cut</button>`;
+  $('#b4').onclick=()=>{$('#b4').disabled=true;const iv=setInterval(()=>{cut=Math.min(NPAN(),cut+3);window.__cut(cut);fac['Panels cut today']+=3;fac['Queued on HOMAG']-=3;facR();$('#pc').textContent=cut+' of '+NPAN();$('#pp').style.width=cut/NPAN()*100+'%';if(cut>=NPAN()){clearInterval(iv);setStatus('Cut · checked · loaded');feed('Quality check passed · Mariam','Umm Al Quwain');setTimeout(()=>go(5),600)}},110)};
+  dr('<b>Step 5.</b> The family sees the factory, not silence. Behind the page every panel is cut and stacked at the factory, then waits for the truck.')}
+ if(step===5){stage.innerHTML=`<div class="q">Installation Tuesday</div><div class="coach"><div class="a">Y</div><div>Crew of Youssef<small>2 technicians · arriving 09:00 to 10:00</small></div></div><div class="msg">The crew is on the way, 25 minutes from your villa.<span class="t">Tue 08:35</span></div><button class="btn solid" id="b5" style="width:100%">Crew has arrived</button>`;
+  $('#b5').onclick=()=>{kpi['On the road today']++;kpiR();window.__install();setStatus('Installing');feed('Install started · Walk-in','Al Barsha');setTimeout(()=>go(6),panels.length*35+900)};
+  dr('<b>Step 6.</b> A real arrival window and a crew on the map. Then watch the panels fly from the factory pile into the room.')}
+ if(step===6){stage.innerHTML=`<div class="q">Handover</div><div class="msg">Installed and cleaned. 6 handover photos are saved to your closet record.<span class="t">Tue 15:10</span></div><div class="fi">Refund window<span>7 days left</span></div><div class="fi">Warranty<span>25 years, until 2052</span></div><button class="btn solid" id="b6" style="width:100%;margin-top:10px">Rate the closet</button>`;
+  $('#b6').onclick=()=>{setStatus('Delivered · warranty active');feed('Handover · 5 stars · Mariam','Jumeirah');go(7)};
+  dr('<b>Step 7.</b> Your 7 day refund and 25 year warranty, counted on the closet\'s own record with its photos, panels and design.')}
+ if(step===7){stage.innerHTML=`<div class="q">Year three</div><div class="msg">A drawer runner in Mariam's closet is stiff. She taps the drawer on her closet plan.<span class="t">March 2029</span></div><div class="msg">Technician booked within 3 business days, bringing runner part 450 mm, soft close, from your record.<span class="t">automatic</span></div><button class="btn solid" id="b7" style="width:100%">Book her sister's dressing room</button>`;
+  $('#b7').onclick=()=>{kpi['Visits booked']++;kpiR();feed('Referral visit booked · Dressing room','Sharjah');toast('One visit, one record from laser to warranty, and the next room on the way.');stage.insertAdjacentHTML('beforeend','<button class="btn" id="again" style="width:100%;margin-top:8px">Start again</button>');$('#again').onclick=()=>go(0)};
+  dr('<b>Step 8.</b> Year three, one tap, the right part on the first visit because the record knows every panel. Then the next room.')}
+}
+rail();kpiR();facR();ordR();feed('Visit booked · Walk-in','Abu Dhabi');render();
+setInterval(()=>{fac['Panels cut today']+=2;facR();feed(['Design approved','Visit booked','Install done','Warranty visit closed'][Math.random()*4|0],['Riyadh','Dubai','Abu Dhabi','Manama','Muscat','Jeddah'][Math.random()*6|0])},8000);
+/* module visuals */
+document.querySelectorAll('.mv').forEach(c=>{const g=c.getContext('2d');const dpr=Math.min(devicePixelRatio,2);c.style.width='100%';c.style.height='100%';c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr;const kk=c.dataset.k;let t=0;
+ (function f(){t+=.016;g.setTransform(dpr,0,0,dpr,0,0);const w=c.width/dpr,h=c.height/dpr;g.clearRect(0,0,w,h);g.font='11px Inter';g.textAlign='left';
+ if(kk==='visit'){for(let i=0;i<12;i++){const on=Math.floor(t*1.5)%12===i;g.fillStyle=[0,5,7].includes(i)?'rgba(245,239,230,.06)':on?'#d8a75c':'rgba(216,167,92,.2)';g.fillRect(14+(i%6)*((w-28)/6),28+Math.floor(i/6)*44,(w-28)/6-6,34)}}
+ if(kk==='meas'){g.strokeStyle='#e0603a';g.lineWidth=2;const p=(t*.5)%1;g.beginPath();g.moveTo(20,h-24);g.lineTo(20+(w-40)*Math.min(1,p*2),h-24);g.stroke();g.beginPath();g.moveTo(20,h-24);g.lineTo(20,h-24-(h-48)*Math.max(0,p*2-1));g.stroke();g.fillStyle='#f5efe6';g.fillText('3.20 m',w/2-14,h-30)}
+ if(kk==='cut'){for(let i=0;i<10;i++){const on=i<Math.floor(t*3)%11;g.fillStyle=on?'#d8a75c':'rgba(216,167,92,.15)';g.fillRect(14+(i%5)*((w-28)/5),24+Math.floor(i/5)*50,(w-28)/5-8,(i%2?30:42))}}
+ if(kk==='live'){['Approved','Cutting','Checked','Loaded','On the way'].forEach((s,i)=>{const on=Math.floor(t*.9)%6>i;g.fillStyle=on?'#9cc7b4':'rgba(156,199,180,.15)';g.beginPath();g.arc(24+i*((w-48)/4),h/2-8,8,0,7);g.fill();g.fillStyle='#ab9f90';g.fillText(s,10+i*((w-48)/4),h/2+20)})}
+ if(kk==='crew'){for(let i=0;i<4;i++){const x=14+((t*30+i*70)%(w-28));g.fillStyle='#d8a75c';g.fillRect(x,22+i*28,22,12);g.fillStyle='rgba(245,239,230,.08)';g.fillRect(14,28+i*28,w-28,1)}}
+ if(kk==='war'){const y=Math.floor(t*2)%26;g.fillStyle='rgba(216,167,92,.15)';g.fillRect(14,h/2-6,w-28,12);g.fillStyle='#d8a75c';g.fillRect(14,h/2-6,(w-28)*y/25,12);g.fillStyle='#f5efe6';g.fillText('Year '+y+' of 25',14,h/2+28)}
+ requestAnimationFrame(f)})()});
+</script>
+</body>
+</html>
