@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Burma Food Junction · a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--lac:#8e1b1b;--lac2:#b3261e;--gold:#d4a63a;--paper:#f6efe2;--paper2:#ece0c9;--ink:#1c1410;--mute:#6f5f52;--line:rgba(28,20,16,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.d{font-family:'Young Serif',serif;font-weight:400;letter-spacing:-.02em;line-height:.95}
+#gl{position:fixed;inset:0;z-index:1;pointer-events:none}
+.bgwash{position:fixed;inset:0;z-index:0;background:radial-gradient(55% 65% at 72% 45%,#f3d9b5 0,rgba(243,217,181,0) 70%),radial-gradient(40% 50% at 10% 95%,#ead2c7 0,rgba(234,210,199,0) 70%),var(--paper)}
+.bgwash::after{content:'';position:absolute;inset:0;opacity:.35;background-image:radial-gradient(rgba(28,20,16,.08) 1px,transparent 1px);background-size:18px 18px}
+main,nav,.concept,footer{position:relative;z-index:2}
+.concept{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ink);color:#efdcc3;font-size:12px;text-align:center;padding:7px 14px;line-height:1.4}
+.concept b{color:#fff}
+nav{position:fixed;top:30px;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px 28px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Young Serif';font-size:20px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--lac);display:grid;place-items:center;color:var(--gold);font-style:normal;font-size:14px;font-weight:800;font-family:'Hanken Grotesk';box-shadow:inset 0 0 0 2px var(--gold)}
+nav .links{display:flex;gap:6px;background:rgba(246,239,226,.8);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:40px;padding:5px}
+nav .links a{padding:8px 14px;border-radius:30px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+nav .links a:hover{background:#fff}
+nav .cta{background:var(--ink);color:#fff;border:0;border-radius:40px;padding:11px 18px;font-weight:700}
+section{position:relative;padding:120px 28px}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.col{max-width:560px}
+h2.d{font-size:clamp(42px,5.6vw,88px)}
+.lede{font-size:19px;line-height:1.55;color:var(--mute);margin-top:22px;max-width:480px}
+.kick{font-weight:800;font-size:13px;color:var(--lac2);letter-spacing:.02em}
+
+#hero{min-height:100vh;padding-top:150px;display:flex;align-items:center}
+#hero h1{font-size:clamp(58px,8vw,140px)}
+#hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+#hero h1 .ln span{display:inline-block}
+#hero h1 em{font-style:normal;color:var(--lac2)}
+.facts{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.facts div{background:#fffaf1;border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.facts b{font-family:'Young Serif';font-size:28px;display:block}
+.facts span{font-size:13px;color:var(--mute)}
+
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;max-width:860px}
+.step{background:#fffaf1;border:1px solid var(--line);border-radius:22px;padding:22px}
+.step small{font-weight:800;color:var(--lac2);font-size:13px}
+.step h4{font-family:'Young Serif';font-size:24px;margin:8px 0}
+.step p{color:var(--mute);line-height:1.5;font-size:15px}
+.mock{margin-top:14px;border-radius:14px;background:var(--paper2);padding:12px;font-size:13px;line-height:1.6}
+.mock .x{color:var(--lac2);font-weight:800}
+
+#toss{height:100vh;padding:0}
+#toss .stage{position:absolute;inset:0;padding:0 28px}
+.pcap{position:absolute;left:28px;top:50%;transform:translateY(-50%);max-width:400px}
+.pcap .n{font-weight:800;font-size:14px;color:var(--lac2)}
+.pcap h3{font-size:clamp(40px,4.4vw,70px);margin-top:10px}
+.pcap p{color:var(--mute);font-size:18px;line-height:1.55;margin-top:14px}
+.pcap .cap{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.pcap .cap.on{opacity:1;position:relative}
+.prog{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.prog i{width:6px;height:36px;border-radius:6px;background:rgba(28,20,16,.15);overflow:hidden;position:relative}
+.prog i b{position:absolute;left:0;right:0;top:0;height:0;background:var(--lac2)}
+
+.bgrid{display:grid;grid-template-columns:minmax(0,580px) 1fr;gap:40px;margin-top:40px}
+.panel{background:rgba(255,250,241,.9);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;padding:24px}
+.panel h5{font-size:14px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 10px}
+.panel h5:first-child{margin-top:0}
+.panel h5 span{font-weight:500;color:var(--mute);font-size:13px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mi{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;text-align:left;font-size:13.5px;font-weight:700;line-height:1.2}
+.mi small{display:block;font-weight:500;color:var(--mute);margin-top:4px}
+.mi.on{background:var(--ink);color:#fff;border-color:var(--ink)}.mi.on small{color:#d9c8b3}
+.seg{display:flex;background:var(--paper2);border-radius:12px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 12px;border-radius:9px;font-size:13px;font-weight:700}
+.seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.adds{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.add{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 10px;font-size:13px;font-weight:600}
+.add .q{display:flex;align-items:center;gap:6px}
+.add .q button{width:24px;height:24px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-weight:800;line-height:1}
+.panel select{border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;font-size:14px}
+.ticket{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ticket .sum{font-size:13.5px;color:var(--mute);line-height:1.45}
+.ticket .sum b{color:var(--ink)}
+.b1{background:var(--lac);color:#fff;border:0;border-radius:14px;padding:13px 18px;font-weight:800;white-space:nowrap}
+.wa{display:none;margin-top:16px;background:#e6ddd0;border-radius:20px;padding:14px}
+.wa.on{display:block}
+.wa .hd{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;margin-bottom:10px}
+.wa .hd i{width:30px;height:30px;border-radius:50%;background:var(--lac);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:11px}
+.wa .bub{background:#d9fdd3;border-radius:12px 12px 2px 12px;padding:10px 12px;font-size:13.5px;line-height:1.5;margin-left:auto;max-width:92%;white-space:pre-line}
+.wa .note{font-size:12px;color:var(--mute);margin-top:8px}
+
+.outs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:40px;max-width:980px}
+.olist{display:grid;gap:8px}
+.ou{text-align:left;background:#fffaf1;border:1px solid var(--line);border-radius:18px;padding:15px 18px;display:grid;grid-template-columns:1fr auto;gap:4px}
+.ou b{font-size:17px}.ou small{color:var(--mute);grid-column:1/-1;font-size:13.5px}
+.ou .tag{font-size:12px;font-weight:800;padding:3px 9px;border-radius:20px;background:#e9ecd9;color:#4a5a1d;align-self:start}
+.ou .tag.miss{background:#f6dcc8;color:var(--lac)}
+.ou.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.ap{background:#fffaf1;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.ap svg{display:block;width:100%;height:auto}
+.ap .card{padding:16px 18px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--mute)}
+.ap .card b{color:var(--ink)}
+.fix{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.fix span{font-size:13px;background:var(--paper2);border-radius:20px;padding:7px 12px}
+.fix s{color:var(--lac2)}
+
+#pickles{background:var(--lac);color:#fbe9d2}
+#pickles .lede{color:#efcfb4}
+#pickles h2{color:#fff}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:44px}
+.jarc{background:#fbe9d2;color:var(--ink);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.jarc .jar{height:150px;border-radius:18px 18px 26px 26px;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.25))}
+.jarc .jar::before{content:'';position:absolute;left:12%;right:12%;top:0;height:18px;border-radius:6px;background:var(--gold)}
+.jarc .jar::after{content:'BFJ';position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);background:#fbe9d2;color:var(--lac);font-weight:800;font-size:12px;padding:6px 10px;border-radius:8px}
+.jarc b{font-family:'Young Serif';font-size:20px}
+.jarc .seg{background:#efdcc3}
+.jarc .pr{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.jarc .pr button{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px}
+.cartbar{margin-top:18px;display:flex;justify-content:space-between;align-items:center;background:#fbe9d2;color:var(--ink);border-radius:18px;padding:14px 18px;font-weight:700;max-width:640px}
+.cartbar button{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:700}
+
+.vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:44px;max-width:900px}
+.vi{background:#fffaf1;border:1px solid var(--line);border-radius:24px;padding:26px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+.vi h4{font-family:'Young Serif';font-size:27px;line-height:1.05}
+.vi p{color:var(--mute);line-height:1.55;margin-top:12px}
+.vi .tag{align-self:flex-start;font-size:12px;font-weight:800;border-radius:20px;padding:4px 10px;background:var(--paper2);margin-top:18px}
+.vi.big{grid-column:1/-1;background:var(--ink);color:#fff;border:0}
+.vi.big p{color:#d9c8b3}.vi.big .tag{background:var(--gold);color:var(--ink)}
+
+.tl{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);max-width:1000px}
+.tl div{padding:22px 18px 0 0;position:relative}
+.tl div::before{content:'';position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.tl div:last-child::before{background:var(--lac2);box-shadow:0 0 0 5px rgba(179,38,30,.2)}
+.tl b{font-family:'Young Serif';font-size:22px}
+.tl p{color:var(--mute);font-size:15px;line-height:1.5;margin-top:8px}
+.who{margin-top:60px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;max-width:1000px}
+.who div{background:#fffaf1;border:1px solid var(--line);border-radius:24px;padding:26px}
+.who h4{font-family:'Young Serif';font-size:26px}
+.who p{color:var(--mute);line-height:1.55;margin-top:10px}
+footer{padding:80px 28px 60px;border-top:1px solid var(--line);background:var(--paper)}
+footer .d{font-size:clamp(36px,5.4vw,80px)}
+footer p{color:var(--mute);margin-top:14px;max-width:680px;line-height:1.55}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:30px;font-weight:600;font-size:14px;z-index:60;transition:transform .35s}
+.toast.on{transform:translate(-50%,0)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:980px){
+  nav .links{display:none}nav{top:28px}
+  section{padding:90px 18px}
+  .path,.vis,.who,.outs,.bgrid{grid-template-columns:1fr}
+  .shelf{grid-template-columns:1fr 1fr}
+  .tl{grid-template-columns:1fr 1fr;row-gap:26px}
+  #hero{align-items:flex-start;padding-top:120px}
+  #hero .col{padding-top:44vh}
+  .mobspace{height:46vh}
+  .menu{grid-template-columns:1fr 1fr}
+  .pcap{top:auto;bottom:40px;transform:none;left:18px;right:18px;background:rgba(246,239,226,.92);border-radius:20px;padding:14px}
+  .prog{display:none}
+  .ticket{flex-direction:column;align-items:stretch}
+  .lg-only{display:none}
+}
+@media (min-width:981px){.mobspace{display:none}.sm-only{display:none}}
+@media (max-width:980px){nav{background:rgba(246,239,226,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px 16px;border-bottom:1px solid rgba(0,0,0,.06)}.logo{font-size:16px;white-space:nowrap}.logo i{width:28px;height:28px}nav .cta{white-space:nowrap;padding:9px 14px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bgwash"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="concept"><b>Concept by The Beyond Horizon</b> for Burma Food Junction<span class="lg-only">. Not your official site. The ramen menu, prices and pickles are from your Vizag outlet page, outlet towns are from your Instagram and site. Order flow and figures are samples.</span><span class="sm-only">. Menu and prices from your site, the rest are samples.</span></div>
+<nav>
+  <div class="logo"><i>BFJ</i>Burma Food Junction</div>
+  <div class="links"><a href="#bowl">Build a bowl</a><a href="#outlets">Outlets</a><a href="#pickles">Pickles</a><a href="#plan">Franchise</a></div>
+  <button class="cta" data-go="#bowl">Order now</button>
+</nav>
+<main>
+<section id="hero" data-k="hero">
+  <div class="wrap"><div class="col">
+    <div class="kick">Burmese street food from Vizag</div>
+    <h1 class="d" style="margin-top:14px"><span class="ln"><span>Pull the noodles</span></span><span class="ln"><span><em>out of the broth.</em></span></span></h1>
+    <p class="lede">Burma Ramen, Co Co rice and Naga chilli chicken from the RTC Complex Road kitchen and every outlet after it. Now orderable from any town, in one tap.</p>
+    <div class="facts"><div><b>7</b><span>outlets and counting</span></div><div><b>₹159</b><span>Burma Ramen from</span></div><div><b>13.3K</b><span>on Instagram</span></div></div>
+  </div></div>
+</section>
+
+<section id="today" data-k="today">
+  <div class="wrap">
+    <h2 class="d">Seven outlets.<br>The site knows four.</h2>
+    <p class="lede">We followed what a hungry customer sees today, on 12 December.</p>
+    <div class="path">
+      <div class="step"><small>Instagram</small><h4>"7th outlet guys"</h4><p>Your highlight celebrates outlet seven, and your bio names Vizag, Gajuwaka, Vijayawada, Guntur and Vizianagaram.</p><div class="mock">Outlets on Instagram · 7</div></div>
+      <div class="step"><small>The website</small><h4>Four on the list</h4><p>The franchise list shows Vizag, Gajuwaka, Vijayawada and Srikakulam. Guntur and Vizianagaram aren't there.</p><div class="mock">Guntur <span class="x">missing</span><br>Vizianagaram <span class="x">missing</span></div></div>
+      <div class="step"><small>Ordering</small><h4>Hidden menu</h4><p>The full menu sits inside one outlet's page, and ordering means typing it out on WhatsApp. The Instagram and YouTube icons open instagram.com and youtube.com, not your pages.</p><div class="mock">Order online <span class="x">WhatsApp only</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="toss" data-k="toss">
+  <div class="stage">
+    <div class="pcap">
+      <div class="cap on" data-c="0"><div class="n">01 / 03</div><h3 class="d">The broth goes in.</h3><p>Hot, spiced and poured to the rim of the lacquer bowl. Scroll and it fills.</p></div>
+      <div class="cap" data-c="1"><div class="n">02 / 03</div><h3 class="d">Noodles, egg, chicken.</h3><p>Dumpling Chicken Ramen, ₹239 on your menu. Everything lands the way the kitchen plates it.</p></div>
+      <div class="cap" data-c="2"><div class="n">03 / 03</div><h3 class="d">The lift.</h3><p>Chopsticks in, noodles up, steam off the top. The shot every food page wants.</p></div>
+    </div>
+    <div class="prog"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+</section>
+
+<section id="bowl" data-k="bowl">
+  <div class="wrap">
+    <h2 class="d">Build your bowl.<br>Send it to an outlet.</h2>
+    <p class="lede">This works. Every ramen and price below is from your menu. Pick one, set the heat, add sides and the order goes to the outlet already written out.</p>
+    <div class="mobspace" id="ancBowl"></div>
+    <div class="bgrid">
+      <div class="panel">
+        <h5>Burma Ramen <span id="rname">Dumpling Chicken Ramen</span></h5>
+        <div class="menu" id="menu"></div>
+        <h5>Heat</h5>
+        <div class="seg" id="heat"><button data-v="0">Mild</button><button class="on" data-v="1">Medium</button><button data-v="2">Burma hot</button></div>
+        <h5>Sides <span>from your menu</span></h5>
+        <div class="adds" id="adds"></div>
+        <h5>Send to</h5>
+        <div class="row"><select id="outlet"></select><div class="seg" id="mode"><button class="on" data-v="Takeaway">Takeaway</button><button data-v="Dine in">Dine in</button></div></div>
+        <div class="ticket"><div class="sum" id="sum"></div><button class="b1" id="order">Place order</button></div>
+        <div class="wa" id="wa"><div class="hd"><i>BFJ</i><span id="waTo">Burma Food Junction</span></div><div class="bub" id="waMsg"></div><div class="note">Your outlet gets this ready to cook, no typing out the menu. Sample, nothing is sent.</div></div>
+      </div>
+      <div></div>
+    </div>
+  </div>
+</section>
+
+<section id="outlets" data-k="outlets">
+  <div class="wrap">
+    <h2 class="d">Every outlet,<br>on one map.</h2>
+    <p class="lede">All seven, the ones your site lists and the ones it doesn't. Tap one to order from it.</p>
+    <div class="outs">
+      <div class="olist" id="olist"></div>
+      <div class="ap"><svg viewBox="0 0 440 420" id="apmap" aria-label="Map of outlets in Andhra Pradesh"></svg><div class="card" id="ocard"></div></div>
+    </div>
+    <div class="fix"><span>Instagram icon <s>instagram.com</s> → instagram.com/burmafoodjunction_official</span><span>YouTube icon <s>youtube.com</s> → your channel</span></div>
+  </div>
+</section>
+
+<section id="pickles" data-k="pickles">
+  <div class="wrap">
+    <h2 class="d">Your pickles could<br>ship across India.</h2>
+    <p class="lede">You already sell mango, lemon, amla, prawn and chicken pickle by the 250 g, 500 g and kilo. Today that's a table on one outlet page. This is a shop. Prices are yours, shipping is a sample.</p>
+    <div class="shelf" id="shelf"></div>
+    <div class="cartbar"><span id="cart">Cart is empty</span><button id="checkout">Checkout</button></div>
+  </div>
+</section>
+
+<section id="vision" data-k="vision">
+  <div class="wrap">
+    <h2 class="d">Where this goes<br>in a year.</h2>
+    <p class="lede">The site is the start. The same system can run orders, the pickle shop and every franchise you sign.</p>
+    <div class="vis">
+      <div class="vi big"><div><h4>One menu for every outlet, changed in one place</h4><p>Today each outlet page carries its own copy of the menu. With one menu behind all seven, a price change or a new ramen goes live everywhere at once, and every outlet's orders show up on one screen for you.</p></div><span class="tag">What we'd build first</span></div>
+      <div class="vi"><div><h4>The pickle shop</h4><p>Andhra pickles with your name on the jar, shipped to Hyderabad, Bengaluru and the Telugu families abroad who follow the vlogs.</p></div><span class="tag">New revenue</span></div>
+      <div class="vi"><div><h4>Franchise portal</h4><p>A new partner signs up, gets the kitchen setup, the menu and the launch plan, and the site adds their outlet the day it opens.</p></div><span class="tag">Growth</span></div>
+      <div class="vi"><div><h4>Vlog to order</h4><p>Every new vlog links to the dish in it. Someone watching the Burma ramen video orders it before the video ends.</p></div><span class="tag">Content</span></div>
+      <div class="vi"><div><h4>Know what sells where</h4><p>See which ramen moves in Guntur and which in Vizag, so the kitchens stock right and the next outlet opens with the right menu.</p></div><span class="tag">Insight</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan" data-k="plan">
+  <div class="wrap">
+    <h2 class="d">Three months to live.<br>Then years together.</h2>
+    <div class="tl">
+      <div><b>Month 1</b><p>The new site, all seven outlets, one shared menu and the social links fixed.</p></div>
+      <div><b>Month 2</b><p>Online ordering to every outlet, with orders arriving ready to cook.</p></div>
+      <div><b>Month 3</b><p>The pickle shop with payments and shipping, and the franchise portal.</p></div>
+      <div><b>After that</b><p>We stay on as your tech team for years, for every outlet and idea that comes next.</p></div>
+    </div>
+    <div class="who">
+      <div><h4>Who builds it</h4><p>The Beyond Horizon is a software studio. Our CTO is an IIT Roorkee graduate who writes the code himself, with a team that has shipped ordering, inventory and factory systems running in production every day.</p></div>
+      <div><h4>What this page is</h4><p>A working concept made for Burma Food Junction only. Nothing on it is connected to your outlets yet.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><div class="d">Built for Burma Food Junction, as a concept.</div><p>The Beyond Horizon · thebeyondhorizon.com · Menu, prices and pickles are from burmafoodjunction.co.in. Outlet details beyond your site, the order flow and shipping are samples.</p></div></footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+const mobile=()=>innerWidth<=980;
+
+/* ------------ data (menu and prices from burmafoodjunction.co.in Vizag page) ------------ */
+const RAMEN=[['Veg Ramen',159,[]],['Veg Dumpling Ramen',179,['dump']],['Egg Ramen',179,['egg']],['Egg Dumpling Ramen',189,['egg','dump']],['Chicken Ramen',219,['chk']],['Dumpling Chicken Ramen',239,['chk','dump']],['Fish Ramen',219,['fish']],['Prawn Ramen',219,['prawn']],['All Mix Non-Veg Ramen',299,['chk','egg','prawn','fish']]];
+const SIDES=[['Burma Co Co Rice',149],['Burma Co Co Chicken Rice',209],['Burma Naga Chilli Chicken',239],['Burma Egg Chilli',159],['Burma Chicken Lollipop',239],['Burma Chilli Paneer',239]];
+const OUT=[{n:'Vizag',a:'Shop 40, RTC Complex Road, opp. YSR Central Park, Dwaraka Nagar',s:1,x:300,y:205},{n:'Gajuwaka',a:'Gajuwaka, Visakhapatnam',s:1,x:262,y:236},{n:'Vijayawada',a:'Vijayawada',s:1,x:150,y:300},{n:'Srikakulam',a:'Srikakulam',s:1,x:360,y:130},{n:'Guntur',a:'Guntur, named in your Instagram bio',s:0,x:135,y:325},{n:'Vizianagaram',a:'Vizianagaram, named in your Instagram bio',s:0,x:330,y:180},{n:'Outlet 7',a:'Your newest, from the "7th outlet" highlight',s:0,x:250,y:255}];
+const PICK=[['Mango Pickle',[149,249,449],'#d98a1e'],['Lemon Pickle',[149,249,449],'#e6c23a'],['Amla Pickle',[149,249,449],'#7f8f2a'],['Prawn Pickle',[299,549,999],'#b8452a'],['Chicken Pickle',[249,449,849],'#8a3a1c']];
+
+/* ------------ three ------------ */
+const canvas=$('#gl');let R=null;try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){}
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.1,100);C.position.set(0,6.2,11.5);C.lookAt(0,.9,0);
+if(R){R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture}
+const key=new THREE.DirectionalLight(0xffe9d0,1.7);key.position.set(4,9,5);S.add(key);const warm=new THREE.PointLight(0xff9a50,18,14);warm.position.set(-3,3,3);S.add(warm);
+const BOWL=new THREE.Group();S.add(BOWL);const inner=new THREE.Group();BOWL.add(inner);
+// bowl: outer lacquer, inner black, gold rim
+const RB=2.05,HB=1.35;const rAt=y=>Math.sqrt(Math.max(0,1-Math.pow(1-y/HB,2)))*RB*.92+RB*.08;
+const op=[];for(let i=0;i<=28;i++){const y=i/28*HB;op.push(new THREE.Vector2(rAt(y)+.06,y))}
+const outer=new THREE.Mesh(new THREE.LatheGeometry(op,96),new THREE.MeshPhysicalMaterial({color:0x8e1b1b,roughness:.25,clearcoat:1,clearcoatRoughness:.08}));inner.add(outer);
+const ip=[];for(let i=0;i<=28;i++){const y=.08+i/28*(HB-.08);ip.push(new THREE.Vector2(Math.max(.01,rAt(y)-.03),y))}
+const inside=new THREE.Mesh(new THREE.LatheGeometry(ip,96),new THREE.MeshPhysicalMaterial({color:0x17100c,roughness:.3,clearcoat:.8,side:THREE.BackSide}));inner.add(inside);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(rAt(HB)+.02,.05,12,96),new THREE.MeshStandardMaterial({color:0xd4a63a,metalness:.9,roughness:.25}));rim.rotation.x=Math.PI/2;rim.position.y=HB;inner.add(rim);
+const foot=new THREE.Mesh(new THREE.CylinderGeometry(.9,1,.22,64),outer.material);foot.position.y=-.05;inner.add(foot);
+// gold pattern band
+function bandTex(){const c=document.createElement('canvas');c.width=1024;c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(0,0,0,0)';x.clearRect(0,0,1024,64);x.strokeStyle='#d4a63a';x.lineWidth=4;for(let i=0;i<32;i++){const cx=i*32+16;x.beginPath();x.moveTo(cx-12,52);x.quadraticCurveTo(cx,6,cx+12,52);x.stroke();x.beginPath();x.arc(cx,40,3,0,7);x.fillStyle='#d4a63a';x.fill()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;return t}
+const band=new THREE.Mesh(new THREE.CylinderGeometry(rAt(HB*.78)+.075,rAt(HB*.62)+.075,.28,96,1,true),new THREE.MeshStandardMaterial({map:bandTex(),transparent:true,metalness:.6,roughness:.35}));band.position.y=HB*.7;inner.add(band);
+// broth
+const brothMat=new THREE.MeshPhysicalMaterial({color:0xc8782c,roughness:.12,clearcoat:1,clearcoatRoughness:.05,transparent:true,opacity:.96});
+const broth=new THREE.Mesh(new THREE.CircleGeometry(1,96),brothMat);broth.rotation.x=-Math.PI/2;inner.add(broth);
+let level=0,levelT=0;const brothCol=new THREE.Color(0xc8782c),brothT=new THREE.Color(0xc8782c);
+// chilli oil dots
+const oil=new THREE.InstancedMesh(new THREE.CircleGeometry(1,16),new THREE.MeshBasicMaterial({color:0xd2421a,transparent:true,opacity:.55}),40);const od=new THREE.Object3D();
+for(let i=0;i<40;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*1.6;od.position.set(Math.cos(a)*r,0,Math.sin(a)*r);od.rotation.x=-Math.PI/2;od.scale.setScalar(.03+Math.random()*.07);od.updateMatrix();oil.setMatrixAt(i,od.matrix)}inner.add(oil);
+// noodles
+const noodleMat=new THREE.MeshStandardMaterial({color:0xf0d48a,roughness:.45});
+const noodles=new THREE.Group();inner.add(noodles);
+for(let n=0;n<26;n++){const pts=[];const a0=Math.random()*6.28,r0=Math.random()*1.2;for(let k=0;k<14;k++){const t=k/13;const a=a0+t*2.2+Math.sin(t*9+n)*.25;const r=Math.min(1.65,r0+Math.sin(t*5+n)*.35+t*.4);pts.push(new THREE.Vector3(Math.cos(a)*r,Math.sin(t*12+n)*.05,Math.sin(a)*r))}
+ const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,.045,6,false),noodleMat);noodles.add(m)}
+let noodleA=0,noodleOn=0;
+// lifted noodles + chopsticks
+const lift=new THREE.Group();inner.add(lift);
+const stickM=new THREE.MeshStandardMaterial({color:0x3a2418,roughness:.5});
+const st1=new THREE.Mesh(new THREE.CylinderGeometry(.035,.055,4.2,12),stickM),st2=st1.clone();st1.position.set(-.08,1.9,0);st2.position.set(.12,1.9,.05);st1.rotation.z=.35;st2.rotation.z=.28;lift.add(st1,st2);
+const hang=new THREE.Group();lift.add(hang);for(let n=0;n<9;n++){const pts=[];for(let k=0;k<10;k++){const t=k/9;pts.push(new THREE.Vector3(-.55+n*.05+Math.sin(t*6+n)*.1,-t*1.6,Math.cos(t*5+n)*.12))}hang.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),32,.045,6,false),noodleMat))}
+hang.position.set(.05,.55,0);let liftA=0,liftOn=0;lift.visible=false;
+// toppings
+const TOP={};const mk=(name,mesh)=>{mesh.visible=false;mesh.userData.drop=0;inner.add(mesh);TOP[name]=TOP[name]||[];TOP[name].push(mesh)};
+function eggHalf(){const g=new THREE.Group();const wm=new THREE.MeshPhysicalMaterial({color:0xfbf7ee,roughness:.35,clearcoat:.4,side:THREE.DoubleSide});const dome=new THREE.Mesh(new THREE.SphereGeometry(.34,28,16,0,Math.PI*2,Math.PI/2,Math.PI/2),wm);const face=new THREE.Mesh(new THREE.CircleGeometry(.34,28),wm);face.rotation.x=-Math.PI/2;const yk=new THREE.Mesh(new THREE.CircleGeometry(.19,24),new THREE.MeshPhysicalMaterial({color:0xf2a81c,roughness:.2,clearcoat:.8}));yk.rotation.x=-Math.PI/2;yk.position.y=.006;g.add(dome,face,yk);g.scale.set(1,.85,1.3);g.rotation.z=.18;return g}
+[[.75,.35],[1.05,-.15]].forEach(([x,z],i)=>{const e=eggHalf();e.position.set(x,0,z);e.rotation.y=i*.7;mk('egg',e)});
+const chkM=new THREE.MeshStandardMaterial({color:0xb5743a,roughness:.55});for(let i=0;i<4;i++){const m=new THREE.Mesh(new RoundedBoxGeometry(.75,.09,.32,2,.04),chkM);m.position.set(-.85+i*.12,0,-.55+i*.26);m.rotation.set(.15,.5+i*.12,.08);mk('chk',m)}
+const dumpM=new THREE.MeshPhysicalMaterial({color:0xf3e6cc,roughness:.4,clearcoat:.3});for(let i=0;i<3;i++){const g=new THREE.SphereGeometry(.26,24,16);const p=g.attributes.position;for(let k=0;k<p.count;k++){const y=p.getY(k),x=p.getX(k),z=p.getZ(k);p.setY(k,y>0?y*1.1+Math.sin(Math.atan2(z,x)*9)*.02:y*.45)}g.computeVertexNormals();const m=new THREE.Mesh(g,dumpM);m.position.set(-.35+i*.42,0,.8-i*.05);mk('dump',m)}
+const prM=new THREE.MeshPhysicalMaterial({color:0xf07a45,roughness:.35,clearcoat:.6});for(let i=0;i<3;i++){const m=new THREE.Mesh(new THREE.TorusGeometry(.2,.08,10,20,Math.PI*1.4),prM);m.rotation.set(-Math.PI/2,0,i*1.2);m.position.set(.2+i*.3,0,-.95+i*.15);mk('prawn',m)}
+const fiM=new THREE.MeshStandardMaterial({color:0xf3ead8,roughness:.6});for(let i=0;i<4;i++){const m=new THREE.Mesh(new RoundedBoxGeometry(.28,.18,.28,2,.05),fiM);m.position.set(-1.1+i*.22,0,.25-i*.15);m.rotation.y=i;mk('fish',m)}
+// always: spring onion + chilli + cabbage
+const onionM=new THREE.MeshStandardMaterial({color:0x5aa832,roughness:.5});const onions=new THREE.InstancedMesh(new THREE.TorusGeometry(.06,.022,6,14),onionM,40);for(let i=0;i<40;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*1.5;od.position.set(Math.cos(a)*r,.04,Math.sin(a)*r);od.rotation.set(-Math.PI/2+Math.random()*.4,0,Math.random()*3);od.scale.setScalar(1);od.updateMatrix();onions.setMatrixAt(i,od.matrix)}inner.add(onions);
+const chiliM=new THREE.MeshStandardMaterial({color:0xc4241b,roughness:.4});const chilis=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.025,.12,3,6),chiliM,14);for(let i=0;i<14;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*1.4;od.position.set(Math.cos(a)*r,.05,Math.sin(a)*r);od.rotation.set(Math.PI/2,0,Math.random()*3);od.updateMatrix();chilis.setMatrixAt(i,od.matrix)}inner.add(chilis);
+let garnA=0,garnOn=0;
+// steam
+const steam=[];const sm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false});for(let i=0;i<18;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),sm.clone());s.userData={a:Math.random()*6.28,r:Math.random()*1.2,t:Math.random()};inner.add(s);steam.push(s)}
+// shadow
+function shadowTex(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,10,128,128,128);g.addColorStop(0,'rgba(28,20,16,.38)');g.addColorStop(1,'rgba(28,20,16,0)');x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
+const sh=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-.16;inner.add(sh);
+
+let active=new Set();
+function setToppings(list){active=new Set(list);for(const k in TOP)TOP[k].forEach(m=>{const on=active.has(k);if(on&&!m.visible){m.visible=true;m.userData.drop=2.2+Math.random()*1.2}if(!on)m.visible=false})}
+function surfY(){return .08+level*(HB-.26)}
+
+/* ------------ choreography ------------ */
+const KEY={hero:[.5,-.2,.9],today:[.78,-.5,.7],toss:[.08,-.35,1.12],bowl:[.52,-.4,1],outlets:[1.02,-.2,.62],pickles:[1.05,-.3,.55],vision:[1.02,.1,.6],plan:[1.02,-.7,.55]};
+const KEYM={hero:[0,1.0,.55],toss:[0,.7,.72]};
+const secs=$$('section[data-k]');let cur={x:3,y:0,s:.4},halfW=4,activeK='hero';
+function pickActive(){const mid=innerHeight*.5;for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid)return s.dataset.k}return activeK}
+function resize(){const w=innerWidth,h=innerHeight;if(R)R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();halfW=Math.tan(THREE.MathUtils.degToRad(C.fov/2))*C.position.distanceTo(new THREE.Vector3(0,.9,0))*C.aspect}
+addEventListener('resize',resize);resize();
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),zp=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3();
+function anchor(el){const r=el.getBoundingClientRect();ndc.set(((r.left+r.width/2)/innerWidth)*2-1,-((r.top+r.height*.62)/innerHeight)*2+1);ray.setFromCamera(ndc,C);ray.ray.intersectPlane(zp,hit);const visH=2*Math.tan(THREE.MathUtils.degToRad(C.fov/2))*12.5;const s=Math.min(.7,(r.height/innerHeight*visH*.55)/2.6);return [hit.x,hit.y-.6*s,s]}
+
+/* ------------ builder ------------ */
+let ri=5,heat=1;const sides={};
+const HEATC=[0xd89a48,0xc8782c,0xa8401c];
+function setRamen(i,quiet){ri=i;$('#rname').textContent=RAMEN[i][0];$$('.mi').forEach((b,j)=>b.classList.toggle('on',j===i));setToppings(RAMEN[i][2]);if(!quiet){if(levelT<.9)levelT=1;garnOn=1;noodleOn=1}sumUp()}
+const menu=$('#menu');RAMEN.forEach((r,i)=>{const b=document.createElement('button');b.className='mi';b.innerHTML=`${r[0].replace(' Ramen','')}<small>₹${r[1]}</small>`;b.onclick=()=>setRamen(i);menu.appendChild(b)});
+$$('#heat button').forEach(b=>b.onclick=()=>{$$('#heat button').forEach(x=>x.classList.toggle('on',x===b));heat=+b.dataset.v;brothT.set(HEATC[heat]);sumUp()});
+$$('#mode button').forEach(b=>b.onclick=()=>{$$('#mode button').forEach(x=>x.classList.toggle('on',x===b));sumUp()});
+const adds=$('#adds');SIDES.forEach((s,i)=>{const d=document.createElement('div');d.className='add';d.innerHTML=`<span>${s[0].replace('Burma ','')}<br><small style="color:var(--mute);font-weight:500">₹${s[1]}</small></span><span class="q"><button aria-label="Remove">−</button><b>0</b><button aria-label="Add">+</button></span>`;const [m,p]=d.querySelectorAll('button');const q=d.querySelector('b');m.onclick=()=>{sides[i]=Math.max(0,(sides[i]||0)-1);q.textContent=sides[i];sumUp()};p.onclick=()=>{sides[i]=(sides[i]||0)+1;q.textContent=sides[i];sumUp()};adds.appendChild(d)});
+const osel=$('#outlet');OUT.forEach((o,i)=>{const op=document.createElement('option');op.value=i;op.textContent=o.n;osel.appendChild(op)});
+function total(){return RAMEN[ri][1]+Object.entries(sides).reduce((a,[i,n])=>a+SIDES[i][1]*n,0)}
+function sumUp(){const sd=Object.entries(sides).filter(([i,n])=>n).map(([i,n])=>SIDES[i][0].replace('Burma ','')+' ×'+n).join(', ');$('#sum').innerHTML=`<b>${RAMEN[ri][0]}</b>, ${['mild','medium','Burma hot'][heat]}${sd?'<br>'+sd:''}<br><b>₹${total()}</b>`}
+$('#order').onclick=()=>{const o=OUT[+osel.value];const mode=$('#mode .on').dataset.v;const sd=Object.entries(sides).filter(([i,n])=>n).map(([i,n])=>`${n} × ${SIDES[i][0]} (₹${SIDES[i][1]*n})`);const no=Math.floor(100+Math.random()*899);
+ $('#waTo').textContent='Burma Food Junction, '+o.n;$('#waMsg').textContent=`New order #${no} · ${mode}\n1 × ${RAMEN[ri][0]} (₹${RAMEN[ri][1]}), ${['mild','medium','Burma hot'][heat]}${sd.length?'\n'+sd.join('\n'):''}\nTotal ₹${total()}\nPaid online · Ready in about 15 min`;$('#wa').classList.add('on');liftOn=1;toast('Order #'+no+' sent to '+o.n+' (sample)')};
+
+/* ------------ outlets ------------ */
+const svg=$('#apmap');let selO=0;
+function drawMap(){svg.innerHTML=`<rect width="440" height="420" fill="#f2e7d4"/><path d="M380 60 C400 120 390 170 340 210 C300 240 270 270 230 300 C190 330 160 360 120 400 L440 420 L440 0 Z" fill="#cfe0e2"/><text x="352" y="330" font-size="12" fill="#6e8f93" font-family="Hanken Grotesk">Bay of Bengal</text><path d="M60 360 C120 320 170 300 230 270 C270 250 300 220 340 170" stroke="#e5d3b8" stroke-width="10" fill="none" stroke-linecap="round"/>`+
+ OUT.map((o,i)=>`<g style="cursor:pointer" data-i="${i}"><circle cx="${o.x}" cy="${o.y}" r="${i===selO?17:0}" fill="#b3261e" opacity=".2"/><circle cx="${o.x}" cy="${o.y}" r="7" fill="${o.s?'#1c1410':'#b3261e'}" stroke="#fff" stroke-width="2"/><text x="${o.x+11}" y="${o.y+4}" font-size="12" font-weight="700" fill="#1c1410" font-family="Hanken Grotesk">${o.n}</text></g>`).join('');
+ svg.querySelectorAll('g[data-i]').forEach(g=>g.onclick=()=>{selO=+g.dataset.i;drawAll()})}
+function drawAll(){drawMap();const ol=$('#olist');ol.innerHTML='';OUT.forEach((o,i)=>{const b=document.createElement('button');b.className='ou'+(i===selO?' on':'');b.innerHTML=`<b>${o.n}</b><span class="tag ${o.s?'':'miss'}">${o.s?'On your site':'Missing from your site'}</span><small>${o.a}</small>`;b.onclick=()=>{selO=i;drawAll()};ol.appendChild(b)});const o=OUT[selO];$('#ocard').innerHTML=`<b>${o.n}</b> · ${o.a}<br>Order from here, get directions or call. <a href="#bowl" id="ogo" style="color:#b3261e;font-weight:800">Order from ${o.n} →</a>`;$('#ogo').onclick=e=>{e.preventDefault();osel.value=selO;lenis.scrollTo('#bowl',{offset:-80})}}
+drawAll();
+
+/* ------------ pickles ------------ */
+const cart={};const shelf=$('#shelf');PICK.forEach((p,i)=>{const d=document.createElement('div');d.className='jarc';let sz=1;d.innerHTML=`<div class="jar" style="background-color:${p[2]}"></div><b>${p[0]}</b><div class="seg"><button data-s="0">250 g</button><button class="on" data-s="1">500 g</button><button data-s="2">1 kg</button></div><div class="pr"><span>₹${p[1][1]}</span><button>Add</button></div>`;
+ const pr=d.querySelector('.pr span');d.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{sz=+b.dataset.s;d.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));pr.textContent='₹'+p[1][sz]});
+ d.querySelector('.pr button').onclick=()=>{const k=p[0]+' '+['250 g','500 g','1 kg'][sz];cart[k]=(cart[k]||0)+p[1][sz];const n=Object.keys(cart).length,t=Object.values(cart).reduce((a,b)=>a+b,0);$('#cart').textContent=`${n} jar${n>1?'s':''} · ₹${t} + shipping`;toast(k+' added')};shelf.appendChild(d)});
+$('#checkout').onclick=()=>toast(Object.keys(cart).length?'Checkout with UPI and doorstep delivery (sample)':'Add a jar first');
+
+/* ------------ scroll ------------ */
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+$$('[data-go]').forEach(b=>b.onclick=()=>lenis.scrollTo(b.dataset.go,{offset:-80}));$$('nav .links a').forEach(a=>a.onclick=e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'),{offset:-80})});
+gsap.from('#hero h1 .ln span',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.12,delay:.2});
+gsap.from('#hero .lede,#hero .facts,#hero .kick',{opacity:0,y:20,duration:.9,delay:.5,stagger:.1});
+function heroPreset(){levelT=1;noodleOn=1;garnOn=1;liftOn=0;setRamen(5,true)}
+let stage=-1;
+ScrollTrigger.create({trigger:'#toss',start:'top top',end:'+=170%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;levelT=Math.min(1,p/.33);const st=p<.36?0:p<.72?1:2;if(st!==stage){stage=st;noodleOn=st>=1?1:0;garnOn=st>=1?1:0;setToppings(st>=1?['chk','dump','egg']:[]);liftOn=st>=2?1:0;$$('.pcap .cap').forEach(c=>c.classList.toggle('on',+c.dataset.c===st))}$$('.prog b').forEach((b,i)=>b.style.height=Math.max(0,Math.min(1,(p-i/3)*3))*100+'%')},onLeave:()=>{liftOn=0;setRamen(ri,true);setToppings(['chk','dump','egg'])},onLeaveBack:()=>{stage=-1;heroPreset()}});
+gsap.utils.toArray('.step,.vi,.tl div,.jarc').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+heroPreset();sumUp();
+
+/* ------------ loop ------------ */
+const clock=new THREE.Clock();
+function frame(){requestAnimationFrame(frame);if(!R||document.hidden)return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ activeK=pickActive();let k=KEY[activeK];let tx=k[0]*halfW,ty=k[1],ts=k[2];
+ if(mobile()){if(activeK==='bowl'){const a=anchor($('#ancBowl'));tx=a[0];ty=a[1];ts=a[2]}else if(KEYM[activeK]){tx=0;ty=KEYM[activeK][1];ts=KEYM[activeK][2]}else ts=.001}
+ const kk=1-Math.exp(-dt*3.2);cur.x+=(tx-cur.x)*kk;cur.y+=(ty-cur.y)*kk;cur.s+=(ts-cur.s)*kk;BOWL.position.set(cur.x,cur.y,0);BOWL.scale.setScalar(cur.s);
+ inner.rotation.y=(activeK==='toss'||activeK==='bowl')?Math.sin(t*.35)*.2:t*.15;
+ level+=(levelT-level)*Math.min(1,dt*2.5);const y=surfY();broth.visible=level>.02;broth.position.y=y;broth.scale.setScalar(rAt(y)-.04);brothCol.lerp(brothT,Math.min(1,dt*3));brothMat.color.copy(brothCol);
+ oil.visible=level>.6;oil.position.y=y+.005;
+ noodleA+=(noodleOn-noodleA)*Math.min(1,dt*3);noodles.visible=noodleA>.02;noodles.position.y=y+.03+(1-noodleA)*2.5;noodles.scale.setScalar(Math.min(1,(rAt(y)-.15)/1.75));
+ garnA+=(garnOn-garnA)*Math.min(1,dt*3);onions.visible=chilis.visible=garnA>.05;onions.position.y=chilis.position.y=y+.05+(1-garnA)*1.5;
+ for(const kk2 in TOP)TOP[kk2].forEach(m=>{if(!m.visible)return;m.userData.drop=Math.max(0,m.userData.drop-dt*4.5);m.position.y=y+.06+m.userData.drop+(kk2==='egg'?.04:0)});
+ liftA+=(liftOn-liftA)*Math.min(1,dt*3);lift.visible=liftA>.02;lift.position.set(.1,y+.2+liftA*1.7,0);hang.scale.y=.2+liftA*.8;
+ steam.forEach(s=>{const u=s.userData;u.t+=dt*.3;if(u.t>1)u.t=0;s.position.set(Math.cos(u.a)*u.r,y+.3+u.t*2.6,Math.sin(u.a)*u.r);s.material.opacity=(level>.5?.16:0)*Math.sin(u.t*Math.PI);s.scale.setScalar(1+u.t*2)});
+ R.render(S,C)}
+frame();
+</script>
+</body>
+</html>
