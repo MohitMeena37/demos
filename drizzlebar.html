@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Drizzle Bar · a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e2337a;--red2:#b81f5c;--yel:#ffcf3f;--cream:#fff0ee;--ink:#2a1712;--mute:#6e5852;--line:rgba(42,23,18,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.d{font-family:'Shrikhand',sans-serif;font-weight:400;letter-spacing:-.01em;line-height:.95}
+#gl{position:fixed;inset:0;z-index:1;pointer-events:none}
+.bgwash{position:fixed;inset:0;z-index:0;background:radial-gradient(55% 60% at 70% 45%,#ffd3dc 0,rgba(255,211,220,0) 70%),var(--cream)}
+main,nav,.concept,footer{position:relative;z-index:2}
+.concept{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ink);color:#f3e4c2;font-size:12px;text-align:center;padding:7px 14px;line-height:1.4}
+nav{position:fixed;top:30px;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px 28px}
+.logo{font-family:'Shrikhand';font-size:26px;white-space:nowrap}.logo span{color:var(--red)}
+nav .links{display:flex;gap:4px;background:rgba(255,240,238,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:40px;padding:5px}
+nav .links a{padding:8px 14px;border-radius:30px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+nav .links a:hover{background:#fff}
+nav .cta{background:var(--red);color:#fff;border:0;border-radius:40px;padding:11px 18px;font-weight:700;white-space:nowrap}
+section{position:relative;padding:120px 28px}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.col{max-width:620px}
+h2.d{font-size:clamp(46px,6vw,98px)}
+h2.d em,h1 em{font-style:normal;color:var(--red)}
+.lede{font-size:19px;line-height:1.55;color:var(--mute);margin-top:22px;max-width:480px}
+.kick{font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+#hero{min-height:100vh;padding-top:150px;display:flex;align-items:center}
+#hero h1{font-size:clamp(68px,9.4vw,160px)}
+#hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+#hero h1 .ln span{display:inline-block}
+.facts{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.facts div{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 16px;box-shadow:4px 4px 0 var(--ink)}
+.facts b{font-family:'Shrikhand';font-size:26px;display:block}
+.facts span{font-size:13px;color:var(--mute)}
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;max-width:880px}
+.step{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:22px;box-shadow:5px 5px 0 var(--ink)}
+.step small{font-weight:700;color:var(--red);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.step h4{font-family:'Shrikhand';font-size:24px;margin:8px 0}
+.step p{color:var(--mute);line-height:1.5;font-size:15px}
+#spice{height:100vh;padding:0}
+.pcap{position:absolute;left:28px;top:50%;transform:translateY(-50%);max-width:420px}
+.pcap .n{font-weight:700;font-size:13px;color:var(--red);letter-spacing:.14em}
+.pcap h3{font-size:clamp(42px,4.6vw,78px);margin-top:10px}
+.pcap p{color:var(--mute);font-size:18px;line-height:1.55;margin-top:14px}
+.pcap .cap{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.pcap .cap.on{opacity:1;position:relative}
+.heat{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
+.heat i{width:14px;height:36px;border-radius:8px;background:rgba(26,18,16,.12);transition:background .3s}
+.heat i.on{background:var(--red)}
+.heat b{font-family:'Shrikhand';font-size:22px;margin-top:8px}
+.bgrid{display:grid;grid-template-columns:minmax(0,600px) 1fr;gap:40px;margin-top:40px}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:24px;box-shadow:8px 8px 0 var(--ink)}
+.panel h5{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 10px}
+.panel h5:first-child{margin-top:0}
+.panel h5 span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--mute);font-size:13px}
+.bases{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bs{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:10px;text-align:left;font-weight:700;font-size:14px;line-height:1.2}
+.bs small{display:block;font-weight:500;color:var(--mute);margin-top:4px;font-size:12.5px}
+.bs.on{background:var(--ink);color:#fff}.bs.on small{color:#d9cdb6}
+.chilis{display:flex;gap:8px;align-items:center}
+.chilis button{width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-size:20px;line-height:1}
+.chilis button.on{background:var(--red);border-color:var(--red)}
+.chilis span{margin-left:8px;font-weight:700}
+.tops{display:flex;gap:6px;flex-wrap:wrap}
+.tops button{border:2px solid var(--ink);background:#fff;border-radius:30px;padding:7px 12px;font-weight:600;font-size:13px}
+.tops button.on{background:var(--yel)}
+.panel select{border:2px solid var(--ink);border-radius:12px;padding:10px;background:#fff;font-size:14px;font-weight:600}
+.ticket{margin-top:18px;border-top:2px dashed var(--ink);padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ticket .sum{font-size:14px;color:var(--mute);line-height:1.45}.ticket .sum b{color:var(--ink)}
+.b1{background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:14px;padding:13px 18px;font-weight:700;white-space:nowrap;box-shadow:4px 4px 0 var(--ink)}
+.rcpt{display:none;margin-top:16px;background:var(--yel);border:2px solid var(--ink);border-radius:14px;padding:16px}
+.rcpt.on{display:block}
+.rcpt b{font-family:'Shrikhand';font-size:28px;display:block}
+.rcpt span{font-size:14px;line-height:1.5}
+.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;max-width:1000px}
+.lc{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px;box-shadow:5px 5px 0 var(--ink)}
+.lc small{font-weight:700;font-size:12px;letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+.lc b{font-family:'Shrikhand';font-size:24px;display:block;margin:6px 0}
+.lc p{color:var(--mute);font-size:14.5px;line-height:1.45}
+#franchise{background:var(--red);color:#fff}
+#franchise .lede{color:#ffd6e6}
+.cp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;max-width:1000px}
+.cp div{background:rgba(255,255,255,.12);border:2px solid #fff;border-radius:16px;padding:22px}
+.cp b{font-family:'Shrikhand';font-size:38px;display:block}
+.cp span{color:#ffd6e6}
+.fq{margin-top:18px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;max-width:1000px}
+.fq input,.fq select{border:2px solid var(--ink);border-radius:12px;padding:12px;background:#fff;color:var(--ink)}
+.fq button{background:var(--yel);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:12px 18px;font-weight:700}
+.vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px;max-width:900px}
+.vi{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:5px 5px 0 var(--ink)}
+.vi h4{font-family:'Shrikhand';font-size:26px;line-height:1.05}
+.vi p{color:var(--mute);line-height:1.55;margin-top:12px}
+.vi .tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:20px;padding:4px 10px;background:var(--yel);margin-top:18px;border:2px solid var(--ink)}
+.vi.big{grid-column:1/-1;background:var(--ink);color:#fff}.vi.big p{color:#d9cdb6}
+.tl{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink);max-width:1000px}
+.tl div{padding:22px 18px 0 0;position:relative}
+.tl div::before{content:'';position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--ink)}
+.tl div:last-child::before{background:var(--red)}
+.tl b{font-family:'Shrikhand';font-size:22px}
+.tl p{color:var(--mute);font-size:15px;line-height:1.5;margin-top:8px}
+.who{margin-top:60px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px;max-width:1000px}
+.who div{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:26px}
+.who h4{font-family:'Shrikhand';font-size:24px}
+.who p{color:var(--mute);line-height:1.55;margin-top:10px}
+footer{padding:80px 28px 60px;border-top:2px solid var(--ink);background:var(--cream)}
+footer .d{font-size:clamp(36px,5.4vw,80px)}
+footer p{color:var(--mute);margin-top:14px;max-width:680px;line-height:1.55}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:60;transition:transform .35s}
+.toast.on{transform:translate(-50%,0)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (max-width:980px){
+  nav .links{display:none}
+  nav{top:28px;background:rgba(255,240,238,.92);backdrop-filter:blur(12px);padding:10px 16px;border-bottom:2px solid var(--ink)}
+  section{padding:90px 18px}
+  .path,.vis,.who,.bgrid,.locs,.cp,.fq{grid-template-columns:1fr}
+  .tl{grid-template-columns:1fr 1fr;row-gap:26px}
+  .bases{grid-template-columns:1fr 1fr}
+  #hero{align-items:flex-start;padding-top:120px}
+  #hero .col{padding-top:44vh}
+  .mobspace{height:46vh}
+  .pcap{top:auto;bottom:40px;transform:none;left:18px;right:18px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px}
+  .heat{display:none}
+  .ticket{flex-direction:column;align-items:stretch}
+  .lg-only{display:none}
+}
+@media (min-width:981px){.mobspace{display:none}.sm-only{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>.flv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.flv .bs i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}.dips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.town{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;max-width:1000px}.town button{border:2px solid var(--ink);background:#fff;border-radius:30px;padding:9px 14px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}.town button.on{background:var(--yel)}.tcard{margin-top:22px;max-width:620px;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:6px 6px 0 var(--ink)}.tcard b{font-family:"Shrikhand";font-size:30px;display:block}.tcard p{color:var(--mute);line-height:1.5;margin-top:6px}@media (max-width:980px){.flv{grid-template-columns:1fr 1fr}.dips{grid-template-columns:1fr 1fr}}</style>
+<style>.calc{margin-top:40px;max-width:760px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:26px;box-shadow:8px 8px 0 var(--ink)}.calc label{display:flex;justify-content:space-between;font-weight:700;margin:16px 0 8px}.calc label span{color:var(--red)}.calc input[type=range]{width:100%;accent-color:var(--red)}.cout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.cout div{background:var(--cream);border:2px solid var(--ink);border-radius:14px;padding:14px}.cout b{font-family:"Shrikhand";font-size:26px;display:block}.cout span{font-size:13px;color:var(--mute)}.calc small{display:block;margin-top:14px;color:var(--mute)}@media (max-width:980px){.cout{grid-template-columns:1fr}}</style>
+<style>.wheel{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:30px;max-width:1000px}.wheel button{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:10px 8px;font-weight:600;font-size:13px;text-align:left;min-height:56px}.wheel button small{display:block;color:var(--mute);font-weight:500;font-size:11.5px;margin-top:3px}.wheel button.hit{background:var(--yel);transform:translateY(-3px);box-shadow:3px 3px 0 var(--ink)}.wtop{display:flex;gap:10px;align-items:center;margin-top:30px;flex-wrap:wrap}.wtop .b1{box-shadow:4px 4px 0 var(--ink)}.wtop .cats{display:flex;gap:6px;flex-wrap:wrap}.wtop .cats button{border:2px solid var(--ink);background:#fff;border-radius:30px;padding:7px 12px;font-weight:700;font-size:13px}.wtop .cats button.on{background:var(--ink);color:#fff}.jain{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:6px}.jain input{width:20px;height:20px;accent-color:var(--red)}@media (max-width:980px){.wheel{grid-template-columns:1fr 1fr}}</style>
+<style>.open{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:30px;padding:8px 14px;font-weight:700;margin-top:22px}.open i{width:10px;height:10px;border-radius:50%;background:#aaa}.open.on i{background:#2bbf5a;box-shadow:0 0 0 4px rgba(43,191,90,.2)}.viral{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;max-width:1000px}.vr{background:var(--ink);color:#fff;border-radius:20px;padding:22px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--red)}.vr::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 70% 20%,var(--c),transparent 70%);opacity:.75}.vr *{position:relative}.vr small{font-weight:700;letter-spacing:.12em;font-size:11px;color:var(--yel)}.vr b{font-family:Shrikhand;font-size:26px;line-height:1.05;margin-top:6px;display:block}.vr p{color:#f3d9d3;font-size:14px;line-height:1.45;margin-top:8px}.vr button{margin-top:14px;align-self:flex-start;background:var(--yel);border:2px solid #fff;border-radius:12px;padding:8px 12px;font-weight:700;color:var(--ink)}@media (max-width:980px){.viral{grid-template-columns:1fr}}#hero h1{font-size:clamp(54px,7vw,116px);line-height:1.02}h2.d{line-height:1.02}</style>
+</head>
+<body>
+<div class="bgwash"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="concept"><b>Concept by The Beyond Horizon</b> for Drizzle Bar<span class="lg-only">. Not your official site. Your address, hours, the puddle cake, the fettuccine crepe and the sushi crepe are from your Instagram, prices are samples.</span><span class="sm-only">. Menu and hours from your Instagram, prices are samples.</span></div>
+<nav>
+  <div class="logo">DRIZZLE <span>BAR</span></div>
+  <div class="links"><a href="#build">Build a dessert</a><a href="#towns">The viral ones</a><a href="#franchise">Collabs</a></div>
+  <button class="cta" data-go="#build">Order for tonight</button>
+</nav>
+<main>
+<section id="hero" data-k="hero">
+  <div class="wrap"><div class="col">
+    <div class="kick">Coolaroo · open 7 nights, 6pm till midnight</div>
+    <h1 class="d" style="margin-top:14px"><span class="ln"><span>Dessert,</span></span><span class="ln"><span><em>after dark.</em></span></span></h1>
+    <p class="lede">Crepes, waffles, acai and the chocolate puddle cake the whole of Melbourne keeps filming. Build yours and pick it up tonight.</p>
+    <div class="open" id="open"><i></i><span id="opentxt">Checking Melbourne time</span></div>
+    <div class="facts"><div><b>7</b><span>nights a week</span></div><div><b>6–12</b><span>6pm till midnight</span></div><div><b>Coolaroo</b><span>2 Motto Drive</span></div></div>
+  </div></div>
+</section>
+
+<section id="today" data-k="today">
+  <div class="wrap">
+    <h2 class="d">Viral on reels.<br><em>Lost after that.</em></h2>
+    <p class="lede">We followed what someone does after your puddle cake video, on 12 December.</p>
+    <div class="path">
+      <div class="step"><small>The reel</small><h4>They want it now</h4><p>Your videos land late at night. That's exactly when people decide to drive out for dessert.</p></div>
+      <div class="step"><small>Your bio</small><h4>Off to TikTok</h4><p>The only link sends them to TikTok. No menu, no prices, no way to order ahead.</p></div>
+      <div class="step"><small>The drive</small><h4>A guess</h4><p>They can't see what's on tonight or how long the wait is, so some of them never set off.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="spice" data-k="spice">
+  <div class="pcap">
+    <div class="cap on" data-c="0"><div class="n">PUDDLE · 1</div><h3 class="d">The cake.</h3><p>A warm slab in the tray. Scroll and watch the chocolate come.</p></div>
+    <div class="cap" data-c="1"><div class="n">PUDDLE · 2</div><h3 class="d">The flood.</h3><p>Chocolate poured until the whole tray is a puddle.</p></div>
+    <div class="cap" data-c="2"><div class="n">PUDDLE · 3</div><h3 class="d">The scoop.</h3><p>Cookie dough on top and colour everywhere. Now film it.</p></div>
+  </div>
+  <div class="heat" id="heat"><i class="on"></i><i></i><i></i><b id="hl">1</b></div>
+</section>
+
+<section id="build" data-k="order">
+  <div class="wrap">
+    <h2 class="d">Build your<br><em>late-night dessert.</em></h2>
+    <p class="lede">This works. Pick a base, a drizzle and toppings, choose a pickup time tonight, and it's ready when you pull up. Prices are samples.</p>
+    <div class="mobspace" id="ancO"></div>
+    <div class="bgrid">
+      <div class="panel">
+        <h5>Base <span id="fname">Puddle cake</span></h5>
+        <div class="flv bases" id="flv"></div>
+        <h5>Drizzle</h5>
+        <div class="dips bases" id="dips"></div>
+        <h5>Toppings</h5>
+        <div class="tops" id="tops"></div>
+        <h5>Pickup tonight</h5>
+        <select id="spot"></select>
+        <div class="ticket"><div class="sum" id="sum"></div><button class="b1" id="go">Order for pickup</button></div>
+        <div class="rcpt" id="rcpt"><b id="rno">#000</b><span id="rtxt"></span></div>
+      </div>
+      <div></div>
+    </div>
+  </div>
+</section>
+
+<section id="towns" data-k="spots">
+  <div class="wrap">
+    <h2 class="d">The viral ones,<br><em>one tap away.</em></h2>
+    <p class="lede">Your best reels become menu cards. Watch it, then order it, on the same page.</p>
+    <div class="viral">
+      <div class="vr" style="--c:#7a3d1c"><small>MOST FILMED</small><b>Chocolate puddle cake</b><p>The viral one, with the scoopable cookie dough on top.</p><button data-add="0">Add to tonight's order</button></div>
+      <div class="vr" style="--c:#c99a3a"><small>A MELBOURNE FIRST</small><b>Fettuccine crepe</b><p>Your post calls it the first fettuccine crepe place in Melbourne.</p><button data-add="1">Add to tonight's order</button></div>
+      <div class="vr" style="--c:#e2337a"><small>POV</small><b>Sushi crepe</b><p>Crepe rolled and cut like sushi, eaten with chopsticks.</p><button data-add="2">Add to tonight's order</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="franchise" data-k="campus">
+  <div class="wrap">
+    <h2 class="d" style="color:#fff">Collabs,<br>without the DMs.</h2>
+    <p class="lede">Your bio says DM for collabs. A collab page lets creators pick a night, say what they'll film, and land in one list you can say yes to.</p>
+    <div class="cp"><div><b>Creators</b><span>Food pages pick a night and the dish they want to film</span></div><div><b>Events</b><span>Birthdays and parties book a dessert table</span></div><div><b>Brands</b><span>Sponsors and new product drops</span></div></div>
+    <div class="fq"><input id="fn" placeholder="Your name or page"><input id="fc" placeholder="Which night"><select id="ff"><option>Creator</option><option>Event</option><option>Brand</option></select><button id="fb">Send collab request</button></div>
+  </div>
+</section>
+
+<section id="vision" data-k="vision">
+  <div class="wrap">
+    <h2 class="d">Where this goes<br><em>in a year.</em></h2>
+    <p class="lede">The site is the start. The same system can run the counter, the late-night rush and the next store.</p>
+    <div class="vis">
+      <div class="vi big"><div><h4>Your own ordering, not just the apps</h4><p>People order on your site, pay, and pick up. You keep the customer and the margin the delivery apps would take, and the kitchen sees every order on one screen with a pickup time.</p></div><span class="tag">What we'd build first</span></div>
+      <div class="vi"><div><h4>Drop alerts</h4><p>A new viral dessert goes live and your regulars get a text at 8pm.</p></div><span class="tag">Repeat</span></div>
+      <div class="vi"><div><h4>Wait time, live</h4><p>"About 15 minutes right now" on the site, so nobody gives up on the drive.</p></div><span class="tag">Customers</span></div>
+      <div class="vi"><div><h4>Late-night card</h4><p>Every ninth dessert free. Melbourne's night owls come back.</p></div><span class="tag">Loyalty</span></div>
+      <div class="vi"><div><h4>Ready for store two</h4><p>Menu, orders and stock across stores when you open the next one.</p></div><span class="tag">Growth</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan" data-k="plan">
+  <div class="wrap">
+    <h2 class="d">Three months to live.<br><em>Then years together.</em></h2>
+    <div class="tl">
+      <div><b>Month 1</b><p>The site, the menu, the viral cards, live open hours and a link in your bio.</p></div>
+      <div><b>Month 2</b><p>Order and pay for pickup, with a kitchen screen for the rush.</p></div>
+      <div><b>Month 3</b><p>Drop alerts, the late-night card and the collab page.</p></div>
+      <div><b>After that</b><p>We stay on as your tech team for years, into every store you open.</p></div>
+    </div>
+    <div class="who">
+      <div><h4>Who builds it</h4><p>The Beyond Horizon is a software studio. Our CTO is an IIT Roorkee graduate who writes the code himself, with a team that has shipped ordering, inventory and factory systems running in production every day.</p></div>
+      <div><h4>What this page is</h4><p>A working concept made for Drizzle Bar only. Nothing on it is connected to your store yet.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><div class="d">Built for Drizzle Bar, as a concept.</div><p>The Beyond Horizon · thebeyondhorizon.com · Address, hours and the viral desserts are from your Instagram. Prices are samples.</p></div></footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+const mobile=()=>innerWidth<=980;
+const BASE=[['Puddle cake',18,0x6e3d20],['Fettuccine crepe',16,0xe6b562],['Sushi crepe',17,0xe8c07a],['Waffle',14,0xd9993f],['Acai bowl',15,0x5a1f4a],['Milkshake',10,0xf2c9d6]];
+const DRZ=[['Milk choc',0,0x3b1a0b],['White choc',0,0xf5ead6],['Pistachio',3,0x9cbf4a],['Biscoff',2,0xc98a3a]];
+const TOP=[['Cookie dough',0xc99657],['M&Ms',0xe2337a],['Strawberries',0xd8243a],['Oreo',0x222222],['Kinder',0xf2f2f2]];
+/* open now (Melbourne) */
+function openNow(){try{const f=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',hour:'numeric',hour12:false});const h=+f.format(new Date());const on=h>=18;$('#open').classList.toggle('on',on);$('#opentxt').textContent=on?'Open now in Coolaroo, till midnight':'Opens at 6pm tonight, Melbourne time'}catch(e){$('#opentxt').textContent='Open 7 nights, 6pm to 12am'}}openNow();setInterval(openNow,60000);
+/* three: puddle cake tray */
+const canvas=$('#gl');let R=null;try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){}
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.1,100);C.position.set(0,7,10);C.lookAt(0,.4,0);
+if(R){R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture}
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(3,8,5);S.add(key);const pink=new THREE.PointLight(0xff4f9a,10,12);pink.position.set(-3,2,3);S.add(pink);
+const OBJ=new THREE.Group();S.add(OBJ);const inner=new THREE.Group();OBJ.add(inner);
+// foil tray
+const TW=3.4,TD=2.4,TH=.6;
+const trayM=new THREE.MeshStandardMaterial({color:0xeef0f2,metalness:.55,roughness:.28,side:THREE.DoubleSide});
+const tray=new THREE.Group();inner.add(tray);
+const bottom=new THREE.Mesh(new THREE.PlaneGeometry(TW,TD),trayM);bottom.rotation.x=-Math.PI/2;tray.add(bottom);
+[[0,TD/2,0],[0,-TD/2,Math.PI],[TW/2,0,-Math.PI/2],[-TW/2,0,Math.PI/2]].forEach(([x,z,r],i)=>{const w=i<2?TW:TD;const g=new THREE.PlaneGeometry(w+.3,TH);const m=new THREE.Mesh(g,trayM);m.position.set(x,TH/2,z);m.rotation.y=r;m.rotation.x=0;m.rotateX(i<2?(i==0?-.18:-.18):-.18);tray.add(m)});
+// ridged rim
+const rimG=new THREE.Mesh(new THREE.BoxGeometry(TW+.5,.05,TD+.5),trayM);rimG.position.y=TH;rimG.visible=false;tray.add(rimG);
+// cake blocks
+const cakeM=new THREE.MeshStandardMaterial({color:0x6e3d20,roughness:.85});
+const cakes=[];for(let i=0;i<3;i++)for(let j=0;j<2;j++){const c=new THREE.Mesh(new RoundedBoxGeometry(1.0,.42,1.0,3,.08),cakeM);c.position.set(-1.1+i*1.1,.22,-.55+j*1.1);c.rotation.y=(Math.random()-.5)*.15;inner.add(c);cakes.push(c)}
+// chocolate puddle (rising plane)
+const chocM=new THREE.MeshPhysicalMaterial({color:0x3b1a0b,roughness:.12,clearcoat:1,clearcoatRoughness:.1});
+const pud=new THREE.Mesh(new THREE.PlaneGeometry(TW-.05,TD-.05,40,30),chocM);pud.rotation.x=-Math.PI/2;inner.add(pud);
+{const p=pud.geometry.attributes.position;pud.userData.base=p.array.slice()}
+// pour stream
+const streamM=chocM;const stream=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,3,12),streamM);stream.position.set(.3,2,0);inner.add(stream);
+const jug=new THREE.Mesh(new THREE.CylinderGeometry(.35,.3,.7,24),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.3}));jug.position.set(.55,3.6,0);jug.rotation.z=1.1;inner.add(jug);
+// cookie dough scoop + candies
+const scoop=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,6),new THREE.MeshStandardMaterial({color:0xc99657,roughness:.9}));{const p=scoop.geometry.attributes.position;for(let i=0;i<p.count;i++){const v=new THREE.Vector3().fromBufferAttribute(p,i);v.multiplyScalar(1+(Math.sin(v.x*12)+Math.cos(v.z*11)+Math.sin(v.y*9))*.04);p.setXYZ(i,v.x,v.y,v.z)}scoop.geometry.computeVertexNormals()}scoop.scale.set(1,.8,1);inner.add(scoop);
+const chips=new THREE.InstancedMesh(new THREE.ConeGeometry(.05,.07,6),new THREE.MeshStandardMaterial({color:0x3a1d0c}),14);{const o=new THREE.Object3D();for(let i=0;i<14;i++){const v=new THREE.Vector3().setFromSphericalCoords(.42,Math.random()*1.4,Math.random()*6.28);o.position.copy(v);o.lookAt(v.clone().multiplyScalar(2));o.rotateX(Math.PI/2);o.updateMatrix();chips.setMatrixAt(i,o.matrix)}}scoop.add(chips);
+const NC=46;const candy=new THREE.InstancedMesh(new THREE.SphereGeometry(.09,12,8),new THREE.MeshStandardMaterial({roughness:.35}),NC);const cd=[];const CC=[0xe2337a,0xffcf3f,0x2e8fdc,0x2bbf5a,0xff7a1a,0x7a3d1c];
+for(let i=0;i<NC;i++){cd.push({x:(Math.random()-.5)*(TW-.4),z:(Math.random()-.5)*(TD-.4),r:Math.random()*3,c:CC[i%CC.length]});candy.setColorAt(i,new THREE.Color(CC[i%CC.length]))}candy.count=0;inner.add(candy);
+const fl=[];for(let i=0;i<8;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.12,12,8),new THREE.MeshStandardMaterial({color:CC[i%6],roughness:.35}));m.scale.y=.55;m.userData={a:i/8*6.28,r:2.6+Math.random()*.5,y:.6+Math.random()*2,s:.25+Math.random()*.3};inner.add(m);fl.push(m)}
+function shadowTex(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,10,128,128,128);g.addColorStop(0,'rgba(42,23,18,.35)');g.addColorStop(1,'rgba(42,23,18,0)');x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
+const sh=new THREE.Mesh(new THREE.PlaneGeometry(6,4.6),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-.02;inner.add(sh);
+let flood=.0,floodT=.0,load=0,loadT=0,pourA=0,pourT=0;
+
+/* choreography */
+const KEY={hero:[.5,-.5,1],today:[.8,-.7,.7],spice:[.14,-.6,1.05],order:[.55,-.6,.9],spots:[1.12,-.4,.5],campus:[1.12,-.4,.5],vision:[1.1,-.3,.5],plan:[1.1,-.6,.48]};
+const KEYM={hero:[0,1.2,.4],spice:[0,.95,.46]};
+const secs=$$('section[data-k]');let cur={x:3,y:0,s:.4},halfW=4,activeK='hero';
+function pickActive(){const mid=innerHeight*.5;for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid)return s.dataset.k}return activeK}
+function resize(){const w=innerWidth,h=innerHeight;if(R)R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();halfW=Math.tan(THREE.MathUtils.degToRad(C.fov/2))*C.position.distanceTo(new THREE.Vector3(0,.4,0))*C.aspect}
+addEventListener('resize',resize);resize();
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),zp=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3();
+function anchor(el){const r=el.getBoundingClientRect();ndc.set(((r.left+r.width/2)/innerWidth)*2-1,-((r.top+r.height*.65)/innerHeight)*2+1);ray.setFromCamera(ndc,C);ray.ray.intersectPlane(zp,hit);return [hit.x,hit.y-.3,.4]}
+
+/* builder */
+let bi=0,di=0;const tops=new Set(['Cookie dough','M&Ms']);
+function mk(host,arr,idx,set,fmt){arr.forEach((f,i)=>{const e=document.createElement('button');e.className='bs'+(i===idx?' on':'');e.innerHTML=`${f[0]}<small>${fmt(f)}</small>`;e.onclick=()=>{set(i);[...host.children].forEach(x=>x.classList.toggle('on',x===e));sumUp();replay()};host.appendChild(e)})}
+mk($('#flv'),BASE,0,i=>{bi=i;$('#fname').textContent=BASE[i][0];cakeM.color.set(BASE[i][2])},f=>'A$'+f[1]);
+mk($('#dips'),DRZ,0,i=>{di=i;chocM.color.set(DRZ[i][2])},f=>f[1]?'+A$'+f[1]:'included');
+const tp=$('#tops');TOP.forEach(t=>{const b=document.createElement('button');b.textContent=t[0];if(tops.has(t[0]))b.className='on';b.onclick=()=>{tops.has(t[0])?tops.delete(t[0]):tops.add(t[0]);b.classList.toggle('on');sumUp();applyTops()};tp.appendChild(b)});
+function applyTops(){scoop.visible=tops.has('Cookie dough');const cols=TOP.filter(t=>tops.has(t[0])&&t[0]!=='Cookie dough').map(t=>t[1]);cd.forEach((d,i)=>candy.setColorAt(i,new THREE.Color(cols.length?cols[i%cols.length]:d.c)));if(candy.instanceColor)candy.instanceColor.needsUpdate=true;loadT=cols.length?1:0}
+const sp=$('#spot');['6:30 pm','7:00 pm','7:30 pm','8:00 pm','8:30 pm','9:00 pm','9:30 pm','10:00 pm','10:30 pm','11:00 pm','11:30 pm'].forEach(s=>{const o=document.createElement('option');o.textContent=s;sp.appendChild(o)});sp.value='9:00 pm';
+const total=()=>BASE[bi][1]+DRZ[di][1]+tops.size*2;
+function sumUp(){$('#sum').innerHTML=`<b>${BASE[bi][0]}</b>, ${DRZ[di][0].toLowerCase()} drizzle<br>${[...tops].join(', ')||'no toppings'}<br><b>A$${total()}</b> · sample prices`}
+function replay(){floodT=0;loadT=0;setTimeout(()=>{floodT=1},250);setTimeout(()=>applyTops(),1400)}
+$('#go').onclick=()=>{const no=Math.floor(100+Math.random()*899);$('#rno').textContent='#'+no+' · '+sp.value;$('#rtxt').innerHTML=`${BASE[bi][0]} with ${DRZ[di][0].toLowerCase()}, ready at ${sp.value} at 2 Motto Drive. Sample order.`;$('#rcpt').classList.add('on');toast('Order #'+no+' for '+sp.value+' (sample)');replay()};
+sumUp();
+$$('[data-add]').forEach(b=>b.onclick=()=>{const i=+b.dataset.add;$$('#flv .bs')[i].click();toast(BASE[i][0]+' set in your order (sample)')});
+$('#fb').onclick=()=>{const n=$('#fn').value.trim(),c=$('#fc').value.trim();if(!n||!c){toast('Add your name and a night');return}toast($('#ff').value+' collab request for '+c+' sent (sample)')};
+
+/* scroll */
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+$$('[data-go]').forEach(b=>b.onclick=()=>lenis.scrollTo(b.dataset.go,{offset:-80}));$$('nav .links a').forEach(a=>a.onclick=e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'),{offset:-80})});
+gsap.from('#hero h1 .ln span',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.12,delay:.2});
+gsap.from('#hero .lede,#hero .facts,#hero .kick,#hero .open',{opacity:0,y:20,duration:.9,delay:.5,stagger:.1});
+let stage=-1;floodT=1;loadT=1;applyTops();
+ScrollTrigger.create({trigger:'#spice',start:'top top',end:'+=170%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;floodT=Math.min(1,Math.max(0,(p-.2)/.4));pourT=p>.2&&p<.62?1:0;loadT=Math.min(1,Math.max(0,(p-.68)/.25));scoop.visible=p>.7;const sg=p<.34?0:p<.68?1:2;$$('#heat i').forEach((x,i)=>x.classList.toggle('on',i<=sg));$('#hl').textContent=sg+1;if(sg!==stage){stage=sg;$$('.pcap .cap').forEach(c=>c.classList.toggle('on',+c.dataset.c===sg))}},onLeave:()=>{pourT=0;floodT=1;applyTops()},onLeaveBack:()=>{stage=-1;pourT=0;floodT=1;applyTops()}});
+gsap.utils.toArray('.step,.vi,.tl div,.cp div,.vr').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+
+/* loop */
+const clock=new THREE.Clock();const od=new THREE.Object3D();
+function frame(){requestAnimationFrame(frame);if(!R||document.hidden)return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ activeK=pickActive();const k=KEY[activeK];let tx=k[0]*halfW,ty=k[1],ts=k[2];
+ if(mobile()){if(activeK==='order'){const a=anchor($('#ancO'));tx=a[0];ty=a[1];ts=a[2]}else if(KEYM[activeK]){tx=0;ty=KEYM[activeK][1];ts=KEYM[activeK][2]}else ts=.001}
+ const kk=1-Math.exp(-dt*3);cur.x+=(tx-cur.x)*kk;cur.y+=(ty-cur.y)*kk;cur.s+=(ts-cur.s)*kk;OBJ.position.set(cur.x,cur.y,0);OBJ.scale.setScalar(cur.s);
+ inner.rotation.y=-.35+Math.sin(t*.25)*.15;
+ const l=Math.min(1,dt*2.5);flood+=(floodT-flood)*l;load+=(loadT-load)*l;pourA+=(pourT-pourA)*Math.min(1,dt*5);
+ const ph=.06+flood*.33;pud.position.y=ph;pud.visible=flood>.02;
+ {const p=pud.geometry.attributes.position,b=pud.userData.base;for(let i=0;i<p.count;i++){const x=b[i*3],y=b[i*3+1];p.setZ(i,Math.sin(x*3+t*2)*Math.cos(y*3+t*1.6)*.015*(1+pourA*2))}p.needsUpdate=true}
+ stream.visible=jug.visible=pourA>.05;stream.scale.y=pourA;stream.position.y=ph+1.5*pourA;
+ const ld=Math.round(load*NC);candy.count=ld;for(let i=0;i<ld;i++){const d=cd[i];od.position.set(d.x,ph+.05,d.z);od.rotation.set(d.r,d.r*2,0);od.scale.set(1,.55,1);od.updateMatrix();candy.setMatrixAt(i,od.matrix)}candy.instanceMatrix.needsUpdate=true;
+ scoop.position.set(.2,ph+.28,.1);scoop.rotation.y=t*.4;
+ fl.forEach(m=>{const u=m.userData;m.position.set(Math.cos(u.a+t*u.s)*u.r,u.y+Math.sin(t+u.a)*.15,Math.sin(u.a+t*u.s)*u.r*.7);m.rotation.y+=dt});
+ R.render(S,C)}
+frame();
+</script>
+</body>
+</html>
