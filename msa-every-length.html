@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Sports Academy, every length counted · a working demo by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04141f;--ink:#effaff;--mute:#93b3c2;--gold:#ffc94a;--red:#ff4d5e;--cy:#4fe3ff;--line:rgba(239,250,255,.13);--glass:rgba(4,20,31,.8)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;width:100vw;height:100vh;display:block}
+.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(110% 90% at 50% 40%,transparent 38%,rgba(4,20,31,.94) 100%)}
+main{position:relative;z-index:2}
+h1,h2,h3{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:700;letter-spacing:.005em;text-transform:uppercase}
+h1{font-size:clamp(54px,10vw,148px);line-height:.86;font-weight:900}
+h2{font-size:clamp(38px,5.6vw,76px);line-height:.92}
+h3{font-size:25px;line-height:1.05}
+em{font-style:normal;color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{position:relative;padding:120px 0}
+.scrim{background:linear-gradient(180deg,rgba(4,20,31,0),rgba(4,20,31,.86) 16%,rgba(4,20,31,.86) 84%,rgba(4,20,31,0))}
+.kicker{font:600 11px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--cy)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:linear-gradient(180deg,rgba(4,20,31,.92),transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+nav b{font:900 22px 'Big Shoulders Display';letter-spacing:.06em;text-transform:uppercase}nav b i{font-style:normal;color:var(--gold)}nav span{font-size:12px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--gold);color:var(--ink);background:rgba(255,201,74,.08);padding:13px 22px;border-radius:999px;font:600 14px Inter;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold);color:#1a1300}.btn.solid{background:var(--gold);color:#1a1300}
+#hero{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:12vh}
+#hero p{max-width:590px;margin:26px 0 34px;font-size:18px;color:var(--mute)}
+.lane{display:inline-block;font:700 13px Inter;letter-spacing:.2em;color:#1a1300;background:var(--gold);padding:4px 10px;border-radius:4px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.stat{background:rgba(4,20,31,.92);padding:30px 24px}.stat b{display:block;font:900 64px/1 'Big Shoulders Display';color:var(--ink)}.stat span{font-size:13px;color:var(--mute)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;padding:16px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 36s linear infinite;font:700 30px 'Big Shoulders Display';text-transform:uppercase;letter-spacing:.04em;color:var(--cy)}
+.marquee i{font-style:normal;color:var(--red);margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:60px}.pin{position:sticky;top:120px;align-self:start}
+.gap{background:rgba(4,20,31,.82);border-left:3px solid var(--line);border-radius:0 16px 16px 0;padding:24px 24px 24px 28px;margin-bottom:34px;opacity:.3;transition:.5s}
+.gap.on{opacity:1;border-color:var(--red)}.gap .n{font:700 15px Inter;letter-spacing:.2em;color:var(--red)}
+.gap p{color:var(--mute);margin-top:8px}.gap .fix{margin-top:12px;color:var(--gold);font-size:14px}
+.dead{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#20303c;padding:14px 16px;font-size:13px}.dead b{display:block;font-size:15px;margin-bottom:2px}.dead small{color:#7a8a96}
+.prod{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;margin-top:40px}.prod>*{min-width:0}
+.phone{width:100%;max-width:380px;background:#0a2230;border:1px solid rgba(79,227,255,.25);border-radius:38px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.screen{border-radius:28px;background:linear-gradient(180deg,#0d2c3d,#071a26);min-height:620px;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;padding:12px 20px 6px;font-size:11px;color:var(--mute)}
+.stage{padding:8px 18px 20px}
+.q{font:700 26px/1 'Big Shoulders Display';text-transform:uppercase;margin:6px 0 12px}
+.q.s{font-size:19px;margin-top:14px}
+.opts{display:grid;gap:8px}.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:transparent;color:var(--ink);font:500 14px Inter;cursor:pointer;text-align:left}.opt:hover,.opt.on{border-color:var(--gold)}.opt small{display:block;color:var(--mute);font-size:12px;font-weight:400}.opt span{font-size:12px;color:var(--gold);white-space:nowrap}
+.inst{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.inst button{padding:12px 6px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:500 13px Inter;cursor:pointer}.inst button i{display:block;font-style:normal;font-size:22px}.inst button.on{border-color:var(--gold);background:rgba(255,201,74,.1)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}.slot{padding:9px 0;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:12.5px;cursor:pointer;background:transparent;color:var(--ink)}.slot:hover{border-color:var(--gold)}.slot.busy{opacity:.25;text-decoration:line-through;pointer-events:none}
+.coach{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;margin:8px 0}.coach .a{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--cy),var(--gold));display:grid;place-items:center;font:900 19px 'Big Shoulders Display';color:#04141f;flex:none}.coach small{display:block;color:var(--mute);font-size:12px}
+.msg{background:#123446;border-radius:16px;border-bottom-left-radius:4px;padding:11px 13px;font-size:13.5px;margin:8px 0;max-width:94%;animation:pop .35s}.msg .t{display:block;font-size:10px;color:var(--mute);margin-top:3px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.pool{position:relative;height:92px;margin:10px 0;border-radius:10px;background:linear-gradient(180deg,#0f5f7d,#0b4a63);overflow:hidden;border:1px solid rgba(79,227,255,.3)}
+.pool:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.12) calc(10% - 1px) 10%)}
+.pool .rope{position:absolute;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,#fff 8px 16px);opacity:.7}
+.pool .me{position:absolute;top:38px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold);transform:translateX(-50%);transition:left .9s cubic-bezier(.4,0,.2,1)}
+.skills{display:grid;gap:5px;margin:8px 0}.sk{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--mute)}.sk i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:11px}.sk.on{color:var(--ink)}.sk.on i{background:var(--gold);border-color:var(--gold);color:#1a1300}
+.pk{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:4px 0}.pk b{color:var(--ink)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gold));transition:width .6s}
+.badge{border-radius:18px;padding:18px;background:radial-gradient(120% 120% at 20% 0%,#2b6f8a,#0b2b3c);border:1px solid rgba(255,201,74,.6);margin:8px 0;text-align:center}.badge small{color:var(--gold);font-size:10px;letter-spacing:.2em}.badge b{display:block;font:900 54px/1 'Big Shoulders Display';color:var(--gold);margin:6px 0 2px}
+.note{font-size:11.5px;color:var(--mute);margin-top:10px}
+.console{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.rail{display:flex}.st{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--mute);position:relative;padding-top:24px}
+.st:before{content:"";position:absolute;top:4px;left:50%;width:12px;height:12px;border-radius:50%;border:2px solid rgba(239,250,255,.25);transform:translateX(-50%)}
+.st.done{color:var(--ink)}.st.done:before{background:var(--cy);border-color:var(--cy)}.st.now{color:var(--gold)}.st.now:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px var(--gold)}
+.drawer{border:1px dashed rgba(255,201,74,.45);border-radius:16px;padding:16px;font-size:13.5px;color:var(--mute)}.drawer b{color:var(--ink)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(4,20,31,.55)}.box h4{font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--cy);margin-bottom:12px}
+.fi{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;animation:pop .4s}.fi span{color:var(--mute);white-space:nowrap}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}.k b{display:block;font:900 30px 'Big Shoulders Display';color:var(--ink)}
+.vbar{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:12px;padding:4px 0}.vbar div{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.vbar div i{display:block;height:100%;background:var(--cy);transition:width .6s}.vbar span{color:var(--mute);text-align:right}
+.track{display:flex;gap:20px;overflow-x:auto;padding:40px 28px 20px;scroll-snap-type:x mandatory}.track>.mod:first-child{margin-left:max(0px,calc((100vw - 1180px)/2))}
+.mod{flex:0 0 330px;scroll-snap-align:start;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:350px}
+.mod .vis{height:140px;border-radius:14px;background:rgba(4,20,31,.6);border:1px solid var(--line);margin:16px 0;overflow:hidden}.mod p{color:var(--mute);font-size:14px}.mod .num{font:700 13px Inter;letter-spacing:.2em;color:var(--red)}
+.yr{display:grid;grid-template-columns:150px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line);opacity:.3;transition:.5s}.yr.on{opacity:1}
+.yr b{font:900 66px/1 'Big Shoulders Display';color:var(--gold)}.yr ul{list-style:none}.yr li{padding:6px 0 6px 22px;position:relative}.yr li:before{content:"";position:absolute;left:0;top:13px;width:10px;height:3px;background:var(--cy)}.yr li small{display:block;color:var(--mute);font-size:13.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}.how div{border-top:3px solid var(--gold);padding-top:18px}.how p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.letter{max-width:720px;margin:0 auto;background:#f3fbff;color:#0b2230;border-radius:6px;padding:56px 60px;font:400 18px/1.75 Georgia,serif;box-shadow:0 40px 100px rgba(0,0,0,.5);border-top:8px solid var(--gold)}.letter p{margin-bottom:16px}.letter .sig{font:900 34px 'Big Shoulders Display';text-transform:uppercase;margin-top:24px}
+footer{position:relative;z-index:2;text-align:center;padding:60px 20px 80px;color:var(--mute);font-size:12.5px;max-width:900px;margin:0 auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,160px);z-index:9;background:var(--gold);color:#1a1300;padding:12px 20px;border-radius:999px;font:600 14px Inter;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:10px}.pin{position:relative;top:0}.prod{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}.cg{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:1fr}.yr{grid-template-columns:1fr;gap:8px}.letter{padding:36px 26px;font-size:16.5px}section{padding:90px 0}.wrap{padding:0 20px}.stat b{font-size:46px}nav span{display:none}.st{font-size:9.5px}.vbar{grid-template-columns:90px 1fr 40px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="vign"></div>
+<nav><b>My Sports <i>Academy</i></b><span>A working demo by The Beyond Horizon</span></nav>
+<main>
+<section id="hero" data-cam="hero"><div class="wrap">
+ <div class="lane">LANE 4 · DUBAI</div>
+ <div class="kicker">My Sports Academy · My Swim Club · My Netball Club</div>
+ <h1>Every length,<br><em>counted.</em></h1>
+ <p>Behind this page is a pool. The swimmers in it never stop. One of them is gold, and she only swims when a child actually comes to a lesson. This is My Sports Academy when every parent can see each length, each skill and each stage, from the first free trial to the squad.</p>
+ <a class="btn solid" href="#layla">Follow one swimmer's year</a>
+</div></section>
+
+<section id="stakes" data-cam="stakes" class="scrim"><div class="wrap">
+ <div class="kicker">What MSA has built</div>
+ <h2>Fourteen years of teaching<br>Dubai to <em>swim</em>.</h2>
+ <div class="stats">
+  <div class="stat"><b data-c="14">0</b><span>years in the region, as MSA says</span></div>
+  <div class="stat"><b data-c="3">0</b><span>Olympic gold medals, now behind your programmes with Stephanie Rice</span></div>
+  <div class="stat"><b data-c="3">0</b><span>school venues on your current posts, JBS Al Wasl, Brighton College and DBS Mira</span></div>
+  <div class="stat"><b data-c="15000">0</b><span>followers across your Facebook and Instagram</span></div>
+ </div>
+ </div>
+ <div class="marquee"><div>Learn to swim <i>/</i> Water safety <i>/</i> Squads <i>/</i> Galas <i>/</i> Netball <i>/</i> Swim England approved <i>/</i> Dubai Open <i>/</i> Learn to swim <i>/</i> Water safety <i>/</i> Squads <i>/</i> Galas <i>/</i> Netball <i>/</i> Swim England approved <i>/</i> Dubai Open <i>/</i></div></div>
+</section>
+
+<section id="gaps" data-cam="gaps" class="scrim"><div class="wrap split">
+ <div class="pin"><div class="kicker">Where the lengths go uncounted</div><h2>A champion on the team,<br><em>and nowhere to land</em>.</h2><p style="color:var(--mute);margin-top:16px">We went through your website, your Facebook and Instagram, and how a parent books a trial today.</p></div>
+ <div>
+  <div class="gap"><div class="n">01</div><h3>Your website is offline right now</h3><p>A parent who reads about Stephanie Rice joining MSA and searches for you lands on this.</p><div class="dead"><b>This domain isn't connected to a site</b><small>mysportsacademydubai.com · as it showed on 12 December 2026</small></div><div class="fix">A site that books the free trial itself, in English and Arabic, and never goes dark.</div></div>
+  <div class="gap"><div class="n">02</div><h3>Every family enters through one phone</h3><p>Trials, venues, times and questions all arrive on a WhatsApp number. Two different numbers are published. When the person holding that phone is on the pool deck, the enquiry waits.</p><div class="fix">Trial booking with a real free slot at the right venue, and WhatsApp kept for the human part.</div></div>
+  <div class="gap"><div class="n">03</div><h3>Parents pay for progress they cannot see</h3><p>A child swims for a term. The parent sees an invoice and a smile, and learns the stage only when a coach has time to say it on the side of the pool.</p><div class="fix">Skills ticked by the coach after lessons, stages and badges in the family app.</div></div>
+  <div class="gap"><div class="n">04</div><h3>Your pools belong to schools</h3><p>A school event, an exam week or a holiday closes a venue. Every family in that slot has to be told, and every lesson moved, by message.</p><div class="fix">Venue closures pushed to the families affected, with make-ups offered at your other pools.</div></div>
+ </div>
+</div></section>
+
+<section id="layla" data-cam="layla" class="scrim"><div class="wrap">
+ <div class="kicker">The working part · tap through it</div>
+ <h2>Follow Layla's first year,<br>from a free trial to <em>her first gala</em>.</h2>
+ <p style="color:var(--mute);margin-top:14px;max-width:680px">Left is her dad's phone. Right is what your team sees. Behind the page, every lesson Layla comes to is one length for the gold swimmer in lane four.</p>
+ <div class="prod">
+  <div class="phone"><div class="screen"><div class="sbar"><span>16:40</span><span>MSA app · sample</span></div><div class="stage" id="stage"></div></div></div>
+  <div class="console">
+   <div class="rail" id="rail"></div>
+   <div class="drawer" id="drawer"></div>
+   <div class="cg">
+    <div class="box"><h4>MSA today</h4><div class="k" id="kpi"></div></div>
+    <div class="box"><h4>Venues this week</h4><div id="ven"></div></div>
+    <div class="box"><h4>Coach Dimitrije's groups</h4><div id="grp"></div></div>
+    <div class="box"><h4>Live</h4><div id="feed"></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="mods" data-cam="mods">
+ <div class="wrap"><div class="kicker">Everything MSA runs on</div><h2>Six systems around <em>one swimmer</em>.</h2><p style="color:var(--mute);margin-top:14px">Drag sideways.</p></div>
+ <div class="track">
+  <div class="mod"><span class="num">01</span><h3>A site that books trials</h3><div class="vis"><canvas class="mv" data-k="site"></canvas></div><p>Sport, age and nearest venue in three taps, a real free slot, and the trial is booked before the parent closes the tab.</p></div>
+  <div class="mod"><span class="num">02</span><h3>The family account</h3><div class="vis"><canvas class="mv" data-k="fam"></canvas></div><p>Every child, sport, venue, coach and term in one place, swim and netball together.</p></div>
+  <div class="mod"><span class="num">03</span><h3>Skills and stages</h3><div class="vis"><canvas class="mv" data-k="skill"></canvas></div><p>Coaches tick skills from the pool deck on a phone. Parents watch the stage fill, badges arrive on their own.</p></div>
+  <div class="mod"><span class="num">04</span><h3>Venue calendar</h3><div class="vis"><canvas class="mv" data-k="ven"></canvas></div><p>School closures and pool times for every venue, and the families affected told and moved in one go.</p></div>
+  <div class="mod"><span class="num">05</span><h3>Term renewals</h3><div class="vis"><canvas class="mv" data-k="ren"></canvas></div><p>The next term with the same coach and slot held, sent before the current one ends, paid in one tap.</p></div>
+  <div class="mod"><span class="num">06</span><h3>Squad pathway</h3><div class="vis"><canvas class="mv" data-k="squad"></canvas></div><p>Learn to swim, development, squad, gala. Times recorded, invitations sent, the Dubai Open on the calendar.</p></div>
+ </div>
+</section>
+
+<section id="future" data-cam="future" class="scrim"><div class="wrap">
+ <div class="kicker">MSA, three years from now</div>
+ <h2>The academy where Dubai's<br><em>next champions</em> start.</h2>
+ <div style="margin-top:48px">
+  <div class="yr"><b>2027</b><ul><li>The MSA family app<small>Trials, terms, skills, stages, badges, make-ups and galas for every child, swim and netball, in English and Arabic.</small></li><li>MSA Membership<small>A monthly plan instead of a term, so swimmers never stop between terms and revenue arrives on the first of every month.</small></li></ul></div>
+  <div class="yr"><b>2028</b><ul><li>Stroke analysis from a phone clip<small>A coach films ten seconds on the pool deck. The app marks the kick, the catch and the breathing, and the parent sees what changed since last month.</small></li><li>Schools buy MSA, not just pool time<small>A portal for PE departments to run their swimming through MSA, with every pupil's water safety record in one place.</small></li></ul></div>
+  <div class="yr"><b>2029</b><ul><li>The MSA curriculum as a product<small>The programme built with an Olympic champion, licensed to clubs and schools across the Gulf, running on your system.</small></li><li>From a free trial to the podium<small>Every MSA swimmer with a record from their first length, and the squad picking from data, not memory.</small></li></ul></div>
+ </div>
+</div></section>
+
+<section id="how" data-cam="how"><div class="wrap">
+ <div class="kicker">How we would work with MSA</div>
+ <h2>Not a vendor.<br><em>Your tech team, for years.</em></h2>
+ <div class="how">
+  <div><h3>Start where families arrive</h3><p>The website and trial booking first, because every parent who searches for you today finds nothing, and that costs trials every day.</p></div>
+  <div><h3>Working software every two weeks</h3><p>Your coaches and front desk use real screens from the first month and tell us what to change.</p></div>
+  <div><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who still writes the code himself, with a team behind him that has built production systems for years.</p></div>
+ </div>
+</div></section>
+
+<section id="letter" data-cam="letter"><div class="wrap"><div class="letter">
+ <p>Dear Coach Dimitrije and the My Sports Academy team,</p>
+ <p>Fourteen years of teaching children in Dubai to swim, a Dubai Open win, and now Stephanie Rice behind your programmes. Very few academies in the UAE can say that.</p>
+ <p>What is missing is the part around the pool. The website a parent finds when they search for you, the trial that waits on one phone, the progress a parent never sees, the lessons lost when a school closes its pool. That is what we build, and we would like to build it with you for years.</p>
+ <p>If one part of this page made you think "we need that", tell me which one and we will start there.</p>
+ <p class="sig">Mohit</p><p style="font-size:15px;margin:0">The Beyond Horizon</p>
+</div></div></section>
+</main>
+<footer>Built for My Sports Academy Dubai by The Beyond Horizon. Years in the region, venues, the Stephanie Rice partnership, the Dubai Open result and the website status are taken from MSA's own posts, Khaleej Times and the live domain. Child, parent and coach group names, times, stages and counts are sample data.</footer>
+<div class="toast" id="toast"></div>
+<script type="module">
+import * as THREE from 'three';
+history.scrollRestoration='manual';scrollTo(0,0);
+const mob=matchMedia('(max-width:900px)').matches;const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3000)};
+/* ---------- 3D: the pool ---------- */
+const R=new THREE.WebGLRenderer({canvas:$('#bg'),antialias:!mob});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.6));R.setSize(innerWidth,innerHeight);R.setClearColor(0x04141f);
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x04141f,.018);const C=new THREE.PerspectiveCamera(44,innerWidth/innerHeight,.1,300);
+S.add(new THREE.AmbientLight(0x6aa8c0,.7));const sun=new THREE.DirectionalLight(0xfff1d0,1.6);sun.position.set(20,40,10);S.add(sun);const pl=new THREE.PointLight(0x4fe3ff,50,60);pl.position.set(-10,6,0);S.add(pl);
+const L=50,W=25,LANES=8,LW=W/LANES;
+const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.3,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+// pool floor with caustics drawn on a canvas
+const fc=document.createElement('canvas');fc.width=1024;fc.height=512;const fg=fc.getContext('2d');const ftex=new THREE.CanvasTexture(fc);ftex.colorSpace=THREE.SRGBColorSpace;
+function drawFloor(t){fg.fillStyle='#2fa6c4';fg.fillRect(0,0,1024,512);fg.strokeStyle='rgba(255,255,255,.07)';fg.lineWidth=1;for(let x=0;x<1024;x+=16){fg.beginPath();fg.moveTo(x,0);fg.lineTo(x,512);fg.stroke()}for(let y=0;y<512;y+=16){fg.beginPath();fg.moveTo(0,y);fg.lineTo(1024,y);fg.stroke()}
+ fg.strokeStyle='rgba(255,255,255,.22)';fg.lineWidth=2.2;for(let i=0;i<70;i++){const cx=(i*137.5)%1024,cy=(i*71.3)%512;fg.beginPath();for(let a=0;a<6.3;a+=.5){const r=26+Math.sin(a*3+t*1.4+i)*9;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.8;a?fg.lineTo(x,y):fg.moveTo(x,y)}fg.closePath();fg.stroke()}
+ fg.fillStyle='#0b3a52';for(let l=0;l<LANES;l++){const y=(l+.5)/LANES*512;fg.fillRect(40,y-5,944,10);fg.fillRect(40,y-22,10,44);fg.fillRect(974,y-22,10,44)}ftex.needsUpdate=true}
+drawFloor(0);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(L,W),new THREE.MeshBasicMaterial({map:ftex}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.2;S.add(floor);
+// pool walls and deck
+const wallM=new THREE.MeshStandardMaterial({color:0x1f8fae,roughness:.6});[[L,2.4,.3,0,-1.1,-W/2],[L,2.4,.3,0,-1.1,W/2],[.3,2.4,W,-L/2,-1.1,0],[.3,2.4,W,L/2,-1.1,0]].forEach(a=>{const m=new THREE.Mesh(new THREE.BoxGeometry(a[0],a[1],a[2]),wallM);m.position.set(a[3],a[4],a[5]);S.add(m)});
+const deck=new THREE.Mesh(new THREE.PlaneGeometry(L+24,W+24),new THREE.MeshStandardMaterial({color:0xd9e4e8,roughness:.9}));deck.rotation.x=-Math.PI/2;deck.position.y=.05;S.add(deck);const hole=new THREE.Mesh(new THREE.PlaneGeometry(L,W),new THREE.MeshBasicMaterial({color:0x04141f}));
+// cut the deck visually: draw deck as 4 strips instead
+S.remove(deck);const dM=new THREE.MeshStandardMaterial({color:0xcfdde2,roughness:.9});[[L+24,12,0,-W/2-6],[L+24,12,0,W/2+6],[12,W,-L/2-6,0],[12,W,L/2+6,0]].forEach(a=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(a[0],a[1]),dM);m.rotation.x=-Math.PI/2;m.position.set(a[2],.05,a[3]);S.add(m)});
+// starting blocks
+const blockM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5});for(let l=0;l<LANES;l++){const z=-W/2+(l+.5)*LW;const b=new THREE.Mesh(new THREE.BoxGeometry(1.4,.8,1.6),blockM);b.position.set(-L/2-1.2,.45,z);S.add(b);const n=document.createElement('canvas');n.width=n.height=64;const g=n.getContext('2d');g.fillStyle=l===3?'#ffc94a':'#0b3a52';g.fillRect(0,0,64,64);g.fillStyle=l===3?'#1a1300':'#fff';g.font='bold 44px sans-serif';g.textAlign='center';g.fillText(l+1,32,48);const s=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(n)}));s.position.set(-L/2-1.92,.5,z);s.rotation.y=-Math.PI/2;S.add(s)}
+// water surface
+const SEG=mob?60:110;const wg=new THREE.PlaneGeometry(L,W,SEG,Math.round(SEG/2));wg.rotateX(-Math.PI/2);const wp=wg.attributes.position;const wx=new Float32Array(wp.count),wz=new Float32Array(wp.count);for(let i=0;i<wp.count;i++){wx[i]=wp.getX(i);wz[i]=wp.getZ(i)}
+const water=new THREE.Mesh(wg,new THREE.MeshPhysicalMaterial({color:0x26b6d6,roughness:.08,metalness:.1,transparent:true,opacity:.55,clearcoat:1,side:THREE.DoubleSide}));water.position.y=-.35;S.add(water);
+// lane ropes: instanced floats
+const NB=mob?70:110;const rope=new THREE.InstancedMesh(new THREE.SphereGeometry(.17,8,6),new THREE.MeshStandardMaterial({roughness:.4}),NB*(LANES-1));const dummy=new THREE.Object3D();const col=new THREE.Color();let ri=0;
+for(let r=1;r<LANES;r++){const z=-W/2+r*LW;for(let b=0;b<NB;b++){const x=-L/2+(b+.5)*(L/NB);dummy.position.set(x,-.32,z);dummy.updateMatrix();rope.setMatrixAt(ri,dummy.matrix);const end=b<8||b>=NB-8;rope.setColorAt(ri,col.set(end?0xff4d5e:(b%2?0xffffff:0x2b6cff)));ri++}}S.add(rope);
+// swimmers
+const capG=new THREE.CapsuleGeometry(.32,1.5,6,10);capG.rotateZ(Math.PI/2);
+const swimmers=[];for(let l=0;l<LANES;l++){const me=l===3;const m=new THREE.Mesh(capG,new THREE.MeshStandardMaterial({color:me?0xffc94a:0xeaf6ff,emissive:me?0xffc94a:0x4fe3ff,emissiveIntensity:me?.7:.15,roughness:.4}));const z=-W/2+(l+.5)*LW;m.position.set(-L/2+2,-.45,z);S.add(m);
+ const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:me?0xffc94a:0x4fe3ff,transparent:true,opacity:me?.9:.35,blending:THREE.AdditiveBlending,depthWrite:false}));glow.scale.set(me?5:3,me?5:3,1);S.add(glow);
+ swimmers.push({m,glow,z,me,x:-L/2+2+Math.random()*(L-4),dir:Math.random()<.5?1:-1,sp:.06+Math.random()*.05,target:null})}
+const gold=swimmers[3];gold.x=-L/2+2;gold.dir=1;
+// wake particles
+const NW=mob?300:600;const wkP=new Float32Array(NW*3);const wkA=[];for(let i=0;i<NW;i++){wkA.push({life:0});wkP[i*3+1]=-99}
+const wkG=new THREE.BufferGeometry();wkG.setAttribute('position',new THREE.BufferAttribute(wkP,3));S.add(new THREE.Points(wkG,new THREE.PointsMaterial({map:tex,size:.55,color:0xffffff,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false})));let wi=0;
+function wake(x,z,g){const a=wkA[wi];a.life=1;a.x=x;a.z=z;a.vx=(Math.random()-.5)*.04;a.vz=(Math.random()-.5)*.05;a.g=g;wi=(wi+1)%NW}
+// rings
+const rings=[];function ring(x,z,c){const r=new THREE.Mesh(new THREE.RingGeometry(.6,.78,48),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.95,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));r.position.set(x,-.25,z);r.rotation.x=-Math.PI/2;S.add(r);rings.push({r,t:0})}
+// lap markers above lane 4: lights for lengths swum
+const NL=24;const marks=[];for(let i=0;i<NL;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xffc94a,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(1.2,1.2,1);s.position.set(-L/2+2+i*((L-4)/(NL-1)),3.2,gold.z);S.add(s);marks.push(s)}
+let lengths=0,queued=0;
+window.__length=()=>{lengths++;queued++;const m=marks[Math.min(NL-1,lengths-1)];if(m){m.material.opacity=.95;m.scale.set(1.8,1.8,1)}};
+window.__badge=()=>{for(let i=0;i<5;i++)setTimeout(()=>ring(gold.x+(Math.random()-.5)*6,gold.z+(Math.random()-.5)*4,i%2?0xffc94a:0x4fe3ff),i*160)};
+window.__reset=()=>{lengths=0;queued=0;marks.forEach(m=>{m.material.opacity=.12;m.scale.set(1.2,1.2,1)});gold.x=-L/2+2;gold.dir=1;gold.target=null};
+window.__lengths=()=>lengths;
+const CAM={hero:{p:[-38,14,26],l:[0,-1,0]},stakes:{p:[0,46,8],l:[0,0,0]},gaps:{p:[34,10,24],l:[6,-1,0]},layla:{p:[-10,12,24],l:[2,-1,-1]},mods:{p:[30,6,-30],l:[0,-1,0]},future:{p:[0,60,40],l:[0,0,-4]},how:{p:[-44,6,-20],l:[0,-1,0]},letter:{p:[0,80,1],l:[0,0,0]}};
+let mode='hero';const pT=new THREE.Vector3(...CAM.hero.p),lT=new THREE.Vector3(...CAM.hero.l),lk=lT.clone();C.position.copy(pT);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mode=e.target.dataset.cam;pT.set(...CAM[mode].p);lT.set(...CAM[mode].l);if(mob&&mode!=='letter'){pT.multiplyScalar(1.25)}}}),{threshold:.35});document.querySelectorAll('[data-cam]').forEach(s=>io.observe(s));
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+const v3=new THREE.Vector3();let lastF=0;
+function tick(now){const t=now/1000;C.position.lerp(v3.set(pT.x+mx*4,pT.y-my*3,pT.z),.03);lk.lerp(lT,.04);C.lookAt(lk);
+ for(let i=0;i<wp.count;i++){const x=wx[i],z=wz[i];wp.setY(i,Math.sin(x*.35+t*1.3)*.08+Math.sin(z*.6-t*1.1)*.06+Math.sin((x+z)*.9+t*2)*.03)}wp.needsUpdate=true;wg.computeVertexNormals();
+ if(t-lastF>.12){drawFloor(t);lastF=t}
+ swimmers.forEach(s=>{if(s.me){if(s.target===null&&queued>0){queued--;s.target=s.dir>0?L/2-2:-L/2+2}if(s.target!==null){const d=s.target-s.x;const st=Math.sign(d)*Math.min(Math.abs(d),queued>2?.9:.32);s.x+=st;if(Math.abs(d)<.05){s.x=s.target;s.target=null;s.dir*=-1;ring(s.x,s.z,0xffc94a)}if(Math.random()<.9)wake(s.x-s.dir*1,s.z,1)}}
+  else{s.x+=s.dir*s.sp;if(s.x>L/2-2||s.x<-L/2+2){s.dir*=-1;s.x=THREE.MathUtils.clamp(s.x,-L/2+2,L/2-2)}if(Math.random()<.35)wake(s.x-s.dir*1,s.z,0)}
+  s.m.position.set(s.x,-.42+Math.sin(t*6+s.z)*.05,s.z);s.m.rotation.y=s.dir>0?0:Math.PI;s.m.rotation.x=Math.sin(t*8+s.z)*.25;s.glow.position.set(s.x,-.1,s.z)});
+ for(let i=0;i<NW;i++){const a=wkA[i];if(a.life>0){a.life-=.012;a.x+=a.vx;a.z+=a.vz;wkP[i*3]=a.x;wkP[i*3+1]=-.25;wkP[i*3+2]=a.z}else wkP[i*3+1]=-99}wkG.attributes.position.needsUpdate=true;
+ for(let i=rings.length-1;i>=0;i--){const o=rings[i];o.t+=.02;o.r.scale.setScalar(1+o.t*7);o.r.material.opacity=Math.max(0,.95-o.t);if(o.t>1){S.remove(o.r);rings.splice(i,1)}}
+ marks.forEach((m,i)=>{if(i<lengths)m.position.y=3.2+Math.sin(t*2+i)*.15});
+ R.render(S,C);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('[data-c]').forEach(el=>{const to=+el.dataset.c;const st=performance.now();(function f(n){const q=Math.min(1,(n-st)/1500);el.textContent=Math.round(to*(1-Math.pow(1-q,3))).toLocaleString('en-US')+(to===15000&&q===1?'+':'');if(q<1)requestAnimationFrame(f)})(st)});o.unobserve(e.target)}),{threshold:.4}).observe($('#stakes'));
+const rv=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.gap,.yr').forEach(x=>rv.observe(x));
+/* ---------- Layla ---------- */
+const STEPS=['Trial','Placed','Term','Lessons','Pool closed','Skills','Stage 3','Gala'];let step=0;const stage=$('#stage');let sport='Swimming',venue='JBS, Al Wasl',slot='Mon 16:00',done=0;const TERM=12;
+const SK=['Push and glide 5 m','Front crawl arms, 10 m','Back float on her own','Breathing to the side','Treading water 30 s','Front crawl 25 m'];
+const kpi={'Lessons today':186,'Trials booked':11,'Make-ups self booked':7,'Terms renewed':24};
+const ven={'JBS, Al Wasl':[74,'14 waiting'],'Brighton College':[61,'6 waiting'],'DBS, Mira':[88,'21 waiting']};
+let grp=[['Mon 16:00 · Stage 2','3 of 4'],['Mon 16:45 · Stage 4','4 of 4'],['Wed 16:00 · Development','6 of 8'],['Sat 08:00 · Squad','11 of 12']];let feedL=[['Trial booked · Netball','DBS Mira'],['Term renewed · Swim','Brighton College']];
+function rail(){$('#rail').innerHTML=STEPS.map((s,i)=>`<div class="st ${i<step?'done':i===step?'now':''}">${s}</div>`).join('')}
+function kpiR(){$('#kpi').innerHTML=Object.entries(kpi).map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}
+function venR(){$('#ven').innerHTML=Object.entries(ven).map(([a,b])=>`<div class="vbar">${a}<div><i style="width:${b[0]}%"></i></div><span>${b[0]}%</span></div>`).join('')+`<p class="note" style="margin-top:6px">Lane places filled. Waiting lists: ${Object.entries(ven).map(([a,b])=>a.split(',')[0]+' '+b[1].split(' ')[0]).join(' · ')}</p>`}
+function grpR(){$('#grp').innerHTML=grp.map(w=>`<div class="fi">${w[0]}<span>${w[1]}</span></div>`).join('')}
+function feed(a,b){feedL.unshift([a,b]);feedL.length=5;$('#feed').innerHTML=feedL.map(f=>`<div class="fi">${f[0]}<span>${f[1]}</span></div>`).join('')}
+function dr(h){$('#drawer').innerHTML=h}function go(n){step=n;rail();render()}
+function poolV(n){const x=n%2?94:6;return `<div class="pool"><div class="rope" style="top:24px"></div><div class="rope" style="top:66px"></div><div class="me" style="left:${x}%"></div></div>`}
+function skillsV(n){return `<div class="skills">${SK.map((s,i)=>`<div class="sk ${i<n?'on':''}"><i>${i<n?'✓':''}</i>${s}</div>`).join('')}</div>`}
+function render(){
+ if(step===0){window.__reset();done=0;stage.innerHTML=`<div class="q">A free trial for Layla, 6</div><div class="inst">${[['🏊','Swimming'],['🏐','Netball']].map(i=>`<button data-s="${i[1]}" class="${i[1]===sport?'on':''}"><i>${i[0]}</i>${i[1]}</button>`).join('')}</div><div class="q s">Nearest venue</div><div class="opts">${[['JBS, Al Wasl','Jumeira Baccalaureate School · 3 km','Mon 16:00'],['Brighton College','Al Barsha South · 9 km','Tue 16:30'],['DBS, Mira','Dubai British School · 14 km','Waiting list']].map((v,i)=>`<button class="opt" data-v="${i}"><div>${v[0]}<small>${v[1]}</small></div><span>${v[2]}</span></button>`).join('')}</div><p class="note">Karim saw the Stephanie Rice news and searched for MSA. Today he would find a dead website and a WhatsApp number.</p>`;
+  stage.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sport=b.dataset.s;stage.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b))});
+  stage.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(b.dataset.v==='2'){toast('DBS Mira is full this term. Layla can join its waiting list, or trial at a venue with space.');return}venue=['JBS, Al Wasl','Brighton College'][+b.dataset.v];kpi['Trials booked']++;kpiR();feed(`Trial booked · ${sport} · Layla`,venue);go(1)});
+  dr('<b>Step 1.</b> Sport and nearest venue in two taps, with real free slots and a full venue shown honestly. The trial is booked without waiting for anyone to answer a phone.')}
+ if(step===1){stage.innerHTML=`<div class="msg">Layla was brave today 🌊 She floats with a noodle and kicks well. Coach Dimitrije has placed her in Stage 2.<span class="t">Mon 16:35 · after the trial</span></div><div class="coach"><div class="a">D</div><div>Coach Dimitrije<small>Head Coach · ${venue}</small></div></div><div class="q s">Her group, every week</div><div class="slots">${['Mon 16:00','Mon 16:45','Wed 16:00','Wed 16:45','Sat 09:00','Sat 09:45'].map((t,i)=>`<button class="slot ${[1,4].includes(i)?'busy':''}">${t}</button>`).join('')}</div><p class="note">Groups of four in Stage 2 (sample). Full groups are crossed out.</p>`;
+  stage.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{slot=s.textContent;go(2)});dr('<b>Step 2.</b> The coach places her after the trial and the family picks a group with a real space. The stage she starts at is on her record from day one.')}
+ if(step===2){stage.innerHTML=`<div class="q">Spring term</div><div class="opts"><button class="opt on" id="t0"><div>${TERM} lessons · ${slot}<small>${venue} · Stage 2 · Coach Dimitrije</small></div><span>Your price</span></button><button class="opt" id="t1"><div>Add Netball for Layla<small>Same venue, Wednesdays</small></div><span>Optional</span></button></div><button class="btn solid" id="b2" style="width:100%;margin-top:12px">Book the term</button><p class="note">Prices are left out on purpose. They come from MSA's own term plans.</p>`;
+  $('#t1').onclick=()=>$('#t1').classList.toggle('on');$('#b2').onclick=()=>{feed('Term booked · Layla · Stage 2',venue);grp[0]=[slot+' · Stage 2','4 of 4'];grpR();ven[venue][0]=Math.min(100,ven[venue][0]+2);venR();go(3)};
+  dr('<b>Step 3.</b> A term booked in the app. After paying, the family has an account with the venue, the coach, the group and every lesson, not a screenshot in a chat.')}
+ if(step===3){stage.innerHTML=`<div class="q">Layla · ${slot} · ${venue}</div>${poolV(done)}<div class="pk"><span>Lessons this term</span><b id="u">${done} of ${TERM}</b></div><div class="prog"><i id="pg" style="width:${done/TERM*100}%"></i></div><button class="btn solid" id="b3" style="width:100%;margin-top:10px">Layla came to her lesson</button><p class="note">Each lesson is one length for her here, and for the gold swimmer in lane four behind the page.</p>`;
+  $('#b3').onclick=()=>{done++;window.__length();$('#u').textContent=done+' of '+TERM;$('#pg').style.width=done/TERM*100+'%';stage.querySelector('.pool').outerHTML=poolV(done);kpi['Lessons today']++;kpiR();feed(`Layla · lesson ${done} of ${TERM}`,venue);if(done===4)setTimeout(()=>go(4),700)};
+  dr('<b>Step 4.</b> Attendance from the coach\'s phone on the pool deck. Watch lane four behind the page, every lesson she comes to is a length.')}
+ if(step===4){stage.innerHTML=`<div class="msg">${venue} pool is closed on Monday for a school event. Layla's lesson is not lost. Free Stage 2 places this week:<span class="t">Fri 09:00 · automatic, to the 4 families in her group</span></div><div class="opts"><button class="opt" id="mk"><div>Wed 16:00 · ${venue}<small>Same coach, another group</small></div><span>Book</span></button><button class="opt" id="mk2"><div>Sat 09:00 · ${venue==='JBS, Al Wasl'?'Brighton College':'JBS, Al Wasl'}<small>Coach Sara</small></div><span>Book</span></button></div>`;
+  const mk=()=>{kpi['Make-ups self booked']++;kpiR();grp[2]=['Wed 16:00 · Development','7 of 8'];grpR();feed('Pool closure · 4 families moved','no calls');go(5)};$('#mk').onclick=mk;$('#mk2').onclick=mk;
+  dr('<b>Step 5.</b> The school closes the pool. Every family in the group is told at once and picks a make-up from free places at your venues. Nobody on your team types a message.')}
+ if(step===5){const n0=Math.min(3,Math.floor(done/2));stage.innerHTML=`<div class="q">What Layla can do</div>${skillsV(n0)}<div class="msg">From Coach Dimitrije 🏊<br>"Layla put her face in and breathed to the side today for the first time. Two more skills and she moves up."<span class="t">Mon 16:50</span></div><button class="btn solid" id="b5" style="width:100%;margin-top:8px">Finish the term</button>`;
+  $('#b5').onclick=()=>{$('#b5').disabled=true;let k=0;const iv=setInterval(()=>{if(done<TERM){done++;window.__length();kpi['Lessons today']++;kpiR()}k++;stage.querySelector('.skills').outerHTML=skillsV(Math.min(SK.length,n0+k));if(k>=SK.length-n0&&done>=TERM){clearInterval(iv);feed('Stage 3 reached · Layla',venue);setTimeout(()=>go(6),500)}},650)};
+  dr('<b>Step 6.</b> Skills ticked by the coach after lessons. The parent sees exactly what changed and what is next, which is when a term feels worth it.')}
+ if(step===6){window.__badge();stage.innerHTML=`<div class="badge"><small>MY SWIM CLUB · SAMPLE</small><b>STAGE 3</b><div>Layla · ${TERM} lessons · ${SK.length} skills</div></div><div class="msg">Next term is ready. Same coach, same slot, Stage 3 group. We are holding her place until Thursday.<span class="t">automatic, 2 lessons before the end</span></div><button class="btn solid" id="b6" style="width:100%">Keep her place for summer</button>`;
+  $('#b6').onclick=()=>{kpi['Terms renewed']++;kpiR();feed('Term renewed · Layla · Stage 3',venue);go(7)};
+  dr('<b>Step 7.</b> A badge the family can share, and the next term with the same coach and slot held before this one ends. The gold swimmer just reached the wall in a ring of light.')}
+ if(step===7){window.__badge();stage.innerHTML=`<div class="msg">Coach Dimitrije has invited Layla to the club's mini gala 🏅<br>25 m front crawl · Sat 14 June · ${venue}<span class="t">a year after her trial</span></div><div class="pk"><span>Lengths swum with MSA</span><b>${window.__lengths()}</b></div><div class="msg">Her brother Adam, 9, can trial Netball on the same family account.<span class="t">suggested</span></div><button class="btn solid" id="b7" style="width:100%">Accept the gala and book Adam's trial</button>`;
+  $('#b7').onclick=()=>{kpi['Trials booked']++;kpiR();feed('Gala entry + sibling trial · Netball',venue);toast('One free trial. A year of lengths counted, a stage, a gala, and a brother on the same account.');stage.insertAdjacentHTML('beforeend','<button class="btn" id="again" style="width:100%;margin-top:8px">Start again</button>');$('#again').onclick=()=>go(0)};
+  dr('<b>Step 8.</b> From a nervous six year old with a noodle to a gala entry, and the next child already on the way. That is the pathway from learn to swim to your squads, on one record.')}
+}
+rail();kpiR();venR();grpR();feed('Trial booked · Swimming','JBS Al Wasl');render();
+setInterval(()=>{kpi['Lessons today']++;kpiR();feed(['Lesson attended','Make-up booked','Skill ticked','Trial booked','Term renewed'][Math.random()*5|0],['JBS Al Wasl','Brighton College','DBS Mira'][Math.random()*3|0])},8000);
+/* module visuals */
+document.querySelectorAll('.mv').forEach(c=>{const g=c.getContext('2d');const dpr=Math.min(devicePixelRatio,2);c.style.width='100%';c.style.height='100%';c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr;const kk=c.dataset.k;let t=0;
+ (function f(){t+=.016;g.setTransform(dpr,0,0,dpr,0,0);const w=c.width/dpr,h=c.height/dpr;g.clearRect(0,0,w,h);g.font='11px Inter';g.textAlign='left';
+ if(kk==='site'){const s=Math.floor(t*.8)%4;['Swimming','Age 6','JBS Al Wasl','Mon 16:00 ✓'].forEach((x,i)=>{g.fillStyle=i<=s?'rgba(255,201,74,.85)':'rgba(79,227,255,.12)';g.fillRect(14+i*((w-28)/4),h/2-16,(w-28)/4-6,32);g.fillStyle=i<=s?'#1a1300':'#93b3c2';g.fillText(x,20+i*((w-28)/4),h/2+4)})}
+ if(kk==='fam'){['Layla · Swim · Stage 3','Adam · Netball · trial Wed'].forEach((s,i)=>{g.fillStyle='rgba(79,227,255,.12)';g.fillRect(14,24+i*48,w-28,38);g.fillStyle='#effaff';g.fillText(s,24,47+i*48)})}
+ if(kk==='skill'){const n=Math.floor(t*1.2)%7;for(let i=0;i<6;i++){g.fillStyle=i<n?'#ffc94a':'rgba(255,201,74,.14)';g.beginPath();g.arc(24+i*((w-48)/5),h/2,12,0,7);g.fill()}g.fillStyle='#93b3c2';g.fillText('Stage 2 → Stage 3',14,h-14)}
+ if(kk==='ven'){for(let d=0;d<7;d++)for(let v=0;v<3;v++){const closed=(d===2&&v===0)&&Math.sin(t*3)>-.2;g.fillStyle=closed?'#ff4d5e':'rgba(79,227,255,.35)';g.fillRect(14+d*((w-28)/7),20+v*36,(w-28)/7-5,28)}}
+ if(kk==='ren'){const n=Math.floor(t*2)%13;for(let i=0;i<12;i++){g.fillStyle=i<n?(i>=10?'#ffc94a':'#4fe3ff'):'rgba(79,227,255,.12)';g.fillRect(14+i*((w-28)/12),h/2-14,(w-28)/12-4,28)}}
+ if(kk==='squad'){['Learn','Develop','Squad','Gala'].forEach((s,i)=>{const on=Math.floor(t*.7)%5>i;g.fillStyle=on?'#ffc94a':'rgba(255,201,74,.15)';g.fillRect(14+i*((w-28)/4),h-24-(i+1)*22,(w-28)/4-8,(i+1)*22);g.fillStyle=on?'#1a1300':'#93b3c2';g.fillText(s,18+i*((w-28)/4),h-10)})}
+ requestAnimationFrame(f)})()});
+</script>
+</body>
+</html>
