@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chai Batch · a concept by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b5471b;--red2:#8a3312;--yel:#f2b632;--cream:#f7ecda;--ink:#2a160d;--mute:#735f4f;--line:rgba(42,22,13,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.d{font-family:'Alfa Slab One',sans-serif;font-weight:400;letter-spacing:-.01em;line-height:.95}
+#gl{position:fixed;inset:0;z-index:1;pointer-events:none}
+.bgwash{position:fixed;inset:0;z-index:0;background:radial-gradient(55% 60% at 70% 45%,#f5d9ae 0,rgba(245,217,174,0) 70%),var(--cream)}
+main,nav,.concept,footer{position:relative;z-index:2}
+.concept{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ink);color:#f3e4c2;font-size:12px;text-align:center;padding:7px 14px;line-height:1.4}
+nav{position:fixed;top:30px;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px 28px}
+.logo{font-family:'Alfa Slab One';font-size:26px;white-space:nowrap}.logo span{color:var(--red)}
+nav .links{display:flex;gap:4px;background:rgba(247,236,218,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:40px;padding:5px}
+nav .links a{padding:8px 14px;border-radius:30px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+nav .links a:hover{background:#fff}
+nav .cta{background:var(--red);color:#fff;border:0;border-radius:40px;padding:11px 18px;font-weight:700;white-space:nowrap}
+section{position:relative;padding:120px 28px}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+.col{max-width:620px}
+h2.d{font-size:clamp(46px,6vw,98px)}
+h2.d em,h1 em{font-style:normal;color:var(--red)}
+.lede{font-size:19px;line-height:1.55;color:var(--mute);margin-top:22px;max-width:480px}
+.kick{font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+#hero{min-height:100vh;padding-top:150px;display:flex;align-items:center}
+#hero h1{font-size:clamp(68px,9.4vw,160px)}
+#hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+#hero h1 .ln span{display:inline-block}
+.facts{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.facts div{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 16px;box-shadow:4px 4px 0 var(--ink)}
+.facts b{font-family:'Alfa Slab One';font-size:26px;display:block}
+.facts span{font-size:13px;color:var(--mute)}
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;max-width:880px}
+.step{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:22px;box-shadow:5px 5px 0 var(--ink)}
+.step small{font-weight:700;color:var(--red);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.step h4{font-family:'Alfa Slab One';font-size:24px;margin:8px 0}
+.step p{color:var(--mute);line-height:1.5;font-size:15px}
+#spice{height:100vh;padding:0}
+.pcap{position:absolute;left:28px;top:50%;transform:translateY(-50%);max-width:420px}
+.pcap .n{font-weight:700;font-size:13px;color:var(--red);letter-spacing:.14em}
+.pcap h3{font-size:clamp(42px,4.6vw,78px);margin-top:10px}
+.pcap p{color:var(--mute);font-size:18px;line-height:1.55;margin-top:14px}
+.pcap .cap{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.pcap .cap.on{opacity:1;position:relative}
+.heat{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
+.heat i{width:14px;height:36px;border-radius:8px;background:rgba(26,18,16,.12);transition:background .3s}
+.heat i.on{background:var(--red)}
+.heat b{font-family:'Alfa Slab One';font-size:22px;margin-top:8px}
+.bgrid{display:grid;grid-template-columns:minmax(0,600px) 1fr;gap:40px;margin-top:40px}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:24px;box-shadow:8px 8px 0 var(--ink)}
+.panel h5{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 10px}
+.panel h5:first-child{margin-top:0}
+.panel h5 span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--mute);font-size:13px}
+.bases{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bs{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:10px;text-align:left;font-weight:700;font-size:14px;line-height:1.2}
+.bs small{display:block;font-weight:500;color:var(--mute);margin-top:4px;font-size:12.5px}
+.bs.on{background:var(--ink);color:#fff}.bs.on small{color:#d9cdb6}
+.chilis{display:flex;gap:8px;align-items:center}
+.chilis button{width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-size:20px;line-height:1}
+.chilis button.on{background:var(--red);border-color:var(--red)}
+.chilis span{margin-left:8px;font-weight:700}
+.tops{display:flex;gap:6px;flex-wrap:wrap}
+.tops button{border:2px solid var(--ink);background:#fff;border-radius:30px;padding:7px 12px;font-weight:600;font-size:13px}
+.tops button.on{background:var(--yel)}
+.panel select{border:2px solid var(--ink);border-radius:12px;padding:10px;background:#fff;font-size:14px;font-weight:600}
+.ticket{margin-top:18px;border-top:2px dashed var(--ink);padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ticket .sum{font-size:14px;color:var(--mute);line-height:1.45}.ticket .sum b{color:var(--ink)}
+.b1{background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:14px;padding:13px 18px;font-weight:700;white-space:nowrap;box-shadow:4px 4px 0 var(--ink)}
+.rcpt{display:none;margin-top:16px;background:var(--yel);border:2px solid var(--ink);border-radius:14px;padding:16px}
+.rcpt.on{display:block}
+.rcpt b{font-family:'Alfa Slab One';font-size:28px;display:block}
+.rcpt span{font-size:14px;line-height:1.5}
+.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;max-width:1000px}
+.lc{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px;box-shadow:5px 5px 0 var(--ink)}
+.lc small{font-weight:700;font-size:12px;letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+.lc b{font-family:'Alfa Slab One';font-size:24px;display:block;margin:6px 0}
+.lc p{color:var(--mute);font-size:14.5px;line-height:1.45}
+#franchise{background:var(--red);color:#fff}
+#franchise .lede{color:#f7d3da}
+.cp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;max-width:1000px}
+.cp div{background:rgba(255,255,255,.12);border:2px solid #fff;border-radius:16px;padding:22px}
+.cp b{font-family:'Alfa Slab One';font-size:38px;display:block}
+.cp span{color:#f7d3da}
+.fq{margin-top:18px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;max-width:1000px}
+.fq input,.fq select{border:2px solid var(--ink);border-radius:12px;padding:12px;background:#fff;color:var(--ink)}
+.fq button{background:var(--yel);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:12px 18px;font-weight:700}
+.vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px;max-width:900px}
+.vi{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:5px 5px 0 var(--ink)}
+.vi h4{font-family:'Alfa Slab One';font-size:26px;line-height:1.05}
+.vi p{color:var(--mute);line-height:1.55;margin-top:12px}
+.vi .tag{align-self:flex-start;font-size:12px;font-weight:700;border-radius:20px;padding:4px 10px;background:var(--yel);margin-top:18px;border:2px solid var(--ink)}
+.vi.big{grid-column:1/-1;background:var(--ink);color:#fff}.vi.big p{color:#d9cdb6}
+.tl{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink);max-width:1000px}
+.tl div{padding:22px 18px 0 0;position:relative}
+.tl div::before{content:'';position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--ink)}
+.tl div:last-child::before{background:var(--red)}
+.tl b{font-family:'Alfa Slab One';font-size:22px}
+.tl p{color:var(--mute);font-size:15px;line-height:1.5;margin-top:8px}
+.who{margin-top:60px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px;max-width:1000px}
+.who div{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:26px}
+.who h4{font-family:'Alfa Slab One';font-size:24px}
+.who p{color:var(--mute);line-height:1.55;margin-top:10px}
+footer{padding:80px 28px 60px;border-top:2px solid var(--ink);background:var(--cream)}
+footer .d{font-size:clamp(36px,5.4vw,80px)}
+footer p{color:var(--mute);margin-top:14px;max-width:680px;line-height:1.55}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:60;transition:transform .35s}
+.toast.on{transform:translate(-50%,0)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (max-width:980px){
+  nav .links{display:none}
+  nav{top:28px;background:rgba(247,236,218,.92);backdrop-filter:blur(12px);padding:10px 16px;border-bottom:2px solid var(--ink)}
+  section{padding:90px 18px}
+  .path,.vis,.who,.bgrid,.locs,.cp,.fq{grid-template-columns:1fr}
+  .tl{grid-template-columns:1fr 1fr;row-gap:26px}
+  .bases{grid-template-columns:1fr 1fr}
+  #hero{align-items:flex-start;padding-top:120px}
+  #hero .col{padding-top:44vh}
+  .mobspace{height:46vh}
+  .pcap{top:auto;bottom:40px;transform:none;left:18px;right:18px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px}
+  .heat{display:none}
+  .ticket{flex-direction:column;align-items:stretch}
+  .lg-only{display:none}
+}
+@media (min-width:981px){.mobspace{display:none}.sm-only{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>.flv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.flv .bs i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}.dips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.town{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;max-width:1000px}.town button{border:2px solid var(--ink);background:#fff;border-radius:30px;padding:9px 14px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}.town button.on{background:var(--yel)}.tcard{margin-top:22px;max-width:620px;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:22px;box-shadow:6px 6px 0 var(--ink)}.tcard b{font-family:"Alfa Slab One";font-size:30px;display:block}.tcard p{color:var(--mute);line-height:1.5;margin-top:6px}@media (max-width:980px){.flv{grid-template-columns:1fr 1fr}.dips{grid-template-columns:1fr 1fr}}</style>
+<style>.calc{margin-top:40px;max-width:760px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:26px;box-shadow:8px 8px 0 var(--ink)}.calc label{display:flex;justify-content:space-between;font-weight:700;margin:16px 0 8px}.calc label span{color:var(--red)}.calc input[type=range]{width:100%;accent-color:var(--red)}.cout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.cout div{background:var(--cream);border:2px solid var(--ink);border-radius:14px;padding:14px}.cout b{font-family:"Alfa Slab One";font-size:26px;display:block}.cout span{font-size:13px;color:var(--mute)}.calc small{display:block;margin-top:14px;color:var(--mute)}@media (max-width:980px){.cout{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="bgwash"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="concept"><b>Concept by The Beyond Horizon</b> for Chai Batch<span class="lg-only">. Not your official site. Dum chai, pepper milk, the snacks, 100+ outlets and the ₹1.5 lakh start are from your Instagram, prices and earnings figures are samples.</span><span class="sm-only">. Menu and franchise start from your Instagram, figures are samples.</span></div>
+<nav>
+  <div class="logo">CHAI <span>BATCH</span></div>
+  <div class="links"><a href="#build">Order a batch</a><a href="#towns">Partner maths</a><a href="#franchise">Franchise</a></div>
+  <button class="cta" data-go="#franchise">Start a Chai Batch</button>
+</nav>
+<main>
+<section id="hero" data-k="hero">
+  <div class="wrap"><div class="col">
+    <div class="kick">The dum chai brand · 100+ outlets</div>
+    <h1 class="d" style="margin-top:14px"><span class="ln"><span>Sealed.</span></span><span class="ln"><span>Slow.</span></span><span class="ln"><span><em>Dum.</em></span></span></h1>
+    <p class="lede">Chai cooked under a sealed lid until the spice gives up everything. Order a batch, or open your own Chai Batch from ₹1.5 lakh.</p>
+    <div class="facts"><div><b>100+</b><span>outlets and growing</span></div><div><b>₹1.5L</b><span>to start a franchise</span></div><div><b>3,482</b><span>followers, no link</span></div></div>
+  </div></div>
+</section>
+
+<section id="today" data-k="today">
+  <div class="wrap">
+    <h2 class="d">100 outlets.<br><em>One phone number.</em></h2>
+    <p class="lede">We followed what a chai lover, and an investor, finds today, on 12 December.</p>
+    <div class="path">
+      <div class="step"><small>Instagram</small><h4>No link</h4><p>Your bio says low investment and high profit, then a phone number. There's no link to the menu or the model.</p></div>
+      <div class="step"><small>Finding an outlet</small><h4>No list</h4><p>You're growing towards 100 outlets, but nowhere shows where they are. A customer can't find the nearest one.</p></div>
+      <div class="step"><small>Investors</small><h4>The maths is in a caption</h4><p>"Just ₹1.5 Lakhs" sits in a post. An investor can't work out cups, costs and payback before calling.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="spice" data-k="spice">
+  <div class="pcap">
+    <div class="cap on" data-c="0"><div class="n">DUM · 1</div><h3 class="d">Sealed with dough.</h3><p>Milk, tea and spice in the handi, the lid sealed shut. Scroll and the steam builds.</p></div>
+    <div class="cap" data-c="1"><div class="n">DUM · 2</div><h3 class="d">The seal breaks.</h3><p>The lid lifts and the smell gets out first.</p></div>
+    <div class="cap" data-c="2"><div class="n">DUM · 3</div><h3 class="d">Into the glass.</h3><p>Poured hot, one batch at a time. That's the name.</p></div>
+  </div>
+  <div class="heat" id="heat"><i class="on"></i><i></i><i></i><b id="hl">1</b></div>
+</section>
+
+<section id="build" data-k="order">
+  <div class="wrap">
+    <h2 class="d">Order a<br><em>batch.</em></h2>
+    <p class="lede">This works. Pick your chai, how strong, a snack to go with it, and how many glasses. Prices are samples until you share yours.</p>
+    <div class="mobspace" id="ancO"></div>
+    <div class="bgrid">
+      <div class="panel">
+        <h5>Chai <span id="fname">Dum chai</span></h5>
+        <div class="flv bases" id="flv"></div>
+        <h5>Strength</h5>
+        <div class="dips bases" id="dips"></div>
+        <h5>With it</h5>
+        <div class="tops" id="tops"></div>
+        <h5>Glasses <span id="qn">2</span></h5>
+        <input type="range" id="qty" min="1" max="12" value="2" style="width:100%;accent-color:var(--red)">
+        <div class="ticket"><div class="sum" id="sum"></div><button class="b1" id="go">Order the batch</button></div>
+        <div class="rcpt" id="rcpt"><b id="rno">#000</b><span id="rtxt"></span></div>
+      </div>
+      <div></div>
+    </div>
+  </div>
+</section>
+
+<section id="towns" data-k="spots">
+  <div class="wrap">
+    <h2 class="d">The partner maths,<br><em>before the call.</em></h2>
+    <p class="lede">Your investors want to know one thing. Move the sliders and the page answers it. Every number here is a sample until you put in your real ones.</p>
+    <div class="calc">
+      <label>Glasses a day <span id="cv">250</span></label><input type="range" id="cups" min="50" max="600" step="10" value="250">
+      <label>Average bill per glass <span id="pv">₹20</span></label><input type="range" id="price" min="10" max="40" value="20">
+      <label>Snack orders a day <span id="sv">60</span></label><input type="range" id="snk" min="0" max="200" step="5" value="60">
+      <div class="cout"><div><b id="o1">₹0</b><span>sales a month</span></div><div><b id="o2">₹0</b><span>left after costs, sample 35%</span></div><div><b id="o3">0</b><span>months to win back ₹1.5 lakh</span></div></div>
+      <small>Sample model. Costs, rent and royalty change by town. The real calculator uses your numbers.</small>
+    </div>
+  </div>
+</section>
+
+<section id="franchise" data-k="campus">
+  <div class="wrap">
+    <h2 class="d" style="color:#fff">Start your<br>Chai Batch.</h2>
+    <p class="lede">The ₹1.5 lakh start and the 100+ outlets are already in your posts. A franchise page puts them in one place, with the formats and an enquiry that lands with you.</p>
+    <div class="cp"><div><b>Kiosk</b><span>The 110 square foot counter, chai and snacks</span></div><div><b>Cart</b><span>For college gates, bus stands and markets</span></div><div><b>Café</b><span>Seats, the full snack menu and the dum handi on show</span></div></div>
+    <div class="fq"><input id="fn" placeholder="Your name"><input id="fc" placeholder="Your town"><select id="ff"><option>Kiosk</option><option>Cart</option><option>Café</option></select><button id="fb">Send enquiry</button></div>
+  </div>
+</section>
+
+<section id="vision" data-k="vision">
+  <div class="wrap">
+    <h2 class="d">Where this goes<br><em>in a year.</em></h2>
+    <p class="lede">The site is the start. The same system can run every outlet and every partner.</p>
+    <div class="vis">
+      <div class="vi big"><div><h4>One system for 100 outlets</h4><p>Every outlet bills on one app. You see glasses sold, snacks fried and stock left across all of them, and each partner orders tea, milk powder and spice mix from you in two taps.</p></div><span class="tag">What we'd build first</span></div>
+      <div class="vi"><div><h4>Partner portal</h4><p>Training videos, the recipe card and each partner's own numbers.</p></div><span class="tag">Growth</span></div>
+      <div class="vi"><div><h4>Outlet finder</h4><p>Every outlet on a map, open now or closed, with the menu it serves.</p></div><span class="tag">Customers</span></div>
+      <div class="vi"><div><h4>Chai card</h4><p>Ten glasses, the eleventh free, at any Chai Batch.</p></div><span class="tag">Repeat</span></div>
+      <div class="vi"><div><h4>Office and college orders</h4><p>Flasks of dum chai booked for meetings and events, paid online.</p></div><span class="tag">New revenue</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan" data-k="plan">
+  <div class="wrap">
+    <h2 class="d">Three months to live.<br><em>Then years together.</em></h2>
+    <div class="tl">
+      <div><b>Month 1</b><p>The site, the menu, the franchise page and a link in your Instagram bio.</p></div>
+      <div><b>Month 2</b><p>The outlet finder and the partner calculator with your real numbers.</p></div>
+      <div><b>Month 3</b><p>Billing and stock for outlets, starting with your own and a few partners.</p></div>
+      <div><b>After that</b><p>We stay on as your tech team for years, for every outlet that opens next.</p></div>
+    </div>
+    <div class="who">
+      <div><h4>Who builds it</h4><p>The Beyond Horizon is a software studio. Our CTO is an IIT Roorkee graduate who writes the code himself, with a team that has shipped ordering, inventory and factory systems running in production every day.</p></div>
+      <div><h4>What this page is</h4><p>A working concept made for Chai Batch only. Nothing on it is connected to your outlets yet.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><div class="d">Built for Chai Batch, as a concept.</div><p>The Beyond Horizon · thebeyondhorizon.com · Dum chai, pepper milk, the snacks, 100+ outlets and the ₹1.5 lakh start are from your Instagram. Prices and earnings are samples.</p></div></footer>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)};
+const mobile=()=>innerWidth<=980;
+const CH=[['Dum chai',20,0xc58a52],['Pepper milk',30,0xeedcb8],['Ginger chai',20,0xb87d47],['Elaichi chai',20,0xc99a62],['Kesar chai',30,0xd9a04a],['Black tea',15,0x6b2f12]];
+const ST=[['Light',0,.75],['Regular',0,1],['Strong',5,1.2],['Extra dum',10,1.4]];
+const SN=[['Chicken nuggets',70],['Veg nuggets',60],['Spring potato',50],['French fries',50]];
+
+/* three: dum handi + glass */
+const canvas=$('#gl');let R=null;try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){}
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,.1,100);C.position.set(0,5.2,12);C.lookAt(0,1.2,0);
+if(R){R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture}
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(4,8,6);S.add(key);const warm=new THREE.PointLight(0xff8a30,10,12);warm.position.set(-3,2,3);S.add(warm);
+const OBJ=new THREE.Group();S.add(OBJ);const inner=new THREE.Group();OBJ.add(inner);
+function clayTex(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle='#a8512a';x.fillRect(0,0,512,256);for(let i=0;i<2500;i++){x.fillStyle=`rgba(${60+Math.random()*80},${25+Math.random()*30},10,${Math.random()*.15})`;x.fillRect(Math.random()*512,Math.random()*256,2,2)}x.fillStyle='#f2b632';x.fillRect(0,110,512,8);x.fillRect(0,128,512,3);x.fillStyle='#f7ecda';x.font='bold 34px "Alfa Slab One", serif';for(let i=0;i<2;i++)x.fillText('CHAI BATCH',20+i*256,96);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.offset.x=.22;return t}
+// handi profile
+const hp=[];for(let i=0;i<=30;i++){const t=i/30;const y=t*2.1;const r=t<.75?.95+Math.sin(t/.75*Math.PI)*.55-(t<.08?(.08-t)*3:0):.95+(t-.75)*.6;hp.push(new THREE.Vector2(Math.max(.05,r),y))}
+hp.unshift(new THREE.Vector2(0.001,0));
+const handi=new THREE.Mesh(new THREE.LatheGeometry(hp,64),new THREE.MeshStandardMaterial({map:clayTex(),roughness:.85}));inner.add(handi);
+const lip=new THREE.Mesh(new THREE.TorusGeometry(1.1,.08,10,64),new THREE.MeshStandardMaterial({color:0x8e3f1d,roughness:.8}));lip.rotation.x=Math.PI/2;lip.position.y=2.1;inner.add(lip);
+const chaiM=new THREE.MeshPhysicalMaterial({color:0xc58a52,roughness:.25,clearcoat:.8});const chaiTop=new THREE.Mesh(new THREE.CircleGeometry(1.05,48),chaiM);chaiTop.rotation.x=-Math.PI/2;chaiTop.position.y=1.92;inner.add(chaiTop);
+// dough seal + lid
+const dough=new THREE.Mesh(new THREE.TorusGeometry(1.12,.13,10,64),new THREE.MeshStandardMaterial({color:0xf0d9a8,roughness:.95}));dough.rotation.x=Math.PI/2;dough.position.y=2.18;{const p=dough.geometry.attributes.position;for(let i=0;i<p.count;i++){p.setZ(i,p.getZ(i)*(1+Math.sin(i*1.7)*.15))}dough.geometry.computeVertexNormals()}inner.add(dough);
+const LID=new THREE.Group();LID.position.set(0,2.2,0);inner.add(LID);
+const lid=new THREE.Mesh(new THREE.SphereGeometry(1.18,48,16,0,Math.PI*2,0,Math.PI/2.6),new THREE.MeshStandardMaterial({color:0x9a4a24,roughness:.8,side:THREE.DoubleSide}));lid.scale.y=.45;LID.add(lid);
+const knob=new THREE.Mesh(new THREE.SphereGeometry(.16,16,12),lid.material);knob.position.y=.5;LID.add(knob);
+// glass
+const GL=new THREE.Group();GL.position.set(2.3,0,.6);inner.add(GL);
+const gp=[new THREE.Vector2(.001,0),new THREE.Vector2(.42,0),new THREE.Vector2(.45,.08),new THREE.Vector2(.55,1.3)];
+const glass=new THREE.Mesh(new THREE.LatheGeometry(gp,40),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.25,roughness:.05,clearcoat:1,side:THREE.DoubleSide,depthWrite:false}));GL.add(glass);
+const fill=new THREE.Mesh(new THREE.CylinderGeometry(.5,.43,1,32),new THREE.MeshPhysicalMaterial({color:0xc58a52,roughness:.3,clearcoat:.6}));GL.add(fill);
+const stream=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,1,10),chaiM);inner.add(stream);
+// steam
+const steam=[];for(let i=0;i<18;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));s.userData={a:Math.random()*6.28,r:Math.random()*.8,t:Math.random()};inner.add(s);steam.push(s)}
+// pepper / cardamom
+const sp=[];for(let i=0;i<10;i++){const m=new THREE.Mesh(i%2?new THREE.SphereGeometry(.08,10,8):new THREE.SphereGeometry(.11,10,8),new THREE.MeshStandardMaterial({color:i%2?0x1d120b:0x7c9a3a,roughness:.7}));if(i%2==0)m.scale.set(1,1.6,1);m.userData={a:i/10*6.28,r:2+Math.random()*.6,y:.4+Math.random()*2.4,s:.25+Math.random()*.3};inner.add(m);sp.push(m)}
+function shadowTex(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,10,128,128,128);g.addColorStop(0,'rgba(42,22,13,.35)');g.addColorStop(1,'rgba(42,22,13,0)');x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
+const sh=new THREE.Mesh(new THREE.PlaneGeometry(7,5),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(.8,0,0);inner.add(sh);
+inner.position.x=-.6;
+let st=0,stT=0,pour=0,pourT=0,steamAmt=0;const chaiC=new THREE.Color(0xc58a52),chaiT=new THREE.Color(0xc58a52);
+
+/* choreography */
+const KEY={hero:[.5,-.6,1],today:[.8,-.8,.7],spice:[.12,-.8,1.05],order:[.55,-.8,.9],spots:[1.1,-.6,.55],campus:[1.1,-.5,.55],vision:[1.08,-.4,.55],plan:[1.08,-.8,.5]};
+const KEYM={hero:[0,1.15,.42],spice:[0,.95,.5]};
+const secs=$$('section[data-k]');let cur={x:3,y:0,s:.4},halfW=4,activeK='hero';
+function pickActive(){const mid=innerHeight*.5;for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid)return s.dataset.k}return activeK}
+function resize(){const w=innerWidth,h=innerHeight;if(R)R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();halfW=Math.tan(THREE.MathUtils.degToRad(C.fov/2))*C.position.distanceTo(new THREE.Vector3(0,1.2,0))*C.aspect}
+addEventListener('resize',resize);resize();
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),zp=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3();
+function anchor(el){const r=el.getBoundingClientRect();ndc.set(((r.left+r.width/2)/innerWidth)*2-1,-((r.top+r.height*.8)/innerHeight)*2+1);ray.setFromCamera(ndc,C);ray.ray.intersectPlane(zp,hit);return [hit.x+.2,hit.y-.2,.42]}
+
+/* builder */
+let ci=0,si=1,qty=2;const snacks=new Set(['Spring potato']);
+function mk(host,arr,idx,set,fmt){arr.forEach((f,i)=>{const e=document.createElement('button');e.className='bs'+(i===idx?' on':'');e.innerHTML=`${f[0]}<small>${fmt(f)}</small>`;e.onclick=()=>{set(i);[...host.children].forEach(x=>x.classList.toggle('on',x===e));sumUp();pourT=1;stT=2;setTimeout(()=>{pourT=0},1400)};host.appendChild(e)})}
+mk($('#flv'),CH,0,i=>{ci=i;$('#fname').textContent=CH[i][0];chaiT.set(CH[i][2])},f=>'₹'+f[1]);
+mk($('#dips'),ST,1,i=>{si=i;chaiT.set(CH[ci][2]).multiplyScalar(1/ST[i][2])},f=>f[1]?'+₹'+f[1]:'same price');
+const tp=$('#tops');SN.forEach(s=>{const b=document.createElement('button');b.textContent=s[0]+' ₹'+s[1];if(snacks.has(s[0]))b.className='on';b.onclick=()=>{snacks.has(s[0])?snacks.delete(s[0]):snacks.add(s[0]);b.classList.toggle('on');sumUp()};tp.appendChild(b)});
+$('#qty').oninput=e=>{qty=+e.target.value;$('#qn').textContent=qty;sumUp()};
+const total=()=>(CH[ci][1]+ST[si][1])*qty+SN.filter(s=>snacks.has(s[0])).reduce((a,s)=>a+s[1],0);
+function sumUp(){$('#sum').innerHTML=`<b>${qty} × ${CH[ci][0]}</b>, ${ST[si][0].toLowerCase()}<br>${[...snacks].join(', ')||'no snacks'}<br><b>₹${total()}</b> · sample prices`}
+$('#go').onclick=()=>{const no=Math.floor(100+Math.random()*899);$('#rno').textContent='Batch #'+no;$('#rtxt').innerHTML=`${qty} glasses of ${CH[ci][0].toLowerCase()}, ${ST[si][0].toLowerCase()}. On the stove now, ready in about 8 minutes. Sample order.`;$('#rcpt').classList.add('on');toast('Batch #'+no+' ordered (sample)');pourT=1;setTimeout(()=>{pourT=0},1800)};
+sumUp();
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function calc(){const c=+$('#cups').value,p=+$('#price').value,s=+$('#snk').value;$('#cv').textContent=c;$('#pv').textContent='₹'+p;$('#sv').textContent=s;const m=(c*p+s*55)*30;const net=m*.35;$('#o1').textContent=inr(m);$('#o2').textContent=inr(net);$('#o3').textContent=net>0?(150000/net).toFixed(1):'—'}
+['cups','price','snk'].forEach(id=>$('#'+id).oninput=calc);calc();
+$('#fb').onclick=()=>{const n=$('#fn').value.trim(),c=$('#fc').value.trim();if(!n||!c){toast('Add your name and town');return}toast($('#ff').value+' enquiry for '+c+' sent (sample)')};
+
+/* scroll */
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+$$('[data-go]').forEach(b=>b.onclick=()=>lenis.scrollTo(b.dataset.go,{offset:-80}));$$('nav .links a').forEach(a=>a.onclick=e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'),{offset:-80})});
+gsap.from('#hero h1 .ln span',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.12,delay:.2});
+gsap.from('#hero .lede,#hero .facts,#hero .kick',{opacity:0,y:20,duration:.9,delay:.5,stagger:.1});
+let stage=-1;
+ScrollTrigger.create({trigger:'#spice',start:'top top',end:'+=170%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;stT=p<.3?0:p<.62?1+(p-.3)/.32:2;pourT=p>.7?1:0;const sg=p<.34?0:p<.68?1:2;$$('#heat i').forEach((x,i)=>x.classList.toggle('on',i<=sg));$('#hl').textContent=sg+1;if(sg!==stage){stage=sg;$$('.pcap .cap').forEach(c=>c.classList.toggle('on',+c.dataset.c===sg))}},onLeave:()=>{pourT=0;stT=2},onLeaveBack:()=>{stage=-1;stT=0;pourT=0}});
+gsap.utils.toArray('.step,.vi,.tl div,.cp div').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+let glassFill=.25;const sA=new THREE.Vector3(1.15,2.2,.15),sB=new THREE.Vector3(2.3,1.35,.6);const sMid=sA.clone().add(sB).multiplyScalar(.5);const sLen=sA.distanceTo(sB);const sQ=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),sB.clone().sub(sA).normalize());
+
+/* loop */
+const clock=new THREE.Clock();
+function frame(){requestAnimationFrame(frame);if(!R||document.hidden)return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ activeK=pickActive();const k=KEY[activeK];let tx=k[0]*halfW,ty=k[1],ts=k[2];
+ if(mobile()){if(activeK==='order'){const a=anchor($('#ancO'));tx=a[0];ty=a[1];ts=a[2]}else if(KEYM[activeK]){tx=0;ty=KEYM[activeK][1];ts=KEYM[activeK][2]}else ts=.001}
+ const kk=1-Math.exp(-dt*3);cur.x+=(tx-cur.x)*kk;cur.y+=(ty-cur.y)*kk;cur.s+=(ts-cur.s)*kk;OBJ.position.set(cur.x,cur.y,0);OBJ.scale.setScalar(cur.s);
+ inner.rotation.y=-.35+Math.sin(t*.3)*.15;
+ st+=(stT-st)*Math.min(1,dt*3);const open=Math.max(0,Math.min(1,st-1));
+ // seal: shake before opening
+ const shake=st<1?Math.sin(t*30)*.012*st:0;LID.position.set(-open*.9,2.2+open*1.1+shake,0);LID.rotation.z=open*.9;
+ dough.scale.setScalar(1+open*.05);dough.position.y=2.18-open*.02;dough.material.color.setHex(open>.05?0xe2c48c:0xf0d9a8);
+ chaiC.lerp(chaiT,Math.min(1,dt*3));chaiM.color.copy(chaiC);fill.material.color.copy(chaiC);
+ pour+=(pourT-pour)*Math.min(1,dt*4);glassFill=Math.min(1.2,glassFill+pour*dt*.5);if(pour<.05&&glassFill>1.15)glassFill=.25;
+ fill.scale.y=glassFill;fill.position.y=glassFill/2+.04;
+ stream.visible=pour>.08;stream.position.copy(sMid);stream.quaternion.copy(sQ);stream.scale.set(1,sLen,1);
+ steamAmt=.05+Math.min(1,st)*.12+open*.1;
+ steam.forEach(s=>{const u=s.userData;u.t+=dt*.3;if(u.t>1)u.t=0;const ox=st<1?0:-open*.2;s.position.set(Math.cos(u.a)*u.r+ox,2.3+u.t*2.4,Math.sin(u.a)*u.r);s.material.opacity=steamAmt*Math.sin(u.t*Math.PI);s.scale.setScalar(1+u.t*2)});
+ sp.forEach(m=>{const u=m.userData;m.position.set(Math.cos(u.a+t*u.s)*u.r+.6,u.y+Math.sin(t+u.a)*.15,Math.sin(u.a+t*u.s)*u.r);m.rotation.y+=dt});
+ R.render(S,C)}
+frame();
+</script>
+</body>
+</html>
