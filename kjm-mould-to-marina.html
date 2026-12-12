@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KJM Marine, from the mould to the marina · a working demo by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050b14;--ink:#eef4fb;--mute:#8fa2b8;--gold:#f0c060;--red:#ff5a3c;--cy:#5fd0ff;--line:rgba(238,244,251,.13);--glass:rgba(5,11,20,.8)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;width:100vw;height:100vh;display:block}
+.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(110% 90% at 50% 40%,transparent 38%,rgba(5,11,20,.94) 100%)}
+main{position:relative;z-index:2}
+h1,h2,h3{font-family:'Syne',Impact,sans-serif;font-weight:700;letter-spacing:.005em;text-transform:uppercase}
+h1{font-size:clamp(36px,8.6vw,124px);line-height:.9;font-weight:800}
+h2{font-size:clamp(32px,4.8vw,64px);line-height:.98;font-weight:700}
+h3{font-size:20px;line-height:1.15;font-weight:700}
+em{font-style:normal;color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{position:relative;padding:120px 0}
+.scrim{background:linear-gradient(180deg,rgba(5,11,20,0),rgba(5,11,20,.86) 16%,rgba(5,11,20,.86) 84%,rgba(5,11,20,0))}
+.kicker{font:600 11px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--cy)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:linear-gradient(180deg,rgba(5,11,20,.92),transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+nav b{font:900 22px 'Syne';letter-spacing:.06em;text-transform:uppercase}nav b i{font-style:normal;color:var(--gold)}nav span{font-size:12px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--gold);color:var(--ink);background:rgba(255,201,74,.08);padding:13px 22px;border-radius:999px;font:600 14px Inter;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold);color:#1a1300}.btn.solid{background:var(--gold);color:#1a1300}
+#hero{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:12vh}
+#hero p{max-width:590px;margin:26px 0 34px;font-size:18px;color:var(--mute)}
+.lane{display:inline-block;font:700 13px Inter;letter-spacing:.2em;color:#1a1300;background:var(--gold);padding:4px 10px;border-radius:4px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.stat{background:rgba(5,11,20,.92);padding:30px 24px}.stat b{display:block;font:900 64px/1 'Syne';color:var(--ink)}.stat span{font-size:13px;color:var(--mute)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;padding:16px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 36s linear infinite;font:700 30px 'Syne';text-transform:uppercase;letter-spacing:.04em;color:var(--cy)}
+.marquee i{font-style:normal;color:var(--red);margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:60px}.pin{position:sticky;top:120px;align-self:start}
+.gap{background:rgba(5,11,20,.82);border-left:3px solid var(--line);border-radius:0 16px 16px 0;padding:24px 24px 24px 28px;margin-bottom:34px;opacity:.3;transition:.5s}
+.gap.on{opacity:1;border-color:var(--red)}.gap .n{font:700 15px Inter;letter-spacing:.2em;color:var(--red)}
+.gap p{color:var(--mute);margin-top:8px}.gap .fix{margin-top:12px;color:var(--gold);font-size:14px}
+.dead{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#20303c;padding:14px 16px;font-size:13px}.dead b{display:block;font-size:15px;margin-bottom:2px}.dead small{color:#7a8a96}
+.prod{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;margin-top:40px}.prod>*{min-width:0}
+.phone{width:100%;max-width:380px;background:#0b1626;border:1px solid rgba(79,227,255,.25);border-radius:38px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.screen{border-radius:28px;background:linear-gradient(180deg,#0e1b2e,#070f1b);min-height:620px;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;padding:12px 20px 6px;font-size:11px;color:var(--mute)}
+.stage{padding:8px 18px 20px}
+.q{font:700 26px/1 'Syne';text-transform:uppercase;margin:6px 0 12px}
+.q.s{font-size:19px;margin-top:14px}
+.opts{display:grid;gap:8px}.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:transparent;color:var(--ink);font:500 14px Inter;cursor:pointer;text-align:left}.opt:hover,.opt.on{border-color:var(--gold)}.opt small{display:block;color:var(--mute);font-size:12px;font-weight:400}.opt span{font-size:12px;color:var(--gold);white-space:nowrap}
+.inst{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.inst button{padding:12px 6px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:500 13px Inter;cursor:pointer}.inst button i{display:block;font-style:normal;font-size:22px}.inst button.on{border-color:var(--gold);background:rgba(255,201,74,.1)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}.slot{padding:9px 0;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:12.5px;cursor:pointer;background:transparent;color:var(--ink)}.slot:hover{border-color:var(--gold)}.slot.busy{opacity:.25;text-decoration:line-through;pointer-events:none}
+.coach{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;margin:8px 0}.coach .a{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--cy),var(--gold));display:grid;place-items:center;font:900 19px 'Syne';color:#04141f;flex:none}.coach small{display:block;color:var(--mute);font-size:12px}
+.msg{background:#152338;border-radius:16px;border-bottom-left-radius:4px;padding:11px 13px;font-size:13.5px;margin:8px 0;max-width:94%;animation:pop .35s}.msg .t{display:block;font-size:10px;color:var(--mute);margin-top:3px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.pool{position:relative;height:92px;margin:10px 0;border-radius:10px;background:linear-gradient(180deg,#0f5f7d,#0b4a63);overflow:hidden;border:1px solid rgba(79,227,255,.3)}
+.pool:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.12) calc(10% - 1px) 10%)}
+.pool .rope{position:absolute;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,#fff 8px 16px);opacity:.7}
+.pool .me{position:absolute;top:38px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold);transform:translateX(-50%);transition:left .9s cubic-bezier(.4,0,.2,1)}
+.skills{display:grid;gap:5px;margin:8px 0}.sk{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--mute)}.sk i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:11px}.sk.on{color:var(--ink)}.sk.on i{background:var(--gold);border-color:var(--gold);color:#1a1300}
+.pk{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:4px 0}.pk b{color:var(--ink)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gold));transition:width .6s}
+.badge{border-radius:18px;padding:18px;background:radial-gradient(120% 120% at 20% 0%,#1d3a5c,#0a1628);border:1px solid rgba(255,201,74,.6);margin:8px 0;text-align:center}.badge small{color:var(--gold);font-size:10px;letter-spacing:.2em}.badge b{display:block;font:900 54px/1 'Syne';color:var(--gold);margin:6px 0 2px}
+.note{font-size:11.5px;color:var(--mute);margin-top:10px}
+.console{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.rail{display:flex}.st{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--mute);position:relative;padding-top:24px}
+.st:before{content:"";position:absolute;top:4px;left:50%;width:12px;height:12px;border-radius:50%;border:2px solid rgba(239,250,255,.25);transform:translateX(-50%)}
+.st.done{color:var(--ink)}.st.done:before{background:var(--cy);border-color:var(--cy)}.st.now{color:var(--gold)}.st.now:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px var(--gold)}
+.drawer{border:1px dashed rgba(255,201,74,.45);border-radius:16px;padding:16px;font-size:13.5px;color:var(--mute)}.drawer b{color:var(--ink)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(5,11,20,.55)}.box h4{font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--cy);margin-bottom:12px}
+.fi{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;animation:pop .4s}.fi span{color:var(--mute);white-space:nowrap}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}.k b{display:block;font:900 30px 'Syne';color:var(--ink)}
+.vbar{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:12px;padding:4px 0}.vbar div{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.vbar div i{display:block;height:100%;background:var(--cy);transition:width .6s}.vbar span{color:var(--mute);text-align:right}
+.track{display:flex;gap:20px;overflow-x:auto;padding:40px 28px 20px;scroll-snap-type:x mandatory}.track>.mod:first-child{margin-left:max(0px,calc((100vw - 1180px)/2))}
+.mod{flex:0 0 330px;scroll-snap-align:start;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:350px}
+.mod .vis{height:140px;border-radius:14px;background:rgba(5,11,20,.6);border:1px solid var(--line);margin:16px 0;overflow:hidden}.mod p{color:var(--mute);font-size:14px}.mod .num{font:700 13px Inter;letter-spacing:.2em;color:var(--red)}
+.yr{display:grid;grid-template-columns:150px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line);opacity:.3;transition:.5s}.yr.on{opacity:1}
+.yr b{font:900 66px/1 'Syne';color:var(--gold)}.yr ul{list-style:none}.yr li{padding:6px 0 6px 22px;position:relative}.yr li:before{content:"";position:absolute;left:0;top:13px;width:10px;height:3px;background:var(--cy)}.yr li small{display:block;color:var(--mute);font-size:13.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}.how div{border-top:3px solid var(--gold);padding-top:18px}.how p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.letter{max-width:720px;margin:0 auto;background:#f3fbff;color:#0b2230;border-radius:6px;padding:56px 60px;font:400 18px/1.75 Georgia,serif;box-shadow:0 40px 100px rgba(0,0,0,.5);border-top:8px solid var(--gold)}.letter p{margin-bottom:16px}.letter .sig{font:900 34px 'Syne';text-transform:uppercase;margin-top:24px}
+footer{position:relative;z-index:2;text-align:center;padding:60px 20px 80px;color:var(--mute);font-size:12.5px;max-width:900px;margin:0 auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,160px);z-index:9;background:var(--gold);color:#1a1300;padding:12px 20px;border-radius:999px;font:600 14px Inter;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:10px}.pin{position:relative;top:0}.prod{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}.cg{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:1fr}.yr{grid-template-columns:1fr;gap:8px}.letter{padding:36px 26px;font-size:16.5px}section{padding:90px 0}.wrap{padding:0 20px}.stat b{font-size:46px}nav span{display:none}.st{font-size:9.5px}.vbar{grid-template-columns:90px 1fr 40px}}
+.sw{display:flex;gap:8px;margin:8px 0}.sw button{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);cursor:pointer}.sw button.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,192,96,.25)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="vign"></div>
+<nav><b>KJM <i>Marine</i></b><span>A working demo by The Beyond Horizon</span></nav>
+<main>
+<section id="hero" data-cam="hero"><div class="wrap">
+ <div class="lane">AL QUOZ · DUBAI · GCC</div>
+ <div class="kicker">KJM Marine · builder, dealer, service</div>
+ <h1>From the mould<br><em>to the marina.</em></h1>
+ <p>Behind this page a Falcon 510 is waiting to be built. Order one and watch it happen. The hull comes out of the mould in Al Quoz, the deck and console go on, the engines are hung, and then it runs its sea trial. After that comes the 100 hour service, and one day the trade up to a Maritimo. One owner and one boat, with a record that follows the boat for life.</p>
+ <a class="btn solid" href="#khalid">Build Khalid's Falcon</a>
+</div></section>
+
+<section id="stakes" data-cam="stakes" class="scrim"><div class="wrap">
+ <div class="kicker">What KJM Marine has built</div>
+ <h2>A Dubai builder<br>that sells the <em>world's boats</em>.</h2>
+ <div class="stats">
+  <div class="stat"><b data-c="9">0</b><span>boat brands on your site, your own Arrow and Falcon among them</span></div>
+  <div class="stat"><b data-c="11">0</b><span>countries where you are now Maritimo's exclusive dealer</span></div>
+  <div class="stat"><b data-c="510">0</b><span>the Falcon, launched at Dubai Boat Show 2025, made in Dubai for the world</span></div>
+  <div class="stat"><b data-c="5">0</b><span>year hull warranty on the Falcon listing</span></div>
+ </div>
+ </div>
+ <div class="marquee"><div>Falcon <i>/</i> Arrow <i>/</i> Maritimo <i>/</i> Regal <i>/</i> Yellowfin <i>/</i> XO <i>/</i> Pre-owned <i>/</i> Trade-in <i>/</i> Rental <i>/</i> Service <i>/</i> Falcon <i>/</i> Arrow <i>/</i> Maritimo <i>/</i> Regal <i>/</i> Yellowfin <i>/</i> XO <i>/</i> Pre-owned <i>/</i> Trade-in <i>/</i> Rental <i>/</i> Service <i>/</i></div></div>
+</section>
+
+<section id="gaps" data-cam="gaps" class="scrim"><div class="wrap split">
+ <div class="pin"><div class="kicker">Where an owner's boat goes quiet</div><h2>Nine brands, one yard,<br><em>no thread between them</em>.</h2><p style="color:var(--mute);margin-top:16px">We went through kjm.ae, your Falcon listings and the Maritimo announcement.</p></div>
+ <div>
+  <div class="gap"><div class="n">01</div><h3>The boats you build have no page</h3><p>Manufacturing sits in your menu, and it opens the contact page. The Falcon, built in Dubai and offered to dealers worldwide, has no place that shows a buyer how it is built or where their own hull is.</p><div class="fix">A build page per hull, from the mould to the sea trial, that the buyer follows.</div></div>
+  <div class="gap"><div class="n">02</div><h3>Service is one sentence</h3><p>Your Maintenance page says you provide a full suite of marine services. There is no list, no booking and no way for an owner to see when their engines are due.</p><div class="fix">Service booked by the owner, with engine hours, history and the yard's real slots.</div></div>
+  <div class="gap"><div class="n">03</div><h3>One owner, six departments</h3><p>Sales, pre-owned, trade-in, rental, maintenance and now Maritimo across eleven countries. An owner who buys, services and trades up touches every one, and each starts from a phone call.</p><div class="fix">One owner record and one boat record, shared by every department.</div></div>
+  <div class="gap"><div class="n">04</div><h3>Dealers for a Dubai built boat</h3><p>Your Falcon listings invite potential dealers across the world. Every dealer will need stock, build slots, specs and warranty claims without calling Al Quoz.</p><div class="fix">A dealer portal for the Falcon and the Arrow, with build slots they can sell.</div></div>
+ </div>
+</div></section>
+
+<section id="khalid" data-cam="khalid" class="scrim"><div class="wrap">
+ <div class="kicker">The working part · tap through it</div>
+ <h2>Follow Khalid's Falcon 510,<br>from the mould to <em>his Maritimo</em>.</h2>
+ <p style="color:var(--mute);margin-top:14px;max-width:680px">On the left is Khalid's phone. On the right is what your yard, service bay and sales team see. Behind the page, his boat is built stage by stage as the order moves.</p>
+ <div class="prod">
+  <div class="phone"><div class="screen"><div class="sbar"><span>07:40</span><span>KJM app · sample</span></div><div class="stage" id="stage"></div></div></div>
+  <div class="console">
+   <div class="rail" id="rail"></div>
+   <div class="drawer" id="drawer"></div>
+   <div class="cg">
+    <div class="box"><h4>Al Quoz build yard</h4><div id="yard"></div></div>
+    <div class="box"><h4>KJM today</h4><div class="k" id="kpi"></div></div>
+    <div class="box"><h4>Hull KJM-F510-027</h4><div id="ord"></div></div>
+    <div class="box"><h4>Live</h4><div id="feed"></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="mods" data-cam="mods">
+ <div class="wrap"><div class="kicker">Everything KJM runs on</div><h2>Six systems around <em>one hull</em>.</h2><p style="color:var(--mute);margin-top:14px">Drag sideways.</p></div>
+ <div class="track">
+  <div class="mod"><span class="num">01</span><h3>Configure and reserve</h3><div class="vis"><canvas class="mv" data-k="cfg"></canvas></div><p>Model, engines and colour on the phone, and a real build slot reserved with a deposit.</p></div>
+  <div class="mod"><span class="num">02</span><h3>Build tracker</h3><div class="vis"><canvas class="mv" data-k="build"></canvas></div><p>Mould, layup, deck, console, engines, electronics, sea trial. Every hull's stage, for the yard and the buyer.</p></div>
+  <div class="mod"><span class="num">03</span><h3>Owner app</h3><div class="vis"><canvas class="mv" data-k="owner"></canvas></div><p>The boat, its hull number, engine hours, warranty and documents, for every brand you sell.</p></div>
+  <div class="mod"><span class="num">04</span><h3>Service bay</h3><div class="vis"><canvas class="mv" data-k="svc"></canvas></div><p>Engine hours call the service in, the owner books a slot, the bay knows the parts before the boat arrives.</p></div>
+  <div class="mod"><span class="num">05</span><h3>Trade-in and pre-owned</h3><div class="vis"><canvas class="mv" data-k="trade"></canvas></div><p>A trade-in valued from the boat's own record, and the pre-owned listing ready the same day.</p></div>
+  <div class="mod"><span class="num">06</span><h3>Dealer portal</h3><div class="vis"><canvas class="mv" data-k="dealer"></canvas></div><p>Falcon and Arrow dealers abroad see specs, stock and build slots, and file warranty claims, without calling Al Quoz.</p></div>
+ </div>
+</section>
+
+<section id="future" data-cam="future" class="scrim"><div class="wrap">
+ <div class="kicker">KJM Marine, three years from now</div>
+ <h2>The Gulf's boat company,<br><em>built in Dubai</em>.</h2>
+ <div style="margin-top:48px">
+  <div class="yr"><b>2027</b><ul><li>Every boat on one record<small>Falcon, Arrow, Maritimo and every brand you sell, from order or trade-in to every service, in one system the whole company shares.</small></li><li>The KJM owner app<small>Build progress, engine hours, warranty, service booking and documents, in Arabic and English.</small></li></ul></div>
+  <div class="yr"><b>2028</b><ul><li>Falcon dealers on three continents<small>Each dealer sells build slots from Al Quoz through its own portal, and you see every hull sold before it is laid up.</small></li><li>Service as a membership<small>Owners pay monthly for maintenance, haul-out and storage, and the service bay plans its year from engine hours.</small></li></ul></div>
+  <div class="yr"><b>2029</b><ul><li>The connected Falcon<small>Engine and battery data from every hull on the water, so service comes to the owner before a fault does.</small></li><li>The Gulf's trade-up ladder<small>From Arrow to Falcon to Maritimo, every owner's next boat already valued and waiting.</small></li></ul></div>
+ </div>
+</div></section>
+
+<section id="how" data-cam="how"><div class="wrap">
+ <div class="kicker">How we would work with KJM Marine</div>
+ <h2>Not a vendor.<br><em>Your tech team, for years.</em></h2>
+ <div class="how">
+  <div><h3>Start where owners wait</h3><p>Service booking and the owner record first, because every boat you have ever sold comes back to the bay, and that is revenue every month.</p><p style="margin-top:10px">We have built and run a nine stage factory management system in production, so the build yard is familiar ground.</p></div>
+  <div><h3>Working software every two weeks</h3><p>Your yard, service bay and sales team use real screens from the first month and tell us what to change.</p></div>
+  <div><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who still writes the code himself, with a team behind him that has built production systems for years.</p></div>
+ </div>
+</div></section>
+
+<section id="letter" data-cam="letter"><div class="wrap"><div class="letter">
+ <p>Dear Mr Mohammad and the KJM Marine team,</p>
+ <p>A boat designed and built in Dubai and offered to the world, nine brands under one roof, and now Maritimo across eleven countries. Very few marine companies in the Gulf build, sell and service all at once.</p>
+ <p>What is missing is the thread that runs through an owner's life with you. The hull they watch being built, the service they cannot book, the trade-in that starts from scratch. That is what we build, and we would like to build it with you for years.</p>
+ <p>If one part of this page made you think "we need that", tell me which one and we will start there.</p>
+ <p class="sig">Mohit</p><p style="font-size:15px;margin:0">The Beyond Horizon</p>
+</div></div></section>
+</main>
+<footer>Built for KJM Marine by The Beyond Horizon. Brands, the Falcon 510 and its hull warranty, the Maritimo dealership, and your site's Manufacturing and Maintenance pages are taken from kjm.ae, your boat listings and the July 2026 Maritimo announcement. Owner and staff names, hull numbers, hours, dates and counts are sample data.</footer>
+<div class="toast" id="toast"></div>
+<script type="module">
+import * as THREE from 'three';
+history.scrollRestoration='manual';scrollTo(0,0);
+const mob=matchMedia('(max-width:900px)').matches;const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
+/* ---------- 3D: the boat ---------- */
+const R=new THREE.WebGLRenderer({canvas:$('#bg'),antialias:!mob});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.6));R.setSize(innerWidth,innerHeight);R.setClearColor(0x050b14);
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x050b14,.018);const C=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,400);
+S.add(new THREE.HemisphereLight(0x9cc8ff,0x0a1422,.8));const sun=new THREE.DirectionalLight(0xffe3b0,1.8);sun.position.set(20,30,10);S.add(sun);
+const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.3,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+// hull loft: x from stern (-L/2) to bow (+L/2)
+const L=15.5,B=2.0,N=34;
+function station(u){const b=u<.62?B:B*Math.sqrt(Math.max(0,1-Math.pow((u-.62)/.38,2)))*.98+.02;const d=.55+u*.45;const sheer=.95+Math.pow(Math.max(0,u-.5),2)*1.6;return {x:-L/2+u*L,b,d,sheer}}
+function hullGeo(){const pos=[],idx=[];const ring=5;// keel, chineL, sheerL, chineR, sheerR
+ for(let i=0;i<=N;i++){const s=station(i/N);pos.push(s.x,-s.d,0, s.x,-s.d*.3,s.b*.82, s.x,s.sheer,s.b, s.x,-s.d*.3,-s.b*.82, s.x,s.sheer,-s.b)}
+ for(let i=0;i<N;i++){const a=i*ring,b=(i+1)*ring;const q=(p0,p1,p2,p3)=>{idx.push(p0,p1,p2,p2,p1,p3)};q(a,b,a+1,b+1);q(a+1,b+1,a+2,b+2);q(a+3,b+3,a,b);q(a+4,b+4,a+3,b+3)}
+ idx.push(0,1,3,1,2,3,3,2,4);// transom
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+function deckGeo(){const sh=new THREE.Shape();const pts=[];for(let i=0;i<=N;i++){const s=station(i/N);pts.push([s.x,s.b])}sh.moveTo(pts[0][0],pts[0][1]);pts.forEach(p=>sh.lineTo(p[0],p[1]));for(let i=N;i>=0;i--)sh.lineTo(pts[i][0],-pts[i][1]);const g=new THREE.ShapeGeometry(sh,1);g.rotateX(Math.PI/2);return g}
+const boat=new THREE.Group();S.add(boat);
+const hullM=new THREE.MeshStandardMaterial({color:0xf2f4f7,roughness:.35,metalness:.1,side:THREE.DoubleSide,transparent:true,opacity:0});
+const hull=new THREE.Mesh(hullGeo(),hullM);boat.add(hull);
+const hullWire=new THREE.LineSegments(new THREE.WireframeGeometry(hullGeo()),new THREE.LineBasicMaterial({color:0x5fd0ff,transparent:true,opacity:.0}));boat.add(hullWire);
+const deckM=new THREE.MeshStandardMaterial({color:0xd8dde4,roughness:.6,transparent:true,opacity:0});const deck=new THREE.Mesh(deckGeo(),deckM);deck.position.y=1.0;boat.add(deck);
+const parts=[];function part(geo,mat,pos,stage){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);m.userData.stage=stage;m.visible=false;boat.add(m);parts.push(m);return m}
+const white=new THREE.MeshStandardMaterial({color:0xf5f7fa,roughness:.4});const dark=new THREE.MeshStandardMaterial({color:0x1b2533,roughness:.3,metalness:.4});const glass=new THREE.MeshStandardMaterial({color:0x7fb9e6,roughness:.05,metalness:.3,transparent:true,opacity:.55});
+part(new THREE.BoxGeometry(1.8,1.1,1.6),white,[1.2,1.55,0],'deck');part(new THREE.BoxGeometry(.2,.8,1.7),glass,[2.1,2.3,0],'deck');
+part(new THREE.BoxGeometry(3.6,.12,2.6),white,[.9,3.4,0],'deck');[[-.6,.9],[-.6,-.9],[2.3,.9],[2.3,-.9]].forEach(p=>part(new THREE.CylinderGeometry(.05,.05,2,8),new THREE.MeshStandardMaterial({color:0xc9d1db,metalness:.9,roughness:.2}),[p[0],2.4,p[1]],'deck'));
+part(new THREE.BoxGeometry(2.4,.5,3.0),white,[4.6,1.25,0],'deck');part(new THREE.BoxGeometry(1.4,.6,3.2),white,[-5.6,1.3,0],'deck');
+for(let i=0;i<4;i++){const z=(i-1.5)*.62;part(new THREE.BoxGeometry(.6,1.1,.42),dark,[-L/2-.35,.65,z],'eng');part(new THREE.BoxGeometry(.18,.9,.18),dark,[-L/2-.4,-.2,z],'eng')}
+part(new THREE.BoxGeometry(.06,.55,.9),new THREE.MeshStandardMaterial({color:0x0a0f17,emissive:0x5fd0ff,emissiveIntensity:.6}),[1.95,1.95,0],'elec');part(new THREE.CylinderGeometry(.18,.18,.12,16),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:.3}),[.9,3.55,0],'elec');
+// mould (a dark cradle under the boat in the yard)
+const mould=new THREE.Mesh(new THREE.BoxGeometry(L+1.5,.6,B*2+1.2),new THREE.MeshStandardMaterial({color:0x1a2332,roughness:.9}));mould.position.y=-1.4;S.add(mould);
+// yard floor and water
+const yard=new THREE.Mesh(new THREE.PlaneGeometry(60,40),new THREE.MeshStandardMaterial({color:0x101826,roughness:.95}));yard.rotation.x=-Math.PI/2;yard.position.y=-1.7;S.add(yard);
+const WS=mob?70:120;const wg=new THREE.PlaneGeometry(240,160,WS,Math.round(WS*.6));wg.rotateX(-Math.PI/2);const wp=wg.attributes.position;const wx=new Float32Array(wp.count),wz=new Float32Array(wp.count);for(let i=0;i<wp.count;i++){wx[i]=wp.getX(i);wz[i]=wp.getZ(i)}
+const water=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({color:0x0b3f66,roughness:.2,metalness:.3,transparent:true,opacity:0}));water.position.y=-.35;S.add(water);
+// wake
+const NW=mob?260:520;const wkP=new Float32Array(NW*3);const wkA=[];for(let i=0;i<NW;i++){wkA.push({l:0});wkP[i*3+1]=-99}const wkG=new THREE.BufferGeometry();wkG.setAttribute('position',new THREE.BufferAttribute(wkP,3));S.add(new THREE.Points(wkG,new THREE.PointsMaterial({map:tex,size:.9,color:0xffffff,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false})));let wi=0;
+// sparkles during build
+const sp=[];function spark(p){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0x5fd0ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));s.position.copy(p);s.scale.set(2,2,1);S.add(s);sp.push({s,t:0})}
+let stage3D=0,sea=0,hullColor=0xf2f4f7;
+window.__stage=n=>{stage3D=n;parts.forEach(m=>{const st=m.userData.stage;m.visible=(st==='deck'&&n>=2)||(st==='eng'&&n>=3)||(st==='elec'&&n>=3)});for(let i=0;i<6;i++)spark(new THREE.Vector3((Math.random()-.5)*L,1+Math.random()*2,(Math.random()-.5)*3))};
+window.__color=c=>{hullColor=c;hullM.color.setHex(c)};
+window.__sea=v=>{sea=v};
+window.__reset=()=>{stage3D=0;sea=0;parts.forEach(m=>m.visible=false)};
+window.__state=()=>({stage:stage3D,sea});
+const CAM={hero:{p:[16,7,18],l:[0,.5,0]},stakes:{p:[-18,9,14],l:[0,.5,0]},gaps:{p:[2,22,.1],l:[0,0,0]},khalid:{p:[14,8,16],l:[0,.8,0]},mods:{p:[-20,4,-10],l:[0,.8,0]},future:{p:[30,16,30],l:[0,0,0]},how:{p:[-24,3,6],l:[0,1,0]},letter:{p:[0,60,1],l:[0,0,0]}};
+let mode='hero';const pT=new THREE.Vector3(...CAM.hero.p),lT=new THREE.Vector3(...CAM.hero.l),lk=lT.clone();C.position.copy(pT);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mode=e.target.dataset.cam;pT.set(...CAM[mode].p);lT.set(...CAM[mode].l);if(mob&&mode!=='letter'){pT.sub(lT).multiplyScalar(1.4).add(lT)}}}),{threshold:.35});document.querySelectorAll('[data-cam]').forEach(s=>io.observe(s));
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+const v3=new THREE.Vector3();let bx=0;
+function tick(now){const t=now/1000;
+ // hull opacity by stage: 0 ghost wire, 1+ solid
+ const ho=stage3D>=1?1:0;hullM.opacity+=(ho-hullM.opacity)*.06;hullWire.material.opacity+=((stage3D>=1?.0:.5+.2*Math.sin(t*2))-hullWire.material.opacity)*.08;deckM.opacity+=((stage3D>=2?1:0)-deckM.opacity)*.06;
+ // sea: yard fades, water appears, boat moves and bobs
+ const sw=sea?1:0;water.material.opacity+=(sw*.92-water.material.opacity)*.03;yard.material.opacity=1;yard.visible=water.material.opacity<.85;mould.visible=yard.visible&&!sea;
+ if(sea){for(let i=0;i<wp.count;i++){wp.setY(i,Math.sin(wx[i]*.12+t*1.4)*.25+Math.sin(wz[i]*.2-t)*.18)}wp.needsUpdate=true;wg.computeVertexNormals();
+  bx+=.08;boat.position.set(Math.sin(bx*.02)*6,Math.sin(t*1.6)*.15+.1,Math.cos(bx*.02)*2);boat.rotation.z=Math.sin(t*1.2)*.03;boat.rotation.x=Math.sin(t*1.6)*.02;boat.rotation.y=-Math.cos(bx*.02)*.1;
+  for(let k=0;k<4;k++){const a=wkA[wi];a.l=1;const st=new THREE.Vector3(-L/2-.5,-.3,(Math.random()-.5)*2.5).applyEuler(boat.rotation).add(boat.position);a.x=st.x;a.y=st.y;a.z=st.z;a.vx=-.06;a.vz=(Math.random()-.5)*.06;wi=(wi+1)%NW}}
+ else{boat.position.lerp(v3.set(0,0,0),.05);boat.rotation.set(0,0,0)}
+ for(let i=0;i<NW;i++){const a=wkA[i];if(a.l>0){a.l-=.01;a.x+=a.vx;a.z+=a.vz*(1+(1-a.l)*3);wkP[i*3]=a.x;wkP[i*3+1]=-.2;wkP[i*3+2]=a.z}else wkP[i*3+1]=-99}wkG.attributes.position.needsUpdate=true;
+ for(let i=sp.length-1;i>=0;i--){const s=sp[i];s.t+=.025;s.s.material.opacity=1-s.t;s.s.scale.setScalar(2+s.t*3);if(s.t>1){S.remove(s.s);sp.splice(i,1)}}
+ const fp=pT.clone().add(boat.position.clone().multiplyScalar(sea?.8:0));C.position.lerp(v3.set(fp.x+mx*3,fp.y-my*2,fp.z),.03);lk.lerp(lT.clone().add(boat.position),.05);C.lookAt(lk);
+ R.render(S,C);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('[data-c]').forEach(el=>{const to=+el.dataset.c;const st=performance.now();(function f(n){const q=Math.min(1,(n-st)/1500);el.textContent=String(Math.round(to*(1-Math.pow(1-q,3))));if(q<1)requestAnimationFrame(f)})(st)});o.unobserve(e.target)}),{threshold:.4}).observe($('#stakes'));
+const rv=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.gap,.yr').forEach(x=>rv.observe(x));
+/* ---------- Khalid ---------- */
+const STEPS=['Configure','Mould','Deck','Engines','Sea trial','Handover','Service','Trade up'];let step=0;const stage=$('#stage');let model='Falcon 510 FX',col='White';
+const kpi={'Hulls in the yard':6,'Boats in service bay':11,'Enquiries today':18,'Trade-ins valued':3};
+let ordL=[['Owner','Khalid A.'],['Model','Falcon 510 FX'],['Status','Configuring']];let feedL=[['Service booked · Regal 33','Dubai Harbour'],['Enquiry · Maritimo M55','Doha']];
+let yardL=[['KJM-F510-025','Engines'],['KJM-F510-026','Deck fit'],['KJM-A320-014','Sea trial'],['KJM-F510-027','Open slot']];
+function rail(){$('#rail').innerHTML=STEPS.map((s,i)=>`<div class="st ${i<step?'done':i===step?'now':''}">${s}</div>`).join('')}
+function kpiR(){$('#kpi').innerHTML=Object.entries(kpi).map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}
+function yardR(){$('#yard').innerHTML=yardL.map(y=>`<div class="fi">${y[0]}<span>${y[1]}</span></div>`).join('')}
+function ordR(){$('#ord').innerHTML=ordL.map(o=>`<div class="fi">${o[0]}<span>${o[1]}</span></div>`).join('')}
+function setY(s){yardL[3]=['KJM-F510-027',s];yardR();ordL[2]=['Status',s];ordR()}
+function feed(a,b){feedL.unshift([a,b]);feedL.length=5;$('#feed').innerHTML=feedL.map(f=>`<div class="fi">${f[0]}<span>${f[1]}</span></div>`).join('')}
+function dr(h){$('#drawer').innerHTML=h}function go(n){step=n;rail();render()}
+function render(){
+ if(step===0){window.__reset();stage.innerHTML=`<div class="q">Your Falcon 510</div><div class="opts">${[['Falcon 510 FX','Fishing layout'],['Falcon 510 LX','Leisure layout']].map((m,i)=>`<button class="opt ${i===0?'on':''}" data-m="${m[0]}"><div>${m[0]}<small>${m[1]}</small></div><span>${i===0?'✓':''}</span></button>`).join('')}</div><div class="q s">Hull colour</div><div class="sw">${[['White','#f2f4f7'],['Graphite','#4a5565'],['Navy','#1c2f52']].map((c,i)=>`<button data-c="${c[0]}" data-h="${c[1]}" class="${i===0?'on':''}" style="background:${c[1]}"></button>`).join('')}</div><button class="btn solid" id="b0" style="width:100%;margin-top:10px">Reserve build slot 027</button><p class="note">The outline behind the page is his hull, waiting for the mould. Price left out on purpose.</p>`;
+  stage.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{model=b.dataset.m;stage.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));ordL[1]=['Model',model];ordR()});
+  stage.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{col=b.dataset.c;window.__color(parseInt(b.dataset.h.slice(1),16));stage.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#b0').onclick=()=>{kpi['Hulls in the yard']++;kpiR();setY('Reserved');feed(`Build slot reserved · ${model} · ${col}`,'Al Quoz');go(1)};
+  dr('<b>Step 1.</b> Model and colour on the phone, then a real build slot reserved with a deposit. Change the colour and the hull behind the page changes.')}
+ if(step===1){stage.innerHTML=`<div class="q">Hull 027 in the mould</div><div class="msg">Layup finished and cured. Your hull came out of the mould this morning.<span class="t">Day 9 · from the yard</span></div><div class="pk"><span>Build progress</span><b>2 of 7</b></div><div class="prog"><i style="width:28%"></i></div><button class="btn solid" id="b1" style="width:100%;margin-top:8px">Next stage</button>`;
+  window.__stage(1);setY('Out of the mould');feed('Hull 027 out of the mould','Al Quoz');
+  $('#b1').onclick=()=>go(2);dr('<b>Step 2.</b> The hull comes out of the mould and the buyer sees it the same morning. Behind the page the outline has become a hull.')}
+ if(step===2){window.__stage(2);setY('Deck and console');feed('Deck and console fitted · 027','Al Quoz');stage.innerHTML=`<div class="q">Deck and console</div><div class="msg">Deck bonded, console and T-top fitted. Photos from the yard are on your boat record.<span class="t">Day 21</span></div><div class="pk"><span>Build progress</span><b>4 of 7</b></div><div class="prog"><i style="width:57%"></i></div><button class="btn solid" id="b2" style="width:100%;margin-top:8px">Next stage</button>`;
+  $('#b2').onclick=()=>go(3);dr('<b>Step 3.</b> Each stage is a line on the hull\'s record with yard photos, so nobody at KJM needs to call the buyer with an update.')}
+ if(step===3){window.__stage(3);setY('Engines and electronics');feed('4 outboards rigged · 027','Al Quoz');stage.innerHTML=`<div class="q">Engines hung</div><div class="msg">Four outboards rigged, electronics wired and tested. Serial numbers saved to the record for your warranty.<span class="t">Day 30</span></div><div class="pk"><span>Build progress</span><b>6 of 7</b></div><div class="prog"><i style="width:86%"></i></div><button class="btn solid" id="b3" style="width:100%;margin-top:8px">Book the sea trial</button>`;
+  $('#b3').onclick=()=>go(4);dr('<b>Step 4.</b> Engine and electronics serials go onto the boat\'s record now, which is what makes the warranty and every later service simple.')}
+ if(step===4){window.__sea(1);setY('Sea trial');feed('Sea trial · 027 · Khalid on board','Dubai Harbour');stage.innerHTML=`<div class="q">Sea trial</div><div class="msg">Saturday 07:30 at Dubai Harbour. Captain Omar runs the trial with you on board.<span class="t">confirmed</span></div><button class="btn solid" id="b4" style="width:100%;margin-top:8px">Trial passed</button><p class="note">Behind the page the yard gives way to the sea.</p>`;
+  $('#b4').onclick=()=>go(5);dr('<b>Step 5.</b> The boat leaves the yard for the water. The camera follows it out, wake and all.')}
+ if(step===5){setY('Delivered');stage.innerHTML=`<div class="q">Handover</div><div class="fi">Hull<span>KJM-F510-027</span></div><div class="fi">Hull warranty<span>5 years</span></div><div class="fi">Engines<span>4 · serials saved</span></div><div class="fi">Documents<span>Registration, manuals</span></div><button class="btn solid" id="b5" style="width:100%;margin-top:10px">Open my boat in the app</button>`;
+  $('#b5').onclick=()=>{feed('Handover · Falcon 510 · warranty active','KJM');go(6)};dr('<b>Step 6.</b> The 5 year hull warranty from your listing, registered on the boat\'s own record with its documents and serials.')}
+ if(step===6){stage.innerHTML=`<div class="q">100 hour service</div><div class="msg">Your engines are at 96 hours. The 100 hour service is due. The bay has Tuesday or Wednesday, with pickup from the marina.<span class="t">automatic, from engine hours</span></div><div class="slots">${['Tue 08:00','Tue 13:00','Wed 08:00'].map(t=>`<button class="slot">${t}</button>`).join('')}</div>`;
+  stage.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{kpi['Boats in service bay']++;kpiR();feed('100 h service booked · Falcon 027','service bay');go(7)});
+  dr('<b>Step 7.</b> Service called in by engine hours, booked by the owner in a real bay slot, parts known before the boat arrives. Today this is one sentence on your site.')}
+ if(step===7){window.__sea(1);stage.innerHTML=`<div class="q">Two years later</div><div class="msg">Khalid's Falcon is valued for trade-in from its own record: one owner, full service history, 380 hours.<span class="t">sample</span></div><div class="msg">A Maritimo M55 viewing in Dubai Harbour, with the Falcon listed as pre-owned the same day.<span class="t">suggested</span></div><button class="btn solid" id="b7" style="width:100%">Book the Maritimo viewing</button>`;
+  $('#b7').onclick=()=>{kpi['Trade-ins valued']++;kpiR();feed('Trade up · Falcon to Maritimo','Dubai Harbour');toast('One hull, built, trialled, serviced and traded up, on a single record.');stage.insertAdjacentHTML('beforeend','<button class="btn" id="again" style="width:100%;margin-top:8px">Start again</button>');$('#again').onclick=()=>go(0)};
+  dr('<b>Step 8.</b> The trade-in is valued from the boat\'s own history and the next boat is a brand you now sell across eleven countries. The owner stays with KJM for life.')}
+}
+rail();kpiR();yardR();ordR();feed('Enquiry · Arrow 320','Abu Dhabi');render();
+setInterval(()=>{kpi['Enquiries today']++;kpiR();feed(['Enquiry','Service booked','Trade-in valued','Rental booked'][Math.random()*4|0]+' · '+['Falcon 510','Regal 33','Maritimo M55','Arrow 320','XO 270'][Math.random()*5|0],['Dubai','Abu Dhabi','Doha','Muscat','Kuwait'][Math.random()*5|0])},8000);
+/* module visuals */
+document.querySelectorAll('.mv').forEach(c=>{const g=c.getContext('2d');const dpr=Math.min(devicePixelRatio,2);c.style.width='100%';c.style.height='100%';c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr;const kk=c.dataset.k;let t=0;
+ (function f(){t+=.016;g.setTransform(dpr,0,0,dpr,0,0);const w=c.width/dpr,h=c.height/dpr;g.clearRect(0,0,w,h);g.font='11px Inter';g.textAlign='left';
+ if(kk==='cfg'){['#f2f4f7','#4a5565','#1c2f52'].forEach((cc,i)=>{g.fillStyle=cc;g.beginPath();g.arc(40+i*50,h/2,16+(Math.floor(t)%3===i?5:0),0,7);g.fill()})}
+ if(kk==='build'){['Mould','Deck','Console','Engines','Trial'].forEach((s,i)=>{const on=Math.floor(t*.9)%6>i;g.fillStyle=on?'#5fd0ff':'rgba(95,208,255,.15)';g.fillRect(14+i*((w-28)/5),h/2-10,(w-28)/5-6,20);g.fillStyle='#8fa2b8';g.fillText(s,14+i*((w-28)/5),h/2+26)})}
+ if(kk==='owner'){['Falcon 510 · 027','Hours 96 · service due','Warranty to 2031'].forEach((s,i)=>{g.fillStyle='rgba(240,192,96,.12)';g.fillRect(14,14+i*38,w-28,30);g.fillStyle='#eef4fb';g.fillText(s,24,34+i*38)})}
+ if(kk==='svc'){const p=(t*.3)%1;g.strokeStyle='rgba(95,208,255,.3)';g.lineWidth=10;g.beginPath();g.arc(w/2,h/2,40,0,7);g.stroke();g.strokeStyle='#f0c060';g.beginPath();g.arc(w/2,h/2,40,-1.57,-1.57+p*6.28);g.stroke();g.fillStyle='#eef4fb';g.textAlign='center';g.fillText(Math.round(p*100)+' h',w/2,h/2+4)}
+ if(kk==='trade'){const x=(t*40)%(w+60)-30;g.fillStyle='rgba(95,208,255,.2)';g.fillRect(14,h/2-14,w-28,28);g.fillStyle='#f0c060';g.fillRect(x,h/2-10,40,20)}
+ if(kk==='dealer'){for(let i=0;i<6;i++){const a=i/6*6.28+t*.3;g.fillStyle='#5fd0ff';g.beginPath();g.arc(w/2+Math.cos(a)*60,h/2+Math.sin(a)*40,5,0,7);g.fill();g.strokeStyle='rgba(240,192,96,.3)';g.beginPath();g.moveTo(w/2,h/2);g.lineTo(w/2+Math.cos(a)*60,h/2+Math.sin(a)*40);g.stroke()}g.fillStyle='#f0c060';g.beginPath();g.arc(w/2,h/2,9,0,7);g.fill()}
+ requestAnimationFrame(f)})()});
+</script>
+</body>
+</html>
