@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GMNSM, one mat every club · a working demo by The Beyond Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0b0a;--ink:#f4efe6;--mute:#a8a093;--gold:#e9b949;--red:#e8412f;--cy:#7fb6ff;--line:rgba(244,239,230,.13);--glass:rgba(12,11,10,.8)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;width:100vw;height:100vh;display:block}
+.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(110% 90% at 50% 40%,transparent 38%,rgba(12,11,10,.94) 100%)}
+main{position:relative;z-index:2}
+h1,h2,h3{font-family:'Unbounded',Impact,sans-serif;font-weight:700;letter-spacing:.005em;text-transform:uppercase}
+h1{font-size:clamp(44px,8.2vw,118px);line-height:.92;font-weight:800}
+h2{font-size:clamp(30px,4.4vw,60px);line-height:1}
+h3{font-size:19px;line-height:1.15}
+em{font-style:normal;color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{position:relative;padding:120px 0}
+.scrim{background:linear-gradient(180deg,rgba(12,11,10,0),rgba(12,11,10,.86) 16%,rgba(12,11,10,.86) 84%,rgba(12,11,10,0))}
+.kicker{font:600 11px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--cy)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:linear-gradient(180deg,rgba(12,11,10,.92),transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+nav b{font:900 22px 'Unbounded';letter-spacing:.06em;text-transform:uppercase}nav b i{font-style:normal;color:var(--gold)}nav span{font-size:12px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--gold);color:var(--ink);background:rgba(255,201,74,.08);padding:13px 22px;border-radius:999px;font:600 14px Inter;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold);color:#1a1300}.btn.solid{background:var(--gold);color:#1a1300}
+#hero{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:12vh}
+#hero p{max-width:590px;margin:26px 0 34px;font-size:18px;color:var(--mute)}
+.lane{display:inline-block;font:700 13px Inter;letter-spacing:.2em;color:#1a1300;background:var(--gold);padding:4px 10px;border-radius:4px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.stat{background:rgba(12,11,10,.92);padding:30px 24px}.stat b{display:block;font:900 64px/1 'Unbounded';color:var(--ink)}.stat span{font-size:13px;color:var(--mute)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px;padding:16px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 36s linear infinite;font:700 30px 'Unbounded';text-transform:uppercase;letter-spacing:.04em;color:var(--cy)}
+.marquee i{font-style:normal;color:var(--red);margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:60px}.pin{position:sticky;top:120px;align-self:start}
+.gap{background:rgba(12,11,10,.82);border-left:3px solid var(--line);border-radius:0 16px 16px 0;padding:24px 24px 24px 28px;margin-bottom:34px;opacity:.3;transition:.5s}
+.gap.on{opacity:1;border-color:var(--red)}.gap .n{font:700 15px Inter;letter-spacing:.2em;color:var(--red)}
+.gap p{color:var(--mute);margin-top:8px}.gap .fix{margin-top:12px;color:var(--gold);font-size:14px}
+.dead{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#20303c;padding:14px 16px;font-size:13px}.dead b{display:block;font-size:15px;margin-bottom:2px}.dead small{color:#7a8a96}
+.prod{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;margin-top:40px}.prod>*{min-width:0}
+.phone{width:100%;max-width:380px;background:#191714;border:1px solid rgba(127,182,255,.25);border-radius:38px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.screen{border-radius:28px;background:linear-gradient(180deg,#1c1a17,#100f0d);min-height:620px;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;padding:12px 20px 6px;font-size:11px;color:var(--mute)}
+.stage{padding:8px 18px 20px}
+.q{font:700 26px/1 'Unbounded';text-transform:uppercase;margin:6px 0 12px}
+.q.s{font-size:19px;margin-top:14px}
+.opts{display:grid;gap:8px}.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:transparent;color:var(--ink);font:500 14px Inter;cursor:pointer;text-align:left}.opt:hover,.opt.on{border-color:var(--gold)}.opt small{display:block;color:var(--mute);font-size:12px;font-weight:400}.opt span{font-size:12px;color:var(--gold);white-space:nowrap}
+.inst{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.inst button{padding:12px 6px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:500 13px Inter;cursor:pointer}.inst button i{display:block;font-style:normal;font-size:22px}.inst button.on{border-color:var(--gold);background:rgba(255,201,74,.1)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}.slot{padding:9px 0;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:12.5px;cursor:pointer;background:transparent;color:var(--ink)}.slot:hover{border-color:var(--gold)}.slot.busy{opacity:.25;text-decoration:line-through;pointer-events:none}
+.coach{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;margin:8px 0}.coach .a{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--cy),var(--gold));display:grid;place-items:center;font:900 19px 'Unbounded';color:#04141f;flex:none}.coach small{display:block;color:var(--mute);font-size:12px}
+.msg{background:#24211d;border-radius:16px;border-bottom-left-radius:4px;padding:11px 13px;font-size:13.5px;margin:8px 0;max-width:94%;animation:pop .35s}.msg .t{display:block;font-size:10px;color:var(--mute);margin-top:3px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.pool{position:relative;height:92px;margin:10px 0;border-radius:10px;background:linear-gradient(180deg,#0f5f7d,#0b4a63);overflow:hidden;border:1px solid rgba(127,182,255,.3)}
+.pool:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.12) calc(10% - 1px) 10%)}
+.pool .rope{position:absolute;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,#fff 8px 16px);opacity:.7}
+.pool .me{position:absolute;top:38px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold);transform:translateX(-50%);transition:left .9s cubic-bezier(.4,0,.2,1)}
+.skills{display:grid;gap:5px;margin:8px 0}.sk{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--mute)}.sk i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal;font-size:11px}.sk.on{color:var(--ink)}.sk.on i{background:var(--gold);border-color:var(--gold);color:#1a1300}
+.pk{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:4px 0}.pk b{color:var(--ink)}
+.prog{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gold));transition:width .6s}
+.badge{border-radius:18px;padding:18px;background:radial-gradient(120% 120% at 20% 0%,#3a2f1e,#14110d);border:1px solid rgba(255,201,74,.6);margin:8px 0;text-align:center}.badge small{color:var(--gold);font-size:10px;letter-spacing:.2em}.badge b{display:block;font:900 54px/1 'Unbounded';color:var(--gold);margin:6px 0 2px}
+.note{font-size:11.5px;color:var(--mute);margin-top:10px}
+.console{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.rail{display:flex}.st{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--mute);position:relative;padding-top:24px}
+.st:before{content:"";position:absolute;top:4px;left:50%;width:12px;height:12px;border-radius:50%;border:2px solid rgba(239,250,255,.25);transform:translateX(-50%)}
+.st.done{color:var(--ink)}.st.done:before{background:var(--cy);border-color:var(--cy)}.st.now{color:var(--gold)}.st.now:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px var(--gold)}
+.drawer{border:1px dashed rgba(255,201,74,.45);border-radius:16px;padding:16px;font-size:13.5px;color:var(--mute)}.drawer b{color:var(--ink)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(12,11,10,.55)}.box h4{font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--cy);margin-bottom:12px}
+.fi{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;animation:pop .4s}.fi span{color:var(--mute);white-space:nowrap}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k div{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mute)}.k b{display:block;font:900 30px 'Unbounded';color:var(--ink)}
+.vbar{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:12px;padding:4px 0}.vbar div{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.vbar div i{display:block;height:100%;background:var(--cy);transition:width .6s}.vbar span{color:var(--mute);text-align:right}
+.track{display:flex;gap:20px;overflow-x:auto;padding:40px 28px 20px;scroll-snap-type:x mandatory}.track>.mod:first-child{margin-left:max(0px,calc((100vw - 1180px)/2))}
+.mod{flex:0 0 330px;scroll-snap-align:start;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:350px}
+.mod .vis{height:140px;border-radius:14px;background:rgba(12,11,10,.6);border:1px solid var(--line);margin:16px 0;overflow:hidden}.mod p{color:var(--mute);font-size:14px}.mod .num{font:700 13px Inter;letter-spacing:.2em;color:var(--red)}
+.yr{display:grid;grid-template-columns:150px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line);opacity:.3;transition:.5s}.yr.on{opacity:1}
+.yr b{font:900 66px/1 'Unbounded';color:var(--gold)}.yr ul{list-style:none}.yr li{padding:6px 0 6px 22px;position:relative}.yr li:before{content:"";position:absolute;left:0;top:13px;width:10px;height:3px;background:var(--cy)}.yr li small{display:block;color:var(--mute);font-size:13.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}.how div{border-top:3px solid var(--gold);padding-top:18px}.how p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.letter{max-width:720px;margin:0 auto;background:#f3fbff;color:#0b2230;border-radius:6px;padding:56px 60px;font:400 18px/1.75 Georgia,serif;box-shadow:0 40px 100px rgba(0,0,0,.5);border-top:8px solid var(--gold)}.letter p{margin-bottom:16px}.letter .sig{font:900 34px 'Unbounded';text-transform:uppercase;margin-top:24px}
+footer{position:relative;z-index:2;text-align:center;padding:60px 20px 80px;color:var(--mute);font-size:12.5px;max-width:900px;margin:0 auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,160px);z-index:9;background:var(--gold);color:#1a1300;padding:12px 20px;border-radius:999px;font:600 14px Inter;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:10px}.pin{position:relative;top:0}.prod{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}.cg{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:1fr}.yr{grid-template-columns:1fr;gap:8px}.letter{padding:36px 26px;font-size:16.5px}section{padding:90px 0}.wrap{padding:0 20px}.stat b{font-size:46px}nav span{display:none}.st{font-size:9.5px}.vbar{grid-template-columns:90px 1fr 40px}}
+
+.belt{height:22px;border-radius:4px;margin:10px 0;position:relative;background:var(--bc,#eee);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.belt .bar{position:absolute;right:14%;top:0;bottom:0;width:22%;background:#111;display:flex;gap:4px;align-items:center;justify-content:center}
+.belt .bar i{width:4px;height:16px;background:#f4efe6;opacity:.15;transition:.4s}.belt .bar i.on{opacity:1}
+.rounds{display:grid;grid-template-columns:10fr 40fr 10fr 30fr;gap:4px;margin:10px 0}.rounds div{border-radius:6px;padding:8px 4px;font-size:10.5px;text-align:center;background:rgba(244,239,230,.07);color:var(--mute);transition:.4s}.rounds div.on{background:var(--red);color:#fff}.rounds div.ss.on{background:var(--gold);color:#1a1300}
+.goal{height:10px;border-radius:10px;background:var(--line);overflow:hidden;margin:8px 0}.goal i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .5s}
+.score{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}.score b{font:800 34px 'Unbounded';color:var(--gold)}.score small{display:block;color:var(--mute);font-size:12px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="vign"></div>
+<nav><b>GMNSM <i>· the mat</i></b><span>A working demo by The Beyond Horizon</span></nav>
+<main>
+<section id="hero" data-cam="hero"><div class="wrap">
+ <div class="lane">DUBAI · ABU DHABI · DOHA · LIMASSOL · MONACO · RIYADH</div>
+ <div class="kicker">GMNSM · jiu-jitsu, judo, gymnastics and soft skills</div>
+ <h1>One mat,<br><em>every club.</em></h1>
+ <p>Behind this page is a tatami that runs from Limassol to Riyadh. Every light on it is a GMNSM club. One of them is still dark. Tap through the page and you will open it, fill its first class, and watch a seven year old earn his first stripe on the same system every club and every franchise partner runs on.</p>
+ <a class="btn solid" href="#omar">Open Riyadh</a>
+</div></section>
+
+<section id="stakes" data-cam="stakes" class="scrim"><div class="wrap">
+ <div class="kicker">What GMNSM has built since 2022</div>
+ <h2>A network that is about<br>to <em>double</em>.</h2>
+ <div class="stats">
+  <div class="stat"><b data-c="11">0</b><span>academies across the UAE, Qatar and Cyprus, as your funding release says</span></div>
+  <div class="stat"><b data-c="700">0</b><span>children and adults training with you</span></div>
+  <div class="stat"><b data-c="2">0</b><span>million dollars raised in September, for Riyadh and Monaco</span></div>
+  <div class="stat"><b data-c="60">0</b><span>people on the team by year end, up from 40</span></div>
+ </div>
+ </div>
+ <div class="marquee"><div>Jiu-jitsu <i>/</i> Judo <i>/</i> Gymnastics <i>/</i> Boxing <i>/</i> Goal setting <i>/</i> Resilience <i>/</i> Allim AI <i>/</i> Franchise <i>/</i> Jiu-jitsu <i>/</i> Judo <i>/</i> Gymnastics <i>/</i> Boxing <i>/</i> Goal setting <i>/</i> Resilience <i>/</i> Allim AI <i>/</i> Franchise <i>/</i></div></div>
+</section>
+
+<section id="gaps" data-cam="gaps" class="scrim"><div class="wrap split">
+ <div class="pin"><div class="kicker">Where the growth outruns the system</div><h2>A funded network,<br><em>a website behind it</em>.</h2><p style="color:var(--mute);margin-top:16px">We went through gmnsm.com, your franchise page, the Monaco launch and your funding news.</p></div>
+ <div>
+  <div class="gap"><div class="n">01</div><h3>The pre-order is a contact form</h3><p>Monaco offers memberships with up to 30% off. The button opens a form for a name, a phone and a child's age. No plan, no price, no payment. The discount locks nothing in, and every founding family becomes a call.</p><div class="fix">Founding memberships sold with a deposit, and the club opens when its target is reached.</div></div>
+  <div class="gap"><div class="n">02</div><h3>The site is behind the business</h3><p>Your release counts 11 academies. Find a Club shows seven open, plus Monaco. Riyadh, the market you call a priority, is not on the site at all. The footer on every page reads GMSNM.</p><div class="fix">One club directory that the website, the app and the franchise portal all read from.</div></div>
+  <div class="gap"><div class="n">03</div><h3>Allim AI sees every lesson. Parents see none of it</h3><p>You built your own platform to audit coaching, engagement and retention. That is rare. But the progress it measures stays inside the company, and your own posts say that for children, motivation comes from seeing progress.</p><div class="fix">Allim AI's view of each child, turned into a stripe, a goal and a note the family sees after class.</div></div>
+  <div class="gap"><div class="n">04</div><h3>Partners invest from $40,000 into what system</h3><p>Your franchise page promises a 36 month payback and a 30% margin. Every partner's club has to run members, coaches, curriculum, Allim scores and reporting the GMNSM way from day one, in a new country.</p><div class="fix">A franchise operating system, so club twelve runs like club one.</div></div>
+ </div>
+</div></section>
+
+<section id="omar" data-cam="omar" class="scrim"><div class="wrap">
+ <div class="kicker">The working part · tap through it</div>
+ <h2>Open Riyadh, and follow Omar<br>to his <em>first stripe</em>.</h2>
+ <p style="color:var(--mute);margin-top:14px;max-width:680px">Left is his mother's phone. Right is what GMNSM headquarters sees. Behind the page, Riyadh is the dark light on the mat. Fill it.</p>
+ <div class="prod">
+  <div class="phone"><div class="screen"><div class="sbar"><span>17:10</span><span>GMNSM app · sample</span></div><div class="stage" id="stage"></div></div></div>
+  <div class="console">
+   <div class="rail" id="rail"></div>
+   <div class="drawer" id="drawer"></div>
+   <div class="cg">
+    <div class="box"><h4>Riyadh launch</h4><div id="launch"></div></div>
+    <div class="box"><h4>Allim AI across the network</h4><div id="allim"></div></div>
+    <div class="box"><h4>Network today</h4><div class="k" id="kpi"></div></div>
+    <div class="box"><h4>Live</h4><div id="feed"></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="mods" data-cam="mods">
+ <div class="wrap"><div class="kicker">Everything GMNSM runs on</div><h2>Six systems around <em>one child</em>.</h2><p style="color:var(--mute);margin-top:14px">Drag sideways.</p></div>
+ <div class="track">
+  <div class="mod"><span class="num">01</span><h3>Launch engine</h3><div class="vis"><canvas class="mv" data-k="launch"></canvas></div><p>Founding memberships with deposits for every new city, a live count to the opening target, and the club opens already full.</p></div>
+  <div class="mod"><span class="num">02</span><h3>The family app</h3><div class="vis"><canvas class="mv" data-k="fam"></canvas></div><p>Classes, stripes, belts, goals and coach notes, for the child and for the parent who joined the adult class.</p></div>
+  <div class="mod"><span class="num">03</span><h3>Allim AI, outward</h3><div class="vis"><canvas class="mv" data-k="allim"></canvas></div><p>Your lesson audit, extended to each child, so what the platform sees becomes a reason for the family to stay.</p></div>
+  <div class="mod"><span class="num">04</span><h3>Retention radar</h3><div class="vis"><canvas class="mv" data-k="radar"></canvas></div><p>Two missed classes flag a child before the family drifts, with a nudge to the coach and a note to the parent.</p></div>
+  <div class="mod"><span class="num">05</span><h3>Franchise OS</h3><div class="vis"><canvas class="mv" data-k="fr"></canvas></div><p>Every partner's members, coaches, curriculum, Allim scores and payback, against the whole network, on one screen.</p></div>
+  <div class="mod"><span class="num">06</span><h3>One club directory</h3><div class="vis"><canvas class="mv" data-k="dir"></canvas></div><p>Clubs, timetables and prices kept once and read by the site, the app and the franchise portal, in English, Arabic and French.</p></div>
+ </div>
+</section>
+
+<section id="future" data-cam="future" class="scrim"><div class="wrap">
+ <div class="kicker">GMNSM, three years from now</div>
+ <h2>The system every club<br>in the world <em>runs on</em>.</h2>
+ <div style="margin-top:48px">
+  <div class="yr"><b>2027</b><ul><li>Riyadh and Monaco open full<small>Founding families paid before the first class, and the same launch engine ready for Jeddah, Doha two and every partner city.</small></li><li>The GMNSM family app<small>Every child's stripes, belts, goals and coach notes, with Allim AI's view of their progress, in English, Arabic and French.</small></li></ul></div>
+  <div class="yr"><b>2028</b><ul><li>Twenty five clubs, half of them partners<small>Each franchise runs on the GMNSM operating system from the day it signs, and headquarters sees every club the way it sees Dubai.</small></li><li>Allim AI for parents<small>A short clip and a sentence after class, written from what the platform saw, so progress is visible every week, not every belt.</small></li></ul></div>
+  <div class="yr"><b>2029</b><ul><li>Allim AI as a product<small>The lesson audit you built, licensed to other academies, schools and federations across the Gulf and Europe.</small></li><li>Soft skills with a record<small>Every GMNSM child leaves with a record of the goals they set and kept, the thing parents actually came for.</small></li></ul></div>
+ </div>
+</div></section>
+
+<section id="how" data-cam="how"><div class="wrap">
+ <div class="kicker">How we would work with GMNSM</div>
+ <h2>Not a vendor.<br><em>Your tech team, for years.</em></h2>
+ <div class="how">
+  <div><h3>Start where the money is</h3><p>The launch engine and club directory first, because Riyadh and Monaco are opening now and every founding family is revenue before the first class.</p></div>
+  <div><h3>Next to your own team</h3><p>You already built Allim AI. We add engineers who extend it outward and build what scaling needs, with working software every two weeks.</p></div>
+  <div><h3>A team that stays</h3><p>Our CTO is an IIT Roorkee graduate who still writes the code himself, with a team behind him that has built production systems for years.</p></div>
+ </div>
+</div></section>
+
+<section id="letter" data-cam="letter"><div class="wrap"><div class="letter">
+ <p>Dear Andrej and the GMNSM team,</p>
+ <p>Eleven academies in four years, your own AI platform for coaching quality, two million dollars raised and Riyadh and Monaco next. Very few children's sports networks anywhere have moved like that.</p>
+ <p>What comes next is the part a website cannot carry. Founding families who should pay before the doors open, partners who need to run their club the GMNSM way from the first day, and parents who should see the progress Allim AI already measures. That is what we build, and we would like to build it with you for years.</p>
+ <p>If one part of this page made you think "we need that", tell me which one and we will start there.</p>
+ <p class="sig">Mohit</p><p style="font-size:15px;margin:0">The Beyond Horizon</p>
+</div></div></section>
+</main>
+<footer>Built for GMNSM by The Beyond Horizon. Academy count, members, funding, team size, Allim AI, the lesson structure, franchise figures and the Monaco pre-order are taken from GMNSM's own site and its September 2026 funding release. Child, parent, coach names, scores, targets and counts are sample data.</footer>
+<div class="toast" id="toast"></div>
+<script type="module">
+import * as THREE from 'three';
+history.scrollRestoration='manual';scrollTo(0,0);
+const mob=matchMedia('(max-width:900px)').matches;const $=s=>document.querySelector(s);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
+/* ---------- 3D: the mat ---------- */
+const R=new THREE.WebGLRenderer({canvas:$('#bg'),antialias:!mob});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.25:1.6));R.setSize(innerWidth,innerHeight);R.setClearColor(0x0c0b0a);
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x0c0b0a,.02);const C=new THREE.PerspectiveCamera(44,innerWidth/innerHeight,.1,300);
+S.add(new THREE.AmbientLight(0x9a8f80,.55));const key=new THREE.DirectionalLight(0xfff0d8,1.5);key.position.set(-20,40,20);S.add(key);const rim=new THREE.PointLight(0xe8412f,60,70);rim.position.set(20,10,-20);S.add(rim);
+const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.3,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+// tatami tiles
+const NX=mob?30:44,NZ=mob?20:26,T=2;const tiles=new THREE.InstancedMesh(new THREE.BoxGeometry(T*.96,.5,T*.96),new THREE.MeshStandardMaterial({roughness:.75,metalness:.02}),NX*NZ);
+const dummy=new THREE.Object3D();const col=new THREE.Color();const tdat=[];
+for(let x=0;x<NX;x++)for(let z=0;z<NZ;z++){const i=x*NZ+z;const px=(x-NX/2+.5)*T,pz=(z-NZ/2+.5)*T;tdat.push({px,pz,h:0,base:((x+z)%2?0x1d1a16:0x24201b)});tiles.setColorAt(i,col.set(tdat[i].base))}
+S.add(tiles);
+// clubs: positions loosely as a map (west = Europe, east = Gulf)
+const CL=[{n:'Limassol',p:[-26,-10]},{n:'Monaco',p:[-38,-16],soon:1},{n:'Riyadh',p:[6,10],dark:1},{n:'Doha',p:[16,4]},{n:'Abu Dhabi',p:[26,10]},{n:'Dubai',p:[30,2]},{n:'Dubai',p:[33,5]},{n:'Dubai',p:[29,-2]},{n:'Dubai',p:[34,0]}];
+const clubs=CL.map(c=>{const h=c.dark?.2:c.soon?2.5:4+Math.random()*2;const m=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,1,16),new THREE.MeshStandardMaterial({color:c.dark?0x2a2622:c.soon?0x7fb6ff:0xe9b949,emissive:c.dark?0x000000:c.soon?0x7fb6ff:0xe9b949,emissiveIntensity:c.dark?0:.6}));m.scale.y=h;m.position.set(c.p[0],.25+h/2,c.p[1]);S.add(m);
+ const g=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:c.soon?0x7fb6ff:0xe9b949,transparent:true,opacity:c.dark?0:.9,blending:THREE.AdditiveBlending,depthWrite:false}));g.scale.set(4,4,1);g.position.set(c.p[0],.5+h,c.p[1]);S.add(g);return {...c,m,g,h,ht:h}});
+const dubai=new THREE.Vector3(31,.5,2);
+// arcs
+const arcs=[];clubs.forEach(c=>{if(c.n==='Dubai')return;const a=dubai.clone(),b=new THREE.Vector3(c.p[0],.5,c.p[1]);const mid=a.clone().add(b).multiplyScalar(.5);mid.y=a.distanceTo(b)*.35+3;const cv=new THREE.QuadraticBezierCurve3(a,mid,b);const line=new THREE.Mesh(new THREE.TubeGeometry(cv,48,.06,6,false),new THREE.MeshBasicMaterial({color:c.dark?0x3a342c:c.soon?0x7fb6ff:0xe9b949,transparent:true,opacity:c.dark?.15:.55}));S.add(line);
+ const dot=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xffffff,transparent:true,opacity:c.dark?0:.9,blending:THREE.AdditiveBlending,depthWrite:false}));dot.scale.set(1.2,1.2,1);S.add(dot);arcs.push({c,cv,line,dot,o:Math.random()})});
+// ripples on the mat
+const waves=[];function ripple(x,z,c){waves.push({x,z,t:0,c})}
+const riy=clubs.find(c=>c.dark);
+let founders=0;const GOAL=60;
+window.__fill=n=>{founders=n;const f=Math.min(1,n/GOAL);riy.ht=.2+f*5.5;riy.g.material.opacity=.25+f*.65;riy.m.material.emissiveIntensity=f*.6;riy.m.material.emissive.setHex(0xe9b949);riy.m.material.color.setHex(f>=1?0xe9b949:0x6a5a3a);if(n%5===0)ripple(riy.p[0],riy.p[1],0xe9b949)};
+window.__open=()=>{riy.ht=6.5;riy.dark=0;const a=arcs.find(a=>a.c===riy);a.line.material.color.setHex(0xe9b949);a.line.material.opacity=.7;a.dot.material.opacity=.95;for(let i=0;i<3;i++)setTimeout(()=>ripple(riy.p[0],riy.p[1],0xe8412f),i*350)};
+window.__stripe=()=>ripple(riy.p[0],riy.p[1],0xf4efe6);
+window.__reset=()=>{founders=0;riy.ht=.2;riy.dark=1;riy.g.material.opacity=0;riy.m.material.emissiveIntensity=0;riy.m.material.color.setHex(0x2a2622);const a=arcs.find(a=>a.c===riy);a.line.material.color.setHex(0x3a342c);a.line.material.opacity=.15;a.dot.material.opacity=0};
+window.__state=()=>({founders,open:!riy.dark});
+const CAM={hero:{p:[-14,26,40],l:[4,0,0]},stakes:{p:[30,22,30],l:[24,0,0]},gaps:{p:[-46,16,18],l:[-24,0,-8]},omar:{p:[-6,18,30],l:[8,0,6]},mods:{p:[44,12,-24],l:[26,0,0]},future:{p:[0,62,34],l:[0,0,0]},how:{p:[-40,10,-36],l:[-20,0,-10]},letter:{p:[0,84,1],l:[0,0,0]}};
+let mode='hero';const pT=new THREE.Vector3(...CAM.hero.p),lT=new THREE.Vector3(...CAM.hero.l),lk=lT.clone();C.position.copy(pT);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mode=e.target.dataset.cam;pT.set(...CAM[mode].p);lT.set(...CAM[mode].l);if(mob&&mode!=='letter')pT.multiplyScalar(1.25)}}),{threshold:.35});document.querySelectorAll('[data-cam]').forEach(s=>io.observe(s));
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});addEventListener('resize',()=>{C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+const v3=new THREE.Vector3();let idle=0;
+function tick(now){const t=now/1000;C.position.lerp(v3.set(pT.x+mx*4,pT.y-my*3,pT.z),.03);lk.lerp(lT,.04);C.lookAt(lk);
+ if(t-idle>1.6){idle=t;const c=clubs.filter(c=>!c.dark&&!c.soon);const k=c[Math.random()*c.length|0];ripple(k.p[0],k.p[1],0xe9b949)}
+ for(let i=waves.length-1;i>=0;i--){waves[i].t+=.016;if(waves[i].t>3)waves.splice(i,1)}
+ for(let i=0;i<tdat.length;i++){const d=tdat[i];let h=0,glow=0,gc=null;for(const w of waves){const r=Math.hypot(d.px-w.x,d.pz-w.z);const front=w.t*14;const k=Math.exp(-Math.pow(r-front,2)/6)*(1-w.t/3);if(k>.02){h+=k*.9;if(k>glow){glow=k;gc=w.c}}}
+  dummy.position.set(d.px,h,d.pz);dummy.updateMatrix();tiles.setMatrixAt(i,dummy.matrix);if(glow>.05){col.set(d.base).lerp(new THREE.Color(gc),Math.min(1,glow*.9))}else col.set(d.base);tiles.setColorAt(i,col)}
+ tiles.instanceMatrix.needsUpdate=true;tiles.instanceColor.needsUpdate=true;
+ clubs.forEach((c,i)=>{c.h+=(c.ht-c.h)*.05;c.m.scale.y=c.h;c.m.position.y=.25+c.h/2;c.g.position.y=.5+c.h;if(!c.dark)c.g.scale.setScalar(3.6+Math.sin(t*2+i)*.5)});
+ arcs.forEach(a=>{a.o=(a.o+.004)%1;a.dot.position.copy(a.cv.getPoint(a.o))});
+ rim.position.x=Math.sin(t*.25)*30;
+ R.render(S,C);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('[data-c]').forEach(el=>{const to=+el.dataset.c;const st=performance.now();(function f(n){const q=Math.min(1,(n-st)/1500);el.textContent=Math.round(to*(1-Math.pow(1-q,3))).toLocaleString('en-US')+(to===700&&q===1?'+':'');if(q<1)requestAnimationFrame(f)})(st)});o.unobserve(e.target)}),{threshold:.4}).observe($('#stakes'));
+const rv=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.gap,.yr').forEach(x=>rv.observe(x));
+/* ---------- Omar ---------- */
+const STEPS=['Pre-order','Opening','First class','Allim AI','Goal','At risk','Stripe','Partner'];let step=0;const stage=$('#stage');let tier='Founding family',classes=0,stripes=0;
+const kpi={'Clubs open':11,'Classes today':64,'Families pre-paid':0,'At risk this week':9};
+let allim=[['Dubai Downtown','94'],['Abu Dhabi','91'],['Doha','89'],['Limassol','92']];let feedL=[['Class done · Gymnastics','Dubai'],['Trial booked · Jiu-jitsu','Doha']];
+function rail(){$('#rail').innerHTML=STEPS.map((s,i)=>`<div class="st ${i<step?'done':i===step?'now':''}">${s}</div>`).join('')}
+function kpiR(){$('#kpi').innerHTML=Object.entries(kpi).map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}
+function launchR(){const f=Math.min(1,founders/GOAL);$('#launch').innerHTML=`<div class="pk"><span>Founding families</span><b>${founders} of ${GOAL}</b></div><div class="goal"><i style="width:${f*100}%"></i></div><div class="fi">Status<span>${founders>=GOAL?'Open · first classes booked':'Pre-sale open'}</span></div><div class="fi">Coaches onboarded<span>${founders>=GOAL?'3 of 3':'2 of 3'}</span></div>`}
+function allimR(){$('#allim').innerHTML=allim.map(a=>`<div class="vbar">${a[0]}<div><i style="width:${a[1]}%"></i></div><span>${a[1]}</span></div>`).join('')+`<p class="note">Lesson audit score, last 30 days (sample).</p>`}
+function feed(a,b){feedL.unshift([a,b]);feedL.length=5;$('#feed').innerHTML=feedL.map(f=>`<div class="fi">${f[0]}<span>${f[1]}</span></div>`).join('')}
+function dr(h){$('#drawer').innerHTML=h}function go(n){step=n;rail();render()}
+function belt(n,c='#f4efe6'){return `<div class="belt" style="--bc:${c}"><div class="bar">${[0,1,2,3].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</div></div>`}
+function render(){
+ if(step===0){window.__reset();founders=0;classes=0;stripes=0;kpi['Families pre-paid']=0;kpiR();launchR();stage.innerHTML=`<div class="q">GMNSM Riyadh is coming</div><p class="note" style="margin:0 0 10px">Omar, 7 · Kids jiu-jitsu and soft skills</p><div class="opts">${[['Founding family','Before opening day','Up to 30% off'],['Early family','First month','Launch price'],['Standard','After opening','Full price']].map((p,i)=>`<button class="opt ${i===0?'on':''}" data-t="${i}"><div>${p[0]}<small>${p[1]}</small></div><span>${p[2]}</span></button>`).join('')}</div><button class="btn solid" id="b0" style="width:100%;margin-top:12px">Pay the deposit and hold Omar's place</button><p class="note">Today this button opens a contact form. Prices are left out here on purpose.</p>`;
+  stage.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{stage.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));tier=b.querySelector('div').firstChild.textContent});
+  $('#b0').onclick=()=>{founders=1;window.__fill(1);kpi['Families pre-paid']++;kpiR();launchR();feed(`Deposit paid · ${tier} · Omar`,'Riyadh');go(1)};
+  dr('<b>Step 1.</b> A real pre-sale. The family picks a founding plan and pays a deposit, so the launch discount locks in a place and money arrives before the doors open.')}
+ if(step===1){stage.innerHTML=`<div class="q">Omar is founding family #1</div><div class="pk"><span>Riyadh opens at ${GOAL} families</span><b id="fc">${founders}</b></div><div class="goal"><i id="fg" style="width:${founders/GOAL*100}%"></i></div><div class="msg">Share your code with friends and both families get a free GMNSM rashguard.<span class="t">sample referral</span></div><button class="btn solid" id="b1" style="width:100%;margin-top:8px">Watch Riyadh fill</button>`;
+  $('#b1').onclick=()=>{$('#b1').disabled=true;const iv=setInterval(()=>{founders=Math.min(GOAL,founders+2);window.__fill(founders);kpi['Families pre-paid']=founders;kpiR();launchR();$('#fc').textContent=founders;$('#fg').style.width=founders/GOAL*100+'%';if(founders>=GOAL){clearInterval(iv);window.__open();kpi['Clubs open']=12;kpiR();feed('Riyadh open · 60 founding families','network 12');setTimeout(()=>go(2),600)}},90)};
+  dr('<b>Step 2.</b> The live count to the opening target. Behind the page the Riyadh light rises as families pay, and the club opens on the mat already full.')}
+ if(step===2){stage.innerHTML=`<div class="q">Omar's first class</div><div class="coach"><div class="a">K</div><div>Coach Karim<small>Kids jiu-jitsu · GMNSM Riyadh</small></div></div><div class="rounds"><div id="r0">Warm-up 10</div><div id="r1">Technique 40</div><div id="r2">Fighting 10</div><div class="ss" id="r3">Soft skills 30</div></div><button class="btn solid" id="b2" style="width:100%">Run the class</button><p class="note">The structure from your own How it works page, the same in every club.</p>`;
+  $('#b2').onclick=()=>{$('#b2').disabled=true;[0,1,2,3].forEach(i=>setTimeout(()=>{$('#r'+i).classList.add('on');if(i===3){classes=1;kpi['Classes today']++;kpiR();feed('First class · Omar','Riyadh');setTimeout(()=>go(3),700)}},i*450))};
+  dr('<b>Step 3.</b> The new club runs the GMNSM class exactly as Dubai does, one hour on the mat and thirty minutes of soft skills, pushed to Riyadh from headquarters.')}
+ if(step===3){allim.unshift(['Riyadh','88']);allim.length=5;allimR();stage.innerHTML=`<div class="q">After class</div><div class="score"><b>88</b><div>Allim AI lesson score<small>Coach Karim · engagement high, two children quiet in round 3</small></div></div><div class="msg">Omar stayed focused in technique and helped a partner up after sparring 🥋<span class="t">from Allim AI and Coach Karim · sample</span></div><button class="btn solid" id="b3" style="width:100%">Show it to his mother</button>`;
+  $('#b3').onclick=()=>{feed('Allim note sent to family · Omar','Riyadh');go(4)};
+  dr('<b>Step 4.</b> Your lesson audit, unchanged for the coach, and one line of it turned outward for the parent. What Allim AI sees becomes the reason a family stays.')}
+ if(step===4){stage.innerHTML=`<div class="q">Omar's goal this month</div><div class="msg">"Finish every round even when I am tired"<span class="t">set by Omar in soft skills</span></div><div class="pk"><span>Rounds finished</span><b id="gc">0 of 8</b></div><div class="goal"><i id="gg" style="width:0%"></i></div>${belt(0)}<button class="btn solid" id="b4" style="width:100%">Next class</button>`;
+  let g=0;$('#b4').onclick=()=>{g=Math.min(8,g+2);classes++;kpi['Classes today']++;kpiR();$('#gc').textContent=g+' of 8';$('#gg').style.width=g/8*100+'%';feed(`Class ${classes} · Omar · goal ${g} of 8`,'Riyadh');if(g===4)setTimeout(()=>go(5),500)};
+  dr('<b>Step 5.</b> The soft skills half of the class has a record. Omar sets his own goal and his mother watches it fill, which is what she came to GMNSM for.')}
+ if(step===5){kpi['At risk this week']++;kpiR();stage.innerHTML=`<div class="msg">Omar has missed two classes. Is everything all right? Coach Karim kept his partner for Thursday.<span class="t">automatic, to his mother</span></div><div class="opts"><button class="opt" id="b5"><div>He is back on Thursday<small>Hold his partner</small></div><span>Reply</span></button></div><p class="note">The coach got the same flag on Monday, before the family decided anything.</p>`;
+  $('#b5').onclick=()=>{kpi['At risk this week']--;kpiR();feed('At risk resolved · Omar back','Riyadh');go(6)};
+  dr('<b>Step 6.</b> The retention radar. Two missed classes flag a child to the coach and the family before the membership quietly ends.')}
+ if(step===6){stage.innerHTML=`<div class="q">First stripe</div>${belt(0)}<div class="msg">Goal finished, 8 of 8 rounds. Coach Karim is giving Omar his first stripe today.<span class="t">sample</span></div><button class="btn solid" id="b6" style="width:100%">Tie on the stripe</button>`;
+  $('#b6').onclick=()=>{stripes=1;window.__stripe();stage.querySelector('.belt').outerHTML=belt(1);feed('First stripe · Omar','Riyadh');setTimeout(()=>{stage.insertAdjacentHTML('beforeend',`<div class="msg">His father has booked a trial in the adults class 🥋<span class="t">same family account</span></div><button class="btn solid" id="b6b" style="width:100%">See Riyadh as a partner sees it</button>`);$('#b6b').onclick=()=>go(7)},600)};
+  dr('<b>Step 7.</b> A stripe on a goal he set himself, and his father on the mat next. Behind the page a white ripple runs out from Riyadh.')}
+ if(step===7){stage.innerHTML=`<div class="q">GMNSM Riyadh · partner view</div><div class="k" style="margin:8px 0"><div><b>60</b>founding families</div><div><b>88</b>Allim score</div><div><b>96%</b>kept after month one</div><div><b>12</b>clubs in network</div></div><p class="note">Sample figures. A partner sees their club against the whole network, the way headquarters does.</p><button class="btn solid" id="b7" style="width:100%">Start again</button>`;
+  $('#b7').onclick=()=>go(0);toast('One deposit, a club that opened full, a first stripe, and a partner who sees it all.');
+  dr('<b>Step 8.</b> The franchise operating system. The partner who invested in Riyadh sees members, Allim scores and retention against every other club, so club twelve runs like club one.')}
+}
+rail();kpiR();launchR();allimR();feed('Trial booked · Jiu-jitsu','Doha');render();
+setInterval(()=>{kpi['Classes today']++;kpiR();feed(['Class done','Trial booked','Stripe awarded','Goal set','Adult class booked'][Math.random()*5|0],['Dubai Downtown','Abu Dhabi','Doha','Limassol','Dubai Marina'][Math.random()*5|0])},8000);
+/* module visuals */
+document.querySelectorAll('.mv').forEach(c=>{const g=c.getContext('2d');const dpr=Math.min(devicePixelRatio,2);c.style.width='100%';c.style.height='100%';c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr;const kk=c.dataset.k;let t=0;
+ (function f(){t+=.016;g.setTransform(dpr,0,0,dpr,0,0);const w=c.width/dpr,h=c.height/dpr;g.clearRect(0,0,w,h);g.font='11px Inter';g.textAlign='left';
+ if(kk==='launch'){const p=(t*.25)%1;g.fillStyle='rgba(244,239,230,.1)';g.fillRect(14,h/2-8,w-28,16);g.fillStyle='#e9b949';g.fillRect(14,h/2-8,(w-28)*p,16);g.fillStyle='#a8a093';g.fillText(Math.round(p*60)+' of 60 families',14,h/2+28)}
+ if(kk==='fam'){['Omar · Kids BJJ · 1 stripe','Dad · Adults · trial Thu'].forEach((s,i)=>{g.fillStyle='rgba(233,185,73,.12)';g.fillRect(14,24+i*48,w-28,38);g.fillStyle='#f4efe6';g.fillText(s,24,47+i*48)})}
+ if(kk==='allim'){g.strokeStyle='#e9b949';g.lineWidth=2;g.beginPath();for(let x=0;x<w;x+=3){const y=h/2+Math.sin(x/18+t*2)*18*Math.sin(x/70+t*.5);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+ if(kk==='radar'){g.strokeStyle='rgba(232,65,47,.6)';for(let r=1;r<4;r++){g.beginPath();g.arc(w/2,h/2,r*18,0,7);g.stroke()}const a=t*1.5;g.beginPath();g.moveTo(w/2,h/2);g.lineTo(w/2+Math.cos(a)*56,h/2+Math.sin(a)*56);g.stroke();g.fillStyle='#e8412f';g.beginPath();g.arc(w/2+30,h/2-20,4+Math.max(0,Math.sin(t*3))*3,0,7);g.fill()}
+ if(kk==='fr'){for(let i=0;i<12;i++){const on=i<Math.floor(t*2)%13;g.fillStyle=on?(i===11?'#e8412f':'#e9b949'):'rgba(233,185,73,.12)';g.fillRect(14+(i%6)*((w-28)/6),26+Math.floor(i/6)*46,(w-28)/6-6,38)}}
+ if(kk==='dir'){['Site','App','Partners'].forEach((s,i)=>{const y=24+i*36;g.fillStyle='rgba(127,182,255,.15)';g.fillRect(w-110,y,90,26);g.fillStyle='#f4efe6';g.fillText(s,w-100,y+17);g.strokeStyle=`rgba(233,185,73,${.4+.5*Math.max(0,Math.sin(t*3-i))})`;g.beginPath();g.moveTo(60,h/2);g.lineTo(w-110,y+13);g.stroke()});g.fillStyle='#e9b949';g.fillRect(16,h/2-16,44,32);g.fillStyle='#1a1300';g.fillText('Clubs',20,h/2+4)}
+ requestAnimationFrame(f)})()});
+</script>
+</body>
+</html>
