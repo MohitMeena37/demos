@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABC Group Control · a working preview for Ancient Builders and MBM Gulf</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000; --paper:#fff; --red:#ed1c24; --cream:#fcf8ef; --sand:#fbe0ae;
+  --line:rgba(255,255,255,.14); --mute:rgba(255,255,255,.62);
+  --panel:#0d0d0d; --panel2:#151515;
+  --ok:#3ccf7a; --warn:#f2b33d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 70% 40%,rgba(0,0,0,.0),rgba(0,0,0,.55) 70%)}
+main{position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.disp{font-family:"Big Shoulders Display",sans-serif;font-weight:900;letter-spacing:.005em;line-height:.92;text-transform:none}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.brand b{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--red);font-family:"Big Shoulders Display";font-weight:900;font-size:17px}
+.top .tag{color:var(--mute);font-size:13px}
+.top .go{background:var(--paper);color:#000;text-decoration:none;font-weight:600;font-size:14px;padding:9px 16px}
+
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 64px}
+.hero h1{font-size:clamp(54px,9.4vw,150px)}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.1,1)}
+.hero.on h1 .ln span{transform:none}
+.hero h1 .ln:nth-child(2) span{transition-delay:.12s}
+.hero h1 .ln:nth-child(3) span{transition-delay:.24s;color:var(--red)}
+.hero p{max-width:560px;margin-top:26px;font-size:19px;color:#e8e8e8}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:15px 22px;font-weight:600;text-decoration:none;border:1px solid var(--paper);cursor:pointer;background:transparent;color:var(--paper);font-size:15px}
+.btn.red{background:var(--red);border-color:var(--red)}
+.hero .note{margin-top:22px;color:var(--mute)}
+
+/* sections */
+section{padding:120px 0}
+.kick{color:var(--red);font-weight:600;font-size:14px;margin-bottom:16px}
+h2{font-size:clamp(40px,5.6vw,84px)}
+.lead{max-width:640px;font-size:19px;color:#dcdcdc;margin-top:22px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.1,1)}
+.rv.in{opacity:1;transform:none}
+
+/* stakes */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:56px}
+.stats div{padding:28px 18px 8px 0;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats .n{font-family:"Big Shoulders Display";font-weight:900;font-size:clamp(46px,6vw,88px);line-height:1}
+.stats .l{color:var(--mute);margin-top:6px;font-size:14px}
+.arms{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);margin-top:48px}
+.arms div{background:#050505;padding:20px 16px;min-height:120px}
+.arms b{display:block;font-size:15px}
+.arms span{font-size:13px;color:var(--mute)}
+
+/* pain */
+.pain{background:var(--cream);color:#111}
+.pain .kick{color:var(--red)}
+.pain h2{color:#000}
+.pain .lead{color:#333}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.pains div{border-top:3px solid #000;padding-top:18px}
+.pains .q{font-family:"Big Shoulders Display";font-weight:800;font-size:30px;line-height:1.05}
+.pains p{margin-top:12px;color:#444;font-size:15px}
+
+/* app */
+.app{background:var(--panel);border:1px solid var(--line);margin-top:48px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.appbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:#080808}
+.appbar .t{display:flex;align-items:center;gap:10px;font-weight:600}
+.appbar .t i{width:10px;height:10px;background:var(--red);display:inline-block}
+.sample{font-size:12px;color:#000;background:var(--sand);padding:3px 8px;font-weight:600;white-space:nowrap}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;background:none;border:0;color:var(--mute);padding:14px 18px;font:600 14px "IBM Plex Sans";cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--red)}
+.pane{display:none;padding:18px}
+.pane.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-bottom:16px}
+.kpis div{background:var(--panel2);padding:14px}
+.kpis .v{font-family:"Big Shoulders Display";font-weight:800;font-size:34px;line-height:1}
+.kpis .k{font-size:12px;color:var(--mute);margin-top:4px}
+.kpis .v.red{color:var(--red)}
+
+/* project board */
+.board{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.plist{border:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:1.5fr 1fr 1fr .7fr .5fr;gap:10px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.prow:last-child{border-bottom:0}
+.prow.h{cursor:default;color:var(--mute);font-size:12px;background:#080808}
+.prow:not(.h):hover,.prow.sel{background:#1b1b1b}
+.prow.sel{box-shadow:inset 3px 0 0 var(--red)}
+.bar{height:6px;background:#2a2a2a;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:#fff;transition:width .6s ease}
+.bar.m i{background:var(--red)}
+.pct{font-size:11px;color:var(--mute);margin-top:3px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.g{background:var(--ok)}.dot.a{background:var(--warn)}.dot.r{background:var(--red)}
+.detail{border:1px solid var(--line);padding:16px;background:var(--panel2)}
+.detail h3{font-family:"Big Shoulders Display";font-weight:800;font-size:30px;line-height:1}
+.detail .sub{color:var(--mute);font-size:13px;margin:4px 0 14px}
+.dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.dl span{color:var(--mute)}
+.issue{margin-top:14px;padding:10px 12px;border-left:3px solid var(--red);background:#1a0b0b;font-size:14px}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.acts button,.mini{background:#fff;color:#000;border:0;padding:9px 12px;font:600 13px "IBM Plex Sans";cursor:pointer}
+.acts button.ghost,.mini.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+
+/* manpower */
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.site{border:1px solid var(--line);padding:12px;background:var(--panel2)}
+.site b{display:block;font-size:14px}
+.site .need{font-size:12px;color:var(--mute)}
+.heads{display:flex;flex-wrap:wrap;gap:2px;margin:10px 0;min-height:30px}
+.heads i{width:6px;height:12px;background:#fff;opacity:.85}
+.heads i.short{background:var(--red);opacity:.9}
+.site .ctl{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.site .ctl button{background:transparent;color:#fff;border:1px solid var(--line);width:30px;height:28px;cursor:pointer;font-size:16px}
+.payroll{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);padding:12px;background:#080808;font-size:14px}
+
+/* factory flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.col{border:1px solid var(--line);background:var(--panel2);min-height:300px}
+.col h4{font-size:12px;color:var(--mute);padding:10px;border-bottom:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between}
+.card{margin:8px;padding:10px;background:#000;border:1px solid var(--line);font-size:13px;transition:transform .35s ease,opacity .35s ease}
+.card b{display:block;font-size:13px}
+.card span{color:var(--mute);font-size:12px}
+.card .mini{margin-top:8px;padding:6px 9px;font-size:12px}
+.card.late{border-color:var(--red)}
+.card.new{animation:pop .45s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.raise{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.raise select{background:#000;color:#fff;border:1px solid var(--line);padding:9px;font:14px "IBM Plex Sans"}
+
+/* procurement */
+.req{display:grid;grid-template-columns:.6fr 1.4fr 1fr .8fr 1.1fr;gap:10px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.req.h{color:var(--mute);font-size:12px;background:#080808}
+.tagc{font-size:11px;padding:2px 7px;border:1px solid var(--line);white-space:nowrap}
+.tagc.mep{border-color:var(--red);color:#ff8a8f}
+.st{font-size:12px;font-weight:600}
+.st.ok{color:var(--ok)}.st.no{color:var(--red)}
+.budget{margin-top:14px;font-size:14px;color:var(--mute)}
+
+/* night summary */
+.wa{max-width:420px;background:#0b141a;border:1px solid var(--line);padding:14px;font-size:14px}
+.bub{background:#005c4b;padding:10px 12px;border-radius:8px;white-space:pre-line;line-height:1.5}
+.wa .when{font-size:11px;color:#8aa;margin-top:6px;text-align:right}
+
+/* modules */
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:56px}
+.mods div{background:#050505;padding:26px 22px;min-height:180px;transition:background .3s}
+.mods div:hover{background:#140606}
+.mods .no{font-family:"Big Shoulders Display";font-weight:900;color:var(--red);font-size:22px}
+.mods b{display:block;font-size:18px;margin:10px 0 8px}
+.mods p{color:var(--mute);font-size:14px}
+
+/* vision */
+.vision{background:var(--red)}
+.vision h2{font-size:clamp(44px,7vw,110px)}
+.vision .lead{color:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.vgrid div{border-top:2px solid #000;padding-top:16px}
+.vgrid b{font-family:"Big Shoulders Display";font-weight:800;font-size:28px;line-height:1.05;display:block}
+.vgrid p{margin-top:10px;font-size:15px}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px;counter-reset:s}
+.steps div{border-top:1px solid var(--line);padding-top:16px}
+.steps div::before{counter-increment:s;content:"0" counter(s);font-family:"Big Shoulders Display";font-weight:900;font-size:40px;color:var(--red);display:block;line-height:1}
+.steps b{display:block;margin:10px 0 6px;font-size:17px}
+.steps p{color:var(--mute);font-size:14px}
+.who{margin-top:70px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;border-top:1px solid var(--line);padding-top:40px}
+.who h3{font-family:"Big Shoulders Display";font-weight:900;font-size:clamp(34px,4vw,56px);line-height:1}
+.who p{color:#ddd}
+footer{padding:40px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+
+@media (max-width:900px){
+  .board{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .col{min-height:0}
+  .arms{grid-template-columns:repeat(2,1fr)}
+  .mods,.vgrid,.pains{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .who{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .wrap{padding:0 18px}
+  .top{padding:12px 18px}
+  .top .tag{display:none}
+  section{padding:84px 0}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(2){border-right:0}
+  .kpis{grid-template-columns:1fr 1fr}
+  .prow{grid-template-columns:1.4fr 1fr .5fr;}
+  .prow .hm{display:none}
+  .flow{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .req{grid-template-columns:1fr auto;row-gap:6px}
+  .req .hm{display:none}
+  .req.h{display:none}
+  .appbar{flex-wrap:wrap}
+  .hero p{font-size:17px}
+  .kpis .v{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .hero h1 .ln span{transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil"></div>
+
+<header class="top">
+  <div class="brand"><b>A</b> ABC Group Control <span class="tag">· a preview for Zeeshan Ali Akhtar</span></div>
+  <a class="go" href="#try">Try it</a>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="kick">For Ancient Builders, MBM Gulf and the group</div>
+      <h1 class="disp"><span class="ln"><span>Thirteen sites.</span></span><span class="ln"><span>Your own factories.</span></span><span class="ln"><span>One screen.</span></span></h1>
+      <p>Civil, MEP, the duct factory, the glazing factory and the fleet, seen and run as one group. This page holds a working preview. Click anything in it.</p>
+      <div class="row"><a class="btn red" href="#try">Open the working preview</a><a class="btn" href="#pain">Why it matters</a></div>
+      <div class="note mono">Built by The Beyond Horizon · sample data, your public project names</div>
+    </div>
+  </section>
+
+  <section id="stakes">
+    <div class="wrap">
+      <div class="kick rv">What you already run</div>
+      <h2 class="disp rv">A group this size<br>outgrows phone calls.</h2>
+      <p class="lead rv">These are the numbers your own site shows. Every one of them multiplies the decisions made each day across sites, factories and offices.</p>
+      <div class="stats rv">
+        <div><div class="n" data-to="24" data-s="+">0</div><div class="l">years building in the UAE</div></div>
+        <div><div class="n" data-to="50" data-s="+">0</div><div class="l">projects delivered</div></div>
+        <div><div class="n" data-to="7000" data-s="+">0</div><div class="l">workforce</div></div>
+        <div><div class="n" data-to="2" data-s="M+">0</div><div class="l">sq ft built up</div></div>
+      </div>
+      <div class="arms rv">
+        <div><b>Civil construction</b><span>towers, villas, townhouses</span></div>
+        <div><b>MEP</b><span>electrical, mechanical, plumbing</span></div>
+        <div><b>HVAC duct factories</b><span>made in house for your sites</span></div>
+        <div><b>Aluminium and glazing</b><span>façades from your own factory</span></div>
+        <div><b>Logistics fleet</b><span>machinery and transport</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pain" id="pain">
+    <div class="wrap">
+      <div class="kick rv">Where the day leaks</div>
+      <h2 class="disp rv">Five companies.<br>Five ways of keeping count.</h2>
+      <p class="lead rv">When civil and MEP share a site but keep separate records, the owner sees the group last, after the problem has already cost a day.</p>
+      <div class="pains">
+        <div class="rv"><div class="q">“Which site is short of men today?”</div><p>Crews move between Edge Water, Damac Bay 2 and the villas. Attendance arrives on paper and payroll is rebuilt by hand at month end.</p></div>
+        <div class="rv"><div class="q">“Is our duct order made yet?”</div><p>Your factories supply your own sites, yet the site often learns a delivery slipped from a phone call, not from the system.</p></div>
+        <div class="rv"><div class="q">“Who approved this purchase?”</div><p>Civil and MEP raise material requests separately, so the group buys the same items twice and budgets are checked too late.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="try">
+    <div class="wrap">
+      <div class="kick rv">The working preview</div>
+      <h2 class="disp rv">Run the group.<br>Click through it.</h2>
+      <p class="lead rv">Pick a project, move a crew, push a duct order from the factory to site, approve a purchase. Every number updates as you go.</p>
+
+      <div class="app rv" role="application" aria-label="ABC Group Control preview">
+        <div class="appbar"><div class="t"><i></i> ABC Group Control</div><span class="sample">Sample data · real project names from your site</span></div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-p="p1">Group board</button>
+          <button role="tab" aria-selected="false" data-p="p2">Manpower and payroll</button>
+          <button role="tab" aria-selected="false" data-p="p3">Factory to site</button>
+          <button role="tab" aria-selected="false" data-p="p4">Procurement desk</button>
+          <button role="tab" aria-selected="false" data-p="p5">Owner's 9 pm summary</button>
+        </div>
+
+        <div class="pane on" id="p1" role="tabpanel">
+          <div class="kpis">
+            <div><div class="v" id="k-sites">13</div><div class="k">live projects</div></div>
+            <div><div class="v" id="k-men">0</div><div class="k">on site today</div></div>
+            <div><div class="v red" id="k-alerts">0</div><div class="k">need your eye</div></div>
+            <div><div class="v" id="k-prog">0%</div><div class="k">group progress</div></div>
+          </div>
+          <div class="board">
+            <div class="plist" id="plist"></div>
+            <div class="detail" id="pdetail"></div>
+          </div>
+        </div>
+
+        <div class="pane" id="p2" role="tabpanel">
+          <div class="kpis">
+            <div><div class="v" id="m-total">0</div><div class="k">workers clocked in</div></div>
+            <div><div class="v red" id="m-short">0</div><div class="k">sites short of crew</div></div>
+            <div><div class="v" id="m-hours">0</div><div class="k">hours logged today</div></div>
+            <div><div class="v" id="m-pay">0</div><div class="k">payroll this month, AED</div></div>
+          </div>
+          <div class="crew" id="crew"></div>
+          <div class="payroll"><span id="pay-note">Timesheets from every site total straight into payroll. No month end rebuild.</span><button class="mini" id="balance">Balance crews automatically</button></div>
+        </div>
+
+        <div class="pane" id="p3" role="tabpanel">
+          <div class="raise">
+            <span style="font-size:14px">Site asks the factory for</span>
+            <select id="r-item" aria-label="Item"><option>HVAC duct set</option><option>Glazing panels</option><option>Aluminium frames</option><option>Duct fittings</option></select>
+            <span style="font-size:14px">for</span>
+            <select id="r-site" aria-label="Site"></select>
+            <button class="mini" id="r-go">Raise request</button>
+          </div>
+          <div class="flow" id="flow"></div>
+        </div>
+
+        <div class="pane" id="p4" role="tabpanel">
+          <div class="kpis">
+            <div><div class="v" id="b-wait">0</div><div class="k">waiting for approval</div></div>
+            <div><div class="v" id="b-ok">0</div><div class="k">approved today</div></div>
+            <div><div class="v red" id="b-dup">0</div><div class="k">duplicates caught</div></div>
+            <div><div class="v" id="b-left">0</div><div class="k">budget left this month, AED</div></div>
+          </div>
+          <div class="plist" id="reqs"></div>
+          <div class="budget" id="b-note">Civil and MEP requests land on one desk. Matching items from the same site are flagged before anyone pays twice.</div>
+        </div>
+
+        <div class="pane" id="p5" role="tabpanel">
+          <p style="color:var(--mute);margin-bottom:14px;font-size:14px">Every night the group sends you one message on WhatsApp. It is written from the numbers in this preview, so change something in the other tabs and come back.</p>
+          <div class="wa"><div class="bub" id="night"></div><div class="when">21:00 ✓✓</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mods">
+    <div class="wrap">
+      <div class="kick rv">What the full system covers</div>
+      <h2 class="disp rv">Built around how<br>your group works.</h2>
+      <div class="mods">
+        <div class="rv"><div class="no">01</div><b>Daily site report</b><p>Each site sends progress, manpower, photos and blockers from a phone in two minutes. Civil and MEP on the same page.</p></div>
+        <div class="rv"><div class="no">02</div><b>Attendance to payroll</b><p>Clock in by site, move crews between projects, and hours feed payroll and final settlements with no spreadsheet in between.</p></div>
+        <div class="rv"><div class="no">03</div><b>Factory to site</b><p>Duct and glazing orders tracked from the site request through cutting, assembly, quality check and delivery by your own fleet.</p></div>
+        <div class="rv"><div class="no">04</div><b>One procurement desk</b><p>Every request for every company, approved against the project budget, with duplicates and price jumps flagged.</p></div>
+        <div class="rv"><div class="no">05</div><b>Documents and NOCs</b><p>Drawings, approvals and permits in one place, each with an owner and a due date, so nothing waits on a lost email.</p></div>
+        <div class="rv"><div class="no">06</div><b>The owner's view</b><p>The whole group on one screen and one message at 9 pm, so you know tonight what used to surface next week.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vision" id="vision">
+    <div class="wrap">
+      <div class="kick rv" style="color:#000">Picture the group in 2027</div>
+      <h2 class="disp rv">Twice the sites.<br>The same office.</h2>
+      <p class="lead rv">Once every site, factory and truck reports into one system, growth stops needing more coordinators. It needs better information, and that is what you will have.</p>
+      <div class="vgrid">
+        <div class="rv"><b>Developers see you live</b><p>DAMAC and your other clients get their own login to watch progress and approvals, which wins the next contract before the tender opens.</p></div>
+        <div class="rv"><b>Your factories sell outside</b><p>With orders and capacity visible, the duct and glazing factories can take outside work in the gaps your own sites leave.</p></div>
+        <div class="rv"><b>Tenders priced from your own history</b><p>Every past project becomes cost data, so estimates come from what the group really spent, not from guesswork.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="kick rv">How we would work with you</div>
+      <h2 class="disp rv">Start small.<br>Stay for years.</h2>
+      <div class="steps">
+        <div class="rv"><b>One project, one month</b><p>We start with a single site and the daily report, live within weeks, not a year long rollout.</p></div>
+        <div class="rv"><b>Then the factories</b><p>Factory to site tracking for ducts and glazing, connected to the same sites.</p></div>
+        <div class="rv"><b>Then the whole group</b><p>Payroll, procurement and documents for every company, one module at a time.</p></div>
+        <div class="rv"><b>Your tech team for years</b><p>We stay on, improve it every month and build what the group needs next. You own the code and the data.</p></div>
+      </div>
+      <div class="who rv">
+        <h3>The Beyond Horizon</h3>
+        <p>A software studio led by an IIT Roorkee graduate CTO who writes and reviews the code himself. We already run a nine stage operations system in production every day.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">Prepared for Zeeshan Ali Akhtar by The Beyond Horizon. All figures inside the preview are sample data. Project names are taken from ancientbuilders.ae. thebeyondhorizon.com</div>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const pl = (n,a,b) => n+' '+(n===1?a:b);
+
+/* ---------- data (sample) ---------- */
+const P = [
+  {n:"Damac Bay 2",t:"Residential tower",c:62,m:41,men:640,need:700,mgr:"Site PM",issue:"Level 18 MEP first fix waiting on duct set D-118"},
+  {n:"Eywa Residential Tower",t:"Residential tower",c:48,m:30,men:520,need:520,mgr:"Site PM",issue:""},
+  {n:"Edge Water A",t:"Residential",c:81,m:66,men:310,need:300,mgr:"Site PM",issue:""},
+  {n:"Edge Water B",t:"Residential",c:70,m:52,men:290,need:340,mgr:"Site PM",issue:"Short of 50 MEP crew this week"},
+  {n:"Edge Water C",t:"Residential",c:55,m:34,men:280,need:280,mgr:"Site PM",issue:""},
+  {n:"W Branded Residence",t:"Branded residence",c:38,m:20,men:410,need:450,mgr:"Site PM",issue:"Glazing mock up approval due Thursday"},
+  {n:"Dusit Princess",t:"Hotel",c:66,m:58,men:260,need:260,mgr:"Site PM",issue:""},
+  {n:"Portofino Townhouses",t:"Townhouses",c:74,m:61,men:220,need:220,mgr:"Site PM",issue:""},
+  {n:"61 Portofino Standalone Villas",t:"Villas",c:44,m:25,men:180,need:210,mgr:"Site PM",issue:"Block work slowed by crew shortfall"},
+  {n:"53 Venice Villa",t:"Villa",c:90,m:84,men:60,need:60,mgr:"Site PM",issue:""},
+  {n:"Elysian Properties",t:"Residential",c:29,m:12,men:240,need:240,mgr:"Site PM",issue:""},
+  {n:"Green Properties",t:"Residential",c:35,m:18,men:200,need:230,mgr:"Site PM",issue:"Concrete pour moved, pump booking clash"},
+  {n:"Bam Project",t:"Commercial",c:58,m:40,men:300,need:300,mgr:"Site PM",issue:""}
+];
+let sel = 0;
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected','false'));
+  b.setAttribute('aria-selected','true');
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+  if(b.dataset.p==='p5') night();
+}));
+
+/* ---------- group board ---------- */
+function state(p){ if(p.issue && p.men<p.need) return 'r'; if(p.issue) return 'a'; return 'g'; }
+function board(){
+  const l = $('#plist');
+  l.innerHTML = '<div class="prow h"><span>Project</span><span>Civil</span><span class="hm">MEP</span><span class="hm">Crew</span><span></span></div>' +
+    P.map((p,i)=>`<div class="prow${i===sel?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="${p.n}">
+      <span>${p.n}</span>
+      <span><div class="bar"><i style="width:${p.c}%"></i></div><div class="pct">${p.c}%</div></span>
+      <span class="hm"><div class="bar m"><i style="width:${p.m}%"></i></div><div class="pct">${p.m}%</div></span>
+      <span class="hm">${p.men}</span>
+      <span><span class="dot ${state(p)}"></span></span></div>`).join('');
+  l.querySelectorAll('.prow[data-i]').forEach(r=>{
+    const go=()=>{sel=+r.dataset.i;board();};
+    r.addEventListener('click',go);
+    r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+  const p = P[sel];
+  $('#pdetail').innerHTML = `<h3>${p.n}</h3><div class="sub">${p.t} · civil and MEP on one record</div>
+    <div class="dl"><span>Civil progress</span><b>${p.c}%</b><span>MEP progress</span><b>${p.m}%</b>
+    <span>Crew on site</span><b>${p.men} of ${p.need}</b><span>Duct and glazing orders open</span><b>${orders.filter(o=>o.site===p.n&&o.s<4).length}</b></div>
+    ${p.issue?`<div class="issue">${p.issue}</div>`:'<div class="issue" style="border-color:var(--ok);background:#0b1a11">No open issues. On plan.</div>'}
+    <div class="acts"><button id="d-log">Log today's progress</button>${p.issue?'<button class="ghost" id="d-fix">Mark issue resolved</button>':''}</div>`;
+  $('#d-log').onclick=()=>{p.c=Math.min(100,p.c+2);p.m=Math.min(100,p.m+3);board();kpi();};
+  const f=$('#d-fix'); if(f) f.onclick=()=>{p.issue='';board();kpi();};
+  kpi();
+}
+function kpi(){
+  const men=P.reduce((a,p)=>a+p.men,0);
+  $('#k-men').textContent=fmt(men);
+  $('#k-alerts').textContent=P.filter(p=>p.issue).length;
+  const prog=P.reduce((a,p)=>a+(p.c+p.m)/2,0)/P.length;
+  $('#k-prog').textContent=Math.round(prog)+'%';
+}
+
+/* ---------- manpower ---------- */
+const RATE = 14; // sample AED per hour
+function crew(){
+  $('#crew').innerHTML = P.map((p,i)=>{
+    const dots=Math.round(p.men/20), needDots=Math.round(p.need/20);
+    let h=''; for(let k=0;k<Math.max(dots,needDots);k++) h+= k<dots?'<i></i>':'<i class="short" style="opacity:.35"></i>';
+    return `<div class="site"><b>${p.n}</b><div class="need">${p.men} on site · needs ${p.need}</div><div class="heads">${h}</div>
+      <div class="ctl"><button aria-label="Move 20 off ${p.n}" data-i="${i}" data-d="-20">−</button><span>${p.men<p.need?'<span style="color:var(--red)">short '+(p.need-p.men)+'</span>':'covered'}</span><button aria-label="Move 20 onto ${p.n}" data-i="${i}" data-d="20">+</button></div></div>`;
+  }).join('');
+  $('#crew').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const p=P[+b.dataset.i]; p.men=Math.max(0,p.men+(+b.dataset.d)); crew(); board();
+  });
+  const men=P.reduce((a,p)=>a+p.men,0);
+  $('#m-total').textContent=fmt(men);
+  $('#m-short').textContent=P.filter(p=>p.men<p.need).length;
+  $('#m-hours').textContent=fmt(men*9.5);
+  $('#m-pay').textContent=fmt(men*9.5*RATE*24);
+}
+$('#balance').onclick=()=>{
+  // move spare crew from covered sites to short ones
+  let spare=[]; P.forEach(p=>{ if(p.men>p.need){ spare.push(p);} });
+  P.filter(p=>p.men<p.need).forEach(p=>{
+    for(const s of spare){ while(s.men>s.need && p.men<p.need){ s.men-=10; p.men+=10; } }
+  });
+  // remaining shortfall comes from the group pool (sample)
+  P.forEach(p=>{ if(p.men<p.need) p.men=p.need; });
+  $('#pay-note').textContent='Crews rebalanced from the group pool. Every site is now covered and payroll updated.';
+  crew(); board();
+};
+
+/* ---------- factory to site ---------- */
+const STAGES=['Requested','Cutting','Assembly and QC','On the truck','Delivered'];
+let orders=[
+  {id:'D-118',item:'HVAC duct set',site:'Damac Bay 2',s:1,late:true},
+  {id:'G-042',item:'Glazing panels',site:'W Branded Residence',s:0},
+  {id:'D-121',item:'Duct fittings',site:'Edge Water B',s:2},
+  {id:'A-077',item:'Aluminium frames',site:'Eywa Residential Tower',s:3},
+  {id:'D-109',item:'HVAC duct set',site:'Dusit Princess',s:4}
+];
+let nextId=130;
+$('#r-site').innerHTML=P.map(p=>`<option>${p.n}</option>`).join('');
+function flow(newId){
+  $('#flow').innerHTML=STAGES.map((st,si)=>`<div class="col"><h4><span>${st}</span><span>${orders.filter(o=>o.s===si).length}</span></h4>${
+    orders.filter(o=>o.s===si).map(o=>`<div class="card${o.late&&si<4?' late':''}${o.id===newId?' new':''}"><b>${o.id} · ${o.item}</b><span>for ${o.site}${o.late&&si<4?' · <span style="color:var(--red)">behind plan</span>':''}</span>${si<4?`<br><button class="mini" data-id="${o.id}">${si===3?'Confirm delivery':'Move to '+STAGES[si+1]}</button>`:''}</div>`).join('')
+  }</div>`).join('');
+  $('#flow').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const o=orders.find(x=>x.id===b.dataset.id); o.s++; if(o.s===4) o.late=false; flow(o.id); board();
+  });
+}
+$('#r-go').onclick=()=>{
+  const item=$('#r-item').value, site=$('#r-site').value;
+  const pre=item.startsWith('Glazing')?'G':item.startsWith('Alum')?'A':'D';
+  const id=pre+'-'+(nextId++); orders.push({id,item,site,s:0}); flow(id); board();
+};
+
+/* ---------- procurement ---------- */
+let reqs=[
+  {id:'PR-311',what:'Rebar 16 mm, 40 t',co:'Civil',site:'Green Properties',amt:118000,st:''},
+  {id:'PR-312',what:'Cable tray 300 mm, 600 m',co:'MEP',site:'Edge Water B',amt:46500,st:''},
+  {id:'PR-313',what:'Cable tray 300 mm, 600 m',co:'MEP',site:'Edge Water B',amt:46500,st:'',dup:true},
+  {id:'PR-314',what:'Block 200 mm, 18,000 pcs',co:'Civil',site:'61 Portofino Standalone Villas',amt:61200,st:''},
+  {id:'PR-315',what:'Chilled water pipe 4 in, 300 m',co:'MEP',site:'Damac Bay 2',amt:88900,st:''},
+  {id:'PR-316',what:'Formwork plywood, 900 sheets',co:'Civil',site:'Eywa Residential Tower',amt:72000,st:''}
+];
+let budget=1250000, okToday=0, dupCaught=0;
+function procure(){
+  $('#reqs').innerHTML='<div class="req h"><span class="hm">No.</span><span>Request</span><span class="hm">Site</span><span>AED</span><span></span></div>'+
+    reqs.map(r=>`<div class="req"><span class="hm mono">${r.id}</span><span>${r.what} <span class="tagc ${r.co==='MEP'?'mep':''}">${r.co}</span>${r.dup&&!r.st?' <span class="tagc mep">possible duplicate</span>':''}</span><span class="hm" style="color:var(--mute)">${r.site}</span><span>${fmt(r.amt)}</span><span>${
+      r.st?`<span class="st ${r.st==='Approved'?'ok':'no'}">${r.st}</span>`:`<button class="mini" data-a="ok" data-id="${r.id}">Approve</button> <button class="mini ghost" data-a="no" data-id="${r.id}">${r.dup?'Merge':'Reject'}</button>`
+    }</span></div>`).join('');
+  $('#reqs').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const r=reqs.find(x=>x.id===b.dataset.id);
+    if(b.dataset.a==='ok'){ r.st='Approved'; budget-=r.amt; okToday++; }
+    else { r.st=r.dup?'Merged':'Rejected'; if(r.dup) dupCaught++; }
+    procure();
+  });
+  $('#b-wait').textContent=reqs.filter(r=>!r.st).length;
+  $('#b-ok').textContent=okToday;
+  $('#b-dup').textContent=dupCaught;
+  $('#b-left').textContent=fmt(budget);
+}
+
+/* ---------- night summary ---------- */
+function night(){
+  const men=P.reduce((a,p)=>a+p.men,0);
+  const short=P.filter(p=>p.men<p.need);
+  const late=orders.filter(o=>o.late&&o.s<4);
+  const open=P.filter(p=>p.issue);
+  $('#night').textContent =
+`Good evening Zeeshan, your group today
+
+${fmt(men)} workers across ${P.length} projects
+${short.length?pl(short.length,'site','sites')+' short of crew, worst '+short.sort((a,b)=>(b.need-b.men)-(a.need-a.men))[0].n:'Every site fully crewed'}
+${pl(orders.filter(o=>o.s===4).length,'factory order','factory orders')} delivered, ${late.length?late.length+' behind plan ('+late.map(o=>o.id).join(', ')+')':'none behind plan'}
+${pl(okToday,'purchase','purchases')} approved, ${pl(dupCaught,'duplicate','duplicates')} stopped
+${open.length?pl(open.length,'issue','issues')+' open, top one at '+open[0].n:'No open issues'}
+
+Open the group board for detail.`;
+}
+
+/* ---------- reveal and counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll && e.target.querySelectorAll('.n[data-to]').forEach(count); } }),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function count(el){
+  const to=+el.dataset.to, s=el.dataset.s||''; if(reduce){el.textContent=fmt(to)+s;return;}
+  const t0=performance.now(), d=1400;
+  (function f(t){const k=Math.min(1,(t-t0)/d), e=1-Math.pow(1-k,3); el.textContent=fmt(to*e)+s; if(k<1) requestAnimationFrame(f);})(t0);
+}
+requestAnimationFrame(()=>$('#hero').classList.add('on'));
+
+board(); crew(); flow(); procure(); night();
+
+/* ---------- 3D: a tower rising floor by floor with a tower crane ---------- */
+if(!window.THREE){ return; }
+const cv=$('#bg');
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); }catch(e){ return; }
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x000000,40,120);
+const cam=new THREE.PerspectiveCamera(42,1,.1,400);
+const RED=0xed1c24, WHITE=0xffffff;
+
+// ground grid
+const grid=new THREE.GridHelper(160,64,0x3a3a3a,0x1a1a1a); grid.position.y=0; scene.add(grid);
+
+// tower: floors as slabs + column edges
+const tower=new THREE.Group(); scene.add(tower);
+const FLOORS=34, FH=1.15, W=9, D=7;
+const slabGeo=new THREE.BoxGeometry(W,.18,D);
+const slabEdges=new THREE.EdgesGeometry(slabGeo);
+const floors=[];
+for(let i=0;i<FLOORS;i++){
+  const g=new THREE.Group();
+  const slab=new THREE.LineSegments(slabEdges,new THREE.LineBasicMaterial({color:WHITE,transparent:true,opacity:.75}));
+  g.add(slab);
+  // columns
+  const colMat=new THREE.LineBasicMaterial({color:WHITE,transparent:true,opacity:.35});
+  for(const [x,z] of [[-W/2,-D/2],[W/2,-D/2],[-W/2,D/2],[W/2,D/2],[0,-D/2],[0,D/2]]){
+    const pts=[new THREE.Vector3(x,0,z),new THREE.Vector3(x,-FH,z)];
+    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),colMat));
+  }
+  // glazing band on some floors
+  if(i%2===0){
+    const gl=new THREE.Mesh(new THREE.PlaneGeometry(W,FH*.7),new THREE.MeshBasicMaterial({color:WHITE,transparent:true,opacity:.04,side:THREE.DoubleSide}));
+    gl.position.set(0,-FH/2,D/2); g.add(gl);
+  }
+  g.position.y=(i+1)*FH; g.visible=false; tower.add(g); floors.push(g);
+}
+// the working floor highlight
+const work=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W+.4,.3,D+.4)),new THREE.LineBasicMaterial({color:RED}));
+tower.add(work);
+
+// crane
+const crane=new THREE.Group(); scene.add(crane);
+const cMat=new THREE.LineBasicMaterial({color:RED});
+const mast=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.8,48,.8)),cMat); mast.position.set(W/2+3,24,0); crane.add(mast);
+const jibPivot=new THREE.Group(); jibPivot.position.set(W/2+3,48,0); crane.add(jibPivot);
+const jib=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(30,.8,.8)),cMat); jib.position.x=-8; jibPivot.add(jib);
+const cable=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-14,0,0),new THREE.Vector3(-14,-12,0)]),new THREE.LineBasicMaterial({color:WHITE,transparent:true,opacity:.6}));
+jibPivot.add(cable);
+const load=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3,.6,1.2)),new THREE.LineBasicMaterial({color:WHITE}));
+load.position.set(-14,-12,0); jibPivot.add(load);
+
+// distant site blocks (other projects)
+const others=new THREE.Group(); scene.add(others);
+for(let i=0;i<12;i++){
+  const h=4+Math.random()*16, w=3+Math.random()*4;
+  const b=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,w)),new THREE.LineBasicMaterial({color:WHITE,transparent:true,opacity:.18}));
+  const a=i/12*Math.PI*2, r=30+Math.random()*25;
+  b.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r-10); others.add(b);
+}
+
+function size(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();
+  tower.position.x = w<700 ? 0 : 10; crane.position.x = tower.position.x; }
+addEventListener('resize',size); size();
+
+let scrollK=0, built=0, t=0, visible=true;
+addEventListener('scroll',()=>{ const max=document.body.scrollHeight-innerHeight; scrollK=max>0?scrollY/max:0; },{passive:true});
+document.addEventListener('visibilitychange',()=>{visible=!document.hidden; if(visible) requestAnimationFrame(loop);});
+
+function frame(dt){
+  t+=dt;
+  // floors rise with scroll, starting at 8 floors
+  const target=8+scrollK*(FLOORS-8);
+  built+= (target-built)*Math.min(1,dt*3);
+  const nb=Math.max(1,Math.floor(built));
+  floors.forEach((f,i)=>{ f.visible=i<nb; });
+  work.position.y=(nb)*FH+.2;
+  jibPivot.rotation.y = reduce ? .6 : Math.sin(t*.25)*.9+.4;
+  load.position.y = -12 + Math.sin(t*.6)*3;
+  cable.geometry.setFromPoints([new THREE.Vector3(-14,0,0),new THREE.Vector3(-14,load.position.y,0)]);
+  const camY=14+scrollK*26, r=58;
+  const a= reduce ? .9 : .9+t*.03+scrollK*1.2;
+  cam.position.set(Math.cos(a)*r+tower.position.x, camY, Math.sin(a)*r);
+  cam.lookAt(tower.position.x-(innerWidth<700?0:16), 10+scrollK*22, 0);
+  renderer.render(scene,cam);
+}
+let last=performance.now();
+function loop(now){ if(!visible) return; const dt=Math.min(.05,(now-last)/1000); last=now; frame(dt); if(!reduce) requestAnimationFrame(loop); }
+if(reduce){ frame(0); addEventListener('scroll',()=>frame(0),{passive:true}); } else requestAnimationFrame(loop);
+window.__frame=frame;
+})();
+</script>
+</body>
+</html>
