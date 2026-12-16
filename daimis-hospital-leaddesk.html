@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital Lead Desk · a working concept for Daimis</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#03182c;--ink2:#22384d;--mute:#5d7184;--mist:#eef4f5;--card:#ffffff;
+  --teal:#0b8a83;--teal2:#0fb0a6;--tealbg:#e1f3f1;--amber:#c98a12;--amberbg:#fbf1dc;
+  --coral:#d6493f;--coralbg:#fbe6e4;--line:rgba(3,24,44,.11);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--mist);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.sg{font-family:"Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.015em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+button{font:inherit;cursor:pointer}
+.notice{background:var(--ink);color:#cfe0ea;font-size:13px;text-align:center;padding:7px 16px}
+.notice b{color:#fff;font-weight:600}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.cross{width:28px;height:28px;border-radius:8px;background:var(--teal);position:relative}
+.cross:before,.cross:after{content:"";position:absolute;background:#fff;border-radius:2px}
+.cross:before{left:12px;top:6px;width:4px;height:16px}.cross:after{left:6px;top:12px;width:16px;height:4px}
+.brand small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.top nav a{color:var(--ink2);text-decoration:none;font-size:14px;margin-left:22px}
+.top nav a:hover{color:var(--teal)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center;padding:28px 0 56px}
+.hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.02;font-weight:800}
+.hero p.lead{font-size:19px;color:var(--ink2);margin:20px 0 26px;max-width:30em}
+.hero .facts{display:grid;grid-template-columns:repeat(3,auto);gap:22px;justify-content:start}
+.hero .facts div{font-size:14px;color:var(--mute);max-width:10.5em}
+.hero .facts b{display:block;font-family:"Schibsted Grotesk";font-size:26px;color:var(--ink)}
+.flowbox{background:var(--card);border-radius:22px;box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(3,24,44,.35);padding:14px;position:relative}
+.flowbox canvas{width:100%;height:420px;display:block}
+.flowbox .cap{position:absolute;left:22px;top:14px;font-size:12px;color:var(--mute)}
+
+section.block{padding:64px 0;border-top:1px solid var(--line)}
+.shead{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;margin-bottom:30px;align-items:end}
+.shead h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;font-weight:800}
+.shead p{color:var(--ink2);font-size:17px;max-width:34em}
+
+/* inbox */
+.inbox{display:grid;grid-template-columns:1.05fr 1fr;gap:18px}
+.panel{background:var(--card);border-radius:18px;box-shadow:0 1px 0 var(--line);overflow:hidden}
+.ptool{display:flex;gap:8px;flex-wrap:wrap;padding:14px;border-bottom:1px solid var(--line)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.leads{list-style:none;max-height:430px;overflow:auto}
+.leads li{border-bottom:1px solid var(--line)}
+.leads button{width:100%;text-align:left;background:none;border:0;padding:13px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;color:var(--ink)}
+.leads button:hover{background:#f6fafa}
+.leads button[aria-current="true"]{background:var(--tealbg)}
+.leads .nm{font-weight:600}
+.leads .meta{font-size:13px;color:var(--mute)}
+.tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;align-self:center;justify-self:end}
+.t-new{background:var(--amberbg);color:var(--amber)}
+.t-due{background:var(--coralbg);color:var(--coral)}
+.t-ok{background:var(--tealbg);color:var(--teal)}
+.detail{padding:20px 22px}
+.detail h3{font-size:22px}
+.detail .sub{color:var(--mute);font-size:14px;margin:2px 0 14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin-bottom:18px}
+.kv span{color:var(--mute)}
+.tl{list-style:none;position:relative;margin-left:8px}
+.tl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 14px 24px;font-size:14px}
+.tl li:before{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--teal)}
+.tl li.auto:before{background:var(--teal)}
+.tl li.wait:before{border-color:var(--amber)}
+.tl time{display:block;font-size:12px;color:var(--mute)}
+.acts{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;font-size:14px}
+.btn.p{background:var(--teal);color:#fff}.btn.p:hover{background:#097770}
+.btn.s{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* journeys */
+.jgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 1px 0 var(--line);position:relative;transition:box-shadow .3s,transform .3s}
+.step .when{font-size:12px;color:var(--mute);font-weight:600}
+.step h3{font-size:17px;margin:6px 0 6px}
+.step p{font-size:14px;color:var(--ink2)}
+.step.live{box-shadow:0 0 0 2px var(--teal),0 18px 36px -24px rgba(11,138,131,.6);transform:translateY(-3px)}
+.step .ch{display:inline-block;margin-top:10px;font-size:12px;background:var(--mist);border-radius:6px;padding:2px 8px;color:var(--ink2)}
+.jctl{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.jctl select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff}
+.jlog{font-size:14px;color:var(--ink2)}
+
+/* sync */
+.sync{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}
+.card{background:var(--card);border-radius:18px;padding:20px 22px;box-shadow:0 1px 0 var(--line)}
+.card .lab{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:10px}
+.card .row{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.card .row:last-child{border:0}
+.card .row span{color:var(--mute)}
+.arrow{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mute);font-size:13px;text-align:center}
+.arrow button{white-space:nowrap}
+.uhid{font-family:"Schibsted Grotesk";font-weight:700;color:var(--teal)}
+.calls{margin-top:18px}
+.calls .row b{font-weight:600}
+
+/* dashboard */
+.dash{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.bar{display:grid;grid-template-columns:120px 1fr 92px;gap:12px;align-items:center;font-size:14px}
+.bar .tr{height:14px;background:var(--mist);border-radius:7px;overflow:hidden}
+.bar .fill{height:100%;background:var(--teal);border-radius:7px;transition:width .6s}
+.bar .fill.hi{background:var(--coral)}
+.bar .v{text-align:right;font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.seg button{border:0;background:#fff;padding:7px 12px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--mist);border-radius:14px;padding:14px}
+.kpi b{display:block;font-family:"Schibsted Grotesk";font-size:28px}
+.kpi span{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+
+/* partner */
+.partner{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.partner .card h3{font-size:18px;margin-bottom:6px}
+.partner .card p{font-size:14px;color:var(--ink2)}
+.later{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.later span{background:#fff;border:1px dashed rgba(3,24,44,.25);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink2)}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer b{color:var(--ink)}
+
+@media (max-width:900px){
+  .hero,.shead,.inbox,.dash,.sync{grid-template-columns:1fr}
+  .jgrid,.partner{grid-template-columns:1fr 1fr}
+  .flowbox canvas{height:320px}
+  .top nav{display:none}
+  .arrow{flex-direction:row;justify-content:center}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .jgrid,.partner{grid-template-columns:1fr}
+  .bar{grid-template-columns:92px 1fr 76px}
+  .kv{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="notice"><b>Concept by The Beyond Horizon for Daimis.</b> Not affiliated. The hospital, patients and all numbers are examples.</div>
+
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="cross" aria-hidden="true"></div><div>Lead Desk<small>for a super speciality hospital</small></div></div>
+  <nav aria-label="Sections"><a href="#inbox">Inbox</a><a href="#journeys">Follow ups</a><a href="#sync">HMS and calls</a><a href="#numbers">Numbers</a></nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Every enquiry reaches a doctor's calendar.</h1>
+    <p class="lead">Leads arrive from ads, the website, calls, WhatsApp and the front desk. Lead Desk puts them in one place, follows up on its own, and turns them into patients in the HMS without retyping.</p>
+    <div class="facts">
+      <div><b>6</b>lead sources in one inbox</div>
+      <div><b>2 min</b>to the first WhatsApp reply, day or night</div>
+      <div><b>0</b>details retyped into the HMS</div>
+    </div>
+  </div>
+  <div class="flowbox">
+    <canvas id="flow" aria-label="Animation of enquiries flowing from six sources into one inbox, then to departments and admissions" role="img"></canvas>
+    <div class="cap">Live view, sample data</div>
+  </div>
+</section>
+</div>
+
+<section class="block" id="inbox"><div class="wrap">
+  <div class="shead">
+    <h2>One inbox, sorted by who needs a call now.</h2>
+    <p>Each enquiry is tagged with its source and routed to the right department. Overdue leads rise to the top, so no one waits three days for a callback. Click a patient to see everything that has happened so far.</p>
+  </div>
+  <div class="inbox">
+    <div class="panel">
+      <div class="ptool" role="group" aria-label="Filter by source" id="filters"></div>
+      <ul class="leads" id="leads"></ul>
+    </div>
+    <div class="panel detail" id="detail" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="block" id="journeys"><div class="wrap">
+  <div class="shead">
+    <h2>Follow ups that run on their own.</h2>
+    <p>Each department gets its own sequence. The coordinator only steps in when a patient replies or a call is due. Pick a department and play the journey.</p>
+  </div>
+  <div class="jgrid" id="jgrid"></div>
+  <div class="jctl">
+    <label for="dept" class="sr">Department</label>
+    <select id="dept"></select>
+    <button class="btn p" id="play">Play the journey</button>
+    <span class="jlog" id="jlog" aria-live="polite"></span>
+  </div>
+</div></section>
+
+<section class="block" id="sync"><div class="wrap">
+  <div class="shead">
+    <h2>From lead to UHID in one click.</h2>
+    <p>When an appointment is booked, Lead Desk creates or matches the patient in the HMS. Every call made through the hospital's telephony is logged against the lead, with its outcome.</p>
+  </div>
+  <div class="sync">
+    <div class="card" id="leadCard">
+      <div class="lab">LEAD DESK</div>
+      <div class="row"><span>Name</span><b>Sunita Rao</b></div>
+      <div class="row"><span>Phone</span><b>98xxxx4410</b></div>
+      <div class="row"><span>Source</span><b>Google Ads, Knee replacement</b></div>
+      <div class="row"><span>Booked</span><b>Ortho OPD, Thu 11:30</b></div>
+    </div>
+    <div class="arrow"><button class="btn p" id="push">Book and send to HMS</button><span id="pushNote">Waiting</span></div>
+    <div class="card" id="hmsCard">
+      <div class="lab">HMS</div>
+      <div class="row"><span>UHID</span><b class="uhid" id="uhid">not created</b></div>
+      <div class="row"><span>Patient</span><b id="hName">–</b></div>
+      <div class="row"><span>Appointment</span><b id="hAppt">–</b></div>
+      <div class="row"><span>Referral source</span><b id="hSrc">–</b></div>
+    </div>
+  </div>
+  <div class="card calls">
+    <div class="lab">CALLS FOR THIS LEAD</div>
+    <div class="row"><span>Mon 10:04, IVR enquiry</span><b>Missed, call back task created</b></div>
+    <div class="row"><span>Mon 10:19, coordinator Priya</span><b>Connected 4m 12s</b></div>
+    <div class="row"><span>Tue 17:40, reminder</span><b>Confirmed on WhatsApp</b></div>
+  </div>
+</div></section>
+
+<section class="block" id="numbers"><div class="wrap">
+  <div class="shead">
+    <h2>What each admission really cost.</h2>
+    <p>Ad spend, calls and walk ins are joined to admissions from the HMS, so management sees cost per admitted patient by source, not just cost per lead.</p>
+  </div>
+  <div class="dash">
+    <div class="panel" style="padding:20px 22px">
+      <div class="seg" role="group" aria-label="Period" id="period"></div>
+      <div class="bars" id="bars"></div>
+      <p class="note">Red marks a source costing more than twice the hospital average per admission. Sample numbers.</p>
+    </div>
+    <div class="panel" style="padding:20px 22px">
+      <div class="kpis" id="kpis"></div>
+      <p class="note">Leads with no reply in 24 hours are counted as missed.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="shead">
+    <h2>Built under Daimis, run for years.</h2>
+    <p>Daimis keeps the hospital relationship. We build, integrate and maintain behind you, so the next hospital starts from a working base instead of a blank page.</p>
+  </div>
+  <div class="partner">
+    <div class="card"><h3>Your name on it</h3><p>White label for Daimis. Your branding, your client contract, our engineers.</p></div>
+    <div class="card"><h3>Integrations done properly</h3><p>HMS, telephony, Meta and Google lead forms, WhatsApp. Each one tested against the hospital's real setup.</p></div>
+    <div class="card"><h3>A team that stays</h3><p>Monthly support and new features, led by a CTO from IIT Roorkee who writes the code himself.</p></div>
+  </div>
+  <div class="later" aria-label="Ideas for later"><span>Patient app for reports and appointments</span><span>AI that answers enquiries at night</span><span>Doctor referral tracking</span><span>Health camp lead capture</span></div>
+</div></section>
+
+<footer><div class="wrap"><b>The Beyond Horizon</b>, software studio. This page is a concept made for Daimis to show how a hospital CRM could work. Not affiliated with Daimis or any hospital. All data is invented.</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+
+/* ---------- hero flow ---------- */
+(function(){
+  const cv=$('#flow'),cx=cv.getContext('2d');
+  const SRC=[['Meta ads','#1d6fd6'],['Google ads','#c98a12'],['Website','#0b8a83'],['Calls (IVR)','#6b4fc8'],['WhatsApp','#1f9d55'],['Front desk','#5d7184']];
+  const DEP=['Cardiology','Orthopaedics','Oncology','Neurology'];
+  let W,H,dpr,parts=[],t=0,adm=0,running=true;
+  function size(){dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+  const narrow=()=>W<520;
+  function pos(){const n=narrow();const dw=n?92:W*.19;return{sx:n?84:W*.17,hx:W*(n?.47:.5),dx:W-dw-(n?2:W*.01),dw,sy:i=>H*(.12+i*.15),hy:H*.5,dy:i=>H*(.2+i*.2)}}
+  function bez(a,b,c,d,u){const v=1-u;return v*v*v*a+3*v*v*u*b+3*v*u*u*c+u*u*u*d}
+  function spawn(){const s=Math.floor(Math.random()*6),d=Math.floor(Math.random()*4);parts.push({s,d,u:0,sp:.0045+Math.random()*.003,adm:Math.random()<.42})}
+  function draw(){
+    const P=pos();cx.clearRect(0,0,W,H);
+    cx.lineWidth=1.2;
+    for(let i=0;i<6;i++){cx.strokeStyle='rgba(3,24,44,.10)';cx.beginPath();cx.moveTo(P.sx,P.sy(i));cx.bezierCurveTo(P.sx+W*.17,P.sy(i),P.hx-W*.15,P.hy,P.hx,P.hy);cx.stroke()}
+    for(let j=0;j<4;j++){cx.beginPath();cx.moveTo(P.hx,P.hy);cx.bezierCurveTo(P.hx+W*.13,P.hy,P.dx-W*.13,P.dy(j),P.dx,P.dy(j));cx.stroke()}
+    cx.font=(narrow()?'600 11px':'600 12px')+' Figtree, sans-serif';cx.textBaseline='middle';
+    SRC.forEach(([n,c],i)=>{cx.fillStyle=c;cx.beginPath();cx.arc(P.sx,P.sy(i),6,0,7);cx.fill();cx.fillStyle='#22384d';cx.textAlign='right';cx.fillText(n,P.sx-12,P.sy(i))});
+    parts.forEach(p=>{
+      let x,y,c=SRC[p.s][1];
+      if(p.u<1){const u=p.u;x=bez(P.sx,P.sx+W*.17,P.hx-W*.15,P.hx,u);y=bez(P.sy(p.s),P.sy(p.s),P.hy,P.hy,u)}
+      else{const u=p.u-1;x=bez(P.hx,P.hx+W*.13,P.dx-W*.13,P.dx,u);y=bez(P.hy,P.hy,P.dy(p.d),P.dy(p.d),u);c=p.adm?'#0b8a83':'#9aa9b6'}
+      cx.fillStyle=c;cx.beginPath();cx.arc(x,y,3.4,0,7);cx.fill();
+    });
+    // hub
+    cx.fillStyle='#03182c';cx.beginPath();cx.roundRect(P.hx-46,P.hy-26,92,52,12);cx.fill();
+    cx.fillStyle='#fff';cx.textAlign='center';cx.font='700 13px "Schibsted Grotesk", sans-serif';cx.fillText('Lead Desk',P.hx,P.hy-6);
+    cx.font='500 11px Figtree, sans-serif';cx.fillStyle='#9fd9d4';cx.fillText('auto follow up',P.hx,P.hy+11);
+    DEP.forEach((n,j)=>{cx.fillStyle='#e1f3f1';cx.beginPath();cx.roundRect(P.dx-4,P.dy(j)-15,P.dw,30,9);cx.fill();cx.fillStyle='#0b8a83';cx.textAlign='left';cx.font=(narrow()?'600 11px':'600 12px')+' Figtree, sans-serif';cx.fillText(n,P.dx+(narrow()?5:8),P.dy(j))});
+    cx.textAlign='left';cx.fillStyle='#03182c';cx.font='700 22px "Schibsted Grotesk", sans-serif';const ax=P.hx-46;cx.fillText(adm,ax,H*.93);
+    const aw=cx.measureText(String(adm)).width;cx.font='500 12px Figtree, sans-serif';cx.fillStyle='#5d7184';cx.fillText('admitted today',ax+aw+8,H*.93);
+  }
+  function step(){
+    if(!running)return;
+    t++;if(t%9===0&&parts.length<60)spawn();
+    parts.forEach(p=>{p.u+=p.sp;if(p.u>=2){if(p.adm)adm++;p.done=1}});
+    parts=parts.filter(p=>!p.done);draw();requestAnimationFrame(step);
+  }
+  size();addEventListener('resize',()=>{size();draw()});
+  for(let i=0;i<34;i++){spawn();parts[i].u=Math.random()*1.9}
+  adm=17;
+  if(reduce){draw()}else{requestAnimationFrame(step)}
+  document.addEventListener('visibilitychange',()=>{const v=!document.hidden;if(v&&!running&&!reduce){running=true;requestAnimationFrame(step)}else if(!v)running=false});
+  window.__flow={stop(){running=false},draw};
+})();
+
+/* ---------- inbox ---------- */
+const LEADS=[
+ {n:'Sunita Rao',a:'61, Bengaluru',src:'Google ads',dep:'Orthopaedics',need:'Knee replacement enquiry',st:'due',age:'26 min',owner:'Priya',tl:[['auto','Lead captured from Google Ads form','Mon 09:58'],['auto','WhatsApp sent with surgeon profile and OPD timings','Mon 10:00'],['','IVR call missed, call back task created','Mon 10:04'],['wait','Coordinator call due now','overdue by 26 min']]},
+ {n:'Imran Sheikh',a:'48, Hyderabad',src:'Meta ads',dep:'Cardiology',need:'Chest pain on exertion, wants angiography cost',st:'new',age:'4 min',owner:'Unassigned',tl:[['auto','Lead captured from Instagram form','Today 11:41'],['auto','WhatsApp reply with cardiology OPD slots','Today 11:43'],['wait','Routed to cardiology coordinator','pending']]},
+ {n:'Kavya Menon',a:'34, Kochi',src:'Website',dep:'Oncology',need:'Second opinion, breast biopsy report',st:'ok',age:'2 days',owner:'Farah',tl:[['auto','Website form with report upload','Sat 18:22'],['auto','Report shared with oncology desk','Sat 18:23'],['','Call with coordinator, 6m 40s','Sun 10:15'],['','Tumour board slot booked, Wed 15:00','Sun 10:21']]},
+ {n:'Rajesh Gupta',a:'67, Pune',src:'Calls (IVR)',dep:'Neurology',need:'Father, recurring dizziness',st:'due',age:'3 hours',owner:'Arjun',tl:[['auto','IVR call recorded, neurology option','Today 08:47'],['auto','SMS with appointment link sent','Today 08:48'],['wait','Second call attempt due','overdue by 3 hours']]},
+ {n:'Ananya Iyer',a:'29, Chennai',src:'WhatsApp',dep:'Orthopaedics',need:'Sports injury, ACL MRI done',st:'ok',age:'1 day',owner:'Priya',tl:[['auto','WhatsApp enquiry with MRI photo','Yesterday 21:05'],['auto','Night reply, booking link sent','Yesterday 21:06'],['','Booked Ortho OPD, Fri 10:00','Yesterday 21:14']]},
+ {n:'Mohan Das',a:'72, Bengaluru',src:'Front desk',dep:'Cardiology',need:'Walk in, pacemaker follow up',st:'ok',age:'today',owner:'Front desk',tl:[['','Walk in registered at reception','Today 09:30'],['auto','Matched to existing UHID in HMS','Today 09:30'],['auto','Follow up reminder set for 30 days','Today 09:31']]},
+ {n:'Neha Kapoor',a:'41, Delhi',src:'Meta ads',dep:'Oncology',need:'Asked about chemo day care package',st:'new',age:'12 min',owner:'Unassigned',tl:[['auto','Lead captured from Facebook form','Today 11:33'],['auto','WhatsApp with day care details','Today 11:35'],['wait','Routed to oncology coordinator','pending']]},
+ {n:'Vikram Singh',a:'55, Jaipur',src:'Google ads',dep:'Neurology',need:'Spine surgery opinion',st:'due',age:'1 day',owner:'Arjun',tl:[['auto','Lead captured from Google Ads call extension','Yesterday 14:10'],['','Call connected, asked for MRI','Yesterday 14:16'],['wait','MRI not received, reminder due','overdue by 1 day']]}
+];
+const SRCS=['All','Google ads','Meta ads','Website','Calls (IVR)','WhatsApp','Front desk'];
+const ORDER={due:0,new:1,ok:2};
+let curSrc='All',curLead=0;
+function renderFilters(){$('#filters').innerHTML=SRCS.map(s=>`<button class="chip" aria-pressed="${s===curSrc}" data-s="${s}">${s}</button>`).join('');}
+function tagOf(st){return st==='due'?'<span class="tag t-due">Call overdue</span>':st==='new'?'<span class="tag t-new">New</span>':'<span class="tag t-ok">Booked</span>'}
+function renderLeads(){
+  const list=LEADS.map((l,i)=>({...l,i})).filter(l=>curSrc==='All'||l.src===curSrc).sort((a,b)=>ORDER[a.st]-ORDER[b.st]);
+  $('#leads').innerHTML=list.map(l=>`<li><button data-i="${l.i}" aria-current="${l.i===curLead}"><span class="nm">${l.n}</span>${tagOf(l.st)}<span class="meta">${l.dep} · ${l.src} · ${l.age}</span></button></li>`).join('')||'<li style="padding:16px;color:#5d7184">No leads from this source today.</li>';
+}
+function renderDetail(){
+  const l=LEADS[curLead];
+  $('#detail').innerHTML=`<h3>${l.n}</h3><div class="sub">${l.a} · ${l.need}</div>
+  <div class="kv"><span>Department</span><b>${l.dep}</b><span>Source</span><b>${l.src}</b><span>Owner</span><b>${l.owner}</b></div>
+  <ol class="tl">${l.tl.map(([c,t,w])=>`<li class="${c}">${t}<time>${w}${c==='auto'?' · automatic':''}</time></li>`).join('')}</ol>
+  <div class="acts"><button class="btn p" data-a="call">Call through telephony</button><button class="btn s" data-a="wa">Send WhatsApp</button><button class="btn s" data-a="book">Book appointment</button></div>`;
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curSrc=b.dataset.s;renderFilters();renderLeads()});
+$('#leads').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curLead=+b.dataset.i;renderLeads();renderDetail()});
+$('#detail').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=LEADS[curLead];
+  const m={call:`Calling ${l.n} through the hospital line. The call will be logged here.`,wa:`WhatsApp sent to ${l.n} from the ${l.dep} template.`,book:`Appointment booked for ${l.n}. Patient created in the HMS.`};
+  if(b.dataset.a==='book'){l.st='ok';l.tl.push(['auto','Appointment booked, patient sent to HMS','just now'])}
+  if(b.dataset.a==='call'){l.tl.push(['','Call started by coordinator','just now'])}
+  if(b.dataset.a==='wa'){l.tl.push(['auto','WhatsApp template sent','just now'])}
+  renderLeads();renderDetail();toast(m[b.dataset.a]);});
+renderFilters();renderLeads();renderDetail();
+
+/* ---------- journeys ---------- */
+const J={
+ 'Orthopaedics':[['0 min','Instant reply','WhatsApp with surgeon profile, OPD days and a booking link.','WhatsApp'],['15 min','Coordinator call','Call task if the patient has not booked. Missed calls retry after 2 hours.','Telephony'],['Day 1','Reports nudge','Ask for X ray or MRI photos so the surgeon can review before the visit.','WhatsApp'],['Day 3','Last touch','SMS with a direct number and the next free slot. Then the lead closes as missed.','SMS']],
+ 'Cardiology':[['0 min','Instant reply','WhatsApp with cardiology OPD slots and emergency number.','WhatsApp'],['10 min','Priority call','Chest pain keywords move the lead to the top and alert the duty coordinator.','Telephony'],['Day 1','Package details','Angiography and stress test packages, with what is included.','WhatsApp'],['Day 2','Reminder','Booked patients get directions and what to bring. Others get a final call.','SMS']],
+ 'Oncology':[['0 min','Instant reply','WhatsApp asking for reports, with a secure upload link.','WhatsApp'],['1 hour','Desk review','Reports go to the oncology desk to suggest the right specialist.','Internal'],['Day 1','Coordinator call','Explain the second opinion process and tumour board timing.','Telephony'],['Day 4','Check in','Gentle check in if no booking, with a counsellor contact.','WhatsApp']],
+ 'Neurology':[['0 min','Instant reply','SMS and WhatsApp with neurology OPD slots.','WhatsApp'],['30 min','Coordinator call','Call task, with a symptom checklist for the coordinator.','Telephony'],['Day 1','Scan request','Ask for MRI or CT if they mentioned one.','WhatsApp'],['Day 3','Last touch','Final call attempt, then the lead closes as missed.','Telephony']]
+};
+const dsel=$('#dept');dsel.innerHTML=Object.keys(J).map(d=>`<option>${d}</option>`).join('');
+function renderJ(){const d=dsel.value;$('#jgrid').innerHTML=J[d].map((s,i)=>`<div class="step" id="st${i}"><div class="when">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><span class="ch">${s[3]}</span></div>`).join('');$('#jlog').textContent=''}
+dsel.addEventListener('change',renderJ);renderJ();
+let jt=[];
+$('#play').addEventListener('click',()=>{jt.forEach(clearTimeout);jt=[];const d=dsel.value;document.querySelectorAll('.step').forEach(s=>s.classList.remove('live'));
+  J[d].forEach((s,i)=>{jt.push(setTimeout(()=>{document.querySelectorAll('.step').forEach(x=>x.classList.remove('live'));$('#st'+i).classList.add('live');$('#jlog').textContent=`${s[0]}: ${s[1].toLowerCase()} sent automatically`},reduce?0:i*1100))});
+  jt.push(setTimeout(()=>{$('#jlog').textContent='Journey complete. The coordinator only made one call.'},reduce?0:J[d].length*1100+200));
+});
+
+/* ---------- HMS sync ---------- */
+$('#push').addEventListener('click',function(){
+  this.disabled=true;$('#pushNote').textContent='Matching phone and name in the HMS';
+  setTimeout(()=>{$('#uhid').textContent='UHID 2026-118457';$('#hName').textContent='Sunita Rao, F, 61';$('#hAppt').textContent='Ortho OPD, Thu 11:30';$('#hSrc').textContent='Google Ads, Knee replacement';$('#pushNote').textContent='Created. No retyping.';toast('Patient created in the HMS with the lead source attached.');},reduce?0:900);
+});
+
+/* ---------- numbers ---------- */
+const PER={
+ 'This month':{src:[['Google ads',3100],['Meta ads',4600],['Website',1200],['Calls (IVR)',900],['WhatsApp',700],['Front desk',300]],k:[['412','leads this month'],['96','admissions'],['23%','lead to admission'],['7%','leads missed']]},
+ 'Last month':{src:[['Google ads',3600],['Meta ads',7900],['Website',1500],['Calls (IVR)',1100],['WhatsApp',800],['Front desk',300]],k:[['371','leads'],['74','admissions'],['20%','lead to admission'],['18%','leads missed']]},
+ 'Quarter':{src:[['Google ads',3400],['Meta ads',5900],['Website',1300],['Calls (IVR)',1000],['WhatsApp',750],['Front desk',300]],k:[['1,148','leads'],['251','admissions'],['22%','lead to admission'],['11%','leads missed']]}
+};
+let per='This month';
+function renderNums(){
+  $('#period').innerHTML=Object.keys(PER).map(p=>`<button aria-pressed="${p===per}" data-p="${p}">${p}</button>`).join('');
+  const d=PER[per].src,max=Math.max(...d.map(x=>x[1])),avg=d.reduce((a,x)=>a+x[1],0)/d.length;
+  $('#bars').innerHTML=d.map(([n,v])=>`<div class="bar"><span>${n}</span><div class="tr"><div class="fill ${v>2*avg?'hi':''}" style="width:${(v/max*100).toFixed(1)}%"></div></div><span class="v">₹${v.toLocaleString('en-IN')}</span></div>`).join('');
+  $('#kpis').innerHTML=PER[per].k.map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+$('#period').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;renderNums()});
+renderNums();
+</script>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+</body>
+</html>
