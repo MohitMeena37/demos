@@ -142,6 +142,15 @@ section{position:relative;z-index:2}
 .con{position:relative}
 .rail button.now{animation:pn 1.8s ease-in-out infinite}
 @keyframes pn{50%{box-shadow:0 0 0 4px rgba(239,89,2,.25)}}
+.wbx canvas{width:100%;height:200px;display:block}
+.wbs{font-size:13px;color:var(--teal);font-weight:600;margin-top:4px;min-height:20px}
+.feed{max-width:1320px;margin:18px auto 0;border:1px solid var(--line);border-radius:16px;background:rgba(9,27,44,.8);padding:14px 18px}
+.feed .lb{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:8px}
+.feed ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;font-size:13px;color:#c9d8e3;max-height:112px;overflow:hidden}
+@media(max-width:720px){.feed ol{grid-template-columns:minmax(0,1fr)}}
+.feed li{animation:pop .4s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed li b{color:var(--teal);font-weight:600;margin-right:8px;font-variant-numeric:tabular-nums}
+.feed li.me b{color:var(--org)}.feed li.me{color:#fff}
 .phone .cap2{text-align:center;font-size:12px;color:var(--mute);margin-top:10px}
 /* console */
 .con{background:#f3f7f8;color:#08233a;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
@@ -275,6 +284,7 @@ section{position:relative;z-index:2}
 </head>
 <body>
 <div id="ld" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 34V18A12 12 0 0 1 30 18" fill="none" stroke="#3cc4d6" stroke-width="3" stroke-linecap="round" pathLength="1"/><path d="M34 6v16A12 12 0 0 1 10 22" fill="none" stroke="#ef5902" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg><b id="ldn">0</b><span>Opening the night shift</span></div>
+<script>setTimeout(function(){var l=document.getElementById("ld");if(l)l.classList.add("out");document.body.classList.add("ready")},3000)</script>
 <div id="glow" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <nav><span class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f7f9c"/><stop offset=".5" stop-color="#e2fbfd"/><stop offset="1" stop-color="#0f6f8a"/></linearGradient></defs><path d="M6 34V18A12 12 0 0 1 30 18" fill="none" stroke="url(#mg)" stroke-width="5" stroke-linecap="round"/><path d="M34 6v16A12 12 0 0 1 10 22" fill="none" stroke="url(#mg)" stroke-width="5" stroke-linecap="round"/></svg>Lead Desk<i>.</i></span><span class="concept">A concept by The Beyond Horizon for Daimis. Not affiliated. The hospital, patients, doctors and numbers are sample data.</span></nav>
@@ -343,18 +353,21 @@ section{position:relative;z-index:2}
    </div>
   </div>
   <div class="side">
+   <div class="box wbx"><div class="lb">Sunita's wristband, printed as she moves</div><canvas id="wb" aria-label="3D wristband that prints each step of Sunita's journey"></canvas><div class="wbs" id="wbs">Waiting for an enquiry</div></div>
    <div class="box"><div class="lb">Cost per admission, this month</div>
     <table class="cpa"><tr class="hdr"><td>Source</td><td>Admitted</td><td>Per admission</td></tr>
      <tr id="rG"><td>Google ads</td><td id="gA">34</td><td id="gC">₹3,191</td></tr>
      <tr><td>Meta ads</td><td>30</td><td>₹4,600</td></tr>
      <tr><td>IVR calls</td><td>20</td><td>₹900</td></tr>
     </table>
-    <p style="font-size:12px;color:var(--mute);margin:10px 0 0">Spend from the ad platforms, admissions from the HMS. Sample numbers.</p>
+    <canvas id="cpaC" width="600" height="160" style="width:100%;height:80px;margin-top:10px" aria-label="Google ads cost per admission, last 8 weeks"></canvas>
+    <p style="font-size:12px;color:var(--mute);margin:6px 0 0">Google ads cost per admission, last 8 weeks. Spend from the ad platforms, admissions from the HMS. Sample numbers.</p>
    </div>
    <div class="box ghost" id="ghost"><div class="lb">Same night, without Lead Desk</div><p id="gp">Ravi fills the same form for his father at 22:04. It lands in a shared inbox.</p><div class="gs" id="gs"></div></div>
-   <div class="box"><div class="lb">Night enquiries answered tonight</div><div class="night" id="nightN">0<small>between 9 pm and 7 am, all within 2 minutes</small></div></div>
+   <div class="box"><div class="lb">Answered tonight, whole hospital</div><div class="night"><span id="nightN">41</span><small>enquiries between 9 pm and 7 am, live, sample data</small></div></div>
   </div>
  </div>
+<div class="feed"><div class="lb">Lead Desk, live across the hospital</div><ol id="feed" aria-live="off"></ol></div>
 </section>
 
 <section id="mods" data-scene="orbit">
@@ -379,7 +392,7 @@ section{position:relative;z-index:2}
 </section>
 
 
-<section id="ideas" class="pad" data-scene="orbit"><div class="w">
+<section id="ideas" class="pad" data-scene="bot"><div class="w">
  <h2 class="rv">Bigger ideas we would build with Daimis.</h2>
  <div class="bento">
   <div class="bx big rv tilt"><div class="ix">01</div><h3>An AI night desk</h3><p>Answers enquiries in English, Hindi and Kannada at 3 am, checks OPD slots and books them by itself. The coordinator wakes up to bookings, not forms.</p><div class="typing2"><i></i><i></i><i></i></div></div>
@@ -504,7 +517,32 @@ const P=[];for(let i=0;i<NP;i++)P.push({s:i%6,u:Math.random(),sp:.0016+Math.rand
 // the patient light
 const pat=new THREE.Mesh(new THREE.SphereGeometry(.32,24,16),new THREE.MeshBasicMaterial({color:0xff8a3d}));S.add(pat);
 const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xff8a3d,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(3,3,3);pat.add(halo);
-const beam=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,40,8),new THREE.MeshBasicMaterial({color:0x3cc4d6,transparent:true,opacity:0}));beam.position.set(-W/2+.9+6*1.28,20+FH,D/2+.6);S.add(beam);
+const beam=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,40,8),new THREE.MeshBasicMaterial({color:0x3cc4d6,transparent:true,opacity:0}));beam.position.set(-W/2+.9+7*1.28,20+FH*4,D/2+.6);S.add(beam);
+
+// ===== living hospital =====
+const LX=W/2+1.1,LZ=0;
+const shaft=new THREE.Mesh(new THREE.BoxGeometry(1.6,FH*5+.6,1.6),new THREE.MeshStandardMaterial({color:0x9fe3ee,transparent:true,opacity:.12,roughness:.1,depthWrite:false}));shaft.position.set(LX,(FH*5+.6)/2,LZ);H.add(shaft);
+const shaftE=new THREE.LineSegments(new THREE.EdgesGeometry(shaft.geometry),new THREE.LineBasicMaterial({color:0x7fe3d8,transparent:true,opacity:.5}));shaftE.position.copy(shaft.position);H.add(shaftE);
+const car=new THREE.Mesh(new THREE.BoxGeometry(1.3,1.3,1.3),new THREE.MeshStandardMaterial({color:0xe2fbfd,emissive:0x3cc4d6,emissiveIntensity:.6,roughness:.3}));car.position.set(LX,.7,LZ);H.add(car);
+let liftY=0,liftT=0,liftHold=0;
+const ambs=[0,1].map(k=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(2.4,1.25,1.2),new THREE.MeshStandardMaterial({color:0xeef3f6,roughness:.4}));b.position.y=.8;g.add(b);
+  const st=new THREE.Mesh(new THREE.BoxGeometry(2.42,.18,1.22),new THREE.MeshBasicMaterial({color:0xef5902}));st.position.y=.75;g.add(st);
+  const cb=new THREE.Mesh(new THREE.BoxGeometry(.8,.9,1.15),new THREE.MeshStandardMaterial({color:0xdfe8ee}));cb.position.set(1.5,.62,0);g.add(cb);
+  const l1=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xff3b30,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));l1.scale.set(1.6,1.6,1.6);l1.position.set(.3,1.55,0);g.add(l1);
+  const l2=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0x3b82f6,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));l2.scale.set(1.6,1.6,1.6);l2.position.set(-.3,1.55,0);g.add(l2);
+  g.userData={u:k*.5,l1,l2};S.add(g);return g});
+const PPL=40,pplM=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.13,.34,4,8),new THREE.MeshStandardMaterial({color:0xdff4f7,emissive:0x3cc4d6,emissiveIntensity:.25}),PPL);S.add(pplM);
+const ppl=[];for(let i=0;i<PPL;i++)ppl.push({x:-24+Math.random()*48,u:Math.random(),sp:.03+Math.random()*.04});
+const ringS=[];for(let i=0;i<6;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xff8a3d,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));sp.userData={f:1+Math.floor(Math.random()*4),c:Math.floor(Math.random()*WIN_COLS),ph:Math.random()*6};S.add(sp);ringS.push(sp)}
+const pile=new THREE.InstancedMesh(new THREE.SphereGeometry(.22,12,8),new THREE.MeshBasicMaterial({color:0xff4a3d,transparent:true,opacity:.85}),30);S.add(pile);
+const pileP=[];for(let i=0;i<30;i++)pileP.push([(Math.random()-.5)*5,.2+Math.random()*.4,D/2+2.2+Math.random()*2.4,Math.random()]);
+let pileK=0;
+const bot=new THREE.Mesh(new THREE.IcosahedronGeometry(.7,2),new THREE.MeshStandardMaterial({color:0xe2fbfd,emissive:0x3cc4d6,emissiveIntensity:1,metalness:.4,roughness:.2}));const botH=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0x3cc4d6,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));botH.scale.set(5,5,5);bot.add(botH);bot.visible=false;S.add(bot);
+const pulse=new THREE.Mesh(new THREE.RingGeometry(.3,.42,40),new THREE.MeshBasicMaterial({color:0x3cc4d6,transparent:true,opacity:0,side:THREE.DoubleSide}));S.add(pulse);
+function textSprite(txt,bg,fg){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle=bg;g.beginPath();g.roundRect(8,8,496,112,56);g.fill();g.fillStyle=fg;g.font='700 52px Manrope, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,256,66);const t2=new THREE.CanvasTexture(c);t2.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t2,transparent:true,depthWrite:false,opacity:0}));sp.scale.set(4,1,1);S.add(sp);return sp}
+const tagWA=textSprite('WhatsApp sent','#25d366','#04210f'),tagCall=textSprite('Calling','#ef5902','#ffffff'),tagUH=textSprite('UHID created','#3cc4d6','#04212a'),tagAd=textSprite('Admitted, 4th floor','#5fe39a','#04210f');
+let flickT=0;
+
 // Lead Desk ring (Daimis teal metal)
 const ringMat=new THREE.MeshStandardMaterial({color:0x8fdbe6,metalness:.75,roughness:.22,emissive:0x0f7f9c,emissiveIntensity:.55});
 const ringA=new THREE.Mesh(new THREE.TorusGeometry(9.5,.18,16,120),ringMat);ringA.rotation.x=Math.PI/2;ringA.position.y=.4;ringA.scale.setScalar(.001);S.add(ringA);
@@ -512,18 +550,20 @@ const ringB=new THREE.Mesh(new THREE.TorusGeometry(10.6,.08,12,120),new THREE.Me
 // story enquiry lights
 const enq=[0,1].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.55,24,16),new THREE.MeshBasicMaterial({color:0xff8a3d,transparent:true}));const h=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xff8a3d,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));h.scale.set(5.5,5.5,5.5);m.add(h);m.visible=false;S.add(m);return{m,h}});
 const ORG=new THREE.Color(0xff8a3d),RED=new THREE.Color(0xff4a3d),TEAL=new THREE.Color(0x3cc4d6),GRN=new THREE.Color(0x5fe39a);
-const CAM={wide:[new THREE.Vector3(22,11,30),new THREE.Vector3(-10,5.5,0)],door:[new THREE.Vector3(16,6,30),new THREE.Vector3(-8,3,4)],product:[new THREE.Vector3(18,9,26),new THREE.Vector3(0,4,2)],orbit:null,network:[new THREE.Vector3(10,40,70),new THREE.Vector3(6,4,-12)]};
+const CAM={bot:[new THREE.Vector3(22,22,26),new THREE.Vector3(-2,9,0)],wide:[new THREE.Vector3(22,11,30),new THREE.Vector3(-10,5.5,0)],door:[new THREE.Vector3(16,6,30),new THREE.Vector3(-8,3,4)],product:[new THREE.Vector3(18,9,26),new THREE.Vector3(0,4,2)],orbit:null,network:[new THREE.Vector3(10,40,70),new THREE.Vector3(6,4,-12)]};
 const cp=new THREE.Vector3(30,16,44),ct=new THREE.Vector3(-2,5,0);
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<700?52:36;cam.updateProjectionMatrix()}
 size();addEventListener('resize',size);
 let t=0,last=performance.now(),mob=innerWidth<700;
-const ORTHO=1,amb=new THREE.Color(0xff8a3d),tl=new THREE.Color(0x3cc4d6),gr=new THREE.Color(0x3ddc97);
+const ORTHO=2,ADMF=4,amb=new THREE.Color(0xff8a3d),tl=new THREE.Color(0x3cc4d6),gr=new THREE.Color(0x3ddc97);
 function patientPos(st,out){const door=new THREE.Vector3(0,1,D/2+1.6);
   if(st<0){out.set(-70,4,10);return}
   if(st<=1){out.copy(curves[1].getPoint(.35+st*.3));return}
   if(st===2){out.copy(curves[1].getPoint(.85));return}
   if(st<=7){out.copy(door).add(new THREE.Vector3(0,.4+Math.sin(t*2)*.12,0));return}
-  out.set(-W/2+.9+6*1.28,FH*ORTHO+.85,D/2+.7)}
+  if(st===8){out.set(-W/2+.9+6*1.28,FH*ORTHO+.85,D/2+.7);return}
+  if(Math.abs(liftY-FH*ADMF)>.15){out.set(LX,liftY+.7,LZ+1.1);return}
+  out.set(-W/2+.9+7*1.28,FH*ADMF+.85,D/2+.7)}
 const pt=new THREE.Vector3();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
@@ -536,7 +576,7 @@ function frame(now){
     else if(q<.78){const k=(q-.36)/.42;tp=b.clone().lerp(c,k);tt=new THREE.Vector3(-4,3+k*4,2)}
     else{tp=c.clone();tp.x+=Math.sin(t*.2)*3;tt=new THREE.Vector3(-5,6,0)}
     if(mob){tp.multiplyScalar(1.25);tt.y-=3}}
-  else if(sc==='product'){patientPos(ps,pt);tp=new THREE.Vector3(pt.x+14,Math.max(6,pt.y+6),pt.z+20);tt=pt.clone();if(ps<0){tp.set(18,9,26);tt.set(0,4,2)}}
+  else if(sc==='product'){patientPos(ps,pt);tp=new THREE.Vector3(pt.x+15,Math.max(7,pt.y+5),pt.z+22);tt=pt.clone();tt.y=Math.max(2.5,tt.y);if(ps<0){tp.set(20,10,30);tt.set(0,4,2)}}
   else{const c=CAM[sc]||CAM.wide;tp=c[0].clone();tt=c[1].clone();if(sc==='wide'){tp.x+=Math.sin(t*.1)*3}}
   if(mob){if(sc==='wide'){tp.set(14,9,40);tt.set(-1,-9,0)}else tp.multiplyScalar(1.18)}
   cp.lerp(tp,RM?1:.035);ct.lerp(tt,RM?1:.05);cam.position.copy(cp);cam.lookAt(ct);
@@ -551,7 +591,7 @@ function frame(now){
   // patient
   patientPos(ps,pt);pat.position.lerp(pt,.08);pat.visible=sc==='product'&&ps>=0;
   const pc=ps>=9?gr:ps>=6?tl:amb;pat.material.color.copy(pc);halo.material.color.copy(pc);
-  if(!story)floorColor(ORTHO,sc==='product'&&ps>=5?(ps>=9?gr:ps>=6?tl:amb):null);
+  if(!story&&sc!=='product'&&sc!=='bot')floorColor(ORTHO,null);
   beam.material.opacity+=((((sc==='product'&&ps>=9)||(story&&q>.8))?.55:0)-beam.material.opacity)*.06;
   // story
   const ringOn=story?(q>.36?Math.min(1,(q-.36)/.06):0):(sc==='product'||sc==='orbit'||sc==='network'?1:0);
@@ -571,6 +611,46 @@ function frame(now){
       e.m.position.copy(pos);e.m.material.color.copy(col);e.h.material.color.copy(col);e.m.material.opacity=1;e.h.material.opacity=1}
     for(let f=1;f<5;f++){const on=q>.55+f*.045;floorColor(f,on?(q>.78&&f===ORTHO?GRN:TEAL):null)}
   } else {for(let f=2;f<5;f++)floorColor(f,null)}
+  // ===== living hospital, every frame =====
+  // lift: moves on its own, carries Sunita at step 9
+  let liftTarget;
+  if(sc==='product'&&ps>=9){liftTarget=FH*ADMF}
+  else{liftT-=dt;if(liftT<=0){liftHold=FH*Math.floor(Math.random()*5);liftT=2.5+Math.random()*2.5}liftTarget=liftHold}
+  liftY+=(liftTarget-liftY)*Math.min(1,dt*1.6);car.position.y=liftY+.7;
+  // ambulances
+  ambs.forEach((a,k)=>{const d=a.userData;d.u=(d.u+dt*.035*(RM?0:1))%1;const x=-80+d.u*160;const near=Math.abs(x)<6;a.position.set(x,0,9+(near?-.0:0));
+    const on=Math.floor(t*6+k)%2===0;d.l1.material.opacity=on?1:.15;d.l2.material.opacity=on?.15:1});
+  // people walking in
+  const door2=new THREE.Vector3(0,.3,D/2+1.4);
+  ppl.forEach((pp,i)=>{pp.u+=pp.sp*dt*(RM?0:1);if(pp.u>1){pp.u=0;pp.x=-24+Math.random()*48}
+    const x=pp.x+(door2.x-pp.x)*pp.u,z=9+(door2.z-9)*pp.u;const sc2=pp.u>.92?Math.max(.01,(1-pp.u)/.08):1;
+    m4.compose(new THREE.Vector3(x,.3+Math.abs(Math.sin(t*6+i))*.05,z),new THREE.Quaternion(),new THREE.Vector3(sc2,sc2,sc2));pplM.setMatrixAt(i,m4)});pplM.instanceMatrix.needsUpdate=true;
+  // windows switching on and off
+  flickT-=dt;if(flickT<=0&&!RM){flickT=.25;const f=Math.floor(Math.random()*5),c=Math.floor(Math.random()*WIN_COLS),i=f*WIN_COLS+c;
+    const ctrl=(sc==='product'&&(f===ORTHO||f===ADMF))||story;
+    if(winBase[i]&&!ctrl){winBase[i]=Math.random()<.55?new THREE.Color(0xffc874):new THREE.Color(0x103552);wins.setColorAt(i,winBase[i]);wins.instanceColor.needsUpdate=true}}
+  // phones ringing in windows (red and many in the leak section)
+  const leak=sc==='door'||(story&&q<.36);
+  ringS.forEach((r,k)=>{const d=r.userData;const ph2=(t+d.ph)%6;if(ph2<.05){d.f=1+Math.floor(Math.random()*4);d.c=Math.floor(Math.random()*WIN_COLS)}
+    const vis=(leak||sc==='wide'||sc==='orbit')&&ph2<(leak?4:2);r.material.color.set(leak?0xff4a3d:0xff8a3d);
+    r.material.opacity=vis?(.5+.5*Math.sin(t*14))*.9:0;r.scale.setScalar(1.4+Math.sin(t*14)*.3);r.position.set(-W/2+.9+d.c*1.28,FH*d.f+.85,D/2+.3)});
+  // unanswered enquiries pile up at the door in the leak section
+  pileK+=((leak?1:0)-pileK)*.03;
+  pileP.forEach((pp,i)=>{const k=Math.max(0,Math.min(1,pileK*1.4-pp[3]*.4));m4.compose(new THREE.Vector3(pp[0],pp[1]*k,pp[2]),new THREE.Quaternion(),new THREE.Vector3(k,k,k).addScalar(.001));pile.setMatrixAt(i,m4)});pile.instanceMatrix.needsUpdate=true;pile.material.opacity=.35+.5*pileK;
+  // the AI night desk orb in the ideas section
+  bot.visible=sc==='bot';if(bot.visible){const a=t*.6;bot.position.set(Math.cos(a)*9,FH*5+2.2+Math.sin(t*1.3)*.4,Math.sin(a)*6);bot.rotation.y+=dt;
+    const k=(t*1.2)%1,f=1+Math.floor((t*1.2)%4);pulse.position.set(-W/2+.9+(Math.floor(t*1.2)%WIN_COLS)*1.28,FH*f+.85,D/2+.35);pulse.scale.setScalar(1+k*3);pulse.material.opacity=(1-k)*.9;
+    floorColor(f,new THREE.Color(0x3cc4d6))} else pulse.material.opacity*=.9;
+  // product steps drive the building
+  const P2=sc==='product';
+  if(P2){floorColor(ORTHO,ps>=4&&ps<=5?(Math.sin(t*10)>0?amb:tl):ps>=5?tl:null);floorColor(ADMF,ps>=9?gr:null)}
+  else if(!story&&sc!=='bot'){floorColor(ADMF,null)}
+  const tagAt=(sp,on,pos)=>{sp.material.opacity+=((on?1:0)-sp.material.opacity)*.12;if(pos)sp.position.copy(pos)};
+  const doorTop=new THREE.Vector3(0,3.4,D/2+2);
+  tagAt(tagWA,P2&&(ps===2||ps===3||ps===7),doorTop);
+  tagAt(tagCall,P2&&(ps===4||ps===5),new THREE.Vector3(-W/2+.9+6*1.28,FH*ORTHO+2.2,D/2+1));
+  tagAt(tagUH,P2&&ps===6,doorTop);
+  tagAt(tagAd,P2&&ps>=9,new THREE.Vector3(-W/2+.9+7*1.28,FH*ADMF+2.2,D/2+1));
   // network
   const net=sc==='network';others.forEach(o=>{const s=o.scale.x+((net?1:.001)-o.scale.x)*.05;o.scale.setScalar(s)});
   links.children.forEach(l=>l.material.opacity+=((net?.7:0)-l.material.opacity)*.05);
@@ -659,7 +739,6 @@ function render(){
   let g=STEPS[0].ghost;for(let k=0;k<=Math.max(0,i);k++)if(STEPS[k].ghost)g=STEPS[k].ghost;$('#gp').textContent=g;
   $('#gs').textContent=i>=9?'Lost to another hospital':i>=4?'Still no reply':'';
   // night counter
-  let n=0;for(let k=0;k<=i;k++)if(STEPS[k].night)n=STEPS[k].night;$('#nightN').firstChild.textContent=String(n);
   // cpa
   const adm=i>=9;$('#gA').textContent=adm?'35':'34';$('#gC').textContent=adm?'₹3,100':'₹3,191';$('#rG').classList.toggle('flash',adm);
   // clock + buttons
@@ -684,6 +763,56 @@ $('#next').addEventListener('click',()=>{if(st.i>=STEPS.length-1){st.i=-1;render
 $('#back').addEventListener('click',()=>{if(st.i>-1){st.i--;render()}});
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st.i=+b.dataset.i;render()});
 render();
+
+/* ===== wristband 3D (the vial of this demo) ===== */
+{
+const cv=$('#wb');let VR=null;try{VR=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){}
+if(VR){VR.setPixelRatio(Math.min(devicePixelRatio,2));VR.outputColorSpace=THREE.SRGBColorSpace;
+const VS=new THREE.Scene(),vc=new THREE.PerspectiveCamera(30,1,.1,50);vc.position.set(0,1.4,6.4);vc.lookAt(0,0,0);
+VS.add(new THREE.HemisphereLight(0xeaf8ff,0x0b1d2e,1.3));const k1=new THREE.DirectionalLight(0xffffff,1.4);k1.position.set(3,4,5);VS.add(k1);const k2=new THREE.PointLight(0xef5902,12,10);k2.position.set(-2.5,.5,2);VS.add(k2);
+const lc=document.createElement('canvas');lc.width=1400;lc.height=170;const lt=new THREE.CanvasTexture(lc);lt.colorSpace=THREE.SRGBColorSpace;lt.anisotropy=4;
+const band=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.25,.62,96,1,true,Math.PI*.15,Math.PI*1.7),new THREE.MeshStandardMaterial({map:lt,roughness:.55,side:THREE.DoubleSide}));
+const clasp=new THREE.Mesh(new THREE.BoxGeometry(.36,.72,.3),new THREE.MeshStandardMaterial({color:0xc9f0f2,metalness:.85,roughness:.25}));clasp.position.set(0,0,-1.25);
+const grp=new THREE.Group();grp.add(band,clasp);grp.rotation.x=.35;VS.add(grp);
+const rng=new THREE.Mesh(new THREE.TorusGeometry(1.75,.02,8,96),new THREE.MeshBasicMaterial({color:0x3cc4d6,transparent:true,opacity:0}));rng.rotation.x=Math.PI/2+.35;VS.add(rng);
+let bump=0,lastI=-2;
+function paint(i){const g=lc.getContext('2d'),W2=1400,H2=170;g.clearRect(0,0,W2,H2);
+  const col=i>=9?'#2fbf71':i>=6?'#0f7f9c':i>=1?'#ef5902':'#5d7486';
+  g.fillStyle='#f4f8fa';g.fillRect(0,0,W2,H2);g.fillStyle=col;g.fillRect(0,0,W2,26);g.fillRect(0,H2-14,W2,14);
+  g.fillStyle='#0b1d2e';g.font='800 46px Manrope, sans-serif';
+  if(i<1){g.fillStyle='#8ea3b6';g.fillText('NO ENQUIRY YET',60,105);lt.needsUpdate=true;return}
+  g.fillText('SUNITA RAO',60,92);g.font='600 26px Manrope, sans-serif';g.fillStyle='#3b5368';g.fillText('61 F · LEAD L-2207 · GOOGLE ADS',60,132);
+  let x=640;const chip=(t,bg,fg)=>{g.font='700 24px Manrope, sans-serif';const w=g.measureText(t).width+36;g.fillStyle=bg;g.beginPath();g.roundRect(x,48,w,44,22);g.fill();g.fillStyle=fg;g.fillText(t,x+18,79);x+=w+12};
+  if(i>=2)chip('WA ✓✓ 22:00','#d9fbe5','#0b6b34');
+  if(i>=5)chip('ORTHO OPD THU 11:30','#ffe7d6','#a3410a');
+  if(i>=6){g.fillStyle='#0b1d2e';let bx=640;for(let k=0;k<70;k++){const w=(k*7%5)+2;if(k%3)g.fillRect(bx,104,w,40);bx+=w+3}g.font='700 22px Manrope, sans-serif';g.fillText('UHID 2026-118457',bx+16,134)}
+  if(i>=9){g.save();g.translate(1210,88);g.rotate(-.1);g.strokeStyle='#2fbf71';g.lineWidth=5;g.strokeRect(-150,-38,300,76);g.fillStyle='#2fbf71';g.font='800 34px Manrope, sans-serif';g.textAlign='center';g.fillText('ADMITTED 4F',0,12);g.restore()}
+  lt.needsUpdate=true}
+function vsize(){const r=cv.getBoundingClientRect();if(!r.width)return;VR.setSize(r.width,r.height,false);vc.aspect=r.width/r.height;vc.updateProjectionMatrix()}addEventListener('resize',vsize);vsize();
+const LBL=['Waiting for an enquiry','Band issued, lead L-2207','WhatsApp tick printed','Hot, asked about cost','Missed call logged','OPD slot printed','UHID barcode printed','X ray attached','Visit done, surgery advised','Admitted, stamped green'];
+function loop(now){const c=now/1000,i=window.PSTEP;if(i!==lastI){paint(i);bump=1;lastI=i;$('#wbs').textContent=i<0?LBL[0]:LBL[Math.min(9,i)]}
+  bump*=.94;grp.rotation.y=c*.5;grp.scale.setScalar(1+bump*.12);rng.material.opacity=bump*.9;rng.scale.setScalar(1+(1-bump)*.5);rng.material.color.set(i>=9?0x2fbf71:i>=6?0x3cc4d6:0xef5902);
+  VR.render(VS,vc);requestAnimationFrame(loop)}
+paint(-1);requestAnimationFrame(loop);}
+}
+/* ===== live cost per admission chart ===== */
+{const c=$('#cpaC'),g=c.getContext('2d');let shown=0;
+ function draw(now){const adm=window.PSTEP>=9;const D=[4380,4210,4020,3860,3650,3420,3191].concat(adm?[3100]:[]);g.clearRect(0,0,600,160);
+  const mx=4500,mn=2900,X=k=>20+k*(560/7),Y=v=>150-(v-mn)/(mx-mn)*130;
+  g.strokeStyle='#1b3550';g.lineWidth=1;for(let k=0;k<4;k++){g.beginPath();g.moveTo(20,20+k*40);g.lineTo(580,20+k*40);g.stroke()}
+  shown+=(D.length-1-shown)*.06;g.strokeStyle='#3cc4d6';g.lineWidth=4;g.beginPath();
+  for(let k=0;k<=Math.floor(shown);k++){k?g.lineTo(X(k),Y(D[k])):g.moveTo(X(k),Y(D[k]))}
+  const fk=shown-Math.floor(shown),a=Math.floor(shown);if(a<D.length-1){g.lineTo(X(a)+(X(a+1)-X(a))*fk,Y(D[a])+(Y(D[a+1])-Y(D[a]))*fk)}g.stroke();
+  const L=D.length-1;g.fillStyle=adm?'#5fe39a':'#ef5902';g.beginPath();g.arc(X(Math.min(L,Math.round(shown))),Y(D[Math.min(L,Math.round(shown))]),7,0,7);g.fill();
+  requestAnimationFrame(draw)}requestAnimationFrame(draw)}
+/* ===== live feed and night counter ===== */
+{const F=[['Imran Sheikh','Cardiology','WhatsApp reply sent in 41 s'],['Kavya Menon','Oncology','report received, sent to the desk'],['Neha Kapoor','Oncology','day care details sent'],['Rajesh Gupta','Neurology','missed IVR call, task for Arjun'],['Vikram Singh','Neurology','MRI reminder sent'],['Ananya Iyer','Orthopaedics','OPD booked, Fri 10:00'],['Mohan Das','Cardiology','walk in matched to UHID'],['A. Fernandes','Cardiology','angiography package sent'],['P. Rao','Orthopaedics','call connected, 3 min 08 s'],['S. Qureshi','Oncology','counsellor callback booked']];
+ const ol=$('#feed');let k=0,n=41,h=21,m=14;
+ const STP=['','Sunita Rao, Ortho, lead from Google ads','Sunita Rao, night WhatsApp reply in 2 min','Sunita Rao, asked about cost, marked hot','Sunita Rao, missed call, retry at 12:00','Sunita Rao, connected, OPD booked','Sunita Rao, UHID 2026-118457 created','Sunita Rao, X ray attached','Sunita Rao, surgery advised from HMS','Sunita Rao, admitted, campaign cost updated'];
+ let lastP=-1;
+ function add(txt,me){m+=1+Math.floor(Math.random()*4);if(m>=60){m-=60;h=(h+1)%24}const li=document.createElement('li');if(me)li.className='me';li.innerHTML=`<b>${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}</b>${txt}`;ol.prepend(li);while(ol.children.length>8)ol.lastChild.remove()}
+ for(let i=0;i<6;i++){const f=F[k++%F.length];add(`${f[0]}, ${f[1]}, ${f[2]}`)}
+ setInterval(()=>{if(document.hidden)return;const p=window.PSTEP;if(p!==lastP&&p>=1){add(STP[p],true);lastP=p;return}lastP=p;const f=F[k++%F.length];add(`${f[0]}, ${f[1]}, ${f[2]}`);n+=Math.random()<.6?1:0;$('#nightN').textContent=n},RM?60000:2400)}
 </script>
 </body>
 </html>
