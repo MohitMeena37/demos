@@ -279,7 +279,7 @@ section{position:relative;z-index:2}
 .letter .who span{display:block;font:400 14px Manrope;color:#5d7486}
 .fine{max-width:720px;margin:36px auto 0;font-size:13px;color:#5d7486}
 @media(max-width:760px){#hero{background:linear-gradient(rgba(11,29,46,0) 18%,rgba(11,29,46,.94) 34%)}#hero p{font-size:17px}.go.ghost{margin:10px 0 0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -447,7 +447,7 @@ section{position:relative;z-index:2}
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RM=false;
 window.SCENE='wide';window.PSTEP=-1;
 
 /* ================= 3D ================= */
@@ -456,23 +456,28 @@ const cv=$('#gl');
 let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true});}catch(e){R=null}
 if(R){
 R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.outputColorSpace=THREE.SRGBColorSpace;
-const S=new THREE.Scene();S.background=new THREE.Color(0x0b1d2e);S.fog=new THREE.Fog(0x0b1d2e,40,120);
+const S=new THREE.Scene();S.background=new THREE.Color(0x0a2236);S.fog=new THREE.Fog(0x0a2236,45,130);
+const envC=document.createElement('canvas');envC.width=1024;envC.height=512;{const g=envC.getContext('2d');const gr=g.createLinearGradient(0,0,0,512);
+gr.addColorStop(0,'#e8fdff');gr.addColorStop(.28,'#7fd6e2');gr.addColorStop(.45,'#ffffff');gr.addColorStop(.52,'#1a8fa8');gr.addColorStop(.75,'#0b4f68');gr.addColorStop(1,'#05141f');g.fillStyle=gr;g.fillRect(0,0,1024,512);
+for(let k=0;k<7;k++){g.fillStyle=`rgba(255,255,255,${.25+k*.08})`;g.fillRect(k*150,120+k*12,60,260)}}
+const envT=new THREE.CanvasTexture(envC);envT.mapping=THREE.EquirectangularReflectionMapping;envT.colorSpace=THREE.SRGBColorSpace;
+const pm=new THREE.PMREMGenerator(R);const ENV=pm.fromEquirectangular(envT).texture;S.environment=ENV;
 const cam=new THREE.PerspectiveCamera(36,1,.1,300);
 S.add(new THREE.HemisphereLight(0xcfe8ff,0x021120,1.4));
 const moon=new THREE.DirectionalLight(0x9fc4ff,.9);moon.position.set(-14,24,10);S.add(moon);
 // ground
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,240),new THREE.MeshStandardMaterial({color:0x041e33,roughness:1}));ground.rotation.x=-Math.PI/2;S.add(ground);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,240),new THREE.MeshStandardMaterial({color:0x06283c,roughness:.35,metalness:.6,envMapIntensity:.35}));ground.rotation.x=-Math.PI/2;S.add(ground);
 const grid=new THREE.GridHelper(240,120,0x0b2c48,0x072339);grid.position.y=.01;S.add(grid);
 // road
 const road=new THREE.Mesh(new THREE.PlaneGeometry(240,6),new THREE.MeshStandardMaterial({color:0x07263f,roughness:1}));road.rotation.x=-Math.PI/2;road.position.set(0,.02,9);S.add(road);
 // hospital
 const H=new THREE.Group();S.add(H);
-const bodyMat=new THREE.MeshStandardMaterial({color:0x235f8a,roughness:.55,metalness:.15,emissive:0x0a2a44,emissiveIntensity:.6});
-const trimMat=new THREE.MeshStandardMaterial({color:0x5c97bd,roughness:.5,emissive:0x12405f,emissiveIntensity:.5});
+const bodyMat=new THREE.MeshStandardMaterial({color:0x1b8aa3,roughness:.22,metalness:.92,envMapIntensity:1.25});
+const trimMat=new THREE.MeshStandardMaterial({color:0xc9f0f2,roughness:.12,metalness:1,envMapIntensity:1.4});
 const FL=[ {n:'Emergency and front desk'},{n:'Orthopaedics'},{n:'Cardiology'},{n:'Oncology'},{n:'Neurology'} ];
 const FH=1.6,W=12,D=6;
 const tower=new THREE.Mesh(new THREE.BoxGeometry(W,FH*5,D),bodyMat);tower.position.y=FH*2.5;H.add(tower);
-const edgeM=new THREE.LineBasicMaterial({color:0x7fe3d8,transparent:true,opacity:.35});tower.add(new THREE.LineSegments(new THREE.EdgesGeometry(tower.geometry),edgeM));
+const edgeM=new THREE.LineBasicMaterial({color:0xe8fdff,transparent:true,opacity:.55});tower.add(new THREE.LineSegments(new THREE.EdgesGeometry(tower.geometry),edgeM));
 const wing=new THREE.Mesh(new THREE.BoxGeometry(6,FH*2,8),bodyMat);wing.position.set(-9,FH,1);H.add(wing);wing.add(new THREE.LineSegments(new THREE.EdgesGeometry(wing.geometry),edgeM));
 for(let i=1;i<=5;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(W+.2,.08,D+.2),trimMat);s.position.y=FH*i;H.add(s)}
 const roof=new THREE.Mesh(new THREE.BoxGeometry(4,.6,3),trimMat);roof.position.set(2,FH*5+.3,0);H.add(roof);
@@ -483,7 +488,7 @@ const crossMat=new THREE.MeshBasicMaterial({color:0x3cc4d6});
 const cr=new THREE.Group();cr.add(new THREE.Mesh(new THREE.BoxGeometry(.5,1.6,.1),crossMat));cr.add(new THREE.Mesh(new THREE.BoxGeometry(1.6,.5,.1),crossMat));cr.position.set(-4.4,FH*5-1,D/2+.06);H.add(cr);
 // canopy entrance
 const can=new THREE.Mesh(new THREE.BoxGeometry(4,.2,2.4),trimMat);can.position.set(0,2.1,D/2+1.2);H.add(can);
-const door=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.9),new THREE.MeshBasicMaterial({color:0xffd9a0}));door.position.set(0,.95,D/2+.02);H.add(door);
+const door=new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.9),new THREE.MeshBasicMaterial({color:0xef5902}));door.position.set(0,.95,D/2+.02);H.add(door);
 // windows: instanced planes on front face, per floor
 const WIN_COLS=9,winGeo=new THREE.PlaneGeometry(.8,.7);
 const winMat=new THREE.MeshBasicMaterial({vertexColors:false});
@@ -493,7 +498,7 @@ const winBase=[];let idx=0;
 for(let f=0;f<5;f++)for(let c=0;c<WIN_COLS;c++){
   if(f===0&&(c===4||c===3||c===5)){m4.makeScale(0,0,0);wins.setMatrixAt(idx,m4);winBase.push(null);idx++;continue}
   m4.makeTranslation(-W/2+.9+c*1.28,FH*f+.85,D/2+.02);wins.setMatrixAt(idx,m4);
-  const lit=Math.random()<.55;const b=lit?new THREE.Color(0xffc874):new THREE.Color(0x103552);winBase.push(b);wins.setColorAt(idx,b);idx++;
+  const lit=Math.random()<.55;const b=lit?new THREE.Color(0xd8fbff):new THREE.Color(0x0a3a4f);winBase.push(b);wins.setColorAt(idx,b);idx++;
 }
 H.add(wins);wins.instanceColor.needsUpdate=true;
 function floorColor(f,c3){for(let c=0;c<WIN_COLS;c++){const i=f*WIN_COLS+c;if(!winBase[i])continue;wins.setColorAt(i,c3||winBase[i])}wins.instanceColor.needsUpdate=true}
@@ -501,7 +506,7 @@ function floorColor(f,c3){for(let c=0;c<WIN_COLS;c++){const i=f*WIN_COLS+c;if(!w
 const others=[];
 for(let k=0;k<3;k++){const g=new THREE.Group();const h=4+k;const b=new THREE.Mesh(new THREE.BoxGeometry(7,FH*h,5),bodyMat);b.position.y=FH*h/2;g.add(b);
   const c2=new THREE.Group();c2.add(new THREE.Mesh(new THREE.BoxGeometry(.4,1.2,.1),crossMat));c2.add(new THREE.Mesh(new THREE.BoxGeometry(1.2,.4,.1),crossMat));c2.position.set(0,FH*h-.9,2.56);g.add(c2);
-  for(let f=0;f<h;f++)for(let c=0;c<5;c++){const w=new THREE.Mesh(winGeo,new THREE.MeshBasicMaterial({color:Math.random()<.5?0xffc874:0x103552}));w.position.set(-2.6+c*1.3,FH*f+.85,2.52);g.add(w)}
+  for(let f=0;f<h;f++)for(let c=0;c<5;c++){const w=new THREE.Mesh(winGeo,new THREE.MeshBasicMaterial({color:Math.random()<.5?0xd8fbff:0x0a3a4f}));w.position.set(-2.6+c*1.3,FH*f+.85,2.52);g.add(w)}
   g.position.set([24,40,-26][k],0,[-10,-26,-18][k]);g.scale.setScalar(.001);S.add(g);others.push(g)}
 const links=new THREE.Group();S.add(links);
 others.forEach(o=>{const cv2=new THREE.CatmullRomCurve3([new THREE.Vector3(0,FH*5+.5,0),new THREE.Vector3(o.position.x/2,14,o.position.z/2),new THREE.Vector3(o.position.x,8,o.position.z)]);links.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cv2.getPoints(40)),new THREE.LineBasicMaterial({color:0x3cc4d6,transparent:true,opacity:0})))});
@@ -519,6 +524,11 @@ const pat=new THREE.Mesh(new THREE.SphereGeometry(.32,24,16),new THREE.MeshBasic
 const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xff8a3d,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(3,3,3);pat.add(halo);
 const beam=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,40,8),new THREE.MeshBasicMaterial({color:0x3cc4d6,transparent:true,opacity:0}));beam.position.set(-W/2+.9+7*1.28,20+FH*4,D/2+.6);S.add(beam);
 
+// ===== chrome loops from the Daimis mark (our own drawing, not their logo) =====
+const loopMat=new THREE.MeshStandardMaterial({color:0x2fb3c9,metalness:1,roughness:.08,envMapIntensity:1.6});
+const MARK=new THREE.Group();const la=new THREE.Mesh(new THREE.TorusGeometry(2.2,.62,48,160),loopMat),lb=new THREE.Mesh(new THREE.TorusGeometry(2.2,.62,48,160),loopMat);
+la.position.x=-1.1;lb.position.x=1.1;lb.rotation.x=Math.PI/2;MARK.add(la,lb);MARK.position.set(5,FH*5+4.2,-6);S.add(MARK);
+const markGlow=new THREE.PointLight(0x7fe3f0,40,30);markGlow.position.set(7,FH*5+4,2);S.add(markGlow);
 // ===== living hospital =====
 const LX=W/2+1.1,LZ=0;
 const shaft=new THREE.Mesh(new THREE.BoxGeometry(1.6,FH*5+.6,1.6),new THREE.MeshStandardMaterial({color:0x9fe3ee,transparent:true,opacity:.12,roughness:.1,depthWrite:false}));shaft.position.set(LX,(FH*5+.6)/2,LZ);H.add(shaft);
@@ -611,6 +621,9 @@ function frame(now){
       e.m.position.copy(pos);e.m.material.color.copy(col);e.h.material.color.copy(col);e.m.material.opacity=1;e.h.material.opacity=1}
     for(let f=1;f<5;f++){const on=q>.55+f*.045;floorColor(f,on?(q>.78&&f===ORTHO?GRN:TEAL):null)}
   } else {for(let f=2;f<5;f++)floorColor(f,null)}
+  // chrome loops turn all the time and react to the section
+  MARK.rotation.y+=dt*.55;MARK.rotation.x=Math.sin(t*.4)*.35;MARK.position.y=FH*5+4.2+Math.sin(t*.9)*.5;
+  const mk=sc==='wide'||sc==='bot'||sc==='network'?1:sc==='product'?.55:.75;MARK.scale.setScalar(MARK.scale.x+(mk-MARK.scale.x)*.05);
   // ===== living hospital, every frame =====
   // lift: moves on its own, carries Sunita at step 9
   let liftTarget;
@@ -628,7 +641,7 @@ function frame(now){
   // windows switching on and off
   flickT-=dt;if(flickT<=0&&!RM){flickT=.25;const f=Math.floor(Math.random()*5),c=Math.floor(Math.random()*WIN_COLS),i=f*WIN_COLS+c;
     const ctrl=(sc==='product'&&(f===ORTHO||f===ADMF))||story;
-    if(winBase[i]&&!ctrl){winBase[i]=Math.random()<.55?new THREE.Color(0xffc874):new THREE.Color(0x103552);wins.setColorAt(i,winBase[i]);wins.instanceColor.needsUpdate=true}}
+    if(winBase[i]&&!ctrl){winBase[i]=Math.random()<.55?new THREE.Color(0xd8fbff):new THREE.Color(0x0a3a4f);wins.setColorAt(i,winBase[i]);wins.instanceColor.needsUpdate=true}}
   // phones ringing in windows (red and many in the leak section)
   const leak=sc==='door'||(story&&q<.36);
   ringS.forEach((r,k)=>{const d=r.userData;const ph2=(t+d.ph)%6;if(ph2<.05){d.f=1+Math.floor(Math.random()*4);d.c=Math.floor(Math.random()*WIN_COLS)}
