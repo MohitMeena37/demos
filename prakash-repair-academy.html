@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>From viewer to technician. A concept for Prakash Cellular</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css">
+<style>
+:root{--nv:#0f1b2d;--cp:#e08a3c;--pcb:#1f8a5b;--ice:#e8f0f8;--m:#8fa1b6;--ln:rgba(232,240,248,.12);--rd:#ff5a5a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--nv);color:var(--ice);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.G{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:.98}
+#ld{position:fixed;inset:0;z-index:50;background:var(--nv);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld b{font:700 36px "Space Grotesk";color:var(--cp)}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:700 18px "Space Grotesk"}.bar b i{font-style:normal;color:var(--cp)}.bar small{font-size:12px;color:var(--m);max-width:50ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:600 13px Inter;color:var(--cp);margin-bottom:14px}
+h2.G{font-size:clamp(40px,5.4vw,88px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:center;padding:0 max(4vw,16px)}
+#hero h1{font-size:clamp(54px,7.6vw,128px);margin:0;max-width:9ch}#hero h1 span{color:var(--cp)}
+#hero p{max-width:40ch;font-size:19px;margin:18px 0 24px;color:#c3d0de}
+.btn{display:inline-block;font:600 15px Inter;background:var(--cp);color:var(--nv);border:0;border-radius:10px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.g{background:transparent;color:var(--ice);box-shadow:inset 0 0 0 1.5px var(--ln)}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--cp);outline-offset:3px}
+.two{max-width:640px;margin-left:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}.two div{background:rgba(232,240,248,.05);border:1px solid var(--ln);border-radius:18px;padding:22px}.two b{display:block;font:700 26px "Space Grotesk";color:var(--cp);margin-bottom:6px}.two p{margin:0;color:#c3d0de}
+#gap .wrap{max-width:520px}.gp{list-style:none;margin:0;padding:0}.gp li{padding:16px 0;border-top:1px solid var(--ln);opacity:.3;transition:opacity .5s}.gp li.in{opacity:1}.gp b{font:700 22px "Space Grotesk";display:block}.gp p{margin:4px 0 0;color:#c3d0de}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,330px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(15,27,45,.92);border:1px solid var(--ln);border-radius:18px;padding:18px;backdrop-filter:blur(8px)}
+.pn h3{font:700 22px "Space Grotesk";margin:0 0 6px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.sw{position:relative;width:46px;height:24px;border-radius:12px;background:#2b3b52;border:0;cursor:pointer;transition:background .3s;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ice);transition:transform .3s}.sw[aria-checked=true]{background:var(--cp)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:rgba(232,240,248,.06);border-radius:12px;padding:10px}.kp b{display:block;font:700 28px "Space Grotesk";font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:12px;background:rgba(232,240,248,.05)}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:140px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--pcb);margin-right:8px}.lg li.r b{color:var(--rd)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#lab{display:grid;grid-template-columns:1fr minmax(0,480px);gap:4vw}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.fl button{all:unset;cursor:pointer;padding:10px 14px;border-radius:10px;border:1px solid var(--ln);font-size:14px;font-weight:600}.fl button.on{background:var(--cp);color:var(--nv);border-color:var(--cp)}.fl button:focus-visible{outline:3px solid var(--cp)}
+.steps{list-style:none;margin:10px 0 0;padding:0;counter-reset:s}.steps li{counter-increment:s;padding:10px 0 10px 40px;position:relative;border-bottom:1px solid var(--ln);font-size:15px}.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--pcb);display:grid;place-items:center;font-weight:700;font-size:13px}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:rgba(232,240,248,.05);border:1px solid var(--ln);border-radius:18px;padding:22px;transition:transform .4s,border-color .4s}.idea:hover{transform:translateY(-6px);border-color:var(--cp)}.idea b{display:block;font:700 20px "Space Grotesk";margin-bottom:8px}.idea p{margin:0;color:#c3d0de;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{border-left:3px solid var(--cp);padding-left:14px}.tl b{display:block;font:700 44px "Space Grotesk";color:var(--cp)}.tl p{margin:4px 0 0;color:#c3d0de}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:700 22px "Space Grotesk";margin-bottom:8px}.how p{margin:0;color:#c3d0de}
+#close{background:var(--ice);color:var(--nv);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:700 clamp(36px,4.8vw,66px)/1 "Space Grotesk";letter-spacing:-.03em;margin:0 0 20px}.letter p{font-size:18px;color:#2e3d52}
+.sig{font:700 30px "Space Grotesk";color:var(--cp);margin-top:22px}.wh{color:#5a6b80;font-size:14px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#6f7f93}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:32vh}#lab{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.how{grid-template-columns:1fr}.bar small{display:none}#hero{align-items:flex-end;padding-bottom:8vh}}
+</style></head><body>
+<div id="ld"><b>open the phone.</b></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1600)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>Prakash Cellular <i>Academy</i></b><small>A concept by The Beyond Horizon for Prakash Cellular Service and Training Institute. Not affiliated. Students, fees and numbers are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="G">From viewer <span>to technician.</span></h1>
+ <p>Prakash Cellular trains mobile repair technicians in Bengaluru and reaches many more on YouTube and the podcast. This is a working concept of the academy app that turns those viewers into enrolled students, and the service side into booked repairs.</p>
+ <a class="btn" href="#room">Run a batch</a> <a class="btn g" href="#lab">Open the practice lab</a>
+</div></section>
+
+<section id="two" class="pad" data-scene="two"><div style="max-width:640px;margin-left:auto">
+ <div class="k">Two businesses under one name</div><h2 class="G rv">Teach it. Fix it.</h2>
+ <div class="two rv"><div><b>Training</b><p>Students learn chip level repair, from charging faults to board work, from a trainer who does it daily.</p></div><div><b>Service</b><p>Customers bring phones for repair, and the shop floor doubles as a classroom.</p></div></div>
+</div></section>
+
+<section id="gap" class="pad" data-scene="gap"><div class="wrap">
+ <div class="k">Where students slip away</div><h2 class="G rv">They watch. They do not enrol.</h2>
+ <ol class="gp" id="gp">
+  <li><b>Viewers have no next step</b><p>A video gets thousands of views and the comment asking about fees gets lost.</p></li>
+  <li><b>Fees are a WhatsApp chat</b><p>Batch dates, EMI and seats are answered by hand, one student at a time.</p></li>
+  <li><b>Practice stops at class</b><p>Students forget the steps at home with no tasks or videos to repeat.</p></li>
+  <li><b>Graduates disappear</b><p>No record of who got placed or opened a shop, the best proof for the next batch.</p></li>
+ </ol>
+</div></section>
+
+<section id="room" data-scene="room" aria-label="Academy desk, interactive">
+ <div class="k">The academy desk. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>One batch, eight weeks</h3><p class="s">Sample numbers from YouTube viewers to graduates.</p>
+   <div class="row"><span>Enrol link and WhatsApp follow up from every video</span><button class="sw" id="yt" role="switch" aria-checked="false" aria-label="Enrol link"></button></div>
+   <div class="row"><span>Online fees with EMI</span><button class="sw" id="fe" role="switch" aria-checked="false" aria-label="Online fees"></button></div>
+   <div class="row"><span>Course app with lessons and practice tasks</span><button class="sw" id="ap" role="switch" aria-checked="false" aria-label="Course app"></button></div>
+   <div class="row"><span>Certificates and a placement board</span><button class="sw" id="pl" role="switch" aria-checked="false" aria-label="Placement board"></button></div>
+   <button class="btn" id="go" style="width:100%;margin-top:14px">Run eight weeks</button>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="wk">W0</b><small>week</small></div><div><b id="en">0</b><small>enquiries</small></div><div><b id="st">0</b><small>students enrolled</small></div><div><b id="gd">0</b><small>finished the course</small></div></div>
+   <canvas class="ch" id="ch" width="680" height="240" aria-label="Funnel"></canvas>
+   <ul class="lg" id="lg"><li><b>W0</b>New batch opens. Waiting to run.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="lab" class="pad" data-scene="lab">
+ <div></div>
+ <div><div class="k">The practice lab</div><h2 class="G rv">Pick a fault. Open the phone.</h2>
+  <p style="color:#c3d0de">Choose a common fault. The phone behind you opens to the part, and the steps unlock in the app. Sample lesson.</p>
+  <div class="fl" id="fl"><button data-f="0" class="on">Not charging</button><button data-f="1">Dead display</button><button data-f="2">Water damage</button></div>
+  <ol class="steps" id="stp"></ol>
+ </div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with Prakash Cellular</div><h2 class="G rv">Beyond one classroom.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Online batches</b><p>Students across India learn from the videos and come to Bengaluru for the hands on week.</p></div>
+  <div class="idea rv"><b>Repair booking</b><p>Customers book a repair, get a price range and track their phone.</p></div>
+  <div class="idea rv"><b>Parts shop</b><p>Tools and spares for students and graduates, ordered from the app.</p></div>
+  <div class="idea rv"><b>Alumni network</b><p>Graduates list their shops and get overflow repair jobs.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture Prakash Cellular in 2030</div><h2 class="G rv">India's repair school, online and on the bench.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every viewer one tap from enrolling.</p></div><div><b>2028</b><p>Batches online across India.</p></div><div><b>2029</b><p>A network of alumni shops.</p></div><div><b>2030</b><p>The name every new technician trains with.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="G rv">A tech team that stays.</h2>
+ <div class="how rv"><div><b>Start with enrolment</b><p>An enrol page, fees and WhatsApp follow up linked from every video, live in weeks.</p></div><div><b>Then the course app</b><p>Your lessons and practice tasks in Hindi and English, on the phones students already have.</p></div><div><b>For years</b><p>The same team, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be Prakash Cellular's tech team.</h2>
+ <p>Paid courses with video lessons and practice tasks, enrolment and fees online with certificates, and a repair booking page for the service side.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Flutter, Next.js and Go. A nine stage system we built runs in production every day.</p>
+ <div class="sig">Mohit Meena</div><div class="wh">Co-founder, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Prakash Cellular Service and Training Institute by The Beyond Horizon. Not affiliated. Students, enquiries, fees, lessons and results are sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const S={yt:false,fe:false,ap:false,pl:false,run:false,w:0,t:0,en:0,st:0,gd:0,gp:0,f:0};
+['yt','fe','ap','pl'].forEach(k=>{$('#'+k).onclick=()=>{S[k]=!S[k];$('#'+k).setAttribute('aria-checked',S[k])}});
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>W${S.w}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,680,240);cx.fillStyle='#8fa1b6';cx.font='17px Inter';cx.fillText('viewers to graduates, sample',12,24);const v=[S.en,S.st,S.gd],L=['Enquiries','Enrolled','Finished'],mx=Math.max(1,S.en);v.forEach((n,i)=>{const w=Math.max(4,n/mx*480);cx.fillStyle=['#e08a3c','#1f8a5b','#e8f0f8'][i];cx.beginPath();cx.roundRect(140,50+i*58,w,38,8);cx.fill();cx.fillStyle='#e8f0f8';cx.font='16px Inter';cx.fillText(L[i]+' '+n,10,75+i*58)})}chart();
+$('#go').onclick=()=>{if(S.run)return;Object.assign(S,{run:true,w:0,t:0,en:0,st:0,gd:0});$('#lg').innerHTML='';lg(['yt','fe','ap','pl'].filter(k=>S[k]).length+' of 4 tools on. New batch.');chart()};
+function week(){S.w++;const e=Math.round((S.yt?70:22)*(.8+Math.random()*.4));S.en+=e;const s=Math.round(e*(S.fe?.22:.12)*(S.pl?1.2:1));S.st+=s;if(S.w>=4)S.gd=Math.round(S.st*(S.ap?.86:.6)*Math.min(1,(S.w-3)/5));
+ $('#wk').textContent='W'+S.w;$('#en').textContent=S.en;$('#st').textContent=S.st;$('#gd').textContent=S.gd;chart();
+ if(!S.yt&&S.w===1)lg('A video crossed 40k views. Fees questions sat in the comments.',true);if(S.yt&&S.w===1)lg('Enrol link in the description. 70 viewers asked for the batch on WhatsApp.');
+ if(S.fe&&S.w===2)lg('Nine students paid the first EMI online at night.');if(!S.ap&&S.w===5)lg('Six students stuck on IC reballing. No practice videos to repeat.',true);if(S.ap&&S.w===5)lg('Practice task on charging IC done by 80 percent of the batch at home.');
+ if(S.pl&&S.w===7)lg('Three graduates placed at service centres, posted on the placement board.');if(S.w>=8){S.run=false;lg(`Batch done. ${S.en} enquiries, ${S.st} enrolled, ${S.gd} finished.`)}}
+const F=[['Check the cable and adapter, then the charging port for dust','Measure current with a USB meter','Open the back and test the charging IC','Replace the port flex or the IC, then retest'],['Test with a known good display','Check the display connector on the board','Measure the backlight line','Replace the display or the backlight part'],['Power off and remove the battery connector','Open and clean the board with IPA','Dry and inspect for corrosion under the shields','Test each line before powering on']];
+function lab(){$('#stp').innerHTML=F[S.f].map(s=>`<li>${s}</li>`).join('')}lab();
+$('#fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.f=+b.dataset.f;[...$('#fl').children].forEach(x=>x.classList.toggle('on',x===b));lab()};
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.gp=[...$('#gp').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#gp li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0x0f1b2d,fog:[30,110],sky:0xcfe1f5,ground:0x0a1220,hemi:.8,sun:1.5,env:['#ffffff','#cfe1f5','#5a7391','#16263c','#070d16'],start:[0,6,18],
+ cams:{hero:t=>[[Math.sin(t*.15)*2,6,18],[0,6,0]],two:[[0,6,18],[0,6,0]],gap:[[0,6,18],[0,6,0]],room:()=>BH.mob?[[0,7,24],[0,6,0]]:[[0,6.5,19],[0,6,0]],lab:[[0,6,18],[0,6,0]],ideas:[[0,6,18],[0,6,0]],y30:[[0,6,18],[0,6,0]],how:[[0,6,18],[0,6,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.4},o||{}));
+ const P=new THREE.Group();Sc.add(P);P.position.y=6;
+ const rb=(w,h,d,r)=>{const s=new THREE.Shape();s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:3});g.translate(0,0,-d/2);return g};
+ // layers: screen, frame, battery, board, back
+ const screen=new THREE.Mesh(rb(3,6,.08,.38),M(0x0b0f16,{roughness:.08,metalness:.3}));const glass=new THREE.Mesh(new THREE.PlaneGeometry(2.8,5.8),new THREE.MeshBasicMaterial({color:0x1d3557}));glass.position.z=.09;screen.add(glass);P.add(screen);
+ const frameL=new THREE.Mesh(rb(3.05,6.05,.22,.4),M(0x9aa8b8,{metalness:.9,roughness:.25}));P.add(frameL);
+ const battery=new THREE.Mesh(new THREE.BoxGeometry(2.3,3.2,.18),M(0x2b3b52,{roughness:.5}));P.add(battery);const bl=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.5),new THREE.MeshBasicMaterial({color:0xe08a3c}));bl.position.z=.1;battery.add(bl);
+ const board=new THREE.Group();P.add(board);const pcb=new THREE.Mesh(new THREE.BoxGeometry(2.6,2.1,.06),M(0x1f8a5b,{roughness:.6}));board.add(pcb);
+ const chips=[[-.6,.4,.7,.7,0x111827],[.5,.5,.5,.5,0x1c2433],[.6,-.4,.6,.35,0x111827],[-.7,-.5,.4,.4,0x2a3648],[0,-.1,.35,.35,0xc0c7d0]].map(c=>{const m=new THREE.Mesh(new THREE.BoxGeometry(c[2],c[3],.08),M(c[4],{metalness:c[4]===0xc0c7d0?.9:.2,roughness:.4}));m.position.set(c[0],c[1],.07);board.add(m);return m});
+ const shield=new THREE.Mesh(new THREE.BoxGeometry(1.2,.9,.05),M(0xc0c7d0,{metalness:.95,roughness:.2}));shield.position.set(.5,.35,.12);board.add(shield);
+ const port=new THREE.Mesh(new THREE.BoxGeometry(.7,.22,.18),M(0x9aa8b8,{metalness:.9,roughness:.3}));P.add(port);
+ const back=new THREE.Mesh(rb(3,6,.1,.38),M(0xe08a3c,{roughness:.35,metalness:.2}));P.add(back);const cam=new THREE.Mesh(rb(.9,.9,.1,.25),M(0x0b0f16,{roughness:.1}));cam.position.set(-.8,2.3,-.1);back.add(cam);
+ const iron=new THREE.Group();P.add(iron);const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.07,.12,2.2,16),M(0x3a4a60,{metalness:.6}));shaft.rotation.z=.8;iron.add(shaft);const tip=new THREE.Mesh(new THREE.ConeGeometry(.07,.35,12),M(0xe08a3c,{emissive:0xff7a20,emissiveIntensity:1}));tip.position.set(.82,-.82,0);tip.rotation.z=.8+Math.PI;iron.add(tip);const glow=BH.sprite(0xff8a3c,1.2);glow.position.copy(tip.position);iron.add(glow);
+ const sparks=[];for(let i=0;i<20;i++){const s=BH.sprite(0xffc070,.25);s.userData={v:new THREE.Vector3(),life:0};iron.add(s);sparks.push(s)}
+ // students for room
+ const dots=[];for(let i=0;i<60;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),M(0xe08a3c,{emissive:0xe08a3c,emissiveIntensity:.5}));d.userData={u:Math.random(),s:Math.random(),a:Math.random()*6.3};Sc.add(d);dots.push(d)}
+ let ex=0;
+ BH.loop((dt,t,sc)=>{const room=sc==='room';
+  const PP={hero:[5,6],two:[-5.5,6],gap:[5.5,6],room:[0,6],lab:[-5,6],ideas:[0,30],y30:[0,30],how:[0,30]}[sc]||[0,30];const px=BH.mob?0:PP[0],py=BH.mob?(sc==='hero'?9.5:(room?6:30)):PP[1];
+  P.position.x=BH.ease(P.position.x,px,.07);P.position.y=BH.ease(P.position.y,py,.07);P.scale.setScalar(BH.mob?.5:(room?.7:1));P.rotation.y=Math.sin(t*.35)*.35+(px<0?.95:-.95);P.rotation.x=-.15;
+  const target=sc==='lab'?1:sc==='gap'?.3:room?.6:(.5+.5*Math.sin(t*.5));ex=BH.ease(ex,target,.05);
+  screen.position.set(1.5*ex,.5*ex,1.4*ex+.15);frameL.position.set(.7*ex,.25*ex,.7*ex);battery.position.set(sc==='lab'&&S.f===2?-1.2*ex:0,-1.1,.15*ex);board.position.set(-.5*ex,1.5,-.5*ex);back.position.set(-1.6*ex,-.5*ex,-1.5*ex-.15);port.position.set(0,-2.95,-.1*ex);
+  const hot=sc==='lab'?[[0,-2.95,0],[0,1.5,-.4],[0,1.5,-.4]][S.f]:[.5,1.85,-.2];iron.position.lerp(new THREE.Vector3(hot[0]+.9,hot[1]+1,hot[2]*ex+.6),.06);
+  chips.forEach((c,i)=>{c.material.emissive=c.material.emissive||new THREE.Color();c.material.emissive.setHex(0xe08a3c);c.material.emissiveIntensity=sc==='lab'&&((S.f===0&&i===3)||(S.f===1&&i===0)||(S.f===2&&i<3))?.4+.3*Math.sin(t*5):0});
+  sparks.forEach(s=>{const d=s.userData;if(d.life<=0&&Math.random()<.2){d.life=1;s.position.copy(tip.position);d.v.set((Math.random()-.5)*2,Math.random()*2,(Math.random()-.5)*2)}if(d.life>0){d.life-=dt*2;s.position.addScaledVector(d.v,dt);d.v.y-=dt*4;s.material.opacity=d.life}else s.material.opacity=0});
+  dots.forEach((d,i)=>{d.visible=room&&S.run;if(!d.visible)return;const u=d.userData;u.u+=dt*.25;if(u.u>1)u.u=0;const enr=u.s<(S.fe?.4:.22),fin=u.s<(S.ap?.32:.12);const r=7-u.u*(enr?6:3.5);d.position.set(Math.cos(u.a+u.u)*r,6+Math.sin(u.a*3)*2.4*(1-u.u),Math.sin(u.a+u.u)*r*.5);d.material.color.setHex(fin&&u.u>.7?0xe8f0f8:enr?0x1f8a5b:0xe08a3c);d.material.emissive.setHex(d.material.color.getHex());d.scale.setScalar(enr?1.2:.8)});
+  if(S.run&&room){S.t+=dt;if(S.t>1.3){S.t=0;week()}}});
+}
+</script></body></html>
