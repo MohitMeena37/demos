@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Test Lab. A build pod concept for PM Digital</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo/800.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-mono/400.css">
+<style>
+:root{--bg:#f2f3ef;--ink:#101210;--a:#3a5bff;--b:#ff3d7f;--win:#00b86b;--m:#6b6f68;--ln:#d8dad3;--pn:#ffffff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.X{font-weight:800;letter-spacing:-.04em;line-height:.95}.mono{font-family:"DM Mono",ui-monospace,monospace}
+#ld{position:fixed;inset:0;z-index:50;background:var(--ink);color:#fff;display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}
+#ld div{font:400 14px "DM Mono"}#ld b{display:block;font:800 64px Archivo;letter-spacing:-.04em}#ld b i{font-style:normal;color:var(--a)}#ld b u{text-decoration:none;color:var(--b)}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:800 18px Archivo;letter-spacing:-.03em}.bar small{font-size:12px;color:var(--m);max-width:52ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:400 13px "DM Mono";color:var(--m);margin-bottom:14px}
+h2.X{font-size:clamp(40px,5.6vw,92px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 8vh}
+#hero h1{font-size:clamp(52px,8vw,138px);margin:0;max-width:10ch}#hero h1 .a{color:var(--a)}#hero h1 .b{color:var(--b)}
+#hero p{max-width:42ch;font-size:19px;margin:18px 0 22px}
+.btn{display:inline-block;font:800 15px Archivo;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.g{background:var(--win)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1100px}.flow div{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:18px}.flow b{display:block;font:800 26px Archivo;letter-spacing:-.03em}.flow span{color:var(--m);font-size:15px}
+.flow div:nth-child(2) b{color:var(--a)}.flow div:nth-child(3) b{color:var(--b)}.flow div:nth-child(4) b{color:var(--win)}
+.qt{margin-top:30px;font:800 clamp(22px,2.4vw,34px)/1.2 Archivo;letter-spacing:-.02em;max-width:900px}.qt small{display:block;font:400 13px "DM Mono";color:var(--m);margin-top:8px}
+#lim{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:6vw}
+.ll{list-style:none;margin:0;padding:0}.ll li{display:grid;grid-template-columns:64px 1fr;padding:20px 0;border-top:2px solid var(--ink);opacity:.3;transition:opacity .5s}.ll li.in{opacity:1}
+.ll .n{font:400 14px "DM Mono";color:var(--b)}.ll b{font:800 22px Archivo;letter-spacing:-.02em}.ll p{margin:6px 0 0;color:#3c403a}
+#lab{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,340px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid var(--ln);border-radius:20px;padding:18px}
+.pn h3{font:800 24px Archivo;letter-spacing:-.03em;margin:0 0 10px}
+.bk{list-style:none;margin:0;padding:0;max-height:250px;overflow:hidden}.bk li{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--ln);border-radius:10px;margin-bottom:6px;font-size:14px;transition:background .4s}
+.bk li em{font:400 12px "DM Mono";font-style:normal;color:var(--m)}.bk li.live{background:#eef1ff}.bk li.won{background:#e3f7ee}.bk li.lost{opacity:.45}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:15px}
+.tog{display:flex;background:#eceee8;border-radius:12px;padding:4px}.tog button{flex:1;border:0;background:none;font:800 14px Archivo;padding:10px;border-radius:9px;cursor:pointer;color:var(--m)}.tog button[aria-pressed=true]{background:var(--ink);color:#fff}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kp div{border:1px solid var(--ln);border-radius:12px;padding:10px}.kp b{display:block;font:800 32px Archivo;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}.kp .w b{color:var(--win)}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:12px;background:#f7f8f4}
+.lg{list-style:none;margin:10px 0 0;padding:0;font:12px/1.5 "DM Mono";max-height:140px;overflow:hidden}.lg li{padding:4px 0;border-bottom:1px dashed var(--ln);animation:li .4s}.lg li b{color:var(--a);margin-right:8px;font-weight:400}.lg li.w b{color:var(--win)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#ab{display:grid;grid-template-columns:1fr minmax(0,460px);gap:4vw}
+.abx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.abx div{background:var(--pn);border:2px solid var(--ln);border-radius:16px;padding:14px;transition:border-color .4s}.abx div.win{border-color:var(--win)}
+.abx b{display:block;font:800 40px Archivo;letter-spacing:-.04em}.abx .A b{color:var(--a)}.abx .B b{color:var(--b)}.abx small{color:var(--m);font-size:13px}
+.sig2{height:10px;border-radius:5px;background:#e2e4dd;margin:14px 0 6px;overflow:hidden}.sig2 i{display:block;height:100%;width:0;background:var(--win);transition:width .4s}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:22px;transition:transform .4s,box-shadow .4s}.idea:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.08)}
+.idea b{display:block;font:800 22px Archivo;letter-spacing:-.03em;margin:10px 0 8px}.idea p{margin:0;color:#3c403a;font-size:15px}.tag{font:400 12px "DM Mono";color:var(--a)}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}.tl div{padding:18px 16px 0 0}.tl b{display:block;font:800 52px Archivo;letter-spacing:-.04em}.tl p{color:#3c403a}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.how b{display:block;font:800 22px Archivo;margin-bottom:8px}.how p{margin:0;color:#3c403a}
+#close{background:var(--ink);color:#fff;padding:16vh max(4vw,16px)}.letter{max-width:700px;margin:auto}.letter h2{font:800 clamp(36px,5vw,70px)/.98 Archivo;letter-spacing:-.04em;margin:0 0 20px}.letter p{color:#cfd2ca;font-size:18px}
+.sigx{font:800 30px Archivo;color:var(--win);margin-top:22px}.who{color:#9a9e96;font-size:14px}.fine{max-width:700px;margin:30px auto 0;font-size:12px;color:#8b8f87}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:34vh}#lim,#ab{grid-template-columns:1fr}.flow,.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.bar small{display:none}}
+</style></head><body>
+<div id="ld"><div>splitting traffic 50 50<b><i>A</i> / <u>B</u></b></div></div><script>setTimeout(()=>{document.getElementById('ld').classList.add('out');document.body.classList.add('ready')},2200)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>PM Digital Test Lab</b><small>A concept by The Beyond Horizon for PM Digital. Not affiliated. Brands, tests and results are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="X">More tests. <span class="a">Same</span> <span class="b">week.</span></h1>
+ <p>PM Digital ships several CRO experiments a week for 7 to 9 figure DTC brands. The number of tests you can build, not the number of ideas, decides how fast each client grows. Here is what a second build pod looks like.</p>
+ <a class="btn" href="#lab">Run eight weeks of tests</a> <a class="btn g" href="#ab">Watch one test live</a>
+</div></section>
+
+<section id="how1" class="pad" data-scene="how1">
+ <div class="k">// how PM Digital works, from your own job post</div>
+ <h2 class="X rv">Designs become sections. Hypotheses become tests.</h2>
+ <div class="flow rv"><div><b>Hypothesis</b><span>Strategist finds the leak between the click and profit</span></div><div><b>Design</b><span>Designer turns it into a variant</span></div><div><b>Build</b><span>Developer ships it as a Shopify section and A/B test</span></div><div><b>Ship the winner</b><span>QA, launch, and the winner becomes the default</span></div></div>
+ <p class="qt rv">"You'll often build several CRO experiments in a week."<small>PM Digital, hiring a CRO Shopify Developer</small></p>
+</section>
+
+<section id="lim" class="pad" data-scene="lim">
+ <div><div class="k">// where the pipeline jams</div><h2 class="X rv">Ideas pile up at Build.</h2><p class="rv" style="color:#3c403a">Scroll the four jams. The cards behind you are this month's test backlog.</p></div>
+ <ol class="ll" id="ll">
+  <li><span class="n">01</span><div><b>One developer per pod</b><p>Strategy and design can produce ten ideas a week. Build ships three.</p></div></li>
+  <li><span class="n">02</span><div><b>Hiring at agency pace is slow</b><p>A good CRO developer takes months to find and onboard, while client retainers renew monthly.</p></div></li>
+  <li><span class="n">03</span><div><b>Winners wait to be hardcoded</b><p>A winning variant sits in the testing tool for weeks before it becomes theme code.</p></div></li>
+  <li><span class="n">04</span><div><b>QA eats the Friday</b><p>Every test needs checking on every device before launch, and that time comes out of building the next one.</p></div></li>
+ </ol>
+</section>
+
+<section id="lab" data-scene="lab" aria-label="Test lab, interactive">
+ <div class="k">// test lab. this part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>Backlog, one client</h3>
+   <ul class="bk" id="bk"></ul>
+   <div class="tog" role="group" aria-label="Build capacity" style="margin-top:10px"><button id="c0" aria-pressed="true">Your developer</button><button id="c1" aria-pressed="false">Plus our pod</button></div>
+   <button class="btn" id="go" style="width:100%;margin-top:10px">Run eight weeks</button>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="wk">W0</b><small>week</small></div><div><b id="sh">0</b><small>tests shipped</small></div><div class="w"><b id="wn">0</b><small>winners in the theme</small></div><div class="w"><b id="rp">£2.40</b><small>revenue per visitor</small></div></div>
+   <canvas class="ch" id="ch" width="680" height="240" aria-label="Revenue per visitor over eight weeks"></canvas>
+   <ul class="lg" id="lg"><li><b>W0</b>Twelve hypotheses ready. Build is the limit.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="ab" class="pad" data-scene="ab">
+ <div></div>
+ <div><div class="k">// one test, live</div><h2 class="X rv">Sticky add to cart, mobile.</h2>
+  <p style="color:#3c403a">Visitors split between A and B. Watch confidence build, then ship the winner straight into the theme.</p>
+  <div class="abx"><div class="A" id="bA"><small>A, control</small><b id="cA">0.0%</b><small id="nA">0 visitors</small></div><div class="B" id="bB"><small>B, sticky add to cart</small><b id="cB">0.0%</b><small id="nB">0 visitors</small></div></div>
+  <div class="sig2"><i id="sg"></i></div><div class="mono" style="font-size:13px;color:var(--m)" id="sgt">confidence 0%</div>
+  <button class="btn g" id="ship" style="margin-top:14px" disabled>Ship B into the theme</button></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">// bigger things we would build with PM Digital</div><h2 class="X rv">Tools that make every pod faster.</h2>
+ <div class="ideas">
+  <div class="idea rv"><span class="tag">kit</span><b>CRO section library</b><p>Bundles, sticky carts, quizzes and trust blocks as tested Shopify sections, reused across clients.</p></div>
+  <div class="idea rv"><span class="tag">ops</span><b>Winner to theme</b><p>A one click path from a winning test to clean theme code, so winners never wait.</p></div>
+  <div class="idea rv"><span class="tag">qa</span><b>Auto QA</b><p>Every variant screenshotted on twenty devices before launch, with a pass or fail.</p></div>
+  <div class="idea rv"><span class="tag">client</span><b>Results room</b><p>A live board for each brand showing tests, wins and revenue added, ready for the monthly call.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">// picture PM Digital in 2030</div><h2 class="X rv">The fastest test team in Shopify.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every pod ships twice the tests, built overnight from the UK.</p></div><div><b>2028</b><p>The section library makes every new client faster than the last.</p></div><div><b>2029</b><p>Winners reach the theme the day they win.</p></div><div><b>2030</b><p>The agency 9 figure brands call first for CRO.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">// how we would work</div><h2 class="X rv">A build pod, under your name.</h2>
+ <div class="how rv"><div><b>Start with one client</b><p>Give us one pod's backlog. Tests built and QA checked within days of being designed.</p></div><div><b>UK hours, every week</b><p>Overnight builds ready for your morning review, about the cost of one developer hire.</p></div><div><b>A team that stays</b><p>The same engineers for years, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be PM Digital's build pod.</h2>
+ <p>Tests built and QA checked within days of being designed, theme and checkout changes for every winning variant, and one clean report of what shipped for each client. Under your name, on UK hours, for years.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage system we built runs in production every day.</p>
+ <div class="sigx">Divyansh Sharma</div><div class="who">CEO, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for PM Digital by The Beyond Horizon. Not affiliated. The way of working and the quote come from PM Digital's public job post and partner listings. Every brand, test and result is sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const HYP=['Sticky add to cart, mobile','Bundle builder on PDP','Free shipping bar','Subscribe and save default','Reviews above the fold','Quiz to product match','Cart upsell drawer','One page checkout copy','Size guide in modal','Urgency on low stock','Gift wrap at cart','Trust badges by price'];
+const S={pod:false,run:false,w:0,t:0,sh:0,wn:0,rpv:2.40,hist:[2.40],st:HYP.map(()=>'q'),lim:0};
+const bk=()=>{$('#bk').innerHTML=HYP.map((h,i)=>`<li class="${S.st[i]==='l'?'live':S.st[i]==='w'?'won':S.st[i]==='x'?'lost':''}"><span>${h}</span><em>${{q:'backlog',l:'live',w:'winner',x:'no lift'}[S.st[i]]}</em></li>`).join('')};bk();
+const tg=(a,b,v)=>a.onclick=()=>{S.pod=v;a.setAttribute('aria-pressed',true);b.setAttribute('aria-pressed',false)};tg($('#c0'),$('#c1'),false);tg($('#c1'),$('#c0'),true);
+const lg=(t,w)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${w?'w':''}"><b>W${S.w}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,680,240);const d=S.hist;cx.strokeStyle='#e2e4dd';for(let i=1;i<4;i++){cx.beginPath();cx.moveTo(0,i*60);cx.lineTo(680,i*60);cx.stroke()}
+ cx.strokeStyle='#00b86b';cx.lineWidth=4;cx.beginPath();d.forEach((v,i)=>{const x=i*680/8,y=220-(v-2.3)/1.1*190;i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke();cx.fillStyle='#6b6f68';cx.font='18px Archivo';cx.fillText('revenue per visitor, £',10,22)}
+chart();
+let qi=0;
+$('#go').onclick=()=>{if(S.run)return;Object.assign(S,{run:true,w:0,t:0,sh:0,wn:0,rpv:2.40,hist:[2.40],st:HYP.map(()=>'q')});qi=0;bk();chart();['sh','wn'].forEach(i=>$('#'+i).textContent=0);$('#rp').textContent='£2.40';$('#lg').innerHTML='';lg(S.pod?'Pod on. Two builders on this client.':'One developer on this client.')};
+function week(){S.w++;const n=S.pod?3:1.5;const k=Math.floor(S.w*n)-Math.floor((S.w-1)*n);for(let j=0;j<k&&qi<HYP.length;j++){const i=qi++;S.st[i]='l';S.sh++;window.TL&&TL.launch(i);
+  setTimeout(()=>{const win=[0,1,3,5,6,9].includes(i);S.st[i]=win?'w':'x';if(win){S.wn++;S.rpv+=.11+((i*7)%5)/100;lg(HYP[i]+' won and went into the theme.',true);window.TL&&TL.win(i)}else{lg(HYP[i]+' showed no lift, removed.');window.TL&&TL.lose(i)}bk();$('#wn').textContent=S.wn;$('#rp').textContent='£'+S.rpv.toFixed(2)},1100)}
+ bk();$('#wk').textContent='W'+S.w;$('#sh').textContent=S.sh;S.hist.push(S.rpv);chart();if(S.w>=8){S.run=false;lg(S.pod?`Eight weeks. ${S.sh} tests shipped, revenue per visitor up to £${S.rpv.toFixed(2)}.`:`Eight weeks. Only ${S.sh} tests shipped, ${HYP.length-qi} ideas still waiting.`,S.pod)}}
+// A/B live
+const AB={on:false,nA:0,nB:0,cA:0,cB:0};const abSec=$('#ab');
+const tick=()=>{if(BH.SC!=='ab')return;for(let i=0;i<14;i++){if(Math.random()<.5){AB.nA++;if(Math.random()<.031)AB.cA++}else{AB.nB++;if(Math.random()<.039)AB.cB++}}
+ const pA=AB.cA/Math.max(1,AB.nA),pB=AB.cB/Math.max(1,AB.nB);$('#cA').textContent=(pA*100).toFixed(1)+'%';$('#cB').textContent=(pB*100).toFixed(1)+'%';$('#nA').textContent=AB.nA.toLocaleString()+' visitors';$('#nB').textContent=AB.nB.toLocaleString()+' visitors';
+ const se=Math.sqrt(pA*(1-pA)/Math.max(1,AB.nA)+pB*(1-pB)/Math.max(1,AB.nB));const z=se?(pB-pA)/se:0;const conf=Math.max(0,Math.min(99,Math.round(100*(1-Math.exp(-Math.max(0,z)*z/2)))));$('#sg').style.width=conf+'%';$('#sgt').textContent='confidence '+conf+'%';
+ $('#bB').classList.toggle('win',conf>=95);$('#ship').disabled=conf<95};setInterval(tick,180);
+$('#ship').onclick=()=>{$('#ship').textContent='Shipped. B is now the default in the theme.';$('#ship').disabled=true;AB.shipped=true};
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.lim=[...$('#ll').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#ll li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0xf2f3ef,fog:[50,140],sky:0xffffff,ground:0xcfd2c8,hemi:1.25,sun:1.5,env:['#ffffff','#eef1ff','#f2f3ef','#9aa0a0','#202420'],start:[0,8,30],
+ cams:{hero:t=>BH.mob?[[0,6,32],[0,6,0]]:[[9+Math.sin(t*.15)*2,7,22],[-7,5,0]],how1:[[0,10,30],[0,4,0]],lim:[[16,12,24],[4,4,-4]],lab:()=>BH.mob?[[0,16,40],[0,3,0]]:[[0,12,30],[0,3,0]],ab:[[2,7,22],[9,5,0]],ideas:t=>[[Math.cos(t*.08)*28,14,Math.sin(t*.08)*28],[0,4,0]],y30:[[0,26,26],[0,2,0]],how:[[12,8,24],[0,5,0]]}});
+if(B){const Sc=B.S;
+ const flo=new THREE.Mesh(new THREE.CircleGeometry(80,80),new THREE.MeshStandardMaterial({color:0xe6e8e1,roughness:.9}));flo.rotation.x=-Math.PI/2;Sc.add(flo);
+ // product page phones A and B (canvas)
+ const pageTex=(v)=>{const c=document.createElement('canvas');c.width=300;c.height=600;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,300,600);g.fillStyle='#101210';g.fillRect(0,0,300,40);g.fillStyle='#e9e3d6';g.fillRect(14,54,272,240);
+  g.fillStyle='#c9a77a';g.beginPath();g.ellipse(150,174,70,90,0,0,7);g.fill();g.fillStyle='#101210';g.font='800 24px Archivo, sans-serif';g.fillText('Daily greens',16,332);g.fillStyle='#6b6f68';g.font='16px Archivo';g.fillText('30 servings · £39',16,358);
+  g.fillStyle='#ffc94a';g.fillText('★★★★★ 2,481 reviews',16,386);for(let k=0;k<4;k++){g.fillStyle='#e2e4dd';g.fillRect(16,404+k*22,260-k*30,10)}
+  g.fillStyle=v?'#ff3d7f':'#3a5bff';if(v){g.fillRect(0,540,300,60);g.fillStyle='#fff';g.font='800 22px Archivo';g.fillText('Add to cart, £39',70,578)}else{g.fillRect(16,500,268,48);g.fillStyle='#fff';g.font='800 20px Archivo';g.fillText('Add to cart',95,531)}
+  g.fillStyle='#fff';g.fillRect(250,8,36,24);g.fillStyle=v?'#ff3d7f':'#3a5bff';g.font='800 18px Archivo';g.fillText(v?'B':'A',261,27);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+ const phone=(v)=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(3.2,6.4,.26),new THREE.MeshStandardMaterial({color:0x101210,metalness:.8,roughness:.2}));g.add(b);const s=new THREE.Mesh(new THREE.PlaneGeometry(2.95,5.9),new THREE.MeshBasicMaterial({map:pageTex(v)}));s.position.z=.14;g.add(s);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.4,.05,8,80),new THREE.MeshBasicMaterial({color:v?0xff3d7f:0x3a5bff,transparent:true,opacity:.7}));ring.rotation.x=Math.PI/2;ring.position.y=-3.6;g.add(ring);return g};
+ const pA=phone(0),pB=phone(1);pA.position.set(-2.3,5,0);pB.position.set(2.3,5,0);Sc.add(pA,pB);
+ // visitors split
+ const V=180,vg=new THREE.BufferGeometry(),vp=new Float32Array(V*3),vc=new Float32Array(V*3);vg.setAttribute('position',new THREE.BufferAttribute(vp,3));vg.setAttribute('color',new THREE.BufferAttribute(vc,3));
+ const vis=new THREE.Points(vg,new THREE.PointsMaterial({size:.3,vertexColors:true,map:BH.glow,transparent:true,depthWrite:false}));Sc.add(vis);
+ const VS=[];for(let i=0;i<V;i++)VS.push({u:Math.random(),side:Math.random()<.5?0:1,buy:false});
+ const cA=new THREE.Color(0x3a5bff),cB=new THREE.Color(0xff3d7f),cW=new THREE.Color(0x00b86b);
+ // pipeline gates for lab
+ const GATES=['Hypothesis','Design','Build','QA','Live'];const gates=GATES.map((n,i)=>{const g=new THREE.Mesh(new THREE.TorusGeometry(1.8,.12,10,40),new THREE.MeshStandardMaterial({color:i===2?0xff3d7f:0x101210,metalness:.4,roughness:.3}));g.position.set(-12+i*6,2.2,-2);Sc.add(g);return g});
+ const cards=HYP.map((h,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.1,.12),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5}));m.position.set(-16-(i%4)*.4,.6+Math.floor(i/4)*1.2,-2+(i%4)*.3);m.userData={i,stage:0,home:m.position.clone(),tgt:m.position.clone()};Sc.add(m);return m});
+ const winStack=[];window.TL={launch:i=>{const c=cards[i];c.userData.stage=1;c.userData.t0=0},win:i=>{const c=cards[i];c.userData.stage=2;c.material.color.set(0x00b86b);c.userData.tgt=new THREE.Vector3(16,.6+winStack.length*.18,-2);c.rotation.set(-Math.PI/2,0,0);winStack.push(c)},lose:i=>{const c=cards[i];c.userData.stage=3;c.material.color.set(0xb9bcb3);c.userData.tgt=new THREE.Vector3(10+Math.random()*2,.1,3+Math.random()*2)}};
+ const resetCards=()=>{winStack.length=0;cards.forEach(c=>{c.userData.stage=0;c.material.color.set(0xffffff);c.position.copy(c.userData.home);c.userData.tgt=c.userData.home.clone();c.rotation.set(0,0,0)})};
+ $('#go').addEventListener('click',resetCards);
+ BH.loop((dt,t,sc)=>{const showPh=sc!=='lab'&&sc!=='lim';pA.visible=pB.visible=showPh;
+  const split=sc==='ab'||sc==='hero';pA.rotation.y=Math.sin(t*.5)*.25+.2;pB.rotation.y=-Math.sin(t*.5)*.25-.2;pA.position.y=5+Math.sin(t)*.2;pB.position.y=5+Math.cos(t)*.2;
+  if(AB.shipped&&sc==='ab'){pA.position.x=BH.ease(pA.position.x,-30,.03);pB.position.x=BH.ease(pB.position.x,0,.05)}else{pA.position.x=BH.ease(pA.position.x,-2.3,.05);pB.position.x=BH.ease(pB.position.x,2.3,.05)}
+  for(let i=0;i<V;i++){const v=VS[i];v.u+=dt*(.18+(i%5)*.03);if(v.u>1){v.u=0;v.side=Math.random()<.5?0:1;v.buy=Math.random()<(v.side?.06:.045)}
+   const sx=(v.side?pB:pA).position.x,k=v.u;const x=BH.ease(-16+((i*37)%32),sx,Math.min(1,k*1.3)),y=.4+Math.sin(k*Math.PI)*3+(k>.8?(k-.8)*15:0),z=10-k*10;vp[i*3]=x;vp[i*3+1]=y;vp[i*3+2]=z;
+   const c=k>.85&&v.buy?cW:v.side?cB:cA;vc[i*3]=c.r;vc[i*3+1]=c.g;vc[i*3+2]=c.b}vg.attributes.position.needsUpdate=true;vg.attributes.color.needsUpdate=true;vis.visible=split||sc==='how1';
+  const lab=sc==='lab'||sc==='lim';gates.forEach((g,i)=>{g.visible=lab;g.rotation.z+=dt*(i===2?(S.pod?1.6:.5):.3);g.scale.setScalar(i===2?1+.08*Math.sin(t*4):1)});
+  cards.forEach((c,i)=>{c.visible=lab;const d=c.userData;if(sc==='lim'&&d.stage===0){const jam=i<S.lim*3;c.userData.tgt=jam?new THREE.Vector3(-1.2+(i%3)*.5,.6+Math.floor(i/3)*.4,-2.6):d.home.clone()}
+   if(d.stage===1){d.t0+=dt;const k=Math.min(1,d.t0/1);c.userData.tgt=new THREE.Vector3(-12+k*24,2.2+Math.sin(k*Math.PI*4)*.3,-2)}
+   c.position.lerp(d.tgt,.12)});
+  if(S.run&&sc==='lab'){S.t+=dt;if(S.t>1.5){S.t=0;week()}}});
+}
+</script></body></html>
