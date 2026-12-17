@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Thane Live Desk. A concept by The Beyond Horizon</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed/600.css">
+<style>
+:root{--bk:#07080d;--pn:#10131d;--ln:#232838;--red:#ff2d3d;--aq:#00a0df;--aq2:#6fd6ff;--wh:#f4f6fb;--mu:#8a91a8;--gd:#5cff9d;--am:#ffb02e}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bk);color:var(--wh);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.D{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.9}
+.C{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;letter-spacing:.02em}
+a{color:inherit}
+#ld{position:fixed;inset:0;z-index:50;background:var(--bk);display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#ld.out{opacity:0;visibility:hidden}#ld .D{font-size:96px}#ld .D span{color:var(--red)}#ld small{display:block;text-align:center;color:var(--mu);font-size:13px}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px max(4vw,16px);pointer-events:none;transition:transform .5s}
+.bar.off{transform:translateY(-100%)}
+.brand{font:400 24px "Bebas Neue";letter-spacing:.04em}.brand i{font-style:normal;color:var(--aq)}
+.bar small{font-size:12px;color:var(--mu);max-width:48ch;text-align:right}
+.onair{position:fixed;top:58px;right:max(4vw,16px);z-index:10;font:400 22px "Bebas Neue";padding:3px 12px;border:2px solid #343b55;color:#343b55;border-radius:3px;transition:.4s;pointer-events:none}
+.onair.live{color:#fff;background:var(--red);border-color:var(--red);box-shadow:0 0 34px var(--red)}
+/* hero */
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 7vh;background:linear-gradient(90deg,rgba(7,8,13,.92),rgba(7,8,13,.35) 55%,rgba(7,8,13,0))}
+#hero h1{font-size:clamp(74px,11.5vw,196px);margin:0}#hero h1 b{color:var(--aq);font-weight:400}
+.w{display:inline-block;overflow:hidden;vertical-align:top}.w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.ready .w>span{transform:none}.ready .w:nth-child(2)>span{transition-delay:.06s}.ready .w:nth-child(3)>span{transition-delay:.12s}.ready .w:nth-child(4)>span{transition-delay:.18s}.ready .w:nth-child(5)>span{transition-delay:.24s}.ready .w:nth-child(6)>span{transition-delay:.3s}
+.third{display:inline-flex;margin-top:16px;background:var(--wh);color:var(--bk);font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:translateX(-30px);opacity:0;transition:1s .6s cubic-bezier(.2,.8,.2,1)}
+.ready .third{transform:none;opacity:1}
+.third span{background:var(--red);color:#fff;padding:8px 14px;font:400 22px "Bebas Neue"}.third em{font-style:normal;padding:8px 16px}.third b{padding:8px 14px;background:var(--aq);color:#fff;font:400 22px "Bebas Neue"}
+#hero p{max-width:46ch;color:#c9cfe3;margin:18px 0 22px}
+.btn{display:inline-block;font:400 24px "Bebas Neue";letter-spacing:.04em;background:var(--red);color:#fff;border:0;padding:12px 24px;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}.btn.g{background:none;border:2px solid #3a4160}.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--aq2);outline-offset:3px}
+.pad{padding:16vh max(4vw,16px)}
+.k{font:600 14px "Barlow Condensed";letter-spacing:.14em;color:var(--aq2);text-transform:uppercase;margin-bottom:12px}
+h2.D{font-size:clamp(52px,7vw,112px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+/* running order */
+#ro{background:linear-gradient(rgba(7,8,13,0),rgba(7,8,13,.92) 18%)}
+.guide{max-width:1100px;border-top:2px solid var(--wh)}
+.slot{display:grid;grid-template-columns:120px 1fr 160px 150px;align-items:center;padding:16px 0;border-bottom:1px solid var(--ln);transition:background .3s}
+.slot:hover{background:rgba(255,255,255,.03)}
+.slot .t{font:400 34px "Bebas Neue";color:var(--mu)}.slot.now .t{color:var(--red)}.slot b{font-weight:600;font-size:19px}.slot small{display:block;color:var(--mu)}
+.slot .p{font:400 34px "Bebas Neue"}.slot .s{font-size:13px;color:var(--mu)}.slot.now .s{color:var(--red)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.facts span{border:1px solid var(--ln);padding:8px 14px;font-size:15px}
+/* leak */
+#leak{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:6vw;align-items:start}
+.lk{list-style:none;margin:0;padding:0}.lk li{border-top:1px solid var(--ln);padding:22px 0;opacity:.35;transition:opacity .5s}
+.lk li.in{opacity:1}.lk .n{font:400 46px "Bebas Neue";color:var(--red);float:left;width:64px}.lk b{font-size:21px;display:block}.lk p{color:#b9c0d6;margin:6px 0 0 64px;font-size:16px}
+.lk .fx{color:var(--gd);font-size:15px;margin:8px 0 0 64px}
+/* control room */
+#live{min-height:100svh;padding:12vh max(3vw,12px) 8vh}
+.cr{display:grid;grid-template-columns:minmax(0,330px) 1fr minmax(0,330px);gap:14px;min-height:72vh}
+.cr .mid{pointer-events:none}
+.pnl{background:rgba(16,19,29,.88);backdrop-filter:blur(8px);border:1px solid var(--ln);padding:16px}
+.pnl h3{font:400 30px "Bebas Neue";margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px;gap:10px}
+.row label{color:#c9cfe3}
+select,input[type=range]{accent-color:var(--aq);background:#0b0d15;color:var(--wh);border:1px solid var(--ln);font:600 14px Barlow;padding:6px}
+.sw{position:relative;width:46px;height:24px;border-radius:12px;background:#2a3047;border:0;cursor:pointer;transition:background .3s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s}
+.sw[aria-checked=true]{background:var(--aq)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.seg{display:flex;border:1px solid var(--ln)}.seg button{flex:1;background:none;color:var(--mu);border:0;padding:8px 6px;font:600 13px Barlow;cursor:pointer}.seg button[aria-pressed=true]{background:var(--wh);color:var(--bk)}
+.go{width:100%;margin-top:14px;font:400 34px "Bebas Neue";background:var(--red);color:#fff;border:0;padding:12px;cursor:pointer;letter-spacing:.06em;position:relative;overflow:hidden}
+.go.live{background:#7a1520}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.big div{border:1px solid var(--ln);padding:10px}
+.big b{display:block;font:400 42px/1 "Bebas Neue";font-variant-numeric:tabular-nums}.big .bad b{color:var(--red)}.big .ok b{color:var(--gd)}.big small{color:var(--mu);font-size:12px}
+canvas.ch{width:100%;height:110px;display:block;border:1px solid var(--ln);margin-top:4px}
+.log{list-style:none;margin:10px 0 0;padding:0;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:150px;overflow:hidden}
+.log li{padding:4px 0;border-bottom:1px dashed #1f2433;color:#c4cae0;animation:li .4s}.log li b{color:var(--aq2);font-weight:400;margin-right:8px}.log li.r b{color:var(--red)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+.hint{font-size:13px;color:var(--mu);margin-top:8px}
+/* track */
+#track{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:4vw}
+.ord{list-style:none;margin:0;padding:0}.ord li{display:grid;grid-template-columns:1fr auto;padding:12px 14px;border:1px solid var(--ln);margin-bottom:8px;cursor:pointer;background:rgba(16,19,29,.8);transition:border-color .3s}
+.ord li.sel{border-color:var(--aq)}.ord li small{grid-column:1/-1;color:var(--mu);font-size:13px}.ord li b{font:400 22px "Bebas Neue";color:var(--aq2)}
+.steps{display:flex;gap:4px;margin-top:8px;grid-column:1/-1}.steps i{flex:1;height:4px;background:#2a3047}.steps i.on{background:var(--aq)}
+.calls{margin-top:16px;display:flex;gap:16px;align-items:center}.calls b{font:400 56px "Bebas Neue";color:var(--gd)}
+/* reorder */
+#reorder{display:grid;grid-template-columns:1fr minmax(0,440px);gap:4vw}
+.months{width:100%}.rm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}.rm div{border:1px solid var(--ln);padding:12px;background:rgba(16,19,29,.8)}.rm b{display:block;font:400 40px "Bebas Neue"}
+.msg{margin-top:16px;background:#0f2a1f;border-radius:12px 12px 12px 3px;padding:12px 14px;font-size:15px;max-width:380px;color:#d8ffe8;opacity:.25;transition:opacity .5s}.msg.on{opacity:1}
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.idea{border:1px solid var(--ln);padding:20px;background:rgba(16,19,29,.85);transition:transform .4s,border-color .4s}.idea:hover{transform:translateY(-6px);border-color:var(--aq)}
+.idea .D{font-size:30px;margin:10px 0 8px}.idea p{color:#b9c0d6;font-size:15px;margin:0}
+.ic{width:44px;height:44px;border:2px solid var(--aq);display:grid;place-items:center;font:400 22px "Bebas Neue";color:var(--aq)}
+/* 2030 */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--wh)}.tl div{padding:18px 16px 0 0}.tl b{display:block;font:400 54px "Bebas Neue";color:var(--aq)}.tl p{color:#c4cae0;font-size:15px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.how b{display:block;font:400 30px "Bebas Neue";margin-bottom:6px}.how p{color:#c4cae0;font-size:16px;margin:0}
+#close{background:var(--wh);color:var(--bk);padding:16vh max(4vw,16px)}
+.letter{max-width:700px;margin:auto}.letter h2{font:400 clamp(48px,6vw,86px)/.92 "Bebas Neue";margin:0 0 20px}.letter p{color:#2f3750;font-size:18px}
+.sig{font:italic 600 34px "Barlow Condensed";margin-top:22px}.who{color:#5b6380;font-size:14px}
+.fine{max-width:700px;margin:30px auto 0;font-size:12px;color:#6b7593}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:38vh}#leak,#track,#reorder{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.slot{grid-template-columns:80px 1fr 90px}.slot .s{display:none}.bar small{display:none}}
+</style></head><body>
+<div id="ld"><div><div class="D">ON AIR <span>IN 3</span></div><small id="ldt">warming up the studio</small></div></div>
+<script>setTimeout(()=>{document.getElementById('ld').classList.add('out');document.body.classList.add('ready')},2600)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><span class="brand">THANE <i>LIVE DESK</i></span><small>A concept by The Beyond Horizon for Thane Direct UK. Not affiliated. Product names and prices are from the public H2O store. Orders, viewers and numbers are sample data.</small></div>
+<div class="onair" id="oa">ON AIR</div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="D"><span class="w"><span>It</span></span> <span class="w"><span>airs</span></span> <span class="w"><span>at</span></span> <span class="w"><span><b>8.00.</b></span></span><br><span class="w"><span>Is the page</span></span> <span class="w"><span>live?</span></span></h1>
+ <div class="third"><span>NEXT UP</span><em>H2O HD Dual Buff 8 in 1 Steam Cleaner</em><b>£249.99</b></div>
+ <p>Selling straight from TV lives on how fast a product page, offer or upsell goes live after it airs. This page is a working concept of the desk that makes it happen the same hour. Scroll, then put the product on air yourself.</p>
+ <a class="btn" href="#live">Go to the control room</a> <a class="btn g" href="#ro">Tonight's running order</a>
+</div></section>
+
+<section id="ro" class="pad" data-scene="ro">
+ <div class="k">Tonight's running order</div>
+ <h2 class="D rv">Nine products. One hour each.<br>Every one needs a page.</h2>
+ <div class="guide rv" id="guide"></div>
+ <div class="facts rv"><span>Klarna at checkout</span><span>30 day money back guarantee</span><span>Free delivery over £50</span><span>Warranty registration online</span></div>
+</section>
+
+<section id="leak" class="pad" data-scene="leak">
+ <div><div class="k">Where a TV hit loses money</div><h2 class="D rv">The product sells on screen. Then it leaks.</h2><p class="rv" style="color:#b9c0d6">Each red light in the studio is a viewer who tried and gave up. Scroll through the four leaks.</p></div>
+ <ol class="lk" id="lk">
+  <li><span class="n">01</span><b>The page is not live when it airs</b><p>The segment runs at 8. The page and the offer go live days later, after the developer gets to it. The viewer with the phone in hand searches and finds nothing.</p><div class="fx">With the desk, the page is built from the TV script and the stills before the segment ends.</div></li>
+  <li><span class="n">02</span><b>No upsell at checkout</b><p>The presenter says spare pads are half price tonight. The checkout does not know.</p><div class="fx">Offers and bundles switch on in the same click as the product.</div></li>
+  <li><span class="n">03</span><b>Where is my order calls</b><p>Every order without a tracking message turns into a call to customer service in the first week.</p><div class="fx">Tracking goes out on its own at every step, and the calls drop.</div></li>
+  <li><span class="n">04</span><b>Returns without a reason</b><p>Thirty days of returns come back with no record of why, so the next product makes the same mistake.</p><div class="fx">Every return gets a reason, tied to the product, the presenter and the night.</div></li>
+ </ol>
+</section>
+
+<section id="live" data-scene="live" aria-label="Control room, interactive">
+ <div class="k" style="padding:0 4px">Control room. This part is interactive</div>
+ <div class="cr">
+  <div class="pnl">
+   <h3>Producer</h3>
+   <div class="row"><label for="prod">Product</label><select id="prod"></select></div>
+   <div class="row"><label for="price">Price</label><input id="price" type="range" min="149" max="299" step="10" value="249" aria-describedby="pv"><b id="pv">£249.99</b></div>
+   <div class="row"><span>Klarna, 3 payments</span><button class="sw" id="kl" role="switch" aria-checked="true" aria-label="Klarna, 3 payments"></button></div>
+   <div class="row"><span>Bundle, spare buff pads £19.99</span><button class="sw" id="up" role="switch" aria-checked="true" aria-label="Bundle upsell"></button></div>
+   <div class="row" style="display:block"><span>Product page goes live</span><div class="seg" style="margin-top:8px"><button id="lag0" aria-pressed="true">Same hour, with the desk</button><button id="lag6" aria-pressed="false">6 days later</button></div></div>
+   <button class="go" id="go">GO LIVE</button>
+   <div class="hint" id="gh">The page builds itself on the phone beside the stage. Watch the orders fly in from across the UK.</div>
+  </div>
+  <div class="mid"></div>
+  <div class="pnl" aria-live="polite">
+   <h3>Live board</h3>
+   <div class="big"><div><b id="bV">0</b><small>viewers who tried to buy</small></div><div class="ok"><b id="bO">0</b><small>orders</small></div><div class="bad"><b id="bL">0</b><small>gave up, page not ready</small></div><div><b id="bR">£0</b><small>revenue tonight</small></div></div>
+   <div class="row"><span>Upsell take rate</span><b id="bU">0%</b></div>
+   <canvas class="ch" id="ch" width="600" height="220" aria-label="Orders per minute chart"></canvas>
+   <ul class="log" id="log"><li><b>19.58</b>Studio ready. Waiting for the producer.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="track" class="pad" data-scene="track">
+ <div><div class="k">After the segment</div><h2 class="D rv">Where is my order. Answered before they ask.</h2>
+  <ul class="ord" id="ord"></ul>
+  <div class="calls"><b id="cv">0</b><span>calls to customer service avoided this week, because tracking went out on its own</span></div></div>
+ <div></div>
+</section>
+
+<section id="reorder" class="pad" data-scene="reorder">
+ <div></div>
+ <div><div class="k">The second sale</div><h2 class="D rv">The pads wear out. The reminder does not forget.</h2>
+  <p style="color:#b9c0d6">Drag through the months after the night it aired. Buff pads wear, the reminder goes out, and the same customer orders again without seeing an ad.</p>
+  <input class="months" id="mo" type="range" min="0" max="12" value="0" aria-label="Months since purchase">
+  <div class="rm"><div><b id="m1">0</b>months</div><div><b id="m2">0%</b>pad wear</div><div><b id="m3">0</b>repeat orders</div></div>
+  <div class="msg" id="msg">Hi Sarah, your H2O buff pads are due for a change. A fresh set is £19.99 with free delivery today. Reply YES to order.</div></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with Thane</div><h2 class="D rv">The next segments.</h2>
+ <div class="ideas">
+  <div class="idea rv"><div class="ic">01</div><div class="D">Script to page</div><p>The presenter's script and the stills become a product page on their own, ready before the segment ends.</p></div>
+  <div class="idea rv"><div class="ic">02</div><div class="D">One stock view</div><p>TV, the website and marketplaces draw from one stock count, so a sell out on air never oversells online.</p></div>
+  <div class="idea rv"><div class="ic">03</div><div class="D">Return reasons</div><p>A reason for every 30 day return, tied to product, presenter and night, so the next product sells better.</p></div>
+  <div class="idea rv"><div class="ic">04</div><div class="D">Presenter screen</div><p>Live orders and stock on the studio floor monitor, so the presenter knows when to push the bundle.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture Thane in 2030</div><h2 class="D rv">Every launch, every screen, the same hour.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every product page and offer live the hour it airs. Checkout tests every week.</p></div><div><b>2028</b><p>One stock and order view across TV, web and marketplaces. Reorders run on their own.</p></div><div><b>2029</b><p>Product launches on TV, web and social together, with sales per presenter line.</p></div><div><b>2030</b><p>The fastest TV to checkout in the UK, run on software Thane owns.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="D rv">A build team on UK hours.</h2>
+ <div class="how rv"><div><b>Start with one product</b><p>We take the next product that airs and get its page, offer and tracking live the same hour.</p></div><div><b>Working software every week</b><p>New pages, tests and fixes ship every week, billed monthly, with no hand off between agencies.</p></div><div><b>A team that stays</b><p>The same engineers for years, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be the build team behind Thane.</h2>
+ <p>Product and offer pages live the same week a product airs, checkout and upsell tests every week, and order tracking and reorder reminders that cut calls to customer service. On UK hours, billed monthly, for years.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage system we built is running in production every day.</p>
+ <div class="sig">Divyansh Sharma</div><div class="who">CEO, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Thane Direct UK by The Beyond Horizon. Not affiliated. Product names and prices come from the public H2O store page. Every viewer, order, customer, chart and figure is sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const PROD=[['H2O HD Dual Buff 8 in 1',249.99,'Spare buff pads',19.99],['H2O X5 Deluxe Steam Cleaner',129.96,'Grout brush kit',14.99],['H2O IronLess 3 in 1',119.99,'Garment hanger set',12.99],['Pilates Power Gym Reformer',349.99,'Resistance bands',24.99]];
+const RO=[['8.00','H2O HD Dual Buff 8 in 1 Steam Cleaner','Live now','£249.99',1],['9.00','Pilates Power Gym Reformer','Page ready','£349.99'],['10.00','H2O IronLess 3 in 1','Page ready','£119.99'],['11.00','H2O X5 Deluxe Steam Cleaner','Page ready','£129.96'],['12.00','Ab Doer 360 PRO','Page ready','£249.95']];
+$('#guide').innerHTML=RO.map(r=>`<div class="slot ${r[4]?'now':''}"><span class="t">${r[0]}</span><div><b>${r[1]}</b><small>on TV, the website and checkout together</small></div><span class="p">${r[3]}</span><span class="s">${r[2]}</span></div>`).join('');
+const S={live:false,lag:0,prod:0,price:249,kl:true,up:true,V:0,O:0,L:0,R:0,U:0,opm:[],sel:0,mo:0,leak:0};window.TH=S;
+const pr=$('#prod');PROD.forEach((p,i)=>pr.insertAdjacentHTML('beforeend',`<option value="${i}">${p[0]}</option>`));
+const fmt=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:0,maximumFractionDigits:0});
+const sw=(el,k)=>{el.onclick=()=>{S[k]=!S[k];el.setAttribute('aria-checked',S[k]);tag()}};sw($('#kl'),'kl');sw($('#up'),'up');
+pr.onchange=()=>{S.prod=+pr.value;const p=PROD[S.prod][1];$('#price').value=Math.round(p);S.price=Math.round(p);$('#pv').textContent='£'+p.toFixed(2);$('#up').setAttribute('aria-label','Bundle, '+PROD[S.prod][2]);$('#up').parentElement.firstElementChild.textContent='Bundle, '+PROD[S.prod][2].toLowerCase()+' £'+PROD[S.prod][3];tag()};
+$('#price').oninput=e=>{S.price=+e.target.value;$('#pv').textContent='£'+(S.price-.01).toFixed(2);tag()};
+const seg=(a,b,v)=>{a.onclick=()=>{S.lag=v;a.setAttribute('aria-pressed',true);b.setAttribute('aria-pressed',false)}};seg($('#lag0'),$('#lag6'),0);seg($('#lag6'),$('#lag0'),6);
+const log=(t,r)=>{const ul=$('#log');const m=20*60+Math.floor(S.tt||0);ul.insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>${String(Math.floor(m/60)%24).padStart(2,'0')}.${String(m%60).padStart(2,'0')}</b>${t}</li>`);while(ul.children.length>6)ul.lastChild.remove()};
+let tag=()=>{};
+$('#go').onclick=()=>{if(S.live)return;Object.assign(S,{live:true,V:0,O:0,L:0,R:0,U:0,opm:[],tt:0,bkt:0,ups:0});['bV','bO','bL'].forEach(i=>$('#'+i).textContent=0);$('#bR').textContent='£0';$('#log').innerHTML='';
+ $('#go').textContent='LIVE, 3 2 1';$('#go').classList.add('live');$('#oa').classList.add('live');log('Segment live. '+PROD[S.prod][0]+' on camera 2.');tag();
+ log(S.lag?'Product page queued for the developer, live in 6 days.':'Product page built from the script. Live on the site and on checkout.',!!S.lag);if(S.up&&!S.lag)log('Bundle offer switched on at checkout.')};
+// guide chart
+const ch=$('#ch'),cx=ch.getContext('2d');
+function chart(){cx.clearRect(0,0,600,220);cx.strokeStyle='#232838';cx.lineWidth=1;for(let i=1;i<4;i++){cx.beginPath();cx.moveTo(0,i*55);cx.lineTo(600,i*55);cx.stroke()}
+ const d=S.opm,mx=Math.max(8,...d);cx.fillStyle='rgba(0,160,223,.18)';cx.strokeStyle='#00a0df';cx.lineWidth=3;cx.beginPath();cx.moveTo(0,220);d.forEach((v,i)=>cx.lineTo(i*600/40,220-v/mx*190));cx.lineTo((d.length-1)*600/40,220);cx.closePath();cx.fill();
+ cx.beginPath();d.forEach((v,i)=>i?cx.lineTo(i*600/40,220-v/mx*190):cx.moveTo(0,220-v/mx*190));cx.stroke();cx.fillStyle='#8a91a8';cx.font='20px Barlow';cx.fillText('orders per minute',10,24)}
+chart();
+// track
+const ORD=[['#TH-48213','Sarah M., Leeds',3],['#TH-48214','Gareth P., Cardiff',2],['#TH-48219','Aileen R., Glasgow',4],['#TH-48226','Priya S., Leicester',1],['#TH-48231','Tom W., Brighton',3]];
+const STEP=['Paid','Packed','With courier','Out for delivery','Delivered'];
+function drawOrd(){$('#ord').innerHTML=ORD.map((o,i)=>`<li tabindex="0" data-i="${i}" class="${i===S.sel?'sel':''}"><span>${o[0]} · ${o[1]}</span><b>${STEP[o[2]]}</b><small>H2O HD Dual Buff, aired Thursday 8.00. Tracking texts sent at every step.</small><div class="steps">${STEP.map((s,k)=>`<i class="${k<=o[2]?'on':''}"></i>`).join('')}</div></li>`).join('');
+ $('#ord').querySelectorAll('li').forEach(li=>li.onclick=li.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;S.sel=+li.dataset.i;drawOrd()})}
+drawOrd();
+// reorder
+$('#mo').oninput=e=>{S.mo=+e.target.value;$('#m1').textContent=S.mo;$('#m2').textContent=Math.min(100,Math.round(S.mo/4*100))+'%';$('#m3').textContent=S.mo<4?0:Math.round((S.mo-3)*41);$('#msg').classList.toggle('on',S.mo>=4)};
+// reveal and leak list
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.leak=[...$('#lk').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});$$=s=>[...document.querySelectorAll(s)];$$('#lk li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>{$('#bar').classList.toggle('off',scrollY>innerHeight*.8)},{passive:true});
+let calls=0;setInterval(()=>{if(BH.SC==='track'&&calls<412){calls+=7;$('#cv').textContent=calls}},120);
+
+/* ================= 3D ================= */
+const B=BH.init({bg:0x07080d,fog:[40,150],sky:0xbfd4ff,ground:0x0b0d15,hemi:.55,sun:.6,exposure:1.1,env:['#ffffff','#cfe8ff','#2a3560','#07080d','#000000'],start:[6,5,16],
+ cams:{hero:t=>BH.mob?[[2,5,15],[0,5.5,0]]:[[3.5+Math.sin(t*.18)*1.5,4,9.5],[-4.6,3.6,0]],ro:t=>[[Math.cos(t*.06)*20,9,Math.sin(t*.06)*20],[0,2,0]],leak:[[0,7,20],[0,3,0]],
+  live:()=>BH.mob?[[0,9,26],[0,4,0]]:[[1,6.5,16.5],[0,3.4,0]],track:[[30,36,16],[30,0,-8]],reorder:t=>[[-4.5,2.6,6.5],[0,1.8,0]],ideas:t=>[[Math.cos(t*.1)*16,12,Math.sin(t*.1)*16],[0,3,0]],y30:[[14,24,34],[18,0,-6]],how:[[-12,6,16],[0,3,0]]}});
+if(B){const Sc=B.S,M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45},o||{}));
+ // studio floor and set
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(80,96),M(0x0c0f1a,{metalness:.7,roughness:.22}));floor.rotation.x=-Math.PI/2;Sc.add(floor);
+ const turn=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.4,.5,72),M(0xe9edf5,{metalness:.4,roughness:.25}));turn.position.y=.25;Sc.add(turn);
+ const rings=[];for(let k=0;k<3;k++){const r=new THREE.Mesh(new THREE.TorusGeometry(3.35+k*.5,.035,8,120),new THREE.MeshBasicMaterial({color:k?0x00a0df:0xff2d3d,transparent:true,opacity:.8}));r.rotation.x=Math.PI/2;r.position.y=.52;Sc.add(r);rings.push(r)}
+ // LED wall with scrolling price ticker
+ const lc=document.createElement('canvas');lc.width=2048;lc.height=256;const lx=lc.getContext('2d');const ltex=new THREE.CanvasTexture(lc);ltex.colorSpace=THREE.SRGBColorSpace;
+ const wall=new THREE.Mesh(new THREE.PlaneGeometry(30,3.75),new THREE.MeshBasicMaterial({map:ltex}));wall.position.set(0,9.2,-9);wall.material.transparent=true;Sc.add(wall);
+ const panels=new THREE.Group();for(let i=0;i<12;i++)for(let j=0;j<3;j++){const p=new THREE.Mesh(new THREE.BoxGeometry(2.4,1.6,.2),new THREE.MeshStandardMaterial({color:0x0d1222,emissive:0x00a0df,emissiveIntensity:.05+Math.random()*.15}));p.position.set(-13.2+i*2.4,1+j*1.7,-9.2);panels.add(p)}Sc.add(panels);
+ function ledDraw(t){lx.fillStyle='#04060c';lx.fillRect(0,0,2048,256);lx.font='400 150px "Bebas Neue", Impact';const p=PROD[S.prod];const txt=`${p[0].toUpperCase()}   £${(S.price-.01).toFixed(2)}   ${S.kl?'3 PAYMENTS WITH KLARNA':''}   30 DAY MONEY BACK   FREE DELIVERY OVER £50   `;
+  const w=lx.measureText(txt).width;const off=-(t*220)%w;lx.fillStyle=S.live?'#ff2d3d':'#00a0df';for(let x=off;x<2048;x+=w)lx.fillText(txt,x,190);ltex.needsUpdate=true}
+ // the product: H2O HD Dual Buff
+ const P=new THREE.Group();Sc.add(P);
+ const white=M(0xf4f6fb,{metalness:.15,roughness:.28}),aqua=M(0x00a0df,{metalness:.35,roughness:.22}),dark=M(0x1a1f33,{roughness:.5}),chrome=M(0xdfe5f0,{metalness:1,roughness:.12});
+ const prof=[[0,0],[.42,0],[.55,.2],[.6,.9],[.52,1.8],[.4,2.3],[.26,2.6],[0,2.62]].map(v=>new THREE.Vector2(v[0],v[1]));
+ const body=new THREE.Mesh(new THREE.LatheGeometry(prof,48),white);body.position.y=1.3;P.add(body);
+ const band=new THREE.Mesh(new THREE.TorusGeometry(.6,.06,10,48),aqua);band.rotation.x=Math.PI/2;band.position.y=2.2;P.add(band);
+ const tankG=new THREE.Mesh(new THREE.CylinderGeometry(.34,.36,1.3,40,1,true),new THREE.MeshPhysicalMaterial({color:0xcfefff,transmission:.85,roughness:.05,thickness:.3,transparent:true,opacity:.6,side:THREE.DoubleSide}));tankG.position.set(0,2.4,.46);P.add(tankG);
+ const water=new THREE.Mesh(new THREE.CylinderGeometry(.3,.32,1,40),new THREE.MeshPhysicalMaterial({color:0x29b6f6,transmission:.5,roughness:.1,transparent:true,opacity:.75}));water.position.set(0,2.2,.46);P.add(water);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.22,.24,.16,30),aqua);cap.position.set(0,3.12,.46);P.add(cap);
+ const led=new THREE.Mesh(new THREE.TorusGeometry(.2,.03,8,40),new THREE.MeshBasicMaterial({color:0x00a0df}));led.position.set(0,1.6,.58);P.add(led);const ledG=BH.sprite(0x00a0df,1.4);ledG.position.copy(led.position);P.add(ledG);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,3.2,16),chrome);pole.position.y=5.4;P.add(pole);
+ const grip=new THREE.Mesh(new THREE.TorusGeometry(.42,.09,14,40,Math.PI*1.2),dark);grip.position.y=7.2;grip.rotation.z=-.3;P.add(grip);
+ const trig=new THREE.Mesh(new THREE.BoxGeometry(.12,.3,.14),aqua);trig.position.set(.3,6.95,0);P.add(trig);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.16,.3,.7,20),dark);neck.position.y=1.05;P.add(neck);
+ const head=new THREE.Mesh(new THREE.BoxGeometry(2.6,.18,1),dark);head.position.y=.72;P.add(head);
+ const pads=[-.7,.7].map(x=>{const g=new THREE.Group();const disc=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.14,40),M(0xf0f4fa,{roughness:.95}));g.add(disc);
+  for(let k=0;k<8;k++){const st=new THREE.Mesh(new THREE.BoxGeometry(.06,.15,.5),M(0x00a0df,{roughness:.9}));st.rotation.y=k*Math.PI/4;st.position.y=.01;g.add(st)}g.position.set(x,.6,0);P.add(g);return g});
+ const hose=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({length:40},(_,i)=>new THREE.Vector3(Math.cos(i*.5)*1.1+.2,.55+i*.005,Math.sin(i*.5)*1.1-1.6))),160,.05,8),dark);P.add(hose);
+ // price tag with canvas
+ const tc=document.createElement('canvas');tc.width=512;tc.height=320;const tx=tc.getContext('2d');const ttex=new THREE.CanvasTexture(tc);ttex.colorSpace=THREE.SRGBColorSpace;
+ const tag3=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.19),new THREE.MeshBasicMaterial({map:ttex,transparent:true}));tag3.position.set(-2,4.3,.4);P.add(tag3);
+ const strg=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1.1,4.85,.4),new THREE.Vector3(-.1,5.3,0)]),new THREE.LineBasicMaterial({color:0x8a91a8}));P.add(strg);
+ tag=()=>{const p=PROD[S.prod];tx.clearRect(0,0,512,320);tx.fillStyle='#ffffff';tx.beginPath();tx.roundRect(4,4,504,312,22);tx.fill();tx.fillStyle=S.live?'#ff2d3d':'#00a0df';tx.fillRect(4,4,504,62);
+  tx.fillStyle='#fff';tx.font='400 46px "Bebas Neue", Impact';tx.fillText(S.live?'ON AIR NOW':'TONIGHT AT 8.00',26,52);tx.fillStyle='#07080d';tx.font='400 108px "Bebas Neue", Impact';tx.fillText('£'+(S.price-.01).toFixed(2),24,172);
+  tx.font='600 28px Barlow, sans-serif';tx.fillText(S.kl?'or 3 payments of £'+((S.price-.01)/3).toFixed(2)+' with Klarna':'Pay in full at checkout',26,222);tx.fillStyle='#4a5370';tx.fillText(S.up?'+ '+p[2]+' £'+p[3]:'30 day money back',26,266);tx.fillText(S.up?'30 day money back':'Free delivery over £50',26,302);ttex.needsUpdate=true};
+ document.fonts&&document.fonts.ready.then(tag);tag();
+ const steam=[];for(let i=0;i<26;i++){const s=BH.sprite(0xffffff,1);s.userData={u:i/26,side:i%2?1:-1};Sc.add(s);steam.push(s)}
+ // studio lights and camera
+ const SL=[];for(let k=0;k<4;k++){const g=new THREE.Group();const st=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,6,8),dark);st.position.y=3;g.add(st);const hd=new THREE.Mesh(new THREE.CylinderGeometry(.45,.75,1,20),M(0x161a28,{metalness:.6}));hd.position.y=6.2;hd.rotation.x=1.15;g.add(hd);
+  const gl=BH.sprite(0xfff1c9,4.5);gl.position.set(0,6.1,.6);g.add(gl);const a=-1.25+k*.83;g.position.set(Math.sin(a)*9,0,-Math.cos(a)*6+1);g.lookAt(0,3,0);Sc.add(g);SL.push(gl)}
+ const rig=new THREE.Group();const cbx=new THREE.Mesh(new THREE.BoxGeometry(1.3,.9,1.9),M(0x141826));cbx.position.y=3.6;rig.add(cbx);const lens=new THREE.Mesh(new THREE.CylinderGeometry(.32,.42,1,20),chrome);lens.rotation.x=Math.PI/2;lens.position.set(0,3.6,-1.3);rig.add(lens);
+ const tally=BH.sprite(0xff2d3d,1.2);tally.position.set(0,4.2,-.5);rig.add(tally);[0,2.1,4.2].forEach(a=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,3.6,6),dark);l.position.set(Math.cos(a)*.7,1.6,Math.sin(a)*.7);l.rotation.z=Math.cos(a)*.2;l.rotation.x=-Math.sin(a)*.2;rig.add(l)});rig.position.set(6.5,0,7);rig.lookAt(0,3,0);Sc.add(rig);
+ // phone that builds the product page
+ const pc=document.createElement('canvas');pc.width=360;pc.height=740;const px=pc.getContext('2d');const ptex=new THREE.CanvasTexture(pc);ptex.colorSpace=THREE.SRGBColorSpace;
+ const phone=new THREE.Group();const pb=new THREE.Mesh(new THREE.BoxGeometry(2.3,4.6,.2),M(0x0b0d15,{metalness:.8,roughness:.2}));phone.add(pb);const scr=new THREE.Mesh(new THREE.PlaneGeometry(2.1,4.32),new THREE.MeshBasicMaterial({map:ptex}));scr.position.z=.11;phone.add(scr);
+ phone.position.set(2.5,3.1,2.6);phone.rotation.y=-.35;phone.scale.setScalar(.85);Sc.add(phone);let built=0;
+ function phoneDraw(){px.fillStyle='#f4f6fb';px.fillRect(0,0,360,740);const k=built;px.fillStyle='#07080d';px.fillRect(0,0,360,54);px.fillStyle='#fff';px.font='400 30px "Bebas Neue", Impact';px.fillText('H2O',18,38);
+  if(S.lag&&S.live){px.fillStyle='#ff2d3d';px.font='400 46px "Bebas Neue", Impact';px.fillText('PAGE NOT FOUND',40,330);px.fillStyle='#4a5370';px.font='600 20px Barlow';px.fillText('Live in 6 days',110,370);ptex.needsUpdate=true;return}
+  const blocks=[[20,74,320,250,'#dbe6f3'],[20,340,250,30,'#07080d'],[20,382,160,46,'#00a0df'],[20,440,320,22,'#c3cad9'],[20,472,280,22,'#c3cad9'],[20,520,320,64,'#ff2d3d'],[20,600,320,54,'#07080d']];
+  blocks.forEach((b,i)=>{if(k>i){px.fillStyle=b[4];px.fillRect(b[0],b[1],b[2],b[3])}});
+  if(k>0){px.fillStyle='#00a0df';px.beginPath();px.arc(180,200,70,0,7);px.fill();px.fillStyle='#fff';px.font='400 40px "Bebas Neue", Impact';px.fillText('HD DUAL BUFF',96,210)}
+  if(k>2){px.fillStyle='#fff';px.font='400 36px "Bebas Neue", Impact';px.fillText('£'+(S.price-.01).toFixed(2),34,418)}
+  if(k>5){px.fillStyle='#fff';px.font='400 34px "Bebas Neue", Impact';px.fillText(S.up?'ADD SPARE PADS £'+PROD[S.prod][3]:'30 DAY MONEY BACK',30,563)}
+  if(k>6){px.fillStyle='#fff';px.font='400 32px "Bebas Neue", Impact';px.fillText(S.kl?'PAY IN 3 WITH KLARNA':'BUY NOW',30,638)}ptex.needsUpdate=true}
+ // UK map of homes
+ const UK=[[-5.7,50.1],[-3.5,50.2],[-1.2,50.7],[1.4,51.1],[1.7,52.6],[.3,53.4],[-.1,54.5],[-1.6,55.6],[-2.1,56.1],[-1.8,57.6],[-3.3,58.6],[-5,58.6],[-6.2,57.5],[-5.6,56.3],[-4.9,55.2],[-3.1,54.9],[-3.4,54.2],[-3,53.4],[-4.6,53.3],[-4.2,52.3],[-5.2,51.7],[-3.4,51.4],[-4.2,51.2],[-5.7,50.1]];
+ const inside=(x,y)=>{let c=false;for(let i=0,j=UK.length-1;i<UK.length;j=i++){const[a,b]=UK[i],[d,e]=UK[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+ const MAPO=new THREE.Vector3(34,0,-6),toW=(lo,la)=>new THREE.Vector3(MAPO.x+(lo+2)*3.2,.15,MAPO.z-(la-54)*4.6);
+ const homes=[];for(let lo=-6;lo<2;lo+=.16)for(let la=50;la<59;la+=.13)if(inside(lo,la)&&Math.random()<.5)homes.push(toW(lo,la));
+ const hm=new THREE.Points(new THREE.BufferGeometry().setFromPoints(homes),new THREE.PointsMaterial({color:0x4a6cc8,size:.42}));Sc.add(hm);
+ const studioPt=new THREE.Vector3(0,3,0),wh=toW(-1.5,52.4);const whm=new THREE.Mesh(new THREE.BoxGeometry(2.4,1.2,1.6),M(0x00a0df,{emissive:0x00a0df,emissiveIntensity:.4}));whm.position.copy(wh).add(new THREE.Vector3(0,.6,0));Sc.add(whm);
+ const fly=[];for(let i=0;i<90;i++){const s=BH.sprite(0xffa23d,1.1);s.visible=false;s.userData={u:0,h:0,ok:true};Sc.add(s);fly.push(s)}
+ // parcels for tracking
+ const OL=[[-1.55,53.8],[-3.18,51.48],[-4.25,55.86],[-1.13,52.63],[-.14,50.82]];
+ const parcels=OL.map((p,i)=>{const g=new THREE.Mesh(new THREE.BoxGeometry(.7,.5,.7),M(0xc89a5a,{roughness:.8}));Sc.add(g);const dst=toW(p[0],p[1]);const mid=wh.clone().lerp(dst,.5);mid.y=5;
+  const cv=new THREE.QuadraticBezierCurve3(wh.clone().setY(.8),mid,dst.clone().setY(.4));const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(cv.getPoints(40)),new THREE.LineDashedMaterial({color:0x00a0df,dashSize:.5,gapSize:.3,transparent:true,opacity:.5}));ln.computeLineDistances();Sc.add(ln);
+  const pin=BH.sprite(0x5cff9d,2);pin.position.copy(dst).setY(1);Sc.add(pin);return{g,cv,ln,pin,u:i*.2}});
+ // red phones around studio for leak
+ const red=[];for(let i=0;i<24;i++){const s=BH.sprite(0xff2d3d,1.4);const a=Math.random()*Math.PI*2,r=8+Math.random()*10;s.position.set(Math.cos(a)*r,.6+Math.random()*5,Math.sin(a)*r*.6);s.material.opacity=0;s.userData.p=Math.random()*6;Sc.add(s);red.push(s)}
+ // wear tint
+ const padNew=new THREE.Color(0xf0f4fa),padOld=new THREE.Color(0x6e6a5e);
+ let spawnT=0;
+ BH.loop((dt,t,sc)=>{
+  P.rotation.y+=dt*(sc==='hero'?.35:.18);turn.rotation.y=P.rotation.y;rings.forEach((r,i)=>{r.rotation.z+=dt*(i%2?.3:-.2);r.material.opacity=S.live?.6+.4*Math.sin(t*6+i):.5});
+  pads.forEach((g,i)=>{g.rotation.y+=dt*(S.live?18:6)*(i?1:-1);g.children[0].material.color.copy(padNew).lerp(padOld,Math.min(1,S.mo/4)*(sc==='reorder'?1:0))});
+  water.scale.y=.7+.25*Math.sin(t*.8);water.position.y=2.2-.1+.12*Math.sin(t*.8);water.rotation.z=Math.sin(t*2.3)*.05;
+  led.material.color.set(S.live?0xff2d3d:0x00a0df);ledG.material.color.copy(led.material.color);ledG.material.opacity=.5+.5*Math.sin(t*4);
+  steam.forEach(s=>{const d=s.userData;d.u=(d.u+dt*.45)%1;const u=d.u;const base=new THREE.Vector3(d.side*.7,.55,0).applyAxisAngle(new THREE.Vector3(0,1,0),P.rotation.y);s.position.set(base.x+Math.sin(u*7)*.3*u,.5+u*2.4,base.z+Math.cos(u*6)*.3*u);s.material.opacity=Math.sin(u*Math.PI)*(S.live?.55:.3);s.scale.setScalar(.6+u*2.2)});
+  SL.forEach((l,i)=>l.material.opacity=(S.live?.95:.5)+.05*Math.sin(t*3+i));tally.material.opacity=S.live?.6+.4*Math.sin(t*8):.12;ledDraw(t);wall.material.opacity=BH.ease(wall.material.opacity,S.live||sc==='ro'?1:.28,.05);
+  panels.children.forEach((p,i)=>p.material.emissiveIntensity=(S.live?.25:.08)+.08*Math.sin(t*2+i*.7));
+  tag3.lookAt(B.cam.position);
+  // leak
+  red.forEach((s,i)=>{const on=sc==='leak'&&i<S.leak*6;s.material.opacity+=((on?.45+.4*Math.sin(t*4+s.userData.p):0)-s.material.opacity)*.06});
+  // live segment
+  phone.visible=sc==='live';hm.visible=sc==='track'||sc==='y30'||sc==='live';whm.visible=hm.visible;
+  if(S.live){S.tt+=dt*2.2;S.bkt+=dt;spawnT+=dt;if(!S.lag&&built<8&&S.tt>built*1.5){built++;phoneDraw();if(built===8)log('Page live. Checkout taking orders.')}
+   if(S.lag&&built===0){built=-1;phoneDraw()}
+   if(S.tt<60&&spawnT>.07){spawnT=0;const s=fly.find(f=>!f.visible);if(s&&homes.length){s.visible=true;s.userData={u:0,h:Math.floor(Math.random()*homes.length),ok:!S.lag||Math.random()<.12};S.V++;$('#bV').textContent=S.V}}
+   if(S.bkt>1.4){S.bkt=0;S.opm.push(S.cur||0);S.cur=0;if(S.opm.length>40)S.opm.shift();chart()}
+   if(S.tt>64){S.live=false;built=0;$('#go').textContent='GO LIVE AGAIN';$('#go').classList.remove('live');$('#oa').classList.remove('live');log('Segment over. '+S.O+' orders, '+fmt(S.R)+' taken, '+S.L+' viewers lost.',S.L>S.O);tag()}}
+  fly.forEach(s=>{if(!s.visible)return;const d=s.userData;d.u+=dt*.55;const h=homes[d.h];const k=Math.min(1,d.u);s.position.lerpVectors(h,studioPt,k);s.position.y+=Math.sin(k*Math.PI)*7;
+   s.material.color.set(k>.75?(d.ok?0x5cff9d:0xff2d3d):0xffa23d);
+   if(d.u>=1){s.visible=false;if(d.ok){S.O++;S.cur=(S.cur||0)+1;const up=S.up&&Math.random()<.38;if(up)S.ups++;S.R+=S.price-.01+(up?PROD[S.prod][3]:0);$('#bO').textContent=S.O;$('#bR').textContent=fmt(S.R);$('#bU').textContent=Math.round(S.ups/S.O*100)+'%';if(S.O%9===1)log('Order '+(48200+S.O)+' from '+['Leeds','Cardiff','Glasgow','Leicester','Brighton','Norwich','Bristol'][S.O%7]+(up?', with the bundle':''))}
+    else{S.L++;$('#bL').textContent=S.L;if(S.L%10===1)log('Viewer searched for the product. No page. Gone.',true)}}});
+  // tracking parcels
+  parcels.forEach((p,i)=>{const show=sc==='track'||sc==='y30';p.g.visible=show;p.ln.visible=show;p.pin.visible=show;const target=ORD[i][2]/4;p.u=BH.ease(p.u,show?target:0,.02);p.g.position.copy(p.cv.getPoint(Math.max(.02,Math.min(1,p.u))));p.g.rotation.y+=dt;
+   const sel=i===S.sel;p.ln.material.opacity=sel?1:.3;p.pin.material.color.set(ORD[i][2]>=4?0x5cff9d:sel?0x6fd6ff:0x3a4572);p.pin.scale.setScalar(sel?3+Math.sin(t*4)*.6:1.6)});
+  whm.rotation.y+=dt*.3});
+ addEventListener('load',phoneDraw);phoneDraw();
+}
+</script></body></html>
