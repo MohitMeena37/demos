@@ -1,100 +1,179 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Pit Live. A control concept for SK Khetan Group</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-black/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans/600.css">
 <style>
-:root{--navy:#03132b;--amber:#f5b43c;--red:#ed1c24;--ore:#c9a46a;--ok:#38d17e;--paper:#eef2f7}
-*{box-sizing:border-box}html,body{margin:0;background:#d9a46a;color:var(--navy);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-#gl{position:fixed;inset:0;width:100%;height:100%}section{position:relative;z-index:1}
-h1,h2{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.01em}
-.strip{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--navy);color:#cfd8e6;display:flex;gap:26px;padding:9px max(4vw,16px);font-size:13px;white-space:nowrap;overflow:hidden}
-.strip b{color:var(--amber)}.strip .r{color:#ff6b6b}
-#a{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 8vh}
-#a h1{font-size:clamp(56px,10vw,170px);color:var(--navy);text-shadow:0 2px 0 rgba(255,255,255,.25)}
-#a h1 em{font-style:normal;color:var(--red)}
-#a p{max-width:44ch;font-size:19px;font-weight:600;margin:14px 0 0;background:rgba(245,180,60,.92);padding:12px 16px;display:inline-block}
-.panel{background:var(--navy);color:#e6edf6;padding:20px 22px;width:min(360px,100%);box-shadow:8px 8px 0 var(--amber)}
-.panel h2{font-size:30px;color:#fff}.panel p{color:#b9c6d8;font-size:15px}
-#b{min-height:110svh;padding:16vh max(4vw,16px);display:flex;justify-content:flex-end;pointer-events:none}#b .panel{pointer-events:auto;align-self:flex-start}
-.tk{margin-top:12px;border-top:1px solid #1e3a63;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tk div{font-size:12px;color:#8fa3c0}.tk b{display:block;font:400 26px "Archivo Black";color:#fff}
-.alert{margin-top:12px;background:var(--red);color:#fff;padding:10px 12px;font-weight:600;font-size:14px;display:none}
-#c{min-height:110svh;padding:16vh max(4vw,16px);pointer-events:none}#c .panel{pointer-events:auto}
-.sites{list-style:none;margin:12px 0 0;padding:0}.sites li{display:grid;grid-template-columns:1fr auto;padding:9px 0;border-bottom:1px solid #1e3a63;font-size:14px;cursor:pointer}
-.sites li b{color:var(--amber);font-weight:600}.sites li.on{color:#fff}.sites li.late b{color:#ff6b6b}
-.sites li:focus-visible{outline:2px solid var(--amber)}
-#d{background:var(--paper);padding:16vh max(4vw,16px)}
-.letter{max-width:700px;margin:auto}.letter h2{font-size:clamp(34px,4.4vw,54px);margin-bottom:22px}.letter p{font-size:18px;color:#24364f}
-.fine{max-width:700px;margin:30px auto 0;font-size:12px;color:#5a6b82}
-@media(max-width:760px){.strip span:nth-child(n+3){display:none}}
+:root{--rk:#2b211c;--rk2:#3b2d25;--dust:#e9dcc6;--hv:#f28c28;--ok:#8fbf5a;--bad:#e0523a;--m:#b8a68c;--ln:#5a473a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--rk);color:var(--dust);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.Bc{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;line-height:.9;letter-spacing:.005em}
+#ld{position:fixed;inset:0;z-index:50;background:var(--hv);color:var(--rk);display:grid;place-items:center;transition:opacity .6s,visibility .6s}#ld.out{opacity:0;visibility:hidden}#ld b{font:700 60px "Barlow Condensed"}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:700 24px "Barlow Condensed"}.bar b i{font-style:normal;color:var(--hv)}.bar small{font-size:12px;color:var(--m);max-width:52ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:600 13px "IBM Plex Sans";color:var(--hv);margin-bottom:12px}
+h2.Bc{font-size:clamp(52px,7vw,120px);margin:0 0 22px}h2.Bc span{color:var(--hv)}
+.rv{opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:center;padding:0 max(4vw,16px)}
+#hero h1{font-size:clamp(84px,13vw,220px);margin:0}#hero h1 span{color:var(--hv)}
+#hero p{max-width:40ch;font-size:18px;margin:16px 0 24px;color:#d6c7ae}
+.btn{display:inline-block;font:700 20px "Barlow Condensed";background:var(--hv);color:var(--rk);border:0;border-radius:6px;padding:12px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.o{background:transparent;color:var(--dust);box-shadow:inset 0 0 0 2px var(--dust)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.facts{max-width:620px;margin-left:auto}.fact{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--ln)}.fact b{font:700 50px "Barlow Condensed";color:var(--hv)}.fact p{margin:0;color:#d6c7ae}
+#miss .wrap{max-width:520px}.ms{list-style:none;margin:0;padding:0}.ms li{padding:16px 0;border-top:1px solid var(--ln);opacity:.3;transition:opacity .5s}.ms li.in{opacity:1}.ms b{font:700 30px "Barlow Condensed";display:block}.ms li.in b{color:var(--hv)}.ms p{margin:4px 0 0;color:#d6c7ae}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,330px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(43,33,28,.96);border:1px solid var(--ln);border-radius:10px;padding:16px}
+.pn h3{font:700 30px "Barlow Condensed";margin:0 0 4px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.sw{position:relative;width:46px;height:24px;border-radius:4px;background:#5a473a;border:0;cursor:pointer;flex:none;transition:background .3s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:3px;background:var(--dust);transition:transform .3s}.sw[aria-checked=true]{background:var(--hv)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:var(--rk2);border-radius:8px;padding:9px}.kp b{display:block;font:700 36px "Barlow Condensed";font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:8px;background:var(--rk2)}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:140px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--ok);margin-right:8px}.lg li.r b{color:var(--bad)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#fuel{display:grid;grid-template-columns:1fr minmax(0,480px);gap:4vw}
+select{font:16px "IBM Plex Sans";background:var(--rk2);color:var(--dust);border:1px solid var(--ln);border-radius:6px;padding:10px;width:100%}
+.fq{margin-top:12px;background:var(--rk2);border-radius:10px;padding:14px}.fq .l{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--ln)}.fq .v{font:700 40px "Barlow Condensed";margin-top:8px}.fq .v.bad{color:var(--bad)}.fq .v.okk{color:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--hv)}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:var(--rk2);border-left:4px solid var(--hv);padding:22px;transition:transform .3s}.idea:hover{transform:translateY(-5px)}.idea b{display:block;font:700 30px "Barlow Condensed";margin-bottom:8px}.idea p{margin:0;color:#d6c7ae;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{border-top:3px solid var(--hv);padding-top:10px}.tl b{display:block;font:700 64px "Barlow Condensed"}.tl p{margin:4px 0 0;color:#d6c7ae}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.how b{display:block;font:700 32px "Barlow Condensed";color:var(--hv);margin-bottom:8px}.how p{margin:0;color:#d6c7ae}
+#close{background:var(--dust);color:var(--rk);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:700 clamp(50px,6vw,92px)/.9 "Barlow Condensed";margin:0 0 20px}.letter p{font-size:18px;color:#4a3a30}
+.sig{font:700 40px "Barlow Condensed";color:#b85d10;margin-top:22px}.wh{color:#6d5a4a;font-size:14px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#6d5a4a}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:32vh}#fuel{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fact{grid-template-columns:110px 1fr}.fact b{font-size:38px}.bar small{display:none}#hero{align-items:flex-end;padding-bottom:8vh}}
 </style></head><body>
+<div id="ld"><b>PIT LIVE</b></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1500)</script>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="strip" aria-hidden="true"><span>PIT LIVE · <b id="s1">0</b> trips today</span><span><b id="s2">0</b> t moved</span><span>Crusher <b>running</b></span><span class="r" id="s3">0 breakdowns</span><span>Concept by The Beyond Horizon for SK Khetan Group. Not affiliated. Sample data.</span></div>
+<div class="bar" id="bar"><b>PIT <i>LIVE</i></b><small>A concept by The Beyond Horizon for SK Khetan Group. Not affiliated. Machines, trips, fuel and numbers are sample data.</small></div>
 
-<section id="a" data-scene="a"><div>
- <h1>Every truck.<br><em>One</em> screen.</h1>
- <p>Mining for Hindustan Zinc, roads, crushers, a school and hotels. Today each site reports in its own way. Here is the whole group, live.</p>
+<section id="hero" data-scene="hero"><div>
+ <h1 class="Bc">Every trip.<br><span>Every litre.</span></h1>
+ <p>A working concept of one screen for the pit, the crushers and the head office. Each dumper's trips, tonnes, diesel and breakdowns, counted as the shift runs instead of on paper the next morning.</p>
+ <a class="btn" href="#room">Run a shift</a> <a class="btn o" href="#fuel">Check the diesel</a>
 </div></section>
 
-<section id="b" data-scene="b"><div class="panel">
- <h2>Tap any dumper.</h2><p>Each truck reports trips, tonnage, diesel and machine hours through the shift. A breakdown shows up here before anyone phones it in.</p>
- <div class="tk"><div>Truck<b id="tn">select</b></div><div>Trips today<b id="tt">0</b></div><div>Tonnes<b id="tg">0</b></div><div>Diesel, litres<b id="td">0</b></div></div>
- <div class="alert" id="al">DMP 14 stopped at bench 3 for 12 minutes. Hydraulic fault. Fitter Ramesh assigned, photo uploaded.</div>
+<section id="facts" class="pad" data-scene="facts"><div class="facts">
+ <div class="k">What SK Khetan Group runs</div><h2 class="Bc rv">Many sites. <span>One group.</span></h2>
+ <div class="fact rv"><b>Mining</b><p>contract mining work for Hindustan Zinc, with dumpers and excavators on shift.</p></div>
+ <div class="fact rv"><b>Crushers</b><p>crushing plants that need steady feed from the pit.</p></div>
+ <div class="fact rv"><b>Roads</b><p>road construction with its own fleet and material.</p></div>
+ <div class="fact rv"><b>More</b><p>a school and hotels, each with its own books.</p></div>
 </div></section>
 
-<section id="c" data-scene="c"><div class="panel">
- <h2>Now the group.</h2><p>Tap a business to fly there. The numbers come from the same phones and machines, every day, with no Excel in between.</p>
- <ul class="sites" id="sites"></ul>
+<section id="miss" class="pad" data-scene="miss"><div class="wrap">
+ <div class="k">Where the money leaks</div><h2 class="Bc rv">Paper slips <span>cost tonnes.</span></h2>
+ <ol class="ms" id="ms">
+  <li><b>Trips counted by hand</b><p>A tally sheet at the weighbridge and a different number in the bill to the client.</p></li>
+  <li><b>Diesel without a match</b><p>Fuel issued to a dumper that made fewer trips than the litres say.</p></li>
+  <li><b>Breakdowns found late</b><p>A dumper stands idle for three hours before the workshop hears about it.</p></li>
+  <li><b>Head office sees it tomorrow</b><p>Shift numbers arrive in a spreadsheet the next day, after the money is gone.</p></li>
+ </ol>
 </div></section>
 
-<section id="d"><div class="letter">
- <h2>We would like to build SK Khetan's control screen.</h2>
- <p>Trips, tonnage and machine hours for each site through the day. Breakdowns and diesel flagged the same day. Daily site reports from a phone, with photos. Built around how your sites actually run, and looked after by the same team for years, led by our CTO from IIT Roorkee who writes the code himself.</p>
- <p style="font:400 30px 'Archivo Black';color:var(--red);margin-top:24px">THE BEYOND HORIZON</p>
-</div><p class="fine">Concept by The Beyond Horizon. Not affiliated with SK Khetan Group or Hindustan Zinc. Trucks, sites and numbers are sample data.</p></section>
+<section id="room" data-scene="room" aria-label="Shift control room, interactive">
+ <div class="k">Shift control. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>One 12 hour shift</h3><p class="s">Eight sample dumpers on the haul road.</p>
+   <div class="row"><span>GPS trip count at pit and crusher</span><button class="sw" id="gp" role="switch" aria-checked="false" aria-label="GPS trip count"></button></div>
+   <div class="row"><span>Diesel issue matched to trips</span><button class="sw" id="ds" role="switch" aria-checked="false" aria-label="Diesel match"></button></div>
+   <div class="row"><span>Breakdown alert to workshop</span><button class="sw" id="bd" role="switch" aria-checked="false" aria-label="Breakdown alert"></button></div>
+   <div class="row"><span>Live sheet for head office</span><button class="sw" id="ho" role="switch" aria-checked="false" aria-label="Head office sheet"></button></div>
+   <button class="btn" id="go" style="width:100%;margin-top:14px">Start the shift</button>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="hr">0h</b><small>shift hour</small></div><div><b id="tr">0</b><small>trips</small></div><div><b id="tn">0</b><small>tonnes hauled</small></div><div><b id="lt">0</b><small>litres per 100 t</small></div></div>
+   <canvas class="ch" id="ch" width="680" height="240" aria-label="Trips by hour"></canvas>
+   <ul class="lg" id="lg"><li><b>0h</b>Shift waiting to start.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="fuel" class="pad" data-scene="fuel">
+ <div></div>
+ <div><div class="k">The diesel check</div><h2 class="Bc rv">Litres against <span>trips.</span></h2>
+  <p style="color:#d6c7ae">Pick a dumper and set the diesel issued this shift. The check compares it with the trips it made. Sample figures.</p>
+  <select id="dp" aria-label="Dumper"><option value="0">DT 07, 22 trips, 1.6 km haul</option><option value="1">DT 12, 18 trips, 2.1 km haul</option><option value="2">DT 15, 9 trips, broke down at 4h</option></select>
+  <label style="display:block;margin-top:14px">Diesel issued <b id="dl">160</b> litres<input type="range" id="dr" min="60" max="260" value="160"></label>
+  <div class="fq" id="fq"></div>
+ </div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with SK Khetan Group</div><h2 class="Bc rv">Beyond <span>the pit.</span></h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Bill from the data</b><p>The monthly bill to the client built from counted trips, not tally sheets.</p></div>
+  <div class="idea rv"><b>Parts before failure</b><p>Machine hours tell the workshop which dumper needs service next week.</p></div>
+  <div class="idea rv"><b>Crusher feed plan</b><p>Pit output and crusher capacity on one plan for each shift.</p></div>
+  <div class="idea rv"><b>Group view</b><p>Mining, roads, crushers, school and hotels on one owner's screen.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture SK Khetan Group in 2030</div><h2 class="Bc rv">The contractor <span>with proof.</span></h2>
+ <div class="tl rv"><div><b>2027</b><p>Every trip and litre counted live.</p></div><div><b>2028</b><p>Breakdowns caught before the shift loses an hour.</p></div><div><b>2029</b><p>Bids priced from its own real cost per tonne.</p></div><div><b>2030</b><p>The contractor big mines pick for the numbers.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="Bc rv">A tech team <span>that stays.</span></h2>
+ <div class="how rv"><div><b>One pit first</b><p>Trips and diesel for one site, checked against your own tally for a month.</p></div><div><b>Then every site</b><p>Crushers, roads and head office on the same screen.</p></div><div><b>For years</b><p>The same team, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to build Pit Live for SK Khetan Group.</h2>
+ <p>Trips, tonnes, diesel and breakdowns for every machine, seen as the shift runs, from the pit to the head office.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Flutter and Next.js. A nine stage system we built runs in production on a factory floor every day.</p>
+ <div class="sig">Divyansh Sharma</div><div class="wh">CEO, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for SK Khetan Group by The Beyond Horizon. Not affiliated. Business lines come from public information. Machines, trips, fuel and numbers are sample data.</p></section>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="bh-kit.js"></script>
 <script>
-const SITES=[['Zinc mine, pit 2','1,840 t today',[0,0,0]],['Road project, NH 48','3.2 km laid this week',[-46,0,-20]],['Crusher, Rajsamand','612 t crushed',[38,0,-26]],['School campus','Buses on time, 14 of 14',[-30,0,34]],['Hotels','92 percent rooms filled',[40,0,30]]];
-let focus=0;
-const B=BH.init({bg:0xe6b27a,fog:[70,190],sky:0xfff0d8,ground:0x8a5a2a,hemi:1.2,sun:1.8,exposure:1.05,start:[40,40,50],
- cams:{a:t=>[[38+Math.sin(t*.1)*5,30,40],[0,-6,0]],b:[[22,22,26],[4,-6,0]],c:()=>{const p=SITES[focus][2];return focus?[[p[0]+18,20,p[2]+22],[p[0],0,p[2]]]:[[0,90,70],[0,-4,0]]}}});
-if(B){const S=B.S,M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.95,flatShading:true},o||{}));
- // terrain with stepped pit
- const g=new THREE.PlaneGeometry(240,240,120,120);g.rotateX(-Math.PI/2);const P=g.attributes.position;
- for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i),r=Math.hypot(x,z*1.2);let y=0;if(r<26){y=-Math.ceil((26-r)/4)*2.2}y+=Math.sin(x*.08)*Math.cos(z*.07)*.6*(r>26?1:0);P.setY(i,y)}
- g.computeVertexNormals();const cols=[];for(let i=0;i<P.count;i++){const y=P.getY(i);const c=new THREE.Color(y<-1?0x9a6b45:0xd8a46a).lerp(new THREE.Color(0x6e4a2e),Math.min(1,-y/14));cols.push(c.r,c.g,c.b)}
- g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));S.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true})));
- // haul road spiral path
- const pts=[];for(let k=0;k<=80;k++){const u=k/80,a=u*Math.PI*3.4,r=6+u*20;pts.push(new THREE.Vector3(Math.cos(a)*r,-13+u*13+.3,Math.sin(a)*r/1.2))}
- pts.push(new THREE.Vector3(30,.3,-14),new THREE.Vector3(38,.3,-24));const road=new THREE.CatmullRomCurve3(pts);
- S.add(new THREE.Mesh(new THREE.TubeGeometry(road,300,.7,4),M(0x5b3b22)));
- // crusher
- const cr=new THREE.Group();const c1=new THREE.Mesh(new THREE.BoxGeometry(6,5,5),M(0x0a2142));c1.position.y=2.5;cr.add(c1);const c2=new THREE.Mesh(new THREE.CylinderGeometry(.1,3,4,4),M(0xf5b43c));c2.position.set(-4,2,0);cr.add(c2);
- const cv=new THREE.Mesh(new THREE.BoxGeometry(12,.4,1),M(0x333a44));cv.position.set(5,4,0);cv.rotation.z=.35;cr.add(cv);cr.position.set(40,0,-26);S.add(cr);
- // trucks
- const trucks=[];for(let i=0;i<9;i++){const t=new THREE.Group();const bd=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.2,1.6),M(0xf5b43c,{flatShading:false,roughness:.6}));bd.position.y=1.2;t.add(bd);
-  const cab=new THREE.Mesh(new THREE.BoxGeometry(.9,1,1.5),M(0x03132b));cab.position.set(1.5,1.3,0);t.add(cab);
-  const load=new THREE.Mesh(new THREE.DodecahedronGeometry(.75,0),M(0x7d5a3a));load.position.set(-.3,2,0);load.scale.y=.6;t.add(load);
-  for(const x of[-.8,.9])for(const z of[-.8,.8]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.4,10),M(0x111111));w.rotation.x=Math.PI/2;w.position.set(x,.45,z);t.add(w)}
-  const halo=BH.sprite(0xf5b43c,4);halo.position.y=3.4;halo.material.opacity=0;t.add(halo);
-  t.userData={u:i/9,dir:i%2?1:-1,id:'DMP '+(10+i),trips:8+((i*5)%9),tons:0,dsl:120+i*14,halo,load,broken:i===4};t.userData.tons=t.userData.trips*35;S.add(t);trucks.push(t)}
- // other group sites
- const icons=[];const mk=(p,f)=>{const gg=new THREE.Group();f(gg);gg.position.set(...p);S.add(gg);const pin=BH.sprite(0x03132b,7);pin.position.set(p[0],12,p[2]);S.add(pin);icons.push(pin);return gg};
- mk(SITES[1][2],gg=>{const r=new THREE.Mesh(new THREE.BoxGeometry(40,.3,4),M(0x2d2d2d));gg.add(r);for(let k=0;k<6;k++){const l=new THREE.Mesh(new THREE.BoxGeometry(2,.32,.3),M(0xffffff));l.position.x=-15+k*6;gg.add(l)}const rl=new THREE.Mesh(new THREE.CylinderGeometry(1,1,3,16),M(0xf5b43c));rl.rotation.x=Math.PI/2;rl.position.set(6,1,0);gg.add(rl)});
- mk(SITES[3][2],gg=>{const b=new THREE.Mesh(new THREE.BoxGeometry(14,5,6),M(0xeef2f7));b.position.y=2.5;gg.add(b);const f=new THREE.Mesh(new THREE.PlaneGeometry(16,10),M(0x4f8a3a));f.rotation.x=-Math.PI/2;f.position.set(0,.05,9);gg.add(f)});
- mk(SITES[4][2],gg=>{for(let k=0;k<3;k++){const b=new THREE.Mesh(new THREE.BoxGeometry(5,8+k*3,5),M(0xfff4e2));b.position.set(k*6-6,(8+k*3)/2,0);gg.add(b)}const pool=new THREE.Mesh(new THREE.BoxGeometry(8,.2,4),M(0x3fa7d6,{roughness:.2}));pool.position.set(0,.1,6);gg.add(pool)});
- let trips=0,tons=0,sel=null;
- const show=t=>{sel=t;const d=t.userData;document.getElementById('tn').textContent=d.id;document.getElementById('tt').textContent=d.trips;document.getElementById('tg').textContent=d.tons.toLocaleString('en-IN');document.getElementById('td').textContent=d.dsl;document.getElementById('al').style.display=d.broken?'block':'none'};
- addEventListener('pointerdown',e=>{if(BH.SC!=='b'||e.target.closest('.panel'))return;const o=BH.pick(e,trucks);if(!o)return;let t=o;while(t.parent&&!t.userData.id)t=t.parent;if(t.userData.id)show(t)});
- addEventListener('pointermove',e=>{document.body.style.cursor=BH.SC==='b'&&!e.target.closest('.panel')&&BH.pick(e,trucks)?'pointer':''},{passive:true});
- const ul=document.getElementById('sites');SITES.forEach((s,i)=>{const li=document.createElement('li');li.tabIndex=0;li.innerHTML=`${s[0]}<b>${s[1]}</b>`;if(i===0)li.className='on';li.onclick=li.onkeydown=ev=>{if(ev.type==='keydown'&&ev.key!=='Enter')return;focus=i;[...ul.children].forEach((x,j)=>x.className=j===i?'on':'')};ul.appendChild(li)});
- let acc=0;
- BH.loop((dt,t,sc)=>{
-  trucks.forEach(tk=>{const d=tk.userData;const stop=d.broken&&sc==='b';if(!stop){d.u+=dt*.025*d.dir;if(d.u>1){d.u=0}if(d.u<0){d.u=1}}
-   const p=road.getPointAt(Math.min(1,Math.max(0,d.u))),q=road.getPointAt(Math.min(1,Math.max(0,d.u+.004*d.dir)));tk.position.copy(p);tk.lookAt(q);tk.rotateY(-Math.PI/2);
-   d.load.visible=d.dir>0;d.halo.material.opacity=(tk===sel?.9:0)+(stop?.6+.4*Math.sin(t*6):0);d.halo.material.color.set(stop?0xed1c24:0xf5b43c)});
-  acc+=dt;if(acc>1.4){acc=0;trips++;tons+=35;document.getElementById('s1').textContent=212+trips;document.getElementById('s2').textContent=(7420+tons).toLocaleString('en-IN');document.getElementById('s3').textContent=sc==='b'||sc==='c'?'1 breakdown, DMP 14':'0 breakdowns'}
-  icons.forEach((p,i)=>{p.material.opacity=sc==='c'?.8:0;p.material.color.set(focus===i+1?0xed1c24:0x03132b)})});
+const $=s=>document.querySelector(s);
+const S={gp:false,ds:false,bd:false,ho:false,run:false,h:0,t:0,tr:0,tn:0,lit:0,hist:[],ms:0,down:-1,d:0,dl:160};
+['gp','ds','bd','ho'].forEach(k=>{$('#'+k).onclick=()=>{S[k]=!S[k];$('#'+k).setAttribute('aria-checked',S[k])}});
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>${S.h}h</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,680,240);cx.fillStyle='#b8a68c';cx.font='17px "IBM Plex Sans"';cx.fillText('trips each hour, sample',12,24);S.hist.forEach((v,i)=>{const x=16+i*55,h=v/30*170;cx.fillStyle=v<16?'#e0523a':'#f28c28';cx.fillRect(x,215-h,40,h)})}chart();
+$('#go').onclick=()=>{if(S.run)return;Object.assign(S,{run:true,h:0,t:0,tr:0,tn:0,lit:0,hist:[],down:-1});$('#lg').innerHTML='';lg(['gp','ds','bd','ho'].filter(k=>S[k]).length+' of 4 tools on. Shift starts.');chart()};
+function hour(){S.h++;if(S.h===3)S.down=3;let lost=0;if(S.down>=0){lost=S.bd?(S.h<=3?1:0):(S.h<=6?1:0);if(lost===0&&S.down>=0){lg(S.bd?'DT 15 back on the road. Workshop reached it in 40 minutes.':'DT 15 found standing after three hours.',!S.bd);S.down=-2}}
+ const trips=Math.round((8-lost)*(2.6+Math.random()*.6)*(S.gp?1:.92));const counted=S.gp?trips:Math.round(trips*(.9+Math.random()*.08));S.hist.push(counted);S.tr+=counted;S.tn+=counted*25;S.lit+=trips*25*(S.ds?.62:.78);
+ $('#hr').textContent=S.h+'h';$('#tr').textContent=S.tr;$('#tn').textContent=S.tn.toLocaleString('en-IN');$('#lt').textContent=Math.round(S.lit/S.tn*100);chart();
+ if(S.h===3)lg('DT 15 stopped on the ramp. Hydraulic hose.',true);
+ if(S.h===2)lg(S.gp?'Trips matched at pit and crusher gates. No tally gap.':'Weighbridge tally 3 trips short of the dispatcher sheet.',!S.gp);
+ if(S.h===5)lg(S.ds?'DT 12 drew 40 litres more than its trips need. Flagged.':'Diesel issued from the bowser. No one checks it against trips.',!S.ds);
+ if(S.h===8&&S.ho)lg('Head office saw the shift live. No next day spreadsheet.');
+ if(S.h>=12){S.run=false;lg(`Shift done. ${S.tr} trips, ${S.tn.toLocaleString('en-IN')} t, ${Math.round(S.lit/S.tn*100)} L per 100 t.`)}}
+const DP=[[22,1.6],[18,2.1],[9,1.8]];function fuel(){const [t,km]=DP[S.d];const need=Math.round(t*km*2*3.1);const gap=S.dl-need;$('#dl').textContent=S.dl;$('#fq').innerHTML=`<div class="l"><span>Trips counted</span><b>${t}</b></div><div class="l"><span>Diesel these trips need</span><b>${need} L</b></div><div class="l"><span>Diesel issued</span><b>${S.dl} L</b></div><div class="v ${gap>20?'bad':'okk'}">${gap>20?gap+' litres unexplained':'Matches the trips'}</div>`}fuel();
+$('#dp').onchange=e=>{S.d=+e.target.value;fuel()};$('#dr').oninput=e=>{S.dl=+e.target.value;fuel()};
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.ms=[...$('#ms').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#ms li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0x2b211c,fog:[50,140],sky:0xe9b98a,ground:0x6b4a36,hemi:.9,sun:2,env:['#fff2dc','#f2c48a','#a8764a','#4a3426','#1e1612'],start:[0,22,40],
+ cams:{hero:t=>[[Math.sin(t*.1)*6+4,20,34],[4,0,0]],facts:[[0,22,36],[0,0,0]],miss:[[0,22,36],[0,0,0]],room:()=>BH.mob?[[0,34,44],[0,0,0]]:[[0,26,36],[0,-1,0]],fuel:[[0,22,36],[0,0,0]],ideas:[[0,22,36],[0,0,0]],y30:[[0,22,36],[0,0,0]],how:[[0,22,36],[0,0,0]]}});
+if(B){const Sc=B.S;
+ const P=new THREE.Group();Sc.add(P);
+ // terraced pit: stacked rings stepping down
+ const benchC=[0x8a6448,0x7a5640,0x6c4a36,0x5e402e,0x503626];for(let i=0;i<5;i++){const r=13-i*2.3;const ring=new THREE.Mesh(new THREE.CylinderGeometry(r,r-1.1,1.6,48,1,true),new THREE.MeshStandardMaterial({color:benchC[i],roughness:1,side:THREE.DoubleSide,flatShading:true}));ring.position.y=-i*1.6-.8;P.add(ring);const ledge=new THREE.Mesh(new THREE.RingGeometry(r-1.1,r-1.1+1.2,48),new THREE.MeshStandardMaterial({color:0x9a7456,roughness:1,side:THREE.DoubleSide}));ledge.rotation.x=-Math.PI/2;ledge.position.y=-i*1.6-1.6;P.add(ledge)}
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(2.2,32),new THREE.MeshStandardMaterial({color:0x4a7a8a,roughness:.3,metalness:.2}));floor.rotation.x=-Math.PI/2;floor.position.y=-8;P.add(floor);
+ const rim=new THREE.Mesh(new THREE.RingGeometry(13,15.5,48),new THREE.MeshStandardMaterial({color:0xa8805c,roughness:1,side:THREE.DoubleSide}));rim.rotation.x=-Math.PI/2;rim.position.y=.01;P.add(rim);
+ // spiral ramp path
+ const path=t=>{const a=t*Math.PI*2*2.2;const r=12.4-t*10.6;return new THREE.Vector3(Math.cos(a)*r,-t*7.8+.15,Math.sin(a)*r)};
+ // excavator at bottom
+ const yel=new THREE.MeshStandardMaterial({color:0xf2a628,roughness:.5});const dk=new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:.8});
+ const ex=new THREE.Group();const tr=new THREE.Mesh(new THREE.BoxGeometry(1.8,.4,1.4),dk);tr.position.y=.2;ex.add(tr);const cab=new THREE.Mesh(new THREE.BoxGeometry(1.4,.9,1.1),yel);cab.position.y=.85;ex.add(cab);const arm=new THREE.Group();arm.position.set(.6,1.1,0);const boom=new THREE.Mesh(new THREE.BoxGeometry(2.2,.22,.22),yel);boom.position.x=1.1;arm.add(boom);const bk=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.6),dk);bk.position.set(2.2,-.3,0);arm.add(bk);ex.add(arm);ex.position.set(-.6,-8,0);P.add(ex);
+ // crusher at rim
+ const cr=new THREE.Group();const hop=new THREE.Mesh(new THREE.CylinderGeometry(1.4,.6,1.6,4),new THREE.MeshStandardMaterial({color:0x7d8a90,metalness:.5,roughness:.5}));hop.position.y=2.4;cr.add(hop);const tow=new THREE.Mesh(new THREE.BoxGeometry(2,1.8,2),new THREE.MeshStandardMaterial({color:0x5c6a70,roughness:.6}));tow.position.y=.9;cr.add(tow);const belt=new THREE.Mesh(new THREE.BoxGeometry(5,.15,.5),dk);belt.position.set(3.4,1.3,0);belt.rotation.z=.25;cr.add(belt);const pile=new THREE.Mesh(new THREE.ConeGeometry(1.6,1.6,10),new THREE.MeshStandardMaterial({color:0x9b9b92,roughness:1,flatShading:true}));pile.position.set(6.2,.8,0);cr.add(pile);cr.position.set(15,0,-6);P.add(cr);
+ // dumpers
+ const D=[];for(let i=0;i<8;i++){const g=new THREE.Group();const bed=new THREE.Mesh(new THREE.BoxGeometry(1.5,.6,1),yel);bed.position.set(-.2,.75,0);g.add(bed);const c=new THREE.Mesh(new THREE.BoxGeometry(.5,.55,.9),new THREE.MeshStandardMaterial({color:0xe9dcc6}));c.position.set(.75,.8,0);g.add(c);[[-.55,.45],[-.55,-.45],[.6,.45],[.6,-.45]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.22,14),dk);w.rotation.x=Math.PI/2;w.position.set(x,.28,z);g.add(w)});const load=new THREE.Mesh(new THREE.ConeGeometry(.55,.4,8),new THREE.MeshStandardMaterial({color:0x7a6a5a,flatShading:true}));load.position.set(-.2,1.2,0);g.add(load);const bc=BH.sprite(0xe0523a,1.4);bc.position.y=2;bc.visible=false;g.add(bc);g.userData={u:i/8,dir:i%2?1:-1,load,bc};P.add(g);D.push(g)}
+ const dust=[];for(let i=0;i<30;i++){const s=BH.sprite(0xd9b48a,1.2);s.material.opacity=.25;P.add(s);dust.push(s)}
+ BH.loop((dt,t,sc)=>{const room=sc==='room';
+  const PP={hero:[15,-1],facts:[-14,0],miss:[12,0],room:[0,0],fuel:[-11,0],ideas:[0,-60],y30:[0,-60],how:[0,-60]}[sc]||[0,-60];
+  P.position.x=BH.ease(P.position.x,BH.mob?0:PP[0],.06);P.position.y=BH.ease(P.position.y,BH.mob?(sc==='hero'?9:(room?0:-60)):PP[1],.06);P.rotation.y+=dt*.03;P.scale.setScalar(BH.mob?.42:(room?.62:.6));
+  const speed=room?(S.run?.08:.012):.03;
+  D.forEach((d,i)=>{const u=d.userData;const broken=room&&S.down>=0&&i===7;const flag=(sc==='miss'&&S.ms===3&&i===7)||broken||(sc==='fuel'&&i===S.d*2+1)||(room&&S.ds&&S.h>=5&&S.h<=6&&i===4);u.bc.visible=flag;u.bc.material.opacity=.5+.5*Math.sin(t*8);
+   if(!broken){u.u+=dt*speed*u.dir;if(u.u>1){u.u=1;u.dir=-1}if(u.u<0){u.u=0;u.dir=1}}
+   const p=path(u.u),q=path(Math.min(1,Math.max(0,u.u+.01*u.dir)));d.position.copy(p);d.lookAt(q.x,p.y,q.z);d.rotateY(-Math.PI/2);u.load.visible=u.dir<0;});
+  dust.forEach((s,i)=>{const d=D[i%8];s.position.set(d.position.x+Math.sin(t+i)*.6,d.position.y+.5+((t*.6+i*.13)%1)*1.4,d.position.z+Math.cos(t+i)*.6)});
+  arm.rotation.z=Math.sin(t*1.6)*.35;ex.rotation.y=Math.sin(t*.5)*.6;
+  if(S.run&&room){S.t+=dt;if(S.t>.9){S.t=0;hour()}}});
 }
 </script></body></html>
