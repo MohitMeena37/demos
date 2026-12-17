@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>The build counter. A concept for Kopi Web Design</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/young-serif/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree/700.css">
+<style>
+:root{--cm:#f6ecd9;--cf:#3b2418;--kg:#2f6f5e;--rd:#c8452f;--tl:#e9dcc2;--m:#7d6a5a;--ln:#e0cfae}
+*{box-sizing:border-box}html,body{margin:0;background:var(--cm);color:var(--cf);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.Y{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.02}
+#ld{position:fixed;inset:0;z-index:50;background:var(--cf);color:var(--cm);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld b{font:400 44px "Young Serif"}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:400 20px "Young Serif"}.bar b i{font-style:normal;color:var(--kg)}.bar small{font-size:12px;color:var(--m);max-width:50ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:700 13px Figtree;color:var(--kg);margin-bottom:14px}
+h2.Y{font-size:clamp(40px,5.4vw,86px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:center;padding:0 max(4vw,16px)}
+#hero h1{font-size:clamp(56px,7.8vw,130px);margin:0;max-width:9ch}#hero h1 span{color:var(--kg)}
+#hero p{max-width:40ch;font-size:19px;margin:18px 0 24px;color:#5a4334}
+.btn{display:inline-block;font:700 15px Figtree;background:var(--cf);color:var(--cm);border:0;border-radius:12px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.g{background:var(--kg)}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--rd);outline-offset:3px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:780px;margin-left:auto}.tiles div{background:#fffaf0;border:2px solid var(--ln);border-radius:16px;padding:18px}.tiles b{display:block;font:400 26px "Young Serif";color:var(--kg);margin-bottom:6px}.tiles p{margin:0;color:#5a4334;font-size:15px}
+#crunch .wrap{max-width:520px}.cq{list-style:none;margin:0;padding:0}.cq li{background:#fffaf0;border-radius:16px;padding:16px 18px;margin-bottom:10px;border:2px solid var(--ln);opacity:.3;transition:opacity .5s}.cq li.in{opacity:1}.cq b{font:400 22px "Young Serif";display:block}.cq p{margin:6px 0 0;color:#5a4334}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,330px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(255,250,240,.96);border:2px solid var(--ln);border-radius:20px;padding:18px}
+.pn h3{font:400 24px "Young Serif";margin:0 0 6px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--tl);border-radius:12px;padding:4px;margin:8px 0}.seg button{all:unset;text-align:center;padding:10px;border-radius:9px;cursor:pointer;font-weight:700;font-size:14px}.seg button.on{background:var(--cf);color:var(--cm)}.seg button:focus-visible{outline:3px solid var(--rd)}
+.q{list-style:none;margin:10px 0 0;padding:0;font-size:14px}.q li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-bottom:1px dashed var(--ln)}.q .ok{color:var(--kg);font-weight:700}.q .late{color:var(--rd);font-weight:700}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:var(--tl);border-radius:12px;padding:10px}.kp b{display:block;font:400 30px "Young Serif";font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:12px;background:var(--tl)}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:140px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px dashed var(--ln);animation:li .4s}.lg li b{color:var(--kg);margin-right:8px}.lg li.r b{color:var(--rd)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#day{display:grid;grid-template-columns:minmax(0,480px) 1fr;gap:4vw}
+.clock{font:400 60px "Young Serif";color:var(--kg)}.lanes{margin-top:14px}.lane{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;margin-bottom:8px;font-size:14px}.lane div{height:22px;border-radius:6px;background:var(--tl);position:relative;overflow:hidden}.lane i{position:absolute;top:0;bottom:0;background:var(--kg);border-radius:6px}.lane i.b{background:var(--rd)}
+.now{margin-top:12px;background:#fffaf0;border:2px solid var(--ln);border-radius:14px;padding:14px;min-height:76px}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:#fffaf0;border-radius:20px;padding:22px;border:2px solid var(--ln);transition:transform .4s}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:400 22px "Young Serif";margin:0 0 8px;color:var(--kg)}.idea p{margin:0;color:#5a4334;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tl div{background:var(--cf);color:var(--cm);border-radius:18px;padding:18px}.tl b{display:block;font:400 44px "Young Serif";color:#e9b44c}.tl p{margin:4px 0 0;color:#e5d6bd}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:400 24px "Young Serif";margin-bottom:8px}.how p{margin:0;color:#5a4334}
+#close{background:var(--kg);color:var(--cm);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:400 clamp(38px,5vw,68px)/1.02 "Young Serif";margin:0 0 20px}.letter p{font-size:18px;color:#e2efe9}
+.sig{font:400 32px "Young Serif";color:#f2c46a;margin-top:22px}.who{color:#cfe2da;font-size:14px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#b9d3c9}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:32vh}#day{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr}.how{grid-template-columns:1fr}.bar small{display:none}#hero{align-items:flex-end;padding-bottom:8vh}}
+</style></head><body>
+<div id="ld"><b>kopi o kosong</b></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1700)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>Kopi <i>Build Counter</i></b><small>A concept by The Beyond Horizon for Kopi Web Design. Not affiliated. Clients, sites and hours in the demo are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="Y">Say yes to <span>every SME</span> that walks in.</h1>
+ <p>Kopi Web Design keeps websites simple, affordable and easy for owners to work with. This is a working concept of a build counter behind it, so the next six enquiries all get a yes, under the Kopi name.</p>
+ <a class="btn" href="#room">Run a busy month</a> <a class="btn g" href="#day">See a Singapore day</a>
+</div></section>
+
+<section id="kopi" class="pad" data-scene="kopi"><div style="max-width:780px;margin-left:auto">
+ <div class="k">What Kopi promises</div><h2 class="Y rv">Clean sites that bring enquiries.</h2>
+ <div class="tiles rv"><div><b>Simple</b><p>No technical maze for the owner, just clear steps.</p></div><div><b>Affordable</b><p>Prices an SME can say yes to on the first call.</p></div><div><b>Easy to work with</b><p>One person they trust, who answers.</p></div></div>
+</div></section>
+
+<section id="crunch" class="pad" data-scene="crunch"><div class="wrap">
+ <div class="k">Where a one founder studio gets stuck</div><h2 class="Y rv">The fourth enquiry in a week.</h2>
+ <ol class="cq" id="cq">
+  <li><b>Yes, but in six weeks</b><p>The owner wanted it before Chinese New Year, and goes to the next studio.</p></li>
+  <li><b>Sales or build, not both</b><p>Every hour coding is an hour not meeting the next client for kopi.</p></li>
+  <li><b>Care work piles up</b><p>Small edits for old clients eat the week, and none of it is billed monthly.</p></li>
+  <li><b>Bigger asks get turned down</b><p>A booking system or a members area is too much for one pair of hands.</p></li>
+ </ol>
+</div></section>
+
+<section id="room" data-scene="room" aria-label="Build counter, interactive">
+ <div class="k">The build counter. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>Six enquiries this month</h3><p class="s">Sample Singapore SMEs, each wants a site in three weeks.</p>
+   <div class="seg" role="group" aria-label="Who builds"><button id="solo" class="on">Keith alone</button><button id="pod">Keith plus our pod</button></div>
+   <button class="btn" id="go" style="width:100%;margin-top:8px">Run four weeks</button>
+   <ul class="q" id="q"></ul>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="wk">W0</b><small>week</small></div><div><b id="live">0/6</b><small>sites live on time</small></div><div><b id="kh">0</b><small>Keith's hours on build</small></div><div><b id="rev">$0</b><small>sample revenue billed</small></div></div>
+   <canvas class="ch" id="ch" width="680" height="240" aria-label="Keith's hours by week"></canvas>
+   <ul class="lg" id="lg"><li><b>W0</b>Six enquiries in. Waiting to run.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="day" class="pad" data-scene="day">
+ <div><div class="k">A Singapore day</div><h2 class="Y rv">Brief at 6 pm, preview by 9 am.</h2>
+  <p style="color:#5a4334">Drag through a day in Singapore time. India is two and a half hours behind, so the pod works your afternoon and your evening.</p>
+  <input type="range" id="hr" min="8" max="23" value="9" step=".5" style="width:100%" aria-label="Hour in Singapore">
+  <div class="clock" id="clk">9.00 am</div>
+  <div class="lanes"><div class="lane"><span>Keith, Singapore</span><div><i style="left:6%;width:60%"></i></div></div><div class="lane"><span>Pod, India</span><div><i class="b" style="left:28%;width:62%"></i></div></div></div>
+  <div class="now" id="nw">Keith meets a bakery owner for kopi. The pod is not online yet.</div>
+ </div><div></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with Kopi</div><h2 class="Y rv">More than the homepage.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Care plans</b><p>A monthly plan for every past client, with edits, backups and speed checks done for you.</p></div>
+  <div class="idea rv"><b>Enquiry inbox</b><p>Form, WhatsApp and Google enquiries in one place for each SME, with replies tracked.</p></div>
+  <div class="idea rv"><b>Bookings and payments</b><p>PayNow and card bookings for clinics, salons and tuition centres.</p></div>
+  <div class="idea rv"><b>Owner dashboard</b><p>Each client sees visits and enquiries every month, so they renew.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture Kopi in 2030</div><h2 class="Y rv">The studio Singapore SMEs recommend over kopi.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every enquiry gets a yes and a date.</p></div><div><b>2028</b><p>Most clients on a monthly care plan.</p></div><div><b>2029</b><p>Bookings and apps, not only sites.</p></div><div><b>2030</b><p>The name owners pass along at the hawker centre.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="Y rv">Behind Kopi, never in front.</h2>
+ <div class="how rv"><div><b>Under your name</b><p>A mutual NDA first. We never contact your clients, and the code is yours on payment.</p></div><div><b>Start with one site</b><p>Send the next brief. You get a fixed price and a date before we build.</p></div><div><b>For years</b><p>The same team, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be Kopi's build team.</h2>
+ <p>Sites built to your designs on Singapore hours, updates and care plans for your existing clients, and extra hands on the weeks when several launches land together.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Next.js, Go and Flutter. A nine stage system we built runs in production every day.</p>
+ <div class="sig">Mohit Meena</div><div class="who">Co-founder, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Kopi Web Design by The Beyond Horizon. Not affiliated. Kopi's promise is taken from Keith Shengqi's public profile. Every client, site, hour and figure in the demo is sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const C=[['Ah Seng Bakery',3,1800],['Bright Minds Tuition',3,2200],['Joo Chiat Reno',3,2600],['CoolBreeze Aircon',2,1500],['Tanjong Dental',3,3200],['Mei Mei Florist',2,1600]];
+const S={pod:false,run:false,w:0,t:0,cr:0,hr:9};let cl=[];
+function reset(){cl=C.map((c,i)=>({n:c[0],due:c[1],p:c[2],prog:0,done:0,start:i*.4}))}reset();
+const seg=v=>{S.pod=v;$('#solo').classList.toggle('on',!v);$('#pod').classList.toggle('on',v)};$('#solo').onclick=()=>seg(false);$('#pod').onclick=()=>seg(true);
+function list(){$('#q').innerHTML=cl.map(c=>`<li><span>${c.n}</span><span class="${c.done?(c.done<=c.due?'ok':'late'):(S.w>c.due?'late':'')}">${c.done?(c.done<=c.due?'live W'+c.done:'late W'+c.done):Math.round(c.prog*100)+'%'}</span></li>`).join('')}list();
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>W${S.w}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+let hist=[];const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,680,240);cx.fillStyle='#7d6a5a';cx.font='17px Figtree';cx.fillText("Keith's hours on build each week. Line is a 40 hour week",12,24);cx.strokeStyle='#c8452f';cx.setLineDash([6,6]);cx.beginPath();cx.moveTo(0,220-40*3);cx.lineTo(680,220-40*3);cx.stroke();cx.setLineDash([]);
+ hist.forEach((h,i)=>{cx.fillStyle=h>40?'#c8452f':'#2f6f5e';cx.beginPath();cx.roundRect(40+i*150,220-h*3,90,h*3,10);cx.fill()})}chart();
+$('#go').onclick=()=>{if(S.run)return;S.run=true;S.w=0;S.t=0;reset();hist=[];$('#lg').innerHTML='';lg(S.pod?'Keith sells and reviews. The pod builds under the Kopi name.':'Keith sells, designs and builds every site himself.');list();chart()};
+function week(){S.w++;const cap=S.pod?3.4:1.25;let used=cap;let kh=0;
+ cl.filter(c=>!c.done).forEach(c=>{if(used<=0)return;const step=Math.min(used,.55);c.prog=Math.min(1,c.prog+step);used-=step;kh+=S.pod?step*6:step*36;if(c.prog>=1){c.done=S.w;lg(`${c.n} is live${c.done>c.due?', '+(c.done-c.due)+' weeks late':' on time'}.`,c.done>c.due)}});
+ if(!S.pod)kh+=8;hist.push(Math.min(70,Math.round(kh)));const live=cl.filter(c=>c.done&&c.done<=c.due).length,rev=cl.filter(c=>c.done).reduce((a,c)=>a+c.p,0);
+ $('#wk').textContent='W'+S.w;$('#live').textContent=live+'/6';$('#kh').textContent=hist.reduce((a,b)=>a+b,0);$('#rev').textContent='$'+rev.toLocaleString();list();chart();
+ if(!S.pod&&S.w===1)lg('Two owners asked for a date. Keith said six weeks. One went elsewhere.',true);if(S.pod&&S.w===1)lg('Three previews ready by Monday 9 am. Keith had kopi with two new owners.');
+ if(S.w>=4){S.run=false;lg(`Four weeks. ${live} of 6 live on time, $${rev.toLocaleString()} billed.`)}}
+const fmt=h=>{const H=Math.floor(h),m=h%1?'30':'00',ap=H>=12?'pm':'am',h12=((H+11)%12)+1;return `${h12}.${m} ${ap}`};
+const NW=[[8,'Keith answers two WhatsApp enquiries over breakfast.'],[9,'Keith meets a bakery owner for kopi. The pod is not online yet.'],[11.5,'The pod comes online in India. Yesterday\'s feedback is already being built.'],[14,'Overlap hours. A ten minute call on the tuition centre layout.'],[17,'Keith signs a new client. The pod ships the florist site to preview.'],[18,'Keith sends tonight\'s brief and goes home.'],[20,'The pod builds the brief while Singapore has dinner.'],[22,'Preview link and notes waiting in Keith\'s inbox for 9 am.']];
+$('#hr').oninput=e=>{S.hr=+e.target.value;$('#clk').textContent=fmt(S.hr);let t=NW[0][1];NW.forEach(n=>{if(S.hr>=n[0])t=n[1]});$('#nw').textContent=t};
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.cr=[...$('#cq').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#cq li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0xf6ecd9,fog:[50,140],sky:0xffffff,ground:0xe7d6b6,hemi:1.2,sun:1.5,env:['#ffffff','#fff4e0','#d9b98a','#6b4a33','#2a1a10'],start:[0,6,24],
+ cams:{hero:t=>[[Math.sin(t*.15)*2,6,24],[0,4.5,0]],kopi:[[0,6,24],[0,4.5,0]],crunch:[[0,6,24],[0,4.5,0]],room:()=>BH.mob?[[0,11,24],[0,4.2,0]]:[[0,7,19.5],[0,4.6,0]],day:[[0,6,24],[0,4.5,0]],ideas:[[0,6,24],[0,4.5,0]],y30:[[0,6,24],[0,4.5,0]],how:[[0,6,24],[0,4.5,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.4},o||{}));
+ const flo=new THREE.Mesh(new THREE.CircleGeometry(90,80),M(0xead9b9,{roughness:.95}));flo.rotation.x=-Math.PI/2;Sc.add(flo);
+ // kopitiam tile table
+ const tc=document.createElement('canvas');tc.width=tc.height=256;const tg=tc.getContext('2d');for(let y=0;y<8;y++)for(let x=0;x<8;x++){tg.fillStyle=(x+y)%2?'#2f6f5e':'#f4ead6';tg.fillRect(x*32,y*32,32,32)}const tt=new THREE.CanvasTexture(tc);tt.colorSpace=THREE.SRGBColorSpace;
+ const hero=new THREE.Group();Sc.add(hero);hero.scale.setScalar(1.25);
+ const table=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.2,.3,64),[M(0xd9c7a5),new THREE.MeshStandardMaterial({map:tt,roughness:.3}),M(0xd9c7a5)]);table.position.y=1.6;hero.add(table);
+ const leg=new THREE.Mesh(new THREE.CylinderGeometry(.25,.4,1.6,20),M(0x2a1a10,{metalness:.5}));leg.position.y=.8;hero.add(leg);
+ // cup: lathe profile
+ const prof=[[0,0],[.9,0],[1.0,.1],[1.05,.4],[1.25,1.6],[1.35,2.1],[1.28,2.12],[1.18,1.62],[.95,.45],[0,.42]].map(p=>new THREE.Vector2(p[0],p[1]));
+ const cup=new THREE.Mesh(new THREE.LatheGeometry(prof,64),M(0xfaf6ee,{roughness:.18}));const cupG=new THREE.Group();cupG.add(cup);
+ const band=new THREE.Mesh(new THREE.CylinderGeometry(1.31,1.29,.14,64,1,true),M(0x2f6f5e,{roughness:.3,side:THREE.DoubleSide}));band.position.y=1.85;cupG.add(band);
+ const kopi=new THREE.Mesh(new THREE.CircleGeometry(1.2,48),M(0x4a2a17,{roughness:.1,metalness:.1}));kopi.rotation.x=-Math.PI/2;kopi.position.y=1.9;cupG.add(kopi);
+ const crema=new THREE.Mesh(new THREE.RingGeometry(.5,1.18,48),M(0xb07a4a,{roughness:.2,transparent:true,opacity:.8}));crema.rotation.x=-Math.PI/2;crema.position.y=1.905;cupG.add(crema);
+ const hd=new THREE.Mesh(new THREE.TorusGeometry(.45,.12,16,40,Math.PI*1.2),M(0xfaf6ee,{roughness:.18}));hd.position.set(1.4,1.2,0);hd.rotation.z=-Math.PI*.6;cupG.add(hd);
+ const sau=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[1.9,0],[2.2,.22],[2.1,.26],[1.6,.12],[0,.1]].map(p=>new THREE.Vector2(p[0],p[1])),64),M(0xfaf6ee,{roughness:.2}));
+ const cupAll=new THREE.Group();cupAll.add(sau);cupG.position.y=.1;cupAll.add(cupG);cupAll.position.set(-1.4,1.75,.6);hero.add(cupAll);
+ const steam=[];for(let i=0;i<14;i++){const s=BH.sprite(0xffffff,1.2);s.material.blending=THREE.NormalBlending;s.userData.o=Math.random();hero.add(s);steam.push(s)}
+ // browser window assembling from blocks
+ const win=new THREE.Group();hero.add(win);win.position.set(2,5.2,-.5);win.rotation.y=-.35;
+ const frame=new THREE.Mesh(new THREE.BoxGeometry(5.2,3.6,.12),M(0x3b2418));win.add(frame);const scr=new THREE.Mesh(new THREE.PlaneGeometry(5,3.1),M(0xfffaf0,{roughness:.6}));scr.position.set(0,-.18,.07);win.add(scr);
+ [0xc8452f,0xe9b44c,0x2f6f5e].forEach((c,i)=>{const d=new THREE.Mesh(new THREE.CircleGeometry(.08,16),new THREE.MeshBasicMaterial({color:c}));d.position.set(-2.4+i*.22,1.6,.07);win.add(d)});
+ const blocks=[[0,.95,4.4,.35,0x2f6f5e],[-1.1,.1,2.1,1.1,0xe9dcc2],[1.1,.35,2.1,.5,0x3b2418],[1.1,-.15,1.4,.28,0xc8452f],[-1.4,-.95,1.3,.5,0xead9b9],[0,-.95,1.3,.5,0xead9b9],[1.4,-.95,1.3,.5,0xead9b9]].map(b=>{const m=new THREE.Mesh(new THREE.BoxGeometry(b[2],b[3],.08),M(b[4],{roughness:.5}));m.userData.home=new THREE.Vector3(b[0],b[1]-.18,.12);m.position.set(b[0]+(Math.random()-.5)*8,b[1]+4+Math.random()*3,2+Math.random()*2);win.add(m);return m});
+ // room: six site frames
+ const sites=C.map((c,i)=>{const g=new THREE.Group();const f=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.8,.1),M(0x3b2418));g.add(f);const s=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.55),M(0xfffaf0));s.position.z=.06;g.add(s);
+  const bars=[0,1,2,3].map(k=>{const b=new THREE.Mesh(new THREE.BoxGeometry(k?1:2.2,.28,.06),M(k===0?0x2f6f5e:k===3?0xc8452f:0xe9dcc2));b.position.set(k?-.6+(k-1)*.6:0,.55-k*.36,.1);b.scale.set(.001,1,1);g.add(b);return b});
+  g.position.set(-3.3+(i%3)*3.3,i<3?6.2:3.4,-2);Sc.add(g);g.userData.bars=bars;return g});
+ const pod=[];for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.18,20,14),M(0xc8452f,{emissive:0xc8452f,emissiveIntensity:.3}));Sc.add(m);pod.push(m)}
+ const keith=new THREE.Mesh(new THREE.SphereGeometry(.24,20,14),M(0x2f6f5e,{emissive:0x2f6f5e,emissiveIntensity:.3}));Sc.add(keith);
+ let asm=0;
+ BH.loop((dt,t,sc)=>{const room=sc==='room';
+  const HP={hero:[5,0],kopi:[-7,0],crunch:[7,0],day:[7,0],ideas:[0,-30],y30:[0,-30],how:[0,-30]}[sc]||[0,-30];const hx=BH.mob?0:HP[0],hz=room?-30:(BH.mob&&sc!=='hero'?-30:HP[1]);
+  hero.position.x=BH.ease(hero.position.x,hx,.08);hero.position.z=BH.ease(hero.position.z,hz,.05);hero.position.y=BH.mob&&sc==='hero'?BH.ease(hero.position.y,5.5,.05):BH.ease(hero.position.y,0,.05);hero.visible=!room;hero.rotation.y=Math.sin(t*.25)*.25+(hx<0?.3:-.2);
+  asm=Math.min(1,asm+dt*.35);blocks.forEach((b,i)=>{const k=Math.max(0,Math.min(1,asm*2.2-i*.18));const fall=sc==='crunch'&&i>=S.cr+2?1:0;b.position.lerp(fall?new THREE.Vector3(b.userData.home.x,-2.2-i*.2,1.6):b.userData.home,.06*(k>0?1:0))});
+  steam.forEach((s,i)=>{const u=(t*.25+s.userData.o)%1;s.position.set(-1.4+Math.sin(u*6+i)*.3,4+u*3.5,.6);s.material.opacity=.45*(1-u)*Math.min(1,u*4);s.scale.setScalar(.8+u*2)});
+  kopi.rotation.z+=dt*.2;crema.rotation.z-=dt*.3;
+  sites.forEach((g,i)=>{g.visible=room;if(!room)return;const c=cl[i];g.userData.bars.forEach((b,k)=>{b.scale.x=BH.ease(b.scale.x,Math.max(.001,Math.min(1,c.prog*4-k)),.1)});g.rotation.y=Math.sin(t*.4+i)*.08;g.position.y+=(((i<3?6.2:3.4)+(c.done?.3:0))-g.position.y)*.05;
+   g.children[0].material.color.setHex(c.done?(c.done<=c.due?0x2f6f5e:0xc8452f):(S.w>c.due?0xc8452f:0x3b2418))});
+  pod.forEach((p,i)=>{p.visible=room&&S.pod;if(!p.visible)return;const tgt=sites[(i+Math.floor(t*.5))%6].position;p.position.lerp(new THREE.Vector3(tgt.x+Math.cos(t*2+i)*1.3,tgt.y+Math.sin(t*3+i)*.8,tgt.z+1),.04)});
+  keith.visible=room;if(room){const k=Math.floor(t*.4)%6;keith.position.lerp(new THREE.Vector3(sites[k].position.x,sites[k].position.y-1.1,-1),.03)}
+  if(S.run&&room){S.t+=dt;if(S.t>1.8){S.t=0;week()}}});
+}
+</script></body></html>
