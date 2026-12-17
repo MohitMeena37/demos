@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>The plus behind the plus. A build pod concept for Howatson+Company</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/600-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/600.css">
+<style>
+:root{--k:#0b0b0c;--c:#f3efe6;--y:#ffd21f;--r:#ff4b3a;--g:#2fbf71;--m:#8a857a;--ln:#d9d2c3}
+*{box-sizing:border-box}html,body{margin:0;background:var(--c);color:var(--k);font:17px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.F{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.03em;line-height:.95}.Fi{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600}
+#ld{position:fixed;inset:0;z-index:50;background:var(--k);color:var(--c);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}
+#ld b{font:700 120px Fraunces;color:var(--y);display:inline-block;animation:sp 1.4s cubic-bezier(.6,0,.2,1) infinite}@keyframes sp{to{transform:rotate(180deg)}}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:700 20px Fraunces}.bar b i{color:var(--y);-webkit-text-stroke:1px var(--k);font-style:normal}.bar small{font-size:12px;color:var(--m);max-width:50ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}
+.k{font:600 13px "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin-bottom:14px}
+h2.F{font-size:clamp(46px,6.4vw,104px);margin:0 0 24px}
+.rv{opacity:0;transform:translateY(26px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 8vh}
+#hero h1{font-size:clamp(56px,8.6vw,150px);margin:0;max-width:11ch}#hero h1 em{font-family:Fraunces;font-style:italic;font-weight:600;background:var(--y);padding:0 .12em}
+.ln{display:block;overflow:hidden}.ln>span{display:block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}.ready .ln>span{transform:none}.ready .ln:nth-child(2)>span{transition-delay:.1s}.ready .ln:nth-child(3)>span{transition-delay:.2s}
+#hero p{max-width:44ch;font-size:19px;margin:18px 0 22px}
+.btn{display:inline-block;font:600 16px "Space Grotesk";background:var(--k);color:var(--c);border:0;padding:15px 24px;cursor:pointer;text-decoration:none;border-radius:999px;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}.btn.y{background:var(--y);color:var(--k)}.btn:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+/* year wall */
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--k)}
+.wall div{padding:22px 18px 22px 0;border-bottom:1px solid var(--ln)}.wall b{display:block;font:700 clamp(56px,6vw,96px)/1 Fraunces;letter-spacing:-.04em}.wall span{color:#4b473f;font-size:15px}
+.quote{margin-top:34px;max-width:860px;font:600 italic clamp(24px,2.6vw,36px)/1.25 Fraunces}.quote small{display:block;font:400 14px "Space Grotesk";color:var(--m);margin-top:10px;font-style:normal}
+/* hurt */
+#hurt{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:6vw}
+.hl{list-style:none;margin:0;padding:0}.hl li{display:grid;grid-template-columns:70px 1fr;padding:22px 0;border-top:2px solid var(--k);opacity:.3;transition:opacity .5s}.hl li.in{opacity:1}
+.hl .n{font:700 44px Fraunces;color:var(--r)}.hl b{font-size:21px}.hl p{margin:6px 0 0;color:#4b473f}.hl .fx{margin-top:8px;background:var(--y);display:inline;padding:1px 6px;font-size:15px}
+/* control room */
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh;color:var(--c)}#room .k{color:var(--k)!important}
+#room .k{color:#a29d90}
+.cr{display:grid;grid-template-columns:minmax(0,320px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(20,20,22,.9);backdrop-filter:blur(8px);border:1px solid #2a2a2e;border-radius:18px;padding:18px}
+.pn h3{font:700 28px Fraunces;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #2a2a2e;font-size:15px}
+input[type=range]{accent-color:var(--y);width:140px}
+.tog{display:flex;background:#1d1d20;border-radius:999px;padding:4px;margin-top:10px}.tog button{flex:1;border:0;background:none;color:#a29d90;font:600 14px "Space Grotesk";padding:10px;border-radius:999px;cursor:pointer}.tog button[aria-pressed=true]{background:var(--y);color:var(--k)}
+.run{width:100%;margin-top:14px;font:700 26px Fraunces;background:var(--c);color:var(--k);border:0;padding:14px;border-radius:14px;cursor:pointer}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kp div{border:1px solid #2a2a2e;border-radius:12px;padding:10px}.kp b{display:block;font:700 40px/1 Fraunces;font-variant-numeric:tabular-nums}.kp small{color:#a29d90;font-size:12px}.kp .bad b{color:var(--r)}.kp .ok b{color:var(--g)}.kp .yy b{color:var(--y)}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:10px;background:#141416}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:140px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px dashed #2a2a2e;animation:li .4s}.lg li b{color:var(--y);margin-right:8px;font-weight:600}.lg li.r b{color:var(--r)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+.wk{font:700 54px Fraunces;color:var(--y)}
+/* handover */
+#hand{display:grid;grid-template-columns:1fr minmax(0,460px);gap:4vw}
+.steps{list-style:none;margin:0;padding:0}.steps li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:14px;border:2px solid var(--k);border-radius:16px;margin-bottom:10px;background:var(--c);cursor:pointer;transition:background .3s,transform .3s}
+.steps li.on{background:var(--y);transform:translateX(-6px)}.steps li.dn{background:#e7e1d2}.steps li .n{font:700 30px Fraunces}.steps li small{display:block;color:#4b473f;font-size:14px}
+.steps li:focus-visible{outline:3px solid var(--r)}
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{border:2px solid var(--k);border-radius:20px;padding:22px;background:var(--c);transition:transform .4s,background .4s}.idea:hover{transform:rotate(-1.5deg) translateY(-6px);background:var(--y)}
+.idea b{display:block;font:700 28px/1 Fraunces;margin:14px 0 8px}.idea p{margin:0;color:#4b473f;font-size:15px}.pl{font:700 40px Fraunces;color:var(--r)}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--k)}.tl div{padding:18px 18px 0 0}.tl b{display:block;font:700 64px Fraunces;letter-spacing:-.04em}.tl p{color:#4b473f}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:700 28px Fraunces;margin-bottom:8px}.how p{margin:0;color:#4b473f}
+#close{background:var(--k);color:var(--c);padding:16vh max(4vw,16px)}.letter{max-width:700px;margin:auto}.letter h2{font:700 clamp(40px,5.4vw,76px)/.98 Fraunces;margin:0 0 20px}.letter p{color:#d5cfc2;font-size:18px}
+.sig{font:600 italic 40px Fraunces;color:var(--y);margin-top:22px}.who{color:#a29d90;font-size:14px}.fine{max-width:700px;margin:30px auto 0;font-size:12px;color:#8a857a}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:36vh}#hurt,#hand{grid-template-columns:1fr}.wall,.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.bar small{display:none}}
+</style></head><body>
+<div id="ld"><b>+</b></div><script>setTimeout(()=>{document.getElementById('ld').classList.add('out');document.body.classList.add('ready')},2200)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>H<i>+</i>C build pod</b><small>A concept by The Beyond Horizon for Howatson+Company. Not affiliated. Briefs, projects and figures in the control room are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="F"><span class="ln"><span>Retainers became</span></span><span class="ln"><span><em>projects.</em></span></span><span class="ln"><span>Mondays didn't.</span></span></h1>
+ <p>Clients now buy in bursts. Three launches land in one week, then a quiet month. This is a working concept of a build pod that switches on for the burst and off for the lull, behind the H+C name.</p>
+ <a class="btn y" href="#room">Run a quarter</a> <a class="btn" href="#year">Your year so far</a>
+</div></section>
+
+<section id="year" class="pad" data-scene="year">
+ <div class="k">The year H+C had</div>
+ <h2 class="F rv">Busy is a good problem.<br>It is still a problem.</h2>
+ <div class="wall rv"><div><b data-n="72">0</b><span>awards across 22 shows</span></div><div><b data-n="31">0</b><span>people added in a year</span></div><div><b data-n="2">0</b><span>offices, Sydney and Melbourne</span></div><div><b>+1</b><span>sister studio, Plus Also</span></div></div>
+ <p class="quote rv">Clients ditching retained contracts in favour of projects.<small>B&amp;T, on what every agency faced this year. The rest of this page is about the build side of that shift.</small></p>
+</section>
+
+<section id="hurt" class="pad" data-scene="hurt">
+ <div><div class="k">Where project work hurts</div><h2 class="F rv">The idea is sold. The build queues.</h2><p class="rv" style="color:#4b473f">Scroll the four pressure points. The tiles behind you are this month's jobs.</p></div>
+ <ol class="hl" id="hl">
+  <li><span class="n">01</span><div><b>Work arrives in bursts</b><p>Three launch sites in one week, then nothing for a month. A fixed team is either drowning or idle.</p><span class="fx">A pod that flexes by the week.</span></div></li>
+  <li><span class="n">02</span><div><b>Hiring takes longer than the project</b><p>By the time a developer is hired and inducted, the campaign is live and the next one is different.</p><span class="fx">Senior engineers who start Monday.</span></div></li>
+  <li><span class="n">03</span><div><b>Retained clients still need care</b><p>Bug fixes and updates for existing sites get pushed behind every new launch.</p><span class="fx">A care lane that never gets bumped.</span></div></li>
+  <li><span class="n">04</span><div><b>Quality drops at handover</b><p>Freelancers change every project, so the craft in the design is lost in the build.</p><span class="fx">The same team, every project, for years.</span></div></li>
+ </ol>
+</section>
+
+<section id="room" data-scene="room" aria-label="Control room, interactive">
+ <div class="k">Control room. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>Your quarter</h3>
+   <div class="row"><span>In-house builders</span><input type="range" id="cap" min="1" max="6" value="3" aria-label="In-house builders"><b id="capv">3</b></div>
+   <div class="row"><span>How bursty is the work</span><input type="range" id="burst" min="1" max="3" value="2" aria-label="Burstiness"><b id="bv">High</b></div>
+   <div class="tog" role="group" aria-label="Build pod"><button id="p0" aria-pressed="true">In-house only</button><button id="p1" aria-pressed="false">With our pod</button></div>
+   <button class="run" id="run">Run the quarter</button>
+   <p style="font-size:13px;color:#a29d90;margin:10px 0 0">Each tile is a project. Yellow lands with the pod, black in-house, red slips a week.</p>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="wk" id="wk">Week 0</div>
+   <div class="kp"><div class="ok"><b id="kO">0</b><small>launched on time</small></div><div class="bad"><b id="kS">0</b><small>slipped a week</small></div><div class="yy"><b id="kP">0</b><small>built by the pod</small></div><div><b id="kH">0</b><small>late night weeks</small></div></div>
+   <canvas class="ch" id="ch" width="680" height="240" aria-label="Weekly load against capacity"></canvas>
+   <ul class="lg" id="lg"><li><b>W0</b>Quarter ready. Briefs waiting.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="hand" class="pad" data-scene="hand">
+ <div></div>
+ <div><div class="k">Behind your name</div><h2 class="F rv">From your brief to live, one project.</h2>
+  <ol class="steps" id="steps"></ol>
+  <p style="color:#4b473f;font-size:15px">Click through. The client only ever sees H+C.</p></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with H+C</div><h2 class="F rv">More pluses.</h2>
+ <div class="ideas">
+  <div class="idea rv"><span class="pl">+</span><b>Campaign site kit</b><p>A base every launch starts from, so a microsite takes days, not weeks.</p></div>
+  <div class="idea rv"><span class="pl">+</span><b>Rollout engineering</b><p>The engineering behind Plus Also's rollout work, at the scale global clients need.</p></div>
+  <div class="idea rv"><span class="pl">+</span><b>Client results room</b><p>One live view per client of what launched and what it did, for the next pitch.</p></div>
+  <div class="idea rv"><span class="pl">+</span><b>Care lane</b><p>Updates and fixes for every retained client's site, on a monthly plan.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture H+C in 2030</div><h2 class="F rv">Idea Monday. Live Friday.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every campaign site starts from the kit. The pod flexes by the week.</p></div><div><b>2028</b><p>Retained clients get a care lane that never waits for a launch.</p></div><div><b>2029</b><p>Rollout work for global clients runs on engineering H+C controls.</p></div><div><b>2030</b><p>The agency that ships ideas as fast as it wins them.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="F rv">Under your name, on your mornings.</h2>
+ <div class="how rv"><div><b>Start with one launch</b><p>Give us the next brief. We build it to your design, ready on a staging link when Sydney wakes up.</p></div><div><b>Flex by the week</b><p>The pod grows for a burst and shrinks for a lull, for about the cost of one developer hire.</p></div><div><b>A team that stays</b><p>The same engineers for years, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be the build team behind the plus.</h2>
+ <p>Campaign sites built to your designs, ongoing care for retained clients, and extra hands when three launches land in one week. Under the H+C name, for years.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage system we built runs in production every day.</p>
+ <div class="sig">Divyansh Sharma</div><div class="who">CEO, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Howatson+Company by The Beyond Horizon. Not affiliated. Award and team figures and the retainers quote come from B&amp;T's public agency coverage. Every brief, project and number in the control room is sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const S={pod:false,cap:3,burst:2,run:false,w:0,t:0,O:0,SL:0,P:0,H:0,load:[],capH:[],step:-1,hurt:0};
+$('#cap').oninput=e=>{S.cap=+e.target.value;$('#capv').textContent=S.cap};$('#burst').oninput=e=>{S.burst=+e.target.value;$('#bv').textContent=['','Low','Medium','High'][S.burst]};
+const pb=(a,b,v)=>a.onclick=()=>{S.pod=v;a.setAttribute('aria-pressed',true);b.setAttribute('aria-pressed',false)};pb($('#p0'),$('#p1'),false);pb($('#p1'),$('#p0'),true);
+const JOB=['Launch microsite','Promo landing page','Retained site update','Product launch site','Open day site','Campaign quiz','Store locator update','Results page'];
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>W${S.w}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');
+function chart(){cx.clearRect(0,0,680,240);const n=12,bw=680/n;for(let i=0;i<n;i++){const L=S.load[i]||0,C=S.capH[i]||0;const h=v=>v/10*200;
+ cx.fillStyle='#2a2a2e';cx.fillRect(i*bw+8,230-h(10),bw-16,h(10));cx.fillStyle=L>C?'#ff4b3a':'#2fbf71';cx.fillRect(i*bw+8,230-h(L),bw-16,h(L));
+ if(C){cx.fillStyle='#ffd21f';cx.fillRect(i*bw+4,230-h(C)-3,bw-8,5)}}cx.fillStyle='#a29d90';cx.font='18px Space Grotesk';cx.fillText('projects per week, yellow line is capacity',10,22)}
+chart();
+const STEPS=[['Brief in','Your designs and copy land in a shared board at 5 pm Sydney.'],['Built overnight','We build to the pixel while Sydney sleeps. Components from the kit.'],['Staging link at 8 am','Your team reviews on a staging link with comments on the page.'],['QA and accessibility','Devices, speed and accessibility checked against a list you can see.'],['Live, under H+C','It ships under your name. The client never meets us unless you want.']];
+function drawSteps(){$('#steps').innerHTML=STEPS.map((s,i)=>`<li tabindex="0" data-i="${i}" class="${i===S.step?'on':i<S.step?'dn':''}"><span class="n">${i+1}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></li>`).join('');$('#steps').querySelectorAll('li').forEach(li=>li.onclick=li.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;S.step=+li.dataset.i;drawSteps()})}
+drawSteps();
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.hurt=[...$('#hl').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#hl li').forEach(l=>lo.observe(l));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const to=+e.target.dataset.n;let t0=null;const f=n=>{t0=t0||n;const k=Math.min(1,(n-t0)/1200);e.target.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});document.querySelectorAll('[data-n]').forEach(b=>co.observe(b));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0xf3efe6,fog:[40,130],sky:0xffffff,ground:0xc9c2b2,hemi:1.25,sun:1.5,env:['#ffffff','#fff4d0','#d9d2c3','#6b6559','#1a1a1a'],start:[14,10,22],
+ cams:{hero:t=>BH.mob?[[0,5,30],[0,9,0]]:[[8+Math.sin(t*.15)*2,6,19],[-9,5,0]],year:t=>[[Math.cos(t*.08)*22,10,Math.sin(t*.08)*22],[0,4,0]],hurt:[[16,9,18],[6,3,0]],
+  room:()=>BH.mob?[[0,14,34],[0,4,0]]:[[0,10,26],[0,4,0]],hand:[[-4,7,18],[-5,5,0]],ideas:t=>[[Math.cos(t*.1)*20,12,Math.sin(t*.1)*20],[0,4,0]],y30:[[0,14,30],[4,4,0]],how:[[4,8,26],[4,5,0]]}});
+if(B){const Sc=B.S;
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(90,80),new THREE.MeshStandardMaterial({color:0xebe5d8,roughness:.9}));ground.rotation.x=-Math.PI/2;Sc.add(ground);
+ // the plus, built from tiles
+ const plus=new THREE.Group();Sc.add(plus);const tiles=[];const yM=new THREE.MeshStandardMaterial({color:0xffd21f,metalness:.2,roughness:.3}),kM=new THREE.MeshStandardMaterial({color:0x111112,metalness:.5,roughness:.25}),cM=new THREE.MeshStandardMaterial({color:0xfaf7f0,roughness:.5});
+ const cells=[];for(let x=-3;x<=3;x++)for(let y=-3;y<=3;y++)if(x===0||y===0||(Math.abs(x)<=1&&Math.abs(y)<=1&&false))cells.push([x,y]);
+ [[-1,0],[1,0],[0,-1],[0,1]].forEach(()=>{});
+ cells.forEach(([x,y],i)=>{for(let z=-1;z<=1;z++){const m=new THREE.Mesh(new THREE.BoxGeometry(.94,.94,.94),(x+y+z)%3===0?yM:(i+z)%4===0?kM:cM);const home=new THREE.Vector3(x*1,y*1+6,z*1);m.position.copy(home).add(new THREE.Vector3((Math.random()-.5)*30,Math.random()*20,(Math.random()-.5)*30));m.userData={home,scat:new THREE.Vector3(8+(Math.random()-.2)*22,1+Math.random()*12,-8-Math.random()*22),ph:Math.random()*6};plus.add(m);tiles.push(m)}});
+ // two towers for the control room
+ const bases=[-5,5].map((x,i)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(4,.4,4),i?yM:kM);b.position.set(x,.2,0);Sc.add(b);return b});
+ const proj=[];for(let i=0;i<90;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(1.6,.5,1.6),cM.clone());m.visible=false;m.userData={tgt:new THREE.Vector3(),fall:false,v:0};Sc.add(m);proj.push(m)}
+ let hIn=0,hPod=0,slipN=0;
+ function place(kind){const m=proj.find(p=>!p.visible);if(!m)return;m.visible=true;m.position.set((Math.random()-.5)*6,18,-6);m.rotation.set(0,0,0);m.userData.fall=false;
+  if(kind==='in'){m.material.color.set(0x111112);m.userData.tgt.set(-5,.65+hIn*.55,0);hIn++}else if(kind==='pod'){m.material.color.set(0xffd21f);m.userData.tgt.set(5,.65+hPod*.55,0);hPod++}
+  else{m.material.color.set(0xff4b3a);m.userData.tgt.set(-9+(slipN%6)*.4,.3,3+Math.floor(slipN/6)*.7);m.userData.fall=true;slipN++}}
+ $('#run').onclick=()=>{if(S.run)return;Object.assign(S,{run:true,w:0,t:0,O:0,SL:0,P:0,H:0,load:[],capH:[],carry:0});hIn=hPod=slipN=0;proj.forEach(p=>p.visible=false);['kO','kS','kP','kH'].forEach(i=>$('#'+i).textContent=0);$('#lg').innerHTML='';chart();lg(S.pod?'Pod on standby, scales with the week.':'In-house team only, '+S.cap+' builders.')};
+ function week(){S.w++;const base=[3,2,4];let n=Math.max(1,Math.round(base[S.w%3]+(S.burst-1)*(S.w%4===1?4:S.w%5===0?-1:1)+Math.random()));n+=S.carry||0;S.carry=0;
+  const cap=S.cap;let inH=Math.min(n,cap),rest=n-inH,pod=S.pod?rest:0,slip=S.pod?0:rest;S.load.push(n);S.capH.push(cap+(S.pod?pod:0));
+  S.O+=inH+pod;S.P+=pod;S.SL+=slip;S.carry=slip;if(slip>0)S.H++;for(let i=0;i<inH;i++)setTimeout(()=>place('in'),i*120);for(let i=0;i<pod;i++)setTimeout(()=>place('pod'),(inH+i)*120);for(let i=0;i<slip;i++)setTimeout(()=>place('slip'),(inH+i)*120);
+  $('#wk').textContent='Week '+S.w;$('#kO').textContent=S.O;$('#kS').textContent=S.SL;$('#kP').textContent=S.P;$('#kH').textContent=S.H;chart();
+  const j=JOB[S.w%JOB.length];lg(slip?`${n} projects in. ${slip} slipped, including the ${j.toLowerCase()}.`:pod?`${n} projects in. Pod took ${pod}, all live Friday.`:`${n} projects in, all live.`,slip>0);
+  if(S.w>=12){S.run=false;lg(S.pod?`Quarter done. ${S.O} launched, none slipped.`:`Quarter done. ${S.SL} slips and ${S.H} late night weeks.`,!S.pod)}}
+ BH.loop((dt,t,sc)=>{const together=sc==='hero'||sc==='how'||sc==='y30';const room=sc==='room';
+  plus.rotation.y+=dt*(together?.35:.15);plus.position.y=BH.ease(plus.position.y,room?9:0,.04);plus.position.x=BH.ease(plus.position.x,sc==='hand'?-11:sc==='how'||sc==='y30'?24:0,.04);plus.position.z=BH.ease(plus.position.z,sc==='how'||sc==='y30'?-8:0,.04);plus.scale.setScalar(BH.ease(plus.scale.x,room?.55:1,.04));
+  tiles.forEach((m,i)=>{const d=m.userData;const scatter=sc==='hurt'?i/tiles.length<S.hurt/4.3:sc==='year'||sc==='ideas';const tg=scatter?d.scat:d.home;m.position.lerp(tg,.035+(i%7)*.002);
+   if(scatter){m.rotation.x+=dt*.3;m.rotation.y+=dt*.2}else{m.rotation.x=BH.ease(m.rotation.x,0,.05);m.rotation.y=BH.ease(m.rotation.y,0,.05)}
+   if(sc==='hand'){const k=Math.floor((i/tiles.length)*5);m.scale.setScalar(k<=S.step?1.12+.05*Math.sin(t*4+i):.9)}else m.scale.setScalar(1)});
+  bases.forEach(b=>b.visible=room);proj.forEach(m=>{if(!m.visible)return;if(!room){m.visible=sc==='room';return}m.position.lerp(m.userData.tgt,.12);if(m.userData.fall)m.rotation.z=BH.ease(m.rotation.z,.6,.05)});
+  if(S.run&&room){S.t+=dt;if(S.t>1.6){S.t=0;week()}}});
+}
+</script></body></html>
