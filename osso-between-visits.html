@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Between visits. A concept for OSSO</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces/400-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/700.css">
+<style>
+:root{--bg:#0e2a33;--bn:#f3ede2;--tl:#5fc4b8;--cr:#ff8a6b;--am:#f2b84b;--ink:#0b1f26;--m:#9fb6b8;--ln:rgba(243,237,226,.14)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--bn);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.F{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1}
+#ld{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .8s,visibility .8s}#ld.out{opacity:0;visibility:hidden}#ld svg{width:90px}#ld circle{fill:none;stroke:var(--tl);stroke-width:3;stroke-dasharray:240;stroke-dashoffset:240;animation:d 1.6s ease forwards}@keyframes d{to{stroke-dashoffset:0}}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:600 20px Fraunces}.bar b i{color:var(--tl)}.bar small{font-size:12px;color:var(--m);max-width:50ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:700 13px Manrope;color:var(--tl);margin-bottom:14px}
+h2.F{font-size:clamp(40px,5.4vw,86px);margin:0 0 22px}h2.F em{font-style:italic;font-weight:400;color:var(--tl)}
+.rv{opacity:0;transform:translateY(24px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:center;padding:0 max(4vw,16px)}
+#hero h1{font-size:clamp(54px,7.6vw,128px);margin:0;max-width:9ch}#hero h1 em{font-style:italic;font-weight:400;color:var(--tl)}
+#hero p{max-width:40ch;font-size:19px;color:#d6e2e0;margin:20px 0 24px}
+.btn{display:inline-block;font:700 15px Manrope;background:var(--tl);color:var(--ink);border:0;border-radius:999px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.g{background:transparent;color:var(--bn);box-shadow:inset 0 0 0 1.5px var(--ln)}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.facts{max-width:760px;margin-left:auto}.fact{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--ln)}.fact b{font:600 46px Fraunces;color:var(--tl)}.fact p{margin:0;color:#d6e2e0}
+#gap .wrap{max-width:560px}.gp{list-style:none;margin:0;padding:0;counter-reset:g}.gp li{padding:20px 0 20px 64px;position:relative;border-top:1px solid var(--ln);opacity:.3;transition:opacity .5s}.gp li.in{opacity:1}
+.gp li::before{counter-increment:g;content:"Day " counter(g);position:absolute;left:0;top:22px;font:700 12px Manrope;color:var(--cr)}.gp b{font:600 24px Fraunces;display:block}.gp p{margin:6px 0 0;color:#c4d3d1}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,330px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(11,31,38,.9);border:1px solid var(--ln);border-radius:22px;padding:18px;backdrop-filter:blur(8px)}
+.pn h3{font:600 24px Fraunces;margin:0 0 8px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}input[type=range]{accent-color:var(--tl);width:120px}
+.sw{position:relative;width:46px;height:24px;border-radius:12px;background:#2c4a52;border:0;cursor:pointer;transition:background .3s;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--bn);transition:transform .3s}.sw[aria-checked=true]{background:var(--tl)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kp div{background:rgba(95,196,184,.08);border-radius:14px;padding:10px}.kp b{display:block;font:600 32px Fraunces;font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:14px;background:rgba(95,196,184,.06)}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:150px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--tl);margin-right:8px}.lg li.r b{color:var(--cr)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#pt{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:4vw}
+.phone{background:var(--bn);color:var(--ink);border-radius:30px;padding:18px;max-width:360px;box-shadow:0 30px 60px rgba(0,0,0,.35)}.phone h4{font:600 22px Fraunces;margin:0 0 4px}.phone small{color:#5a6d70}
+.ex{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e2dacb;font-size:14px}.ex i{font-style:normal;color:#2a8f84;font-weight:700}
+.rom{font:600 54px Fraunces;color:var(--tl)}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:22px;overflow:hidden}.idea{background:var(--bg);padding:26px 22px;transition:background .4s}.idea:hover{background:#13353f}.idea b{display:block;font:600 24px Fraunces;margin-bottom:10px}.idea p{margin:0;color:#c4d3d1;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.tl div{border-left:2px solid var(--tl);padding-left:16px}.tl b{display:block;font:600 50px Fraunces;color:var(--tl)}.tl p{color:#c4d3d1;margin:6px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.how b{display:block;font:600 24px Fraunces;margin-bottom:8px}.how p{margin:0;color:#c4d3d1}
+#close{background:var(--bn);color:var(--ink);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:600 clamp(38px,5vw,68px)/1 Fraunces;letter-spacing:-.02em;margin:0 0 20px}.letter h2 em{font-style:italic;font-weight:400;color:#2a8f84}.letter p{font-size:18px;color:#29414a}
+.sig{font:400 italic 34px Fraunces;color:#2a8f84;margin-top:24px}.who{color:#5a6d70;font-size:14px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#6f8287}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:34vh}#pt{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fact{grid-template-columns:100px 1fr}.bar small{display:none}#hero{align-items:flex-end;padding-bottom:8vh}}
+</style></head><body>
+<div id="ld"><svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="38"/></svg></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1900)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>OSSO <i>Between Visits</i></b><small>A concept by The Beyond Horizon for OSSO. Not affiliated. Patients, scores and outcomes in the demo are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="F">Recovery happens <em>between visits.</em></h1>
+ <p>OSSO puts orthopaedics, physio and regenerative care under one roof. This is a working concept of the part that follows the patient home, so the knee keeps getting better on the days nobody sees it.</p>
+ <a class="btn" href="#room">Run a rehab cohort</a> <a class="btn g" href="#now">What OSSO has built</a>
+</div></section>
+
+<section id="now" class="pad" data-scene="now"><div class="facts">
+ <div class="k">What OSSO has built</div><h2 class="F rv">One roof for <em>bones and joints.</em></h2>
+ <div class="fact rv"><b>1,000+</b><p>patients treated, from arthritis to sports ligament injuries.</p></div>
+ <div class="fact rv"><b>₹4 Cr</b><p>seed round to grow the network of centres across Gurugram and the NCR.</p></div>
+ <div class="fact rv"><b>360</b><p>the OSSO 360 assessment, with surgeons, physios and diagnostics working together.</p></div>
+ <div class="fact rv"><b>Next</b><p>nanoscopy and regenerative care, with outcomes you can show patients.</p></div>
+</div></section>
+
+<section id="gap" class="pad" data-scene="gap"><div class="wrap">
+ <div class="k">Where recovery slips</div><h2 class="F rv">The knee is fixed. <em>Then the patient goes home.</em></h2>
+ <ol class="gp" id="gp">
+  <li><b>The exercises stop</b><p>By the second week many patients do the plan on some days and skip it on others. Nobody at the centre knows.</p></li>
+  <li><b>Pain goes unreported</b><p>A swelling that needs a look waits until the next visit, sometimes a week away.</p></li>
+  <li><b>Sessions get missed</b><p>A missed physio slot is lost revenue and a slower recovery, and the follow up call depends on someone remembering.</p></li>
+  <li><b>Outcomes stay invisible</b><p>Range of motion and pain scores live in notes, so a new centre cannot prove what the first one achieved.</p></li>
+ </ol>
+</div></section>
+
+<section id="room" data-scene="room" aria-label="Rehab cohort, interactive">
+ <div class="k">Rehab desk. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>Forty knees, eight weeks</h3><p class="s">Sample cohort after ACL reconstruction.</p>
+   <div class="row"><span>Patient app with exercise videos</span><button class="sw" id="app" role="switch" aria-checked="false" aria-label="Patient app"></button></div>
+   <div class="row"><span>Daily pain check in</span><button class="sw" id="pain" role="switch" aria-checked="false" aria-label="Daily pain check in"></button></div>
+   <div class="row"><span>Alert the physio when a patient slips</span><button class="sw" id="alrt" role="switch" aria-checked="false" aria-label="Physio alerts"></button></div>
+   <div class="row"><span>Physio sessions a week</span><input type="range" id="ses" min="1" max="4" value="2" aria-label="Physio sessions a week"><b id="sesv">2</b></div>
+   <button class="btn" id="go" style="width:100%;margin-top:14px">Run eight weeks</button>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="wk">W0</b><small>week</small></div><div><b id="adh">0%</b><small>doing their exercises</small></div><div><b id="romv">0°</b><small>average knee bend</small></div><div><b id="drop">0</b><small>patients lost</small></div></div>
+   <canvas class="ch" id="ch" width="680" height="240" aria-label="Adherence by week"></canvas>
+   <ul class="lg" id="lg"><li><b>W0</b>Forty patients discharged home. Waiting to run.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="pt" class="pad" data-scene="pt">
+ <div><div class="k">The patient's side</div><h2 class="F rv">Aarav, <em>week by week.</em></h2>
+  <p style="color:#c4d3d1">Drag through his recovery. The knee behind bends as his range of motion comes back.</p>
+  <input type="range" id="wkS" min="0" max="12" value="0" style="width:100%" aria-label="Weeks after surgery">
+  <div class="rom" id="romP">Week 0, 20°</div>
+  <div class="phone"><h4>Today's plan</h4><small id="ph">Day 1 after surgery. Pain 6 of 10.</small>
+   <div class="ex"><span>Quad sets</span><i id="e1">3 × 10</i></div><div class="ex"><span>Heel slides</span><i id="e2">3 × 10</i></div><div class="ex"><span>Straight leg raise</span><i id="e3">locked</i></div><div class="ex"><span>Mini squats</span><i id="e4">locked</i></div></div>
+ </div><div></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with OSSO</div><h2 class="F rv">Beyond <em>one knee.</em></h2>
+ <div class="ideas rv">
+  <div class="idea"><b>Network board</b><p>Every centre's patients, slots and outcomes on one screen as OSSO opens new sites.</p></div>
+  <div class="idea"><b>OSSO 360 report</b><p>The assessment turned into a report patients keep, with progress added after every visit.</p></div>
+  <div class="idea"><b>Team and club care</b><p>Sports clubs and corporates see their players' return to play, with consent.</p></div>
+  <div class="idea"><b>Outcomes registry</b><p>Pain and motion scores by procedure and clinician, ready for partners and research.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture OSSO in 2030</div><h2 class="F rv">India's orthopaedic network <em>that shows its results.</em></h2>
+ <div class="tl rv"><div><b>2027</b><p>Every patient followed home with the app.</p></div><div><b>2028</b><p>Centres across the NCR on one record.</p></div><div><b>2029</b><p>Outcomes published by procedure.</p></div><div><b>2030</b><p>The name families trust for bones and joints, in every metro.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="F rv">A tech team <em>that stays.</em></h2>
+ <div class="how rv"><div><b>Start with one cohort</b><p>The rehab app for one procedure first, live with real patients in weeks.</p></div><div><b>Built with your clinicians</b><p>Plans and alerts set by your surgeons and physios, not a generic template.</p></div><div><b>For years</b><p>The same team, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be <em>OSSO's tech team.</em></h2>
+ <p>A patient app with the rehab plan, exercise videos and pain check ins. Alerts to the care team when a patient stops or gets worse. Outcome reports by procedure and clinician as the network grows.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage system we built runs in production every day.</p>
+ <div class="sig">Divyansh Sharma</div><div class="who">CEO, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for OSSO by The Beyond Horizon. Not affiliated. Patient numbers and funding come from public coverage of OSSO. Every patient, score and outcome in the demo is sample data and not medical advice.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const S={app:false,pain:false,alrt:false,ses:2,run:false,w:0,t:0,adh:0,rom:0,drop:0,gap:0,wk:0,hist:[]};
+const sw=(id,k)=>{$(id).onclick=()=>{S[k]=!S[k];$(id).setAttribute('aria-checked',S[k])}};sw('#app','app');sw('#pain','pain');sw('#alrt','alrt');
+$('#ses').oninput=e=>{S.ses=+e.target.value;$('#sesv').textContent=S.ses};
+const P=[];for(let i=0;i<40;i++)P.push({st:0,a:i/40*6.283,k:Math.random()});
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>W${S.w}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,680,240);cx.strokeStyle='rgba(243,237,226,.15)';for(let y=40;y<240;y+=50){cx.beginPath();cx.moveTo(0,y);cx.lineTo(680,y);cx.stroke()}
+ cx.fillStyle='#9fb6b8';cx.font='17px Manrope';cx.fillText('share of patients doing their exercises, by week',12,24);
+ S.hist.forEach((v,i)=>{const x=20+i*80,h=v*170;cx.fillStyle=v>.7?'#5fc4b8':v>.5?'#f2b84b':'#ff8a6b';cx.beginPath();cx.roundRect(x,225-h,52,h,8);cx.fill()})}chart();
+$('#go').onclick=()=>{if(S.run)return;Object.assign(S,{run:true,w:0,t:0,drop:0,hist:[]});P.forEach(p=>p.st=0);$('#lg').innerHTML='';lg('Eight weeks starting. '+(S.app?'App on. ':'No app, paper sheet only. ')+(S.pain?'Daily check ins. ':'')+(S.alrt?'Physio alerts on.':''));chart()};
+function week(){S.w++;const base=.93-S.w*.075+(S.app?.2:0)+(S.pain?.05:0)+S.ses*.025;let saved=0,slip=0,lost=0;
+ P.forEach(p=>{if(p.st===2)return;const keep=Math.min(.98,base+p.k*.1);if(Math.random()>keep){if(p.st===1){if(S.alrt&&Math.random()<.75){p.st=0;saved++}else{p.st=2;lost++}}else{p.st=1;slip++}}else if(p.st===1&&S.alrt){p.st=0;saved++}});
+ S.drop=P.filter(p=>p.st===2).length;const act=P.filter(p=>p.st===0).length;S.adh=act/40;S.rom=Math.round(Math.min(135,30+S.w*11*(.55+S.adh*.5)));S.hist.push(S.adh);
+ $('#wk').textContent='W'+S.w;$('#adh').textContent=Math.round(S.adh*100)+'%';$('#romv').textContent=S.rom+'°';$('#drop').textContent=S.drop;chart();
+ if(lost)lg(`${lost} patient${lost>1?'s':''} stopped the plan and did not come back.`,true);if(saved)lg(`${saved} slipping patient${saved>1?'s':''} flagged. Physio called the same day.`);
+ if(S.pain&&S.w===3)lg('Check in: one patient reports swelling at 7 of 10. Seen next morning, not next week.');if(slip&&!S.alrt)lg(`${slip} skipped exercises this week. Nobody at the centre knows yet.`,true);
+ if(S.w>=8){S.run=false;lg(`Eight weeks. ${Math.round(S.adh*100)}% on plan, average bend ${S.rom}°, ${S.drop} lost.`)}}
+const plans=[['3 × 10','3 × 10','locked','locked'],['3 × 15','3 × 15','3 × 10','locked'],['done','3 × 15','3 × 15','3 × 10'],['done','done','4 × 15','4 × 12']];
+$('#wkS').oninput=e=>{const w=+e.target.value;S.wk=w;const r=Math.round(20+w*9.6);$('#romP').textContent=`Week ${w}, ${r}°`;const pl=plans[Math.min(3,Math.floor(w/3))];['e1','e2','e3','e4'].forEach((id,i)=>$('#'+id).textContent=pl[i]);$('#ph').textContent=`Week ${w}. Pain ${Math.max(1,6-Math.round(w/2))} of 10. ${w>=8?'Return to jogging check booked.':'Physio sees your check ins.'}`};
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.gap=[...$('#gp').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#gp li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0x0e2a33,fog:[30,110],sky:0xf2efe8,ground:0x0b1f26,hemi:.9,sun:1.4,env:['#ffffff','#f3ede2','#9a8f80','#2a3a3e','#0b1416'],start:[0,8,22],
+ cams:{hero:t=>[[Math.sin(t*.2)*2,5,21],[0,4.5,0]],now:[[0,5,21],[0,4.5,0]],gap:[[0,5,21],[0,4.5,0]],room:()=>BH.mob?[[0,9,30],[0,5,0]]:[[0,8,24],[0,5,0]],pt:[[0,5,21],[0,4.5,0]],ideas:[[0,5,21],[0,4.5,0]],y30:[[0,5,21],[0,4.5,0]],how:[[0,5,21],[0,4.5,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.45,metalness:.05},o||{}));
+ const knee=new THREE.Group();Sc.add(knee);knee.position.set(0,5,0);
+ const bone=M(0xf6efe2,{roughness:.6,envMapIntensity:.35}),cart=M(0xbfe8e2,{roughness:.2,transparent:true,opacity:.85});
+ // femur
+ const fem=new THREE.Group();knee.add(fem);
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.55,.7,6,40),bone);shaft.position.y=3.6;fem.add(shaft);
+ const flare=new THREE.Mesh(new THREE.CylinderGeometry(.7,1.25,1.4,40),bone);flare.position.y=.9;fem.add(flare);
+ [-.62,.62].forEach(x=>{const c=new THREE.Mesh(new THREE.SphereGeometry(.78,40,30),bone);c.scale.set(.9,1,1.15);c.position.set(x,.15,0);fem.add(c);const cc=new THREE.Mesh(new THREE.SphereGeometry(.8,40,30,0,Math.PI*2,Math.PI*.45,Math.PI*.55),cart);cc.scale.set(.9,1,1.15);cc.position.set(x,.15,0);fem.add(cc)});
+ const pat=new THREE.Mesh(new THREE.SphereGeometry(.55,30,20),bone);pat.scale.set(1,1.2,.45);pat.position.set(0,.7,1.25);fem.add(pat);
+ // tibia group pivots at knee centre
+ const tib=new THREE.Group();knee.add(tib);
+ const plat=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.05,.7,40),bone);plat.position.y=-1.1;tib.add(plat);
+ const tsh=new THREE.Mesh(new THREE.CylinderGeometry(.6,.48,6,40),bone);tsh.position.y=-4.4;tib.add(tsh);
+ const fib=new THREE.Mesh(new THREE.CylinderGeometry(.22,.18,5.6,20),bone);fib.position.set(1.15,-4.2,-.2);tib.add(fib);
+ [-.6,.6].forEach(x=>{const m=new THREE.Mesh(new THREE.TorusGeometry(.55,.14,12,30,Math.PI*1.5),cart);m.rotation.x=Math.PI/2;m.rotation.z=x<0?.8:2.3;m.position.set(x,-.72,0);tib.add(m)});
+ // ligaments as tubes
+ const lig=(a,b,c,col)=>{const crv=new THREE.CatmullRomCurve3([a,b,c]);const m=new THREE.Mesh(new THREE.TubeGeometry(crv,24,.11,10),M(col,{emissive:col,emissiveIntensity:.25,roughness:.35}));knee.add(m);return m};
+ const acl=lig(new THREE.Vector3(.35,.2,-.4),new THREE.Vector3(.1,-.35,0),new THREE.Vector3(-.2,-.75,.4),0xff8a6b);
+ const mcl=lig(new THREE.Vector3(-1.25,1,0),new THREE.Vector3(-1.4,0,0),new THREE.Vector3(-1.3,-1.6,0),0x5fc4b8);
+ const lcl=lig(new THREE.Vector3(1.25,.9,0),new THREE.Vector3(1.35,-.4,-.1),new THREE.Vector3(1.2,-1.4,-.2),0x5fc4b8);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(3.2,.025,8,120),M(0x5fc4b8,{emissive:0x5fc4b8,emissiveIntensity:.8}));ring.rotation.x=Math.PI/2;knee.add(ring);
+ const glow=BH.sprite(0x5fc4b8,7);glow.material.opacity=.35;knee.add(glow);
+ // patients ring for the room
+ const dots=P.map((p,i)=>{const s=BH.sprite(0x5fc4b8,.9);Sc.add(s);return s});
+ const dotM=P.map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.18,14,10),M(0x5fc4b8,{emissive:0x5fc4b8,emissiveIntensity:.6}));Sc.add(m);return m});
+ // floor rings
+ for(let k=1;k<5;k++){const r=new THREE.Mesh(new THREE.RingGeometry(k*3-.02,k*3,96),new THREE.MeshBasicMaterial({color:0x5fc4b8,transparent:true,opacity:.12,side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;r.position.y=-1.6;Sc.add(r)}
+ let flex=0;
+ BH.loop((dt,t,sc)=>{const room=sc==='room';
+  let target=.25+Math.sin(t*.7)*.25;if(room)target=(S.rom/135)*1.9*(.5+.5*Math.sin(t*1.6));if(sc==='pt')target=(20+S.wk*9.6)/135*1.9*(.55+.45*Math.sin(t*1.2));if(sc==='gap')target=.15;
+  flex=BH.ease(flex,target,.06);tib.rotation.x=flex;
+  [acl,mcl,lcl].forEach(l=>l.visible=true);acl.material.emissiveIntensity=sc==='gap'?.6+.4*Math.sin(t*4):.25;
+  knee.rotation.y=room?t*.15:Math.sin(t*.25)*.5-.3;const KP={hero:[5,4.6],now:[-6,4.6],gap:[5.5,4.6],room:[0,5],pt:[5,4.6],ideas:[9,22],y30:[0,22],how:[0,22]}[sc]||[0,22];const kx=BH.mob?0:KP[0],ky=BH.mob?(sc==='room'?5:(KP[1]>10?22:(sc==='hero'?11:9))):KP[1];knee.position.x=BH.ease(knee.position.x,kx,.05);knee.position.y=BH.ease(knee.position.y,ky,.05)+Math.sin(t*.8)*.02;ring.rotation.z+=dt*.3;
+  const sc2=(room?.7:1)*(BH.mob&&!room?.55:1);knee.scale.setScalar(BH.ease(knee.scale.x,sc2,.05));
+  P.forEach((p,i)=>{const a=p.a+t*.12,r=6.8+(p.st===2?2.2:0),y=5+Math.sin(t+i)*.3-(p.st===2?3:0);const d=dots[i],m=dotM[i];d.visible=m.visible=room;if(!room)return;
+   m.position.set(Math.cos(a)*r,y,Math.sin(a)*r);d.position.copy(m.position);const col=p.st===0?0x5fc4b8:p.st===1?0xf2b84b:0xff8a6b;m.material.color.setHex(col);m.material.emissive.setHex(col);d.material.color.setHex(col);d.material.opacity=p.st===2?.25:.9});
+  if(S.run&&room){S.t+=dt;if(S.t>1.4){S.t=0;week()}}});
+}
+</script></body></html>
