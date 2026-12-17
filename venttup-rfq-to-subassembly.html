@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>RFQ to subassembly. A concept for Venttup</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow/600.css">
+<style>
+:root{--wh:#f2f4f6;--sb:#1d3b5a;--or:#ff6a13;--ink:#12202e;--m:#667585;--ln:#d6dde4;--gn:#1e9e6a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--wh);color:var(--ink);font:18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.C{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.95;text-transform:uppercase}
+#ld{position:fixed;inset:0;z-index:50;background:var(--sb);color:var(--wh);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld b{font:700 46px "Barlow Condensed";text-transform:uppercase}#ld b i{font-style:normal;color:var(--or)}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:700 20px "Barlow Condensed";text-transform:uppercase}.bar b i{font-style:normal;color:var(--or)}.bar small{font-size:12px;color:var(--m);max-width:50ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:600 14px Barlow;color:var(--or);margin-bottom:14px}
+h2.C{font-size:clamp(46px,6vw,100px);margin:0 0 22px;color:var(--sb)}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 9vh}
+#hero h1{font-size:clamp(64px,9vw,156px);margin:0;max-width:9ch;color:var(--sb)}#hero h1 span{color:var(--or)}
+#hero p{max-width:42ch;font-size:19px;margin:18px 0 24px;color:#334555}
+.btn{display:inline-block;font:600 16px Barlow;background:var(--sb);color:var(--wh);border:0;border-radius:4px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.o{background:var(--or)}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.caps{max-width:700px;margin-left:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--sb)}.caps div{background:var(--wh);padding:18px}.caps b{display:block;font:700 30px "Barlow Condensed";text-transform:uppercase;color:var(--sb)}.caps p{margin:4px 0 0;color:#334555;font-size:15px}
+#gap .wrap{max-width:520px}.gp{list-style:none;margin:0;padding:0}.gp li{padding:16px 0 16px 18px;border-left:4px solid var(--ln);margin-bottom:8px;opacity:.3;transition:opacity .5s,border-color .5s}.gp li.in{opacity:1;border-color:var(--or)}.gp b{font:700 24px "Barlow Condensed";text-transform:uppercase;display:block}.gp p{margin:4px 0 0;color:#334555}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,330px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(255,255,255,.97);border:1px solid var(--ln);border-radius:6px;padding:18px}
+.pn h3{font:700 24px "Barlow Condensed";text-transform:uppercase;margin:0 0 6px;color:var(--sb)}.pn .s{color:var(--m);font-size:15px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:16px}
+.sw{position:relative;width:46px;height:24px;border-radius:4px;background:#c7d0d9;border:0;cursor:pointer;transition:background .3s;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:3px;background:#fff;transition:transform .3s}.sw[aria-checked=true]{background:var(--or)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:#eef1f4;border-radius:4px;padding:10px}.kp b{display:block;font:700 34px "Barlow Condensed";font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:13px}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:4px;background:#eef1f4}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:14px;max-height:140px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--gn);margin-right:8px}.lg li.r b{color:#d2382b}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#match{display:grid;grid-template-columns:1fr minmax(0,480px);gap:4vw}
+.pt{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pt button{all:unset;cursor:pointer;padding:10px 14px;border:1px solid var(--sb);border-radius:4px;font-weight:600;font-size:15px}.pt button.on{background:var(--sb);color:var(--wh)}.pt button:focus-visible{outline:3px solid var(--or)}
+.sup{list-style:none;margin:8px 0 0;padding:0}.sup li{display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center;padding:10px 12px;margin-bottom:6px;background:#fff;border:1px solid var(--ln);border-radius:4px;font-size:15px}.sup b{display:block}.sup em{font-style:normal;color:var(--m);font-size:13px}.sup .sc{font:700 30px "Barlow Condensed";color:var(--gn);text-align:right}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:#fff;border:1px solid var(--ln);border-top:4px solid var(--or);padding:22px;transition:transform .4s}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:700 24px "Barlow Condensed";text-transform:uppercase;margin-bottom:8px;color:var(--sb)}.idea p{margin:0;color:#334555;font-size:16px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{background:var(--sb);color:var(--wh);padding:18px;border-radius:4px}.tl b{display:block;font:700 50px "Barlow Condensed";color:var(--or)}.tl p{margin:4px 0 0;color:#cfdae6}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:700 26px "Barlow Condensed";text-transform:uppercase;margin-bottom:8px;color:var(--sb)}.how p{margin:0;color:#334555}
+#close{background:var(--sb);color:var(--wh);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:700 clamp(44px,5.6vw,80px)/.95 "Barlow Condensed";text-transform:uppercase;margin:0 0 20px}.letter p{font-size:19px;color:#d6e0ea}
+.sig{font:700 34px "Barlow Condensed";text-transform:uppercase;color:var(--or);margin-top:22px}.whx{color:#a9bccf;font-size:14px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#93a8bd}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:32vh}#match{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.caps{grid-template-columns:1fr}.how{grid-template-columns:1fr}.bar small{display:none}}
+</style></head><body>
+<div id="ld"><b>RFQ <i>→</i> part</b></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1600)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>Venttup <i>Sourcing Desk</i></b><small>A concept by The Beyond Horizon for Venttup. Not affiliated. RFQs, suppliers, scores and timings are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="C">From RFQ <span>to subassembly.</span></h1>
+ <p>Venttup turns complex requirements into validated, production ready components through India's MSME network. This is a working concept of the AI sourcing desk the new round is funding, where a drawing becomes matched suppliers and quotes in hours.</p>
+ <a class="btn o" href="#room">Run an RFQ</a> <a class="btn" href="#match">Match a part</a>
+</div></section>
+
+<section id="caps" class="pad" data-scene="caps"><div style="max-width:700px;margin-left:auto">
+ <div class="k">Where Venttup is now</div><h2 class="C rv">Engineering first manufacturing.</h2>
+ <div class="caps rv"><div><b>$3M</b><p>pre-Series A, Rainmatter and Unicorn India Ventures</p></div><div><b>5x</b><p>revenue growth in FY26, 15+ blue-chip customers added</p></div><div><b>MSMEs</b><p>machining, casting, forging, sheet metal and box builds</p></div></div>
+</div></section>
+
+<section id="gap" class="pad" data-scene="gap"><div class="wrap">
+ <div class="k">Where sourcing time goes</div><h2 class="C rv">The drawing sits in an inbox.</h2>
+ <ol class="gp" id="gp">
+  <li><b>Specs read by hand</b><p>Material, tolerances and finish are typed out from every PDF before a supplier sees it.</p></li>
+  <li><b>Suppliers picked from memory</b><p>The same few shops get every RFQ, while capable MSMEs sit idle.</p></li>
+  <li><b>Quotes in five formats</b><p>Comparing price, lead time and capability takes days of spreadsheets.</p></li>
+  <li><b>First article surprises</b><p>Quality history is not linked to the supplier, so the same issue repeats.</p></li>
+ </ol>
+</div></section>
+
+<section id="room" data-scene="room" aria-label="Sourcing desk, interactive">
+ <div class="k">The sourcing desk. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>One RFQ, six parts</h3><p class="s">Sample subassembly for a deep tech OEM.</p>
+   <div class="row"><span>AI reads the drawings</span><button class="sw" id="ai" role="switch" aria-checked="false" aria-label="AI drawing read"></button></div>
+   <div class="row"><span>Supplier intelligence scores</span><button class="sw" id="si" role="switch" aria-checked="false" aria-label="Supplier scores"></button></div>
+   <div class="row"><span>RFQ sent to matched MSMEs at once</span><button class="sw" id="fo" role="switch" aria-checked="false" aria-label="Fan out RFQ"></button></div>
+   <div class="row"><span>Quality history per supplier</span><button class="sw" id="qh" role="switch" aria-checked="false" aria-label="Quality history"></button></div>
+   <button class="btn o" id="go" style="width:100%;margin-top:14px">Run the RFQ</button>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="hr">0 h</b><small>to a full quote</small></div><div><b id="sm">0</b><small>suppliers matched</small></div><div><b id="fa">0%</b><small>first article right</small></div><div><b id="mg">0%</b><small>sample margin</small></div></div>
+   <canvas class="ch" id="ch" width="680" height="240" aria-label="Hours by step"></canvas>
+   <ul class="lg" id="lg"><li><b>0h</b>Drawing pack received. Waiting to run.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="match" class="pad" data-scene="match">
+ <div></div>
+ <div><div class="k">Match a part</div><h2 class="C rv">Three shops, ranked.</h2>
+  <p style="color:#334555">Pick a part of the subassembly. It lights up behind you, and the desk ranks sample suppliers by capability, capacity and quality history.</p>
+  <div class="pt" id="pt"><button data-p="0" class="on">Housing, cast and machined</button><button data-p="1">Shaft, turned and ground</button><button data-p="2">Cover, sheet metal</button></div>
+  <ul class="sup" id="sup"></ul>
+ </div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with Venttup</div><h2 class="C rv">The platform behind the parts.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Supplier app</b><p>MSMEs accept RFQs, update progress and upload inspection reports from the shop floor.</p></div>
+  <div class="idea rv"><b>Customer portal</b><p>OEMs see every part from drawing to dispatch, with PPAP documents attached.</p></div>
+  <div class="idea rv"><b>Should cost engine</b><p>A target cost for every part from material, process and machine hours.</p></div>
+  <div class="idea rv"><b>Localisation tracker</b><p>Imported parts mapped to Indian suppliers, with savings per programme.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture Venttup in 2030</div><h2 class="C rv">The way OEMs build in India.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every RFQ quoted the same day.</p></div><div><b>2028</b><p>Thousands of scored MSMEs.</p></div><div><b>2029</b><p>Global buyers sourcing through Venttup.</p></div><div><b>2030</b><p>India's engineering first manufacturing network.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="C rv">A tech team that stays.</h2>
+ <div class="how rv"><div><b>Start with the drawing reader</b><p>Specs pulled from your real RFQ packs, checked by your engineers, live in weeks.</p></div><div><b>Built for the floor</b><p>Supplier screens that work on a phone in a machine shop.</p></div><div><b>For years</b><p>The same team, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be Venttup's tech team.</h2>
+ <p>Instead of waiting months for engineering hires, a team that builds the drawing reader, supplier intelligence and quote comparison now, and the supplier and customer portals after.</p>
+ <p>The Beyond Horizon is a product engineering studio in India building AI tools and platforms in Go, Next.js and Python. A nine stage factory system we built runs in production every day.</p>
+ <div class="sig">Mohit Meena</div><div class="whx">Co-founder, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Venttup by The Beyond Horizon. Not affiliated. Funding, growth and capabilities come from public coverage of Venttup. RFQs, parts, suppliers, scores and timings are sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const S={ai:false,si:false,fo:false,qh:false,run:false,step:0,t:0,h:0,gp:0,p:0,steps:[0,0,0,0]};
+['ai','si','fo','qh'].forEach(k=>{$('#'+k).onclick=()=>{S[k]=!S[k];$('#'+k).setAttribute('aria-checked',S[k])}});
+const ST=['Read drawings','Find suppliers','Collect quotes','Compare and send'];
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>${Math.round(S.h)}h</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,680,240);cx.fillStyle='#667585';cx.font='17px Barlow';cx.fillText('hours spent on each step',12,24);const mx=Math.max(8,...S.steps);S.steps.forEach((v,i)=>{const w=v/mx*420;cx.fillStyle=i===S.step&&S.run?'#ff6a13':'#1d3b5a';cx.fillRect(190,44+i*46,Math.max(3,w),30);cx.fillStyle='#12202e';cx.font='15px Barlow';cx.fillText(ST[i],10,64+i*46);cx.fillText(Math.round(v)+' h',200+w,64+i*46)})}chart();
+$('#go').onclick=()=>{if(S.run)return;Object.assign(S,{run:true,step:0,t:0,h:0,steps:[0,0,0,0]});$('#lg').innerHTML='';lg(['ai','si','fo','qh'].filter(k=>S[k]).length+' of 4 tools on. Six part RFQ in.');chart()};
+function tick(){const need=[S.ai?1.5:14,S.si?1:10,S.fo?6:30,S.si?1:8][S.step];S.steps[S.step]+=need/4;S.h+=need/4;if(S.steps[S.step]>=need){
+  if(S.step===0)lg(S.ai?'Material, tolerances and finish pulled from all six drawings. Engineer checked in 20 minutes.':'Specs typed out from six PDFs by hand.',!S.ai);
+  if(S.step===1){const n=S.si?14:4;$('#sm').textContent=n;lg(S.si?'14 MSMEs matched on capability, capacity and quality score.':'Same 4 regular shops picked. Two are already full this month.',!S.si)}
+  if(S.step===2)lg(S.fo?'RFQ sent to all matched shops at once. 11 quotes back in 6 hours.':'Quotes chased by phone and email over three days.',!S.fo);
+  if(S.step===3){const fa=S.qh?96:78,mg=S.si&&S.fo?19:12;$('#fa').textContent=fa+'%';$('#mg').textContent=mg+'%';lg(`Quote sent to the OEM after ${Math.round(S.h)} hours. ${S.qh?'Suppliers with past burr issues excluded on the housing.':'Housing supplier had the same burr issue last time.'}`,!S.qh);S.run=false}
+  S.step++}$('#hr').textContent=Math.round(S.h)+' h';chart()}
+const SUP=[[['Sample Foundry and CNC, Hosur','casting plus 5 axis CNC, capacity 60%',92],['Sample Precision Works, Peenya','CNC only, castings bought in',81],['Sample Castings, Belgaum','casting, machining outsourced',74]],[['Sample Turnings, Coimbatore','CNC turning and cylindrical grinding',94],['Sample Engineering, Pune','turning, grinding via partner',83],['Sample Shafts, Rajkot','turning, high volume',76]],[['Sample Sheet Metal, Bengaluru','laser, bending, powder coat',90],['Sample Fab, Chennai','laser and bending, coat outsourced',82],['Sample Enclosures, Noida','bending and welding',71]]];
+function match(){$('#sup').innerHTML=SUP[S.p].map(s=>`<li><span><b>${s[0]}</b><em>${s[1]}</em></span><span class="sc">${s[2]}</span></li>`).join('')}match();
+$('#pt').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.p=+b.dataset.p;[...$('#pt').children].forEach(x=>x.classList.toggle('on',x===b));match()};
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.gp=[...$('#gp').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#gp li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0xf2f4f6,fog:[40,130],sky:0xffffff,ground:0xdfe5eb,hemi:1.1,sun:1.6,env:['#ffffff','#eef2f6','#9fb0c2','#2f4a66','#0c1622'],start:[0,6,20],
+ cams:{hero:t=>[[Math.sin(t*.14)*2,6,19],[0,5.5,0]],caps:[[0,6,19],[0,5.5,0]],gap:[[0,6,19],[0,5.5,0]],room:()=>BH.mob?[[0,9,30],[0,5,0]]:[[0,8,24],[0,5,0]],match:[[0,6,19],[0,5.5,0]],ideas:[[0,6,19],[0,5.5,0]],y30:[[0,6,19],[0,5.5,0]],how:[[0,6,19],[0,5.5,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.3,metalness:.85},o||{}));
+ const A=new THREE.Group();Sc.add(A);A.position.y=5.5;
+ const alu=M(0xc8d0d8),steel=M(0x8e99a5,{roughness:.22}),cast=M(0x6d7782,{roughness:.6,metalness:.6}),orange=M(0xff6a13,{metalness:.2,roughness:.4});
+ // housing: lathe profile with flange and bolt holes
+ const hp=[[0,-1.2],[1.6,-1.2],[1.6,-.9],[1.1,-.9],[1.1,.9],[1.3,1],[1.3,1.25],[.6,1.25],[.6,-.6],[0,-.6]].map(p=>new THREE.Vector2(p[0],p[1]));
+ const housing=new THREE.Mesh(new THREE.LatheGeometry(hp,64),cast);A.add(housing);
+ const bolts=[];for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const b=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.6,12),steel);b.position.set(Math.cos(a)*1.38,-1.1,Math.sin(a)*1.38);A.add(b);bolts.push(b);const hd=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.12,6),steel);hd.position.y=.3;b.add(hd)}
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,5,40),steel);A.add(shaft);const key=new THREE.Mesh(new THREE.BoxGeometry(.12,.6,.12),orange);key.position.set(.35,1.8,0);shaft.add(key);
+ const bearings=[.9,-.3].map(y=>{const g=new THREE.Group();const o=new THREE.Mesh(new THREE.TorusGeometry(.55,.12,16,40),alu);o.rotation.x=Math.PI/2;g.add(o);for(let k=0;k<10;k++){const ball=new THREE.Mesh(new THREE.SphereGeometry(.08,12,8),steel);const a=k/10*Math.PI*2;ball.position.set(Math.cos(a)*.55,0,Math.sin(a)*.55);g.add(ball)}g.position.y=y;A.add(g);return g});
+ const cover=new THREE.Mesh(new THREE.CylinderGeometry(1.32,1.32,.12,64),M(0x1d3b5a,{metalness:.4,roughness:.35}));A.add(cover);
+ const parts=[housing,shaft,cover];const homes={housing:0,shaft:0,cover:1.32,bear:[.9,-.3]};
+ // supplier network for the room: nodes on a ring with links
+ const nodes=[];const caps=[0xff6a13,0x1d3b5a,0x1e9e6a,0x8e99a5];for(let i=0;i<24;i++){const n=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5),M(caps[i%4],{metalness:.2,roughness:.5}));const a=i/24*Math.PI*2;n.position.set(Math.cos(a)*7,5+Math.sin(i*1.7)*1.8,Math.sin(a)*3-1);n.userData={hit:0};Sc.add(n);nodes.push(n)}
+ const links=nodes.map(n=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([n.position.clone(),new THREE.Vector3(0,5,0)]),new THREE.LineBasicMaterial({color:0xff6a13,transparent:true,opacity:0}));Sc.add(l);return l});
+ let ex=0;
+ BH.loop((dt,t,sc)=>{const room=sc==='room';
+  const AP={hero:[5,5.2],caps:[-5.5,5.5],gap:[5.5,5.5],room:[0,5],match:[-5,5.5],ideas:[0,30],y30:[0,30],how:[0,30]}[sc]||[0,30];const ax=BH.mob?0:AP[0],ay=BH.mob?(sc==='hero'?9.5:(room?5:30)):AP[1];
+  A.position.x=BH.ease(A.position.x,ax,.07);A.position.y=BH.ease(A.position.y,ay,.07);A.scale.setScalar(BH.mob?.5:(room?.65:1));A.rotation.y+=dt*.25;A.rotation.x=.35;
+  const tgt=sc==='match'?1:sc==='gap'?.6:room?(S.run?.8:.2):(.5+.5*Math.sin(t*.6));ex=BH.ease(ex,tgt,.05);
+  shaft.position.y=ex*2.2;cover.position.y=homes.cover+ex*1.6;bearings.forEach((b,i)=>{b.position.y=homes.bear[i]+ex*(i?1.2:2.6);b.rotation.y+=dt*2});bolts.forEach((b,i)=>{b.position.y=-1.1-ex*1.2});housing.position.y=-ex*.4;
+  const hl=sc==='match'?parts[S.p]:null;parts.forEach(p=>{p.material.emissive=p.material.emissive||new THREE.Color();p.material.emissive.setHex(0xff6a13);p.material.emissiveIntensity=p===hl?.3+.2*Math.sin(t*5):0});
+  const matchN=S.si?14:4;nodes.forEach((n,i)=>{n.visible=room;links[i].visible=room;if(!room)return;const on=S.step>=2||(!S.run&&S.step>=4)?(i%Math.round(24/matchN)===0):(S.step===1&&S.run?((i+Math.floor(t*4))%6===0):0);n.userData.hit=BH.ease(n.userData.hit,on?1:0,.08);n.scale.setScalar(1+n.userData.hit*.6);links[i].material.opacity=n.userData.hit*.8;n.rotation.y+=dt})
+  ;if(S.run&&room){S.t+=dt;if(S.t>.5){S.t=0;tick()}}});
+}
+</script></body></html>
