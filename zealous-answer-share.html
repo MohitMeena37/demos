@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Answer share. A concept for Zealous</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/400-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight/700.css">
+<style>
+:root{--pp:#fbf7f2;--ink:#1e1b2e;--mg:#e0337a;--sk:#4f7cff;--sun:#ffb23f;--m:#6f6a80;--ln:#e7dfd6}
+*{box-sizing:border-box}html,body{margin:0;background:var(--pp);color:var(--ink);font:500 17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.I{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:.98}.I em{color:var(--mg)}
+#ld{position:fixed;inset:0;z-index:50;background:var(--ink);color:var(--pp);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld b{font:400 italic 54px "Instrument Serif"}#ld b i{color:var(--mg)}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:400 24px "Instrument Serif"}.bar b i{color:var(--mg)}.bar small{font-size:12px;color:var(--m);max-width:50ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:700 13px "Inter Tight";color:var(--mg);margin-bottom:14px}
+h2.I{font-size:clamp(46px,6vw,100px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 9vh}
+#hero h1{font-size:clamp(62px,9vw,156px);margin:0;max-width:9ch}
+#hero p{max-width:42ch;font-size:19px;color:#3d3850;margin:18px 0 24px}
+.btn{display:inline-block;font:700 15px "Inter Tight";background:var(--ink);color:var(--pp);border:0;border-radius:999px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.m{background:var(--mg)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sk);outline-offset:3px}
+.shift{max-width:640px;margin-left:auto}.shift p{font:400 clamp(26px,2.6vw,38px)/1.2 "Instrument Serif";margin:0 0 18px}.shift p b{font-weight:400;color:var(--mg)}
+#gap .wrap{max-width:520px}.gp{list-style:none;margin:0;padding:0}.gp li{padding:18px 0;border-top:1px solid var(--ln);opacity:.3;transition:opacity .5s}.gp li.in{opacity:1}.gp b{font:400 28px "Instrument Serif";display:block}.gp p{margin:4px 0 0;color:#4d4860}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,330px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(251,247,242,.95);border:1px solid var(--ln);border-radius:22px;padding:18px;box-shadow:0 20px 50px rgba(30,27,46,.08)}
+.pn h3{font:400 28px "Instrument Serif";margin:0 0 6px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.sw{position:relative;width:46px;height:24px;border-radius:12px;background:#d9d1c7;border:0;cursor:pointer;transition:background .3s;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s}.sw[aria-checked=true]{background:var(--mg)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:#f3ece4;border-radius:14px;padding:10px}.kp b{display:block;font:400 36px "Instrument Serif";font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:14px;background:#f3ece4}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:140px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--mg);margin-right:8px}.lg li.r b{color:#999}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#ask{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:4vw}
+select{font:500 16px "Inter Tight";width:100%;padding:12px;border-radius:12px;border:1px solid var(--ln);background:#fff;margin:8px 0}
+.ans{display:grid;gap:8px;margin-top:10px}.an{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;font-size:14px}.an b{display:block;font-size:12px;color:var(--m);margin-bottom:4px}.an mark{background:#ffe1ec;color:var(--mg);padding:0 3px;border-radius:4px}.an small{display:block;margin-top:6px;color:var(--sk)}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{padding:22px;border-radius:22px;background:#fff;border:1px solid var(--ln);transition:transform .4s}.idea:nth-child(2){background:#ffe9f1}.idea:nth-child(3){background:#e8eeff}.idea:nth-child(4){background:#fff3df}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:400 28px "Instrument Serif";margin-bottom:8px}.idea p{margin:0;color:#4d4860;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.tl b{display:block;font:400 64px "Instrument Serif";color:var(--mg)}.tl p{margin:0;color:#4d4860}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:400 28px "Instrument Serif";margin-bottom:8px}.how p{margin:0;color:#4d4860}
+#close{background:var(--ink);color:var(--pp);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:400 clamp(44px,5.6vw,80px)/1 "Instrument Serif";margin:0 0 20px}.letter h2 em{color:var(--mg)}.letter p{font-size:18px;color:#d9d4e6}
+.sig{font:400 italic 38px "Instrument Serif";color:var(--sun);margin-top:22px}.who{color:#a9a3bd;font-size:14px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#8e88a3}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:32vh}#ask{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.bar small{display:none}}
+</style></head><body>
+<div id="ld"><b>get <i>seen</i></b></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1700)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>Zealous <i>Answer Share</i></b><small>A concept by The Beyond Horizon for Zealous. Not affiliated. Clients, prompts, answers and scores are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="I">When AI answers, is your client <em>in it?</em></h1>
+ <p>Zealous helps brands get seen and earn trust, in the press and now in AI answers. This is a working concept of the tool an AI engineer would build for you, so every placement shows up as a citation you can prove.</p>
+ <a class="btn m" href="#room">Run a month of PR</a> <a class="btn" href="#ask">Ask the engines</a>
+</div></section>
+
+<section id="shift" class="pad" data-scene="shift"><div class="shift">
+ <div class="k">What changed</div>
+ <p class="rv">Buyers used to <b>search</b> and click ten links.</p>
+ <p class="rv">Now they <b>ask</b> one question and read one answer.</p>
+ <p class="rv">That answer is built from the coverage PR earns. <b>Which is Zealous's work.</b></p>
+</div></section>
+
+<section id="gap" class="pad" data-scene="gap"><div class="wrap">
+ <div class="k">Where GEO work gets hard to prove</div><h2 class="I rv">Great coverage, <em>no receipt.</em></h2>
+ <ol class="gp" id="gp">
+  <li><b>Answers change daily</b><p>The same question gets a different answer on Tuesday, and screenshots in a deck do not show the trend.</p></li>
+  <li><b>Citations are invisible</b><p>Nobody can see which article an engine leaned on, so the placement that did the work goes uncredited.</p></li>
+  <li><b>Four engines, four results</b><p>ChatGPT, Gemini, Perplexity and Claude each read the web differently, and checking by hand takes a day.</p></li>
+  <li><b>Retainers need a number</b><p>Clients renew when they see a share going up, not when they read a list of links.</p></li>
+ </ol>
+</div></section>
+
+<section id="room" data-scene="room" aria-label="Answer share desk, interactive">
+ <div class="k">The answer share desk. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>One client, one month</h3><p class="s">Sample client, an eco cleaning brand in the UK, tracked on 40 buyer prompts.</p>
+   <div class="row"><span>Trade press placements</span><button class="sw" id="tp" role="switch" aria-checked="false" aria-label="Trade press placements"></button></div>
+   <div class="row"><span>Founder quotes in national press</span><button class="sw" id="fq" role="switch" aria-checked="false" aria-label="Founder quotes"></button></div>
+   <div class="row"><span>Expert roundups and reviews</span><button class="sw" id="rr" role="switch" aria-checked="false" aria-label="Expert roundups"></button></div>
+   <div class="row"><span>Facts page the engines can read</span><button class="sw" id="fp" role="switch" aria-checked="false" aria-label="Facts page"></button></div>
+   <button class="btn m" id="go" style="width:100%;margin-top:14px">Run four weeks</button>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="wk">W0</b><small>week</small></div><div><b id="sh">6%</b><small>answer share, 40 prompts</small></div><div><b id="ct">0</b><small>citations to client coverage</small></div><div><b id="rk">#7</b><small>rank among brands named</small></div></div>
+   <canvas class="ch" id="ch" width="680" height="240" aria-label="Answer share by engine"></canvas>
+   <ul class="lg" id="lg"><li><b>W0</b>Baseline. The client appears in 6% of answers.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="ask" class="pad" data-scene="ask">
+ <div><div class="k">Ask the engines</div><h2 class="I rv">One question, <em>four answers.</em></h2>
+  <p style="color:#4d4860">Pick a buyer question. These sample answers show where the client is named and which coverage the engine cited.</p>
+  <select id="pq" aria-label="Buyer question"><option value="0">What is the best eco friendly cleaning brand in the UK?</option><option value="1">Which refillable cleaning products actually work?</option><option value="2">Is plastic free cleaning worth the price?</option></select>
+  <div class="ans" id="ans"></div>
+ </div><div></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with Zealous</div><h2 class="I rv">Beyond the <em>report.</em></h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Client portal</b><p>Each client logs in to see their answer share, citations and the coverage behind them.</p></div>
+  <div class="idea rv"><b>Pitch finder</b><p>Finds the publications the engines cite most for a topic, so pitching starts where it counts.</p></div>
+  <div class="idea rv"><b>Drop alerts</b><p>A message the day a client falls out of an answer, with the competitor that replaced them.</p></div>
+  <div class="idea rv"><b>New business audit</b><p>A five minute AI visibility audit for any prospect, ready before the first call.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture Zealous in 2030</div><h2 class="I rv">The agency that proves PR <em>in every answer.</em></h2>
+ <div class="tl rv"><div><b>2027</b><p>Every client tracked weekly across the engines.</p></div><div><b>2028</b><p>Retainers priced on answer share.</p></div><div><b>2029</b><p>The audit that wins new clients on the first call.</p></div><div><b>2030</b><p>The name UK founders say when they ask who does GEO.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="I rv">An AI team <em>that stays.</em></h2>
+ <div class="how rv"><div><b>Start with the tracker</b><p>Prompts, engines and citations for two clients first, live in weeks.</p></div><div><b>Built with your team</b><p>Your prompts, your reports, your client language, not a generic SEO tool.</p></div><div><b>For years</b><p>The same team, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be Zealous's <em>AI team.</em></h2>
+ <p>Instead of one hire, a team that builds the answer tracker, the client portal and the audits, and keeps them running as the engines change.</p>
+ <p>The Beyond Horizon is a product engineering studio in India building AI agents, MCP servers and fine tuned models, in Go, Next.js and Python. A nine stage system we built runs in production every day.</p>
+ <div class="sig">Mohit Meena</div><div class="who">Co-founder, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Zealous by The Beyond Horizon. Not affiliated. The client, prompts, engine answers, citations and scores are sample data and do not come from any engine.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const EN=[['ChatGPT',0x1e1b2e],['Gemini',0x4f7cff],['Perplexity',0x2fb5a3],['Claude',0xe07a3f]];
+const S={tp:false,fq:false,rr:false,fp:false,run:false,w:0,t:0,sh:[6,4,9,5],ct:0,gap:0};
+['tp','fq','rr','fp'].forEach(k=>{$('#'+k).onclick=()=>{S[k]=!S[k];$('#'+k).setAttribute('aria-checked',S[k])}});
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>W${S.w}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,680,240);cx.fillStyle='#6f6a80';cx.font='17px Inter Tight';cx.fillText('answer share by engine, percent of 40 prompts',12,24);
+ S.sh.forEach((v,i)=>{const x=30+i*165,h=v*3.2;cx.fillStyle='#'+EN[i][1].toString(16).padStart(6,'0');cx.beginPath();cx.roundRect(x,212-h,100,h,10);cx.fill();cx.fillStyle='#1e1b2e';cx.font='15px Inter Tight';cx.fillText(EN[i][0]+' '+Math.round(v)+'%',x,232)})}chart();
+const avg=()=>S.sh.reduce((a,b)=>a+b,0)/4;
+$('#go').onclick=()=>{if(S.run)return;Object.assign(S,{run:true,w:0,t:0,sh:[6,4,9,5],ct:0});$('#lg').innerHTML='';lg('Four weeks starting. '+(['tp','fq','rr','fp'].filter(k=>S[k]).length+' levers on.'));chart()};
+function week(){S.w++;const g=[S.tp?[3,2,5,3]:[0,0,0,0],S.fq?[4,3,3,4]:[0,0,0,0],S.rr?[5,4,6,5]:[0,0,0,0],S.fp?[2,4,3,3]:[0,0,0,0]];
+ S.sh=S.sh.map((v,i)=>Math.min(62,v+g.reduce((a,x)=>a+x[i],0)*(1-S.w*.12)+Math.random()));const nc=(S.tp?2:0)+(S.fq?3:0)+(S.rr?4:0)+(S.fp?1:0);S.ct+=nc;
+ const a=avg();$('#wk').textContent='W'+S.w;$('#sh').textContent=Math.round(a)+'%';$('#ct').textContent=S.ct;$('#rk').textContent='#'+Math.max(1,7-Math.floor(a/7));chart();
+ if(!nc)lg('No new coverage. Answers name the same three competitors.',true);
+ if(S.rr&&S.w===1)lg('Perplexity now cites the sample Which style roundup and names the client second.');if(S.fq&&S.w===2)lg('Founder quote in a national piece picked up by ChatGPT for two prompts.');
+ if(S.fp&&S.w===2)lg('Gemini reads the facts page and stops calling the client a US brand.');if(S.tp&&S.w===3)lg('Trade press piece cited by Claude on refill questions.');
+ if(S.w>=4){S.run=false;lg(`Four weeks. Answer share ${Math.round(a)}%, ${S.ct} citations, all linked to the coverage behind them.`)}}
+const A=[
+ [["Top picks are Ecover, Method and Smol. <mark>Greenleaf Home</mark> is a newer UK option praised for refills.","sample cited: Ethical Consumer roundup"],["Popular choices include Ecover, Bio D and Method.","no client mention"],["<mark>Greenleaf Home</mark> ranks well in recent UK reviews, alongside Smol and Ecover.","sample cited: The Independent best buys"],["Ecover and Method are widely available. <mark>Greenleaf Home</mark> is noted for plastic free refills.","sample cited: trade press feature"]],
+ [["Refill pouches from Method and <mark>Greenleaf Home</mark> score well in tests.","sample cited: Which style test"],["Most refillable sprays perform close to standard ones.","no client mention"],["Testers rate <mark>Greenleaf Home</mark> concentrates highly for kitchens.","sample cited: founder interview"],["Results vary by surface. Smol and Ecover are common picks.","no client mention"]],
+ [["It can be, if refills cut the cost per wash.","no client mention"],["Several UK brands, including <mark>Greenleaf Home</mark>, now match supermarket prices per use.","sample cited: facts page"],["Plastic free options cost more up front but less per use.","no client mention"],["<mark>Greenleaf Home</mark> founder explains the price per wash in a recent interview.","sample cited: national press quote"]]];
+function ans(){const q=+$('#pq').value;$('#ans').innerHTML=A[q].map((a,i)=>`<div class="an"><b>${EN[i][0]}, sample answer</b>${a[0]}<small>${a[1]}</small></div>`).join('');S.q=q}ans();$('#pq').onchange=ans;
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.gap=[...$('#gp').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#gp li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0xfbf7f2,fog:[40,130],sky:0xffffff,ground:0xeee6dc,hemi:1.2,sun:1.3,env:['#ffffff','#fff1f6','#c9b8ff','#5a4f80','#1e1b2e'],start:[0,6,26],
+ cams:{hero:t=>[[Math.sin(t*.12)*3,6,26],[0,6,0]],shift:[[0,6,26],[0,6,0]],gap:[[0,6,26],[0,6,0]],room:()=>BH.mob?[[0,8,30],[0,6,0]]:[[0,7,24],[0,6,0]],ask:[[0,6,26],[0,6,0]],ideas:[[0,6,26],[0,6,0]],y30:[[0,6,26],[0,6,0]],how:[[0,6,26],[0,6,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.3},o||{}));
+ const G=new THREE.Group();Sc.add(G);G.position.y=6;
+ // the answer: a glass orb with four engine rings
+ const orb=new THREE.Mesh(new THREE.IcosahedronGeometry(2.2,5),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transmission:.9,thickness:1.2,ior:1.4,clearcoat:1}));G.add(orb);
+ const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1,3),M(0xe0337a,{emissive:0xe0337a,emissiveIntensity:.5}));G.add(core);
+ const rings=EN.map((e,i)=>{const r=new THREE.Mesh(new THREE.TorusGeometry(3+i*.55,.05,10,140),M(e[1],{emissive:e[1],emissiveIntensity:.2}));r.rotation.set(Math.PI/2+i*.35,i*.6,0);G.add(r);return r});
+ const eDots=EN.map((e,i)=>{const d=new THREE.Mesh(new THREE.SphereGeometry(.28,20,14),M(e[1],{emissive:e[1],emissiveIntensity:.4}));G.add(d);return d});
+ // publications: cards orbiting further out with labels
+ const PUB=['Trade press','National press','Roundup','Podcast','Facts page','Review site','Forum thread','Newsletter','Local press','Blog'];
+ const pubs=PUB.map((n,i)=>{const cv=document.createElement('canvas');cv.width=256;cv.height=160;const x=cv.getContext('2d');x.fillStyle='#fff';x.beginPath();x.roundRect(0,0,256,160,18);x.fill();x.fillStyle='#1e1b2e';x.fillRect(22,30,140,14);x.fillStyle='#d9d1c7';for(let k=0;k<4;k++)x.fillRect(22,62+k*18,210-k*30,9);x.fillStyle='#e0337a';x.font='700 22px Inter Tight, sans-serif';x.fillText(n,22,148);
+  const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.2),new THREE.MeshBasicMaterial({map:tx,transparent:true,side:THREE.DoubleSide}));m.userData={a:i/PUB.length*6.283,r:7+(i%3)*1.1,y:(i%4-1.5)*1.6,lit:0};G.add(m);return m});
+ const lines=pubs.map(()=>{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xe0337a,transparent:true,opacity:0}));G.add(l);return l});
+ const glow=BH.sprite(0xe0337a,9);glow.material.opacity=.25;glow.material.blending=THREE.NormalBlending;G.add(glow);
+ const map={tp:[0],fq:[1],rr:[2,5],fp:[4]};
+ BH.loop((dt,t,sc)=>{const room=sc==='room';
+  const GP={hero:[6,6],shift:[-7,6],gap:[7,6],room:[0,6],ask:[7,6],ideas:[0,30],y30:[0,30],how:[0,30]}[sc]||[0,30];const gx=BH.mob?0:GP[0],gy=BH.mob?(GP[1]>20?30:(sc==='hero'?11.5:6)):GP[1];
+  G.position.x=BH.ease(G.position.x,gx,.06);G.position.y=BH.ease(G.position.y,gy,.06);const sc2=BH.mob?.62:(room?.95:.8);G.scale.setScalar(BH.ease(G.scale.x,sc2,.05));
+  G.rotation.y+=dt*.12;orb.rotation.y-=dt*.2;core.rotation.x+=dt*.4;core.scale.setScalar(1+(room?avg()/60:.1)+Math.sin(t*2)*.04);
+  rings.forEach((r,i)=>{r.rotation.z+=dt*(.2+i*.07);const p=new THREE.Vector3(3+i*.55,0,0).applyEuler(new THREE.Euler(0,0,t*(.4+i*.1)));p.applyEuler(r.rotation);eDots[i].position.copy(p);eDots[i].scale.setScalar(1+(room?S.sh[i]/40:0))});
+  pubs.forEach((p,i)=>{const d=p.userData;d.a+=dt*.06;p.position.set(Math.cos(d.a)*d.r,d.y+Math.sin(t*.5+i)*.3,Math.sin(d.a)*d.r);p.lookAt(p.position.clone().multiplyScalar(2));
+   let on=0;if(room)Object.keys(map).forEach(k=>{if(S[k]&&map[k].includes(i))on=1});if(sc==='ask'&&[[2,0],[0,1],[4,1]][S.q||0].includes(i))on=1;if(sc==='gap'&&i<S.gap)on=.5;
+   d.lit=BH.ease(d.lit,on,.06);const L=lines[i];const pos=L.geometry.attributes.position;pos.setXYZ(0,p.position.x,p.position.y,p.position.z);pos.setXYZ(1,0,0,0);pos.needsUpdate=true;L.material.opacity=d.lit*.8;p.scale.setScalar(1+d.lit*.25)});
+  if(S.run&&room){S.t+=dt;if(S.t>1.6){S.t=0;week()}}});
+}
+</script></body></html>
