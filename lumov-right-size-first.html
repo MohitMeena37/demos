@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Right size, first time. A concept for Lumov</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit/700.css">
+<style>
+:root{--ow:#faf7f2;--in:#241f5c;--co:#ff7a59;--mi:#9be3c9;--m:#6e6a86;--ln:#e7e2f0;--gn:#2b9d74}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ow);color:var(--in);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.O{font-weight:700;letter-spacing:-.035em;line-height:.98}
+#ld{position:fixed;inset:0;z-index:50;background:var(--in);color:var(--ow);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld b{font:700 46px Outfit}#ld b i{font-style:normal;color:var(--mi)}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:700 20px Outfit}.bar b i{font-style:normal;color:var(--co)}.bar small{font-size:12px;color:var(--m);max-width:50ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:700 14px Outfit;color:var(--co);margin-bottom:14px}
+h2.O{font-size:clamp(40px,5.4vw,88px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:center;padding:0 max(4vw,16px)}
+#hero h1{font-size:clamp(58px,8vw,136px);margin:0;max-width:8ch}#hero h1 span{color:var(--co)}
+#hero p{max-width:40ch;font-size:19px;margin:18px 0 24px;color:#4b4775}
+.btn{display:inline-block;font:700 16px Outfit;background:var(--in);color:var(--ow);border:0;border-radius:999px;padding:14px 24px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.c{background:var(--co)}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+.facts{max-width:640px;margin-left:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}.facts div{background:#fff;border-radius:24px;padding:22px;border:1px solid var(--ln)}.facts b{display:block;font:700 40px Outfit;letter-spacing:-.03em;color:var(--in)}.facts span{color:#4b4775}
+#slip .wrap{max-width:520px}.sl{list-style:none;margin:0;padding:0}.sl li{padding:16px 0 16px 54px;position:relative;border-top:1px solid var(--ln);opacity:.3;transition:opacity .5s}.sl li.in{opacity:1}.sl li::before{content:"";position:absolute;left:0;top:18px;width:38px;height:38px;border-radius:50%;background:var(--mi)}.sl li.in::before{background:var(--co)}.sl b{font:700 22px Outfit;display:block}.sl p{margin:4px 0 0;color:#4b4775}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,330px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(255,255,255,.97);border:1px solid var(--ln);border-radius:24px;padding:18px}
+.pn h3{font:700 22px Outfit;margin:0 0 6px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.sw{position:relative;width:46px;height:24px;border-radius:12px;background:#ddd8ea;border:0;cursor:pointer;transition:background .3s;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s}.sw[aria-checked=true]{background:var(--in)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:#f3f0fa;border-radius:14px;padding:10px}.kp b{display:block;font:700 30px Outfit;font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:14px;background:#f3f0fa}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:140px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--gn);margin-right:8px}.lg li.r b{color:var(--co)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#fit{display:grid;grid-template-columns:minmax(0,480px) 1fr;gap:4vw}
+.fr label{display:grid;grid-template-columns:1fr 160px 60px;gap:10px;align-items:center;padding:8px 0;font-size:16px}.fr input{accent-color:var(--co)}
+.size{font:700 110px Outfit;letter-spacing:-.05em;color:var(--co);line-height:1}.size small{display:block;font-size:18px;font-weight:400;color:var(--m);letter-spacing:0;margin-top:6px}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:#fff;border-radius:28px;padding:22px;border:1px solid var(--ln);transition:transform .4s}.idea:nth-child(odd){background:#eefaf5}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:700 21px Outfit;margin-bottom:8px}.idea p{margin:0;color:#4b4775;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{background:var(--in);color:var(--ow);border-radius:24px;padding:20px}.tl b{display:block;font:700 42px Outfit;color:var(--mi)}.tl p{margin:4px 0 0;color:#d4d1ee}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:700 22px Outfit;margin-bottom:8px}.how p{margin:0;color:#4b4775}
+#close{background:var(--in);color:var(--ow);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:700 clamp(38px,5vw,70px)/1 Outfit;letter-spacing:-.035em;margin:0 0 20px}.letter p{font-size:18px;color:#d4d1ee}
+.sig{font:700 30px Outfit;color:var(--mi);margin-top:22px}.wh{color:#a9a5cc;font-size:14px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#9c98c4}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:32vh}#fit{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}.how{grid-template-columns:1fr}.bar small{display:none}#hero{align-items:flex-end;padding-bottom:8vh}.fr label{grid-template-columns:1fr 120px 50px}}
+</style></head><body>
+<div id="ld"><b>lumov<i>.</i></b></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1600)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>Lumov <i>Right Size</i></b><small>A concept by The Beyond Horizon for Lumov. Not affiliated. Orders, sizes, surgeons and results are sample data, not medical advice.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="O">Right size, <span>first time.</span></h1>
+ <p>Lumov designs braces, insoles and support belts for Indian anatomy and Indian weather, with surgeons in the loop. This is a working concept of the system that gets the right brace to the right knee, and keeps it on.</p>
+ <a class="btn c" href="#room">Run a quarter</a> <a class="btn" href="#fit">Find a size</a>
+</div></section>
+
+<section id="facts" class="pad" data-scene="facts"><div style="max-width:640px;margin-left:auto">
+ <div class="k">Where Lumov is now</div><h2 class="O rv">Surgeon led, sold everywhere.</h2>
+ <div class="facts rv"><div><b>₹10 Cr</b><span>seed round to grow the range and surgeon partnerships</span></div><div><b>3+</b><span>channels: lumov.in, Flipkart and Blinkit</span></div><div><b>Surgeons</b><span>and hospital chains as the first touch after surgery</span></div><div><b>India</b><span>first, for local anatomy and weather</span></div></div>
+</div></section>
+
+<section id="slip" class="pad" data-scene="slip"><div class="wrap">
+ <div class="k">Where a brace brand loses the patient</div><h2 class="O rv">The surgeon said wear it. Then what?</h2>
+ <ol class="sl" id="sl">
+  <li><b>The wrong size ships</b><p>A brace that slips or pinches gets returned, or worse, put in a drawer.</p></li>
+  <li><b>The prescription gets lost</b><p>The surgeon recommends Lumov, the patient buys whatever the chemist has.</p></li>
+  <li><b>Wear time drops by week two</b><p>Recovery depends on wearing it, and nobody checks after the sale.</p></li>
+  <li><b>Surgeons see no data</b><p>Partners recommend the product but never see how their patients did.</p></li>
+ </ol>
+</div></section>
+
+<section id="room" data-scene="room" aria-label="Recovery desk, interactive">
+ <div class="k">The recovery desk. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>One quarter, sample data</h3><p class="s">Orders from surgeons, the site, Flipkart and Blinkit.</p>
+   <div class="row"><span>QR on the prescription, size and order in one scan</span><button class="sw" id="qr" role="switch" aria-checked="false" aria-label="QR on prescription"></button></div>
+   <div class="row"><span>Size finder before checkout</span><button class="sw" id="sf" role="switch" aria-checked="false" aria-label="Size finder"></button></div>
+   <div class="row"><span>WhatsApp wear reminders</span><button class="sw" id="wr" role="switch" aria-checked="false" aria-label="Wear reminders"></button></div>
+   <div class="row"><span>Surgeon dashboard</span><button class="sw" id="sd" role="switch" aria-checked="false" aria-label="Surgeon dashboard"></button></div>
+   <button class="btn c" id="go" style="width:100%;margin-top:14px">Run twelve weeks</button>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="wk">W0</b><small>week</small></div><div><b id="od">0</b><small>braces sold</small></div><div><b id="rt">18%</b><small>size returns</small></div><div><b id="wt">41%</b><small>still wearing at week 4</small></div></div>
+   <canvas class="ch" id="ch" width="680" height="240" aria-label="Orders by channel"></canvas>
+   <ul class="lg" id="lg"><li><b>W0</b>Sample baseline. Waiting to run.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="fit" class="pad" data-scene="fit">
+ <div><div class="k">The size finder</div><h2 class="O rv">Two numbers, one brace.</h2>
+  <p style="color:#4b4775">Measure around the leg, 15 cm above and below the kneecap. The brace behind you resizes to the pick. Sample size chart.</p>
+  <div class="fr"><label>Thigh, 15 cm above<input type="range" id="th" min="36" max="66" value="47" aria-label="Thigh circumference cm"><b id="thv">47 cm</b></label><label>Calf, 15 cm below<input type="range" id="ca" min="28" max="50" value="36" aria-label="Calf circumference cm"><b id="cav">36 cm</b></label></div>
+  <div class="size" id="sz">M <small id="szn">hinged knee brace, breathable mesh</small></div>
+ </div><div></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with Lumov</div><h2 class="O rv">From product to recovery.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Surgeon portal</b><p>Partners prescribe in one tap and see how their patients' recovery went.</p></div>
+  <div class="idea rv"><b>Hospital kits</b><p>Discharge kits for hospital chains, with stock and reorders tracked per ward.</p></div>
+  <div class="idea rv"><b>Recovery app</b><p>Exercises and wear time with the brace, for patients after surgery.</p></div>
+  <div class="idea rv"><b>Channel board</b><p>Own site, Flipkart and Blinkit stock and sales in one view.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture Lumov in 2030</div><h2 class="O rv">The brace India's surgeons trust by name.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every prescription a one scan order.</p></div><div><b>2028</b><p>Size returns close to zero.</p></div><div><b>2029</b><p>Recovery data surgeons ask for.</p></div><div><b>2030</b><p>India's musculoskeletal recovery brand.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="O rv">A tech team that stays.</h2>
+ <div class="how rv"><div><b>Start with the size finder</b><p>On lumov.in first, with your own size charts, live in weeks.</p></div><div><b>Then the surgeon QR</b><p>One scan from prescription to order, with the surgeon credited.</p></div><div><b>For years</b><p>The same team, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be Lumov's tech team.</h2>
+ <p>A size finder that cuts returns, a QR on every prescription that turns a recommendation into an order, wear reminders after the sale, and a portal where surgeons see how their patients did.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage system we built runs in production every day.</p>
+ <div class="sig">Mohit Meena</div><div class="wh">Co-founder, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Lumov by The Beyond Horizon. Not affiliated. Funding, products and channels come from public coverage of Lumov. Orders, sizes, surgeons, wear rates and the size chart are sample data and not medical advice.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const CHN=['Surgeon Rx','lumov.in','Flipkart','Blinkit'];
+const S={qr:false,sf:false,wr:false,sd:false,run:false,w:0,t:0,od:0,rt:18,wt:41,ch:[0,0,0,0],sl:0,size:1};
+['qr','sf','wr','sd'].forEach(k=>{$('#'+k).onclick=()=>{S[k]=!S[k];$('#'+k).setAttribute('aria-checked',S[k])}});
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>W${S.w}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,680,240);cx.fillStyle='#6e6a86';cx.font='17px Outfit';cx.fillText('braces sold by channel, sample',12,24);const mx=Math.max(1,...S.ch);S.ch.forEach((v,i)=>{const x=30+i*160,h=v/mx*160;cx.fillStyle=['#241f5c','#ff7a59','#7a76c9','#2b9d74'][i];cx.beginPath();cx.roundRect(x,212-h,100,h,12);cx.fill();cx.fillStyle='#241f5c';cx.font='15px Outfit';cx.fillText(CHN[i]+' '+v,x,232)})}chart();
+$('#go').onclick=()=>{if(S.run)return;Object.assign(S,{run:true,w:0,t:0,od:0,rt:18,wt:41,ch:[0,0,0,0]});$('#lg').innerHTML='';lg(['qr','sf','wr','sd'].filter(k=>S[k]).length+' of 4 tools on. Twelve weeks starting.');chart()};
+function week(){S.w++;const base=[60*(S.qr?2.2:1)*(S.sd?1.25:1),140*(S.sf?1.15:1),180,90];base.forEach((b,i)=>S.ch[i]+=Math.round(b*(1+S.w*.04)*(.85+Math.random()*.3)));S.od=S.ch.reduce((a,b)=>a+b,0);
+ S.rt=Math.max(4,S.rt-(S.sf?1.4:.1));S.wt=Math.min(82,S.wt+(S.wr?3.6:.2));$('#wk').textContent='W'+S.w;$('#od').textContent=S.od.toLocaleString();$('#rt').textContent=Math.round(S.rt)+'%';$('#wt').textContent=Math.round(S.wt)+'%';chart();
+ if(!S.qr&&S.w===2)lg('Surgeons recommended Lumov 240 times. Most patients bought at the nearest chemist.',true);if(S.qr&&S.w===2)lg('Prescription QR scanned 310 times. Size picked and ordered before leaving the hospital.');
+ if(!S.sf&&S.w===4)lg('One in six orders came back for the wrong size.',true);if(S.wr&&S.w===5)lg('Wear reminders kept 3 in 4 patients wearing it at week four.');if(S.sd&&S.w===7)lg('Twelve surgeons opened their dashboard. Four asked for discharge kits.');
+ if(S.w>=12){S.run=false;lg(`Twelve weeks. ${S.od.toLocaleString()} braces, ${Math.round(S.rt)}% returns, ${Math.round(S.wt)}% still wearing.`)}}
+const SZ=['S','M','L','XL','XXL'];function fit(){const t=+$('#th').value,c=+$('#ca').value;$('#thv').textContent=t+' cm';$('#cav').textContent=c+' cm';const s=Math.max(0,Math.min(4,Math.floor((t-38)/6)));const warn=Math.abs((c-30)/4.4-(t-38)/6)>1.3;S.size=s;$('#sz').innerHTML=SZ[s]+` <small>${warn?'between sizes, our team will call to check':'hinged knee brace, breathable mesh'}</small>`}
+['th','ca'].forEach(id=>$('#'+id).oninput=fit);fit();
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.sl=[...$('#sl').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#sl li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0xfaf7f2,fog:[40,130],sky:0xffffff,ground:0xeeeaf4,hemi:1.15,sun:1.5,env:['#ffffff','#f3f0fa','#a9a3d6','#3a3480','#16123a'],start:[0,6,22],
+ cams:{hero:t=>[[Math.sin(t*.15)*2,6,20],[0,6,0]],facts:[[0,6,20],[0,6,0]],slip:[[0,6,20],[0,6,0]],room:()=>BH.mob?[[0,8,30],[0,5,0]]:[[0,7,24],[0,5,0]],fit:[[0,6,20],[0,6,0]],ideas:[[0,6,20],[0,6,0]],y30:[[0,6,20],[0,6,0]],how:[[0,6,20],[0,6,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.5},o||{}));
+ const K=new THREE.Group();Sc.add(K);K.position.y=6;
+ // abstract leg
+ const skin=M(0xe8ded6,{roughness:.8});const thigh=new THREE.Mesh(new THREE.CylinderGeometry(1.15,.95,4.2,40),skin);thigh.position.y=2.3;K.add(thigh);const knee=new THREE.Mesh(new THREE.SphereGeometry(.98,40,30),skin);K.add(knee);const calf=new THREE.Group();K.add(calf);const shin=new THREE.Mesh(new THREE.CylinderGeometry(.92,.6,4.2,40),skin);shin.position.y=-2.2;calf.add(shin);
+ // brace: sleeve (open cylinder), hinges, straps, patella ring
+ const brace=new THREE.Group();K.add(brace);
+ const meshTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#241f5c';g.fillRect(0,0,128,128);g.fillStyle='#2f2a78';for(let y=0;y<128;y+=8)for(let x=(y/8%2)*4;x<128;x+=8){g.beginPath();g.arc(x,y,2.2,0,7);g.fill()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,4);return t})();
+ const sleeveM=new THREE.MeshStandardMaterial({map:meshTex,roughness:.85,side:THREE.DoubleSide});
+ const up=new THREE.Mesh(new THREE.CylinderGeometry(1.24,1.06,2.1,48,1,true),sleeveM);up.position.y=1.35;brace.add(up);
+ const lo2=new THREE.Group();brace.add(lo2);const dn=new THREE.Mesh(new THREE.CylinderGeometry(1.04,.9,2,48,1,true),sleeveM);dn.position.y=-1.3;lo2.add(dn);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.55,.12,16,40),M(0xff7a59,{roughness:.4}));ring.position.set(0,0,1.02);brace.add(ring);
+ const hingeM=M(0xc9ccd6,{metalness:.85,roughness:.25});[-1.12,1.12].forEach(x=>{const hu=new THREE.Mesh(new THREE.BoxGeometry(.12,1.9,.32),hingeM);hu.position.set(x*1.02,1.2,0);brace.add(hu);const hd=new THREE.Mesh(new THREE.BoxGeometry(.12,1.8,.3),hingeM);hd.position.set(x*.96,-1.2,0);lo2.add(hd);const disc=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.16,32),M(0x241f5c,{metalness:.5,roughness:.3}));disc.rotation.z=Math.PI/2;disc.position.set(x*1.04,0,0);brace.add(disc)});
+ const straps=[2.1,.85,-.9,-2.0].map((y,i)=>{const s=new THREE.Mesh(new THREE.TorusGeometry(y>0?1.2:1.0,.1,10,60),M(i%2?0x9be3c9:0xff7a59,{roughness:.6}));s.rotation.x=Math.PI/2;s.scale.y=1.05;s.position.y=y;(y>0?brace:lo2).add(s);return s});
+ // channel orbs + order sprites for the room
+ const CC=[0x241f5c,0xff7a59,0x7a76c9,0x2b9d74];const orbs=CC.map((c,i)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(.7,30,20),M(c,{roughness:.3,emissive:c,emissiveIntensity:.15}));const a=-Math.PI/2+i*Math.PI/3-Math.PI/6*1.5;o.position.set(Math.cos(i/4*Math.PI*2+.4)*7,5+Math.sin(i/4*Math.PI*2+.4)*3.2,-1);Sc.add(o);
+  const cv=document.createElement('canvas');cv.width=256;cv.height=60;const x=cv.getContext('2d');x.fillStyle='#241f5c';x.font='700 32px Outfit';x.textAlign='center';x.fillText(CHN[i],128,42);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.scale.set(2.4,.56,1);sp.position.copy(o.position).add(new THREE.Vector3(0,1.1,0));Sc.add(sp);o.userData.l=sp;return o});
+ const pk=[];for(let i=0;i<40;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.32,.22,.22),M(0xffffff));b.userData={c:i%4,u:Math.random(),ret:Math.random()};b.visible=false;Sc.add(b);pk.push(b)}
+ let sizeS=1;
+ BH.loop((dt,t,sc)=>{const room=sc==='room';
+  const KP={hero:[5,5.6],facts:[-5.5,6],slip:[5.5,6],room:[0,5],fit:[5.5,6],ideas:[0,30],y30:[0,30],how:[0,30]}[sc]||[0,30];const kx=BH.mob?0:KP[0],ky=BH.mob?(sc==='hero'?10:(room?5:30)):KP[1];
+  K.position.x=BH.ease(K.position.x,kx,.07);K.position.y=BH.ease(K.position.y,ky,.07);K.rotation.y=Math.sin(t*.4)*.6+(kx<0?.4:-.3);K.rotation.z=.08;
+  const bend=sc==='slip'?.15:(.35+.35*Math.sin(t*1.1));calf.rotation.x=bend;lo2.rotation.x=bend;
+  const tighten=.5+.5*Math.sin(t*2);straps.forEach((s,i)=>{s.scale.x=1+.04*Math.sin(t*2+i)});
+  const fitS=sc==='fit'?[.9,1,1.08,1.16,1.24][S.size]:1;sizeS=BH.ease(sizeS,fitS,.08);brace.scale.set(sizeS,1,sizeS);
+  const slipOn=sc==='slip'&&S.sl>=1;brace.position.y=BH.ease(brace.position.y,slipOn?-.7:0,.05);brace.rotation.y=slipOn?.25:0;
+  const sca=BH.mob?.55:(room?.7:1);K.scale.setScalar(BH.ease(K.scale.x,sca,.06));
+  orbs.forEach((o,i)=>{o.visible=room;o.userData.l.visible=room;if(room)o.scale.setScalar(.7+Math.min(.8,S.ch[i]/2000))});
+  pk.forEach(b=>{b.visible=room&&S.run;if(!b.visible)return;const d=b.userData;d.u+=dt*.5;if(d.u>1){d.u=0;d.c=Math.floor(Math.random()*4);d.ret=Math.random()}const a=orbs[d.c].position;const kp=new THREE.Vector3(0,5,0);const back=d.ret<S.rt/100&&d.u>.55;b.position.lerpVectors(a,kp,back?1-(d.u-.55)*2:Math.min(1,d.u*1.8));b.position.y+=Math.sin(d.u*Math.PI)*1.5;b.material.color.setHex(back?0xff7a59:0xffffff);b.rotation.y+=dt*2});
+  if(S.run&&room){S.t+=dt;if(S.t>1.2){S.t=0;week()}}});
+}
+</script></body></html>
