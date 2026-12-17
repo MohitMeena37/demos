@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Leaf to container. A concept for RBM Spices</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bitter/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mulish/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mulish/700.css">
+<style>
+:root{--pp:#f6f1e4;--lf:#4f6b3a;--ol:#8a8f4a;--tm:#d99a2b;--dk:#22261c;--m:#6e6b5a;--ln:#e2d9c2;--rd:#c0462f}
+*{box-sizing:border-box}html,body{margin:0;background:var(--pp);color:var(--dk);font:17px/1.6 Mulish,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.Bt{font-family:Bitter,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.02}
+#ld{position:fixed;inset:0;z-index:50;background:var(--lf);color:var(--pp);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld b{font:700 42px Bitter}#ld b i{font-style:normal;color:var(--tm)}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:700 19px Bitter}.bar b i{font-style:normal;color:var(--lf)}.bar small{font-size:12px;color:var(--m);max-width:50ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:700 13px Mulish;color:var(--tm);margin-bottom:14px}
+h2.Bt{font-size:clamp(38px,5vw,82px);margin:0 0 22px;color:var(--lf)}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:center;padding:0 max(4vw,16px)}
+#hero h1{font-size:clamp(54px,7.4vw,124px);margin:0;max-width:9ch;color:var(--lf)}#hero h1 span{color:var(--tm)}
+#hero p{max-width:40ch;font-size:19px;margin:18px 0 24px;color:#45432f}
+.btn{display:inline-block;font:700 15px Mulish;background:var(--lf);color:var(--pp);border:0;border-radius:999px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.t{background:var(--tm);color:var(--dk)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tm);outline-offset:3px}
+.belt{max-width:660px;margin-left:auto}.bl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bl div{background:#fffdf6;border:1px solid var(--ln);border-radius:18px;padding:18px}.bl b{display:block;font:700 22px Bitter;color:var(--lf);margin-bottom:6px}.bl p{margin:0;color:#45432f;font-size:15px}
+#lose .wrap{max-width:520px}.ls{list-style:none;margin:0;padding:0}.ls li{padding:16px 0;border-top:1px solid var(--ln);opacity:.3;transition:opacity .5s}.ls li.in{opacity:1}.ls b{font:700 22px Bitter;display:block;color:var(--lf)}.ls p{margin:4px 0 0;color:#45432f}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,330px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(255,253,246,.97);border:1px solid var(--ln);border-radius:20px;padding:18px}
+.pn h3{font:700 22px Bitter;margin:0 0 6px;color:var(--lf)}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.sw{position:relative;width:46px;height:24px;border-radius:12px;background:#d8cfb6;border:0;cursor:pointer;transition:background .3s;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s}.sw[aria-checked=true]{background:var(--lf)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:#efe7d2;border-radius:12px;padding:10px}.kp b{display:block;font:700 28px Bitter;font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:12px;background:#efe7d2}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:140px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--lf);margin-right:8px}.lg li.r b{color:var(--rd)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#quote{display:grid;grid-template-columns:1fr minmax(0,480px);gap:4vw}
+.qf{display:grid;gap:10px;margin-top:10px}.qf label{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;font-size:15px}select{font:15px Mulish;padding:10px;border-radius:10px;border:1px solid var(--ln);background:#fff}input[type=range]{accent-color:var(--lf)}
+.qt{margin-top:12px;background:var(--lf);color:var(--pp);border-radius:16px;padding:16px}.qt b{font:700 38px Bitter;display:block}.qt small{color:#d9e3cf}
+.spec{margin-top:10px;background:#fffdf6;border:1px solid var(--ln);border-radius:14px;padding:12px;font-size:14px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:#fffdf6;border-radius:22px;padding:22px;border:1px solid var(--ln);transition:transform .4s}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:700 20px Bitter;color:var(--lf);margin-bottom:8px}.idea p{margin:0;color:#45432f;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{border-top:4px solid var(--tm);padding-top:12px}.tl b{display:block;font:700 46px Bitter;color:var(--lf)}.tl p{margin:4px 0 0;color:#45432f}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:700 21px Bitter;color:var(--lf);margin-bottom:8px}.how p{margin:0;color:#45432f}
+#close{background:var(--lf);color:var(--pp);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:700 clamp(36px,4.8vw,66px)/1.02 Bitter;margin:0 0 20px}.letter p{font-size:18px;color:#e3ead9}
+.sig{font:700 30px Bitter;color:var(--tm);margin-top:22px}.wh{color:#c4d1b6;font-size:14px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#b8c7a8}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:32vh}#quote{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.bl{grid-template-columns:1fr}.how{grid-template-columns:1fr}.bar small{display:none}#hero{align-items:flex-end;padding-bottom:8vh}}
+</style></head><body>
+<div id="ld"><b>tej<i>patta</i></b></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1600)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>RBM Spices <i>Leaf to Container</i></b><small>A concept by The Beyond Horizon for RBM Spices. Not affiliated. Buyers, prices, grades and shipments are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="Bt">From the leaf <span>to the container.</span></h1>
+ <p>RBM Spices sources, sorts and supplies premium Indian bay leaves to wholesalers, food processors and importers. This is a working concept of the export desk that answers every buyer the same day, with the grade, the spec and the price.</p>
+ <a class="btn t" href="#room">Run a season of enquiries</a> <a class="btn" href="#quote">Build a quote</a>
+</div></section>
+
+<section id="belt" class="pad" data-scene="belt"><div class="belt">
+ <div class="k">What RBM promises</div><h2 class="Bt rv">Hand sorted, sealed, consistent.</h2>
+ <div class="bl rv"><div><b>The belts</b><p>Sourced from Bihar and the Northeast, India's richest bay leaf country.</p></div><div><b>The sort</b><p>Hand sorted, no dust, no excess stems, full natural aroma.</p></div><div><b>The pack</b><p>Vacuum sealed, moisture controlled, ready for export.</p></div></div>
+</div></section>
+
+<section id="lose" class="pad" data-scene="lose"><div class="wrap">
+ <div class="k">Where an export enquiry slips</div><h2 class="Bt rv">The importer asked on Tuesday.</h2>
+ <ol class="ls" id="ls">
+  <li><b>The quote takes three days</b><p>Grade, quantity, packing and freight are worked out by hand, and the buyer orders elsewhere.</p></li>
+  <li><b>Specs live in photos</b><p>Moisture, stem and leaf size are on WhatsApp images, not on a sheet a buyer can file.</p></li>
+  <li><b>Batches cannot be traced</b><p>A complaint arrives months later and nobody can say which lot or which farm it was.</p></li>
+  <li><b>Repeat buyers go quiet</b><p>The importer who bought in spring is never reminded before the next season.</p></li>
+ </ol>
+</div></section>
+
+<section id="room" data-scene="room" aria-label="Export desk, interactive">
+ <div class="k">The export desk. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>One season, sample buyers</h3><p class="s">Enquiries from the UAE, the UK, the US and Bangladesh.</p>
+   <div class="row"><span>Catalogue with grade photos and spec sheets</span><button class="sw" id="cg" role="switch" aria-checked="false" aria-label="Catalogue"></button></div>
+   <div class="row"><span>Same day quote by grade, qty and Incoterm</span><button class="sw" id="qt" role="switch" aria-checked="false" aria-label="Instant quote"></button></div>
+   <div class="row"><span>Batch QC record for every lot</span><button class="sw" id="qc" role="switch" aria-checked="false" aria-label="Batch QC"></button></div>
+   <div class="row"><span>Reorder nudges before the season</span><button class="sw" id="ro" role="switch" aria-checked="false" aria-label="Reorder nudges"></button></div>
+   <button class="btn t" id="go" style="width:100%;margin-top:14px">Run twelve weeks</button>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="wk">W0</b><small>week</small></div><div><b id="eq">0</b><small>enquiries</small></div><div><b id="won">0</b><small>orders won</small></div><div><b id="ct">0 t</b><small>shipped</small></div></div>
+   <canvas class="ch" id="ch" width="680" height="240" aria-label="Enquiries and wins by market"></canvas>
+   <ul class="lg" id="lg"><li><b>W0</b>Season opens. Waiting to run.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="quote" class="pad" data-scene="quote">
+ <div></div>
+ <div><div class="k">The quote builder</div><h2 class="Bt rv">A price before the call ends.</h2>
+  <p style="color:#45432f">Pick a grade, quantity and destination. The leaves behind you change with the grade. Sample prices only.</p>
+  <div class="qf"><label>Grade<select id="gr"><option value="0">Premium, hand sorted whole</option><option value="1">Standard whole</option><option value="2">Cut and broken</option></select></label>
+   <label>Quantity<input type="range" id="qn" min="1" max="20" value="5" aria-label="Tonnes"></label>
+   <label>Destination<select id="ds"><option value="0">Dubai, UAE</option><option value="1">Felixstowe, UK</option><option value="2">New York, US</option><option value="3">Chittagong, Bangladesh</option></select></label></div>
+  <div class="qt"><small id="ql">5 t, Premium, CIF Dubai</small><b id="qp">$0</b><small id="qk">per kg</small></div>
+  <div class="spec" id="sp"></div>
+ </div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with RBM Spices</div><h2 class="Bt rv">More than one leaf.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Buyer portal</b><p>Importers reorder, download certificates and track their container.</p></div>
+  <div class="idea rv"><b>Farm to lot</b><p>Every lot linked to its belt and collection centre, for buyers who ask.</p></div>
+  <div class="idea rv"><b>New commodities</b><p>The same desk for large cardamom, ginger and other Northeast crops.</p></div>
+  <div class="idea rv"><b>Export site</b><p>A site importers find on search, with specs, MOQ and a quote form.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture RBM Spices in 2030</div><h2 class="Bt rv">The bay leaf name importers ask for.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every enquiry quoted the same day.</p></div><div><b>2028</b><p>Repeat buyers in four countries.</p></div><div><b>2029</b><p>Every lot traced to its belt.</p></div><div><b>2030</b><p>India's trusted tejpatta exporter.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="Bt rv">A tech team that stays.</h2>
+ <div class="how rv"><div><b>Start with the catalogue</b><p>Grades, photos and spec sheets, plus a quote form, live in weeks.</p></div><div><b>Then the lot record</b><p>QC and packing per lot, from your phone at the godown.</p></div><div><b>For years</b><p>The same team, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be RBM Spices' tech team.</h2>
+ <p>A catalogue importers trust, a quote by grade, quantity and Incoterm the same day, a QC record for every lot, and reminders that bring buyers back each season.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage factory system we built runs in production every day.</p>
+ <div class="sig">Mohit Meena</div><div class="wh">Co-founder, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for RBM Spices by The Beyond Horizon. Not affiliated. What RBM promises is taken from Rakesh Das's public profile. Buyers, prices, grades, freight and shipments are sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const MK=['UAE','UK','US','Bangladesh'];
+const S={cg:false,qt:false,qc:false,ro:false,run:false,w:0,t:0,eq:[0,0,0,0],won:[0,0,0,0],ton:0,ls:0,gr:0};
+['cg','qt','qc','ro'].forEach(k=>{$('#'+k).onclick=()=>{S[k]=!S[k];$('#'+k).setAttribute('aria-checked',S[k])}});
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>W${S.w}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,680,240);cx.fillStyle='#6e6b5a';cx.font='17px Mulish';cx.fillText('enquiries (light) and orders won (dark) by market',12,24);const mx=Math.max(1,...S.eq);MK.forEach((m,i)=>{const x=30+i*160,h=S.eq[i]/mx*160,h2=S.won[i]/mx*160;cx.fillStyle='#d9cfb3';cx.fillRect(x,212-h,90,h);cx.fillStyle='#4f6b3a';cx.fillRect(x+20,212-h2,50,h2);cx.fillStyle='#22261c';cx.font='15px Mulish';cx.fillText(m,x,232)})}chart();
+$('#go').onclick=()=>{if(S.run)return;Object.assign(S,{run:true,w:0,t:0,eq:[0,0,0,0],won:[0,0,0,0],ton:0});$('#lg').innerHTML='';lg(['cg','qt','qc','ro'].filter(k=>S[k]).length+' of 4 tools on. Season starting.');chart()};
+function week(){S.w++;const p=(S.qt?.38:.12)+(S.cg?.08:0)+(S.qc?.05:0);MK.forEach((m,i)=>{const n=Math.round((2+Math.random()*3)*(S.cg?1.3:1)*(S.ro&&S.w>6?1.4:1));S.eq[i]+=n;const w=Math.round(n*p+Math.random()*.6);S.won[i]+=w;S.ton+=w*(1.5+Math.random()*2)});
+ const e=S.eq.reduce((a,b)=>a+b,0),wn=S.won.reduce((a,b)=>a+b,0);$('#wk').textContent='W'+S.w;$('#eq').textContent=e;$('#won').textContent=wn;$('#ct').textContent=Math.round(S.ton)+' t';chart();
+ if(!S.qt&&S.w===2)lg('A Dubai importer waited three days for a CIF price and bought from another exporter.',true);if(S.qt&&S.w===2)lg('Dubai importer got a CIF quote in 20 minutes. 6 t order confirmed.');
+ if(S.cg&&S.w===3)lg('UK buyer downloaded the premium spec sheet and moisture report before the call.');if(!S.qc&&S.w===5)lg('A US buyer asked which lot had a stem complaint. No record to check.',true);if(S.qc&&S.w===5)lg('Complaint traced to lot 23 in minutes. Credit note sent, buyer stayed.');
+ if(S.ro&&S.w===8)lg('Reorder nudge sent to spring buyers. Three repeat orders in a week.');if(S.w>=12){S.run=false;lg(`Season done. ${e} enquiries, ${wn} orders, ${Math.round(S.ton)} t shipped.`)}}
+const G=[['Premium, hand sorted whole',4.2,'Moisture under 10%, stems under 1%, leaf 7 to 10 cm'],['Standard whole',3.4,'Moisture under 12%, stems under 3%, mixed leaf size'],['Cut and broken',2.3,'Moisture under 12%, for grinding and blends']];const FR=[.18,.42,.55,.12],DN=['CIF Dubai','CIF Felixstowe','CIF New York','CIF Chittagong'];
+function quote(){const g=+$('#gr').value,q=+$('#qn').value,d=+$('#ds').value;S.gr=g;const disc=q>=10?.06:q>=5?.03:0;const p=(G[g][1]*(1-disc)+FR[d]).toFixed(2);$('#ql').textContent=`${q} t, ${G[g][0]}, ${DN[d]}`;$('#qp').textContent='$'+p;$('#qk').textContent=`per kg, sample, ${q>=5?'volume price applied, ':''}valid 7 days`;
+ $('#sp').innerHTML=`<b>Spec sheet</b><span>${G[g][2]}</span><b>Packing</b><span>Vacuum sealed 5 kg in cartons</span><b>Origin</b><span>Bihar and Northeast India</span><b>Lead time</b><span>${q>10?'21':'14'} days from order</span>`}
+['gr','qn','ds'].forEach(id=>$('#'+id).oninput=quote);quote();
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.ls=[...$('#ls').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#ls li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0xf6f1e4,fog:[40,130],sky:0xffffff,ground:0xe6dcc3,hemi:1.1,sun:1.6,env:['#ffffff','#f6efdc','#c4b483','#4a5236','#1c2016'],start:[0,6,20],
+ cams:{hero:t=>[[Math.sin(t*.15)*2,6,20],[0,5.5,0]],belt:[[0,6,20],[0,5.5,0]],lose:[[0,6,20],[0,5.5,0]],room:()=>BH.mob?[[0,9,30],[0,5,0]]:[[0,8,24],[0,5,0]],quote:[[0,6,20],[0,5.5,0]],ideas:[[0,6,20],[0,5.5,0]],y30:[[0,6,20],[0,5.5,0]],how:[[0,6,20],[0,5.5,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6},o||{}));
+ const H=new THREE.Group();Sc.add(H);H.position.y=5.5;
+ // a bay leaf: elliptical shape with a midrib, curled
+ const shape=new THREE.Shape();shape.moveTo(0,-1);shape.bezierCurveTo(.42,-.6,.42,.6,0,1.1);shape.bezierCurveTo(-.42,.6,-.42,-.6,0,-1);
+ const lg2=new THREE.ShapeGeometry(shape,24);const pa=lg2.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i);pa.setZ(i,x*x*.9+Math.sin(y*1.4)*.08)}lg2.computeVertexNormals();
+ const leafM=[0x6f7f3e,0x7f8a46,0x5d6b36,0x8a8f4a,0x9a9450].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.75,side:THREE.DoubleSide}));const ribM=M(0xc9c08a);
+ function leaf(i){const g=new THREE.Group();const m=new THREE.Mesh(lg2,leafM[i%5]);g.add(m);const rib=new THREE.Mesh(new THREE.CylinderGeometry(.018,.03,2.1,6),ribM);rib.position.z=.01;g.add(rib);const st=new THREE.Mesh(new THREE.CylinderGeometry(.02,.025,.35,6),ribM);st.position.y=-1.15;g.add(st);g.userData.stem=st;return g}
+ const leaves=[];for(let i=0;i<34;i++){const l=leaf(i);Object.assign(l.userData,{a:Math.random()*6.3,r:1.8+Math.random()*2.6,y:(Math.random()-.5)*5,s:.4+Math.random()*.6,spin:Math.random()*6});l.scale.setScalar(.75+Math.random()*.4);H.add(l);leaves.push(l)}
+ // vacuum pouch / carton
+ const pouch=new THREE.Group();H.add(pouch);const pc=document.createElement('canvas');pc.width=420;pc.height=560;const pg=pc.getContext('2d');pg.fillStyle='#e9dfc6';pg.fillRect(0,0,420,560);pg.fillStyle='#4f6b3a';pg.fillRect(0,0,420,120);pg.fillStyle='#f6f1e4';pg.font='700 46px Bitter, serif';pg.fillText('RBM SPICES',40,80);pg.fillStyle='#22261c';pg.font='700 38px Bitter, serif';pg.fillText('Indian Bay Leaf',40,200);pg.font='26px Mulish, sans-serif';pg.fillText('Tejpatta, premium whole',40,250);pg.fillText('Lot 23, 5 kg, vacuum sealed',40,300);pg.fillStyle='#d99a2b';pg.fillRect(40,340,340,6);pg.fillStyle='#22261c';pg.fillText('Moisture 8.6%   Stems 0.7%',40,400);pg.fillText('Sample label',40,500);
+ const ptx=new THREE.CanvasTexture(pc);ptx.colorSpace=THREE.SRGBColorSpace;const box=new THREE.Mesh(new THREE.BoxGeometry(2.6,3.4,1.1),[M(0xd8ccae),M(0xd8ccae),M(0x4f6b3a),M(0xd8ccae),new THREE.MeshStandardMaterial({map:ptx,roughness:.7}),M(0xd8ccae)]);pouch.add(box);
+ const seal=new THREE.Mesh(new THREE.BoxGeometry(2.7,.18,1.2),M(0xd99a2b,{metalness:.3,roughness:.4}));seal.position.y=1.75;pouch.add(seal);pouch.position.set(0,-.2,0);
+ // containers for room: 4 shipping containers, filling
+ const conts=MK.map((m,i)=>{const g=new THREE.Group();const c=new THREE.Mesh(new THREE.BoxGeometry(3.2,1.4,1.4),M([0x4f6b3a,0xc0462f,0x2d5d8a,0xd99a2b][i],{roughness:.5,metalness:.2}));g.add(c);for(let k=0;k<10;k++){const rib=new THREE.Mesh(new THREE.BoxGeometry(.05,1.36,1.44),M(0x22261c,{roughness:.6}));rib.position.x=-1.45+k*.32;g.add(rib)}
+  const fill=new THREE.Mesh(new THREE.BoxGeometry(3,.08,1.2),M(0xf6f1e4,{emissive:0xd99a2b,emissiveIntensity:.3}));fill.position.y=-.8;g.add(fill);g.userData.fill=fill;
+  const cv=document.createElement('canvas');cv.width=256;cv.height=60;const x=cv.getContext('2d');x.fillStyle='#22261c';x.font='700 34px Mulish';x.textAlign='center';x.fillText(m,128,44);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.scale.set(2.2,.5,1);sp.position.y=1.2;g.add(sp);
+  g.position.set(i%2?2.4:-2.4,i<2?7.4:3.6,0);Sc.add(g);return g});
+ BH.loop((dt,t,sc)=>{const room=sc==='room';
+  const HP={hero:[5,5.5],belt:[-6,5.5],lose:[6,5.5],quote:[-5.5,5.5],ideas:[0,30],y30:[0,30],how:[0,30]}[sc]||[0,30];const hx=BH.mob?0:HP[0],hy=room?30:(BH.mob?(sc==='hero'?9.5:30):HP[1]);
+  H.position.x=BH.ease(H.position.x,hx,.07);H.position.y=BH.ease(H.position.y,hy,.07);H.scale.setScalar(BH.mob?.5:1);pouch.rotation.y=Math.sin(t*.4)*.5+(hx<0?.35:-.35);
+  leaves.forEach((l,i)=>{const d=l.userData;d.a+=dt*d.s*.4;const into=sc==='hero'?(Math.sin(t*.3+i)*.5+.5)*.35:0;l.position.set(Math.cos(d.a)*d.r*(1-into),d.y+Math.sin(t*.7+i)*.3,Math.sin(d.a)*d.r*.7*(1-into)+1);l.rotation.set(d.spin+t*.3,d.a,Math.sin(t+i)*.6);
+   const stemBad=sc==='lose'&&S.ls>=1&&i%4===0;l.userData.stem.scale.y=stemBad?4:1;const g=sc==='quote'?S.gr:0;l.visible=!(g===2&&i%2===0);l.scale.setScalar(sc==='quote'&&S.gr===2?.45:.85)});
+  conts.forEach((g,i)=>{g.visible=room;if(!room)return;const f=Math.min(1,S.won[i]/18);g.userData.fill.scale.y=1+f*14;g.userData.fill.position.y=-.8+f*.55;g.rotation.y=Math.sin(t*.4+i)*.15});
+  if(S.run&&room){S.t+=dt;if(S.t>1.1){S.t=0;week()}}});
+}
+</script></body></html>
