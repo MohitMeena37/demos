@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>From creator to answer. A concept for Terrier</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syne/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syne/800.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/public-sans/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/public-sans/700.css">
+<style>
+:root{--cr:#f5efe6;--bk:#141414;--tn:#c68b52;--rd:#ff3d2e;--m:#77706a;--ln:#e3d9cb;--gn:#2e9e6a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--cr);color:var(--bk);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.Y{font-family:Syne,system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:.95}
+#ld{position:fixed;inset:0;z-index:50;background:var(--bk);color:var(--cr);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld b{font:800 48px Syne}#ld b i{font-style:normal;color:var(--tn)}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:800 18px Syne}.bar b i{font-style:normal;color:var(--rd)}.bar small{font-size:12px;color:var(--m);max-width:50ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:700 13px "Public Sans";color:var(--rd);margin-bottom:14px}
+h2.Y{font-size:clamp(40px,5.6vw,92px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 9vh}
+#hero h1{font-size:clamp(54px,7vw,118px);margin:0;max-width:9ch}#hero h1 span{color:var(--tn)}
+#hero p{max-width:42ch;font-size:19px;margin:18px 0 24px;color:#3d3833}
+.btn{display:inline-block;font:700 15px "Public Sans";background:var(--bk);color:var(--cr);border:0;border-radius:8px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.r{background:var(--rd);color:#fff}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--tn);outline-offset:3px}
+.path{max-width:680px;margin-left:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.path div{background:#fff;border:2px solid var(--bk);border-radius:12px;padding:18px}.path b{display:block;font:800 22px Syne;margin-bottom:6px}.path p{margin:0;color:#3d3833;font-size:15px}
+#miss .wrap{max-width:520px}.ms{list-style:none;margin:0;padding:0}.ms li{padding:16px 18px;margin-bottom:10px;background:#fff;border:2px solid var(--ln);border-radius:12px;opacity:.3;transition:opacity .5s,border-color .5s}.ms li.in{opacity:1;border-color:var(--bk)}.ms b{font:800 21px Syne;display:block}.ms p{margin:6px 0 0;color:#3d3833}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,340px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(255,253,249,.97);border:2px solid var(--bk);border-radius:14px;padding:18px}
+.pn h3{font:800 22px Syne;margin:0 0 6px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.cl{list-style:none;margin:0;padding:0}.cl li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}.cl input{accent-color:var(--rd);width:18px;height:18px}.cl em{font-style:normal;color:var(--m);font-size:12px}
+.fm{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.fm button{all:unset;cursor:pointer;padding:7px 11px;border-radius:999px;border:2px solid var(--bk);font-size:13px;font-weight:700}.fm button.on{background:var(--bk);color:var(--cr)}.fm button:focus-visible{outline:3px solid var(--tn)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:#efe6d9;border-radius:10px;padding:10px}.kp b{display:block;font:800 30px Syne;font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:10px;background:#efe6d9}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:140px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--gn);margin-right:8px}.lg li.r b{color:var(--rd)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#score{display:grid;grid-template-columns:minmax(0,500px) 1fr;gap:4vw}
+.sc{display:grid;gap:10px;margin-top:12px}.sc label{display:grid;grid-template-columns:1fr 140px 40px;gap:10px;align-items:center;font-size:15px}.sc input{accent-color:var(--rd)}
+.big{font:800 88px Syne;color:var(--rd);line-height:1}.verdict{font-weight:700}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:#fff;border:2px solid var(--bk);border-radius:14px;padding:22px;box-shadow:6px 6px 0 var(--tn);transition:transform .3s,box-shadow .3s}.idea:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--tn)}.idea b{display:block;font:800 20px Syne;margin-bottom:8px}.idea p{margin:0;color:#3d3833;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{border-left:4px solid var(--tn);padding-left:14px}.tl b{display:block;font:800 48px Syne}.tl p{margin:4px 0 0;color:#3d3833}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:800 22px Syne;margin-bottom:8px}.how p{margin:0;color:#3d3833}
+#close{background:var(--bk);color:var(--cr);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:800 clamp(38px,5vw,70px)/.98 Syne;letter-spacing:-.03em;margin:0 0 20px}.letter p{font-size:18px;color:#d9d2c8}
+.sig{font:800 30px Syne;color:var(--tn);margin-top:22px}.wh{color:#a39b92;font-size:14px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#8b847b}
+@media(max-width:980px){#hero h1{font-size:46px}h2.Y{font-size:36px}.cr{grid-template-columns:1fr}.cr .mid{height:32vh}#score{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.path{grid-template-columns:1fr}.how{grid-template-columns:1fr}.bar small{display:none}}
+</style></head><body>
+<div id="ld"><b>terrier<i>.</i></b></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1600)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>Terrier <i>Creator to Answer</i></b><small>A concept by The Beyond Horizon for Terrier Agency. Not affiliated. Creators, views, answers and scores are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="Y">Creators are <span>the new search results.</span></h1>
+ <p>Terrier is built for how discovery works now, influencer marketing and generative engine optimisation in one. This is a working concept of the tool that shows which creator content the AI engines pick up, campaign by campaign.</p>
+ <a class="btn r" href="#room">Run a campaign</a> <a class="btn" href="#score">Score a creator</a>
+</div></section>
+
+<section id="path" class="pad" data-scene="path"><div style="max-width:680px;margin-left:auto">
+ <div class="k">How discovery works now</div><h2 class="Y rv">Video, transcript, answer.</h2>
+ <div class="path rv"><div><b>A creator posts</b><p>A long review, a short, a thread, a live Q and A.</p></div><div><b>It gets read</b><p>Transcripts, captions and comments become text the engines index.</p></div><div><b>It gets quoted</b><p>When a buyer asks an AI tool, that creator's words shape the answer.</p></div></div>
+</div></section>
+
+<section id="miss" class="pad" data-scene="miss"><div class="wrap">
+ <div class="k">Where influencer GEO is hard to run</div><h2 class="Y rv">Views are easy to count. Answers are not.</h2>
+ <ol class="ms" id="ms">
+  <li><b>Views do not equal citations</b><p>A short with a million views may never reach an AI answer, while a ten minute review does.</p></li>
+  <li><b>Creator picks are gut feel</b><p>Nobody scores how citable a creator's content is before the contract is signed.</p></li>
+  <li><b>Formats are briefed the same</b><p>The brief asks for a reel when a transcript heavy review would travel further.</p></li>
+  <li><b>Reports stop at reach</b><p>Clients pay for discovery, and the report shows likes.</p></li>
+ </ol>
+</div></section>
+
+<section id="room" data-scene="room" aria-label="Campaign desk, interactive">
+ <div class="k">The campaign desk. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>A trainer brand, six weeks</h3><p class="s">Pick sample creators and formats. Tracked on 30 buyer questions.</p>
+   <ul class="cl" id="cl"></ul>
+   <div class="fm" id="fm"><button data-f="long" class="on">Long review</button><button data-f="short" class="on">Short</button><button data-f="thread">Reddit thread</button><button data-f="blog">Transcript blog</button></div>
+   <button class="btn r" id="go" style="width:100%;margin-top:6px">Run six weeks</button>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="wk">W0</b><small>week</small></div><div><b id="vw">0</b><small>views</small></div><div><b id="ci">0</b><small>AI answers citing creators</small></div><div><b id="sh">4%</b><small>brand answer share</small></div></div>
+   <canvas class="ch" id="ch" width="680" height="240" aria-label="Views against answer share"></canvas>
+   <ul class="lg" id="lg"><li><b>W0</b>Brand named in 4% of answers. Waiting to run.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="score" class="pad" data-scene="score">
+ <div><div class="k">Before the contract</div><h2 class="Y rv">How citable is this creator?</h2>
+  <p style="color:#3d3833">Move the sliders for a sample creator. The score predicts how often their content is likely to reach AI answers.</p>
+  <div class="sc">
+   <label>Average video length (min)<input type="range" id="s1" min="0" max="20" value="4"><b id="v1">4</b></label>
+   <label>Spoken product detail<input type="range" id="s2" min="0" max="10" value="5"><b id="v2">5</b></label>
+   <label>Captions and transcript<input type="range" id="s3" min="0" max="10" value="3"><b id="v3">3</b></label>
+   <label>Comments with questions<input type="range" id="s4" min="0" max="10" value="6"><b id="v4">6</b></label>
+  </div>
+  <div class="big" id="cs">48</div><div class="verdict" id="vd">Worth a short. Ask for a long review with captions.</div>
+ </div><div></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with Terrier</div><h2 class="Y rv">Built for what comes next.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Creator index</b><p>Every creator you work with, scored for reach and for citability, by niche.</p></div>
+  <div class="idea rv"><b>Brief generator</b><p>Briefs that ask for the format and talking points the engines pick up.</p></div>
+  <div class="idea rv"><b>Client dashboard</b><p>Reach, answer share and the creator content behind each answer, live.</p></div>
+  <div class="idea rv"><b>Answer alerts</b><p>A ping when a competitor's creator replaces yours in an answer.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture Terrier in 2030</div><h2 class="Y rv">The agency that books creators for answers, not likes.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every campaign tracked to the answers it changed.</p></div><div><b>2028</b><p>Creators chosen on a citability score.</p></div><div><b>2029</b><p>Clients renew on answer share.</p></div><div><b>2030</b><p>The name brands call when discovery moves again.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="Y rv">A tech team that stays.</h2>
+ <div class="how rv"><div><b>Start with tracking</b><p>Buyer questions, engines and creator citations for one client, live in weeks.</p></div><div><b>On London hours</b><p>Calls in your morning, changes shipped while you sleep.</p></div><div><b>For years</b><p>The same team, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be Terrier's tech team.</h2>
+ <p>A tracker that ties creator content to the AI answers it shapes, a citability score before every contract, and client reports that show discovery, not just reach.</p>
+ <p>The Beyond Horizon is a product engineering studio in India building AI agents, data pipelines and web apps in Go, Next.js and Python. A nine stage system we built runs in production every day.</p>
+ <div class="sig">Mohit Meena</div><div class="wh">Co-founder, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Terrier Agency by The Beyond Horizon. Not affiliated. Creators, views, answers and scores are sample data and do not come from any platform or engine.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const CR=[['@runwithmaya','long reviews, 180k',.9,1],['@stridelab','shorts, 1.2M',.25,1],['@flatfootfixes','physio, 60k',.85,0],['@ukmarathonmum','vlogs, 95k',.55,0],['@sneakerdrop','hype, 2.4M',.15,0],['@trailtom','threads, 40k',.7,1]];
+const S={pick:CR.map(c=>!!c[3]),f:{long:true,short:true,thread:false,blog:false},run:false,w:0,t:0,views:0,ci:0,sh:4,hist:[],ms:0,score:48};
+$('#cl').innerHTML=CR.map((c,i)=>`<li><input type="checkbox" ${c[3]?'checked':''} data-i="${i}" aria-label="${c[0]}"><span>${c[0]}</span><em>${c[1]}</em></li>`).join('');
+$('#cl').onchange=e=>{S.pick[+e.target.dataset.i]=e.target.checked};
+$('#fm').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.f[b.dataset.f]=!S.f[b.dataset.f];b.classList.toggle('on',S.f[b.dataset.f])};
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>W${S.w}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,680,240);cx.fillStyle='#77706a';cx.font='17px Public Sans';cx.fillText('views (bars) against answer share (line)',12,24);const mv=Math.max(1,...S.hist.map(h=>h[0]));S.hist.forEach((h,i)=>{const x=30+i*104,bh=h[0]/mv*150;cx.fillStyle='#e3d9cb';cx.fillRect(x,215-bh,70,bh)});
+ cx.strokeStyle='#ff3d2e';cx.lineWidth=4;cx.beginPath();[[0,4],...S.hist.map((h,i)=>[i+1,h[1]])].forEach(([i,v],k)=>{const x=i?30+(i-1)*104+35:10,y=215-v*3;k?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke()}chart();
+$('#go').onclick=()=>{if(S.run)return;Object.assign(S,{run:true,w:0,t:0,views:0,ci:0,sh:4,hist:[]});$('#lg').innerHTML='';lg(`${S.pick.filter(Boolean).length} creators, ${Object.keys(S.f).filter(k=>S.f[k]).length} formats. Six weeks starting.`);chart()};
+function week(){S.w++;let v=0,c=0;CR.forEach((cr,i)=>{if(!S.pick[i])return;const reach=parseFloat(cr[1].split(', ')[1])*(cr[1].includes('M')?1000:1);v+=reach*(S.f.short?1.4:.6)*(.6+Math.random()*.4)*1000/6;const cit=cr[2]*((S.f.long?1:0)+(S.f.thread?.8:0)+(S.f.blog?.9:0)+(S.f.short?.15:0));c+=Math.round(cit*(1+Math.random()))});
+ S.views+=v;S.ci+=c;S.sh=Math.min(58,S.sh+c*.7);S.hist.push([v,S.sh]);$('#wk').textContent='W'+S.w;$('#vw').textContent=(S.views/1e6).toFixed(1)+'M';$('#ci').textContent=S.ci;$('#sh').textContent=Math.round(S.sh)+'%';chart();
+ if(S.pick[4]&&S.w===1)lg('@sneakerdrop short hit 900k views. Zero AI answers cite it.',true);if(S.pick[0]&&S.f.long&&S.w===2)lg('@runwithmaya review quoted in answers to "best trainers for flat feet".');
+ if(S.f.blog&&S.w===3)lg('Transcript blog picked up by two engines on cushioning questions.');if(S.f.thread&&S.pick[5]&&S.w===4)lg('@trailtom thread cited on trail running questions.');if(!c)lg('No creator content reached an answer this week.',true);
+ if(S.w>=6){S.run=false;lg(`Six weeks. ${(S.views/1e6).toFixed(1)}M views, ${S.ci} citations, answer share ${Math.round(S.sh)}%.`)}}
+const sc=()=>{const a=+$('#s1').value,b=+$('#s2').value,c=+$('#s3').value,d=+$('#s4').value;['v1','v2','v3','v4'].forEach((id,i)=>$('#'+id).textContent=[a,b,c,d][i]);S.score=Math.round(Math.min(100,a*2.2+b*3+c*2.6+d*1.4));$('#cs').textContent=S.score;$('#vd').textContent=S.score>75?'Book them for a long review. High chance of answers.':S.score>50?'Good fit. Brief for captions and spoken product detail.':'Worth a short. Ask for a long review with captions.'};
+['s1','s2','s3','s4'].forEach(id=>$('#'+id).oninput=sc);sc();
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.ms=[...$('#ms').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#ms li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0xf5efe6,fog:[40,130],sky:0xffffff,ground:0xe9dfd1,hemi:1.15,sun:1.4,env:['#ffffff','#fbf3e8','#d6b48d','#5a3c22','#141414'],start:[0,6,24],
+ cams:{hero:t=>[[Math.sin(t*.14)*2.5,6,24],[0,6,0]],path:[[0,6,24],[0,6,0]],miss:[[0,6,24],[0,6,0]],room:()=>BH.mob?[[0,7,30],[0,6,0]]:[[0,6.5,22],[0,6,0]],score:[[0,6,24],[0,6,0]],ideas:[[0,6,24],[0,6,0]],y30:[[0,6,24],[0,6,0]],how:[[0,6,24],[0,6,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.4},o||{}));
+ const G=new THREE.Group();Sc.add(G);G.position.y=6;
+ // the answer box: a search bar slab at centre
+ const ac=document.createElement('canvas');ac.width=1024;ac.height=360;const ag=ac.getContext('2d');const atx=new THREE.CanvasTexture(ac);atx.colorSpace=THREE.SRGBColorSpace;
+ function drawAns(n){ag.fillStyle='#fff';ag.beginPath();ag.roundRect(0,0,1024,360,40);ag.fill();ag.strokeStyle='#141414';ag.lineWidth=8;ag.stroke();ag.fillStyle='#77706a';ag.font='700 40px Public Sans';ag.fillText('best trainers for flat feet?',50,80);
+  ag.fillStyle='#141414';ag.font='34px Public Sans';const lines=['Runners and physios often point to stability','models with a wide base. Reviewers like','@runwithmaya and @flatfootfixes rate the'];lines.forEach((l,i)=>ag.fillText(l,50,150+i*52));ag.fillStyle='#ff3d2e';ag.font='800 34px Public Sans';ag.fillText('sample brand '+(n?'cited by '+n+' creators':'not named yet'),50,316);atx.needsUpdate=true}
+ drawAns(0);const ans=new THREE.Mesh(new THREE.BoxGeometry(6.4,2.25,.25),[M(0x141414),M(0x141414),M(0x141414),M(0x141414),new THREE.MeshBasicMaterial({map:atx}),M(0x141414)]);G.add(ans);
+ // creator video cards orbiting
+ const cards=CR.map((c,i)=>{const cv=document.createElement('canvas');cv.width=270;cv.height=480;const x=cv.getContext('2d');const gr=x.createLinearGradient(0,0,0,480);const hues=['#c68b52','#ff3d2e','#2e9e6a','#8a6cff','#141414','#d6a13a'];gr.addColorStop(0,hues[i]);gr.addColorStop(1,'#141414');x.fillStyle=gr;x.fillRect(0,0,270,480);
+  x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.moveTo(110,200);x.lineTo(170,240);x.lineTo(110,280);x.fill();x.fillStyle='#fff';x.font='700 24px Public Sans';x.fillText(c[0],18,420);x.font='18px Public Sans';x.fillText(c[1],18,450);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1.35,2.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),side:THREE.DoubleSide}));m.userData={a:i/6*Math.PI*2,lit:0};G.add(m);
+  const frame=new THREE.Mesh(new THREE.BoxGeometry(1.5,2.55,.08),M(0x141414));frame.position.z=-.05;m.add(frame);return m});
+ const beams=cards.map(()=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xff3d2e,transparent:true,opacity:0}));G.add(l);return l});
+ const dots=[];for(let i=0;i<40;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),M(0xff3d2e,{emissive:0xff3d2e,emissiveIntensity:.6}));d.userData={c:i%6,u:Math.random()};G.add(d);dots.push(d)}
+ let lastN=-1;
+ BH.loop((dt,t,sc)=>{const room=sc==='room';
+  const GP={hero:[7.5,3.8],path:[-6,6],miss:[6,6],room:[0,6],score:[6,6],ideas:[0,30],y30:[0,30],how:[0,30]}[sc]||[0,30];const gx=BH.mob?0:GP[0],gy=BH.mob?(GP[1]>20?30:(sc==='hero'?10:(room?6:30))):GP[1];
+  G.position.x=BH.ease(G.position.x,gx,.07);G.position.y=BH.ease(G.position.y,gy,.07);G.scale.setScalar(BH.mob?.5:(room?1.05:1.1));G.rotation.y=Math.sin(t*.25)*.3+(gx<0?.3:gx>0?-.3:0);
+  ans.rotation.y=-G.rotation.y*.6;
+  const pickN=room?S.pick.filter(Boolean).length:0;
+  cards.forEach((m,i)=>{const d=m.userData;d.a+=dt*.18;const r=5.2;m.position.set(Math.cos(d.a)*r,Math.sin(d.a*2+i)*.8,Math.sin(d.a)*r*.55);m.lookAt(0,m.position.y,12);
+   let on=0;if(room&&S.pick[i]&&S.run)on=CR[i][2]*((S.f.long?1:0)+(S.f.thread?.6:0)+(S.f.blog?.6:0)+(S.f.short?.15:0))>.5?1:.25;if(sc==='hero'||sc==='path')on=CR[i][2]>.6?1:0;if(sc==='miss'&&S.ms>=1&&i===4)on=-1;if(sc==='score')on=S.score/100>.6&&i===0?1:i===0?.3:0;
+   d.lit=BH.ease(d.lit,on,.06);m.scale.setScalar(room&&!S.pick[i]?.6:1);const L=beams[i],p=L.geometry.attributes.position;p.setXYZ(0,m.position.x,m.position.y,m.position.z);p.setXYZ(1,0,0,0);p.needsUpdate=true;L.material.opacity=Math.max(0,d.lit)*.9;L.material.color.setHex(d.lit<0?0x999999:0xff3d2e)});
+  dots.forEach(d=>{const c=cards[d.userData.c];const lit=c.userData.lit;d.visible=lit>.3;if(!d.visible)return;d.userData.u=(d.userData.u+dt*.6)%1;d.position.lerpVectors(c.position,new THREE.Vector3(0,0,0),d.userData.u)});
+  const n=room?Math.min(6,Math.round(S.ci/4)):(sc==='hero'?3:0);if(n!==lastN){lastN=n;drawAns(n)}
+  if(S.run&&room){S.t+=dt;if(S.t>1.5){S.t=0;week()}}});
+}
+</script></body></html>
