@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>The floor that sells itself. A concept for TPN Solution</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/urbanist/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/urbanist/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/urbanist/900.css">
+<style>
+:root{--bg:#0d2118;--pl:#153024;--tm:#ffc43d;--ch:#ff5a3c;--lf:#5fe08f;--wh:#f6f8f2;--m:#98b2a4;--ln:rgba(246,248,242,.13)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--wh);font:17px/1.55 Urbanist,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.U{font-weight:900;letter-spacing:-.035em;line-height:.92}
+#ld{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld i{display:grid;grid-template-columns:repeat(4,14px);gap:4px}#ld i::before,#ld i::after{content:"";width:14px;height:14px;background:var(--tm);animation:bl 1s infinite alternate}#ld i::after{background:var(--ch);animation-delay:.5s}@keyframes bl{to{opacity:.3}}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:900 21px Urbanist;letter-spacing:-.03em}.bar b i{font-style:normal;color:var(--tm)}.bar small{font-size:12px;color:var(--m);max-width:46ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:700 13px Urbanist;color:var(--tm);margin-bottom:14px}
+h2.U{font-size:clamp(42px,5.6vw,94px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 9vh}
+#hero h1{font-size:clamp(58px,8.8vw,146px);margin:0;max-width:9ch}#hero h1 span{color:var(--tm)}
+#hero p{max-width:44ch;font-size:19px;color:#dce6df;margin:18px 0 22px}
+.btn{display:inline-block;font:700 15px Urbanist;background:var(--tm);color:#231800;border:0;border-radius:10px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.g{background:transparent;color:var(--wh);box-shadow:inset 0 0 0 1.5px var(--ln)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--lf);outline-offset:3px}
+.facts{max-width:620px;margin-left:auto}.fr{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--ln)}.fr b{font:900 30px Urbanist;letter-spacing:-.04em;color:var(--tm)}.fr p{margin:0;color:#d0ddd4}
+#miss .wrap{max-width:560px}.lk{list-style:none;margin:0;padding:0}.lk li{padding:18px 0 18px 22px;border-left:5px solid var(--ch);margin-bottom:12px;background:linear-gradient(90deg,rgba(255,90,60,.09),transparent);opacity:.3;transition:opacity .5s}.lk li.in{opacity:1}.lk b{font:900 23px Urbanist;letter-spacing:-.02em;display:block}.lk p{margin:6px 0 0;color:#c4d4ca}
+#floor{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,340px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(13,33,24,.94);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.pn h3{font:900 22px Urbanist;letter-spacing:-.02em;margin:0 0 6px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.map{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.map button{all:unset;cursor:pointer;aspect-ratio:1;border-radius:4px;font-size:10px;text-align:center;display:grid;place-items:center;font-weight:700;background:#24503a;color:#cfe8d8}.map button.sold{background:#5a3a2a;color:#d8b8a8;cursor:not-allowed}.map button.prem{outline:2px solid var(--tm)}.map button.on{background:var(--tm);color:#231800}.map button:focus-visible{outline:3px solid var(--lf)}
+.stb{background:var(--wh);color:#0d2118;border-radius:12px;padding:14px;font-size:14px;margin-top:10px;min-height:120px}.stb b{font:900 19px Urbanist}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:#1b3a2c;border-radius:10px;padding:10px}.kp b{display:block;font:900 28px Urbanist;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:200px;overflow:hidden}.lg li{padding:6px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--tm);margin-right:6px}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#leads{display:grid;grid-template-columns:1fr minmax(0,540px);gap:4vw}
+.bd{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}.badge{width:180px;background:var(--wh);color:#0d2118;border-radius:12px;padding:12px;font-size:13px;position:relative}.badge b{display:block;font:900 17px Urbanist}.badge .q{width:60px;height:60px;margin-top:8px;background:repeating-conic-gradient(#0d2118 0 25%,#fff 0 50%) 0 0/12px 12px;border:3px solid #fff;outline:1px solid #0d2118}.badge .t{position:absolute;top:10px;right:10px;background:var(--ch);color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700}
+.rp{margin-top:14px;background:var(--pl);border-radius:14px;padding:16px}.rp b{font:900 20px Urbanist}.rp .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.rp .g div{background:#1b3a2c;border-radius:10px;padding:10px}.rp strong{display:block;font:900 26px Urbanist}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:var(--pl);border-radius:16px;padding:22px;transition:transform .4s}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:900 19px Urbanist;letter-spacing:-.02em;margin-bottom:8px;color:var(--tm)}.idea p{margin:0;color:#c4d4ca;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{border-top:3px solid var(--tm);padding-top:14px}.tl b{display:block;font:900 54px Urbanist;letter-spacing:-.05em}.tl p{color:#c4d4ca;margin:4px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:900 21px Urbanist;letter-spacing:-.02em;margin-bottom:8px}.how p{margin:0;color:#c4d4ca}
+#close{background:var(--wh);color:var(--bg);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:900 clamp(42px,5vw,72px)/.95 Urbanist;letter-spacing:-.04em;margin:0 0 20px}.letter p{font-size:18px;color:#2a3d33}
+.sig{font:900 30px Urbanist;letter-spacing:-.03em;margin-top:22px}.sig::after{content:"";display:block;width:90px;height:6px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,var(--tm),var(--ch))}.who{color:#5a6d62;font-size:14px;margin-top:10px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#6d8074}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:26vh}#leads{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fr{grid-template-columns:100px 1fr}.fr b{font-size:30px}.bar small{display:none}#leads>div:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style></head><body>
+<div id="ld"><i></i></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1600)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>TPN <i>Expo Desk</i></b><small>A concept by The Beyond Horizon for TPN Solution. Not affiliated. Stalls, exhibitors, visitors and leads in it are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="U">The floor that <span>sells itself.</span></h1>
+ <p>Hadoti Food Expo opens in Kota on 24 December. This is a working concept of TPN's own expo desk, with stalls booked and paid online, visitors on QR badges, and exhibitors leaving with a list of leads that makes them book again.</p>
+ <a class="btn" href="#floor">Book a stall</a> <a class="btn g" href="#leads">See the lead report</a>
+</div></section>
+
+<section id="facts" class="pad" data-scene="facts"><div class="facts">
+ <div class="k">What we read before building this</div><h2 class="U rv">A calendar full of halls.</h2>
+ <div class="fr rv"><b>100+</b><p>exhibitions created by TPN Solution, by your own count.</p></div>
+ <div class="fr rv"><b>Kota</b><p>Hadoti Food Expo, 24 to 26 December 2026, announced on your page this week.</p></div>
+ <div class="fr rv"><b>Jaipur</b><p>India's Food Business Expo, held at the Rajasthan International Center in May.</p></div>
+ <div class="fr rv"><b>Townscript</b><p>Where visitor registration runs today, so the visitor data sits on someone else's platform.</p></div>
+</div></section>
+
+<section id="miss" class="pad" data-scene="miss"><div class="wrap">
+ <div class="k">Where an expo organiser loses next year's money</div><h2 class="U rv">The hall fills. The data walks out.</h2>
+ <ol class="lk" id="lk">
+  <li><b>Stalls sold on calls</b><p>A floor plan PDF on WhatsApp, a stall held for someone who never pays, and the corner stall sold twice.</p></li>
+  <li><b>Visitors on another platform</b><p>Registrations live in a ticketing site, so you cannot tell exhibitors who actually walked in.</p></li>
+  <li><b>Exhibitors leave with a box of cards</b><p>If they cannot count the leads, they cannot justify the stall next year.</p></li>
+  <li><b>Rebooking starts from zero</b><p>Every edition, the sales team calls the same exhibitors with no record of how the last show went for them.</p></li>
+ </ol>
+</div></section>
+
+<section id="floor" data-scene="floor" aria-label="Stall booking, interactive">
+ <div class="k">The stall booking. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>Hadoti Food Expo, sample</h3><p class="s">Pick an open stall. Corners and the aisle front are premium.</p>
+   <div class="map" id="map"></div>
+   <div class="stb" id="stb"><b>No stall picked</b><br>Tap any open square.</div>
+   <button class="btn" id="bk" style="width:100%;margin-top:10px">Pay and confirm</button>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="k1">0</b><small>stalls sold</small></div><div><b id="k2">₹0</b><small>booked revenue</small></div><div><b id="k3">0</b><small>visitors registered</small></div><div><b id="k4">0</b><small>days to opening</small></div></div>
+   <ul class="lg" id="lg"></ul>
+  </div>
+ </div>
+</section>
+
+<section id="leads" class="pad" data-scene="leads">
+ <div></div>
+ <div><div class="k">Badges, scans and the report</div><h2 class="U rv">Every exhibitor leaves with a number.</h2>
+  <p style="color:#c4d4ca">Visitors register on TPN's page and get a QR badge. Exhibitors scan it at the stall. On the last evening, each one gets a report that makes next year's booking an easy yes.</p>
+  <div class="bd"><div class="badge"><span class="t">Trade buyer</span><b>Ravi Meena</b>Distributor, Bundi<div class="q"></div></div><div class="badge"><span class="t" style="background:#2a9d5f">HoReCa</span><b>Priya Jain</b>Restaurant group, Kota<div class="q"></div></div></div>
+  <button class="btn" id="sc" style="margin-top:12px">Run three expo days</button>
+  <div class="rp" id="rp"><b>Report for Stall B12, sample spice brand</b><div class="g"><div><strong id="r1">0</strong>badges scanned</div><div><strong id="r2">0</strong>trade buyers</div><div><strong id="r3">0</strong>asked for a quote</div></div><p style="margin:10px 0 0;color:#c4d4ca;font-size:14px" id="r4">Run the days to fill the report.</p></div></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with TPN</div><h2 class="U rv">Past one expo.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>One account, every show</b><p>Exhibitors book Kota, Jaipur and the next city from one login, with last year's stall offered first.</p></div>
+  <div class="idea rv"><b>Buyer meetings</b><p>Trade buyers book 15 minute slots with exhibitors before the doors open.</p></div>
+  <div class="idea rv"><b>Sponsor dashboard</b><p>Footfall and scans at sponsored zones, live, so sponsors renew on numbers.</p></div>
+  <div class="idea rv"><b>Visitor database</b><p>Every food business that walked in, yours to invite to the next show, not the ticketing site's.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture TPN in 2030</div><h2 class="U rv">Rajasthan's food trade meets on TPN's floor.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every stall booked and paid online.</p></div><div><b>2028</b><p>Exhibitors rebooking from their report.</p></div><div><b>2029</b><p>Five cities on one desk.</p></div><div><b>2030</b><p>The food business network of North India.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="U rv">A whole tech team for one hire's salary.</h2>
+ <div class="how rv"><div><b>Badges and scans first</b><p>Ready for the next edition, because that is what makes exhibitors come back.</p></div><div><b>Close by</b><p>We are in Ajmer. We can walk the hall with you in Jaipur or Kota.</p></div><div><b>For years</b><p>The same team on monthly terms, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be TPN's tech team.</h2>
+ <p>A live floor plan where stalls are booked and paid online, visitor registration on your own page with QR badges, exhibitor lead scanning, and a report on the last evening that turns into next year's booking.</p>
+ <p>The Beyond Horizon is a product engineering studio in Ajmer working in Go, Next.js and Flutter. A nine stage factory system we built runs in production every day.</p>
+ <div class="sig">Divyansh Sharma</div><div class="who">CEO, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for TPN Solution by The Beyond Horizon. Not affiliated. Event facts come from Tanuj Kumar's public posts and public event listings. Every stall, price, exhibitor, visitor and lead in it is sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const N=40;const ST=Array.from({length:N},(_,i)=>{const r=Math.floor(i/8),c=i%8;const prem=c===0||c===7||r===0;return{id:'ABCDE'[r]+(c+1),prem,sold:[1,3,4,9,12,14,18,22,27,30,33,36,38].includes(i),price:prem?45000:28000}});
+const S={pick:-1,vis:1840,flash:0,lg:[]};
+const lg=t=>{$('#lg').insertAdjacentHTML('afterbegin',`<li>${t}</li>`);while($('#lg').children.length>7)$('#lg').lastChild.remove()};
+function map(){$('#map').innerHTML=ST.map((s,i)=>`<button data-i="${i}" class="${s.sold?'sold':''} ${s.prem?'prem':''} ${S.pick===i?'on':''}" ${s.sold?'disabled aria-label="'+s.id+' sold"':'aria-label="'+s.id+' open"'}>${s.id}</button>`).join('');kp()}
+function kp(){const sold=ST.filter(s=>s.sold);$('#k1').textContent=sold.length+'/'+N;$('#k2').textContent='₹'+(sold.reduce((a,s)=>a+s.price,0)/100000).toFixed(1)+'L';$('#k3').textContent=S.vis.toLocaleString('en-IN');$('#k4').textContent=Math.max(0,Math.ceil((new Date('2026-12-24')-new Date())/864e5))}
+$('#map').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.pick=+b.dataset.i;const s=ST[S.pick];$('#stb').innerHTML=`<b>Stall ${s.id}, ${s.prem?'premium':'standard'}, 3 m by 3 m</b><br>₹${s.price.toLocaleString('en-IN')} plus GST. Shell scheme, fascia name, two chairs, one table, power point.<br><small style="color:#5a6d62">Held for you for 15 minutes.</small>`;map()};
+$('#bk').onclick=()=>{if(S.pick<0){$('#stb').innerHTML='<b>Pick a stall first</b><br>Open squares are available.';return}const s=ST[S.pick];s.sold=true;S.flash=1;lg(`<b>${s.id}</b> booked and paid by Annapurna Spices, Kota. Invoice and exhibitor kit sent.`);$('#stb').innerHTML=`<b>Stall ${s.id} confirmed</b><br>Paid ₹${Math.round(s.price*1.18).toLocaleString('en-IN')} with GST. The floor plan updated for every other buyer in the same second.`;S.pick=-1;map()};
+map();lg('<b>Live</b> 13 stalls already sold. Premium corners going first.');setInterval(()=>{S.vis+=Math.floor(Math.random()*4);kp()},2500);
+$('#sc').onclick=()=>{let d=0;const T=setInterval(()=>{d++;const s=180*d+Math.floor(Math.random()*30),t=Math.round(s*.42),q=Math.round(s*.11);$('#r1').textContent=s;$('#r2').textContent=t;$('#r3').textContent=q;$('#r4').textContent=d<3?`Day ${d} done.`:`Three days, ${s} visitors scanned, ${q} quote requests from ${t} trade buyers. Stall B12 offered again for the next edition at last year's price until 15 January.`;S.flash=1;if(d>=3)clearInterval(T)},700)};
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting)}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#lk li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0x0d2118,fog:[24,90],sky:0xffffff,ground:0x06110c,hemi:.75,sun:1.3,env:['#ffffff','#e4efe8','#4f7a62','#153024','#06110c'],start:[0,12,20],
+ cams:{hero:t=>[[6+Math.sin(t*.1)*2,10,18],[-1,0,0]],facts:[[0,10,20],[0,0,0]],miss:[[0,10,20],[0,0,0]],floor:()=>[[0,16,11],[0,0,0]],leads:[[0,10,20],[0,0,0]],ideas:[[0,12,28],[0,0,0]],y30:[[0,12,28],[0,0,0]],how:[[0,12,28],[0,0,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.1,roughness:.6},o||{}));
+ const G=new THREE.Group();Sc.add(G);
+ const fl=new THREE.Mesh(new THREE.BoxGeometry(17,.2,11),M(0x2a4a3a,{roughness:.9}));fl.position.y=-.1;G.add(fl);
+ const carpet=new THREE.Mesh(new THREE.PlaneGeometry(16,1.2),M(0xc0392b,{roughness:1}));carpet.rotation.x=-Math.PI/2;carpet.position.set(0,.01,0);G.add(carpet);
+ const SC=['#ffc43d','#ff5a3c','#5fe08f','#f6f8f2','#ff9f3d'];
+ const stalls=ST.map((s,i)=>{const r=Math.floor(i/8),c=i%8;const g=new THREE.Group();const fM=M(0x5a7a6a);const fl2=new THREE.Mesh(new THREE.BoxGeometry(1.7,.06,1.7),fM);g.add(fl2);
+  const wallM=M(0xe8ece6);const bw=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.2,.05),wallM);bw.position.set(0,.6,-.82);g.add(bw);const sw=new THREE.Mesh(new THREE.BoxGeometry(.05,1.2,1.7),wallM);sw.position.set(-.82,.6,0);g.add(sw);
+  const fas=new THREE.Mesh(new THREE.BoxGeometry(1.7,.25,.06),M(0xffffff,{emissive:0xffffff,emissiveIntensity:0}));fas.position.set(0,1.32,.82);g.add(fas);
+  const tb=new THREE.Mesh(new THREE.BoxGeometry(.8,.45,.4),M(0xd8d0c0));tb.position.set(.2,.25,.4);g.add(tb);
+  const x=-6.6+c*1.9,z=(r<2?-3.6:-.2)+(r<2?r:r-2)*1.9+(r>=2?1.6:0);g.position.set(x,0,z);g.userData={fas,fM};G.add(g);return g});
+ const ppl=[];for(let i=0;i<46;i++){const p=new THREE.Mesh(new THREE.CapsuleGeometry(.1,.3,4,8),M([0xffc43d,0x5fe08f,0xff5a3c,0x6fa8ff,0xf6f8f2][i%5]));p.userData={x:(Math.random()-.5)*14,z:(Math.random()-.5)*.9,v:(Math.random()-.5)*1.2};p.position.y=.3;G.add(p);ppl.push(p)}
+ const gate=new THREE.Group();[-1.2,1.2].forEach(x=>{const pl=new THREE.Mesh(new THREE.BoxGeometry(.2,2.4,.2),M(0xffc43d));pl.position.set(x,1.2,0);gate.add(pl)});const ban=new THREE.Mesh(new THREE.BoxGeometry(2.8,.6,.1),M(0xff5a3c));ban.position.y=2.4;gate.add(ban);gate.position.set(-8.2,0,0);gate.rotation.y=Math.PI/2;G.add(gate);
+ BH.loop((dt,t,sc)=>{const X={hero:5,facts:-8.5,miss:8,floor:.5,leads:-8,ideas:0,y30:0,how:0}[sc]??0;const far=['ideas','y30','how'].includes(sc);
+  G.scale.setScalar(sc==='floor'?.68:sc==='hero'?.72:.5);G.position.x=BH.ease(G.position.x,BH.mob?0:X,.04);G.position.z=BH.ease(G.position.z,far?-40:BH.mob&&sc==='hero'?-6:0,.04);G.position.y=BH.ease(G.position.y,far?-9:BH.mob?(sc==='hero'?4:-3):0,.05);G.rotation.y=BH.ease(G.rotation.y,sc==='floor'?0:X<0?.35:X>0?-.35:0,.03);
+  stalls.forEach((g,i)=>{const s=ST[i];const col=sc==='miss'&&i%6===0?0xff5a3c:s.sold?0xffc43d:S.pick===i?0x5fe08f:0x3a5a4a;g.userData.fM.color.setHex(col);g.userData.fas.material.emissiveIntensity=s.sold?.5:0;g.position.y=S.pick===i&&sc==='floor'?.15+Math.sin(t*5)*.05:0});
+  const busy=sc==='leads'||sc==='hero'?1:sc==='miss'?.3:.6;ppl.forEach((p,i)=>{p.visible=i<46*busy;const u=p.userData;u.x+=u.v*dt;if(Math.abs(u.x)>7.5)u.v*=-1;p.position.set(u.x,.3,u.z+Math.sin(t+i)*.15)});
+  if(S.flash){S.flash=Math.max(0,S.flash-dt);ban.material.emissive=new THREE.Color(0xff5a3c);ban.material.emissiveIntensity=S.flash}});
+}
+</script></body></html>
