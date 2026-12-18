@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Flipcab Connect. A concept for Flipcab Cable</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-black/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo/600.css">
+<style>
+:root{--bg:#ebe7e0;--ink:#1c2026;--cu:#c8743a;--red:#d6362b;--blue:#2d6cdf;--m:#6c6a64;--ln:#d4cdc1;--card:#fbf9f5}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.Ab{font-family:"Archivo Black",Impact,sans-serif;line-height:.95;letter-spacing:-.02em}
+#ld{position:fixed;inset:0;z-index:50;background:var(--ink);color:var(--cu);display:grid;place-items:center;transition:opacity .6s,visibility .6s}#ld.out{opacity:0;visibility:hidden}#ld b{font:400 44px "Archivo Black";letter-spacing:.04em}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:400 20px "Archivo Black"}.bar b i{font-style:normal;color:var(--cu)}.bar small{font-size:12px;color:var(--m);max-width:52ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:600 13px Archivo;color:var(--red);margin-bottom:12px}
+h2.Ab{font-size:clamp(42px,5.8vw,96px);margin:0 0 22px}h2.Ab span{color:var(--cu)}
+.rv{opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:center;padding:0 max(4vw,16px)}
+#hero h1{font-size:clamp(58px,8.6vw,150px);margin:0;max-width:8ch}#hero h1 span{color:var(--cu)}
+#hero p{max-width:42ch;font-size:18px;margin:18px 0 24px;color:#3a3d42}
+.btn{display:inline-block;font:600 15px Archivo;background:var(--ink);color:#fff;border:0;border-radius:4px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.c{background:var(--cu)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.facts{max-width:620px;margin-left:auto}.fact{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--ln)}.fact b{font:400 32px "Archivo Black";color:var(--cu)}.fact p{margin:0;color:#3a3d42}
+#miss .wrap{max-width:520px}.ms{list-style:none;margin:0;padding:0}.ms li{padding:16px 0;border-top:1px solid var(--ln);opacity:.3;transition:opacity .5s}.ms li.in{opacity:1}.ms b{font:400 24px "Archivo Black";display:block}.ms li.in b{color:var(--red)}.ms p{margin:4px 0 0;color:#3a3d42}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,330px) 1fr minmax(0,340px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(251,249,245,.97);border:1px solid var(--ln);border-radius:8px;padding:16px}
+.pn h3{font:400 22px "Archivo Black";margin:0 0 4px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.sw{position:relative;width:46px;height:24px;border-radius:12px;background:#cfc7ba;border:0;cursor:pointer;flex:none;transition:background .3s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s}.sw[aria-checked=true]{background:var(--cu)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:#f1ece4;border-radius:6px;padding:9px}.kp b{display:block;font:400 28px "Archivo Black";font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+.cuprice{display:flex;justify-content:space-between;align-items:baseline;background:var(--ink);color:#fff;border-radius:6px;padding:10px 12px;margin-bottom:8px}.cuprice b{font:400 24px "Archivo Black";color:var(--cu)}.cuprice small{color:#b9b5ad}
+canvas.ch{width:100%;height:110px;display:block;margin-top:10px;border-radius:6px;background:#f1ece4}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:140px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--blue);margin-right:8px}.lg li.r b{color:var(--red)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#scan{display:grid;grid-template-columns:1fr minmax(0,480px);gap:4vw}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chips button{all:unset;cursor:pointer;padding:9px 14px;border-radius:4px;border:1px solid var(--ink);font-size:14px}.chips button.on{background:var(--ink);color:#fff}.chips button:focus-visible{outline:3px solid var(--blue)}
+.card{margin-top:12px;background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:14px}.card .l{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--ln);font-size:15px}.card .v{font:400 26px "Archivo Black";margin-top:10px}.v.ok{color:#2f8f4e}.v.bad{color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--cu)}
+.pl{margin-top:12px;border-collapse:collapse;width:100%;font-size:14px}.pl td,.pl th{padding:6px 4px;border-bottom:1px solid var(--ln);text-align:left}.pl td:last-child,.pl th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:var(--card);border-top:4px solid var(--cu);padding:22px;transition:transform .3s}.idea:hover{transform:translateY(-5px)}.idea b{display:block;font:400 20px "Archivo Black";margin-bottom:8px}.idea p{margin:0;color:#3a3d42;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{border-top:3px solid var(--ink);padding-top:10px}.tl b{display:block;font:400 52px "Archivo Black";color:var(--cu)}.tl p{margin:4px 0 0;color:#3a3d42}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.how b{display:block;font:400 22px "Archivo Black";color:var(--red);margin-bottom:8px}.how p{margin:0;color:#3a3d42}
+#close{background:var(--ink);color:#ece8e1;padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:400 clamp(36px,4.6vw,68px)/1 "Archivo Black";margin:0 0 20px}.letter h2 span{color:var(--cu)}.letter p{font-size:18px;color:#c9c4bb}
+.sig{font:400 32px "Archivo Black";color:var(--cu);margin-top:22px}.wh{color:#9a968e;font-size:14px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#8a867e}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:32vh}#scan{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fact{grid-template-columns:110px 1fr}.fact b{font-size:28px}.bar small{display:none}#hero{align-items:flex-end;padding-bottom:8vh}}
+</style></head><body>
+<div id="ld"><b>FLIPCAB</b></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1500)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>FLIPCAB <i>Connect</i></b><small>A concept by The Beyond Horizon for Flipcab Cable. Not affiliated. Prices, dealers, scans and numbers are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="Ab">Every drum <span>knows its story.</span></h1>
+ <p>A working concept for Flipcab. One QR on every coil and drum links the factory, the dealer, the electrician and the solar EPC. Prices follow copper, orders come in from a phone, and every scan shows it is a genuine Flipcab cable.</p>
+ <a class="btn" href="#room">Run the copper desk</a> <a class="btn c" href="#scan">Scan a drum</a>
+</div></section>
+
+<section id="facts" class="pad" data-scene="facts"><div class="facts">
+ <div class="k">Where Flipcab is today</div><h2 class="Ab rv">Thirty years of cable. <span>Now solar.</span></h2>
+ <div class="fact rv"><b>1994</b><p>making wires and cables in Kamrej, Surat. Power, control, flexible, armoured and instrumentation.</p></div>
+ <div class="fact rv"><b>IS 17293</b><p>BIS certified solar DC cable, on show at energy expos this year.</p></div>
+ <div class="fact rv"><b>Vietnam</b><p>exports already running, with more markets to open.</p></div>
+ <div class="fact rv"><b>Dealers</b><p>a new sales team and a growing stockist and distributor network across India.</p></div>
+</div></section>
+
+<section id="miss" class="pad" data-scene="miss"><div class="wrap">
+ <div class="k">Where the margin leaks</div><h2 class="Ab rv">Copper moves. <span>Price lists don't.</span></h2>
+ <ol class="ms" id="ms">
+  <li><b>Stale price lists</b><p>Copper jumps on Monday, the dealer still quotes last week's PDF on Thursday.</p></li>
+  <li><b>Orders on WhatsApp</b><p>Sizes, colours and drum lengths retyped by hand, with no view of who sold what.</p></li>
+  <li><b>The electrician decides</b><p>Big brands pay him for every QR he scans. Without that, he recommends their coil, not yours.</p></li>
+  <li><b>EPCs want proof per drum</b><p>Solar buyers and lenders ask for the test report of that exact drum. Paper does not scale.</p></li>
+ </ol>
+</div></section>
+
+<section id="room" data-scene="room" aria-label="Copper desk, interactive">
+ <div class="k">The copper desk. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>Twelve weeks of selling</h3><p class="s">Forty sample dealers, copper moving every week.</p>
+   <div class="row"><span>Dealer app, price linked to copper</span><button class="sw" id="da" role="switch" aria-checked="false" aria-label="Dealer app"></button></div>
+   <div class="row"><span>QR on every coil and drum</span><button class="sw" id="qr" role="switch" aria-checked="false" aria-label="QR on every coil"></button></div>
+   <div class="row"><span>Electrician points by UPI</span><button class="sw" id="el" role="switch" aria-checked="false" aria-label="Electrician points"></button></div>
+   <div class="row"><span>Sales team beat app</span><button class="sw" id="sa" role="switch" aria-checked="false" aria-label="Sales team app"></button></div>
+   <button class="btn" id="go" style="width:100%;margin-top:14px">Run twelve weeks</button>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="cuprice"><span><small>Copper, sample</small></span><b id="cu">₹ 905 / kg</b></div>
+   <div class="kp"><div><b id="wk">W0</b><small>week</small></div><div><b id="od">0</b><small>dealer orders</small></div><div><b id="sc">0</b><small>coil scans</small></div><div><b id="mg">₹ 0</b><small>margin kept, lakh</small></div></div>
+   <canvas class="ch" id="ch" width="680" height="220" aria-label="Orders per week"></canvas>
+   <ul class="lg" id="lg"><li><b>W0</b>Waiting to run.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="scan" class="pad" data-scene="scan">
+ <div></div>
+ <div><div class="k">Scan a drum</div><h2 class="Ab rv">One scan. <span>Whole story.</span></h2>
+  <p style="color:#3a3d42">Pick who is scanning. The same QR shows each person what they need. Sample data.</p>
+  <div class="chips" id="who"><button data-w="0" class="on">Electrician</button><button data-w="1">Solar EPC</button><button data-w="2">Dealer</button><button data-w="3">Fake coil</button></div>
+  <div class="card" id="card"></div>
+  <label style="display:block;margin-top:18px">Copper today <b id="cv">905</b> ₹/kg<input type="range" id="cr" min="760" max="1060" value="905"></label>
+  <table class="pl" id="pl" aria-label="Dealer price list, sample"></table>
+ </div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with Flipcab</div><h2 class="Ab rv">Beyond <span>the coil.</span></h2>
+ <div class="ideas">
+  <div class="idea rv"><b>EPC portal</b><p>Solar contractors download the test report and BIS batch for every drum on their site.</p></div>
+  <div class="idea rv"><b>Dealer credit</b><p>Limits, schemes and outstanding on the dealer's phone, so sales stop chasing on calls.</p></div>
+  <div class="idea rv"><b>Export desk</b><p>Quotes, documents and drum tracking for Vietnam and the next markets.</p></div>
+  <div class="idea rv"><b>Factory floor</b><p>Copper rod lot to drawing, insulation, testing and dispatch, linked to every QR.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture Flipcab in 2030</div><h2 class="Ab rv">The cable electricians <span>ask for by name.</span></h2>
+ <div class="tl rv"><div><b>2027</b><p>Every dealer orders from an app at the day's copper price.</p></div><div><b>2028</b><p>A QR on every coil and an electrician network that scans.</p></div><div><b>2029</b><p>The solar cable EPCs pick for proof per drum.</p></div><div><b>2030</b><p>A national brand running on its own data.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="Ab rv">A tech team <span>that stays.</span></h2>
+ <div class="how rv"><div><b>Dealer app first</b><p>Copper linked price list and ordering for your dealers, live in weeks.</p></div><div><b>Then the QR</b><p>Codes printed at dispatch, scans, warranty and electrician points.</p></div><div><b>For years</b><p>The same team, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to build <span>Flipcab Connect.</span></h2>
+ <p>A dealer app priced by copper, a QR on every coil and drum, points for electricians and proof per drum for solar EPCs. One system from the factory to the site.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Flutter and Next.js. A nine stage factory system we built runs in production every day.</p>
+ <div class="sig">Divyansh Sharma</div><div class="wh">CEO, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Flipcab Cable by The Beyond Horizon. Not affiliated. Company facts come from flipcab.com and public posts. Prices, dealers, scans and numbers are sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const S={da:false,qr:false,el:false,sa:false,run:false,w:0,t:0,od:0,sc:0,mg:0,cu:905,hist:[],ms:0,who:0,scanP:0};
+['da','qr','el','sa'].forEach(k=>{$('#'+k).onclick=()=>{S[k]=!S[k];$('#'+k).setAttribute('aria-checked',S[k])}});
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>W${S.w}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,680,220);cx.fillStyle='#6c6a64';cx.font='16px Archivo';cx.fillText('dealer orders each week, sample',12,22);S.hist.forEach((v,i)=>{const x=16+i*55,h=Math.min(170,v*2.2);cx.fillStyle=i%2?'#c8743a':'#1c2026';cx.fillRect(x,200-h,40,h)})}chart();
+$('#go').onclick=()=>{if(S.run)return;Object.assign(S,{run:true,w:0,t:0,od:0,sc:0,mg:0,cu:905,hist:[]});$('#lg').innerHTML='';lg(['da','qr','el','sa'].filter(k=>S[k]).length+' of 4 tools on. Season starts.');chart()};
+function week(){S.w++;const move=Math.round((Math.random()-.4)*40);S.cu=Math.max(780,Math.min(1040,S.cu+move));$('#cu').textContent='₹ '+S.cu+' / kg';
+ const o=Math.round((S.da?46:28)*(S.sa?1.2:1)*(S.el?1.15:1)*(.85+Math.random()*.3));S.od+=o;S.hist.push(o);
+ const sc=S.qr?Math.round((S.el?520:140)*(.8+Math.random()*.4)):0;S.sc+=sc;
+ S.mg+=S.da?Math.abs(move)*0.09:0;
+ $('#wk').textContent='W'+S.w;$('#od').textContent=S.od;$('#sc').textContent=S.sc.toLocaleString('en-IN');$('#mg').textContent='₹ '+S.mg.toFixed(1);chart();
+ if(S.w===2)lg(S.da?`Copper moved ₹${move}. All dealer prices updated in the app at 9 am.`:`Copper moved ₹${move}. Dealers still quoting last week's PDF.`,!S.da);
+ if(S.w===3)lg(S.sa?'Beat app: 64 dealer visits logged, 11 new stockists added.':'Sales team visits not tracked. Nobody knows which dealer went quiet.',!S.sa);
+ if(S.w===5)lg(S.qr?'Scan in Nagpur flagged a coil with no Flipcab batch. Fake caught.':'A fake coil sold in Nagpur as Flipcab. No way to know.',!S.qr);
+ if(S.w===7&&S.el)lg('1,240 electricians enrolled. Points paid by UPI on Friday.');
+ if(S.w===9&&S.qr)lg('Solar EPC in Rajasthan downloaded test reports for 38 drums.');
+ if(S.w>=12){S.run=false;lg(`Done. ${S.od} orders, ${S.sc.toLocaleString('en-IN')} scans, sample.`)}}
+const W=[['Electrician scan','Genuine Flipcab, 4 sq mm FR copper, 90 m coil','+40 points, paid to UPI on Friday','ok'],['Solar EPC scan','Drum D-24117, 6 sq mm solar DC, IS 17293','Test report and BIS batch download ready','ok'],['Dealer scan','Coil received into stock, Rajkot dealer','Stock updated, reorder suggested at 20 coils','ok'],['Unknown QR','No Flipcab batch matches this code','Possible fake. Reported to the area sales head','bad']];
+function card(){const w=W[S.who];$('#card').innerHTML=`<div class="l"><span>Who scanned</span><b>${w[0]}</b></div><div class="l"><span>What the QR knows</span><b>${w[1]}</b></div><div class="l"><span>Copper lot</span><b>${S.who==3?'none':'CR-1188, Hindalco rod, sample'}</b></div><div class="v ${w[3]}">${w[2]}</div>`}card();
+$('#who').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.who=+b.dataset.w;[...$('#who').children].forEach(x=>x.classList.toggle('on',x===b));card();S.scanP=1};
+const P=[['1.5 sq mm FR, 90 m',1.32],['2.5 sq mm FR, 90 m',2.18],['4 sq mm solar DC, 100 m',3.9],['6 sq mm solar DC, 100 m',5.8]];
+function pl(){const c=+$('#cr').value;$('#cv').textContent=c;$('#pl').innerHTML='<tr><th>Item, dealer price</th><th>₹ per coil</th></tr>'+P.map(([n,k])=>`<tr><td>${n}</td><td>${Math.round(k*c+380).toLocaleString('en-IN')}</td></tr>`).join('')}pl();$('#cr').oninput=pl;
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting);if(e.isIntersecting)S.ms=[...$('#ms').children].indexOf(e.target)+1}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#ms li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0xebe7e0,fog:[40,120],sky:0xffffff,ground:0xcfc6b8,hemi:1,sun:1.6,env:['#ffffff','#f4e6d4','#c8743a','#3a2a1e','#141210'],start:[0,6,22],
+ cams:{hero:t=>[[Math.sin(t*.12)*2,5,20],[0,4,0]],facts:[[0,5,20],[0,4,0]],miss:[[0,5,20],[0,4,0]],room:()=>BH.mob?[[0,6,28],[0,4,0]]:[[0,5.5,22],[0,4,0]],scan:[[0,5,20],[0,4,0]],ideas:[[0,5,20],[0,4,0]],y30:[[0,5,20],[0,4,0]],how:[[0,5,20],[0,4,0]]}});
+if(B){const Sc=B.S;
+ const G=new THREE.Group();Sc.add(G);G.position.y=4;
+ const wood=new THREE.MeshStandardMaterial({color:0x9c6b3f,roughness:.85});const black=new THREE.MeshStandardMaterial({color:0x1d1f22,roughness:.45});const red=new THREE.MeshStandardMaterial({color:0xd6362b,roughness:.45});const cu=new THREE.MeshStandardMaterial({color:0xd98a4e,metalness:1,roughness:.25});
+ // drum
+ const DD=new THREE.Group();DD.rotation.y=.85;DD.rotation.x=-.15;G.add(DD);const D=new THREE.Group();DD.add(D);
+ [-1.5,1.5].forEach(z=>{const f=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,.22,48),wood);f.rotation.x=Math.PI/2;f.position.z=z;D.add(f);for(let i=0;i<8;i++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.1,2.9,.05),new THREE.MeshStandardMaterial({color:0x7a5130}));sp.rotation.z=i*Math.PI/8;sp.position.z=z+(z>0?.13:-.13);D.add(sp)}});
+ const core=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,2.8,32),wood);core.rotation.x=Math.PI/2;D.add(core);
+ const wraps=[];for(let layer=0;layer<5;layer++)for(let i=0;i<13;i++){const m=new THREE.Mesh(new THREE.TorusGeometry(1.28+layer*.3,.15,10,48),(layer+i)%7==0?red:black);m.position.z=-1.32+i*.22;D.add(m);wraps.push(m)}
+ // QR tag on flange
+ const qc=document.createElement('canvas');qc.width=qc.height=128;const q=qc.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,128,128);q.fillStyle='#111';for(let y=0;y<16;y++)for(let x=0;x<16;x++){if(((x*7+y*13+x*y)%5)<2)q.fillRect(x*8,y*8,8,8)}[[0,0],[88,0],[0,88]].forEach(([x,y])=>{q.fillRect(x,y,40,40);q.fillStyle='#fff';q.fillRect(x+6,y+6,28,28);q.fillStyle='#111';q.fillRect(x+12,y+12,16,16)});
+ const tag=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(qc)}));tag.position.set(1.6,1.4,1.63);D.add(tag);
+ const halo=BH.sprite(0x2d6cdf,3);halo.position.copy(tag.position);halo.position.z+=.05;D.add(halo);
+ // cable leaving the drum, ending in a cross section
+ const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,-2.6,0),new THREE.Vector3(2.5,-3.2,.6),new THREE.Vector3(5,-2.4,1.2),new THREE.Vector3(6.4,-.6,1.6)]);
+ const lead=new THREE.Mesh(new THREE.TubeGeometry(curve,80,.32,16,false),red);G.add(lead);
+ const end=new THREE.Group();end.position.copy(curve.getPoint(1));end.lookAt(curve.getPoint(.98).multiplyScalar(-1).add(end.position.clone().multiplyScalar(2)));G.add(end);
+ const sheath=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.3,32,1,true),red);sheath.rotation.x=Math.PI/2;end.add(sheath);
+ const ins=new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,.4,32),new THREE.MeshStandardMaterial({color:0xf2efe8,roughness:.6}));ins.rotation.x=Math.PI/2;ins.position.z=.06;end.add(ins);
+ const strands=new THREE.Group();for(let i=0;i<19;i++){const a=i*2.4,r=i==0?0:(i<7?.08:.16);const s=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.9,8),cu);s.rotation.x=Math.PI/2;s.position.set(Math.cos(a)*r,Math.sin(a)*r,.2);strands.add(s)}end.add(strands);
+ // dealer pins and scan pings (room/scan)
+ const pins=[];for(let i=0;i<14;i++){const p=BH.sprite(i%3?0xc8743a:0x2d6cdf,.9);const a=i/14*Math.PI*2;p.position.set(Math.cos(a)*5.2,Math.sin(a)*3.4,-1);p.userData={a,ph:Math.random()*6};G.add(p);pins.push(p)}
+ const sparks=[];for(let i=0;i<24;i++){const s=BH.sprite(0xffd2a8,.4);s.userData={p:Math.random()};G.add(s);sparks.push(s)}
+ BH.loop((dt,t,sc)=>{const room=sc==='room';
+  const GP={hero:[5.5,4],facts:[-10.5,4],miss:[6.5,4],room:[0,4],scan:[-5.5,4],ideas:[0,-40],y30:[0,-40],how:[0,-40]}[sc]||[0,-40];
+  G.position.x=BH.ease(G.position.x,BH.mob?0:GP[0],.06);G.position.y=BH.ease(G.position.y,BH.mob?(sc==='hero'?8:(room?4:-40)):GP[1],.06);
+  G.scale.setScalar(BH.mob?.55:(room?.8:.95));G.rotation.y=BH.ease(G.rotation.y,sc==='scan'?-.5:(sc==='facts'&&!BH.mob?2.7:Math.sin(t*.25)*.3),.04);
+  D.rotation.z+=dt*(room&&S.run?1.2:.25);
+  const ms=sc==='miss'?S.ms:0;
+  wraps.forEach((w,i)=>{w.material=(ms===1&&i%5==0)||((i+Math.floor(t*2))%23==0)?red:((i%7==0)?red:black)});
+  tag.scale.setScalar(1+(sc==='scan'||ms===3?.25*Math.abs(Math.sin(t*3)):0));halo.material.opacity=sc==='scan'||ms>=3||(room&&S.qr)?.6+.4*Math.sin(t*4):.15;
+  pins.forEach((p,i)=>{const on=room?(i<Math.round(S.od/40)):(sc==='miss'&&ms===2)||sc==='hero';p.visible=on;p.material.opacity=.5+.5*Math.sin(t*3+p.userData.ph)});
+  sparks.forEach((s,i)=>{s.userData.p=(s.userData.p+dt*.25)%1;const pt=curve.getPoint(s.userData.p);s.position.copy(pt);s.visible=room?S.run:(sc==='hero'||sc==='scan')});
+  strands.rotation.z+=dt*.4;
+  if(S.run&&room){S.t+=dt;if(S.t>1){S.t=0;week()}}});
+}
+</script></body></html>
