@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>The right tool, by the machine. A concept for FLP Tooling</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sofia-sans-condensed/800.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sofia-sans/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sofia-sans/600.css">
+<style>
+:root{--bg:#121416;--pl:#1b1e21;--yl:#ffd21f;--st:#c7ced5;--gn:#45d39a;--rd:#ff5b4d;--wh:#f2f4f6;--m:#8e979f;--ln:rgba(242,244,246,.13)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--wh);font:17px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.C{font-family:"Sofia Sans Condensed","Sofia Sans",sans-serif;font-weight:800;line-height:.9;letter-spacing:-.01em;text-transform:uppercase}
+#ld{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld i{display:block;width:120px;height:6px;background:linear-gradient(90deg,var(--st),#fff,var(--st));background-size:200% 100%;animation:sh 1s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:800 22px "Sofia Sans Condensed";text-transform:uppercase}.bar b i{font-style:normal;color:var(--yl)}.bar small{font-size:12px;color:var(--m);max-width:46ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:600 13px "Sofia Sans";color:var(--yl);margin-bottom:14px}
+h2.C{font-size:clamp(48px,6.4vw,108px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 9vh}
+#hero h1{font-size:clamp(58px,8vw,136px);margin:0;max-width:11ch}#hero h1 span{color:var(--yl)}
+#hero p{max-width:44ch;font-size:19px;color:#d4d9de;margin:18px 0 22px}
+.btn{display:inline-block;font:600 15px "Sofia Sans";background:var(--yl);color:#1a1500;border:0;border-radius:3px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.g{background:transparent;color:var(--wh);box-shadow:inset 0 0 0 1.5px var(--ln)}
+button:focus-visible,.btn:focus-visible,select:focus-visible{outline:3px solid var(--yl);outline-offset:3px}
+.facts{max-width:620px;margin-left:auto}.fr{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--ln)}.fr b{font:800 50px "Sofia Sans Condensed";color:var(--yl);line-height:.9}.fr p{margin:0;color:#cfd5da}
+#miss .wrap{max-width:560px}.lk{list-style:none;margin:0;padding:0}.lk li{padding:18px 0 18px 22px;border-left:5px solid var(--rd);margin-bottom:12px;background:linear-gradient(90deg,rgba(255,91,77,.08),transparent);opacity:.3;transition:opacity .5s}.lk li.in{opacity:1}.lk b{font:800 27px "Sofia Sans Condensed";text-transform:uppercase;display:block}.lk p{margin:6px 0 0;color:#c4cbd1}
+#find{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,340px) 1fr minmax(0,360px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(18,20,22,.95);border:1px solid var(--ln);border-radius:6px;padding:18px}
+.pn h3{font:800 27px "Sofia Sans Condensed";text-transform:uppercase;margin:0 0 6px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+label.f{display:block;font-size:13px;color:var(--m);margin-top:10px}select{width:100%;margin-top:4px;background:#22262a;color:var(--wh);border:1px solid var(--ln);border-radius:4px;padding:9px;font:15px "Sofia Sans"}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.ops button{all:unset;cursor:pointer;background:#22262a;border:1px solid var(--ln);border-radius:4px;padding:9px;font-size:14px;text-align:center}.ops button.on{border-color:var(--yl);color:var(--yl)}.ops button:focus-visible{outline:3px solid var(--yl)}
+.res{background:var(--wh);color:#121416;border-radius:4px;padding:14px;font-size:14px}.res b{font:800 22px "Sofia Sans Condensed";text-transform:uppercase}.res table{width:100%;border-collapse:collapse;margin-top:8px}.res td{padding:5px 0;border-bottom:1px solid #d8dde2}.res td:last-child{text-align:right;font-variant-numeric:tabular-nums}.res .st{color:#178a5a;font-weight:600}
+.ro{list-style:none;margin:10px 0 0;padding:0;font-size:13px}.ro li{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln);align-items:center}.ro button{all:unset;cursor:pointer;background:var(--yl);color:#1a1500;border-radius:3px;padding:3px 8px;font-size:12px;font-weight:600}.ro button:focus-visible{outline:2px solid #fff}
+#custom{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:4vw}
+.sk{background:#f2f4f6;border-radius:4px;margin-top:14px;touch-action:none;width:100%;height:220px;display:block;cursor:crosshair}
+.qt{margin-top:12px;background:var(--pl);border-left:4px solid var(--yl);padding:14px;border-radius:4px;font-size:15px;color:#d4d9de;min-height:80px}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:var(--pl);border-top:4px solid var(--yl);padding:22px;transition:transform .4s}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:800 25px "Sofia Sans Condensed";text-transform:uppercase;margin-bottom:8px}.idea p{margin:0;color:#c4cbd1;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{border-top:4px solid var(--yl);padding-top:14px}.tl b{display:block;font:800 66px "Sofia Sans Condensed";line-height:.9}.tl p{color:#c4cbd1;margin:6px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:800 26px "Sofia Sans Condensed";text-transform:uppercase;margin-bottom:8px}.how p{margin:0;color:#c4cbd1}
+#close{background:var(--wh);color:var(--bg);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:800 clamp(48px,5.6vw,84px)/.9 "Sofia Sans Condensed";text-transform:uppercase;margin:0 0 20px}.letter p{font-size:18px;color:#2e3338}
+.sig{font:800 34px "Sofia Sans Condensed";text-transform:uppercase;margin-top:22px}.sig::after{content:"";display:block;width:90px;height:6px;margin-top:8px;background:var(--yl)}.who{color:#5b636b;font-size:14px;margin-top:10px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#6d757c}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:28vh}#custom{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fr{grid-template-columns:100px 1fr}.fr b{font-size:38px}.bar small{display:none}#custom>div:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style></head><body>
+<div id="ld"><i></i></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1600)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>FLP <i>Tool Finder</i></b><small>A concept by The Beyond Horizon for FLP Tooling Inc. Not affiliated with FLP or its suppliers. Part numbers, prices and stock in it are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="C">The right tool, <span>by the machine.</span></h1>
+ <p>A shop running a Tornos or a Citizen does not search for an insert. It searches for what fits its machine and its part. This is a working concept of the FLP site that answers that, takes the reorder, and turns a sketch into a quote for a custom tool.</p>
+ <a class="btn" href="#find">Find a tool</a> <a class="btn g" href="#custom">Sketch a custom tool</a>
+</div></section>
+
+<section id="facts" class="pad" data-scene="facts"><div class="facts">
+ <div class="k">What we read before building this</div><h2 class="C rv">Twenty six years of Swiss tooling.</h2>
+ <div class="fr rv"><b>2000</b><p>FLP Tooling started, supplying Swiss cutting tools for Swiss type automatic lathes.</p></div>
+ <div class="fr rv"><b>4 makers</b><p>Applitec, Gloor, Habegger and Wibemo. Inserts, holders, saw blades, collets, drills, end mills, guide bushes and milling cutters.</p></div>
+ <div class="fr rv"><b>ST26</b><p>New Applitec Modu-Line holders made for the Tornos ST26, and the ZX10 700 series inserts, distributed by FLP.</p></div>
+ <div class="fr rv"><b>15+</b><p>What the website still says. The site has no brands, no catalogue, no stock and no way to order.</p></div>
+</div></section>
+
+<section id="miss" class="pad" data-scene="miss"><div class="wrap">
+ <div class="k">Where a tooling distributor loses the reorder</div><h2 class="C rv">The tools are Swiss. The ordering is not.</h2>
+ <ol class="lk" id="lk">
+  <li><b>Fit by phone</b><p>A programmer at a medical part shop calls to ask which holder fits his Citizen L20 sub spindle. He calls three distributors.</p></li>
+  <li><b>Reorders from memory</b><p>The same inserts every six weeks, emailed as a part number someone found on an old invoice.</p></li>
+  <li><b>Stock unknown</b><p>Is it on the shelf in California or coming from Moutier? The answer takes a day, and the line waits.</p></li>
+  <li><b>Custom tools from a napkin</b><p>A sketch arrives by email, goes to Switzerland, and the quote comes back weeks later with questions.</p></li>
+ </ol>
+</div></section>
+
+<section id="find" data-scene="find" aria-label="Tool finder, interactive">
+ <div class="k">The tool finder. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>Your machine</h3><p class="s">Pick a sample machine and an operation.</p>
+   <label class="f" for="mc">Machine</label><select id="mc"><option value="0">Tornos ST26</option><option value="1">Citizen L20</option><option value="2">Star SR-20</option><option value="3">Tsugami B0326</option></select>
+   <label class="f" for="mt">Material</label><select id="mt"><option value="0">316L stainless, medical</option><option value="1">Ti 6Al4V, implants</option><option value="2">Brass, connectors</option></select>
+   <div class="ops" id="ops"><button data-o="0" class="on">Turning</button><button data-o="1">Grooving</button><button data-o="2">Threading</button><button data-o="3">Cut off</button></div>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="res" id="res"></div>
+   <h3 style="margin-top:14px">Your reorders</h3>
+   <ul class="ro" id="ro"></ul>
+  </div>
+ </div>
+</section>
+
+<section id="custom" class="pad" data-scene="custom">
+ <div><div class="k">Custom tools from a sketch</div><h2 class="C rv">Draw the form. Get a quote.</h2>
+  <p style="color:#c4cbd1">Sketch the profile you need on the pad, the way a programmer would on paper. The request goes out with the machine, the material and the tolerance already attached, so nobody has to ask.</p>
+  <canvas class="sk" id="sk" width="1000" height="440" aria-label="Sketch pad"></canvas>
+  <button class="btn" id="sq" style="margin-top:10px">Request a quote</button> <button class="btn g" id="sc">Clear</button>
+  <div class="qt" id="qt">Draw a profile above, then request a quote.</div></div>
+ <div></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with FLP</div><h2 class="C rv">Past the finder.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Shop accounts</b><p>Each customer sees their machines, their tools and their pricing, and reorders in one click.</p></div>
+  <div class="idea rv"><b>Tool life tracker</b><p>Shops log parts per edge, so the reorder lands before the last insert does.</p></div>
+  <div class="idea rv"><b>Cutting data</b><p>Speeds and feeds per insert, machine and material, the advice you give on the phone, written down.</p></div>
+  <div class="idea rv"><b>Medical lot traceability</b><p>Tool lots linked to the parts they made, for the shops that answer to medical device audits.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture FLP in 2030</div><h2 class="C rv">Where Swiss type shops reorder first.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every tool findable by machine.</p></div><div><b>2028</b><p>Reorders online, not by email.</p></div><div><b>2029</b><p>Custom tools quoted in days.</p></div><div><b>2030</b><p>The Swiss tooling site US shops bookmark.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="C rv">A full team for one hire's cost.</h2>
+ <div class="how rv"><div><b>Catalogue and finder first</b><p>Your four makers' ranges, mapped to the machines your customers run, live in weeks.</p></div><div><b>Your hours</b><p>We overlap with California mornings, so questions get answered the same day.</p></div><div><b>For years</b><p>The same team on monthly terms, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be FLP's tech team.</h2>
+ <p>A site where shops find the right tool by machine, material and operation, see stock before they order, reorder in one click, and send a sketch that turns into a custom tool quote.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage factory system we built runs in production every day.</p>
+ <div class="sig">Mohit Meena</div><div class="who">Co-founder, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for FLP Tooling Inc. by The Beyond Horizon. Not affiliated with FLP, Applitec, Gloor, Habegger, Wibemo or any machine maker. Facts come from Frederic Lovis's public profile and public listings. Every part number, price, stock level and quote in it is sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const MC=['Tornos ST26','Citizen L20','Star SR-20','Tsugami B0326'],MT=['316L stainless','Ti 6Al4V','brass'],OP=['Turning','Grooving','Threading','Cut off'];
+const S={m:0,t:0,o:0,ro:[['Insert, turning, 316L, sample','x 20',148],['Holder, 16 mm, Citizen L20, sample','x 2',236],['Cut off blade, 1.0 mm, sample','x 10',190]],sk:0,flash:0};
+function res(){const m=MC[S.m],t=MT[S.t],o=OP[S.o];const pn=['ZX','GR','TH','CO'][S.o]+(10+S.m*2)+'-'+['M','T','B'][S.t]+(700+S.o*10);const hp=`ML16-SW-${['ST26','L20','SR20','B03'][S.m]}`;const pr=[18.4,22.9,26.5,31][S.o]+S.t*2.5;const stock=(S.m+S.o+S.t)%3;
+ $('#res').innerHTML=`<b>${o} on a ${m}, ${t}</b><table><tr><td>Holder, sample</td><td>${hp}</td></tr><tr><td>Insert, sample</td><td>${pn}</td></tr><tr><td>Grade and coating</td><td>${['fine grain, AlTiN','PVD, sharp edge','uncoated, polished'][S.t]}</td></tr><tr><td>Start at, sample</td><td>${[90,45,180][S.t]} m/min, ${[.04,.03,.06][S.t]} mm/rev</td></tr><tr><td>Price each</td><td>$${pr.toFixed(2)}</td></tr><tr><td>Stock</td><td class="st">${['12 in California, ships today','4 in California, ships today','from Moutier, 6 days'][stock]}</td></tr></table><button class="btn" id="add" style="margin-top:10px;width:100%">Add to reorders</button>`;
+ $('#add').onclick=()=>{S.ro.unshift([`${o} insert ${pn}`,'x 10',Math.round(pr*10)]);ro();S.flash=1}}
+function ro(){$('#ro').innerHTML=S.ro.slice(0,4).map((r,i)=>`<li><span>${r[0]}</span><span>${r[1]}, $${r[2]}</span><button data-i="${i}">Reorder</button></li>`).join('')}
+$('#ro').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.textContent='Ordered';b.style.background='#45d39a';S.flash=1};
+$('#mc').onchange=e=>{S.m=+e.target.value;res()};$('#mt').onchange=e=>{S.t=+e.target.value;res()};$('#ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#ops').children].forEach(x=>x.classList.toggle('on',x===b));S.o=+b.dataset.o;res()};res();ro();
+// sketch pad
+const sk=$('#sk'),sg=sk.getContext('2d');function grid(){sg.fillStyle='#f2f4f6';sg.fillRect(0,0,1000,440);sg.strokeStyle='#d5dbe0';for(let x=0;x<1000;x+=40){sg.beginPath();sg.moveTo(x,0);sg.lineTo(x,440);sg.stroke()}for(let y=0;y<440;y+=40){sg.beginPath();sg.moveTo(0,y);sg.lineTo(1000,y);sg.stroke()}sg.strokeStyle='#121416';sg.setLineDash([10,6]);sg.beginPath();sg.moveTo(0,300);sg.lineTo(1000,300);sg.stroke();sg.setLineDash([]);sg.fillStyle='#8e979f';sg.font='20px "Sofia Sans", sans-serif';sg.fillText('centre line',12,292)}grid();
+let dr=false,pts=0;const P=e=>{const r=sk.getBoundingClientRect();return[(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*440]};
+sk.onpointerdown=e=>{dr=true;sg.beginPath();sg.moveTo(...P(e));sk.setPointerCapture(e.pointerId)};sk.onpointermove=e=>{if(!dr)return;sg.lineTo(...P(e));sg.strokeStyle='#d4a400';sg.lineWidth=5;sg.lineCap='round';sg.stroke();pts++};sk.onpointerup=()=>dr=false;
+$('#sc').onclick=()=>{grid();pts=0;$('#qt').textContent='Draw a profile above, then request a quote.'};
+$('#sq').onclick=()=>{if(pts<8){sg.strokeStyle='#d4a400';sg.lineWidth=5;sg.beginPath();sg.moveTo(120,300);sg.lineTo(120,160);sg.lineTo(300,160);sg.lineTo(360,220);sg.lineTo(560,220);sg.quadraticCurveTo(640,140,720,220);sg.lineTo(880,220);sg.lineTo(880,300);sg.stroke();pts=20}
+ S.sk++;S.flash=1;$('#qt').innerHTML=`<b style="color:#ffd21f">Request CT-${2200+S.sk} sent</b><br>Form tool for a ${MC[S.m]}, ${MT[S.t]}, tolerance ±0.005 mm. Sketch, machine and material attached. Engineering reply expected in 2 working days, quote in 5, sample.`};
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting)}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#lk li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0x121416,fog:[20,80],sky:0xffffff,ground:0x08090a,hemi:.6,sun:1.6,env:['#ffffff','#dfe5ea','#6b737a','#1b1e21','#08090a'],start:[0,4,16],
+ cams:{hero:t=>[[5+Math.sin(t*.15)*1.5,3.6,12],[-1,1.6,0]],facts:[[0,3.6,14],[0,1.6,0]],miss:[[0,3.6,14],[0,1.6,0]],find:()=>[[0,4,12],[0,1.6,0]],custom:[[0,3.6,14],[0,1.6,0]],ideas:[[0,6,22],[0,1.5,0]],y30:[[0,6,22],[0,1.5,0]],how:[[0,6,22],[0,1.5,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.9,roughness:.25},o||{}));
+ const G=new THREE.Group();Sc.add(G);G.scale.setScalar(.82);
+ const head=new THREE.Mesh(new THREE.BoxGeometry(3.2,3.4,2.6),M(0x2b3035,{metalness:.5,roughness:.5}));head.position.set(-3,1.7,0);G.add(head);
+ const gb=new THREE.Mesh(new THREE.CylinderGeometry(.7,.8,1.2,48),M(0xc7ced5));gb.rotation.z=Math.PI/2;gb.position.set(-.9,1.8,0);G.add(gb);
+ const bar=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,4,40),M(0xdfe5ea,{roughness:.15}));bar.rotation.z=Math.PI/2;bar.position.set(-1.3,1.8,0);G.add(bar);
+ // the part: a bone screw like profile made by lathe
+ const pr=[];for(let i=0;i<=40;i++){const y=i/40*2.4;let r=.3;if(y<.3)r=.15+y*.5;else if(y>2.0)r=.42;else r=.22+.08*Math.abs(Math.sin(y*28));pr.push(new THREE.Vector2(r,y))}
+ const part=new THREE.Mesh(new THREE.LatheGeometry(pr,48),M(0xe8ecef,{roughness:.12}));part.rotation.z=-Math.PI/2;part.position.set(.75,1.8,0);G.add(part);
+ // tool holder and insert
+ const tool=new THREE.Group();const sh=new THREE.Mesh(new THREE.BoxGeometry(.7,.7,3.4),M(0x3a3f44,{metalness:.6}));sh.position.z=1.7;tool.add(sh);const ins=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.12,3),M(0xffd21f,{metalness:1,roughness:.3,emissive:0x5a4a00,emissiveIntensity:.3}));ins.rotation.x=Math.PI/2;ins.position.set(0,.05,0);tool.add(ins);tool.position.set(1.1,1.2,.4);G.add(tool);
+ const chips=[];for(let i=0;i<40;i++){const c=new THREE.Mesh(new THREE.TorusGeometry(.08,.02,6,12,Math.PI*1.4),M(0xd9b46a,{metalness:1,roughness:.3}));c.visible=false;G.add(c);c.userData={v:new THREE.Vector3(),l:0};chips.push(c)}let ci=0;
+ const coolant=[];for(let i=0;i<20;i++){const s=BH.sprite(0x7fd7ff,.35);s.userData={k:Math.random()};G.add(s);coolant.push(s)}
+ const tray=new THREE.Mesh(new THREE.BoxGeometry(8,.2,4),M(0x22262a,{metalness:.4,roughness:.6}));tray.position.set(-.5,-.1,0);G.add(tray);
+ const done=[];for(let i=0;i<6;i++){const d=part.clone();d.scale.setScalar(.5);d.position.set(2.2+i*.38,.15,1.2);d.rotation.z=0;d.rotation.x=Math.PI/2;G.add(d);done.push(d)}
+ BH.loop((dt,t,sc)=>{const X={hero:4.2,facts:-6,miss:6,find:0,custom:6,ideas:0,y30:0,how:0}[sc]??0;const far=['ideas','y30','how'].includes(sc);
+  G.position.x=BH.ease(G.position.x,BH.mob?0:X,.04);G.position.z=BH.ease(G.position.z,far?-22:BH.mob&&sc==='hero'?-6:sc==='find'?-1:0,.04);G.position.y=BH.ease(G.position.y,far?-1.5:BH.mob?(sc==='hero'?3:-2.6):0,.05);G.rotation.y=BH.ease(G.rotation.y,X<0?.45:X>0?-.45:0,.03);
+  const spin=sc==='miss'?2:22;part.rotation.x+=dt*spin;bar.rotation.x+=dt*spin;
+  const ph=(t*.4)%1;tool.position.x=1.1+Math.sin(t*1.2)*.6;tool.position.y=1.2+(ph<.5?ph:1-ph)*.2;ins.material.emissiveIntensity=.3+(S.flash||0);if(S.flash)S.flash=Math.max(0,S.flash-dt);
+  if(sc!=='miss'&&Math.random()<.6){const c=chips[ci++%chips.length];c.visible=true;c.position.set(tool.position.x,1.45,.25);c.userData.v.set((Math.random()-.3)*2,2+Math.random()*2,(Math.random()-.5)*2);c.userData.l=1.4}
+  chips.forEach(c=>{if(!c.visible)return;c.userData.l-=dt;c.userData.v.y-=9*dt;c.position.addScaledVector(c.userData.v,dt);c.rotation.x+=dt*10;if(c.position.y<0||c.userData.l<0)c.visible=false});
+  coolant.forEach(s=>{const u=s.userData;u.k+=dt*1.5;if(u.k>1)u.k=0;s.position.set(1.1+Math.sin(u.k*3)*.2,2.8-u.k*1.2,.6-u.k*.3);s.material.opacity=sc==='miss'?0:.6*(1-u.k)});
+  const tc=sc==='find'?[0xffd21f,0x45d39a,0x7fd7ff,0xff9b4d][S.o]:0xffd21f;ins.material.color.setHex(tc)});
+}
+</script></body></html>
