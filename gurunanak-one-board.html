@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>One board for every load. A concept for Guru Nanak Transport</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/overpass/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/overpass/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/overpass/900.css">
+<style>
+:root{--bg:#0c1117;--pl:#151c24;--sg:#0e6b3f;--wh:#f4f6f2;--am:#ffb21a;--rd:#ff5544;--gn:#41d18a;--m:#8b97a3;--ln:rgba(244,246,242,.13)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--wh);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+#ld{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld i{display:block;width:200px;height:6px;background:repeating-linear-gradient(90deg,var(--am) 0 30px,transparent 30px 60px);animation:rd .5s linear infinite;background-size:60px 6px}@keyframes rd{to{background-position:-60px 0}}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:900 18px Overpass;background:var(--sg);padding:6px 12px;border:2px solid var(--wh);border-radius:6px}.bar small{font-size:12px;color:var(--m);max-width:48ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:700 13px Overpass;color:var(--am);margin-bottom:14px}
+h2{font:900 clamp(40px,5.4vw,88px)/.98 Overpass;letter-spacing:-.02em;margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 9vh}
+.sign{display:inline-block;background:var(--sg);border:3px solid var(--wh);border-radius:12px;padding:22px 28px 26px;max-width:760px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.sign h1{font:900 clamp(46px,7vw,112px)/.95 Overpass;letter-spacing:-.025em;margin:0}.sign .ex{font:700 14px Overpass;display:inline-block;background:var(--am);color:#111;padding:3px 10px;border-radius:4px;margin-bottom:14px}
+#hero p{max-width:44ch;font-size:19px;color:#dbe2e6;margin:20px 0 22px}
+.btn{display:inline-block;font:700 15px Overpass;background:var(--am);color:#111;border:0;border-radius:6px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.g{background:transparent;color:var(--wh);box-shadow:inset 0 0 0 1.5px var(--ln)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.facts{max-width:620px;margin-left:auto}.fr{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--ln)}.fr b{font:900 44px Overpass;color:var(--am);letter-spacing:-.02em}.fr p{margin:0;color:#cfd7dc}
+#miss .wrap{max-width:560px}.lk{list-style:none;margin:0;padding:0}.lk li{padding:18px 0 18px 22px;border-left:5px solid var(--rd);margin-bottom:12px;background:linear-gradient(90deg,rgba(255,85,68,.09),transparent);opacity:.3;transition:opacity .5s}.lk li.in{opacity:1}.lk b{font:900 24px Overpass;display:block}.lk p{margin:6px 0 0;color:#c3ccd2}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,340px) 1fr minmax(0,360px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(12,17,23,.93);border:1px solid var(--ln);border-radius:10px;padding:18px}
+.pn h3{font:900 24px Overpass;margin:0 0 6px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.sw{position:relative;width:46px;height:24px;border-radius:12px;background:#2c3640;border:0;cursor:pointer;transition:background .3s;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--wh);transition:transform .3s}.sw[aria-checked=true]{background:var(--sg)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.ld{list-style:none;margin:10px 0 0;padding:0;font-size:13px}.ld li{display:grid;grid-template-columns:54px 1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln)}.ld b{color:var(--am)}.ld .late{color:var(--rd);font-weight:700}.ld .ok{color:var(--gn)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:#18212a;border-radius:8px;padding:10px}.kp b{display:block;font:900 32px Overpass;font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:8px;background:#18212a}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:150px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--am);margin-right:8px}.lg li.r b{color:var(--rd)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#app{display:grid;grid-template-columns:minmax(0,500px) 1fr;gap:5vw;align-items:center}
+.ph{width:300px;max-width:100%;aspect-ratio:9/18.5;background:#05080b;border-radius:40px;padding:14px;border:2px solid #2c3640;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.scr{background:var(--wh);color:#111;border-radius:28px;height:100%;padding:18px 16px;display:flex;flex-direction:column;gap:10px;font-size:14px;overflow:hidden}
+.scr .hd{display:flex;justify-content:space-between;font-weight:700}.scr .hd span{background:var(--sg);color:#fff;border-radius:4px;padding:1px 7px;font-size:12px}
+.scr .card{background:#e8ece6;border-radius:12px;padding:12px}.scr .card b{display:block;font:900 18px Overpass}
+.scr canvas{background:#fff;border:1.5px dashed #8b97a3;border-radius:10px;width:100%;height:110px;touch-action:none}
+.scr .act{background:var(--sg);color:#fff;border:0;border-radius:10px;padding:13px;font:700 15px Overpass;cursor:pointer}.scr .act:disabled{background:#9aa5ae}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:3px;background:#c7cfd4}.steps i.on{background:var(--sg)}
+.inv{margin-top:18px;background:var(--pl);border-left:5px solid var(--gn);padding:16px;border-radius:6px;min-height:90px;color:#cfd7dc}.inv b{color:var(--wh)}
+#comp{display:grid;grid-template-columns:1fr minmax(0,560px);gap:4vw}
+.ex{list-style:none;margin:14px 0 0;padding:0}.ex li{display:grid;grid-template-columns:1fr auto;gap:10px;padding:11px 14px;margin-bottom:6px;background:var(--pl);border-radius:8px;font-size:15px;border-left:5px solid var(--gn)}.ex li.w{border-color:var(--am)}.ex li.x{border-color:var(--rd)}.ex li span{font-weight:700;font-variant-numeric:tabular-nums}.ex li.x span{color:var(--rd)}.ex li.w span{color:var(--am)}
+.au{margin-top:14px;background:var(--wh);color:#111;border-radius:8px;padding:14px;font-size:14px;min-height:96px}.au b{font:900 18px Overpass}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:var(--pl);border-top:4px solid var(--am);padding:22px;transition:transform .4s}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:900 21px Overpass;margin-bottom:8px}.idea p{margin:0;color:#c3ccd2;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{background:var(--sg);border:2px solid var(--wh);border-radius:10px;padding:18px}.tl b{display:block;font:900 50px Overpass;letter-spacing:-.02em}.tl p{margin:4px 0 0;color:#e6efe9}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:900 23px Overpass;margin-bottom:8px}.how p{margin:0;color:#c3ccd2}
+#close{background:var(--wh);color:var(--bg);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{color:var(--bg)}.letter p{font-size:18px;color:#2b333b}
+.sig{font:900 30px Overpass;margin-top:22px}.sig::after{content:"";display:block;width:110px;height:6px;margin-top:8px;background:repeating-linear-gradient(90deg,var(--am) 0 22px,transparent 22px 34px)}.who{color:#555f68;font-size:14px;margin-top:10px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#66707a}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:30vh}#app,#comp{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fr{grid-template-columns:100px 1fr}.fr b{font-size:34px}.bar small{display:none}#comp>div:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style></head><body>
+<div id="ld"><i></i></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1700)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>GNT One Board</b><small>A concept by The Beyond Horizon for Guru Nanak Transport. Not affiliated. Loads, drivers, customers and dates in the board are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <div class="sign"><span class="ex">401 EAST · Montreal</span><h1>Every load, every driver, every expiry. One board.</h1></div>
+ <p>You wrote down the TMS you want, dispatch, GPS, ePOD, invoices and payroll, with a driver app on iOS and Android. This is a working concept of it, built around how Guru Nanak Transport actually runs.</p>
+ <a class="btn" href="#room">Dispatch a week</a> <a class="btn g" href="#comp">See the compliance desk</a>
+</div></section>
+
+<section id="facts" class="pad" data-scene="facts"><div class="facts">
+ <div class="k">What we read before building this</div><h2 class="rv">Ten years on the road.</h2>
+ <div class="fr rv"><b>2016</b><p>Guru Nanak Transport founded in Brampton, built on hard work and honest service.</p></div>
+ <div class="fr rv"><b>24/7</b><p>Freight across Ontario and Montreal, around the clock.</p></div>
+ <div class="fr rv"><b>4 ways</b><p>Dry van, reefer, drayage and power only. Four kinds of load, four kinds of paperwork.</p></div>
+ <div class="fr rv"><b>~20</b><p>power units and about 30 drivers on the public carrier record, and you are hiring a safety and compliance manager now.</p></div>
+</div></section>
+
+<section id="miss" class="pad" data-scene="miss"><div class="wrap">
+ <div class="k">Where a carrier this size loses money</div><h2 class="rv">The trucks move. The paper does not.</h2>
+ <ol class="lk" id="lk">
+  <li><b>Loads live on WhatsApp</b><p>A rate, a pickup number and a change of dock sit in five chats, and the night dispatcher cannot see any of them.</p></li>
+  <li><b>The POD waits in the cab</b><p>A signed bill of lading rides around for a week, so the invoice goes out a week late and the money comes a month later.</p></li>
+  <li><b>Expiry dates sneak up</b><p>An abstract, a medical or an annual inspection runs out, and it shows up on the CVOR before anyone looks.</p></li>
+  <li><b>Pay is worked out by hand</b><p>Miles, stops and waiting time are added up from paper at the end of the week, and every driver checks it twice.</p></li>
+ </ol>
+</div></section>
+
+<section id="room" data-scene="room" aria-label="Dispatch board, interactive">
+ <div class="k">The dispatch board. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>This week's loads</h3><p class="s">Eight sample loads out of Brampton, Bolton and the Montreal port.</p>
+   <div class="row"><span>Driver app with ePOD photo and signature</span><button class="sw" id="epod" role="switch" aria-checked="false" aria-label="Driver app with ePOD"></button></div>
+   <div class="row"><span>Live GPS on every truck</span><button class="sw" id="gps" role="switch" aria-checked="false" aria-label="Live GPS"></button></div>
+   <div class="row"><span>Invoice the moment the POD lands</span><button class="sw" id="inv" role="switch" aria-checked="false" aria-label="Automatic invoice"></button></div>
+   <button class="btn" id="go" style="width:100%;margin-top:14px">Run the week</button>
+   <ul class="ld" id="loads"></ul>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="dy">Mon 06:00</b><small>dispatch clock</small></div><div><b id="dl">0/8</b><small>loads delivered</small></div><div><b id="cc">0</b><small>where is my truck calls</small></div><div><b id="di">0 d</b><small>average days to invoice</small></div></div>
+   <canvas class="ch" id="ch" width="700" height="240" aria-label="Money delivered against money invoiced"></canvas>
+   <ul class="lg" id="lg"><li><b>Mon</b>Eight loads on the board. Waiting to dispatch.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="app" class="pad" data-scene="app">
+ <div class="ph" aria-label="Driver app, interactive"><div class="scr">
+  <div class="hd">GNT Driver <span id="unit">Unit 14</span></div>
+  <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="card" id="acard"><b>Load L-2208, reefer</b>Pickup Bolton DC, 2 Industrial Rd sample. Deliver Montreal, keep at 2 °C.</div>
+  <canvas id="sig" width="520" height="220" aria-label="Signature pad"></canvas>
+  <button class="act" id="aBtn">Accept load</button>
+ </div></div>
+ <div><div class="k">The driver app</div><h2 class="rv">Signed in Montreal. Invoiced before he leaves the dock.</h2>
+  <p style="color:#c3ccd2">Tap through one load the way a driver would. Accept, arrive, log the reefer temperature, get the receiver to sign on the glass. The bill of lading never rides back to the yard.</p>
+  <div class="inv" id="invo"><b>Office side.</b> Nothing yet. The load is waiting for the driver.</div></div>
+</section>
+
+<section id="comp" class="pad" data-scene="comp">
+ <div></div>
+ <div><div class="k">The compliance desk</div><h2 class="rv">Your new safety manager starts with this on day one.</h2>
+  <p style="color:#c3ccd2">Every driver file, abstract, medical, annual inspection and PMI date counts down on one list. Run an audit and see what an MTO visit would find today.</p>
+  <ul class="ex" id="exl"></ul>
+  <button class="btn" id="aud" style="margin-top:12px">Run a mock audit</button> <button class="btn g" id="fix">Let the desk chase it</button>
+  <div class="au" id="au"><b>Mock audit</b><br>Not run yet.</div></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with GNT</div><h2 class="rv">Past the dispatch board.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Customer tracking link</b><p>Shippers see their own loads live, so the phone stops ringing at night.</p></div>
+  <div class="idea rv"><b>Driver settlements</b><p>Miles, stops and detention paid from the app's own record, with a weekly statement each driver can read.</p></div>
+  <div class="idea rv"><b>Hiring pipeline</b><p>AZ applications, abstracts and road tests in one flow, so a new driver is ready in days.</p></div>
+  <div class="idea rv"><b>Lane profit</b><p>Fuel, tolls and empty miles per lane, so you know which Montreal run is worth taking.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture GNT in 2030</div><h2 class="rv">The carrier shippers trust with the reefer load.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every load and POD on one board.</p></div><div><b>2028</b><p>Zero expired files, a clean CVOR.</p></div><div><b>2029</b><p>Forty trucks run by the same office.</p></div><div><b>2030</b><p>Your own system, sold to other carriers.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="rv">A whole team for what one developer costs.</h2>
+ <div class="how rv"><div><b>Dispatch and ePOD first</b><p>The board and the driver app go live in weeks, because that is where the money is stuck.</p></div><div><b>Built for your yard</b><p>Your lanes, your four kinds of load, your pay rules. Not a template made for a Texas fleet.</p></div><div><b>For years</b><p>The same team on monthly terms, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be Guru Nanak Transport's tech team.</h2>
+ <p>Dispatch and loads on one board, a driver app on iOS and Android with GPS and ePOD, invoices that leave the moment a POD lands, payroll from real miles, and a compliance desk that never lets a date run out.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage factory system we built runs in production every day.</p>
+ <div class="sig">Divyansh Sharma</div><div class="who">CEO, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Guru Nanak Transport by The Beyond Horizon. Not affiliated. Company facts come from Meet Malhi's public profile, his posts and the public carrier record. Every load, driver, customer, address and date in the board is sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const S={epod:false,gps:false,inv:false,run:false,h:0,t:0,leak:0,calls:0};
+const sw=(id,k)=>{$(id).onclick=()=>{S[k]=!S[k];$(id).setAttribute('aria-checked',S[k])}};sw('#epod','epod');sw('#gps','gps');sw('#inv','inv');
+const LN=[['L-2201','Dry van, Brampton to Laval',2400,0,7],['L-2202','Reefer, Bolton to Montreal',3100,0,8],['L-2203','Drayage, Montreal port to Vaughan',1500,1,7],['L-2204','Power only, Mississauga to Kingston',1200,1,4],['L-2205','Reefer, Brampton to Ottawa',2200,2,6],['L-2206','Dry van, Milton to Montreal',2600,3,8],['L-2207','Drayage, Brampton rail to Etobicoke',700,3,3],['L-2208','Reefer, Bolton to Montreal',3100,4,8]];
+let loads=[];function reset(){loads=LN.map(l=>({id:l[0],n:l[1],v:l[2],start:l[3]*24+6,len:l[4]*3.2,p:0,done:0,pod:0,inv:0}))}reset();
+const DAY=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];const clock=h=>DAY[Math.floor(h/24)%7]+' '+String(Math.floor(h%24)).padStart(2,'0')+':00';
+function list(){$('#loads').innerHTML=loads.map(l=>`<li><b>${l.id}</b><span>${l.n}</span><span class="${l.inv?'ok':l.done?'late':''}">${l.inv?'invoiced':l.done?'POD in cab':S.h>=l.start?Math.round(l.p*100)+'%':'booked'}</span></li>`).join('')}list();
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>${clock(S.h).slice(0,3)}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');
+function chart(){cx.clearRect(0,0,700,240);cx.fillStyle='#8b97a3';cx.font='16px Overpass, sans-serif';cx.fillText('delivered (outline) against invoiced (fill), sample $',12,24);
+ const dv=loads.filter(l=>l.done).reduce((a,l)=>a+l.v,0),iv=loads.filter(l=>l.inv).reduce((a,l)=>a+l.v,0),tot=loads.reduce((a,l)=>a+l.v,0);
+ cx.strokeStyle='#f4f6f2';cx.lineWidth=2;cx.strokeRect(20,60,660*dv/tot||0,60);cx.fillStyle='#41d18a';cx.fillRect(20,60,660*iv/tot,60);
+ cx.fillStyle='#f4f6f2';cx.font='900 30px Overpass, sans-serif';cx.fillText('$'+iv.toLocaleString()+' invoiced',20,170);cx.fillStyle='#ffb21a';cx.font='17px Overpass, sans-serif';cx.fillText('$'+(dv-iv).toLocaleString()+' delivered but not billed yet',20,204)}chart();
+$('#go').onclick=()=>{if(S.run)return;S.run=true;S.h=0;S.t=0;S.calls=0;S.idays=[];reset();$('#lg').innerHTML='';lg('Week starts. '+(S.epod?'Drivers on the app. ':'Paper BOLs in the cab. ')+(S.gps?'GPS live. ':'')+(S.inv?'Auto invoice on.':''));list();chart()};
+function hour(){S.h+=3;loads.forEach(l=>{if(S.h<l.start||l.done)return;if(S.h===l.start||(S.h-3<l.start&&S.h>=l.start))lg(`${l.id} dispatched. ${l.n.split(',')[0]}.`);
+ l.p=Math.min(1,l.p+3/l.len/ (Math.random()<.12?2.4:1));
+ if(!S.gps&&Math.random()<.09){S.calls++;if(S.calls%3===1)lg(`Customer called asking where ${l.id} is. Dispatcher phoned the driver.`,true)}
+ if(l.p>=1){l.done=S.h;l.pod=S.epod?S.h:S.h+24*(3+Math.floor(Math.random()*4));lg(`${l.id} delivered. ${S.epod?'POD photo and signature in the office now.':'Signed BOL stays in the cab until the truck is back.'}`,!S.epod)}});
+ loads.forEach(l=>{if(l.done&&!l.inv&&S.h>=l.pod+(S.inv?0:48)){l.inv=S.h;S.idays.push((l.inv-l.done)/24);if(!S.inv&&!S.epod)lg(`${l.id} invoiced ${Math.round((l.inv-l.done)/24)} days after delivery.`,true)}});
+ const d=loads.filter(l=>l.done).length;$('#dy').textContent=clock(S.h);$('#dl').textContent=d+'/8';$('#cc').textContent=S.calls;$('#di').textContent=(S.idays.length?(S.idays.reduce((a,b)=>a+b,0)/S.idays.length).toFixed(1):0)+' d';list();chart();
+ if(S.h>=7*24-3){S.run=false;const iv=loads.filter(l=>l.inv).length;lg(`Week closed. ${d} delivered, ${iv} invoiced, ${S.calls} check calls.`,iv<d)}}
+
+/* driver app */
+const sc=$('#sig'),sx=sc.getContext('2d');let A=0,drawing=false,inked=0;const steps=[...document.querySelectorAll('.steps i')];
+const AS=[['Accept load','<b>Load L-2208, reefer</b>Pickup Bolton DC, 2 Industrial Rd sample. Deliver Montreal, keep at 2 °C.'],['Arrived at pickup','<b>Rolling to Bolton</b>ETA 22 min. Dispatch sees you on the map.'],['Log reefer 2.1 °C','<b>Loaded and sealed</b>Seal 448210 sample. Temperature check due at the border of Quebec.'],['Receiver signs below','<b>At the Montreal receiver</b>Ask the receiver to sign on the pad, then tap.'],['Done','<b>Delivered</b>POD sent with photo, signature, time and GPS.']];
+const OF=['<b>Office side.</b> Nothing yet. The load is waiting for the driver.','<b>Office side.</b> L-2208 accepted by Unit 14 at 05:40. Customer tracking link sent.','<b>Office side.</b> Unit 14 on the 401, live. No check call needed.','<b>Office side.</b> Reefer log 2.1 °C stored on the load with seal number. A temperature claim later has its answer.','<b>Office side.</b> POD received 13:12. Invoice INV-2208 for $3,100 sample sent to the customer at 13:12. Driver pay line added, 546 km.'];
+function aShow(){$('#aBtn').textContent=AS[A][0];$('#acard').innerHTML=AS[A][1];$('#invo').innerHTML=OF[A];steps.forEach((s,i)=>s.classList.toggle('on',i<=Math.min(3,A)));sc.style.display=A===3?'block':'none';$('#aBtn').disabled=A===3&&inked<12||A===4}
+$('#aBtn').onclick=()=>{if(A<4){A++;aShow()}};
+const pt=e=>{const r=sc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*520,(e.clientY-r.top)/r.height*220]};
+sc.onpointerdown=e=>{drawing=true;sx.beginPath();sx.moveTo(...pt(e));sc.setPointerCapture(e.pointerId)};sc.onpointermove=e=>{if(!drawing)return;sx.lineTo(...pt(e));sx.strokeStyle='#0c1117';sx.lineWidth=4;sx.lineCap='round';sx.stroke();inked++;if(inked>=12)$('#aBtn').disabled=false};sc.onpointerup=()=>drawing=false;
+aShow();
+
+/* compliance */
+const EX=[['Driver H. Singh, abstract',9],['Driver R. Gill, medical certificate',-3],['Unit 14, annual inspection',21],['Trailer 53-08, PMI',4],['Driver A. Sandhu, AZ licence',62],['Unit 09, IRP plate renewal',-11],['Driver J. Brar, file review',15],['Reefer unit 53-11, service',2]];
+let fixed=false;function exl(){$('#exl').innerHTML=EX.map(([n,d])=>{const dd=fixed&&d<10?Math.max(d,30+((n.length*7)%40)):d;return`<li class="${dd<0?'x':dd<10?'w':''}">${n}<span>${dd<0?Math.abs(dd)+' days expired':dd+' days left'}</span></li>`}).join('')}exl();
+$('#aud').onclick=()=>{const bad=fixed?[]:EX.filter(e=>e[1]<0),soon=fixed?[]:EX.filter(e=>e[1]>=0&&e[1]<10);$('#au').innerHTML=bad.length?`<b>${bad.length} findings, ${soon.length} close calls</b><br>${bad.map(b=>b[0]).join('. ')}. Each one is a possible CVOR entry. ${soon.map(b=>b[0]).join(', ')} run out within ten days.`:'<b>Clean</b><br>No expired items. Every renewal has an owner and a booked date. The audit file prints in one click.'};
+$('#fix').onclick=()=>{fixed=true;exl();$('#au').innerHTML='<b>The desk is chasing</b><br>Reminders went to each driver by text 30, 14 and 3 days out. Inspection slots booked with the shop. Plate renewal flagged to the office with the forms attached.'};
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting)}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#lk li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+/* 3D */
+const B=BH.init({bg:0x0c1117,fog:[30,130],sky:0x9fb6cc,ground:0x0a0d10,hemi:.55,sun:1.1,env:['#d8e2ec','#7f93a6','#2b3440','#121820','#06080b'],start:[14,6,20],
+ cams:{hero:t=>[[11+Math.sin(t*.12)*2,4.6,19],[-1,1.8,0]],facts:[[0,6,30],[0,2,0]],miss:[[0,6,30],[0,2,0]],room:()=>[[0,30,22],[0,0,0]],app:[[0,6,30],[0,2,0]],comp:[[0,6,30],[0,2,0]],ideas:[[0,7,34],[0,2,0]],y30:[[0,7,34],[0,2,0]],how:[[0,7,34],[0,2,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.5,roughness:.4},o||{}));
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(14,400),M(0x1a1f25,{metalness:0,roughness:.95}));road.rotation.x=-Math.PI/2;Sc.add(road);
+ const grd=new THREE.Mesh(new THREE.PlaneGeometry(400,400),M(0x0b0f13,{metalness:0,roughness:1}));grd.rotation.x=-Math.PI/2;grd.position.y=-.02;Sc.add(grd);
+ const dash=[];for(let i=0;i<40;i++){const d=new THREE.Mesh(new THREE.PlaneGeometry(.25,3),M(0xf4f6f2,{emissive:0xf4f6f2,emissiveIntensity:.25}));d.rotation.x=-Math.PI/2;d.position.set(0,.01,-200+i*10);Sc.add(d);dash.push(d)}
+ [-7,7].forEach(x=>{const e=new THREE.Mesh(new THREE.PlaneGeometry(.2,400),M(0xffb21a,{emissive:0xffb21a,emissiveIntensity:.3}));e.rotation.x=-Math.PI/2;e.position.set(x*.97,.01,0);Sc.add(e)});
+ const poles=[];for(let i=0;i<16;i++){const p=new THREE.Group();const s=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,7,8),M(0x5b6671));s.position.y=3.5;p.add(s);const a=new THREE.Mesh(new THREE.BoxGeometry(2.4,.12,.12),M(0x5b6671));a.position.set(-1.1,7,0);p.add(a);const g=BH.sprite(0xffcf7a,2.2);g.position.set(-2.2,6.9,0);p.add(g);p.position.set(8.2,0,-200+i*26);Sc.add(p);poles.push(p)}
+ // overhead sign
+ const cvs=document.createElement('canvas');cvs.width=512;cvs.height=256;const g2=cvs.getContext('2d');g2.fillStyle='#0e6b3f';g2.fillRect(0,0,512,256);g2.strokeStyle='#f4f6f2';g2.lineWidth=10;g2.strokeRect(12,12,488,232);g2.fillStyle='#f4f6f2';g2.font='900 64px Overpass, sans-serif';g2.fillText('401 EAST',40,100);g2.font='700 46px Overpass, sans-serif';g2.fillText('Montreal',40,170);g2.fillStyle='#ffb21a';g2.fillRect(40,190,180,36);g2.fillStyle='#111';g2.font='700 26px Overpass, sans-serif';g2.fillText('EXIT 1 BOARD',48,218);
+ const gantry=new THREE.Group();const sg=new THREE.Mesh(new THREE.PlaneGeometry(7,3.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvs)}));sg.position.y=8;gantry.add(sg);[-4.5,4.5].forEach(x=>{const c=new THREE.Mesh(new THREE.BoxGeometry(.3,9.5,.3),M(0x5b6671));c.position.set(x,4.75,0);gantry.add(c)});const bm=new THREE.Mesh(new THREE.BoxGeometry(9.3,.3,.3),M(0x5b6671));bm.position.y=9.6;gantry.add(bm);gantry.position.set(0,0,-120);Sc.add(gantry);
+ // truck
+ function truck(col,scale){const t=new THREE.Group();const red=M(col,{metalness:.6,roughness:.3}),chrome=M(0xdfe4e8,{metalness:1,roughness:.15}),blk=M(0x111418,{metalness:.2,roughness:.7});
+  const cab=new THREE.Mesh(new THREE.BoxGeometry(2.5,2.6,2.4),red);cab.position.set(0,2.2,-5.2);t.add(cab);const sl=new THREE.Mesh(new THREE.BoxGeometry(2.5,1.6,1.6),red);sl.position.set(0,2.9,-3.4);t.add(sl);
+  const hood=new THREE.Mesh(new THREE.BoxGeometry(2.3,1.4,2),red);hood.position.set(0,1.6,-7.3);t.add(hood);const gr=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.2,.1),chrome);gr.position.set(0,1.6,-8.32);t.add(gr);
+  const ws=new THREE.Mesh(new THREE.BoxGeometry(2.3,1,.06),M(0x2a3a48,{metalness:.9,roughness:.1}));ws.position.set(0,2.9,-6.42);ws.rotation.x=-.2;t.add(ws);
+  [-1.32,1.32].forEach(x=>{const st=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,2.6,10),chrome);st.position.set(x,3.6,-4.3);t.add(st);const tk=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,1.4,16),chrome);tk.rotation.x=Math.PI/2;tk.position.set(x,.9,-4.6);t.add(tk)});
+  const tr=document.createElement('canvas');tr.width=1024;tr.height=256;const tg=tr.getContext('2d');tg.fillStyle='#eef1ee';tg.fillRect(0,0,1024,256);tg.fillStyle='#0e6b3f';tg.fillRect(0,190,1024,26);tg.fillStyle='#0c1117';tg.font='900 92px Overpass, sans-serif';tg.fillText('GURU NANAK',40,120);tg.font='700 46px Overpass, sans-serif';tg.fillStyle='#0e6b3f';tg.fillText('TRANSPORT · ONTARIO · MONTREAL',44,176);
+  const tm=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(tr),roughness:.5});const pm=M(0xeef1ee,{metalness:.3});
+  const trl=new THREE.Mesh(new THREE.BoxGeometry(2.6,3.2,14),[tm,tm,pm,pm,pm,pm]);trl.position.set(0,2.9,4.6);t.add(trl);
+  const rf=new THREE.Mesh(new THREE.BoxGeometry(2,1.4,.5),M(0x3b444d));rf.position.set(0,3.4,-2.65);t.add(rf);
+  [[-6.6],[-3.6],[-2.6],[9],[10.2]].forEach(([z])=>[-1.05,1.05].forEach(x=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.5,22),blk);w.rotation.z=Math.PI/2;w.position.set(x,.62,z);w.userData.w=1;t.add(w)}));
+  const hl=[-0.85,.85].map(x=>{const s=BH.sprite(0xfff3c4,1.8);s.position.set(x,1.3,-8.4);t.add(s);return s});[-1,1].forEach(x=>{const s=BH.sprite(0xff3a2a,.9);s.position.set(x*1.2,1.4,11.62);t.add(s)});
+  const mk=[[-1.25,4.45,-5],[1.25,4.45,-5],[0,4.5,-6.42]].map(p=>{const s=BH.sprite(0xffb21a,.5);s.position.set(...p);t.add(s)});
+  t.scale.setScalar(scale||1);return t}
+ const T=truck(0xb3261e,.72);T.position.set(-3.2,0,0);Sc.add(T);
+ // network for room: nodes and mini trucks
+ const NODE=[['Brampton',-7,3],['Bolton',-6,-3.5],['Vaughan',-3,6],['Kingston',2,0],['Ottawa',4,-6],['Montreal',8,2.5],['Laval',8.5,-4]];
+ const nodes=NODE.map(([n,x,z])=>{const g=new THREE.Group();const p=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.3,30),M(0x0e6b3f,{emissive:0x0e6b3f,emissiveIntensity:.3}));g.add(p);
+  const c=document.createElement('canvas');c.width=256;c.height=64;const x2=c.getContext('2d');x2.fillStyle='#0e6b3f';x2.fillRect(0,0,256,64);x2.strokeStyle='#f4f6f2';x2.lineWidth=4;x2.strokeRect(3,3,250,58);x2.fillStyle='#f4f6f2';x2.font='900 34px Overpass, sans-serif';x2.textAlign='center';x2.fillText(n,128,44);const l=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));l.scale.set(3.2,.8,1);l.position.y=2;g.add(l);
+  g.position.set(x,.2,z);g.visible=false;Sc.add(g);return g});
+ const RT=[[0,6],[1,5],[5,2],[0,3],[0,4],[2,5],[0,2],[1,5]];
+ const lines=RT.map(([a,b])=>{const geo=new THREE.BufferGeometry().setFromPoints([nodes[a].position.clone().setY(.25),nodes[b].position.clone().setY(.25)]);const l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0x2e3a46}));l.visible=false;Sc.add(l);return l});
+ const minis=RT.map(()=>{const m=truck(0xb3261e,.22);m.visible=false;Sc.add(m);return m});
+ BH.loop((dt,t,sc)=>{const room=sc==='room';const sp=room?0:sc==='miss'?6:14;
+  dash.forEach(d=>{d.position.z+=dt*sp;if(d.position.z>200)d.position.z-=400});poles.forEach(p=>{p.position.z+=dt*sp;if(p.position.z>200)p.position.z-=416});gantry.position.z+=dt*sp;if(gantry.position.z>-20)gantry.position.z=-160;
+  T.children.forEach(c=>{if(c.userData.w)c.rotation.x-=dt*sp*1.6});
+  const X={hero:4,facts:-8,miss:8,app:2,comp:-8,ideas:0,y30:0,how:0}[sc];const Z={app:-34,ideas:-60,y30:-60,how:-60}[sc]||0;T.position.z=BH.ease(T.position.z,Z,.04);T.rotation.y=BH.ease(T.rotation.y,sc==='hero'?0:(X<0?-.45:X>0?.45:0),.04);const vis=!room;T.visible=vis;road.visible=vis;dash.forEach(d=>d.visible=vis);poles.forEach(p=>p.visible=vis);gantry.visible=sc==='hero';
+  const mx=BH.mob?0:(X??0);T.position.x=BH.ease(T.position.x,mx,.04);T.position.y=BH.mob&&sc!=='hero'?BH.ease(T.position.y,-1.2,.05):BH.ease(T.position.y,0,.05);
+  T.children.forEach(c=>{if(c.material&&c.material.emissive&&c.material.color&&c.material.color.getHex()===0xb3261e){c.material.emissive.setHex(0xff5544);c.material.emissiveIntensity=sc==='miss'?.08+.06*Math.sin(t*5):0}});
+  nodes.forEach(n=>n.visible=room);lines.forEach(l=>l.visible=room);
+  minis.forEach((m,i)=>{m.visible=room;if(!room)return;const l=loads[i],[a,b]=RT[i];const A2=nodes[a].position,B2=nodes[b].position;const k=l.done?1:l.p;m.position.lerpVectors(A2,B2,k);m.position.y=.4;m.lookAt(B2.x,.4,B2.z);m.rotateY(Math.PI);
+   lines[i].material.color.setHex(l.inv?0x41d18a:l.done?0xffb21a:S.h>=l.start?(S.gps?0xf4f6f2:0x5b6671):0x2e3a46)});
+  if(S.run&&room){S.t+=dt;if(S.t>.28){S.t=0;hour()}}});
+}
+</script></body></html>

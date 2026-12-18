@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Thirty minutes, then every month. A concept for Kapzo</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend/900.css">
+<style>
+:root{--bg:#0f1430;--pl:#181f45;--gn:#1fd68a;--pk:#ff7aa8;--yl:#ffd84d;--wh:#f5f6fb;--m:#9aa1c4;--ln:rgba(245,246,251,.13)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--wh);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.D{font-weight:900;letter-spacing:-.035em;line-height:.95}
+#ld{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld b{font:900 72px Lexend;color:var(--gn);animation:b 1s ease-in-out infinite}@keyframes b{50%{transform:rotate(90deg)}}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:900 21px Lexend;letter-spacing:-.03em}.bar b i{font-style:normal;color:var(--gn)}.bar small{font-size:12px;color:var(--m);max-width:46ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:700 13px Lexend;color:var(--gn);margin-bottom:14px}
+h2.D{font-size:clamp(40px,5.4vw,88px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 9vh}
+#hero h1{font-size:clamp(56px,8.6vw,142px);margin:0;max-width:9ch}#hero h1 span{color:var(--gn)}
+#hero p{max-width:44ch;font-size:19px;color:#d9dcef;margin:18px 0 22px}
+.btn{display:inline-block;font:700 15px Lexend;background:var(--gn);color:#06281a;border:0;border-radius:14px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.g{background:transparent;color:var(--wh);box-shadow:inset 0 0 0 1.5px var(--ln)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--yl);outline-offset:3px}
+.facts{max-width:620px;margin-left:auto}.fr{display:grid;grid-template-columns:140px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--ln)}.fr b{font:900 46px Lexend;color:var(--gn);letter-spacing:-.04em}.fr p{margin:0;color:#cfd3ea}
+#miss .wrap{max-width:560px}.lk{list-style:none;margin:0;padding:0}.lk li{padding:18px 0 18px 22px;border-left:5px solid var(--pk);margin-bottom:12px;background:linear-gradient(90deg,rgba(255,122,168,.09),transparent);opacity:.3;transition:opacity .5s}.lk li.in{opacity:1}.lk b{font:900 23px Lexend;letter-spacing:-.02em;display:block}.lk p{margin:6px 0 0;color:#c6cae3}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,340px) 1fr minmax(0,350px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(15,20,48,.94);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.pn h3{font:900 23px Lexend;letter-spacing:-.02em;margin:0 0 6px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.sw{position:relative;width:46px;height:24px;border-radius:12px;background:#2a3260;border:0;cursor:pointer;transition:background .3s;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--wh);transition:transform .3s}.sw[aria-checked=true]{background:var(--gn)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.ords{list-style:none;margin:10px 0 0;padding:0;font-size:13px}.ords li{display:grid;grid-template-columns:50px 1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln)}.ords b{color:var(--yl)}.ords .ok{color:var(--gn);font-weight:700}.ords .late{color:var(--pk);font-weight:700}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:#1b2350;border-radius:12px;padding:10px}.kp b{display:block;font:900 30px Lexend;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:12px;background:#1b2350}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:150px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--gn);margin-right:8px}.lg li.r b{color:var(--pk)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#refill{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:4vw}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}.cal div{aspect-ratio:1;border-radius:8px;background:var(--pl);font-size:12px;padding:5px;color:var(--m);position:relative}.cal div.run{background:rgba(255,122,168,.25);color:var(--wh)}.cal div.rem{background:rgba(255,216,77,.25);color:var(--wh)}.cal div.del{background:rgba(31,214,138,.3);color:var(--wh)}.cal div i{position:absolute;bottom:4px;left:5px;right:5px;font-style:normal;font-size:10px;line-height:1.1}
+.pt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pt button{all:unset;cursor:pointer;background:var(--pl);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;font-size:14px}.pt button.on{border-color:var(--gn);color:var(--gn)}.pt button:focus-visible{outline:3px solid var(--yl)}
+.co{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.co div{background:var(--pl);border-radius:12px;padding:12px}.co b{display:block;font:900 30px Lexend;letter-spacing:-.03em}.co small{color:var(--m);font-size:12px}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:var(--pl);border-radius:18px;padding:22px;transition:transform .4s}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:900 20px Lexend;letter-spacing:-.02em;margin-bottom:8px;color:var(--gn)}.idea p{margin:0;color:#c6cae3;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{background:var(--pl);border-radius:18px;padding:18px}.tl b{display:block;font:900 48px Lexend;letter-spacing:-.04em;color:var(--yl)}.tl p{color:#c6cae3;margin:4px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:900 22px Lexend;letter-spacing:-.02em;margin-bottom:8px}.how p{margin:0;color:#c6cae3}
+#close{background:var(--wh);color:var(--bg);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:900 clamp(40px,5vw,70px)/.98 Lexend;letter-spacing:-.035em;margin:0 0 20px}.letter p{font-size:18px;color:#2e3355}
+.sig{font:900 30px Lexend;letter-spacing:-.03em;margin-top:22px}.sig::after{content:"";display:block;width:90px;height:6px;border-radius:3px;margin-top:8px;background:var(--gn)}.who{color:#575c7a;font-size:14px;margin-top:10px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#6a6f8c}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:30vh}#refill{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fr{grid-template-columns:100px 1fr}.fr b{font-size:34px}.bar small{display:none}#refill>div:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style></head><body>
+<div id="ld"><b>+</b></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1700)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>Kapzo <i>Next</i></b><small>A concept by The Beyond Horizon for Kapzo. Not affiliated. Orders, pharmacies, patients and medicines in it are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="D">Thirty minutes. <span>Then every month.</span></h1>
+ <p>Kapzo already proved people in Chennai want medicine in thirty minutes. The next round is won on the second order and the tenth. This is a working concept of the dispatch and refill engine that makes those orders happen.</p>
+ <a class="btn" href="#room">Run a Chennai evening</a> <a class="btn g" href="#refill">See the refill engine</a>
+</div></section>
+
+<section id="facts" class="pad" data-scene="facts"><div class="facts">
+ <div class="k">What we read before building this</div><h2 class="D rv">Built from nothing to this.</h2>
+ <div class="fr rv"><b>850+</b><p>organic downloads of a live app, with no paid push behind them.</p></div>
+ <div class="fr rv"><b>45+</b><p>real orders, and some customers already came back for a second one.</p></div>
+ <div class="fr rv"><b>16</b><p>partner pharmacies across the pilot areas in Chennai.</p></div>
+ <div class="fr rv"><b>No</b><p>from a VC, again. Your post said the ambition did not change. Neither should the product's pace.</p></div>
+</div></section>
+
+<section id="miss" class="pad" data-scene="miss"><div class="wrap">
+ <div class="k">What a pharmacy app loses between orders</div><h2 class="D rv">The first order is the easy one.</h2>
+ <ol class="lk" id="lk">
+  <li><b>The stock guess</b><p>An order goes to a pharmacy that turns out to be out of the strip, and the thirty minute promise breaks on the first call.</p></li>
+  <li><b>The prescription pause</b><p>A photo of a prescription waits for someone to read it, while the customer waits at home.</p></li>
+  <li><b>The silent month</b><p>A diabetic patient's strips run out on day 30. Nobody reminded them, so they walk to the shop downstairs.</p></li>
+  <li><b>The numbers a VC asks for</b><p>Repeat rate, order margin, time to door. If the app does not show them, the next pitch is a story, not a chart.</p></li>
+ </ol>
+</div></section>
+
+<section id="room" data-scene="room" aria-label="Dispatch map, interactive">
+ <div class="k">The dispatch map. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>Tonight in Chennai</h3><p class="s">Sixteen sample partner pharmacies, eight orders between 7 and 10 pm.</p>
+   <div class="row"><span>Route by live stock, not distance</span><button class="sw" id="stk" role="switch" aria-checked="false" aria-label="Route by live stock"></button></div>
+   <div class="row"><span>Pharmacist checks the Rx in the app</span><button class="sw" id="rx" role="switch" aria-checked="false" aria-label="Pharmacist Rx check"></button></div>
+   <div class="row"><span>Nearest free rider auto assigned</span><button class="sw" id="rd" role="switch" aria-checked="false" aria-label="Auto assign rider"></button></div>
+   <button class="btn" id="go" style="width:100%;margin-top:14px">Run the evening</button>
+   <ul class="ords" id="ords"></ul>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="ck">7:00</b><small>pm</small></div><div><b id="on">0/0</b><small>inside 30 minutes</small></div><div><b id="av">0 min</b><small>average to door</small></div><div><b id="rr">0</b><small>re-routed, out of stock</small></div></div>
+   <canvas class="ch" id="ch" width="700" height="240" aria-label="Minutes to door per order"></canvas>
+   <ul class="lg" id="lg"><li><b>7:00</b>Eight orders queued. Waiting to start.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="refill" class="pad" data-scene="refill">
+ <div><div class="k">The refill engine</div><h2 class="D rv">The order you do not have to win twice.</h2>
+  <p style="color:#c6cae3">Pick a sample patient. Kapzo knows the pack size and the dose, so it knows the day the strip runs out. A reminder goes three days before, and one tap reorders.</p>
+  <div class="pt" id="pt"><button data-i="0" class="on">Metformin, 1 a day</button><button data-i="1">BP tablets, 2 a day</button><button data-i="2">Glucose strips, 3 a day</button><button data-i="3">Thyroid, 1 a day</button></div>
+  <div class="cal" id="cal"></div>
+  <div class="co"><div><b id="c1">0%</b><small>repeat, no reminders, sample</small></div><div><b id="c2">0%</b><small>repeat with reminders, sample</small></div><div><b id="c3">0</b><small>orders a year, one patient</small></div></div></div>
+ <div></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with Kapzo</div><h2 class="D rv">Past the thirty minutes.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Pharmacy partner app</b><p>Stock, orders and payouts for the sixteen shops, so the seventeenth joins in a day.</p></div>
+  <div class="idea rv"><b>Family health wallet</b><p>Parents' medicines, refills and prescriptions in one place, run by the child in another city.</p></div>
+  <div class="idea rv"><b>Harvion shelf</b><p>Your own wellness range sold inside the app to the customers who already trust it.</p></div>
+  <div class="idea rv"><b>Investor dashboard</b><p>Repeat rate, contribution margin and time to door, live, for the next pitch.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture Kapzo in 2030</div><h2 class="D rv">The pharmacy on every phone in Tamil Nadu.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Chennai covered, refills on autopilot.</p></div><div><b>2028</b><p>Coimbatore and Madurai on the same app.</p></div><div><b>2029</b><p>Every chronic patient's month planned.</p></div><div><b>2030</b><p>South India's thirty minute pharmacy.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="D rv">A whole team for one salary.</h2>
+ <div class="how rv"><div><b>Refills and stock first</b><p>The two things that move repeat rate and the thirty minute promise go live first.</p></div><div><b>Paid monthly, yours fully</b><p>No equity asked. You keep the company and the code. We are the team until you hire your own.</p></div><div><b>For years</b><p>The same team, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be Kapzo's tech team.</h2>
+ <p>Orders routed by live pharmacy stock, prescriptions checked inside the app, riders assigned on their own, a refill engine that reorders before the strip runs out, and the numbers your next investor will ask for, on one screen.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage factory system we built runs in production every day.</p>
+ <div class="sig">Divyansh Sharma</div><div class="who">CEO, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Kapzo by The Beyond Horizon. Not affiliated. Company figures come from Yasar Arafath's public posts. Every order, pharmacy, patient, medicine and percentage in it is sample data, not medical advice.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const S={stk:false,rx:false,rd:false,run:false,m:0,t:0,rr:0};
+const sw=(id,k)=>{$(id).onclick=()=>{S[k]=!S[k];$(id).setAttribute('aria-checked',S[k])}};sw('#stk','stk');sw('#rx','rx');sw('#rd','rd');
+const OD=[['K-301','Adyar, fever kit',0,false],['K-302','Velachery, insulin',12,true],['K-303','T Nagar, BP refill',25,true],['K-304','Anna Nagar, baby syrup',38,false],['K-305','Mylapore, antibiotics',52,true],['K-306','Porur, glucose strips',70,false],['K-307','Besant Nagar, inhaler',90,true],['K-308','Tambaram, thyroid',120,true]];
+let ords=[];function reset(){ords=OD.map((o,i)=>({id:o[0],n:o[1],at:o[2],rx:o[3],ph:i*2%16,cu:i,p:0,mins:0,done:0,st:'queued',oos:!S.stk&&(i%3===1)}))}reset();
+function list(){$('#ords').innerHTML=ords.map(o=>`<li><b>${o.id}</b><span>${o.n}</span><span class="${o.done?(o.mins<=30?'ok':'late'):''}">${o.done?o.mins+' min':o.st}</span></li>`).join('')}list();
+const tm=m=>{const h=7+Math.floor(m/60),mm=m%60;return h+':'+String(mm).padStart(2,'0')};
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>${tm(S.m)}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,700,240);cx.fillStyle='#9aa1c4';cx.font='16px Lexend, sans-serif';cx.fillText('minutes to door per order, line at 30',12,24);const y30=220-30*3.6;cx.strokeStyle='#ffd84d';cx.setLineDash([6,6]);cx.beginPath();cx.moveTo(10,y30);cx.lineTo(690,y30);cx.stroke();cx.setLineDash([]);
+ ords.forEach((o,i)=>{const v=o.done?o.mins:o.st==='queued'?0:o.mins;const x=24+i*84;cx.fillStyle=o.done?(o.mins<=30?'#1fd68a':'#ff7aa8'):'#3a4380';cx.fillRect(x,220-v*3.6,52,v*3.6);cx.fillStyle='#9aa1c4';cx.font='13px Lexend, sans-serif';cx.fillText(o.id,x+2,238)})}chart();
+$('#go').onclick=()=>{if(S.run)return;S.run=true;S.m=0;S.t=0;S.rr=0;reset();$('#lg').innerHTML='';lg('Evening starts. '+(S.stk?'Live stock routing. ':'Nearest pharmacy routing. ')+(S.rx?'Rx checked in app. ':'')+(S.rd?'Riders auto assigned.':'Riders called by phone.'));list();chart()};
+function minute(){S.m+=2;ords.forEach(o=>{if(S.m<o.at||o.done)return;if(o.st==='queued'){o.st='packing';o.wait=(o.rx&&!S.rx?8+Math.random()*6:1)+(S.rd?1:5+Math.random()*4);lg(`${o.id} in. ${o.n}. ${o.rx&&!S.rx?'Waiting for someone to read the prescription.':'Accepted.'}`,o.rx&&!S.rx)}
+ o.mins+=2;if(o.st==='packing'){o.wait-=2;if(o.wait<=0){if(o.oos&&!o.rer){o.rer=1;S.rr++;o.wait=9;o.ph=(o.ph+5)%16;lg(`${o.id} pharmacy out of stock. Re-routed to another shop, 9 minutes lost.`,true)}else{o.st='on the way';lg(`${o.id} picked up. Rider out.`)}}}
+ else if(o.st==='on the way'){o.p+=2/14;if(o.p>=1){o.done=1;lg(`${o.id} delivered in ${o.mins} minutes.`,o.mins>30)}}});
+ const d=ords.filter(o=>o.done);$('#ck').textContent=tm(S.m);$('#on').textContent=d.filter(o=>o.mins<=30).length+'/'+d.length;$('#av').textContent=(d.length?Math.round(d.reduce((a,o)=>a+o.mins,0)/d.length):0)+' min';$('#rr').textContent=S.rr;list();chart();
+ if(d.length===8){S.run=false;lg(`Evening done. ${d.filter(o=>o.mins<=30).length} of 8 inside thirty minutes.`)}}
+/* refill */
+const RP=[['Metformin',30,1],['BP tablets',30,2],['Glucose strips',50,3],['Thyroid',100,1]];
+function cal(i){const[n,pack,dose]=RP[i];const run=Math.floor(pack/dose);$('#cal').innerHTML=Array.from({length:35},(_,d)=>{const day=d+1;let c='',t='';if(day===1){c='del';t='delivered'}else if(day===run-3&&run<=35){c='rem';t='reminder'}else if(day===run-1&&run<=35){c='del';t='reorder lands'}else if(day===run&&run<=35){c='run';t='would run out'}return`<div class="${c}">${day}<i>${t}</i></div>`}).join('');
+ const per=Math.round(365/run);$('#c1').textContent='31%';$('#c2').textContent='74%';$('#c3').textContent=per;S.pat=i;S.pulse=1}
+$('#pt').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#pt').children].forEach(x=>x.classList.toggle('on',x===b));cal(+b.dataset.i)};cal(0);
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting)}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#lk li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0x0f1430,fog:[30,120],sky:0xbfc8ff,ground:0x080b1c,hemi:.7,sun:1.2,env:['#ffffff','#c9ceff','#545b9a','#1a2050','#07091a'],start:[0,8,26],
+ cams:{hero:t=>[[6+Math.sin(t*.12)*2,6,20],[-2,2.4,0]],facts:[[0,6,24],[0,2.4,0]],miss:[[0,6,24],[0,2.4,0]],room:()=>[[0,26,18],[0,0,0]],refill:[[0,6,24],[0,2.4,0]],ideas:[[0,8,30],[0,2,0]],y30:[[0,8,30],[0,2,0]],how:[[0,8,30],[0,2,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.3,roughness:.5},o||{}));
+ const H=new THREE.Group();Sc.add(H);
+ const pav=new THREE.Mesh(new THREE.CylinderGeometry(7,7,.3,48),M(0x1b2350));pav.position.y=-.15;H.add(pav);
+ // pharmacy shopfront
+ const shop=new THREE.Group();H.add(shop);const wall=new THREE.Mesh(new THREE.BoxGeometry(6,4.4,2.6),M(0xf5f6fb,{roughness:.8}));wall.position.set(0,2.2,-1.6);shop.add(wall);
+ const win=new THREE.Mesh(new THREE.BoxGeometry(4.6,2.4,.1),M(0x9ff5d0,{emissive:0x1fd68a,emissiveIntensity:.35,metalness:.1}));win.position.set(0,1.6,-.28);shop.add(win);
+ for(let r=0;r<3;r++)for(let c=0;c<7;c++){const b=new THREE.Mesh(new THREE.BoxGeometry(.4,.5,.2),M([0xff7aa8,0xffd84d,0xffffff,0x6c7cff][(r+c)%4]));b.position.set(-1.9+c*.62,.7+r*.75,-.45);shop.add(b)}
+ const crs=new THREE.Group();[[1.6,.5],[.5,1.6]].forEach(([w,h])=>{const p=new THREE.Mesh(new THREE.BoxGeometry(w,h,.3),M(0x1fd68a,{emissive:0x1fd68a,emissiveIntensity:1.2}));crs.add(p)});crs.position.set(2.1,4.9,-.2);shop.add(crs);const cg=BH.sprite(0x1fd68a,5);cg.position.copy(crs.position);shop.add(cg);
+ const sgn=document.createElement('canvas');sgn.width=512;sgn.height=96;const sg=sgn.getContext('2d');sg.fillStyle='#0f1430';sg.fillRect(0,0,512,96);sg.fillStyle='#1fd68a';sg.font='900 60px Lexend, sans-serif';sg.fillText('PHARMACY',24,70);const sb=new THREE.Mesh(new THREE.PlaneGeometry(4,.75),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sgn)}));sb.position.set(-.6,3.6,-.27);shop.add(sb);
+ // scooter with delivery box
+ function scooter(s){const g=new THREE.Group();const bd=M(0x1fd68a,{metalness:.5,roughness:.3}),bk=M(0x111522,{metalness:.2,roughness:.7});
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(.7,.25,2),bd);deck.position.y=.6;g.add(deck);const fr=new THREE.Mesh(new THREE.BoxGeometry(.6,1.2,.35),bd);fr.position.set(0,1.1,-.9);fr.rotation.x=-.25;g.add(fr);
+  const hb=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1,8),bk);hb.rotation.z=Math.PI/2;hb.position.set(0,1.8,-1.05);g.add(hb);
+  const box=new THREE.Mesh(new THREE.BoxGeometry(1,.9,.9),M(0xffffff,{roughness:.6}));box.position.set(0,1.35,.75);g.add(box);const bx=new THREE.Mesh(new THREE.BoxGeometry(.5,.16,.02),M(0x1fd68a,{emissive:0x1fd68a,emissiveIntensity:.6}));bx.position.set(0,1.45,1.21);g.add(bx);const by=bx.clone();by.scale.set(.32,3.1,1);g.add(by);
+  const rider=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.7,6,12),M(0x6c7cff));rider.position.set(0,1.75,-.15);g.add(rider);const helm=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),M(0x1fd68a,{metalness:.6,roughness:.2}));helm.position.set(0,2.45,-.2);g.add(helm);
+  [-.95,.85].forEach(z=>{const w=new THREE.Mesh(new THREE.TorusGeometry(.32,.12,10,24),bk);w.rotation.y=Math.PI/2;w.position.set(0,.38,z);w.userData.w=1;g.add(w)});
+  const hl=BH.sprite(0xfff3c4,1.2);hl.position.set(0,1.3,-1.15);g.add(hl);g.scale.setScalar(s);return g}
+ const SC=scooter(1);SC.position.set(-3.2,0,2.4);SC.rotation.y=-.9;H.add(SC);
+ // blister pack floating
+ const bl=new THREE.Group();const bp=new THREE.Mesh(new THREE.BoxGeometry(2.2,.06,1.1),M(0xd9dde8,{metalness:.9,roughness:.25}));bl.add(bp);for(let i=0;i<5;i++)for(let j=0;j<2;j++){const p=new THREE.Mesh(new THREE.SphereGeometry(.16,14,10,0,Math.PI*2,0,Math.PI/2),M(0xffffff,{transparent:true,opacity:.7}));p.position.set(-.8+i*.4,.03,-.25+j*.5);bl.add(p);const pill=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.12,4,8),M(0xff7aa8));pill.rotation.z=Math.PI/2;pill.position.copy(p.position);bl.add(pill)}
+ bl.position.set(3.4,3.2,2);H.add(bl);
+ // map for room
+ const MAP=new THREE.Group();Sc.add(MAP);MAP.visible=false;
+ const mp=new THREE.Mesh(new THREE.PlaneGeometry(22,16),M(0x141a3d,{roughness:1}));mp.rotation.x=-Math.PI/2;MAP.add(mp);
+ const coast=new THREE.Mesh(new THREE.PlaneGeometry(4,16),M(0x1d3a8a,{emissive:0x1d3a8a,emissiveIntensity:.3}));coast.rotation.x=-Math.PI/2;coast.position.set(9.5,.01,0);MAP.add(coast);
+ for(let i=-5;i<=5;i++){const r=new THREE.Mesh(new THREE.PlaneGeometry(.06,16),M(0x2a3266));r.rotation.x=-Math.PI/2;r.position.set(i*1.6,.02,0);MAP.add(r);const r2=new THREE.Mesh(new THREE.PlaneGeometry(19,.06),M(0x2a3266));r2.rotation.x=-Math.PI/2;r2.position.set(-1.5,.02,i*1.5);MAP.add(r2)}
+ const PH=Array.from({length:16},(_,i)=>{const x=-8.5+(i%4)*4.4+((i*7)%3)*.6,z=-6+Math.floor(i/4)*4+((i*5)%3)*.5;const g=new THREE.Group();const c1=new THREE.Mesh(new THREE.BoxGeometry(.9,.25,.3),M(0x1fd68a,{emissive:0x1fd68a,emissiveIntensity:.8}));const c2=new THREE.Mesh(new THREE.BoxGeometry(.3,.25,.9),c1.material);g.add(c1,c2);g.position.set(x,.3,z);MAP.add(g);return g});
+ const CU=Array.from({length:8},(_,i)=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.5,16),M(0xffd84d,{emissive:0xffd84d,emissiveIntensity:.5}));p.position.set(-7+((i*5)%8)*2,.3,-5.2+((i*3)%7)*1.7);MAP.add(p);return p});
+ const rings=CU.map(c=>{const r=new THREE.Mesh(new THREE.RingGeometry(.4,.52,30),new THREE.MeshBasicMaterial({color:0xffd84d,transparent:true,opacity:0,side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;r.position.copy(c.position).setY(.05);MAP.add(r);return r});
+ const minis=CU.map(()=>{const s=scooter(.32);s.visible=false;MAP.add(s);return s});
+ BH.loop((dt,t,sc)=>{const room=sc==='room';H.visible=!room;MAP.visible=room;
+  const X={hero:5.5,facts:-7.5,miss:7.5,refill:7.5,ideas:0,y30:0,how:0}[sc]??0;const far=['ideas','y30','how'].includes(sc);
+  H.position.x=BH.ease(H.position.x,BH.mob?0:X,.04);H.position.z=BH.ease(H.position.z,far?-40:BH.mob&&sc==='hero'?-12:0,.04);H.position.y=BH.ease(H.position.y,far?-3:BH.mob?(sc==='hero'?6.5:-3.2):0,.05);H.rotation.y=BH.ease(H.rotation.y,X<0?.4:X>0?-.35:0,.03);
+  SC.position.x=-3.2+Math.sin(t*.8)*.3;SC.children.forEach(c=>{if(c.userData.w)c.rotation.x-=dt*6});bl.rotation.y+=dt*.6;bl.position.y=3.2+Math.sin(t*1.3)*.2;crs.rotation.y=Math.sin(t*.7)*.4;
+  win.material.emissive.setHex(sc==='miss'?0xff7aa8:0x1fd68a);
+  if(sc==='refill'&&S.pulse){S.pulse=Math.max(0,S.pulse-dt*.6);bl.scale.setScalar(1+S.pulse*.4)}
+  if(room){ords.forEach((o,i)=>{const s=minis[i],p=PH[o.ph].position,c=CU[o.cu].position;s.visible=o.st==='on the way'||o.done;if(s.visible){const k=o.done?1:Math.min(1,o.p);s.position.lerpVectors(p,c,k);s.position.y=.1;s.lookAt(c.x,.1,c.z);s.rotateY(Math.PI)}
+    rings[i].material.opacity=o.st==='queued'||o.done?0:.8;rings[i].scale.setScalar(1+((t*1.5+i)%1)*2);CU[i].material.color.setHex(o.done?(o.mins<=30?0x1fd68a:0xff7aa8):0xffd84d);CU[i].material.emissive.copy(CU[i].material.color)});
+   PH.forEach((p,i)=>p.rotation.y+=dt*(ords.some(o=>o.ph===i&&o.st==='packing')?3:.2))}
+  if(S.run&&room){S.t+=dt;if(S.t>.3){S.t=0;minute()}}});
+}
+</script></body></html>
