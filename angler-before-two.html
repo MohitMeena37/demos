@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Out before two. A concept for Angler Fulfilment</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/epilogue/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/epilogue/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/epilogue/900.css">
+<style>
+:root{--bg:#0a1a2b;--pl:#11263c;--or:#ff7a1a;--fo:#d8f1ff;--gn:#3fd49a;--rd:#ff5464;--wh:#f2f6fa;--m:#88a0b8;--ln:rgba(242,246,250,.13)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--wh);font:17px/1.55 Epilogue,system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.E{font-weight:900;letter-spacing:-.04em;line-height:.92}
+#ld{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld i{display:block;width:26px;height:40px;border:5px solid var(--or);border-top:0;border-radius:0 0 26px 26px;animation:bob 1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(10px)}}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:900 21px Epilogue;letter-spacing:-.04em}.bar b i{font-style:normal;color:var(--or)}.bar small{font-size:12px;color:var(--m);max-width:46ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:700 13px Epilogue;color:var(--or);margin-bottom:14px}
+h2.E{font-size:clamp(42px,5.6vw,92px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 9vh}
+#hero h1{font-size:clamp(62px,9.6vw,160px);margin:0;max-width:8ch}#hero h1 span{color:var(--or)}
+#hero p{max-width:44ch;font-size:19px;color:#d3dde7;margin:18px 0 22px}
+.btn{display:inline-block;font:700 15px Epilogue;background:var(--or);color:#1f0d00;border:0;border-radius:10px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.g{background:transparent;color:var(--wh);box-shadow:inset 0 0 0 1.5px var(--ln)}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--fo);outline-offset:3px}
+.facts{max-width:620px;margin-left:auto}.fr{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--ln)}.fr b{font:900 34px Epilogue;letter-spacing:-.05em;color:var(--or)}.fr p{margin:0;color:#cbd6e1}
+#miss .wrap{max-width:560px}.lk{list-style:none;margin:0;padding:0}.lk li{padding:18px 0 18px 22px;border-left:5px solid var(--rd);margin-bottom:12px;background:linear-gradient(90deg,rgba(255,84,100,.09),transparent);opacity:.3;transition:opacity .5s}.lk li.in{opacity:1}.lk b{font:900 23px Epilogue;letter-spacing:-.03em;display:block}.lk p{margin:6px 0 0;color:#c0ccd8}
+#room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,340px) 1fr minmax(0,350px);gap:14px;min-height:74vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(10,26,43,.94);border:1px solid var(--ln);border-radius:14px;padding:18px}
+.pn h3{font:900 23px Epilogue;letter-spacing:-.03em;margin:0 0 6px}.pn .s{color:var(--m);font-size:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.sw{position:relative;width:46px;height:24px;border-radius:12px;background:#24405c;border:0;cursor:pointer;transition:background .3s;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--wh);transition:transform .3s}.sw[aria-checked=true]{background:var(--or)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.ch4{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:13px}.ch4 div{background:#15304c;border-radius:8px;padding:8px}.ch4 b{display:block;font:900 22px Epilogue}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kp div{background:#15304c;border-radius:10px;padding:10px}.kp b{display:block;font:900 30px Epilogue;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.kp small{color:var(--m);font-size:12px}
+canvas.ch{width:100%;height:120px;display:block;margin-top:10px;border-radius:10px;background:#15304c}
+.lg{list-style:none;margin:10px 0 0;padding:0;font-size:13px;max-height:150px;overflow:hidden}.lg li{padding:5px 0;border-bottom:1px solid var(--ln);animation:li .4s}.lg li b{color:var(--or);margin-right:8px}.lg li.r b{color:var(--rd)}
+@keyframes li{from{opacity:0;transform:translateX(-8px)}}
+#bill{display:grid;grid-template-columns:1fr minmax(0,560px);gap:4vw}
+.inp{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:14px}.inp label{font-size:13px;color:var(--m)}.inp label b{color:var(--wh)}.inp input{width:100%;accent-color:var(--or)}
+.inv{margin-top:14px;background:var(--wh);color:#0a1a2b;border-radius:10px;padding:16px;font-size:14px}.inv table{width:100%;border-collapse:collapse}.inv td{padding:5px 0;border-bottom:1px solid #d9e2ea}.inv td:last-child{text-align:right;font-variant-numeric:tabular-nums}.inv tr.t td{font:900 20px Epilogue;border:0;padding-top:10px}.inv .w{color:#c4391a;font-weight:700}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:var(--pl);border-radius:16px;padding:22px;transition:transform .4s}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:900 20px Epilogue;letter-spacing:-.03em;margin-bottom:8px;color:var(--or)}.idea p{margin:0;color:#c0ccd8;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{background:var(--pl);border-radius:16px;padding:18px}.tl b{display:block;font:900 50px Epilogue;letter-spacing:-.05em;color:var(--fo)}.tl p{color:#c0ccd8;margin:4px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:900 22px Epilogue;letter-spacing:-.03em;margin-bottom:8px}.how p{margin:0;color:#c0ccd8}
+#close{background:var(--wh);color:var(--bg);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:900 clamp(42px,5vw,72px)/.95 Epilogue;letter-spacing:-.045em;margin:0 0 20px}.letter p{font-size:18px;color:#2a3a4b}
+.sig{font:900 30px Epilogue;letter-spacing:-.04em;margin-top:22px}.sig::after{content:"";display:block;width:90px;height:6px;border-radius:3px;margin-top:8px;background:var(--or)}.who{color:#56677a;font-size:14px;margin-top:10px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#6a7a8b}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:28vh}#bill{grid-template-columns:1fr}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fr{grid-template-columns:100px 1fr}.fr b{font-size:34px}.bar small{display:none}#bill>div:first-child{display:none}.inp{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style></head><body>
+<div id="ld"><i></i></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1600)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>Angler <i>Two O'Clock</i></b><small>A concept by The Beyond Horizon for Angler Fulfilment. Not affiliated. Sellers, orders and stock in it are sample data. Prices follow the public price list.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="E">Out <span>before two.</span></h1>
+ <p>Angler promises small sellers what the big 3PLs will not, same day dispatch and no minimums. This is a working concept of the floor board that keeps the 2pm promise as volume grows, and the billing engine that turns your whole price list into invoices on its own.</p>
+ <a class="btn" href="#room">Run a Monday</a> <a class="btn g" href="#bill">Bill a seller</a>
+</div></section>
+
+<section id="facts" class="pad" data-scene="facts"><div class="facts">
+ <div class="k">What we read before building this</div><h2 class="E rv">Built for the sellers others turn away.</h2>
+ <div class="fr rv"><b>2026</b><p>Launched in Littleborough, Rochdale, already hiring packers and rated well by its first sellers.</p></div>
+ <div class="fr rv"><b>100 to 5k</b><p>orders a month, the size of seller most large 3PLs will not take on.</p></div>
+ <div class="fr rv"><b>2 pm</b><p>The same day cut off, across Shopify, Amazon, eBay and TikTok Shop, on Royal Mail, Evri and DPD.</p></div>
+ <div class="fr rv"><b>14 lines</b><p>On the price list. Four pick tiers, pallet, bin and box storage, aged stock, receiving, SKU setup, FBA prep, returns, kitting and peak.</p></div>
+</div></section>
+
+<section id="miss" class="pad" data-scene="miss"><div class="wrap">
+ <div class="k">Where a young 3PL loses margin</div><h2 class="E rv">The packing is fast. The admin is not.</h2>
+ <ol class="lk" id="lk">
+  <li><b>The 1.55 pm order</b><p>An Amazon order lands five minutes before cut off, nobody sees it is Prime, and the promise breaks on day one of a new seller.</p></li>
+  <li><b>Billing by hand</b><p>Pick fees, three storage rates, aged stock, receiving and peak, worked out per seller in a spreadsheet. Every missed line is margin given away.</p></li>
+  <li><b>Aged stock no one warned about</b><p>The 9 month warning is in the price list. If nobody sends it, the +50% bill becomes an argument.</p></li>
+  <li><b>Questions by email</b><p>Sellers ask where an order is or how much stock is left, and a packer stops packing to answer.</p></li>
+ </ol>
+</div></section>
+
+<section id="room" data-scene="room" aria-label="Floor board, interactive">
+ <div class="k">The two o'clock board. This part is interactive</div>
+ <div class="cr">
+  <div class="pn">
+   <h3>Monday on the floor</h3><p class="s">Sample orders from four channels for twelve sellers, 8 am to 2 pm.</p>
+   <div class="row"><span>Orders sorted into pick waves by cut off</span><button class="sw" id="wv" role="switch" aria-checked="false" aria-label="Pick waves by cut off"></button></div>
+   <div class="row"><span>Scan to pack, label prints itself</span><button class="sw" id="sc" role="switch" aria-checked="false" aria-label="Scan to pack"></button></div>
+   <div class="row"><span>Sellers see status, no emails</span><button class="sw" id="pt" role="switch" aria-checked="false" aria-label="Seller portal"></button></div>
+   <button class="btn" id="go" style="width:100%;margin-top:14px">Run the morning</button>
+   <div class="ch4"><div>Shopify<b id="n0">0</b></div><div>Amazon<b id="n1">0</b></div><div>eBay<b id="n2">0</b></div><div>TikTok Shop<b id="n3">0</b></div></div>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite">
+   <div class="kp"><div><b id="ck">08:00</b><small>floor clock</small></div><div><b id="sh">0</b><small>shipped same day</small></div><div><b id="ms">0</b><small>missed the 2 pm cut off</small></div><div><b id="em">0</b><small>seller emails answered by hand</small></div></div>
+   <canvas class="ch" id="ch" width="700" height="240" aria-label="Orders waiting against time to cut off"></canvas>
+   <ul class="lg" id="lg"><li><b>08:00</b>Floor open. Waiting to start.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section id="bill" class="pad" data-scene="bill">
+ <div></div>
+ <div><div class="k">The billing engine</div><h2 class="E rv">Every line of the price list, billed by itself.</h2>
+  <p style="color:#c0ccd8">Move the sliders for a sample seller's month. The invoice is built from Angler's public price list, tier and all. The aged stock warning goes out at nine months without anyone remembering.</p>
+  <div class="inp">
+   <label>Orders this month <b id="vo">800</b><input type="range" id="io" min="100" max="5000" step="50" value="800"></label>
+   <label>Extra items per order <b id="vx">0.6</b><input type="range" id="ix" min="0" max="3" step="0.1" value="0.6"></label>
+   <label>Pallets stored <b id="vp">3</b><input type="range" id="ip" min="0" max="20" value="3"></label>
+   <label>Pick bins <b id="vb">40</b><input type="range" id="ib" min="0" max="300" step="5" value="40"></label>
+   <label>Pallets unmoved 12+ months <b id="va">1</b><input type="range" id="ia" min="0" max="5" value="1"></label>
+   <label>Returns <b id="vr">12</b><input type="range" id="ir" min="0" max="200" value="12"></label>
+  </div>
+  <div class="inv" id="inv"></div></div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with Angler</div><h2 class="E rv">Past the floor board.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Instant quote page</b><p>A seller enters their numbers on the website and sees the monthly cost from the same engine, then signs up.</p></div>
+  <div class="idea rv"><b>Courier picker</b><p>Royal Mail, Evri or DPD chosen per parcel by weight, speed and price, before the label prints.</p></div>
+  <div class="idea rv"><b>FBA prep tracker</b><p>Units prepped, labelled and booked into Amazon, with every shipment's status in the portal.</p></div>
+  <div class="idea rv"><b>Peak planner</b><p>November volume forecast per seller, so the team and the shelves are ready before it lands.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture Angler in 2030</div><h2 class="E rv">The 3PL small sellers grow up with.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every order out before two, billed by itself.</p></div><div><b>2028</b><p>A second warehouse on the same system.</p></div><div><b>2029</b><p>Sellers who started at 100 orders now at 10,000.</p></div><div><b>2030</b><p>The North's favourite 3PL for small brands.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="E rv">A whole team for one developer's salary.</h2>
+ <div class="how rv"><div><b>Billing first</b><p>The engine that bills every line of the price list pays for the team in the first month.</p></div><div><b>On top of your WMS</b><p>We build around the system and API you already run, not against it.</p></div><div><b>For years</b><p>The same team on monthly terms, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be Angler's tech team.</h2>
+ <p>A floor board that sorts every order by its cut off, scan to pack with labels that print themselves, a seller portal that ends the emails, and a billing engine that charges every line of your price list without a spreadsheet.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage factory system we built runs in production every day.</p>
+ <div class="sig">Mohit Meena</div><div class="who">Co-founder, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Angler Fulfilment by The Beyond Horizon. Not affiliated. Company facts and prices come from Angler Fulfilment's public website and listings. Every seller, order, stock figure and invoice in it is sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const S={wv:false,sc:false,pt:false,run:false,m:0,t:0,sh:0,ms:0,em:0,q:[],ch:[0,0,0,0],hist:[]};
+const sw=(id,k)=>{$(id).onclick=()=>{S[k]=!S[k];$(id).setAttribute('aria-checked',S[k])}};sw('#wv','wv');sw('#sc','sc');sw('#pt','pt');
+const tm=m=>String(8+Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const CN=['Shopify','Amazon','eBay','TikTok Shop'];
+const lg=(t,r)=>{$('#lg').insertAdjacentHTML('afterbegin',`<li class="${r?'r':''}"><b>${tm(S.m)}</b>${t}</li>`);while($('#lg').children.length>6)$('#lg').lastChild.remove()};
+const ch=$('#ch'),cx=ch.getContext('2d');function chart(){cx.clearRect(0,0,700,240);cx.fillStyle='#88a0b8';cx.font='16px Epilogue, sans-serif';cx.fillText('orders waiting on the floor, 8 am to 2 pm',12,24);const xc=12+660;cx.strokeStyle='#ff7a1a';cx.setLineDash([5,5]);cx.beginPath();cx.moveTo(xc,30);cx.lineTo(xc,220);cx.stroke();cx.setLineDash([]);
+ cx.beginPath();S.hist.forEach((v,i)=>{const x=12+i*(660/72),y=220-Math.min(180,v*2.2);i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.strokeStyle='#d8f1ff';cx.lineWidth=3;cx.stroke()}chart();
+function kp(){$('#ck').textContent=tm(S.m);$('#sh').textContent=S.sh;$('#ms').textContent=S.ms;$('#em').textContent=S.em;S.ch.forEach((v,i)=>$('#n'+i).textContent=v)}
+$('#go').onclick=()=>{if(S.run)return;Object.assign(S,{run:true,m:0,t:0,sh:0,ms:0,em:0,q:[],ch:[0,0,0,0],hist:[]});$('#lg').innerHTML='';lg('Floor starts. '+(S.wv?'Waves by cut off. ':'First in, first picked. ')+(S.sc?'Scan to pack. ':'Labels typed. ')+(S.pt?'Seller portal on.':''));kp();chart()};
+function tick(){S.m+=5;const late=S.m>300;const n=late?1+Math.floor(Math.random()*4):2+Math.floor(Math.random()*5);
+ for(let i=0;i<n;i++){const c=Math.random()<.42?1:Math.random()<.55?0:Math.random()<.6?2:3;S.ch[c]++;S.q.push({c,at:S.m,prime:c===1&&Math.random()<.5})}
+ const speed=(S.sc?6.5:4.3)+(S.wv?1.2:0);let out=0;
+ if(S.wv)S.q.sort((a,b)=>(b.prime-a.prime)||(a.at-b.at));for(let i=0;i<speed&&S.q.length;i++){S.q.shift();out++;S.sh++}
+ if(!S.pt&&Math.random()<.35){S.em++;if(S.em%3===1)lg('A seller emailed asking where an order is. Packer stopped to check.',true)}
+ if(!S.sc&&Math.random()<.08)lg('Wrong label on a parcel caught at the cage. Repacked.',true);
+ if(S.m===345){const pr=S.q.filter(o=>o.prime).length;lg(S.wv?`1:45 pm. Prime orders already picked. ${S.q.length} left, all non urgent.`:`1:45 pm. ${pr} Prime orders still in the pile with ${S.q.length} others.`,!S.wv&&pr>0)}
+ S.hist.push(S.q.length);kp();chart();
+ if(S.m>=360){S.ms=S.q.length;S.run=false;kp();lg(`2 pm cut off. ${S.sh} out today, ${S.ms} roll to tomorrow.`,S.ms>0)}}
+/* billing */
+function bill(){const v=id=>+$(id).value;const o=v('#io'),x=v('#ix'),p=v('#ip'),b=v('#ib'),a=v('#ia'),r=v('#ir');
+ ['o','x','p','b','a','r'].forEach(k=>$('#v'+k).textContent=$('#i'+k).value);
+ const first=o<=500?1.10:o<=3000?.95:.85,add=o<=999?.25:o<=3000?.22:.20;const extra=Math.round(o*x);
+ const L=[[`Pick and pack, ${o} orders at £${first.toFixed(2)}`,o*first],[`Additional items, ${extra} at ${Math.round(add*100)}p`,extra*add],[`Pallet storage, ${p} at £18.00`,p*18],[`Pick bins, ${b} at £2.10`,b*2.1],[`Aged stock, ${a} pallets at +50%`,a*9],[`Returns, ${r} at £2.00`,r*2],[`Peak surcharge, December, 20p per order`,o*.2]];
+ const tot=L.reduce((s,l)=>s+l[1],0);S.inv=tot;
+ $('#inv').innerHTML=`<b>Invoice, sample seller, December</b><table>${L.map(l=>`<tr><td>${l[0]}</td><td>£${l[1].toFixed(2)}</td></tr>`).join('')}<tr class="t"><td>Total ex VAT</td><td>£${tot.toFixed(2)}</td></tr></table>${a?`<p class="w">Aged stock warning was sent at month nine, with a link to arrange removal.</p>`:''}`}
+['#io','#ix','#ip','#ib','#ia','#ir'].forEach(i=>$(i).oninput=bill);bill();
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting)}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#lk li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0x0a1a2b,fog:[26,100],sky:0xd8f1ff,ground:0x06111c,hemi:.75,sun:1.3,env:['#ffffff','#cfe6f5','#4e6d8c','#132a42','#050d16'],start:[0,8,24],
+ cams:{hero:t=>[[6+Math.sin(t*.12)*2,7,19],[-1,2.6,0]],facts:[[0,7,22],[0,2.6,0]],miss:[[0,7,22],[0,2.6,0]],room:()=>[[0,13,18],[0,1.5,0]],bill:[[0,7,22],[0,2.6,0]],ideas:[[0,8,28],[0,2,0]],y30:[[0,8,28],[0,2,0]],how:[[0,8,28],[0,2,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.3,roughness:.55},o||{}));
+ const G=new THREE.Group();Sc.add(G);
+ const fl=new THREE.Mesh(new THREE.BoxGeometry(14,.2,7),M(0x15304c,{metalness:.1}));fl.position.set(0,-.1,0);G.add(fl);
+ const lines=new THREE.Mesh(new THREE.PlaneGeometry(14,.12),M(0xffd23a,{emissive:0xffd23a,emissiveIntensity:.3}));lines.rotation.x=-Math.PI/2;lines.position.set(0,.01,1.3);G.add(lines);
+ // racking with bins
+ const rack=new THREE.Group();G.add(rack);const BC=[0xff7a1a,0x3fd49a,0xd8f1ff,0xffd23a,0x7aa9ff];const bins=[];
+ for(let x=0;x<5;x++){[-.02,0].forEach(()=>{});const up=new THREE.Mesh(new THREE.BoxGeometry(.12,4.6,.12),M(0x3a78c9,{metalness:.6}));up.position.set(-6+x*1.6,2.3,-2.6);rack.add(up);const up2=up.clone();up2.position.z=-1.6;rack.add(up2)}
+ for(let s=0;s<4;s++){const sh=new THREE.Mesh(new THREE.BoxGeometry(6.6,.08,1.1),M(0xff7a1a,{metalness:.5}));sh.position.set(-2.8,.3+s*1.2,-2.1);rack.add(sh);for(let b=0;b<8;b++){const bn=new THREE.Mesh(new THREE.BoxGeometry(.66,.55,.9),M(BC[(b+s)%5],{roughness:.7}));bn.position.set(-5.7+b*.8,.62+s*1.2,-2.1);rack.add(bn);bins.push(bn)}}
+ // conveyor
+ const conv=new THREE.Mesh(new THREE.BoxGeometry(9,.3,1.1),M(0x24405c,{metalness:.6}));conv.position.set(.5,.9,1.3);G.add(conv);for(let i=0;i<18;i++){const r=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,1.1,12),M(0xc8d6e2,{metalness:.9,roughness:.2}));r.rotation.x=Math.PI/2;r.position.set(-3.8+i*.5,1.07,1.3);G.add(r)}
+ const parcels=[];for(let i=0;i<9;i++){const p=new THREE.Mesh(new THREE.BoxGeometry(.55+Math.random()*.35,.35+Math.random()*.3,.6),M(0xc9a26b,{roughness:.9}));p.userData={x:-4+i*1};G.add(p);parcels.push(p)}
+ // courier cages
+ const CG=['ROYAL MAIL','EVRI','DPD'].map((n,i)=>{const g=new THREE.Group();const c=new THREE.Mesh(new THREE.BoxGeometry(1.6,2.2,1.4),new THREE.MeshStandardMaterial({color:0xc8d6e2,metalness:.9,roughness:.3,wireframe:true}));c.position.y=1.1;g.add(c);
+  const cv=document.createElement('canvas');cv.width=256;cv.height=64;const x=cv.getContext('2d');x.fillStyle='#0a1a2b';x.fillRect(0,0,256,64);x.fillStyle='#f2f6fa';x.font='900 34px Epilogue, sans-serif';x.textAlign='center';x.fillText(n,128,44);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));s.scale.set(1.8,.45,1);s.position.y=2.6;g.add(s);
+  const fill=new THREE.Mesh(new THREE.BoxGeometry(1.4,.01,1.2),M(0xc9a26b));fill.position.y=.05;g.add(fill);g.userData.fill=fill;g.position.set(5.9,0,-1.6+i*1.75);G.add(g);return g});
+ // clock
+ const clk=new THREE.Group();const face=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,.12,48),M(0xf2f6fa,{roughness:.4}));face.rotation.x=Math.PI/2;clk.add(face);const rim=new THREE.Mesh(new THREE.TorusGeometry(1.1,.1,10,48),M(0xff7a1a,{emissive:0xff7a1a,emissiveIntensity:.4}));clk.add(rim);
+ const hh=new THREE.Mesh(new THREE.BoxGeometry(.1,.6,.04),M(0x0a1a2b));hh.geometry.translate(0,.3,0);hh.position.z=.08;clk.add(hh);const mh=new THREE.Mesh(new THREE.BoxGeometry(.07,.9,.04),M(0x0a1a2b));mh.geometry.translate(0,.45,0);mh.position.z=.1;clk.add(mh);clk.position.set(2.8,5,-2.4);G.add(clk);
+ // the hook
+ const hook=new THREE.Group();const ln=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,4,6),M(0xd8f1ff));ln.position.y=2;hook.add(ln);const hk=new THREE.Mesh(new THREE.TorusGeometry(.35,.07,10,30,Math.PI*1.3),M(0xff7a1a,{metalness:.8,roughness:.25}));hk.rotation.z=Math.PI*.85;hook.add(hk);const hp=new THREE.Mesh(new THREE.BoxGeometry(.7,.5,.6),M(0xc9a26b,{roughness:.9}));hp.position.y=-.55;hook.add(hp);hook.position.set(-.5,5.6,1.3);G.add(hook);
+ BH.loop((dt,t,sc)=>{const room=sc==='room';const X={hero:5,facts:-7.5,miss:7.5,room:.5,bill:-7.5,ideas:0,y30:0,how:0}[sc]??0;const far=['ideas','y30','how'].includes(sc);
+  G.scale.setScalar(BH.ease(G.scale.x,room?.82:.75,.05));G.position.x=BH.ease(G.position.x,BH.mob?0:X,.04);G.position.z=BH.ease(G.position.z,far?-34:BH.mob&&sc==='hero'?-12:0,.04);G.position.y=BH.ease(G.position.y,far?-2:BH.mob?(sc==='hero'?6:-3.4):0,.05);G.rotation.y=BH.ease(G.rotation.y,room?0:X<0?.4:X>0?-.4:0,.03);
+  const sp=room?(S.run?(S.sc?2.2:1.4):.3):sc==='miss'?.6:1.4;parcels.forEach(p=>{p.userData.x+=dt*sp;if(p.userData.x>4.6)p.userData.x=-4;p.position.set(p.userData.x,1.25+p.geometry.parameters.height/2,1.3)});
+  const mins=room?S.m:((t*8)%360);const ang=-(8+mins/60)/12*Math.PI*2;hh.rotation.z=ang;mh.rotation.z=-(mins%60)/60*Math.PI*2;rim.material.emissiveIntensity=room&&S.m>330?.5+.5*Math.sin(t*10):.4;
+  hook.position.y=5.6+Math.sin(t*1.2)*.4;hook.rotation.z=Math.sin(t*.9)*.08;
+  CG.forEach((g,i)=>{const h=room?Math.min(2,S.sh/90*(i===1?1.3:1)):(1+Math.sin(t*.5+i))*.6;g.userData.fill.scale.y=1;g.userData.fill.geometry.dispose&&0;g.userData.fill.position.y=h/2;g.userData.fill.scale.set(1,Math.max(1,h*100),1)});
+  bins.forEach((b,i)=>{b.position.x+=0;b.material.emissive&&b.material.emissive.setHex(sc==='miss'&&i%7===0?0xff5464:0x000000)});
+  if(S.run&&room){S.t+=dt;if(S.t>.2){S.t=0;tick()}}});
+}
+</script></body></html>
