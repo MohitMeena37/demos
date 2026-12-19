@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Ask, and the shelf rearranges. A concept for TeemGlow</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond/500-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css">
+<style>
+:root{--bg:#f6efe6;--ink:#231d1a;--rose:#c9837a;--sage:#8aa58a;--gold:#b89058;--mu:#8b7f76;--card:#fffaf4;--line:#e8dccd}
+*{box-sizing:border-box}html{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Jost",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.demo{background:var(--ink);color:#efe4d6;font-size:13px;text-align:center;padding:7px 14px}.demo b{color:#e8c48e}
+nav{display:flex;align-items:center;gap:16px;padding:16px max(4vw,16px);border-bottom:1px solid var(--line)}.logo{font:500 30px "Cormorant Garamond";letter-spacing:.02em}.logo i{color:var(--rose)}nav .s{margin-left:auto;font-size:14px;color:var(--mu)}.bag{background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font-size:14px}.bag b{margin-left:6px;color:#e8c48e}
+.hero{padding:7vh max(4vw,16px) 3vh;text-align:center}.hero h1{font:500 clamp(48px,7vw,118px)/.92 "Cormorant Garamond";margin:0;letter-spacing:-.01em}.hero h1 em{color:var(--rose)}
+.hero p{max-width:56ch;margin:16px auto 0;color:#5b514a;font-size:18px}
+/* shop */
+.shop{display:grid;grid-template-columns:400px 1fr;gap:22px;padding:4vh max(3vw,12px) 8vh;align-items:start}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px;position:sticky;top:12px;display:flex;flex-direction:column;height:640px}
+.ch{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}.orb{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--rose) 45%,var(--gold));animation:br 3s ease-in-out infinite}@keyframes br{50%{transform:scale(1.08);filter:hue-rotate(20deg)}}.ch b{font:500 22px "Cormorant Garamond"}.ch small{display:block;color:var(--mu);font-size:12px}
+.log{flex:1;overflow:auto;padding:12px 2px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;animation:mi .4s}@keyframes mi{from{opacity:0;transform:translateY(8px)}}.m.u{align-self:flex-end;background:var(--ink);color:#fff;border-radius:18px 18px 4px 18px}.m.a{background:#f1e6d8;border-radius:18px 18px 18px 4px}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mu);margin:0 2px;animation:ty 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes ty{50%{transform:translateY(-4px)}}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}.sugg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px}
+.inp{display:flex;gap:8px;margin-top:8px}.inp input{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 14px;font:inherit;background:#fff}.inp button{border:0;background:var(--rose);color:#fff;border-radius:999px;padding:0 16px}
+.brands{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.brands span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mu);transition:.3s}.brands span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;position:relative;transition:opacity .4s,filter .4s}.p.dim{opacity:.25;filter:grayscale(1)}.p.pick{box-shadow:0 0 0 2px var(--rose)}
+.p .why{position:absolute;top:10px;left:10px;right:10px;background:var(--rose);color:#fff;font-size:11px;border-radius:10px;padding:4px 8px;opacity:0;transform:translateY(-4px);transition:.3s}.p.pick .why{opacity:1;transform:none}
+.bt{height:150px;display:grid;place-items:end center;margin-bottom:8px}.bt svg{height:140px}
+.p small{color:var(--mu);font-size:12px;letter-spacing:.08em}.p b{display:block;font:500 20px/1.1 "Cormorant Garamond";margin:2px 0 6px}.p .pr{display:flex;justify-content:space-between;align-items:center;font-size:14px}.p button{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px}
+.routine{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:none}.routine.on{display:block;animation:mi .5s}.rt{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rt h4{margin:0 0 6px;font:500 22px "Cormorant Garamond"}.step{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}.step i{width:22px;height:22px;border-radius:50%;background:var(--sage);color:#fff;font-style:normal;display:grid;place-items:center;font-size:12px}
+/* release */
+.rel{padding:6vh max(4vw,16px) 8vh}.rel h2{font:500 clamp(40px,5vw,76px)/1 "Cormorant Garamond";margin:0 0 6px}.rel .sub{color:#5b514a;font-size:18px;max-width:60ch;margin:0 0 22px}
+.train{background:var(--ink);color:#efe4d6;border-radius:26px;padding:20px}.lanes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}.lane{background:#2f2824;border-radius:16px;padding:12px;min-height:94px;font-size:13px}.lane b{display:block;color:#e8c48e;font-weight:500;margin-bottom:6px}.chip{background:#3d342f;border-radius:10px;padding:6px 8px;margin-top:6px;font-size:12px;animation:mi .4s}.chip.ok{background:#2f4a36;color:#b9e6c5}.chip.bad{background:#5a2d2a;color:#ffc0b6}
+.tbtn{display:flex;gap:10px;flex-wrap:wrap}.tbtn button{border:0;border-radius:999px;padding:11px 18px;background:#e8c48e;color:#231d1a;font-weight:500}.tbtn button.r{background:#5a2d2a;color:#ffd7cf}
+.stat{display:flex;gap:18px;margin-top:12px;font-size:14px;color:#cbbfb2}.stat b{color:#fff;font-size:22px;display:block;font-weight:500}
+/* letter */
+.letter{max-width:680px;margin:0 auto 12vh;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:40px 44px;position:relative;box-shadow:0 24px 50px rgba(60,40,20,.14)}.letter::after{content:"";position:absolute;right:30px;top:-18px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e7a39a,var(--rose) 55%,#9a5a52);box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.letter h3{font:500 40px/1 "Cormorant Garamond";margin:0 0 14px}.letter p,.letter ol{color:#4b423c;font-size:17px}.letter .sig{font:600 36px "Caveat";color:#2546c8;transform:rotate(-3deg);display:inline-block}
+.fine{font-size:12px;color:var(--mu);text-align:center;max-width:640px;margin:-10vh auto 8vh}
+@media(max-width:1100px){.shelf{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.shop{grid-template-columns:1fr}.chat{position:static;height:520px}.shelf{grid-template-columns:repeat(2,1fr)}.lanes{grid-template-columns:1fr}.rt{grid-template-columns:1fr}.letter{padding:28px 22px}}
+@media(prefers-reduced-motion:reduce){.orb,.typing i{animation:none}}
+</style></head><body>
+<div class="demo">A working concept made for <b>TeemGlow</b> by The Beyond Horizon. Brands, products, prices and builds are made up.</div>
+<nav><div class="logo">Teem<i>Glow</i></div><span class="s">Wellness from many brands, one bag · Dubai</span><button class="bag">Bag<b id="bn">0</b></button></nav>
+<header class="hero"><h1>Tell it how you feel.<br><em>The shelf listens.</em></h1><p>A multi brand wellness marketplace where the assistant doesn't just reply, it rearranges the whole store around you, and builds a routine you can buy in one bag.</p></header>
+
+<section class="shop"><aside class="chat"><div class="ch"><div class="orb"></div><div><b>Glow assistant</b><small>Knows every product from every brand on TeemGlow</small></div></div>
+ <div class="log" id="log"><div class="m a">Hi, I'm here to help you find what works for you. What's going on with your skin or sleep lately?</div></div>
+ <div class="sugg" id="sugg"><button>My skin is dry from the AC</button><button>I can't sleep well</button><button>Something gentle, I'm pregnant</button><button>Under AED 150</button></div>
+ <form class="inp" id="f"><input id="q" placeholder="Tell it in your own words" aria-label="Message the assistant"><button>Ask</button></form></aside>
+ <div><div class="brands" id="brands"></div><div class="shelf" id="shelf"></div>
+  <div class="routine" id="routine"><div class="rt"><div><h4>Morning</h4><div id="am"></div></div><div><h4>Night</h4><div id="pm"></div></div></div><button class="bag" id="addall" style="margin-top:12px">Add the routine to the bag</button></div></div></section>
+
+<section class="rel"><h2>Ship every week. Break nothing.</h2><p class="sub">A marketplace with many brands changes every day. Every change goes through checks and a small slice of shoppers first, and rolls back in seconds if anything looks wrong. Try shipping one that fails.</p>
+ <div class="train"><div class="tbtn"><button id="good">Ship: new brand page</button><button class="r" id="bad">Ship: a change with a bug</button></div>
+ <div class="lanes"><div class="lane"><b>Built</b><div id="l0"></div></div><div class="lane"><b>Checks</b><div id="l1"></div></div><div class="lane"><b>5% of shoppers</b><div id="l2"></div></div><div class="lane"><b>Everyone</b><div id="l3"></div></div><div class="lane"><b>Rolled back</b><div id="l4"></div></div></div>
+ <div class="stat"><div><b id="s1">0</b>shipped today</div><div><b id="s2">0</b>caught before everyone saw it</div><div><b>0</b>minutes of downtime</div></div></div></section>
+
+<div class="letter"><h3>For Antony, and TeemGlow.</h3><p>You posted that you need marketplace developers and AI specialists for a multi brand wellness marketplace with an AI shopping assistant. We build both, and we ship carefully.</p>
+ <ol><li>A multi brand marketplace with brand storefronts and one bag</li><li>An AI assistant that knows every product and builds routines</li><li>Releases that go to a few shoppers first and roll back in seconds</li><li>Brand dashboards for stock, orders and payouts</li></ol>
+ <p>We would be your tech team for years, a whole team for one hire's salary, led by our CTO from IIT Roorkee who writes the code himself. Reply yes and I will send the plan with prices.</p>
+ <div class="sig">Divyansh Sharma</div><div style="font-size:14px;color:var(--mu)">CEO, The Beyond Horizon · contact@thebeyondhorizon.com</div></div>
+<p class="fine">A concept made for TeemGlow by The Beyond Horizon. Brands, products, prices, answers and builds are made up. Not medical advice.</p>
+
+<script>
+const $=s=>document.querySelector(s);
+const BR=['Sahra Botanics','Noor Skin','Dune Rituals','Oud & Oat','Calm Atlas'];
+const C={rose:'#e7b3a9',sage:'#a9c2a6',gold:'#dcc08f',cream:'#efe4d3',plum:'#b89aa8',sky:'#b7cbd6'};
+const P=[['Barrier cream','Noor Skin',145,'rose','jar',['dry','gentle']],['Hyaluronic serum','Sahra Botanics',189,'sky','drop',['dry']],['Magnesium night spray','Calm Atlas',98,'plum','spray',['sleep']],['Chamomile sleep tea','Oud & Oat',45,'gold','tin',['sleep','gentle','budget']],['Gentle oat cleanser','Oud & Oat',72,'cream','tube',['dry','gentle','budget']],['Vitamin C serum','Sahra Botanics',210,'gold','drop',['bright']],['Lavender pillow mist','Dune Rituals',85,'plum','spray',['sleep','budget']],['Mineral SPF 50','Noor Skin',120,'cream','tube',['dry','gentle','budget']],['Retinol night oil','Dune Rituals',230,'rose','drop',['night']],['Rose body butter','Dune Rituals',110,'rose','jar',['dry','budget']],['Ashwagandha gummies','Calm Atlas',130,'sage','tin',['sleep']],['Aloe gel','Sahra Botanics',60,'sage','tube',['dry','gentle','budget']]];
+const shapes={jar:c=>`<svg viewBox="0 0 100 140"><rect x="22" y="58" width="56" height="70" rx="12" fill="${c}"/><rect x="18" y="44" width="64" height="20" rx="6" fill="#3a302b"/><rect x="30" y="80" width="40" height="22" rx="3" fill="#fffaf4" opacity=".8"/></svg>`,drop:c=>`<svg viewBox="0 0 100 140"><rect x="32" y="52" width="36" height="78" rx="8" fill="${c}"/><rect x="40" y="30" width="20" height="24" rx="4" fill="#3a302b"/><ellipse cx="50" cy="26" rx="12" ry="9" fill="#3a302b"/><rect x="38" y="78" width="24" height="26" rx="2" fill="#fffaf4" opacity=".8"/></svg>`,spray:c=>`<svg viewBox="0 0 100 140"><rect x="30" y="46" width="40" height="84" rx="14" fill="${c}"/><rect x="40" y="28" width="20" height="20" rx="3" fill="#3a302b"/><rect x="58" y="32" width="14" height="6" rx="3" fill="#3a302b"/><rect x="36" y="80" width="28" height="26" rx="2" fill="#fffaf4" opacity=".8"/></svg>`,tin:c=>`<svg viewBox="0 0 100 140"><rect x="20" y="60" width="60" height="70" rx="6" fill="${c}"/><rect x="18" y="52" width="64" height="12" rx="4" fill="#3a302b"/><circle cx="50" cy="95" r="14" fill="#fffaf4" opacity=".8"/></svg>`,tube:c=>`<svg viewBox="0 0 100 140"><path d="M30 30 H70 L64 116 H36 Z" fill="${c}"/><rect x="40" y="116" width="20" height="16" rx="3" fill="#3a302b"/><rect x="38" y="56" width="24" height="30" rx="2" fill="#fffaf4" opacity=".8"/></svg>`};
+let bag=0;
+function draw(order,picks,why){const shelf=$('#shelf');const first={};[...shelf.children].forEach(el=>first[el.dataset.i]=el.getBoundingClientRect());
+ shelf.innerHTML=order.map(i=>{const p=P[i];return `<div class="p ${picks?(picks.includes(i)?'pick':'dim'):''}" data-i="${i}"><div class="why">${why&&why[i]||''}</div><div class="bt">${shapes[p[4]](C[p[3]])}</div><small>${p[1].toUpperCase()}</small><b>${p[0]}</b><div class="pr"><span>AED ${p[2]}</span><button data-add="${i}">Add</button></div></div>`}).join('');
+ [...shelf.children].forEach(el=>{const f=first[el.dataset.i];if(!f)return;const l=el.getBoundingClientRect();const dx=f.left-l.left,dy=f.top-l.top;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'})});
+ $('#brands').innerHTML=BR.map(b=>`<span class="${picks&&picks.some(i=>P[i][1]==b)?'on':''}">${b}</span>`).join('')}
+draw(P.map((p,i)=>i));
+const R={dry:{t:['dry'],say:'Dubai AC dries skin out fast. I have moved the gentlest hydrating picks to the front, from three brands. Here is a simple routine.',am:[4,1,7],pm:[4,0],why:{4:'Won\'t strip the barrier',1:'Pulls water into skin',7:'Daily SPF, mineral',0:'Locks moisture overnight',11:'Cooling after sun',9:'For dry body skin'}},
+ sleep:{t:['sleep'],say:'Here are calming picks for the evening. Nothing here is a medicine, and if poor sleep goes on for weeks, it is worth seeing a doctor.',am:[3],pm:[2,6,3],why:{2:'Spray on skin before bed',6:'Calms the bedroom',3:'Caffeine free',10:'Popular for winding down'}},
+ gentle:{t:['gentle'],say:'I have kept only fragrance light, gentle products at the front. Please check any new product with your doctor during pregnancy. Retinol is hidden on purpose.',am:[4,7],pm:[4,0],why:{4:'Mild and fragrance light',7:'Mineral filters',0:'Simple barrier care',3:'Caffeine free',11:'Soothing'}},
+ budget:{t:['budget'],say:'Everything at the front is under AED 150, across four brands.',am:[4,7],pm:[4,9],why:{3:'AED 45',4:'AED 72',6:'AED 85',7:'AED 120',9:'AED 110',11:'AED 60'}}};
+function intent(q){q=q.toLowerCase();if(/sleep|insomnia|rest|night/.test(q))return'sleep';if(/pregnan|gentle|sensitive/.test(q))return'gentle';if(/aed|cheap|budget|under|150/.test(q))return'budget';return'dry'}
+function ask(q){const log=$('#log');log.innerHTML+=`<div class="m u">${q}</div><div class="m a typing" id="ty"><i></i><i></i><i></i></div>`;log.scrollTop=1e5;const k=intent(q),r=R[k];
+ setTimeout(()=>{$('#ty').remove();log.innerHTML+=`<div class="m a">${r.say}</div>`;log.scrollTop=1e5;const picks=P.map((p,i)=>i).filter(i=>P[i][5].some(t=>r.t.includes(t)));const order=picks.concat(P.map((p,i)=>i).filter(i=>!picks.includes(i)));draw(order,picks,r.why);
+  $('#am').innerHTML=r.am.map((i,n)=>`<div class="step"><i>${n+1}</i>${P[i][0]} · ${P[i][1]}</div>`).join('');$('#pm').innerHTML=r.pm.map((i,n)=>`<div class="step"><i>${n+1}</i>${P[i][0]} · ${P[i][1]}</div>`).join('');$('#routine').classList.add('on');$('#addall').dataset.n=new Set(r.am.concat(r.pm)).size},1100)}
+$('#sugg').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};$('#f').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q){ask(q);$('#q').value=''}};
+document.body.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){bag++;$('#bn').textContent=bag}});$('#addall').onclick=e=>{bag+=+(e.target.dataset.n||0);$('#bn').textContent=bag;e.target.textContent='Added. One bag, several brands, one checkout'};
+/* release train */let shipped=0,caught=0,n=0;
+function run(bad){n++;const id='Build '+(100+n),title=bad?'Checkout change':'New brand page';const chip=(t,c)=>`<div class="chip ${c||''}">${t}</div>`;const put=(l,h)=>{$('#l'+l).innerHTML=h+$('#l'+l).innerHTML};
+ put(0,chip(id+' · '+title));setTimeout(()=>put(1,chip(id+' · tests pass','ok')),700);setTimeout(()=>put(2,chip(id+(bad?' · errors up on 5%':' · healthy'),bad?'bad':'ok')),1700);
+ setTimeout(()=>{if(bad){put(4,chip(id+' · rolled back in 8 s','bad'));caught++;$('#s2').textContent=caught}else{put(3,chip(id+' · live for everyone','ok'));shipped++;$('#s1').textContent=shipped}},2800)}
+$('#good').onclick=()=>run(false);$('#bad').onclick=()=>run(true);
+</script></body></html>
