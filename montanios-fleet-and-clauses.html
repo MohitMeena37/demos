@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fleet room and clause finder · concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d2b45;--sea:#cfdbe3;--brass:#b08d57;--paper:#f7f5f0;--ink:#16202a;--mute:#5f6b75;--line:#dde3e7;--red:#b4432f;--green:#2f6f5a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:"Work Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+.banner{background:var(--navy);color:#d9e3ea;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:"Libre Caslon Display",serif;font-weight:400}
+h1{font-size:clamp(40px,5.2vw,72px);line-height:1.04}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.1;margin-bottom:10px}
+.lead{font-size:18px;color:var(--mute);max-width:58ch}
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .wrap{padding-top:64px}
+.hero .lead{color:#b9cad6;margin-top:16px}
+#sea{display:block;width:100%;height:auto;margin-top:20px}
+.ship{cursor:pointer}
+.ship text{font:500 12px "Work Sans";fill:#fff}
+section{padding:70px 0}
+/* fleet */
+.fleet{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;margin-top:28px}
+.vlist{display:flex;flex-direction:column;gap:10px}
+.v{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .2s}
+.v.on{border-color:var(--navy);box-shadow:inset 4px 0 0 var(--navy)}
+.v b{font-family:"Libre Caslon Text",serif;font-size:18px}
+.v small{color:var(--mute)}
+.flag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;align-self:center;justify-self:end}
+.flag.due{background:#f8e2dc;color:var(--red)}
+.flag.ok{background:#e1eee8;color:var(--green)}
+.detail{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.detail h3{font-family:"Libre Caslon Text",serif;font-weight:400;font-size:28px}
+.detail .meta{color:var(--mute);font-size:14px;margin:4px 0 18px}
+.steps{position:relative;padding-left:26px}
+.steps::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.st{position:relative;padding:8px 0 14px;opacity:0;transform:translateX(-8px);transition:.35s}
+.st.in{opacity:1;transform:none}
+.st::before{content:"";position:absolute;left:-23px;top:13px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+.st.done::before{background:var(--green);border-color:var(--green)}
+.st.next::before{background:var(--brass);border-color:var(--brass);box-shadow:0 0 0 5px rgba(176,141,87,.2)}
+.st b{display:block}
+.st small{color:var(--mute)}
+.st.next small{color:var(--red);font-weight:600}
+.docs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.docs span{font-size:12px;border:1px solid var(--line);padding:5px 9px;border-radius:8px}
+/* clause finder */
+.finder{display:grid;grid-template-columns:320px 1fr;gap:26px;margin-top:28px}
+.ask{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.ask input{width:100%;font:500 16px "Work Sans";padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{font:500 14px "Work Sans";padding:8px 12px;border-radius:99px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.chips button.on{background:var(--navy);color:#fff}
+.answer{margin-top:18px;padding:16px;border-radius:14px;background:var(--sea);font-size:15px;min-height:96px}
+.answer b{display:block;font-family:"Libre Caslon Text",serif;font-size:18px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:6px;height:520px;overflow:hidden;position:relative;box-shadow:0 20px 40px -28px rgba(13,43,69,.5)}
+.pages{padding:40px 54px;font-family:"Libre Caslon Text",serif;font-size:15px;line-height:1.7;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.pages h4{font-family:"Libre Caslon Display",serif;font-weight:400;font-size:20px;margin:26px 0 6px}
+.pages .cl{padding:6px 8px;margin:0 -8px;border-radius:6px;transition:background .5s}
+.pages .cl.hit{background:#f6e7c8;box-shadow:inset 3px 0 0 var(--brass)}
+.pages .pg{display:block;text-align:right;color:var(--mute);font:12px "Work Sans";margin:18px 0;border-top:1px dashed var(--line);padding-top:6px}
+.lens{position:absolute;right:16px;top:16px;font:600 12px "Work Sans";background:var(--navy);color:#fff;padding:6px 10px;border-radius:99px;opacity:0;transition:.3s}
+.lens.on{opacity:1}
+.close{background:var(--navy);color:#fff;border-radius:26px;padding:54px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin:20px 0 80px}
+.close ol{padding-left:22px;display:grid;gap:9px;color:#cfdbe3}
+.close .sig{margin-top:20px;color:var(--brass)}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media (max-width:900px){.fleet,.finder,.close{grid-template-columns:1fr}.pages{padding:26px 22px}.close{padding:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">A concept by The Beyond Horizon for the Montanios firm. Not affiliated. The client, vessels and loan agreement here are made up.</div>
+<header class="hero">
+ <div class="wrap">
+  <h1>The client stops asking where it stands.</h1>
+  <p class="lead">A fleet room for every shipping client, with each vessel's registration and mortgage steps and the next deadline. And a clause finder for the nine at night question.</p>
+ </div>
+ <svg id="sea" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-label="Client fleet on the horizon"></svg>
+</header>
+
+<div class="wrap">
+<section>
+ <h2>Aegean Bulk's fleet, one screen.</h2>
+ <p class="lead">A made up client with five vessels. Pick one, or click a ship on the horizon above.</p>
+ <div class="fleet">
+  <div class="vlist" id="vlist"></div>
+  <div class="detail" id="detail"></div>
+ </div>
+</section>
+
+<section style="padding-top:10px">
+ <h2>Ask the loan agreement.</h2>
+ <p class="lead">A made up facility agreement for one of the vessels. Ask in plain words and the page turns to the clause.</p>
+ <div class="finder">
+  <div class="ask">
+   <input id="q" placeholder="What happens if the owner is sanctioned?" aria-label="Ask the agreement">
+   <div class="chips" id="chips"></div>
+   <div class="answer" id="ans">Pick a question or type one.</div>
+  </div>
+  <div class="doc"><span class="lens" id="lens"></span><div class="pages" id="pages"></div></div>
+ </div>
+ <p class="note">The clauses are written for this concept and are not legal text.</p>
+</section>
+
+<div class="close">
+ <div>
+  <h2>Built for the firm</h2>
+  <ol>
+   <li>A client room with every vessel's status, documents and next step</li>
+   <li>Deadlines across a whole fleet flagged 30 days ahead</li>
+   <li>A clause finder that points to the right page in seconds</li>
+   <li>Confidential by design, hosted where the firm decides</li>
+  </ol>
+  <p class="sig">A whole team for one hire's salary, led by our CTO from IIT Roorkee who writes the code himself.</p>
+ </div>
+ <div>
+  <h2>Later</h2>
+  <ol>
+   <li>A precedent bank of every clause negotiated</li>
+   <li>A closing room for ship finance signings</li>
+   <li>Nightly sanctions checks on vessels and counterparties</li>
+   <li>The same system for banking and finance</li>
+  </ol>
+ </div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),SV="http://www.w3.org/2000/svg";
+const vessels=[
+ {n:"MV Kyrenia Star",t:"Bulk carrier · 58,000 dwt · built 2016",due:"Provisional registration ends in 22 days",flag:"due",steps:[["Provisional registration","Issued 14 Jul 2026","done"],["Mortgage registered","First priority, issued 16 Jul 2026","done"],["Permanent registration","Due by 11 Jan 2027 · 22 days","next"],["Annual tonnage tax","Due 31 Mar 2027",""]],docs:["Bill of sale","Deletion certificate","Mortgage deed","Class certificate"]},
+ {n:"MV Paphos Dawn",t:"Bulk carrier · 63,500 dwt · built 2019",due:"All current",flag:"ok",steps:[["Permanent registration","Issued 2024","done"],["Mortgage registered","Second priority added Oct 2026","done"],["Annual tonnage tax","Due 31 Mar 2027","next"]],docs:["Certificate of registry","Mortgage deed","Tonnage certificate"]},
+ {n:"MV Akamas",t:"Handysize · 34,000 dwt · built 2012",due:"Mortgage release in 12 days",flag:"due",steps:[["Sale agreed","MOA signed 2 Dec 2026","done"],["Mortgage release","Lender's release due 31 Dec 2026 · 12 days","next"],["Deletion from registry","After release",""]],docs:["MOA","Release letter draft","Lender consent"]},
+ {n:"MV Limassol Bay",t:"Bulk carrier · 82,000 dwt · built 2021",due:"All current",flag:"ok",steps:[["Permanent registration","Issued 2021","done"],["Mortgage registered","Refinanced Jun 2026","done"],["Annual tonnage tax","Due 31 Mar 2027","next"]],docs:["Certificate of registry","Facility agreement","Mortgage deed"]},
+ {n:"MV Troodos",t:"Supramax · 56,000 dwt · built 2015",due:"Flag change in progress",flag:"due",steps:[["Parallel registration out","Filed 9 Dec 2026","done"],["Underlying registry consent","Awaited, chase on 28 Dec","next"],["Bareboat charter registered","After consent",""]],docs:["Bareboat charter","Consent request"]}];
+// horizon with ships
+const sea=$('sea');sea.innerHTML=`<defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16395a"/><stop offset="1" stop-color="#0d2b45"/></linearGradient></defs><rect y="150" width="1440" height="70" fill="url(#sg)"/>`;
+for(let i=0;i<14;i++)sea.insertAdjacentHTML('beforeend',`<line class="wave" x1="${i*110}" y1="${170+(i%3)*14}" x2="${i*110+50}" y2="${170+(i%3)*14}" stroke="#2a5578" stroke-width="2" stroke-linecap="round"/>`);
+const xs=[150,430,700,960,1220];
+vessels.forEach((v,i)=>{const g=document.createElementNS(SV,'g');g.setAttribute('class','ship');const s=.8+((i*7)%3)*.12;g.innerHTML=`<g transform="translate(${xs[i]},150) scale(${s})"><path d="M-90 0 L90 0 L72 26 L-80 26 Z" fill="#e8edf1"/><path d="M-90 0 L90 0 L84 9 L-86 9 Z" fill="#b4432f"/><rect x="40" y="-34" width="34" height="34" fill="#f7f5f0"/><rect x="46" y="-28" width="22" height="6" fill="#0d2b45"/><rect x="58" y="-48" width="8" height="14" fill="#b08d57"/>${[-70,-40,-10,20].map(x=>`<rect x="${x}" y="-10" width="24" height="10" fill="#9fb2c2"/>`).join('')}</g><text x="${xs[i]}" y="200" text-anchor="middle">${v.n}</text>${v.flag=='due'?`<circle cx="${xs[i]+70*s}" cy="${100}" r="7" fill="#b08d57"><animate attributeName="r" values="6;10;6" dur="1.6s" repeatCount="indefinite"/></circle>`:''}`;g.onclick=()=>{show(i);document.querySelector('.fleet').scrollIntoView({behavior:'smooth',block:'center'})};sea.appendChild(g);
+ g.animate([{transform:'translateY(0)'},{transform:'translateY(3px)'},{transform:'translateY(0)'}],{duration:3000+i*400,iterations:Infinity})});
+const VL=$('vlist');vessels.forEach((v,i)=>VL.insertAdjacentHTML('beforeend',`<button class="v" id="v${i}"><b>${v.n}</b><span class="flag ${v.flag}">${v.flag=='due'?'Due soon':'Current'}</span><small>${v.t}</small><small>${v.due}</small></button>`));
+VL.querySelectorAll('.v').forEach((b,i)=>b.onclick=()=>show(i));
+function show(i){const v=vessels[i];VL.querySelectorAll('.v').forEach((b,j)=>b.classList.toggle('on',i==j));$('detail').innerHTML=`<h3>${v.n}</h3><div class="meta">${v.t} · Cyprus flag · client Aegean Bulk Carriers</div><div class="steps">${v.steps.map(s=>`<div class="st ${s[2]}"><b>${s[0]}</b><small>${s[1]}</small></div>`).join('')}</div><div class="docs">${v.docs.map(d=>`<span>${d}.pdf</span>`).join('')}</div>`;$('detail').querySelectorAll('.st').forEach((s,k)=>setTimeout(()=>s.classList.add('in'),80+k*140))}
+show(0);
+// clause finder
+const clauses=[
+ ["1","Definitions","In this Agreement, Sanctioned Person means any person listed on, or owned or controlled by a person listed on, a Sanctions List.",[]],
+ ["12.4","Minimum value","The Borrower shall ensure that the market value of the Vessel is at all times not less than 130 per cent of the Loan. If it falls below, the Borrower shall within 30 days provide additional security or prepay the shortfall.",["minimum value","value","130","security cover"]],
+ ["14.2","Change of control","If any person other than the Guarantor acquires control of the Borrower without the prior written consent of the Lender, the Lender may cancel the Commitment and declare the Loan immediately due.",["change of control","control","sale of shares","owner changes"]],
+ ["15.1","Insurances","The Borrower shall keep the Vessel insured against hull and machinery, war risks and protection and indemnity risks, with the Lender named as first loss payee.",["insurance","insured","p&i","war risk"]],
+ ["15.6","Total loss","If the Vessel becomes a Total Loss, the Borrower shall prepay the Loan in full on the earlier of the date insurance proceeds are received and the date 120 days after the Total Loss.",["total loss","sinks","lost","casualty"]],
+ ["18.3","Sanctions","No Obligor shall become a Sanctioned Person, and the Vessel shall not trade to any sanctioned country or carry any cargo in breach of Sanctions. A breach is an Event of Default with no grace period.",["sanction","sanctioned","embargo","ofac"]],
+ ["21.1","Events of default","Each of the events in this Clause 21 is an Event of Default, including non payment, breach of clause 18.3 and any insolvency of an Obligor.",["default","event of default"]]];
+const P=$('pages');let html='';clauses.forEach((c,i)=>{html+=`<h4>Clause ${c[0]} · ${c[1]}</h4><p class="cl" id="cl${i}">${c[0]}. ${c[2]}</p>`;if(i%2==1)html+=`<span class="pg">Page ${Math.floor(i/2)+12}</span>`});P.innerHTML=`<p style="text-align:center;font-family:'Libre Caslon Display';font-size:22px">Facility Agreement</p><p style="text-align:center;color:#5f6b75;font-size:13px">USD 18,500,000 term loan · MV Kyrenia Star · made up for this concept</p>`+html;
+const qs=[["Sanctions","What happens if the owner is sanctioned?"],["Minimum value","What is the minimum value covenant?"],["Change of control","Can the owner sell its shares?"],["Total loss","What if the vessel is a total loss?"],["Insurance","Who is loss payee on the insurances?"]];
+qs.forEach(q=>$('chips').insertAdjacentHTML('beforeend',`<button>${q[0]}</button>`));
+$('chips').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('chips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));$('q').value=qs[i][1];find(qs[i][1])});
+$('q').addEventListener('keydown',e=>{if(e.key=='Enter')find(e.target.value)});
+function find(q){q=q.toLowerCase();let best=-1,bs=0;clauses.forEach((c,i)=>{let s=0;c[3].forEach(k=>{if(q.includes(k))s+=k.length});if(s>bs){bs=s;best=i}});
+ P.querySelectorAll('.cl').forEach(c=>c.classList.remove('hit'));
+ if(best<0){$('ans').innerHTML='No clause matched. Try sanctions, minimum value, change of control or total loss.';return}
+ const el=$('cl'+best);const top=el.offsetTop-80;P.style.transform=`translateY(${-Math.max(0,top)}px)`;$('lens').textContent=`Clause ${clauses[best][0]} · page ${Math.floor(best/2)+12}`;$('lens').classList.add('on');
+ setTimeout(()=>el.classList.add('hit'),850);
+ const c=clauses[best];$('ans').innerHTML=`<b>Clause ${c[0]}, ${c[1]}</b>${c[2].split('. ')[0]}.<br><small style="color:#5f6b75">Page ${Math.floor(best/2)+12}. A lawyer still reads it. This only finds it.</small>`}
+</script>
+</body>
+</html>
