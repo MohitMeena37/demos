@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Emad Trade House · papers before the ship</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b2236;--teal:#0e5e6f;--sea:#cfe3e4;--paper:#f4f6f2;--amber:#f2b134;--red:#c8413b;--line:#d5ddd8;--mute:#5d6f78}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+.banner{background:var(--ink);color:#cfe3e4;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(40px,5.4vw,74px);line-height:1.02}
+h2{font-size:clamp(32px,3.6vw,48px);line-height:1.05;margin-bottom:14px}
+p.lead{font-size:18px;color:var(--mute);max-width:56ch}
+section{padding:90px 0;border-top:1px solid var(--line)}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:56px 0 70px}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero .lead{margin-top:20px}
+.stats{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+.stats div{font-size:14px;color:var(--mute)}
+.stats b{display:block;font-size:26px;color:var(--ink);font-weight:800}
+#map{width:100%;height:auto;background:#e6efed;border-radius:22px}
+.city text{font:600 12px Manrope;fill:var(--ink)}
+.route{fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round}
+.route.air{stroke-dasharray:3 6}
+.ship{fill:var(--amber);stroke:var(--ink);stroke-width:1.5}
+.pulse{fill:var(--teal);opacity:.25;transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out infinite}
+@keyframes pl{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.6);opacity:0}}
+.maptag{font:600 11px Manrope;fill:#fff}
+/* quote desk */
+.desk{display:grid;grid-template-columns:340px 1fr;gap:28px;margin-top:36px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
+label:first-child{margin-top:0}
+select,input[type=range]{width:100%}
+select{font:500 15px Manrope;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;padding:10px;border:0;background:#fff;font:600 14px Manrope;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff}
+.qty{font-weight:800;font-size:20px}
+.quote{display:flex;flex-direction:column}
+.quote-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.qno{font-size:13px;color:var(--mute)}
+.total{font-family:"Instrument Serif",serif;font-size:58px;line-height:1}
+.stack{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:22px 0 10px;background:#eef2ef}
+.stack div{transition:flex-grow .7s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:13px}
+.legend b{display:block;font-size:16px}
+.docs{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;min-height:44px}
+.doc{padding:9px 14px;border-radius:10px;background:var(--sea);font-weight:700;font-size:13px;transform:translateY(-30px) rotate(-8deg);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.doc.in{transform:none;opacity:1}
+.eta{margin-top:18px;font-size:14px;color:var(--mute)}
+.btn{display:inline-block;padding:12px 18px;border-radius:12px;background:var(--teal);color:#fff;font:700 14px Manrope;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.sent{font-size:14px;color:var(--teal);font-weight:700;margin-left:12px;opacity:0;transition:opacity .4s}
+/* portal */
+.portal{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;margin-top:36px}
+.batches{display:flex;flex-direction:column;gap:10px}
+.batch{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .2s,transform .2s}
+.batch:hover{transform:translateX(4px)}
+.batch.on{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+.batch small{color:var(--mute)}
+.coa{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px 30px;position:relative;min-height:420px;box-shadow:0 18px 40px -24px rgba(11,34,54,.35)}
+.coa h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px}
+.coa .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:13px;margin:14px 0 18px;color:var(--mute)}
+.coa .meta b{color:var(--ink)}
+.coa table{width:100%;border-collapse:collapse;font-size:14px}
+.coa td,.coa th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+.coa th{font-size:12px;color:var(--mute);font-weight:700}
+.coa tr{opacity:0;transform:translateX(-10px);transition:.35s}
+.coa tr.show{opacity:1;transform:none}
+.pass{color:var(--teal);font-weight:800}
+.stamp{position:absolute;right:26px;top:26px;border:3px solid var(--teal);color:var(--teal);font-weight:800;padding:8px 14px;border-radius:8px;transform:rotate(-12deg) scale(2);opacity:0;transition:.35s cubic-bezier(.3,1.6,.5,1)}
+.stamp.on{transform:rotate(-12deg) scale(1);opacity:.9}
+.dlrow{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.dlrow span{font-size:12px;font-weight:700;border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+/* shelf */
+.shelf{margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.row{display:grid;grid-template-columns:220px 1fr 140px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .name b{display:block}
+.row .name small{color:var(--mute)}
+.track{height:14px;background:#eef2ef;border-radius:7px;position:relative;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:7px;background:var(--teal);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.row.near .fill{background:var(--red)}
+.row.near .name b::after{content:" · under 9 months";color:var(--red);font-weight:700;font-size:12px}
+.offer{font:700 13px Manrope;padding:9px 12px;border-radius:10px;border:1px solid var(--ink);background:#fff;cursor:pointer;color:var(--ink)}
+.offer.done{background:var(--teal);border-color:var(--teal);color:#fff}
+.months{font-size:13px;color:var(--mute);text-align:right}
+.flying{position:fixed;padding:6px 10px;background:var(--amber);border-radius:8px;font:700 12px Manrope;pointer-events:none;z-index:50;transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .9s}
+/* close */
+.close{background:var(--ink);color:#e9f1ef;border-radius:26px;padding:56px;margin:90px 0;display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.close h2{color:#fff}
+.close ol{padding-left:22px;display:grid;gap:10px}
+.close .sig{margin-top:22px;color:#9fc3c5;font-size:15px}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media (max-width:900px){.stamp{top:auto;bottom:20px}.coa{padding-bottom:80px}.hero,.desk,.portal,.close{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:8px}.months{text-align:left}.legend{grid-template-columns:repeat(2,1fr)}.close{padding:32px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">A concept by The Beyond Horizon for Emad Trade House. Not affiliated. Every product, price and batch here is sample data.</div>
+<div class="wrap">
+<header class="hero">
+ <div>
+  <h1>The papers reach the buyer <em>before the ship leaves Jebel Ali.</em></h1>
+  <p class="lead">One desk for Emad Trade House. Quotes built in minutes from principal price, freight and margin, every certificate attached, and every batch watched until it is sold.</p>
+  <div class="stats"><div><b>3 regions</b>Middle East, Africa, South Asia</div><div><b>1 desk</b>quote, documents, stock</div></div>
+ </div>
+ <svg id="map" viewBox="0 0 620 440" aria-label="Routes from Jebel Ali to buyer cities">
+  <defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#a9c6c4"/></pattern><radialGradient id="fade" cx="60%" cy="50%" r="65%"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="m"><rect width="620" height="440" fill="url(#fade)"/></mask></defs>
+  <rect width="620" height="440" fill="url(#dots)" mask="url(#m)"/>
+  <g id="routes"></g>
+  <g id="cities"></g>
+  <circle id="ship" class="ship" r="7" cx="410" cy="200"/>
+ </svg>
+</header>
+
+<section id="desk">
+ <h2>Change the enquiry. The quote rebuilds itself.</h2>
+ <p class="lead">Pick a buyer, a material and a quantity. Price, freight, duty and margin stack up, the documents attach, and the quote is ready to send.</p>
+ <div class="desk">
+  <div class="panel">
+   <label for="city">Buyer</label>
+   <select id="city"></select>
+   <label for="mat">Material</label>
+   <select id="mat"></select>
+   <label>Quantity <span class="qty" id="qv">500 kg</span></label>
+   <input type="range" id="qty" min="100" max="5000" step="100" value="500" aria-label="Quantity in kilograms">
+   <label>Freight</label>
+   <div class="seg" role="group" aria-label="Freight mode"><button class="on" data-m="sea">Sea</button><button data-m="air">Air</button></div>
+  </div>
+  <div class="panel quote">
+   <div class="quote-head"><div><div class="qno" id="qno">Quote ETH-Q-2412 · valid 7 days</div><div class="total" id="tot">$0</div></div><div class="qno" id="per"></div></div>
+   <div class="stack" id="stack"><div style="background:#0b2236" id="s1">Principal</div><div style="background:#0e5e6f" id="s2">Freight</div><div style="background:#5d8f95" id="s3">Duty</div><div style="background:#f2b134;color:#0b2236" id="s4">Margin</div></div>
+   <div class="legend"><div>Principal<b id="l1"></b></div><div>Freight<b id="l2"></b></div><div>Duty, insurance<b id="l3"></b></div><div>Margin<b id="l4"></b></div></div>
+   <div class="docs" id="docs"></div>
+   <div class="eta" id="eta"></div>
+   <div style="margin-top:20px"><button class="btn" id="send">Send quote with documents</button><span class="sent" id="sent">Sent to the buyer's purchase and QA teams</span></div>
+   <p class="note">Sample prices for the concept, not market rates.</p>
+  </div>
+ </div>
+</section>
+
+<section id="portal">
+ <h2>The buyer's QA team pulls its own papers.</h2>
+ <p class="lead">No more one email per certificate. Each buyer logs in and opens the batch they bought. Click a batch.</p>
+ <div class="portal">
+  <div class="batches" id="batches"></div>
+  <div class="coa" id="coa"></div>
+ </div>
+</section>
+
+<section id="shelf">
+ <h2>Nothing expires quietly in Jebel Ali.</h2>
+ <p class="lead">Every batch in the warehouse with its months left. Under nine months it turns red, and one click offers it to the buyers who bought it before.</p>
+ <div class="shelf" id="rows"></div>
+</section>
+
+<div class="close">
+ <div>
+  <h2>Built around Emad Trade House</h2>
+  <ol>
+   <li>A quote desk that builds price, freight and margin in minutes</li>
+   <li>COA, MSDS and GMP certificates on every quote</li>
+   <li>A buyer portal where QA teams take their own documents</li>
+   <li>Every batch watched for shelf life, offered before it expires</li>
+  </ol>
+  <p class="sig">A whole team for one hire's salary, on Gulf hours, led by our CTO from IIT Roorkee who writes the code himself.</p>
+ </div>
+ <div>
+  <h2>Next, if you want it</h2>
+  <ol>
+   <li>A principal portal with live regional sales</li>
+   <li>Every exhibition lead followed up the next morning</li>
+   <li>Reorder forecasts from each buyer's usage</li>
+   <li>Batch to dispatch traceability for audits</li>
+  </ol>
+ </div>
+</div>
+</div>
+
+<script>
+const cities=[
+ {n:"Riyadh",x:300,y:170,d:1,mode:"road",days:[4,2]},
+ {n:"Cairo",x:150,y:150,d:2.6,days:[12,3]},
+ {n:"Lagos",x:60,y:330,d:5.2,days:[24,4]},
+ {n:"Nairobi",x:250,y:360,d:3.4,days:[16,3]},
+ {n:"Karachi",x:500,y:200,d:1.6,days:[6,2]},
+ {n:"Dhaka",x:590,y:230,d:3.8,days:[15,3]}];
+const JA={x:410,y:205};
+const mats=[["Paracetamol API",6.4],["Amoxicillin trihydrate",22],["Microcrystalline cellulose",3.1],["HPMC empty capsules (per 1,000)",4.2],["Metformin HCl",5.8]];
+const S="http://www.w3.org/2000/svg";
+const R=document.getElementById('routes'),C=document.getElementById('cities');
+function arc(c){const mx=(JA.x+c.x)/2,my=Math.min(JA.y,c.y)-60-Math.abs(JA.x-c.x)*.15;return `M${JA.x} ${JA.y} Q${mx} ${my} ${c.x} ${c.y}`}
+cities.forEach((c,i)=>{const p=document.createElementNS(S,'path');p.setAttribute('d',arc(c));p.setAttribute('class','route');R.appendChild(p);const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition=`stroke-dashoffset 1.4s ${.3+i*.25}s ease-out`;requestAnimationFrame(()=>requestAnimationFrame(()=>p.style.strokeDashoffset=0));c.path=p;
+ const g=document.createElementNS(S,'g');g.setAttribute('class','city');g.innerHTML=`<circle class="pulse" cx="${c.x}" cy="${c.y}" r="6" style="animation-delay:${i*.4}s"/><circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#0e5e6f"/><text x="${c.x+(c.x>560?-48:8)}" y="${c.y-9}">${c.n}</text>`;C.appendChild(g)});
+const hq=document.createElementNS(S,'g');hq.innerHTML=`<rect x="${JA.x-40}" y="${JA.y+12}" width="80" height="22" rx="6" fill="#0b2236"/><text class="maptag" x="${JA.x}" y="${JA.y+27}" text-anchor="middle">Jebel Ali</text><circle cx="${JA.x}" cy="${JA.y}" r="6" fill="#0b2236"/>`;C.appendChild(hq);
+let active=0,t0=performance.now();const ship=document.getElementById('ship');
+function shipLoop(t){const c=cities[active];const L=c.path.getTotalLength();const k=((t-t0)/2600)%1;const pt=c.path.getPointAtLength(L*k);ship.setAttribute('cx',pt.x);ship.setAttribute('cy',pt.y);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(shipLoop)}
+setTimeout(()=>requestAnimationFrame(shipLoop),1800);
+// quote desk
+const citySel=document.getElementById('city'),matSel=document.getElementById('mat'),qty=document.getElementById('qty');let mode='sea';
+cities.forEach((c,i)=>citySel.add(new Option(`${["Al Noor Pharma","Delta Generics","Ikeja Labs","Rift Health","Indus Formulations","Padma Pharma"][i]}, ${c.n}`,i)));
+mats.forEach((m,i)=>matSel.add(new Option(m[0],i)));
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;build()});
+const fmt=n=>"$"+Math.round(n).toLocaleString('en-US');
+let qn=2412;
+function build(){const c=cities[citySel.value],m=mats[matSel.value],q=+qty.value;active=+citySel.value;t0=performance.now();
+ document.getElementById('qv').textContent=q.toLocaleString()+" kg";
+ const p=m[1]*q,f=(mode=='sea'?0.35:1.9)*q*(0.5+c.d*.25)+180,d=(p+f)*0.05,mg=(p+f+d)*0.12,T=p+f+d+mg;
+ [[p,'s1','l1'],[f,'s2','l2'],[d,'s3','l3'],[mg,'s4','l4']].forEach(([v,s,l])=>{document.getElementById(s).style.flexGrow=v;document.getElementById(l).textContent=fmt(v)});
+ count(document.getElementById('tot'),T);document.getElementById('per').textContent=`${fmt(T/q)} per kg landed`;
+ document.getElementById('qno').textContent=`Quote ETH-Q-${++qn} · valid 7 days`;
+ const days=c.days[mode=='sea'?0:1];document.getElementById('eta').textContent=`${mode=='sea'&&c.n=='Riyadh'?'Road':mode=='sea'?'Sea':'Air'} from Jebel Ali to ${c.n} · about ${days} days door to door`;
+ const docs=document.getElementById('docs');docs.innerHTML='';["COA","MSDS","GMP certificate","Certificate of origin",mode=='air'?"Air waybill draft":"Bill of lading draft"].forEach((n,i)=>{const s=document.createElement('span');s.className='doc';s.textContent=n;docs.appendChild(s);setTimeout(()=>s.classList.add('in'),120+i*110)});
+ document.getElementById('sent').style.opacity=0}
+function count(el,to){const from=+(el.dataset.v||0);el.dataset.v=to;const s=performance.now();(function f(t){const k=Math.min(1,(t-s)/700);el.textContent=fmt(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(s)}
+[citySel,matSel].forEach(e=>e.onchange=build);qty.oninput=build;
+document.getElementById('send').onclick=()=>document.getElementById('sent').style.opacity=1;
+build();
+// portal
+const batches=[
+ {b:"PCM-24-118",m:"Paracetamol API",buyer:"Al Noor Pharma",mf:"Mar 2026",ex:"Feb 2030",rows:[["Description","White crystalline powder","Complies"],["Identification (IR)","Matches reference","Complies"],["Assay (dried basis)","99.0 to 101.0%","99.6%"],["Loss on drying","NMT 0.5%","0.18%"],["Heavy metals","NMT 10 ppm","Below 10 ppm"],["Residue on ignition","NMT 0.1%","0.04%"]]},
+ {b:"AMX-25-041",m:"Amoxicillin trihydrate",buyer:"Delta Generics",mf:"Jan 2026",ex:"Dec 2029",rows:[["Description","White crystalline powder","Complies"],["Water (KF)","11.5 to 14.5%","13.1%"],["Assay (anhydrous)","95.0 to 102.0%","98.7%"],["pH (2 g/L)","3.5 to 5.5","4.6"],["Related substances","Within limits","Complies"],["Microbial count","NMT 1000 cfu/g","Complies"]]},
+ {b:"MCC-25-207",m:"Microcrystalline cellulose",buyer:"Indus Formulations",mf:"May 2026",ex:"Apr 2031",rows:[["Description","White free flowing powder","Complies"],["Particle size D50","45 to 75 µm","58 µm"],["Loss on drying","NMT 7.0%","4.9%"],["Bulk density","0.26 to 0.31 g/mL","0.29 g/mL"],["pH","5.0 to 7.5","6.2"],["Conductivity","NMT 75 µS/cm","31 µS/cm"]]}];
+const B=document.getElementById('batches');
+batches.forEach((x,i)=>{const b=document.createElement('button');b.className='batch';b.innerHTML=`<b>${x.m}</b><small>Batch ${x.b}</small><small>Bought by ${x.buyer}</small><small>Exp ${x.ex}</small>`;b.onclick=()=>showCoa(i);B.appendChild(b)});
+function showCoa(i){const x=batches[i];[...B.children].forEach((e,j)=>e.classList.toggle('on',i==j));
+ document.getElementById('coa').innerHTML=`<h3>Certificate of Analysis</h3><div class="meta"><div>Product <b>${x.m}</b></div><div>Batch <b>${x.b}</b></div><div>Manufactured <b>${x.mf}</b></div><div>Expiry <b>${x.ex}</b></div><div>Supplied to <b>${x.buyer}</b></div><div>Standard <b>Ph. Eur. / USP</b></div></div><table><tr class="show"><th>Test</th><th>Specification</th><th>Result</th></tr>${x.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="pass">${r[2]}</td></tr>`).join('')}</table><div class="dlrow"><span>COA.pdf</span><span>MSDS.pdf</span><span>GMP certificate.pdf</span><span>Stability summary.pdf</span></div><div class="stamp" id="stamp">RELEASED</div>`;
+ const trs=document.querySelectorAll('#coa tr:not(.show)');trs.forEach((t,k)=>setTimeout(()=>t.classList.add('show'),100+k*120));setTimeout(()=>document.getElementById('stamp').classList.add('on'),200+trs.length*120)}
+showCoa(0);
+// shelf
+const stock=[["Metformin HCl","MET-24-033 · 1,200 kg",7,["Indus Formulations","Padma Pharma"]],["Paracetamol API","PCM-24-090 · 3,000 kg",31,[]],["Amoxicillin trihydrate","AMX-24-212 · 600 kg",5,["Delta Generics","Rift Health","Al Noor Pharma"]],["HPMC capsules size 0","CAP-25-011 · 2.4 M",22,[]],["Microcrystalline cellulose","MCC-24-180 · 4,000 kg",8,["Ikeja Labs"]]];
+const rows=document.getElementById('rows');
+stock.forEach(s=>{const near=s[2]<9;const r=document.createElement('div');r.className='row'+(near?' near':'');r.innerHTML=`<div class="name"><b>${s[0]}</b><small>${s[1]}</small></div><div class="track"><div class="fill" data-w="${Math.min(100,s[2]/36*100)}"></div></div><div class="months">${s[2]} months left${near?`<br><button class="offer">Offer to ${s[3].length} past buyer${s[3].length>1?'s':''}</button>`:''}</div>`;rows.appendChild(r);
+ if(near){const btn=r.querySelector('.offer');btn.onclick=()=>{if(btn.classList.contains('done'))return;const rc=btn.getBoundingClientRect();s[3].forEach((n,k)=>{const f=document.createElement('div');f.className='flying';f.textContent=n;f.style.left=rc.left+'px';f.style.top=rc.top+'px';document.body.appendChild(f);requestAnimationFrame(()=>{f.style.transform=`translate(${(k-1)*140}px,-${120+k*30}px)`;f.style.opacity=0});setTimeout(()=>f.remove(),1000)});btn.textContent=`Offered to ${s[3].join(', ')}`;btn.classList.add('done')}}});
+new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)rows.querySelectorAll('.fill').forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%',i*120))}),{threshold:.3}).observe(rows);
+</script>
+</body>
+</html>
