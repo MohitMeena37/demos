@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Uworko · fixed before they arrive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brick:#b5532f;--brick2:#c9683f;--plaster:#f3ead8;--char:#24201c;--orange:#ff7a1a;--pink:#e58a8a;--green:#2f8a4e;--mute:#73685c;--line:#e0d4bd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:Hind,system-ui,sans-serif;background:var(--plaster);color:var(--char);line-height:1.5;font-size:17px}
+.banner{background:var(--char);color:#f3ead8;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(42px,5.8vw,80px);line-height:.98;font-weight:800}
+h2{font-size:clamp(32px,3.6vw,46px);line-height:1.05;font-weight:700;margin-bottom:10px}
+.lead{font-size:19px;color:var(--mute);max-width:56ch}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;padding:60px 0 40px}
+.hero .lead{margin-top:18px}
+#wall{width:100%;height:auto;display:block}
+.brick{fill:var(--brick);transform-box:fill-box;transform-origin:center bottom}
+.brick.alt{fill:var(--brick2)}
+section{padding:70px 0}
+.book{display:grid;grid-template-columns:360px 1fr;gap:26px;margin-top:30px}
+.card{background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:24px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+label:first-child{margin-top:0}
+select{width:100%;font:500 16px Hind;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--char)}
+input[type=range]{width:100%;accent-color:var(--brick)}
+.price{font-family:"Bricolage Grotesque";font-weight:800;font-size:60px;line-height:1}
+.pl{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
+.lines{margin-top:16px;border-top:1px dashed var(--line)}
+.lines div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.fixed{display:inline-block;background:var(--char);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:99px}
+.btn{display:inline-block;margin-top:18px;padding:14px 22px;border-radius:14px;border:0;background:var(--brick);color:#fff;font:700 17px Hind;cursor:pointer}
+.match{display:none;margin-top:20px;gap:14px;grid-template-columns:1fr 1fr}
+.match.on{display:grid}
+.w{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:#fff;border:2px solid var(--green)}
+.w.backup{border:1px dashed var(--line)}
+.face{width:52px;height:52px;border-radius:16px;background:linear-gradient(160deg,#e9c9a6,#b98b62);flex:none;position:relative;overflow:hidden}
+.face::after{content:"";position:absolute;left:12px;bottom:-6px;width:28px;height:24px;border-radius:50% 50% 0 0;background:#6b4a2e}
+.w b{display:block}
+.w small{color:var(--mute)}
+.steps{display:flex;gap:6px;margin-top:20px}
+.steps span{flex:1;height:8px;border-radius:4px;background:var(--line);transition:background .4s}
+.steps span.on{background:var(--green)}
+.slab{font-size:14px;color:var(--mute);margin-top:6px}
+/* worker app */
+.worker{background:var(--brick);color:#fff}
+.worker .lead{color:#f6dccd}
+.wgrid{display:grid;grid-template-columns:360px 1fr;gap:50px;align-items:center;margin-top:30px}
+.phone{background:var(--char);border-radius:40px;padding:12px}
+.screen{background:#fffdf8;color:var(--char);border-radius:30px;padding:20px 16px;min-height:560px;position:relative;overflow:hidden}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;width:max-content;margin-left:auto}
+.lang button{border:0;background:#fff;padding:6px 14px;font:600 14px Hind;cursor:pointer;color:var(--char)}
+.lang button.on{background:var(--char);color:#fff}
+.earn{margin:14px 0;padding:16px;border-radius:18px;background:var(--plaster)}
+.earn b{display:block;font-family:"Bricolage Grotesque";font-weight:800;font-size:38px;line-height:1.05}
+.job{padding:16px;border-radius:18px;border:2px solid var(--char);transition:.4s}
+.job.taken{border-color:var(--green);background:#eef7f1}
+.job h4{font-family:"Bricolage Grotesque";font-size:21px;line-height:1.1}
+.job .meta{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.job .amt{font-family:"Bricolage Grotesque";font-weight:800;font-size:28px}
+.jb{display:flex;gap:8px;margin-top:10px}
+.jb button{flex:1;padding:12px;border-radius:12px;border:0;font:700 16px Hind;cursor:pointer}
+.acc{background:var(--green);color:#fff}
+.done{background:var(--orange);color:#fff}
+.jb button:disabled{opacity:.35;cursor:default}
+.upi{position:absolute;left:16px;right:16px;bottom:16px;padding:14px;border-radius:16px;background:var(--green);color:#fff;font-weight:600;transform:translateY(130%);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.upi.on{transform:none}
+.badge{pointer-events:none;position:absolute;right:26px;bottom:96px;width:120px;height:120px;border-radius:50%;border:4px double var(--brick);color:var(--brick);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:800 15px "Bricolage Grotesque";line-height:1.1;background:#fffdf8;transform:scale(2.4) rotate(-20deg);opacity:0;transition:.45s cubic-bezier(.3,1.6,.5,1)}
+.badge small{font:600 11px Hind}
+.badge.on{transform:scale(1) rotate(-12deg);opacity:1}
+.skills{display:flex;flex-direction:column;gap:14px}
+.skill{background:rgba(255,255,255,.1);border-radius:16px;padding:16px 18px}
+.skill b{font-family:"Bricolage Grotesque";font-size:20px}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.2);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--orange);border-radius:5px;transition:width .8s}
+.close{background:var(--char);color:#fff;border-radius:28px;padding:54px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin:70px 0}
+.close ol{padding-left:22px;display:grid;gap:9px;color:#e8ddca}
+.close .sig{margin-top:20px;color:var(--orange)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media (max-width:900px){.hero,.book,.wgrid,.close{grid-template-columns:1fr}.match.on{grid-template-columns:1fr}.close{padding:30px}.phone{max-width:340px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">A concept by The Beyond Horizon for Uworko. Not affiliated. Rates, workers and jobs here are sample data.</div>
+<div class="wrap">
+<header class="hero">
+ <div>
+  <h1>The price is fixed before the mason arrives.</h1>
+  <p class="lead">Uworko for Jaipur. The customer books from a standard rate card, the worker sees the same number, and every good job adds to his record.</p>
+ </div>
+ <svg id="wall" viewBox="0 0 520 300" aria-hidden="true"></svg>
+</header>
+
+<section style="padding-top:30px">
+ <h2>Book a mason in Mansarovar.</h2>
+ <p class="lead">Pick the work and the size. The price is worked out from the Jaipur rate card and shown before anyone is sent.</p>
+ <div class="book">
+  <div class="card">
+   <label for="job">Work</label>
+   <select id="job"></select>
+   <label>Size <span id="qv" style="font-weight:700"></span></label>
+   <input type="range" id="q" min="20" max="600" step="10" value="120" aria-label="Size">
+   <label for="loc">Where</label>
+   <select id="loc"><option>Mansarovar</option><option>Vaishali Nagar</option><option>Malviya Nagar</option><option>Jagatpura</option><option>Sanganer</option></select>
+   <label for="when">When</label>
+   <select id="when"><option>Tomorrow, 9 am</option><option>Today, 2 pm</option><option>Sunday, 8 am</option></select>
+  </div>
+  <div class="card">
+   <div class="pl"><div><span class="fixed">Fixed price</span><div class="price" id="price">₹0</div></div><div class="slab" id="days"></div></div>
+   <div class="lines" id="lines"></div>
+   <button class="btn" id="bookB">Book at this price</button>
+   <div class="steps" id="steps"><span></span><span></span><span></span><span></span></div>
+   <div class="slab" id="stepT">Booked · Worker on the way · Arrived · Done</div>
+   <div class="match" id="match">
+    <div class="w"><div class="face"></div><div><b>Ramesh Saini</b><small>Mason · 11 years · 4.8 from 64 jobs · ID verified</small></div></div>
+    <div class="w backup"><div class="face" style="filter:hue-rotate(20deg)"></div><div><b>Suresh Kumawat</b><small>Backup on call if Ramesh cannot come</small></div></div>
+   </div>
+  </div>
+ </div>
+ <p class="note">Sample Jaipur rates for the concept.</p>
+</section>
+</div>
+
+<section class="worker">
+ <div class="wrap">
+  <h2 style="color:#fff">The worker sees the same number. In Hindi.</h2>
+  <p class="lead">Ramesh's phone. Take the job, finish it, and the money lands on UPI the same day. Every job well done goes on his record.</p>
+  <div class="wgrid">
+   <div class="phone"><div class="screen">
+    <div class="lang"><button data-l="hi" class="on">हिंदी</button><button data-l="en">English</button></div>
+    <div class="earn"><span data-t="today">आज की कमाई</span><b id="earn" data-v="1400">₹1,400</b></div>
+    <div class="job" id="jobcard">
+     <h4 data-t="jobt">टाइल लगाना, 120 वर्ग फुट</h4>
+     <div class="meta" data-t="jobm">मानसरोवर · 3.2 किमी · कल सुबह 9 बजे</div>
+     <div class="amt" id="jamt">₹4,560</div>
+     <div class="meta" data-t="fix">पक्की रकम, ग्राहक ने पहले ही मान ली</div>
+     <div class="jb"><button class="acc" id="acc" data-t="acc">काम लें</button><button class="done" id="dn" disabled data-t="dn">काम पूरा</button></div>
+    </div>
+    <div class="badge" id="badge"><span data-t="b1">टाइल</span><span>50</span><small data-t="b2">काम पूरे</small></div>
+    <div class="upi" id="upi"></div>
+   </div></div>
+   <div class="skills">
+    <div class="skill"><b data-t="s1">Tile fixing</b><div class="bar"><i id="sk1" style="width:82%"></i></div><small id="skc">49 jobs · 4.8</small></div>
+    <div class="skill"><b>Brick work</b><div class="bar"><i style="width:64%"></i></div><small>31 jobs · 4.7</small></div>
+    <div class="skill"><b>Plaster</b><div class="bar"><i style="width:40%"></i></div><small>18 jobs · 4.9</small></div>
+    <p style="color:#f6dccd">Ten years of skill stop living only in his memory. The record goes with him to every customer and contractor.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="wrap">
+<div class="close">
+ <div>
+  <h2>Built for Uworko</h2>
+  <ol>
+   <li>A standard Jaipur rate card, price fixed before anyone arrives</li>
+   <li>Verified workers with years, ratings and a backup on call</li>
+   <li>A worker app in Hindi and English with same day UPI</li>
+   <li>Skill records that grow with every job</li>
+  </ol>
+  <p class="sig">We are in Ajmer, two hours from Jaipur. A whole team for one hire's salary, led by our CTO from IIT Roorkee who writes the code himself.</p>
+ </div>
+ <div>
+  <h2>Later</h2>
+  <ol>
+   <li>Crew booking for contractors</li>
+   <li>A skill passport with photos of past work</li>
+   <li>Materials delivered with the booking</li>
+   <li>The same model in every Rajasthan city</li>
+  </ol>
+ </div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),fmt=n=>"₹"+Math.round(n).toLocaleString('en-IN');
+// hero wall builds brick by brick, then loops
+const wall=$('wall');const rows=9,bw=52,bh=24;let bricks=[];
+for(let r=0;r<rows;r++){const off=r%2?-bw/2:0;for(let c=0;c<11;c++){const x=off+c*(bw+4),y=300-(r+1)*(bh+4);if(x<-bw/2||x>520)continue;const w=Math.min(bw,520-Math.max(0,x));const rr=document.createElementNS('http://www.w3.org/2000/svg','rect');rr.setAttribute('x',Math.max(0,x));rr.setAttribute('y',y);rr.setAttribute('width',x<0?bw+x:w);rr.setAttribute('height',bh);rr.setAttribute('rx',3);rr.setAttribute('class','brick'+((r+c)%3==0?' alt':''));rr.style.opacity=0;rr.style.transform='translateY(-40px)';rr.style.transition='transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s';wall.appendChild(rr);bricks.push(rr)}}
+function buildWall(){bricks.forEach(b=>{b.style.opacity=0;b.style.transform='translateY(-40px)'});bricks.forEach((b,i)=>setTimeout(()=>{b.style.opacity=1;b.style.transform='none'},200+i*45))}
+buildWall();setInterval(buildWall,bricks.length*45+5000);
+// booking
+const jobs=[["Tile fixing","sq ft",38,1,"Mason"],["Brick wall","sq ft",62,2,"Mason"],["Wall plaster","sq ft",24,1,"Mason"],["Bathroom waterproofing","sq ft",55,2,"Mason"],["Electric points","points",180,0,"Electrician"]];
+jobs.forEach((j,i)=>$('job').add(new Option(j[0],i)));
+function calc(){const j=jobs[$('job').value];let q=+$('q').value;if(j[1]=='points'){$('q').max=40;$('q').min=2;$('q').step=1;if(q>40){q=12;$('q').value=12}}else{$('q').max=600;$('q').min=20;$('q').step=10;if(q<20){q=120;$('q').value=120}}
+ $('qv').textContent=q+" "+j[1];const lab=q*j[2],visit=150,fee=Math.round(lab*.08),tot=lab+visit+fee;const days=Math.max(1,Math.ceil(q/(j[1]=='points'?15:120)));
+ $('lines').innerHTML=`<div><span>Labour, ${q} ${j[1]} at ₹${j[2]}</span><b>${fmt(lab)}</b></div><div><span>Visit and tools</span><b>${fmt(visit)}</b></div><div><span>Uworko fee</span><b>${fmt(fee)}</b></div><div><span>Material</span><b>Customer buys, or add from a dealer</b></div>`;
+ count($('price'),tot);$('days').textContent=`About ${days} day${days>1?'s':''} for one ${j[4].toLowerCase()} in ${$('loc').value}`;
+ $('jamt').textContent=fmt(lab+visit);}
+function count(e,to){const f=+(e.dataset.v||0);e.dataset.v=to;const s=performance.now();(function k(t){const p=Math.min(1,(t-s)/600);e.textContent=fmt(f+(to-f)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(k)})(s)}
+['job','q','loc','when'].forEach(i=>$(i).addEventListener('input',calc));calc();
+$('bookB').onclick=()=>{$('match').classList.add('on');const s=[...$('steps').children];s.forEach(x=>x.classList.remove('on'));s.forEach((x,i)=>setTimeout(()=>x.classList.add('on'),300+i*700));$('bookB').textContent='Booked. Ramesh is confirmed.'};
+// worker app
+const T={hi:{today:"आज की कमाई",jobt:"टाइल लगाना, 120 वर्ग फुट",jobm:"मानसरोवर · 3.2 किमी · कल सुबह 9 बजे",fix:"पक्की रकम, ग्राहक ने पहले ही मान ली",acc:"काम लें",dn:"काम पूरा",b1:"टाइल",b2:"काम पूरे",upi:"UPI पर आया"},en:{today:"Earned today",jobt:"Tile fixing, 120 sq ft",jobm:"Mansarovar · 3.2 km · tomorrow 9 am",fix:"Fixed amount, already agreed by the customer",acc:"Take job",dn:"Job done",b1:"Tile",b2:"jobs done",upi:"Received on UPI"}};
+let lang='hi';document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('.screen [data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]);if($('upi').classList.contains('on'))$('upi').textContent=`${T[lang].upi} ${$('jamt').textContent}`});
+$('acc').onclick=()=>{$('jobcard').classList.add('taken');$('acc').disabled=true;$('dn').disabled=false};
+$('dn').onclick=()=>{$('dn').disabled=true;const amt=+$('jamt').textContent.replace(/[^\d]/g,'');count($('earn'),1400+amt);$('upi').textContent=`${T[lang].upi} ${$('jamt').textContent}`;$('upi').classList.add('on');setTimeout(()=>$('badge').classList.add('on'),600);$('sk1').style.width='84%';$('skc').textContent='50 jobs · 4.8'};
+</script>
+</body>
+</html>
