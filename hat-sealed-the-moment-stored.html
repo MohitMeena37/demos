@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Evidence vault · concept for HAT Law Firm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#6d1a36;--sand:#efe6d8;--gold:#b8913a;--ink:#1f1a1c;--mute:#6f6568;--line:#e0d5c4;--green:#2e6e4f;--red:#b13a2c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.55}
+.banner{background:var(--maroon);color:#f3e6ea;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:Spectral,serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(40px,5.2vw,72px);line-height:1.05}
+h1 em{color:var(--maroon)}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.1;margin-bottom:10px}
+.lead{font-size:18px;color:var(--mute);max-width:58ch}
+header{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:60px 0 30px}
+header .lead{margin-top:16px}
+.seal{width:100%;max-width:380px;margin:0 auto;display:block}
+section{padding:60px 0}
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.paper{background:#fffdf8;border:1px solid var(--line);border-radius:6px;padding:28px 30px;position:relative;box-shadow:0 18px 40px -26px rgba(109,26,54,.45);min-height:380px}
+.paper h3{font-family:Spectral,serif;font-weight:600;font-size:20px;margin-bottom:10px}
+.paper p{font-family:Spectral,serif;font-size:16px;margin-bottom:8px}
+.paper .amt{background:#fbf0d9;padding:0 4px;border-radius:3px}
+.wax{position:absolute;right:22px;bottom:22px;width:92px;height:92px;opacity:0;transform:scale(2.2) rotate(-25deg);transition:.5s cubic-bezier(.3,1.6,.5,1)}
+.wax.on{opacity:1;transform:scale(1) rotate(-8deg)}
+.side{display:flex;flex-direction:column;gap:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.box b.t{display:block;font-weight:600;margin-bottom:6px}
+.hash{font:500 13px "IBM Plex Mono",monospace;word-break:break-all;color:var(--maroon);min-height:40px}
+.btn{padding:12px 18px;border-radius:12px;border:0;background:var(--maroon);color:#fff;font:600 15px "IBM Plex Sans";cursor:pointer}
+.btn.ghost{background:#fff;color:var(--maroon);border:1px solid var(--maroon)}
+.trail{font-size:14px}
+.trail div{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);animation:in .4s ease-out}
+.trail time{color:var(--mute);font-size:12px}
+@keyframes in{from{opacity:0;transform:translateY(-5px)}}
+.verify{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}
+.copy{background:#fffdf8;border:1px dashed var(--mute);border-radius:6px;padding:24px 26px;font-family:Spectral,serif}
+.copy input{font:inherit;font-size:16px;width:120px;border:0;border-bottom:2px solid var(--gold);background:transparent;text-align:center}
+.result{border-radius:16px;padding:22px;background:#fff;border:1px solid var(--line);transition:.3s}
+.result.pass{border-color:var(--green);background:#eef6f1}
+.result.fail{border-color:var(--red);background:#fbecea}
+.result b.big{display:block;font-family:Spectral,serif;font-size:30px;line-height:1.1;margin-bottom:8px}
+.cmp{font:500 12px "IBM Plex Mono",monospace;word-break:break-all}
+.cmp span.x{background:#f3c9c3}
+.room{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+.lang{display:flex;gap:6px;margin-bottom:16px}
+.lang button{padding:8px 14px;border-radius:99px;border:1px solid var(--maroon);background:#fff;color:var(--maroon);font:600 14px "IBM Plex Sans";cursor:pointer}
+.lang button.on{background:var(--maroon);color:#fff}
+.matter{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;transition:opacity .25s}
+.matter div{padding:16px;border-radius:14px;background:var(--sand)}
+.matter b{display:block;font-size:18px}
+.matter small{color:var(--mute)}
+[dir=rtl] .matter{text-align:right}
+.close{background:var(--maroon);color:#fff;border-radius:26px;padding:54px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin:30px 0 80px}
+.close ol{padding-left:22px;display:grid;gap:9px;color:#f1dfe5}
+.close .sig{margin-top:20px;color:#f0cf8a}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media (max-width:900px){header,.vault,.verify,.close{grid-template-columns:1fr}.matter{grid-template-columns:1fr}.close{padding:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">A concept by The Beyond Horizon for HAT Law Firm. Not affiliated. The contract and matters here are made up. Not legal advice.</div>
+<div class="wrap">
+<header>
+ <div>
+  <h1>A record that stays <em>exactly</em> as it was stored.</h1>
+  <p class="lead">An evidence vault for HAT's clients. Every document gets a fingerprint and a time the moment it is stored, every view is logged, and any copy can be checked against the original in a second.</p>
+ </div>
+ <svg class="seal" id="hseal" viewBox="0 0 300 300" aria-hidden="true"></svg>
+</header>
+
+<section style="padding-top:20px">
+ <h2>Store a contract. Watch it get sealed.</h2>
+ <p class="lead">The fingerprint below is computed live in your browser from the document text. Change one character and it changes completely.</p>
+ <div class="vault">
+  <div class="paper" id="paper">
+   <h3>Supply Agreement · made up for this concept</h3>
+   <p>This Agreement is made on 4 March 2026 between Al Wadi Steel Trading W.L.L. (the Supplier) and Doha Coastal Construction Co. (the Buyer).</p>
+   <p>1. The Supplier shall deliver 2,400 tonnes of reinforcement steel to the Buyer's site in Lusail by 30 June 2026.</p>
+   <p>2. The price is QAR <span class="amt">6,840,000</span>, payable in three instalments against delivery notes.</p>
+   <p>3. Late delivery carries liquidated damages of 0.5 percent of the price per week, capped at 10 percent.</p>
+   <p>4. This Agreement is governed by the laws of the State of Qatar.</p>
+   <svg class="wax" id="wax" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#6d1a36"/><circle cx="50" cy="50" r="34" fill="none" stroke="#b8913a" stroke-width="2"/><text x="50" y="47" text-anchor="middle" fill="#f0cf8a" font-family="Spectral" font-size="14" font-weight="600">SEALED</text><text x="50" y="63" text-anchor="middle" fill="#f0cf8a" font-family="IBM Plex Sans" font-size="9" id="waxt">HAT VAULT</text></svg>
+  </div>
+  <div class="side">
+   <div class="box"><b class="t">Fingerprint (SHA-256)</b><div class="hash" id="h">Not stored yet</div><div class="note" id="ts"></div></div>
+   <button class="btn" id="store">Store in the vault</button>
+   <div class="box trail" id="trail"><b class="t">Audit trail</b></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:10px">
+ <h2>Someone sends a copy. Is it the same?</h2>
+ <p class="lead">Change the price in the copy below, even by one digit, then verify it against the sealed original.</p>
+ <div class="verify">
+  <div class="copy"><p>Copy received by email, clause 2</p><p style="margin-top:10px">The price is QAR <input id="camt" value="6,840,000" aria-label="Price in the copy">, payable in three instalments against delivery notes.</p><button class="btn ghost" id="ver" style="margin-top:18px">Verify against the vault</button></div>
+  <div class="result" id="res"><b class="big">Store the original first</b><div class="cmp" id="cmp"></div></div>
+ </div>
+</section>
+
+<section style="padding-top:10px">
+ <h2>The client room, in Arabic or English.</h2>
+ <div class="room">
+  <div class="lang"><button class="on" data-l="en">English</button><button data-l="ar">العربية</button></div>
+  <div id="rm"></div>
+ </div>
+</section>
+
+<div class="close">
+ <div>
+  <h2 style="color:#fff">Built for HAT</h2>
+  <ol>
+   <li>An evidence vault that seals each document's fingerprint and time</li>
+   <li>An audit trail of who uploaded, viewed and shared it</li>
+   <li>Instant verification that a copy matches the original</li>
+   <li>A bilingual client room for every matter</li>
+  </ol>
+  <p class="sig">A whole team for one hire's salary on Gulf hours, led by our CTO from IIT Roorkee who writes the code himself.</p>
+ </div>
+ <div>
+  <h2 style="color:#fff">Later</h2>
+  <ol>
+   <li>A signing room that stores and seals in one step</li>
+   <li>Arabic and English drafting side by side</li>
+   <li>Matter rooms per client</li>
+   <li>Hosting in Qatar where required</li>
+  </ol>
+ </div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+// hero seal: rotating ring of hash characters around a wax seal
+const hs=$('hseal');const hex='0123456789abcdef';let ring='';for(let i=0;i<64;i++)ring+=hex[Math.floor(Math.random()*16)];
+hs.innerHTML=`<defs><path id="circ" d="M150 150 m-118 0 a118 118 0 1 1 236 0 a118 118 0 1 1 -236 0"/></defs><g id="rot"><text font-family="IBM Plex Mono" font-size="13.4" fill="#6d1a36" letter-spacing="2.2"><textPath href="#circ" id="rtext">${ring}</textPath></text></g><circle cx="150" cy="150" r="92" fill="#6d1a36"/><circle cx="150" cy="150" r="74" fill="none" stroke="#b8913a" stroke-width="2.5"/><path d="M150 96 l12 24 26 4 -19 18 5 26 -24 -13 -24 13 5 -26 -19 -18 26 -4z" fill="#b8913a"/><text x="150" y="214" text-anchor="middle" font-family="Spectral" font-size="15" fill="#f0cf8a" letter-spacing="3">SEALED</text>`;
+let ang=0;(function spin(){ang=(ang+.08)%360;$('rot').setAttribute('transform',`rotate(${ang} 150 150)`);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(spin)})();
+setInterval(()=>{const t=$('rtext').textContent.split('');const i=Math.floor(Math.random()*64);t[i]=hex[Math.floor(Math.random()*16)];$('rtext').textContent=t.join('')},120);
+// hashing
+async function sha(txt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const docText=()=>$('paper').innerText.replace(/SEALED|HAT VAULT/g,'').trim();
+let stored=null,storedAt=null;
+function trail(t){const d=new Date();$('trail').insertAdjacentHTML('beforeend',`<div><time>${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</time><span>${t}</span></div>`)}
+function scramble(el,final){let n=0;const iv=setInterval(()=>{el.textContent=final.split('').map((c,i)=>i<n?c:hex[Math.floor(Math.random()*16)]).join('');n+=3;if(n>final.length){clearInterval(iv);el.textContent=final}},20)}
+$('store').onclick=async()=>{if(stored)return;stored=await sha(docText());storedAt=new Date();scramble($('h'),stored);$('ts').textContent='Stored '+storedAt.toLocaleString();setTimeout(()=>$('wax').classList.add('on'),700);
+ $('store').textContent='Stored and sealed';$('store').disabled=true;trail('Uploaded by Associate, matter AWS 2026 014');setTimeout(()=>trail('Fingerprint and time sealed'),500);setTimeout(()=>trail('Viewed by Client, Doha Coastal Construction'),1600);setTimeout(()=>trail('Shared with opposing counsel, view only'),2600);
+ $('res').innerHTML='<b class="big">Ready to verify</b><div class="cmp">Change the price in the copy, then press verify.</div>';$('res').className='result'};
+$('ver').onclick=async()=>{if(!stored){$('res').innerHTML='<b class="big">Store the original first</b>';return}
+ const copy=docText().replace('6,840,000',$('camt').value.trim());const h=await sha(copy);const same=h===stored;
+ const diff=h.split('').map((c,i)=>c===stored[i]?c:`<span class="x">${c}</span>`).join('');
+ $('res').className='result '+(same?'pass':'fail');
+ $('res').innerHTML=same?`<b class="big">Matches the original</b><div class="cmp">${h}</div><p class="note">Identical to the document sealed on ${storedAt.toLocaleString()}.</p>`:`<b class="big">Does not match</b><div class="cmp">Copy ${diff}</div><div class="cmp" style="margin-top:6px;color:#6f6568">Vault ${stored}</div><p class="note">The copy differs from what was sealed. Clause 2 was changed.</p>`;
+ trail(same?'Copy verified, matches':'Copy verified, does not match')};
+// client room
+const R={en:{dir:'ltr',items:[["Al Wadi Steel v Doha Coastal","Commercial dispute · 14 sealed documents","Next hearing 12 Jan 2027"],["Lusail warehouse lease","Real estate · 6 sealed documents","Renewal notice due 1 Feb 2027"],["Heritage collection loan","Art and heritage · 9 sealed documents","Insurance certificate uploaded today"]]},
+ ar:{dir:'rtl',items:[["الوادي للصلب ضد الدوحة الساحلية","نزاع تجاري · 14 مستنداً مختوماً","الجلسة القادمة 12 يناير 2027"],["عقد إيجار مستودع لوسيل","عقارات · 6 مستندات مختومة","إشعار التجديد في 1 فبراير 2027"],["إعارة مجموعة تراثية","الفن والتراث · 9 مستندات مختومة","تم رفع شهادة التأمين اليوم"]]}};
+function room(l){const r=R[l];$('rm').setAttribute('dir',r.dir);$('rm').innerHTML=`<div class="matter">${r.items.map(i=>`<div><b>${i[0]}</b><small>${i[1]}</small><br><small>${i[2]}</small></div>`).join('')}</div>`}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x==b));room(b.dataset.l)});room('en');
+</script>
+</body>
+</html>
