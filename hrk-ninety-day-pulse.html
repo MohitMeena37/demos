@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HRK Workforce · the ninety day pulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3b1f4a;--coral:#ff6b5b;--mint:#2fa77c;--cream:#fbf7f2;--ink:#231a29;--mute:#6f6575;--line:#e6dde3;--amber:#f2a93b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:"Schibsted Grotesk",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+.banner{background:var(--plum);color:#eadff0;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:"Young Serif",serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(40px,5.4vw,74px);line-height:1.03}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.08;margin-bottom:10px}
+.lead{font-size:18px;color:var(--mute);max-width:58ch}
+/* hero pulse */
+.hero{background:var(--plum);color:#fff;padding:60px 0 0;overflow:hidden}
+.hero .lead{color:#d9c9e3;margin-top:16px}
+.hero h1 em{color:var(--coral);font-style:normal}
+#ecg{display:block;width:100%;height:220px;margin-top:30px}
+section{padding:70px 0}
+/* shortlist */
+.sl{display:grid;grid-template-columns:320px 1fr;gap:26px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+label{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin:14px 0 4px}
+label:first-of-type{margin-top:0}
+input[type=range]{width:100%;accent-color:var(--plum)}
+select{width:100%;font:500 15px "Schibsted Grotesk";padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;background:#fff;color:var(--ink)}
+.cands{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cand{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;transition:border-color .3s,box-shadow .3s}
+.cand.top{border-color:var(--mint);box-shadow:0 0 0 4px rgba(47,167,124,.14)}
+.ring{width:96px;height:96px;margin:0 auto 8px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 26px "Young Serif"}
+.cand h4{font-size:16px}
+.cand small{display:block;color:var(--mute);font-size:13px}
+.why{margin-top:8px;font-size:12px;color:var(--plum);font-weight:600;min-height:18px}
+.send{margin-top:16px;padding:13px 18px;border-radius:12px;border:0;background:var(--plum);color:#fff;font:600 15px "Schibsted Grotesk";cursor:pointer}
+.sent{margin-left:10px;color:var(--mint);font-weight:600;opacity:0;transition:.3s}
+/* pulse board */
+.board{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:28px}
+.prow{display:grid;grid-template-columns:200px 1fr 150px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border:0}
+.prow b{display:block}
+.prow small{color:var(--mute)}
+.line{height:54px}
+.line svg{width:100%;height:100%}
+.tag{font-size:13px;font-weight:600;padding:6px 10px;border-radius:99px;text-align:center}
+.ok{background:#e2f4ec;color:#176b4d}
+.risk{background:#ffe5e1;color:#a5281b;cursor:pointer;border:0;font:600 13px "Schibsted Grotesk"}
+.saved{background:#fff1d8;color:#7a4c00}
+.days{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);padding:0 166px 0 216px}
+.panel{display:none;margin-top:16px;padding:18px;border-radius:16px;background:var(--cream);border:1px dashed var(--plum)}
+.panel.on{display:block;animation:pop .4s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+.panel ul{margin:8px 0 12px 18px}
+.panel button{padding:10px 16px;border-radius:10px;border:0;background:var(--coral);color:#fff;font:600 14px "Schibsted Grotesk";cursor:pointer}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.score div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.score b{display:block;font:400 38px "Young Serif";line-height:1.1}
+.score small{color:var(--mute)}
+.close{background:var(--plum);color:#fff;border-radius:28px;padding:54px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin:30px 0 80px}
+.close ol{padding-left:22px;display:grid;gap:9px;color:#e3d6ea}
+.close .sig{margin-top:20px;color:var(--coral)}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media (max-width:900px){.sl,.close{grid-template-columns:1fr}.cands{grid-template-columns:1fr 1fr}.prow{grid-template-columns:1fr;gap:6px}.days{display:none}.score{grid-template-columns:1fr 1fr}.close{padding:30px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">A concept by The Beyond Horizon for HRK Workforce. Not affiliated. Candidates, clients and numbers here are sample data.</div>
+<header class="hero">
+ <div class="wrap">
+  <h1>Hire, retain, productive, engaged. <em>Prove all four</em> to every client.</h1>
+  <p class="lead">Clients usually only see the first word, CVs by email. This shows them all four, and warns HRK before a placed person quits in week six.</p>
+ </div>
+ <svg id="ecg" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+</header>
+
+<div class="wrap">
+<section>
+ <h2>A shortlist the client can answer in hours.</h2>
+ <p class="lead">Pick the role and tell it what matters most. Every candidate's match moves at once, with the reason written under it.</p>
+ <div class="sl">
+  <div class="card">
+   <select id="role"><option value="0">Accounts executive, Ahmedabad</option><option value="1">Plant supervisor, Sanand</option><option value="2">Inside sales, remote</option></select>
+   <label>Experience <span id="w0v"></span></label><input type="range" id="w0" min="0" max="10" value="6">
+   <label>Notice period <span id="w1v"></span></label><input type="range" id="w1" min="0" max="10" value="8">
+   <label>Salary fit <span id="w2v"></span></label><input type="range" id="w2" min="0" max="10" value="5">
+   <label>Distance from site <span id="w3v"></span></label><input type="range" id="w3" min="0" max="10" value="4">
+   <button class="send" id="send">Send shortlist to client</button><span class="sent" id="sent">Sent. Client opened it.</span>
+  </div>
+  <div class="cands" id="cands"></div>
+ </div>
+ <p class="note">Sample candidates.</p>
+</section>
+
+<section style="padding-top:20px">
+ <h2>Every placed person, every day, for ninety days.</h2>
+ <p class="lead">Check ins at day 7, 30, 60 and 90 build a pulse for each placement. When one goes flat, HRK calls before the resignation. Press the red one.</p>
+ <div class="board">
+  <div class="days"><span>Day 1</span><span>Day 90</span></div>
+  <div id="rows"></div>
+  <div class="panel" id="panel">
+   <b>Nirav Shah · Accounts executive at a sample client · day 34</b>
+   <ul><li>Day 30 check in: "Manager changes my targets every week"</li><li>Logged in late 6 of the last 10 days</li><li>Opened two job sites this week</li></ul>
+   <button id="act">Book a three way call with the manager</button>
+  </div>
+ </div>
+ <div class="score" id="score"><div><small>Placed this quarter</small><b>42</b></div><div><small>Still in role at day 90</small><b id="ret">88%</b></div><div><small>At risk now</small><b id="atr">1</b></div><div><small>Free replacements saved</small><b id="sav">3</b></div></div>
+</section>
+
+<div class="close">
+ <div>
+  <h2 style="color:#fff">Built for HRK</h2>
+  <ol>
+   <li>A shortlist portal clients reply to in hours</li>
+   <li>Interviews booked onto the client's calendar with WhatsApp confirmations</li>
+   <li>Check ins at day 7, 30, 60 and 90 for every placement</li>
+   <li>At risk placements flagged before the resignation</li>
+  </ol>
+  <p class="sig">A whole team for one hire's salary, led by our CTO from IIT Roorkee who writes the code himself.</p>
+ </div>
+ <div>
+  <h2 style="color:#fff">Later</h2>
+  <ol>
+   <li>A quarterly retention scorecard for every client</li>
+   <li>A candidate app in Gujarati, Hindi or English</li>
+   <li>Payroll and compliance for staff on HRK's rolls</li>
+   <li>A desk for overseas clients</li>
+  </ol>
+ </div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),SV="http://www.w3.org/2000/svg";
+// hero heartbeat: many thin lines, one coral line that flattens then recovers
+const ecg=$('ecg');
+function beat(x0,amp){return ` L${x0} 110 L${x0+14} 110 L${x0+22} ${110-amp*.35} L${x0+30} 110 L${x0+40} 110 L${x0+46} ${110+amp*.25} L${x0+54} ${110-amp} L${x0+62} ${110+amp*.4} L${x0+70} 110`}
+function ecgPath(seed,flat){let d="M0 110",x=0,i=0;while(x<1440){const a=flat&&x>760&&x<1000?6:40+((seed*13+i*7)%30);d+=beat(x,a);x+=110+((seed+i)%3)*12;i++}return d}
+for(let k=0;k<5;k++){const p=document.createElementNS(SV,'path');p.setAttribute('d',ecgPath(k+1,false));p.setAttribute('fill','none');p.setAttribute('stroke','rgba(255,255,255,'+(0.08+k*.03)+')');p.setAttribute('stroke-width','1.5');p.setAttribute('transform',`translate(0,${(k-2)*16})`);ecg.appendChild(p)}
+const main=document.createElementNS(SV,'path');main.setAttribute('d',ecgPath(9,true));main.setAttribute('fill','none');main.setAttribute('stroke','#ff6b5b');main.setAttribute('stroke-width','3');main.setAttribute('stroke-linejoin','round');ecg.appendChild(main);
+const L=main.getTotalLength();main.style.strokeDasharray=`${L*.18} ${L}`;let off=0;
+(function run(){off=(off+5)%(L*1.18);main.style.strokeDashoffset=-off+L*.18;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(run)})();
+// shortlist
+const people=[["Dhruv Patel","6 yrs · 15 days notice · ₹6.2L · 4 km",[.85,.9,.7,.9]],["Kinjal Mehta","9 yrs · 60 days notice · ₹8.1L · 12 km",[1,.3,.4,.6]],["Harsh Joshi","3 yrs · immediate · ₹4.5L · 18 km",[.5,1,1,.4]],["Riya Desai","7 yrs · 30 days notice · ₹7L · 6 km",[.9,.7,.6,.85]],["Aman Thakkar","4 yrs · 30 days notice · ₹5.2L · 2 km",[.6,.7,.9,1]],["Pooja Rana","5 yrs · 90 days notice · ₹5.8L · 9 km",[.75,.1,.8,.7]]];
+const reasons=["experience","notice period","salary fit","distance"];
+const C=$('cands');const circ=2*Math.PI*40;
+people.forEach((p,i)=>C.insertAdjacentHTML('beforeend',`<div class="cand" id="c${i}"><div class="ring"><svg width="96" height="96"><circle cx="48" cy="48" r="40" stroke="#efe8ec" stroke-width="8" fill="none"/><circle id="r${i}" cx="48" cy="48" r="40" stroke="#3b1f4a" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" style="transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1),stroke .3s"/></svg><b id="s${i}">0</b></div><h4>${p[0]}</h4><small>${p[1]}</small><div class="why" id="y${i}"></div></div>`));
+const roleBias=[[1,1,1,1],[1.1,.9,.8,1.3],[.9,1.1,1,.4]];
+function score(){const w=[0,1,2,3].map(i=>+$('w'+i).value);w.forEach((v,i)=>$('w'+i+'v').textContent=v<4?'Low':v<7?'Medium':'High');const rb=roleBias[$('role').value];const tot=w.reduce((a,b)=>a+b,0)||1;
+ let best=-1,bi=0;people.forEach((p,i)=>{const sc=Math.round(p[2].reduce((a,v,k)=>a+v*w[k]*rb[k],0)/(w.reduce((a,v,k)=>a+v*rb[k],0)||1)*100)||0;$('s'+i).textContent=sc;$('r'+i).style.strokeDashoffset=circ*(1-sc/100);$('r'+i).style.stroke=sc>=80?'#2fa77c':sc>=60?'#3b1f4a':'#ff6b5b';
+  const strong=p[2].map((v,k)=>[v*w[k],k]).sort((a,b)=>b[0]-a[0])[0][1];$('y'+i).textContent='Strong on '+reasons[strong];if(sc>best){best=sc;bi=i}});
+ document.querySelectorAll('.cand').forEach((c,i)=>c.classList.toggle('top',i==bi));$('sent').style.opacity=0}
+['role','w0','w1','w2','w3'].forEach(i=>$(i).addEventListener('input',score));score();
+$('send').onclick=()=>$('sent').style.opacity=1;
+// pulse board
+const placed=[["Meera Iyer","Sales coordinator · day 72",0],["Nirav Shah","Accounts executive · day 34",1],["Farhan Shaikh","Plant supervisor · day 55",0],["Tanvi Bhatt","HR executive · day 18",0],["Rahul Parmar","Inside sales · day 81",0]];
+const R=$('rows');
+function pulsePath(day,risk,fixed){let d="M0 27",x=0;const end=day/90*600;let i=0;while(x<end-24){const a=risk&&!fixed&&x>end-180?3:risk&&fixed&&x>end-180?12:16+(i%3)*3;d+=` L${x} 27 L${x+8} 27 L${x+12} ${27-a} L${x+16} ${27+a*.5} L${x+20} 27`;x+=36;i++}d+=` L${end} 27`;return d}
+placed.forEach((p,i)=>{const day=+p[1].match(/day (\d+)/)[1];R.insertAdjacentHTML('beforeend',`<div class="prow"><div><b>${p[0]}</b><small>${p[1]}</small></div><div class="line"><svg viewBox="0 0 600 54" preserveAspectRatio="none"><line x1="0" y1="27" x2="600" y2="27" stroke="#f1ebef"/><path id="pl${i}" d="${pulsePath(day,p[2],false)}" fill="none" stroke="${p[2]?'#ff6b5b':'#2fa77c'}" stroke-width="2.5" stroke-linejoin="round"/></svg></div>${p[2]?`<button class="tag risk" id="riskb">At risk, act now</button>`:`<span class="tag ok">${day>=60?'Settled':'On track'}</span>`}</div>`)});
+document.querySelectorAll('[id^=pl]').forEach(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l;p.style.transition='stroke-dashoffset 1.6s ease-out'});
+new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)document.querySelectorAll('[id^=pl]').forEach((p,i)=>setTimeout(()=>p.style.strokeDashoffset=0,i*150))}),{threshold:.3}).observe(R);
+$('riskb').onclick=()=>$('panel').classList.toggle('on');
+$('act').onclick=()=>{const p=$('pl1');p.style.transition='none';p.setAttribute('d',pulsePath(34,true,true));p.style.strokeDasharray='none';p.setAttribute('stroke','#f2a93b');const b=$('riskb');b.className='tag saved';b.textContent='Call booked, Mon 11 am';$('panel').classList.remove('on');$('atr').textContent='0';$('sav').textContent='4'};
+</script>
+</body>
+</html>
