@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The family table remembers · concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--turmeric:#e3a21a;--leaf:#2f5d3a;--chili:#c0392b;--cream:#fff6e6;--brown:#3a2414;--mute:#7a6553;--line:#eadcc2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:Karla,system-ui,sans-serif;background:var(--cream);color:var(--brown);line-height:1.5}
+.banner{background:var(--leaf);color:#f3ecd8;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:"Rozha One",serif;font-weight:400;line-height:1.05}
+h1{font-size:clamp(42px,5.6vw,78px)}
+h1 em{font-style:normal;color:var(--chili)}
+h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:10px}
+.lead{font-size:18px;color:var(--mute);max-width:56ch}
+header{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:56px 0 30px}
+header .lead{margin-top:16px}
+#table{width:100%;height:auto;display:block}
+.plate{transform-box:fill-box;transform-origin:center}
+section{padding:60px 0}
+.order{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:26px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dish{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.dish b{font-size:17px}
+.dish small{color:var(--mute)}
+.dish .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.dish button{width:34px;height:34px;border-radius:50%;border:0;background:var(--leaf);color:#fff;font:700 18px Karla;cursor:pointer}
+.dish .q{font-weight:700;min-width:22px;text-align:center}
+.cart{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;position:sticky;top:20px;align-self:start}
+.cart .line{display:flex;justify-content:space-between;font-size:15px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+.total b{font:400 38px "Rozha One"}
+.save{margin-top:12px;padding:12px 14px;border-radius:12px;background:#eef4ea;color:var(--leaf);font-weight:600;font-size:14px}
+.spice{margin-top:14px}
+.spice input{width:100%;accent-color:var(--chili)}
+.mode{display:flex;gap:6px;margin-top:14px}
+.mode button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--brown);background:#fff;font:600 14px Karla;cursor:pointer;color:var(--brown)}
+.mode button.on{background:var(--brown);color:#fff}
+.go{width:100%;margin-top:14px;padding:14px;border-radius:12px;border:0;background:var(--chili);color:#fff;font:700 16px Karla;cursor:pointer}
+.ok{margin-top:10px;font-weight:600;color:var(--leaf);min-height:20px}
+/* regulars */
+.regs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.fam{perspective:900px;height:220px;cursor:pointer}
+.fi{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.2,.4,1);transform-style:preserve-3d}
+.fam.flip .fi{transform:rotateY(180deg)}
+.face,.back{position:absolute;inset:0;border-radius:18px;padding:18px;backface-visibility:hidden}
+.face{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.face b{font:400 24px "Rozha One"}
+.face .soon{font-size:13px;font-weight:700;color:var(--chili)}
+.back{background:var(--leaf);color:#fff;transform:rotateY(180deg);font-size:14px}
+.back b{display:block;font-size:16px;margin-bottom:6px}
+.back ul{margin-left:16px}
+.wa{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px;margin-top:26px;align-items:start}.wa>*,.order>*,header>*{min-width:0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{min-height:96px;padding:10px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:13px}
+.day b{display:block;font:400 26px "Rozha One"}
+.day.ev{border-color:var(--turmeric);background:#fff3d8}.day.hot{border-color:var(--chili);box-shadow:0 0 0 3px #f6d2cc}
+.day small{display:block;color:var(--mute)}
+.chat{background:#e9e2d3;border-radius:24px;padding:16px;min-height:280px;display:flex;flex-direction:column;gap:8px}
+.chat .hd{font-weight:700;font-size:14px;padding:4px 6px 10px}
+.bub{align-self:flex-end;max-width:88%;background:#dcf8c6;border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:14px;white-space:pre-wrap;min-height:20px}
+.reply{align-self:flex-start;background:#fff;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;opacity:0;transition:.4s}
+.reply.on{opacity:1}
+.sendwa{margin-top:12px;padding:12px 16px;border-radius:12px;border:0;background:#1f8a4c;color:#fff;font:700 15px Karla;cursor:pointer}
+.close{background:var(--leaf);color:#fff;border-radius:26px;padding:54px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin:30px 0 80px}
+.close ol{padding-left:22px;display:grid;gap:9px;color:#e8efe2}
+.close .sig{margin-top:20px;color:var(--turmeric)}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+@media (max-width:900px){header,.order,.wa,.close{grid-template-columns:minmax(0,1fr)}.regs{grid-template-columns:1fr 1fr}.menu{grid-template-columns:1fr}.cart{position:static}.close{padding:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">A concept by The Beyond Horizon. Not affiliated. We could not find the restaurant's name online, so it uses a placeholder. Dishes, prices and families are sample data.</div>
+<div class="wrap">
+<header>
+ <div>
+  <h1>Three generations of Thane families. <em>Now the table remembers them.</em></h1>
+  <p class="lead">Your own ordering and table booking, with no aggregator commission, and a memory of every regular family, their usual order and their dates.</p>
+ </div>
+ <svg id="table" viewBox="0 0 520 360" aria-hidden="true"></svg>
+</header>
+
+<section style="padding-top:20px">
+ <h2>Tonight's dinner, ordered direct.</h2>
+ <p class="lead">Add a few dishes. See what the family pays, and what the restaurant keeps compared to an app.</p>
+ <div class="order">
+  <div class="menu" id="menu"></div>
+  <div class="cart">
+   <b style="font-size:18px">Your order</b>
+   <div id="lines"><p class="note">Add something from the menu.</p></div>
+   <div class="spice"><label for="sp"><b>Spice</b> <span id="spv">Medium</span></label><input type="range" id="sp" min="0" max="3" value="1"></div>
+   <div class="mode"><button class="on" data-m="del">Delivery</button><button data-m="pick">Pick up</button><button data-m="table">Book a table</button></div>
+   <div class="total"><span>Total</span><b id="tot">₹0</b></div>
+   <div class="save" id="save">Order direct and the restaurant keeps all of it.</div>
+   <button class="go" id="go">Place order</button>
+   <div class="ok" id="ok"></div>
+  </div>
+ </div>
+ <p class="note">Sample prices. The app commission shown uses a sample 25 percent.</p>
+</section>
+
+<section style="padding-top:10px">
+ <h2>The regulars, remembered.</h2>
+ <p class="lead">Tap a family. The usual order, the spice level and the dates that matter.</p>
+ <div class="regs" id="regs"></div>
+</section>
+
+<section style="padding-top:10px">
+ <h2>An invite before the anniversary, not after.</h2>
+ <p class="lead">The next two weeks, with every family date and festival. Send a personal WhatsApp invite in one tap.</p>
+ <div class="wa">
+  <div><div class="cal" id="cal"></div><p class="note" style="margin-top:16px">Highlighted days have a family date or a festival.</p></div>
+  <div><div class="chat"><div class="hd">To the Deshmukh family</div><div class="bub" id="bub"></div><div class="reply" id="rep">Thank you so much. Booking for 8 people at 8 pm on the 24th please.</div></div><button class="sendwa" id="wa">Send invite on WhatsApp</button></div>
+ </div>
+</section>
+
+<div class="close">
+ <div>
+  <h2 style="color:#fff">Built for your restaurant</h2>
+  <ol>
+   <li>Direct ordering and table booking, no aggregator commission</li>
+   <li>A memory of every regular family and their usual order</li>
+   <li>Personal WhatsApp invites before birthdays, anniversaries and festivals</li>
+   <li>One kitchen screen for app, table and phone orders</li>
+  </ol>
+  <p class="sig">Tell us the name and we will put it and your menu in. Built and looked after for years, led by our CTO from IIT Roorkee who writes the code himself.</p>
+ </div>
+ <div>
+  <h2 style="color:#fff">Later</h2>
+  <ol>
+   <li>Festival pre orders a week ahead</li>
+   <li>Party bookings with set menus</li>
+   <li>Your family's three generation story on your own site</li>
+  </ol>
+ </div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),SV="http://www.w3.org/2000/svg";
+// hero: a long family table from above, plates arriving one by one, a seat for every generation
+const T=$('table');T.innerHTML=`<rect x="70" y="120" width="380" height="120" rx="22" fill="#8a5a33"/><rect x="80" y="130" width="360" height="100" rx="16" fill="#9c6a3f"/>`;
+const seats=[[120,100],[200,100],[280,100],[360,100],[120,260],[200,260],[280,260],[360,260],[45,180],[475,180]];
+const gens=["#e3a21a","#c0392b","#2f5d3a"];
+seats.forEach((s,i)=>{T.insertAdjacentHTML('beforeend',`<circle cx="${s[0]}" cy="${s[1]+(s[1]<150?-34:s[1]>200?34:0)}" r="16" fill="${gens[i%3]}" opacity=".9"/>`)});
+const dishes=[[160,165,"#f3c74b"],[250,195,"#d9542b"],[340,165,"#6c9a46"],[210,160,"#f0e0b8"],[300,200,"#b5652d"],[390,195,"#e8b04a"],[130,205,"#c0392b"]];
+function serve(){T.querySelectorAll('.plate').forEach(p=>p.remove());dishes.forEach((d,i)=>setTimeout(()=>{const g=document.createElementNS(SV,'g');g.setAttribute('class','plate');g.innerHTML=`<circle cx="${d[0]}" cy="${d[1]}" r="24" fill="#fff"/><circle cx="${d[0]}" cy="${d[1]}" r="16" fill="${d[2]}"/>`;g.style.opacity=0;g.style.transform='scale(.3)';g.style.transition='transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s';T.appendChild(g);requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.opacity=1;g.style.transform='scale(1)'}))},300+i*260))}
+serve();setInterval(serve,7000);
+// menu
+const menu=[["Paneer butter masala","Since the first kitchen",320],["Dal makhani","Slow cooked overnight",260],["Chicken handi","Family recipe",380],["Veg biryani","Dum cooked",290],["Butter naan","Tandoor",60],["Gulab jamun, 2 pcs","House made",110]];
+const q=menu.map(()=>0);
+menu.forEach((m,i)=>$('menu').insertAdjacentHTML('beforeend',`<div class="dish"><b>${m[0]}</b><small>${m[1]}</small><div class="row"><span>₹${m[2]}</span><span style="display:flex;gap:8px;align-items:center"><button data-i="${i}" data-d="-1">−</button><span class="q" id="q${i}">0</span><button data-i="${i}" data-d="1">+</button></span></div></div>`));
+$('menu').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;q[i]=Math.max(0,q[i]+(+b.dataset.d));$('q'+i).textContent=q[i];cart()});
+let mode='del';document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('on',x==b));mode=b.dataset.m;cart()});
+$('sp').oninput=e=>{$('spv').textContent=['Mild','Medium','Spicy','Very spicy'][e.target.value]};
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function cart(){let sum=0;const ls=menu.map((m,i)=>{if(!q[i])return'';sum+=q[i]*m[2];return `<div class="line"><span>${q[i]} × ${m[0]}</span><span>${fmt(q[i]*m[2])}</span></div>`}).join('');
+ $('lines').innerHTML=ls||'<p class="note">Add something from the menu.</p>';const del=mode=='del'&&sum?40:0;$('tot').textContent=fmt(sum+del);
+ $('save').textContent=sum?`Through an app, about ${fmt(sum*.25)} of this would go in commission. Direct, the restaurant keeps it.`:'Order direct and the restaurant keeps all of it.';$('go').textContent=mode=='table'?'Book the table':'Place order';$('ok').textContent=''}
+$('go').onclick=()=>{$('ok').textContent=mode=='table'?'Table for 6 booked for 8:30 pm. See you tonight.':'Order sent to the kitchen screen. Ready in about 30 minutes.'};
+q[0]=1;q[1]=1;q[4]=4;menu.forEach((m,i)=>$('q'+i).textContent=q[i]);cart();
+// regulars
+const fams=[["Deshmukh family","Anniversary on the 24th","Since 1998 · Sunday lunch",["Paneer butter masala, less oil","Dal makhani","8 butter naan","Spice medium, no onion for Aaji"]],["Shah family","Diwali pre order every year","Since 2006 · Friday delivery",["Veg biryani","Dal makhani","Gulab jamun for 10","Spice mild"]],["Fernandes family","Son's birthday on the 29th","Since 2011 · Saturday dinner",["Chicken handi, extra gravy","Butter naan","Spice spicy"]],["Kulkarni family","Moved to Pune, orders when visiting","Since 1989 · festivals",["Dal makhani","Paneer butter masala","Ask about Ganpati booking"]]];
+fams.forEach((f,i)=>$('regs').insertAdjacentHTML('beforeend',`<div class="fam" id="f${i}"><div class="fi"><div class="face"><b>${f[0]}</b><small>${f[2]}</small><span class="soon">${f[1]}</span></div><div class="back"><b>Their usual</b><ul>${f[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>`));
+document.querySelectorAll('.fam').forEach(f=>f.onclick=()=>f.classList.toggle('flip'));
+// calendar and whatsapp
+const ev={5:"Deshmukh anniversary",6:"Christmas",10:"Fernandes birthday",12:"New Year's Eve"};
+const start=new Date(2026,11,19);
+for(let i=0;i<14;i++){const d=new Date(start);d.setDate(d.getDate()+i);const e=ev[i];$('cal').insertAdjacentHTML('beforeend',`<div class="day ${e?'ev':''} ${i==5?'hot':''}"><small>${d.toLocaleDateString('en-IN',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${e||''}</small></div>`)}
+const msg="Namaste Deshmukh ji,\nyour 25th anniversary is on the 24th. Your corner table is free that evening, and we will make the paneer butter masala the way Aaji likes it, no onion.\nShall we keep it for you?";
+let typed=false;$('wa').onclick=()=>{if(typed)return;typed=true;let i=0;const b=$('bub');const iv=setInterval(()=>{b.textContent=msg.slice(0,i+=2);if(i>=msg.length){clearInterval(iv);b.textContent=msg+'  ✓✓';setTimeout(()=>$('rep').classList.add('on'),900)}},18)};
+</script>
+</body>
+</html>
