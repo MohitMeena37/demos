@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Going, going, gone. A concept for Fanoz</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat/600.css">
+<style>
+:root{--bg:#0b0820;--p:#7c3aed;--pk:#ff3d81;--y:#ffd23f;--g:#22e39a;--c:#18143a;--mu:#a59fc8}
+*{box-sizing:border-box}html{overflow-x:clip}body{margin:0;background:var(--bg);color:#f4f1ff;font:16px/1.5 "Outfit",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.demo{background:#000;color:#cfc9ec;font-size:13px;text-align:center;padding:7px 14px}.demo b{color:var(--y)}
+.hero{position:relative;padding:8vh max(4vw,16px) 6vh;background:radial-gradient(900px 500px at 75% 20%,#3b1f8a,transparent),radial-gradient(700px 400px at 10% 90%,#5a1240,transparent);overflow:hidden}
+.hero h1{font:400 clamp(64px,10vw,170px)/.85 "Anton";margin:0;text-transform:uppercase;letter-spacing:.01em}.hero h1 span{display:block}.hero h1 .a{color:var(--y)}.hero h1 .b{color:var(--pk)}
+.hero p{max-width:46ch;font-size:19px;color:#d7d1f5;margin:20px 0 0}
+#gavel{position:absolute;right:6vw;top:14vh;width:min(32vw,360px);transform-origin:80% 80%;animation:slam 2.4s cubic-bezier(.5,0,.2,1) infinite}@keyframes slam{0%,60%{transform:rotate(-28deg)}70%{transform:rotate(6deg)}76%,100%{transform:rotate(-2deg)}}
+.ring{position:absolute;right:calc(6vw + 60px);top:calc(14vh + 270px);width:220px;height:40px;border-radius:50%;border:3px solid var(--y);opacity:0;animation:ring 2.4s infinite}@keyframes ring{0%,68%{opacity:0;transform:scale(.4)}72%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+/* game */
+.game{padding:8vh max(3vw,12px);display:grid;grid-template-columns:260px 1fr 300px;gap:18px;align-items:start}
+.panel{background:var(--c);border-radius:22px;padding:16px;border:1px solid #2a2460}.panel h3{margin:0 0 10px;font:400 22px "Anton";letter-spacing:.03em;text-transform:uppercase}
+.stage{background:linear-gradient(160deg,#21174f,#120d2e);border-radius:28px;padding:22px;border:1px solid #2f2770;position:relative;overflow:hidden;min-height:520px}
+.lot{font-size:13px;color:var(--mu);letter-spacing:.12em}
+.card{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;margin:12px 0 18px}
+.ph{width:150px;height:180px;border-radius:18px;background:linear-gradient(160deg,var(--p),var(--pk));display:grid;place-items:center;font:400 64px "Anton";color:#fff;position:relative;overflow:hidden}.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);animation:sh 2.5s infinite}@keyframes sh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.card h2{font:400 clamp(34px,4vw,56px)/1 "Anton";margin:0;text-transform:uppercase}.role{color:var(--y);font-weight:700}.stats{display:flex;gap:16px;margin-top:10px;font-size:14px;color:var(--mu)}.stats b{display:block;color:#fff;font-size:20px}
+.bidrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cur{font:400 64px/1 "Anton";color:var(--g);min-width:200px}.cur small{display:block;font:700 13px "Outfit";color:var(--mu)}
+.timer{width:86px;height:86px;position:relative}.timer svg{transform:rotate(-90deg)}.timer b{position:absolute;inset:0;display:grid;place-items:center;font:400 30px "Anton"}
+.who{font-weight:700;font-size:18px}.who span{color:var(--y)}
+.bid{border:0;background:var(--y);color:#1a1300;border-radius:18px;padding:18px 26px;font:400 26px "Anton";letter-spacing:.03em;text-transform:uppercase;box-shadow:0 8px 0 #b38c00;transition:transform .08s}.bid:active{transform:translateY(6px);box-shadow:0 2px 0 #b38c00}.bid[disabled]{opacity:.35;cursor:default}
+.paddles{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.pd{background:#241c58;border-radius:14px;padding:8px 12px;font-size:13px;transition:transform .2s,background .3s}.pd.hot{background:var(--pk);transform:translateY(-8px) rotate(-3deg)}.pd b{display:block;font-size:15px}
+.sold{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-12deg) scale(3);font:400 110px "Anton";color:var(--pk);border:8px solid var(--pk);border-radius:20px;padding:0 24px;opacity:0;pointer-events:none;text-shadow:0 0 30px rgba(255,61,129,.6)}.sold.on{animation:st .5s cubic-bezier(.2,1.4,.4,1) forwards}@keyframes st{to{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}}
+#conf{position:absolute;inset:0;pointer-events:none}
+.sq{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #2a2460;font-size:14px}.purse{font:400 34px "Anton";color:var(--g)}
+.lb .sq b{color:var(--y)}
+.spon{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.spon div{border:1px dashed #4a3fa0;border-radius:12px;padding:10px 6px;text-align:center;font-size:12px;color:var(--mu);transition:.3s}.spon div.on{border-color:var(--y);color:var(--y);background:rgba(255,210,63,.08)}
+/* ops */
+.ops{padding:4vh max(4vw,16px) 8vh}.ops h2{font:400 clamp(38px,5vw,76px)/1 "Anton";text-transform:uppercase;margin:0 0 8px}.ops .sub{color:#cfc9ec;font-size:18px;max-width:60ch;margin:0 0 22px}
+.opg{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}.rg{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}.rg input{grid-column:1/3;accent-color:var(--y)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:10px}.bars i{flex:1;background:linear-gradient(var(--p),var(--pk));border-radius:6px 6px 0 0;transition:height .4s}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.kp div{background:#241c58;border-radius:14px;padding:10px}.kp b{display:block;font:400 28px "Anton"}.kp span{font-size:12px;color:var(--mu)}
+/* trading card */
+.tc{display:grid;place-items:center;padding:6vh 16px 12vh;perspective:1200px}.tcard{width:min(440px,100%);border-radius:24px;padding:4px;background:linear-gradient(135deg,var(--y),var(--pk),var(--p),var(--g));box-shadow:0 30px 80px rgba(124,58,237,.45);transition:transform .2s}.tin{background:#120d2e;border-radius:21px;padding:26px}
+.tin .lot{color:var(--y)}.tin h3{font:400 44px/1 "Anton";text-transform:uppercase;margin:8px 0}.tin p,.tin ol{color:#dcd6f7;font-size:15px}.tin .sig{font:600 34px "Caveat";color:#9fb4ff;transform:rotate(-3deg);display:inline-block}
+.fine{font-size:12px;color:var(--mu);text-align:center;max-width:620px;margin:18px auto 0}
+@media(max-width:1100px){.game{grid-template-columns:1fr}.opg{grid-template-columns:1fr}#gavel{opacity:.35}}
+@media(max-width:560px){.card{grid-template-columns:1fr}.ph{width:100%;height:140px}.cur{font-size:52px;min-width:auto}.sold{font-size:64px}}
+@media(prefers-reduced-motion:reduce){#gavel,.ring,.ph::after{animation:none}}
+</style></head><body>
+<div class="demo">A working concept made for <b>Fanoz</b> by The Beyond Horizon. Players, teams, fans and sponsors are made up. Free to play, no money involved.</div>
+<header class="hero"><h1><span>Going once.</span><span class="a">Going twice.</span><span class="b">Gone.</span></h1><p>A fan auction that feels like the real auction room. Every fan gets a purse, the clock runs out, the gavel comes down, and your sponsors are on screen the whole time.</p>
+ <svg id="gavel" viewBox="0 0 300 300" aria-hidden="true"><rect x="40" y="60" width="150" height="70" rx="18" fill="#8a4b22" transform="rotate(-30 115 95)"/><rect x="40" y="60" width="22" height="70" rx="8" fill="#ffd23f" transform="rotate(-30 115 95)"/><rect x="168" y="60" width="22" height="70" rx="8" fill="#ffd23f" transform="rotate(-30 115 95)"/><rect x="128" y="110" width="22" height="170" rx="11" fill="#b8733d" transform="rotate(-30 139 195)"/></svg><div class="ring"></div></header>
+
+<section class="game" id="game">
+ <div class="panel"><h3>Your squad</h3><div class="purse" id="purse">100.0 cr</div><div style="font-size:12px;color:var(--mu);margin-bottom:8px">Fan purse, play credits only</div><div id="squad"><div style="color:var(--mu);font-size:14px">Win a bid to sign your first player.</div></div></div>
+ <div class="stage"><canvas id="conf"></canvas><div class="lot" id="lot">LOT 1 OF 6 · FAN LEAGUE AUCTION</div>
+  <div class="card"><div class="ph" id="ini">AK</div><div><h2 id="pn">Arjun Kale</h2><div class="role" id="pr">Opening batter</div><div class="stats" id="ps"></div></div></div>
+  <div class="bidrow"><div class="cur" id="cur">2.0 cr<small id="base">Base price 2.0 cr</small></div><div class="timer"><svg viewBox="0 0 86 86" width="86" height="86"><circle cx="43" cy="43" r="38" stroke="#2a2460" stroke-width="7" fill="none"/><circle id="tc" cx="43" cy="43" r="38" stroke="#ffd23f" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="239" stroke-dashoffset="0"/></svg><b id="tt">8</b></div><div class="who" id="who">Waiting for the first bid</div></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="bid" id="bid">Bid +0.5 cr</button><button class="bid" id="start" style="background:var(--g);box-shadow:0 8px 0 #0f8a5c">Start the auction</button></div>
+  <div class="paddles" id="pads"></div><div class="sold" id="sold">SOLD</div></div>
+ <div class="panel lb"><h3>Fan leaderboard</h3><div id="lb"></div><div class="spon" id="spon"><div>Sponsor 1</div><div>Sponsor 2</div><div>Sponsor 3</div></div><div style="font-size:12px;color:var(--mu);margin-top:6px">Each sponsor gets the screen on its own lots</div></div>
+</section>
+
+<section class="ops"><h2>Match night, 2 lakh fans.</h2><p class="sub">The auction is the easy part. The hard part is the night 2 lakh fans open it at once. This is your side: live load, sponsor reach and servers that scale before anyone sees a spinner.</p>
+ <div class="opg"><div class="panel"><div class="rg"><label for="fans">Fans online</label><b id="fv">50,000</b><input id="fans" type="range" min="5000" max="300000" step="5000" value="50000"><label for="bps">Bids a second, per 1,000 fans</label><b id="bv">4</b><input id="bps" type="range" min="1" max="12" value="4"></div><div class="kp"><div><b id="k1">0</b><span>bids a second</span></div><div><b id="k2">0</b><span>servers running</span></div><div><b id="k3">0</b><span>sponsor views an hour</span></div></div></div>
+ <div class="panel"><div style="font-size:13px;color:var(--mu)">Servers, scaling with the crowd</div><div class="bars" id="bars"></div></div></div></section>
+
+<div class="tc"><div class="tcard" id="tcard"><div class="tin"><div class="lot">FANOZ × THE BEYOND HORIZON · SPECIAL EDITION</div><h3>Your build team</h3>
+ <p>Swapnil, you have an auction game and three sponsors already. Before the 2027 season it needs to be built to take a match night crowd without breaking.</p>
+ <ol><li>A live auction room with purses, timers and paddles</li><li>Real time bidding that holds when the whole crowd joins</li><li>Sponsor slots on the screens that count</li><li>Leaderboards and squads fans come back to</li></ol>
+ <p>We would be your tech team for years, a whole team for one hire's salary, led by our CTO from IIT Roorkee who writes the code himself. Reply yes and I will send the plan with prices.</p>
+ <div class="sig">Mohit Meena</div><div style="font-size:13px;color:var(--mu)">Co-founder, The Beyond Horizon · contact@thebeyondhorizon.com</div></div></div>
+ <p class="fine">A concept made for Fanoz by The Beyond Horizon. Players, teams, fans, sponsors and numbers are made up. Free to play, no money involved, not affiliated with any league.</p></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const PL=[['Arjun Kale','Opening batter',[['Runs','2,410'],['SR','141'],['50s','18']],2],['Dev Rathore','Fast bowler',[['Wkts','96'],['Econ','7.8'],['Best','4/21']],1.5],['Kabir Joshi','Wicketkeeper',[['Runs','1,780'],['Catches','64'],['SR','133']],1.5],['Rehan Mir','Leg spinner',[['Wkts','74'],['Econ','7.1'],['Best','5/18']],1],['Ishaan Bose','All rounder',[['Runs','1,120'],['Wkts','41'],['SR','150']],2],['Yash Pawar','Finisher',[['Runs','980'],['SR','168'],['6s','72']],1]];
+const RIV=[['Rahul','Pune'],['Ayesha','Lucknow'],['Vikram','Jaipur']];
+let lot=0,cur=0,lead=null,t=8,tick=null,purse=100,squad=[],running=false;const fan={You:0,Rahul:0,Ayesha:0,Vikram:0};
+$('#pads').innerHTML=RIV.map((r,i)=>`<div class="pd" id="pd${i}"><b>${r[0]}</b>${r[1]}</div>`).join('')+`<div class="pd" id="pdY"><b>You</b>Your paddle</div>`;
+function lb(){$('#lb').innerHTML=Object.entries(fan).sort((a,b)=>b[1]-a[1]).map(([n,v],i)=>`<div class="sq"><span>${i+1}. ${n}</span><b>${v} pts</b></div>`).join('')}lb();
+function show(){const p=PL[lot];$('#lot').textContent=`LOT ${lot+1} OF 6 · FAN LEAGUE AUCTION`;$('#pn').textContent=p[0];$('#pr').textContent=p[1];$('#ini').textContent=p[0].split(' ').map(s=>s[0]).join('');$('#ps').innerHTML=p[2].map(s=>`<div>${s[0]}<b>${s[1]}</b></div>`).join('');cur=p[3];lead=null;$('#cur').firstChild.textContent=cur.toFixed(1)+' cr';$('#base').textContent='Base price '+p[3].toFixed(1)+' cr';$('#who').textContent='Waiting for the first bid';document.querySelectorAll('#spon div').forEach((d,i)=>d.classList.toggle('on',i==lot%3))}
+function hot(id){document.querySelectorAll('.pd').forEach(d=>d.classList.remove('hot'));const d=$('#'+id);if(d)d.classList.add('hot')}
+function place(who){cur+= .5;lead=who;t=8;$('#cur').firstChild.textContent=cur.toFixed(1)+' cr';$('#who').innerHTML=who=='You'?'<span>You</span> lead':`<span>${who}</span> bids`;hot(who=='You'?'pdY':'pd'+RIV.findIndex(r=>r[0]==who));$('#cur').animate([{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:260})}
+function clock(){t-=1;$('#tt').textContent=t;$('#tc').style.strokeDashoffset=239*(1-t/8);
+ if(t>0&&t<7&&Math.random()<.32&&cur<PL[lot][3]+6){const r=RIV[Math.floor(Math.random()*3)][0];if(r!==lead)place(r)}
+ if(t<=0){clearInterval(tick);sold()}}
+function sold(){const s=$('#sold');s.textContent=lead?'SOLD':'UNSOLD';s.classList.remove('on');void s.offsetWidth;s.classList.add('on');boom();if(lead){fan[lead]+=Math.round(cur*10);if(lead=='You'){purse-=cur;squad.push([PL[lot][0],cur]);$('#purse').textContent=purse.toFixed(1)+' cr';$('#squad').innerHTML=squad.map(q=>`<div class="sq"><span>${q[0]}</span><b>${q[1].toFixed(1)} cr</b></div>`).join('')}}lb();
+ setTimeout(()=>{s.classList.remove('on');lot++;if(lot<PL.length){show();t=8;$('#tt').textContent=8;$('#tc').style.strokeDashoffset=0;tick=setInterval(clock,700)}else{running=false;$('#who').textContent='Auction over. Your squad is saved for match day.';$('#bid').disabled=true}},1600)}
+$('#start').onclick=()=>{if(running)return;running=true;$('#start').style.display='none';show();t=8;tick=setInterval(clock,700)};
+$('#bid').onclick=()=>{if(!running||lead=='You'||cur+.5>purse)return;place('You')};show();
+/* confetti */const cv=$('#conf'),cx=cv.getContext('2d');let P=[];function boom(){const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=r.height;for(let i=0;i<120;i++)P.push({x:r.width/2,y:r.height*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*12-2,c:['#ffd23f','#ff3d81','#22e39a','#7c3aed'][i%4],s:4+Math.random()*6,r:Math.random()*6,l:90})}
+(function loop(){if(P.length){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});P=P.filter(p=>p.l>0);if(!P.length)cx.clearRect(0,0,cv.width,cv.height)}requestAnimationFrame(loop)})();
+/* ops */const bars=$('#bars');bars.innerHTML=Array.from({length:24},()=>'<i></i>').join('');
+function ops(){const f=+$('#fans').value,b=+$('#bps').value;$('#fv').textContent=f.toLocaleString('en-IN');$('#bv').textContent=b;const bps=Math.round(f/1000*b);const srv=Math.max(2,Math.ceil(bps/400));$('#k1').textContent=bps.toLocaleString('en-IN');$('#k2').textContent=srv;$('#k3').textContent=(f*3*60/2).toLocaleString('en-IN');[...bars.children].forEach((i,k)=>{i.style.height=(k<srv?Math.min(100,30+70*Math.random()*.4+(bps/srv/400)*60):4)+'%';i.style.opacity=k<srv?1:.25})}
+['fans','bps'].forEach(id=>$('#'+id).oninput=ops);ops();setInterval(ops,1500);
+/* card tilt */const tc=$('#tcard');tc.onpointermove=e=>{const r=tc.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tc.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`};tc.onpointerleave=()=>tc.style.transform='';
+</script></body></html>
