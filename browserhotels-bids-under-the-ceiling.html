@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Browser Hotels · bids under the ceiling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#1c2361;--night:#121644;--marigold:#f4a300;--sand:#efe3cf;--lake:#2a8c8c;--rose:#c2456a;--ink:#1a1a2e;--mute:#6b6880;--line:#ddd2bf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.5}
+.banner{background:var(--night);color:#cfd2f2;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:Gloock,serif;font-weight:400;letter-spacing:-.005em}
+h2{font-size:clamp(32px,3.6vw,46px);line-height:1.08;margin-bottom:12px}
+.lead{font-size:18px;color:var(--mute);max-width:58ch}
+/* hero */
+.hero{background:linear-gradient(#121644 0%,#2a2f7a 55%,#c96a5a 85%,#f0a65a 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;padding-top:70px;padding-bottom:20px}
+.hero h1{font-size:clamp(40px,5.6vw,76px);line-height:1.02;max-width:15ch}
+.hero p{font-size:19px;color:#dcdcf5;max-width:52ch;margin-top:18px}
+.chips{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.chips span{border:1px solid rgba(255,255,255,.35);padding:7px 14px;border-radius:99px;font-size:14px}
+#sky{display:block;width:100%;height:auto;margin-top:-10px}
+.win{fill:#2b2f6e;transition:fill .5s}
+.win.lit{fill:#ffd36b}
+.bidtag{font:600 13px Outfit;fill:#fff}
+section{padding:90px 0}
+/* agent desk */
+.desk{display:grid;grid-template-columns:320px 1fr;gap:26px;margin-top:34px}
+.card{background:#fffaf2;border:1px solid var(--line);border-radius:20px;padding:24px}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+label:first-child{margin-top:0}
+select{width:100%;font:500 15px Outfit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--indigo)}
+.val{font-weight:700}
+.btn{display:inline-block;margin-top:22px;width:100%;padding:14px;border-radius:14px;border:0;background:var(--indigo);color:#fff;font:600 16px Outfit;cursor:pointer}
+.btn:hover{background:#2a3390}
+.board{position:relative;min-height:470px}
+.boardhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ceil-label{font-size:13px;color:var(--mute)}
+.ceil-val{font-family:Gloock,serif;font-size:44px;line-height:1}
+.lane{position:relative;height:330px;margin-top:22px;border-radius:16px;background:repeating-linear-gradient(0deg,transparent 0 32px,#efe5d3 32px 33px);overflow:hidden}
+.ceiling{position:absolute;left:0;right:0;top:40px;border-top:3px dashed var(--rose)}
+.ceiling span{position:absolute;right:10px;top:-26px;background:var(--rose);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.bid{position:absolute;width:23%;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px -16px rgba(28,35,97,.5);transform:translateY(-140px);opacity:0;transition:transform .9s cubic-bezier(.2,1.25,.4,1),opacity .4s}
+.bid.in{opacity:1}
+.bid b{display:block;font-size:14px;line-height:1.2}
+.bid .p{font-family:Gloock,serif;font-size:26px;margin-top:4px}
+.bid small{display:block;color:var(--mute);font-size:12px}
+.bid .perk{display:inline-block;margin-top:6px;font-size:11px;font-weight:600;background:#fbe7b5;color:#6a4700;padding:3px 8px;border-radius:99px}
+.bid.best{border:2px solid var(--lake);box-shadow:0 0 0 4px rgba(42,140,140,.15)}
+.bid.best::after{content:"Best for your client";position:absolute;top:-11px;left:12px;background:var(--lake);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
+.lock{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.lock button{padding:12px 18px;border-radius:12px;border:0;background:var(--lake);color:#fff;font:600 15px Outfit;cursor:pointer}
+.lock .msg{font-size:14px;color:var(--mute)}
+.empty{position:absolute;inset:80px 0 0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:15px;text-align:center;padding:20px}
+/* hotel side */
+.hotel{background:var(--night);color:#e7e7fb}
+.hotel .lead{color:#b9bbe3}
+.hgrid{display:grid;grid-template-columns:380px 1fr;gap:48px;align-items:center;margin-top:34px}
+.phone{background:#fff;color:var(--ink);border-radius:38px;padding:22px 18px;border:10px solid #2a2f6e;max-width:360px;position:relative}
+.phone h3{font-family:Gloock,serif;font-weight:400;font-size:22px}
+.phone .sub{font-size:13px;color:var(--mute);margin-bottom:14px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{aspect-ratio:1;border-radius:10px;border:0;font:600 13px Outfit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);background:#eef0f8}
+.day small{font-size:9px;font-weight:500}
+.day.low{background:#fde3ea;color:#8c1f3f}
+.day.sel{outline:3px solid var(--marigold)}
+.day.pushed{background:var(--lake);color:#fff}
+.rate{margin-top:16px;padding:14px;border-radius:16px;background:#f6f3ec}
+.rate .row{display:flex;justify-content:space-between;font-size:14px;margin:4px 0}
+.ota{text-decoration:line-through;color:var(--mute)}
+.push{width:100%;margin-top:12px;padding:13px;border-radius:12px;border:0;background:var(--marigold);color:#2b1d00;font:700 15px Outfit;cursor:pointer}
+.ripple{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid var(--marigold);opacity:0;pointer-events:none}
+.ripple.go{animation:rp 1.4s ease-out}
+@keyframes rp{0%{transform:scale(1);opacity:.9}100%{transform:scale(40);opacity:0}}
+.feed{display:flex;flex-direction:column;gap:12px}
+.fi{padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:15px;opacity:0;transform:translateX(20px);transition:.5s}
+.fi.in{opacity:1;transform:none}
+.fi b{color:var(--marigold)}
+/* circuit */
+.circuit{display:flex;align-items:center;gap:0;margin-top:34px;flex-wrap:wrap}
+.stop{background:#fffaf2;border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:170px}
+.stop b{display:block;font-family:Gloock,serif;font-weight:400;font-size:22px}
+.stop small{color:var(--mute)}
+.leg{flex:1;min-width:30px;height:3px;background:linear-gradient(90deg,var(--marigold) 50%,transparent 0) 0/14px 3px repeat-x}
+.ctotal{margin-top:20px;font-size:18px}
+.ctotal b{font-family:Gloock,serif;font-weight:400;font-size:30px}
+/* close */
+.close{background:var(--indigo);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin:0 0 90px}
+.close ol{padding-left:22px;display:grid;gap:10px;color:#dcdcf5}
+.close .sig{margin-top:22px;color:var(--marigold)}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+@media (max-width:900px){.desk,.hgrid,.close{grid-template-columns:1fr}.close{padding:30px}.bid{width:46%}.lane{height:540px}.stop{min-width:140px}.leg{min-width:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">A concept by The Beyond Horizon for Browser Hotels. Not affiliated. Hotel names, rates and agents here are sample data.</div>
+<header class="hero">
+ <div class="wrap">
+  <h1>Agents get a price to quote. Hotels still compete under it.</h1>
+  <p>Post a group requirement and Browser Hotels gives a guaranteed ceiling straight away. Hotels then bid below it with perks, and the agent sees the deal before picking up the phone.</p>
+  <div class="chips"><span>57 hotels</span><span>Udaipur first</span><span>Agents only</span></div>
+ </div>
+ <svg id="sky" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="lake" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9925f"/><stop offset="1" stop-color="#1c2361"/></linearGradient></defs>
+  <g id="city"></g>
+  <rect y="230" width="1440" height="70" fill="url(#lake)"/>
+  <g id="refl" opacity=".25" transform="translate(0,460) scale(1,-1)"></g>
+ </svg>
+</header>
+
+<div class="wrap">
+<section id="agent">
+ <h2>Post a requirement. Watch the bids land.</h2>
+ <p class="lead">This is the agent's screen. Set the group, press post, and every bid arrives under the ceiling you can already quote.</p>
+ <div class="desk">
+  <div class="card">
+   <label for="cat">Category</label>
+   <select id="cat"><option value="4">4 star, lake side</option><option value="3">3 star, old city</option><option value="5">5 star, heritage</option></select>
+   <label>Rooms <span class="val" id="rv">18</span></label>
+   <input type="range" id="rooms" min="5" max="40" value="18" aria-label="Rooms">
+   <label>Nights <span class="val" id="nv">2</span></label>
+   <input type="range" id="nights" min="1" max="5" value="2" aria-label="Nights">
+   <label for="meal">Meal plan</label>
+   <select id="meal"><option value="0">Breakfast</option><option value="1">Breakfast and dinner</option></select>
+   <label for="when">When</label>
+   <select id="when"><option value="0">14 to 16 Jan, weekdays</option><option value="1">24 to 26 Jan, long weekend</option><option value="2">8 to 10 Feb, wedding season</option></select>
+   <button class="btn" id="post">Post requirement</button>
+  </div>
+  <div class="card board">
+   <div class="boardhead"><div><div class="ceil-label">Guaranteed ceiling per room night</div><div class="ceil-val" id="ceil">₹0</div></div><div class="ceil-label" id="tot"></div></div>
+   <div class="lane" id="lane"><div class="ceiling"><span>Quote this to your client now</span></div><div class="empty" id="empty">Press post and the hotels start bidding</div></div>
+   <div class="lock"><div class="msg" id="lmsg">Bids close in 2 hours. You can lock any time.</div><button id="lockb" disabled style="opacity:.4">Lock best bid</button></div>
+  </div>
+ </div>
+ <p class="note">Sample rates for the concept.</p>
+</section>
+</div>
+
+<section class="hotel">
+ <div class="wrap">
+  <h2 style="color:#fff">The hotel side. Empty nights become agent only rates.</h2>
+  <p class="lead">A hotel opens its app, sees the soft nights in pink, and pushes a rate that only agents see. The public OTA price never moves.</p>
+  <div class="hgrid">
+   <div class="phone" id="phone">
+    <h3>Rang Mahal Suites</h3>
+    <div class="sub">Next 14 nights · tap a pink night</div>
+    <div class="cal" id="cal"></div>
+    <div class="rate">
+     <div class="row"><span>Night</span><b id="rnight">Tue 13 Jan</b></div>
+     <div class="row"><span>Rooms empty</span><b id="rempty">11</b></div>
+     <div class="row"><span>OTA price</span><span class="ota">₹7,800</span></div>
+     <div class="row"><span>Agent only rate</span><b id="rrate">₹5,600</b></div>
+     <input type="range" id="rslide" min="4200" max="7400" step="100" value="5600" aria-label="Agent only rate">
+     <button class="push" id="push">Push to 240 agents</button>
+    </div>
+    <div class="ripple" id="rip"></div>
+   </div>
+   <div class="feed" id="feed"></div>
+  </div>
+ </div>
+</section>
+
+<div class="wrap">
+<section id="circuit">
+ <h2>Next, one request for a whole Rajasthan circuit.</h2>
+ <p class="lead">Agents rarely sell one city. A circuit request gets one ceiling for every stop.</p>
+ <div class="circuit">
+  <div class="stop"><b>Jaipur</b><small>2 nights · ₹4,900</small></div><div class="leg"></div>
+  <div class="stop"><b>Jodhpur</b><small>1 night · ₹5,200</small></div><div class="leg"></div>
+  <div class="stop"><b>Jaisalmer</b><small>2 nights · ₹6,100</small></div><div class="leg"></div>
+  <div class="stop"><b>Udaipur</b><small>2 nights · ₹6,400</small></div>
+ </div>
+ <p class="ctotal">One ceiling for the circuit, per room <b>₹40,200</b></p>
+</section>
+
+<div class="close">
+ <div>
+  <h2>Built for Browser Hotels</h2>
+  <ol>
+   <li>A guaranteed ceiling agents can quote straight away</li>
+   <li>Hotels bidding under it with perks</li>
+   <li>A hotel app for agent only rates on empty nights</li>
+   <li>Every bid and booking on one screen for your team</li>
+  </ol>
+  <p class="sig">We are in Ajmer, a few hours from Udaipur. A whole team for one hire's salary, led by our CTO from IIT Roorkee who writes the code himself.</p>
+ </div>
+ <div>
+  <h2>Later</h2>
+  <ol>
+   <li>Circuit quotes across Rajasthan</li>
+   <li>Wedding blocks across several hotels</li>
+   <li>Agent credit terms with automatic invoices</li>
+   <li>Ceilings that learn from every season</li>
+  </ol>
+ </div>
+</div>
+</div>
+
+<script>
+const S="http://www.w3.org/2000/svg";
+// skyline: haveli and palace blocks on the lake edge
+const city=document.getElementById('city'),refl=document.getElementById('refl');
+const blocks=[];let x=0;let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+while(x<1440){const w=60+rnd()*90,h=60+rnd()*120,palace=rnd()>.7;blocks.push({x,w,h,palace});x+=w+4+rnd()*10}
+function drawCity(g,withWin){blocks.forEach((b,i)=>{const top=230-b.h;let d=`M${b.x} 230 V${top} H${b.x+b.w} V230 Z`;const p=document.createElementNS(S,'path');p.setAttribute('d',d);p.setAttribute('fill','#14183f');g.appendChild(p);
+ // domes and chhatris
+ const n=b.palace?3:1;for(let k=0;k<n;k++){const cx=b.x+b.w*(k+1)/(n+1),r=b.palace?9:6;const dome=document.createElementNS(S,'path');dome.setAttribute('d',`M${cx-r} ${top} Q${cx-r} ${top-r*1.6} ${cx} ${top-r*2.1} Q${cx+r} ${top-r*1.6} ${cx+r} ${top} Z`);dome.setAttribute('fill','#14183f');g.appendChild(dome)}
+ if(withWin){const cols=Math.max(2,Math.floor(b.w/16)),rows=Math.max(2,Math.floor(b.h/22));for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(rnd()<.35)continue;const w=document.createElementNS(S,'rect');w.setAttribute('x',b.x+8+c*(b.w-16)/cols);w.setAttribute('y',top+12+r*20);w.setAttribute('width',6);w.setAttribute('height',9);w.setAttribute('rx',3);w.setAttribute('class','win');w.dataset.b=i;g.appendChild(w)}}})}
+drawCity(city,true);drawCity(refl,false);
+const wins=[...document.querySelectorAll('.win')];
+function lightSome(n){for(let i=0;i<n;i++){const w=wins[Math.floor(Math.random()*wins.length)];w.classList.add('lit')}}
+let ambient=setInterval(()=>{lightSome(2);const l=document.querySelectorAll('.win.lit');if(l.length>wins.length*.45)l[Math.floor(Math.random()*l.length)].classList.remove('lit')},450);
+// agent desk
+const hotels=[["Rang Mahal Suites","Old city, lake view rooms"],["Neelkamal Lake Inn","Lake side, rooftop dining"],["Moti Bagh Resort","Garden resort, pool"],["Chandni Kothi","Heritage haveli"],["Haveli Jharokha","Old city, walk to ghats"],["Pichhwai House","Boutique, 22 rooms"],["Sajjan Vista","Hill side, sunset deck"],["Gulab Bari Retreat","Quiet, family rooms"]];
+const perks=["Free airport pickup","Lake view upgrade","Late checkout","Welcome dinner","1 room free per 15","Boat ride for the group","Early check in","Folk evening on the roof"];
+const el=id=>document.getElementById(id);
+const fmt=n=>"₹"+Math.round(n).toLocaleString('en-IN');
+let ceilV=0,timers=[];
+function ceiling(){const base={3:3200,4:5400,5:9800}[el('cat').value];const season=[1,1.25,1.55][el('when').value];const meal=el('meal').value=='1'?1.18:1;const vol=1-Math.min(.12,(+el('rooms').value)/400);return Math.round(base*season*meal*vol/50)*50}
+function refresh(){el('rv').textContent=el('rooms').value;el('nv').textContent=el('nights').value;ceilV=ceiling();count(el('ceil'),ceilV);el('tot').textContent=`${el('rooms').value} rooms × ${el('nights').value} nights · worst case ${fmt(ceilV*el('rooms').value*el('nights').value)}`}
+function count(e,to){const from=+(e.dataset.v||0);e.dataset.v=to;const s=performance.now();(function f(t){const k=Math.min(1,(t-s)/650);e.textContent=fmt(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(s)}
+['cat','rooms','nights','meal','when'].forEach(i=>el(i).addEventListener('input',refresh));refresh();
+el('post').onclick=()=>{timers.forEach(clearTimeout);timers=[];const lane=el('lane');lane.querySelectorAll('.bid').forEach(b=>b.remove());el('empty').style.display='none';el('lockb').disabled=true;el('lockb').style.opacity=.4;el('lmsg').textContent='Bids arriving. You can lock any time.';
+ const picks=[...hotels].sort(()=>Math.random()-.5).slice(0,4);const W=lane.clientWidth,H=lane.clientHeight,mobile=W<600;let best=null;
+ const bids=picks.map((h,i)=>({h,p:Math.round(ceilV*(.78+Math.random()*.18)/50)*50,perk:perks[Math.floor(Math.random()*perks.length)],i}));
+ bids.forEach((b,i)=>timers.push(setTimeout(()=>{const d=document.createElement('div');d.className='bid';const cw=mobile?(W-30)/2:(W-50)/4;d.style.left=(mobile?10+(i%2)*(cw+10):10+i*(cw+10))+'px';d.innerHTML=`<b>${b.h[0]}</b><small>${b.h[1]}</small><div class="p">${fmt(b.p)}</div><small>${Math.round((1-b.p/ceilV)*100)}% under the ceiling</small><span class="perk">${b.perk}</span>`;lane.appendChild(d);
+  const depth=(1-b.p/ceilV)/.22;const topY=mobile?60+Math.floor(i/2)*190+depth*30:60+depth*110;
+  requestAnimationFrame(()=>{d.classList.add('in');d.style.transform=`translateY(${topY}px)`});
+  // windows light up for this bid
+  lightSome(14);
+  if(!best||b.p<best.p){best=b;lane.querySelectorAll('.bid').forEach(x=>x.classList.remove('best'));d.classList.add('best');best.el=d}
+  if(i==bids.length-1){el('lockb').disabled=false;el('lockb').style.opacity=1;el('lmsg').textContent=`${bids.length} bids in. Best saves ${fmt((ceilV-best.p)*el('rooms').value*el('nights').value)} on this group.`}},500+i*900)));
+ el('lockb').onclick=()=>{if(!best)return;el('lmsg').innerHTML=`<b>Locked ${best.h[0]}</b> at ${fmt(best.p)} with ${best.perk.toLowerCase()}. Confirmation sent to the agent and the hotel.`;el('lockb').disabled=true;el('lockb').style.opacity=.4}};
+// hotel side
+const cal=el('cal');const start=new Date(2026,0,13);const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mn=['Jan','Feb'];
+for(let i=0;i<14;i++){const d=new Date(start);d.setDate(d.getDate()+i);const occ=[52,48,61,88,92,95,70,45,40,58,90,94,96,72][i];const b=document.createElement('button');b.className='day'+(occ<65?' low':'');b.innerHTML=`${d.getDate()}<small>${occ}%</small>`;b.dataset.label=`${dn[d.getDay()]} ${d.getDate()} ${mn[d.getMonth()]}`;b.dataset.empty=Math.round((100-occ)/100*22);b.onclick=()=>{cal.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');el('rnight').textContent=b.dataset.label;el('rempty').textContent=b.dataset.empty};cal.appendChild(b);if(i==0)b.classList.add('sel')}
+el('rslide').oninput=e=>el('rrate').textContent=fmt(e.target.value);
+const feed=el('feed');const agents=["Mewar Trails, Ahmedabad","Saffron Journeys, Delhi","Lake City Holidays, Mumbai","Blue Pottery Tours, Jaipur","Coastline Travel, Surat"];
+el('push').onclick=()=>{const sel=cal.querySelector('.sel');sel.classList.add('pushed');const r=el('rip');r.classList.remove('go');void r.offsetWidth;r.classList.add('go');feed.innerHTML='';
+ const items=[`Pushed <b>${el('rrate').textContent}</b> for ${sel.dataset.label} to 240 agents. OTA price unchanged.`,...agents.slice(0,3).map((a,i)=>`<b>${a}</b> ${['viewed the rate','asked for 4 rooms','booked 3 rooms'][i]}`),`${sel.dataset.label}: <b>3 of ${sel.dataset.empty}</b> empty rooms filled in the first hour`];
+ items.forEach((t,i)=>setTimeout(()=>{const d=document.createElement('div');d.className='fi';d.innerHTML=t;feed.appendChild(d);requestAnimationFrame(()=>d.classList.add('in'))},300+i*650))};
+</script>
+</body>
+</html>
