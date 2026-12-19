@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MACHT · the room before the pour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f4f0;--graphite:#22262b;--concrete:#b9b6ad;--green:#3c7a5a;--copper:#b76e3a;--mute:#6c6f73;--line:#dcd9d1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:"Familjen Grotesk",system-ui,sans-serif;background:var(--paper);color:var(--graphite);line-height:1.5}
+.banner{background:var(--graphite);color:#e9e7e1;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1{font-family:Newsreader,serif;font-weight:400;font-size:clamp(42px,5.4vw,76px);line-height:1.02;letter-spacing:-.01em}
+h1 em,h2 em{color:var(--green)}
+h2{font-family:Newsreader,serif;font-weight:400;font-size:clamp(32px,3.6vw,46px);line-height:1.08;margin-bottom:10px}
+.lead{font-size:18px;color:var(--mute);max-width:58ch}
+header{padding:60px 0 20px}
+header .lead{margin-top:16px}
+section{padding:60px 0}
+.board{display:grid;grid-template-columns:300px 1fr 300px;gap:22px;margin-top:28px;align-items:stretch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.opt{margin-bottom:18px}
+.opt>span{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font:500 14px "Familjen Grotesk";cursor:pointer;color:var(--graphite)}
+.seg button.on{background:var(--graphite);color:#fff;border-color:var(--graphite)}
+.stage{background:linear-gradient(#eceae4,#f5f4f0);border:1px solid var(--line);border-radius:18px;position:relative;overflow:hidden;min-height:440px}
+#iso{width:100%;height:100%;display:block}
+.vtag{position:absolute;left:18px;top:16px;font-weight:600;font-size:13px;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:99px}
+.meter{margin-bottom:22px}
+.meter small{color:var(--mute);font-size:13px}
+.meter b{display:block;font-family:Newsreader,serif;font-weight:400;font-size:44px;line-height:1.05}
+.meter .bar{height:8px;border-radius:4px;background:#eeece6;margin-top:6px;overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.delta{font-size:13px;font-weight:600}
+.up{color:#b3412f}.down{color:var(--green)}
+.share{width:100%;padding:13px;border-radius:12px;border:0;background:var(--green);color:#fff;font:600 15px "Familjen Grotesk";cursor:pointer;margin-top:6px}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+/* room */
+.room{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;margin-top:28px}
+.people{display:flex;flex-direction:column;gap:12px}
+.p{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:border-color .3s}
+.p .ini{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+.p b{display:block}
+.p small{color:var(--mute)}
+.p .st{font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;background:#f0eee8;white-space:nowrap}
+.p.ok{border-color:var(--green)}
+.p.ok .st{background:var(--green);color:#fff}
+.p.old{border-color:var(--copper)}
+.p.old .st{background:var(--copper);color:#fff}
+.log{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.log h3{font-family:Newsreader,serif;font-weight:400;font-size:26px;margin-bottom:10px}
+.entry{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;animation:in .4s ease-out}
+.entry time{color:var(--mute);font-size:12px}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.warn{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#f6e5d9;color:#7a3f16;font-size:14px}
+.warn.on{display:block}
+.close{background:var(--graphite);color:#fff;border-radius:26px;padding:54px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin:40px 0 80px}
+.close ol{padding-left:22px;display:grid;gap:9px;color:#dddad2}
+.close .sig{margin-top:20px;color:#9ed0b4}
+@media (max-width:1000px){.board{grid-template-columns:1fr}.stage{min-height:340px}.room,.close{grid-template-columns:1fr}.close{padding:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">A concept by The Beyond Horizon for MACHT. Not affiliated. The school, rates and carbon factors here are sample figures.</div>
+<div class="wrap">
+<header>
+ <h1>Decide cost and carbon <em>while the design can still change.</em></h1>
+ <p class="lead">A district school, three structures, three facades, one to four storeys. Change an option and the building, the cost and the embodied carbon move together. Then share one version with every stakeholder.</p>
+</header>
+
+<section style="padding-top:10px">
+ <div class="board">
+  <div class="panel">
+   <div class="opt"><span>Structure</span><div class="seg" data-k="st"><button data-v="0" class="on">RCC frame</button><button data-v="1">Steel frame</button><button data-v="2">Timber hybrid</button></div></div>
+   <div class="opt"><span>Storeys</span><div class="seg" data-k="fl"><button data-v="1">1</button><button data-v="2" class="on">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
+   <div class="opt"><span>Facade</span><div class="seg" data-k="fa"><button data-v="0" class="on">Fly ash brick</button><button data-v="1">Exposed concrete</button><button data-v="2">Glass curtain</button></div></div>
+   <div class="opt"><span>Roof</span><div class="seg" data-k="rf"><button data-v="0" class="on">Plain</button><button data-v="1">Solar</button><button data-v="2">Green roof</button></div></div>
+   <p class="note">Same 1,200 students. Fewer storeys means a bigger footprint.</p>
+  </div>
+  <div class="stage"><span class="vtag" id="vtag">Option v1</span><svg id="iso" viewBox="0 0 640 460"></svg></div>
+  <div class="panel">
+   <div class="meter"><small>Capital cost</small><b id="cost">₹0 Cr</b><span class="delta" id="dc"></span><div class="bar"><i id="cb" style="background:var(--graphite)"></i></div></div>
+   <div class="meter"><small>Embodied carbon</small><b id="carb">0 t</b><span class="delta" id="dk"></span><div class="bar"><i id="kb" style="background:var(--green)"></i></div></div>
+   <div class="meter"><small>Per student</small><b id="per" style="font-size:28px">0</b></div>
+   <button class="share" id="share">Share this version to the client room</button>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>One room. Everyone signs <em>the same version.</em></h2>
+ <p class="lead">No three decks and one email chain. The client, the funder and the engineers open the same option. If anyone changes it, the room shows who approved what.</p>
+ <div class="room">
+  <div class="people" id="people"></div>
+  <div class="log"><h3>Decision record</h3><div id="log"><div class="entry"><time>Today</time><span>Room opened for the district school. Share an option to start.</span></div></div><div class="warn" id="warn"></div></div>
+ </div>
+</section>
+
+<div class="close">
+ <div>
+  <h2 style="color:#fff">Built for MACHT</h2>
+  <ol>
+   <li>An options board with cost and carbon while the design can still change</li>
+   <li>Options side by side for clients and funders, not separate decks</li>
+   <li>A client room where every stakeholder approves the same version</li>
+   <li>Decisions kept with the drawing they were made on</li>
+  </ol>
+  <p class="sig">A whole team for one hire's salary across your India, Italy and Abu Dhabi hours, led by our CTO from IIT Roorkee who writes the code himself.</p>
+ </div>
+ <div>
+  <h2 style="color:#fff">Later</h2>
+  <ol>
+   <li>A living project book searchable by sector</li>
+   <li>3D walkthroughs clients open in a browser</li>
+   <li>A carbon ledger from first sketch to handover</li>
+   <li>One system across four verticals and three offices</li>
+  </ol>
+ </div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),SV="http://www.w3.org/2000/svg";
+const st={st:0,fl:2,fa:0,rf:0};let ver=1,base=null,shared=null;
+const facade=[{n:"Fly ash brick",l:"#c47a5a",r:"#a9644a",win:"#3b4250",band:"#e8e2d8",c:1,k:1},{n:"Exposed concrete",l:"#c2c0b9",r:"#a8a69e",win:"#2f3640",band:"#d9d6cf",c:1.06,k:1.12},{n:"Glass curtain",l:"#8fb3c6",r:"#6f97ad",win:"#cfe3ec",band:"#5c7e90",c:1.34,k:1.38}];
+const struct=[{c:1,k:1},{c:1.12,k:1.18},{c:1.18,k:.62}];
+const roof=[{c:0,k:0,col:"#d7d4cc"},{c:.9,k:30,col:"#2e3d5a"},{c:.6,k:-12,col:"#6f9a64"}];
+const SC=1.75;function iso(x,y,z){return [300+(x-y)*0.866*SC,120+(x+y)*0.5*SC-z*SC]}
+function poly(pts,fill,stroke){const p=document.createElementNS(SV,'polygon');p.setAttribute('points',pts.map(q=>q.join(',')).join(' '));p.setAttribute('fill',fill);if(stroke){p.setAttribute('stroke',stroke);p.setAttribute('stroke-width',1)}return p}
+function draw(){const g=$('iso');g.innerHTML='';const area=8400;const fp=area/st.fl;const W=Math.sqrt(fp*2.2)*1.6,D=Math.sqrt(fp/2.2)*1.6;const H=30;const f=facade[st.fa];
+ g.appendChild(poly([iso(-20,-20,0),iso(W+20,-20,0),iso(W+20,D+20,0),iso(-20,D+20,0)],"#e3e0d8"));
+ const grp=document.createElementNS(SV,'g');g.appendChild(grp);
+ for(let i=0;i<st.fl;i++){const z0=i*H,z1=(i+1)*H;const fl=document.createElementNS(SV,'g');fl.style.opacity=0;fl.style.transform='translateY(-30px)';fl.style.transition=`opacity .35s ${i*.12}s, transform .45s ${i*.12}s cubic-bezier(.3,1.4,.5,1)`;
+  fl.appendChild(poly([iso(0,D,z0),iso(W,D,z0),iso(W,D,z1),iso(0,D,z1)],f.l));
+  fl.appendChild(poly([iso(W,0,z0),iso(W,D,z0),iso(W,D,z1),iso(W,0,z1)],f.r));
+  // windows on the long face
+  const n=Math.max(4,Math.round(W/22));for(let k=0;k<n;k++){const x0=W*(k+.2)/n,x1=W*(k+.8)/n;fl.appendChild(poly([iso(x0,D,z0+9),iso(x1,D,z0+9),iso(x1,D,z1-8),iso(x0,D,z1-8)],f.win))}
+  const m=Math.max(2,Math.round(D/22));for(let k=0;k<m;k++){const y0=D*(k+.2)/m,y1=D*(k+.8)/m;fl.appendChild(poly([iso(W,y0,z0+9),iso(W,y1,z0+9),iso(W,y1,z1-8),iso(W,y0,z1-8)],f.win))}
+  if(st.st==2){fl.appendChild(poly([iso(0,D,z1-3),iso(W,D,z1-3),iso(W,D,z1),iso(0,D,z1)],"#c79a5e"));fl.appendChild(poly([iso(W,0,z1-3),iso(W,D,z1-3),iso(W,D,z1),iso(W,0,z1)],"#b5864c"))}
+  if(st.st==1){for(let k=0;k<=4;k++){const x=W*k/4;fl.appendChild(poly([iso(x-1.5,D,z0),iso(x+1.5,D,z0),iso(x+1.5,D,z1),iso(x-1.5,D,z1)],"#4a5562"))}}
+  grp.appendChild(fl);requestAnimationFrame(()=>requestAnimationFrame(()=>{fl.style.opacity=1;fl.style.transform='none'}))}
+ const zt=st.fl*H;const r=roof[st.rf];g.appendChild(poly([iso(0,0,zt),iso(W,0,zt),iso(W,D,zt),iso(0,D,zt)],r.col,"#00000022"));
+ if(st.rf==1){for(let a=0;a<6;a++)for(let b=0;b<3;b++){const x0=W*(a+.15)/6,x1=W*(a+.85)/6,y0=D*(b+.15)/3,y1=D*(b+.85)/3;g.appendChild(poly([iso(x0,y0,zt+3),iso(x1,y0,zt+3),iso(x1,y1,zt+3),iso(x0,y1,zt+3)],"#4b6a9a"))}}
+ if(st.rf==2){for(let a=0;a<14;a++){const c=document.createElementNS(SV,'circle');const [x,y]=iso(Math.random()*W,Math.random()*D,zt+4);c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4+Math.random()*4);c.setAttribute('fill','#4f8a4a');g.appendChild(c)}}
+ // trees and people for scale
+ [[-14,D+12],[W+12,D*.3],[W+14,D+14]].forEach(([x,y])=>{const [cx,cy]=iso(x,y,0);g.insertAdjacentHTML('beforeend',`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-14}" stroke="#6b5b45" stroke-width="2"/><circle cx="${cx}" cy="${cy-20}" r="9" fill="#7fa36f"/>`)});
+}
+function calc(){const f=facade[st.fa],s=struct[st.st],r=roof[st.rf];const area=8400;const fpPenalty=1+(4-st.fl)*0.03;
+ const cost=area*24000*s.c*f.c*fpPenalty/1e7+r.c;const carb=area*0.42*s.k*f.k*fpPenalty+r.k;return{cost,carb}}
+function render(changed){const v=calc();if(!base)base=v;
+ $('cost').textContent=`₹${v.cost.toFixed(1)} Cr`;$('carb').textContent=`${Math.round(v.carb).toLocaleString('en-IN')} t`;
+ $('cb').style.width=Math.min(100,v.cost/40*100)+'%';$('kb').style.width=Math.min(100,v.carb/6000*100)+'%';
+ const dc=(v.cost-base.cost)/base.cost*100,dk=(v.carb-base.carb)/base.carb*100;
+ $('dc').textContent=Math.abs(dc)<.5?'baseline':`${dc>0?'+':''}${dc.toFixed(0)}% against v1`;$('dc').className='delta '+(dc>0?'up':'down');
+ $('dk').textContent=Math.abs(dk)<.5?'baseline':`${dk>0?'+':''}${dk.toFixed(0)}% against v1`;$('dk').className='delta '+(dk>0?'up':'down');
+ $('per').textContent=`₹${Math.round(v.cost*1e7/1200).toLocaleString('en-IN')} and ${(v.carb*1000/1200).toFixed(0)} kg CO₂e`;
+ if(changed){ver++;$('vtag').textContent='Option v'+ver;checkWarn()}draw()}
+document.querySelectorAll('.seg').forEach(seg=>seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[seg.dataset.k]=+b.dataset.v;render(true)}));
+render(false);
+// room
+const people=[["Client","District education office","#3c7a5a"],["Funder","Development bank, climate window","#b76e3a"],["Architect","MACHT design lead","#22262b"],["Structural","Engineering partner","#5d6b7a"]];
+const P=$('people');people.forEach((p,i)=>P.insertAdjacentHTML('beforeend',`<div class="p" id="p${i}"><div class="ini" style="background:${p[2]}">${p[0][0]}</div><div><b>${p[0]}</b><small>${p[1]}</small></div><span class="st">Waiting</span></div>`));
+const comments=["Approved. Keep the ground floor for the junior wing.","Approved under the climate window if carbon stays under the cap.","Approved. Façade details to follow in the next stage.","Approved. Spans work with this grid."];
+let tm=[];
+function log(t){$('log').insertAdjacentHTML('afterbegin',`<div class="entry"><time>${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}</time><span>${t}</span></div>`)}
+$('share').onclick=()=>{tm.forEach(clearTimeout);shared=ver;const v=calc();const desc=`${['RCC frame','Steel frame','Timber hybrid'][st.st]}, ${st.fl} storeys, ${facade[st.fa].n.toLowerCase()}, ${['plain','solar','green'][st.rf]} roof`;
+ log(`<b>v${ver} shared</b> · ${desc} · ₹${v.cost.toFixed(1)} Cr · ${Math.round(v.carb).toLocaleString('en-IN')} t`);
+ people.forEach((p,i)=>{const el=$('p'+i);el.className='p';el.querySelector('.st').textContent='Reviewing v'+ver;tm.push(setTimeout(()=>{el.className='p ok';el.querySelector('.st').textContent='Approved v'+ver;log(`<b>${p[0]}</b> approved v${ver}. "${comments[i]}"`);if(i==people.length-1)log(`<b>v${ver} signed by all four.</b> Locked with the drawing it was made on.`)},900+i*900))});
+ $('warn').classList.remove('on');document.querySelector('.room').scrollIntoView({behavior:'smooth',block:'center'})};
+function checkWarn(){if(!shared)return;people.forEach((p,i)=>{const el=$('p'+i);if(el.classList.contains('ok')){el.className='p old';el.querySelector('.st').textContent='Approved v'+shared}});$('warn').innerHTML=`You are looking at <b>v${ver}</b>. The room approved <b>v${shared}</b>. Share again before anyone builds on it.`;$('warn').classList.add('on')}
+</script>
+</body>
+</html>
