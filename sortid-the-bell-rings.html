@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>The bell rings in 12. A concept for Sortid</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/young-serif/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit/600.css">
+<style>
+:root{--bg:#0f2423;--pl:#183534;--tq:#2cc5b5;--sf:#f3a93b;--cr:#fff6ea;--m:#a8c2bd;--ln:rgba(255,246,234,.14)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--cr);font:17px/1.6 "Outfit",system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.P{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.01em}
+#ld{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld i{width:40px;height:40px;border-radius:50%;background:var(--sf);box-shadow:0 0 0 0 var(--sf);animation:r 1.2s infinite}@keyframes r{to{box-shadow:0 0 0 26px transparent}}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:400 24px "Young Serif",serif;color:var(--tq)}.bar small{font-size:12px;color:var(--m);max-width:46ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:600 13px "Outfit";color:var(--sf);margin-bottom:14px}
+h2.P{font-size:clamp(40px,4.8vw,78px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 9vh;background:linear-gradient(90deg,rgba(15,36,35,.9) 0,rgba(15,36,35,.45) 45%,transparent 70%)}
+#hero h1{font-size:clamp(56px,7vw,118px);margin:0;max-width:8ch}#hero h1 em{font-style:normal;color:var(--sf)}
+#hero p{max-width:46ch;font-size:19px;color:#e6efe9;margin:18px 0 22px}
+.btn{display:inline-block;font:600 15px "Outfit";background:var(--sf);color:#0f2423;border:0;border-radius:999px;padding:14px 24px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.g{background:transparent;color:var(--cr);box-shadow:inset 0 0 0 1.5px var(--ln)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--tq);outline-offset:3px}
+.facts{max-width:620px;margin-left:auto;background:linear-gradient(270deg,rgba(15,36,35,.92),rgba(15,36,35,.6));padding:10px 0 10px 20px;border-radius:12px}.fr{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--ln)}.fr b{font:400 28px "Young Serif",serif;color:var(--tq)}.fr p{margin:0;color:#dbe6e1}
+#miss .wrap{max-width:560px;background:linear-gradient(90deg,rgba(15,36,35,.92),rgba(15,36,35,.5));border-radius:12px;padding:10px 20px}.lk{list-style:none;margin:0;padding:0}.lk li{padding:18px 0 18px 22px;border-left:3px solid var(--sf);margin-bottom:12px;opacity:.3;transition:opacity .5s}.lk li.in{opacity:1}.lk b{font:400 23px "Young Serif",serif;display:block}.lk p{margin:6px 0 0;color:#cbd9d4}
+.room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,370px) 1fr minmax(0,360px);gap:14px;min-height:72vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(15,36,35,.95);border:1px solid var(--ln);border-radius:18px;padding:18px}
+.pn h3{font:400 24px "Young Serif",serif;margin:0 0 6px}.pn .s{color:var(--m);font-size:14px;margin:0 0 12px}
+.opt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.opt button{all:unset;cursor:pointer;background:var(--pl);border-radius:999px;padding:7px 13px;font-size:14px;border:1.5px solid transparent}.opt button.on{border-color:var(--sf);color:var(--sf)}.opt button:focus-visible{outline:3px solid var(--tq)}
+.lb{font-size:13px;color:var(--m);font-weight:600}
+.rg{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}.rg input{grid-column:1/3;accent-color:var(--sf)}
+.tk{background:var(--cr);color:var(--bg);border-radius:14px;padding:16px;font-size:14px}.tk b{font:400 22px "Young Serif",serif}.eta{font:400 64px "Young Serif",serif;color:#1a8f84;line-height:1}
+.ck{display:flex;gap:10px;align-items:center;margin:10px 0;padding:10px;border-radius:12px;background:#f0e6d6}.ck i{width:42px;height:42px;border-radius:50%;background:var(--tq);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:600}
+.steps{display:flex;gap:4px;margin-top:8px}.steps span{flex:1;height:6px;border-radius:6px;background:#e0d4c2}.steps span.on{background:#1a8f84}
+.bd .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--ln);font-size:14px}.bd .row b{font-variant-numeric:tabular-nums}
+.hr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;height:110px;margin:10px 0}.hr div{background:var(--tq);border-radius:4px 4px 0 0;position:relative}.hr div.pk{background:var(--sf)}.hr small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--m)}
+.rq{display:grid;gap:6px;margin-top:26px}.rq div{display:grid;grid-template-columns:1fr auto;font-size:13px;background:var(--pl);padding:8px 10px;border-radius:10px}
+.ac{margin-top:10px;font-size:13px;color:var(--tq);min-height:40px}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:var(--pl);border-radius:18px;padding:22px;transition:transform .4s}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:400 21px "Young Serif",serif;margin-bottom:8px;color:var(--sf)}.idea p{margin:0;color:#cbd9d4;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{border-top:2px solid var(--tq);padding-top:14px}.tl b{display:block;font:400 50px "Young Serif",serif}.tl p{color:#cbd9d4;margin:4px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:400 23px "Young Serif",serif;margin-bottom:8px}.how p{margin:0;color:#cbd9d4}
+#ideas,#y30,#how{background:rgba(15,36,35,.82)}
+#close{background:var(--cr);color:var(--bg);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:400 clamp(40px,4.6vw,66px)/1 "Young Serif",serif;margin:0 0 20px}.letter p{font-size:18px;color:#34504c}
+.sig{font:400 32px "Young Serif",serif;margin-top:22px}.sig::after{content:"";display:block;width:90px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--tq),var(--sf))}.who{color:#5f7a76;font-size:14px;margin-top:10px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#6f8784}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:22vh}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fr{grid-template-columns:100px 1fr}.fr b{font-size:21px}.bar small{display:none}#hero{background:linear-gradient(0deg,rgba(15,36,35,.95) 40%,transparent 75%)}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style></head><body>
+<div id="ld"><i></i></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1600)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>Sortid</b><small>A concept by The Beyond Horizon for Sortid. Cooks, homes, prices, times and bookings in it are sample data.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="P">The bell rings <em>in twelve.</em></h1>
+ <p>The guests are coming at eight and it is quarter to seven. Sortid already gets a verified cook into that kitchen in minutes, and nine in ten bookings now come from people who booked before. This is a working concept of the app that lets those regulars book in one tap, and lets you be ready before they ask.</p>
+ <a class="btn" href="#book">Book a cook now</a> <a class="btn g" href="#ops">Open the ops board</a>
+</div></section>
+
+<section id="facts" class="pad" data-scene="facts"><div class="facts">
+ <div class="k">What we read before building this</div><h2 class="P rv">Five months, already sticky.</h2>
+ <div class="fr rv"><b>92%</b><p>Of November bookings so far came from repeat customers, up from 82% in September, as you shared.</p></div>
+ <div class="fr rv"><b>1 in 5</b><p>Customers have booked Sortid five times or more.</p></div>
+ <div class="fr rv"><b>12 minutes</b><p>Average arrival time on your page, in Sector 49, Gurgaon.</p></div>
+ <div class="fr rv"><b>Verified</b><p>Every cook is Aadhaar verified, background checked and assessed before the first booking.</p></div>
+</div></section>
+
+<section id="miss" class="pad" data-scene="miss"><div class="wrap">
+ <div class="k">What we found when we looked</div><h2 class="P rv">The service is ahead of the software.</h2>
+ <ol class="lk" id="lk">
+  <li><b>Booking runs on WhatsApp</b><p>The button on your page joins a WhatsApp community. At fifty bookings a day that becomes a full time job.</p></li>
+  <li><b>Regulars type it all again</b><p>Someone on their fifth booking still explains the address, the family size and that nobody eats onion.</p></li>
+  <li><b>Cooks are placed by memory</b><p>Knowing that Friday at seven needs three cooks near the same towers lives in someone's head.</p></li>
+  <li><b>The next sector</b><p>Opening Sector 50 or Golf Course Road means more cooks, more homes and more chats, unless a system holds it.</p></li>
+ </ol>
+</div></section>
+
+<section id="book" class="room" data-scene="book" aria-label="Booking app, interactive">
+ <div class="k">The customer app. This part is interactive</div>
+ <div class="cr">
+  <div class="pn"><h3>Book for tonight</h3><p class="s">Saved home, saved preferences. One tap for a regular.</p>
+   <div class="lb">Cooking for</div><div class="rg"><label for="gs">People</label><b id="gsv">6</b><input id="gs" type="range" min="2" max="12" value="6"></div>
+   <div class="lb" style="margin-top:10px">Menu</div><div class="opt" id="mn"></div>
+   <div class="lb">Remembered from last time</div><div class="opt" id="pr"></div>
+   <button class="btn" id="go" style="width:100%">Send a cook now</button>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite"><div class="tk" id="tk"></div></div>
+ </div>
+</section>
+
+<section id="ops" class="room" data-scene="ops" aria-label="Ops board, interactive">
+ <div class="k">Your side. This part is interactive</div>
+ <div class="cr">
+  <div class="pn"><h3>Friday in Sector 49</h3><p class="s">Bookings by hour, sample week. Orange is the peak.</p><div class="hr" id="hr"></div>
+   <div class="rq" id="rq"></div></div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite"><h3>Cooks on shift</h3><div class="bd" id="bd"></div><button class="btn" id="pos" style="width:100%;margin-top:12px">Place cooks before the peak</button><div class="ac" id="pa"></div></div>
+ </div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with Sortid</div><h2 class="P rv">Past the first booking.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Weekly cook</b><p>A family books the same cook every Sunday, paid monthly.</p></div>
+  <div class="idea rv"><b>Party mode</b><p>Two cooks and a helper for twenty guests, booked a week ahead.</p></div>
+  <div class="idea rv"><b>Cook app</b><p>Shifts, earnings, ratings and the family's notes, in Hindi.</p></div>
+  <div class="idea rv"><b>Society deals</b><p>Sortid as the in-house kitchen for a whole housing society.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture Sortid in 2030</div><h2 class="P rv">Real food at home, in every big city.</h2>
+ <div class="tl rv"><div><b>2027</b><p>All of Gurgaon.</p></div><div><b>2028</b><p>Delhi and Noida.</p></div><div><b>2029</b><p>Bengaluru and Mumbai.</p></div><div><b>2030</b><p>The name for a cook at the door.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="P rv">A whole tech team for one hire's salary.</h2>
+ <div class="how rv"><div><b>Book in one tap first</b><p>The customer app and saved regulars, live in weeks, so WhatsApp becomes optional.</p></div><div><b>Then the cooks</b><p>A cook app and the ops board, so the next sector opens with a system.</p></div><div><b>For years</b><p>The same team on monthly terms, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be Sortid's tech team.</h2>
+ <p>An app where a regular books a cook in one tap, a board that puts cooks near the homes that will call on Friday, and a team that stays as Sortid opens sector after sector.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage factory system we built runs in production every day.</p>
+ <div class="sig">Mohit Meena</div><div class="who">Co-founder, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Sortid by The Beyond Horizon. Facts come from Sortid's public page and Manik's public posts. Every cook, home, price, arrival time and booking in it is sample data.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);const S={m:0,p:new Set([0,1]),flash:0,run:0,eta:12,placed:0,go:0};
+const MN=['Dal, sabzi, roti, rice','Paneer and pulao','Rajma chawal','Light dinner, khichdi'],PR=['No onion, no garlic','Less spice for the kids','Sector 49, Tower B, 1204'];
+const opt=(id,a,isOn)=>$(id).innerHTML=a.map((x,i)=>`<button data-i="${i}" class="${isOn(i)?'on':''}">${x}</button>`).join('');
+function tk(){opt('#mn',MN,i=>i==S.m);opt('#pr',PR,i=>S.p.has(i));const g=+$('#gs').value;$('#gsv').textContent=g;const price=399+Math.max(0,g-4)*60;
+ const st=S.run?Math.min(4,Math.floor((12-S.eta)/3)+1):0;
+ $('#tk').innerHTML=`<b>${S.run?(S.eta>0?'Meera is on her way':'Meera is at your door'):'Tonight, '+g+' people'}</b><div style="color:#5f7a76">${MN[S.m]}${S.p.size?', '+[...S.p].filter(i=>i<2).map(i=>PR[i].toLowerCase()).join(', '):''}</div>
+ <div class="eta">${S.run?Math.max(0,Math.ceil(S.eta))+' min':'≈ 12 min'}</div>
+ <div class="ck"><i>M</i><div><b style="font-size:17px">Meera, cooked for you 4 times</b><div style="font-size:12px">Aadhaar verified · knows your kitchen</div></div></div>
+ <div class="steps">${[0,1,2,3].map(i=>`<span class="${i<st?'on':''}"></span>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#5f7a76;margin-top:4px"><span>Assigned</span><span>Left</span><span>Nearby</span><span>At door</span></div>
+ <div style="margin-top:10px">Pay ₹${price} after dinner. Groceries from your kitchen.</div>`}
+$('#mn').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.m=+b.dataset.i;S.flash=1;tk()};$('#pr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;S.p.has(i)?S.p.delete(i):S.p.add(i);tk()};$('#gs').addEventListener('input',tk);
+$('#go').onclick=()=>{S.run=1;S.eta=12;S.go=0;$('#go').textContent='Cook assigned';S.flash=1;tk()};tk();
+setInterval(()=>{if(S.run&&S.eta>0){S.eta-=1;tk()}},600);
+const HR=[[5,'4pm'],[9,'5pm'],[16,'6pm'],[24,'7pm'],[19,'8pm'],[8,'9pm'],[3,'10pm']];$('#hr').innerHTML=HR.map(h=>`<div class="${h[0]>=19?'pk':''}" style="height:${h[0]*4}px"><small>${h[1]}</small></div>`).join('');
+$('#rq').innerHTML=[['The Kapoors, Tower B','usually 6:45 pm'],['Ritu, Tower D','Fridays, 7 pm'],['The Rao family','every other Friday']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+const CK=[['Meera','Tower D lobby','4.9'],['Sunita','Tower B gate','4.8'],['Rekha','Sector 49 market','4.9'],['Anjali','Off shift until 6','4.7']];
+function bd(){$('#bd').innerHTML=CK.map((c,i)=>`<div class="row"><span>${c[0]}, ★ ${c[2]}</span><b style="color:${S.placed?'var(--tq)':'inherit'}">${S.placed?['Tower D, ready 6:30','Tower B, ready 6:30','Sector 49 market','On shift at 6'][i]:c[1]}</b></div>`).join('')}
+$('#pos').onclick=()=>{S.placed=1;bd();$('#pa').textContent='Three cooks placed near the regulars who book between 6:30 and 7:30 on Fridays. Expected wait at the peak drops from 18 to 9 minutes.';S.flash=1};bd();
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting)}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#lk li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0x0f2423,fog:[24,80],sky:0xfff1d8,ground:0x071312,hemi:.85,sun:1.3,env:['#fff8ea','#f3d29a','#2cc5b5','#183534','#071312'],start:[0,9,16],
+ cams:{hero:t=>[[6+Math.sin(t*.1)*2,8,13],[0,0,0]],facts:[[0,8,14],[0,0,0]],miss:[[0,8,14],[0,0,0]],book:[[0,10,10],[0,0,0]],ops:[[0,13,6],[0,0,0]],ideas:[[0,10,22],[0,0,0]],y30:[[0,10,22],[0,0,0]],how:[[0,10,22],[0,0,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o||{}));const G=new THREE.Group();Sc.add(G);
+ const ground=new THREE.Mesh(new THREE.BoxGeometry(9,.2,9),M(0x183534));ground.position.y=-.1;G.add(ground);
+ const roadM=M(0x0b1a19);[[0,9,.6],[9,.6,0]].forEach(([w,d],k)=>{for(let j=-1;j<=1;j++){const r=new THREE.Mesh(new THREE.BoxGeometry(k?.6:9,.02,k?9:.6),roadM);r.position.set(k?j*3:0,.01,k?0:j*3);G.add(r)}});
+ const homes=[];for(let x=-3;x<=3;x++)for(let z=-3;z<=3;z++){if(Math.abs(x)%3==0&&Math.abs(z)%3==0)continue;if(x%3===0||z%3===0)continue;const h=.4+Math.random()*1.6;const b=new THREE.Mesh(new THREE.BoxGeometry(.8,h,.8),M(0xfff6ea,{emissive:0xf3a93b,emissiveIntensity:0}));b.position.set(x*1.1,h/2,z*1.1);G.add(b);homes.push(b)}
+ const tgt=homes[Math.floor(homes.length*.7)];
+ const cook=new THREE.Group();const cb=new THREE.Mesh(new THREE.SphereGeometry(.22,20,20),M(0x2cc5b5,{emissive:0x2cc5b5,emissiveIntensity:.6}));cook.add(cb);const glow=BH.sprite(0x2cc5b5,1.6);cook.add(glow);G.add(cook);
+ const others=[0,1,2].map(i=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.16,16,16),M(0x2cc5b5,{emissive:0x2cc5b5,emissiveIntensity:.4}));G.add(m);return m});
+ const ring=new THREE.Mesh(new THREE.RingGeometry(.5,.62,40),new THREE.MeshBasicMaterial({color:0xf3a93b,transparent:true,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;G.add(ring);
+ const start=new THREE.Vector3(-3.3,.3,-3.3);const path=[start,new THREE.Vector3(-3.3,.3,tgt.position.z>0?3.3:0),new THREE.Vector3(tgt.position.x,.3,tgt.position.z>0?3.3:0),new THREE.Vector3(tgt.position.x,.3,tgt.position.z)];
+ const along=(k)=>{k=Math.max(0,Math.min(1,k))*3;const i=Math.min(2,Math.floor(k));return path[i].clone().lerp(path[i+1],k-i)};
+ BH.loop((dt,t,sc)=>{const X={hero:5,facts:-6.5,miss:6.5,book:0,ops:0,ideas:0,y30:0,how:0}[sc]??0;const far=['ideas','y30','how'].includes(sc);
+  G.scale.setScalar(sc==='hero'?(BH.mob?.42:.8):.62);G.position.x=BH.ease(G.position.x,BH.mob?0:X,.04);G.position.z=BH.ease(G.position.z,far?-26:0,.04);G.position.y=BH.ease(G.position.y,far?-5:BH.mob?(sc==='hero'?7:-2.4):0,.05);G.rotation.y=BH.ease(G.rotation.y,sc==='ops'?0:Math.sin(t*.08)*.6,.03);
+  const k=sc==='book'&&S.run?1-S.eta/12:sc==='hero'?(t*.08)%1:sc==='book'?0:1;cook.position.copy(along(k));cook.position.y=.3+Math.abs(Math.sin(t*8))*.05;
+  ring.position.set(tgt.position.x,.05,tgt.position.z);ring.scale.setScalar(1+Math.sin(t*3)*.15);tgt.material.emissiveIntensity=sc==='book'&&S.run&&S.eta<=0?.8:.25;
+  const pos=S.placed?[[2.2,2.2],[-2.2,1.1],[1.1,-2.2]]:[[-3.3,3.3],[3.3,-3.3],[3.3,3.3]];others.forEach((o,i)=>{o.visible=sc==='ops'||far;o.position.x=BH.ease(o.position.x,pos[i][0],.04);o.position.z=BH.ease(o.position.z,pos[i][1],.04);o.position.y=.3});
+  homes.forEach((h,i)=>{if(h!==tgt)h.material.emissiveIntensity=sc==='ops'&&i%5==0?.5:0});if(S.flash)S.flash=Math.max(0,S.flash-dt)});
+}
+</script></body></html>
