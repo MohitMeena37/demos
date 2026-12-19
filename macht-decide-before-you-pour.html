@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Decide before you pour. A concept for MACHT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syne/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css">
+<style>
+:root{--bg:#121416;--pl:#1e2124;--cc:#cfcac1;--tc:#cf6f4b;--gr:#86ab80;--m:#a3a39e;--ln:rgba(207,202,193,.15)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--cc);font:17px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.P{font-family:"Syne",system-ui,sans-serif;font-weight:700;line-height:.95;letter-spacing:-.025em;color:#ece8e0}
+#ld{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld i{width:12px;height:60px;background:var(--tc);animation:h 1s ease-in-out infinite alternate}@keyframes h{to{height:10px;background:var(--gr)}}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:700 22px "Syne";letter-spacing:.06em}.bar small{font-size:12px;color:var(--m);max-width:46ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:600 13px "Inter";color:var(--tc);margin-bottom:14px}
+h2.P{font-size:clamp(40px,4.8vw,80px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 9vh;background:linear-gradient(90deg,rgba(18,20,22,.92) 0,rgba(18,20,22,.45) 45%,transparent 70%)}
+#hero h1{font-size:clamp(56px,7.4vw,124px);margin:0;max-width:8ch}#hero h1 em{font-style:normal;color:var(--tc)}
+#hero p{max-width:46ch;font-size:19px;color:#e2ded6;margin:18px 0 22px}
+.btn{display:inline-block;font:600 15px "Inter";background:var(--tc);color:#121416;border:0;border-radius:2px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.g{background:transparent;color:var(--cc);box-shadow:inset 0 0 0 1.5px var(--ln)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--gr);outline-offset:3px}
+.facts{max-width:620px;margin-left:auto;background:linear-gradient(270deg,rgba(18,20,22,.94),rgba(18,20,22,.6));padding:10px 0 10px 20px;border-radius:4px}.fr{display:grid;grid-template-columns:160px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--ln)}.fr b{font:700 24px "Syne";color:var(--tc)}.fr p{margin:0;color:#d6d2ca}
+#miss .wrap{max-width:560px;background:linear-gradient(90deg,rgba(18,20,22,.94),rgba(18,20,22,.5));border-radius:4px;padding:10px 20px}.lk{list-style:none;margin:0;padding:0}.lk li{padding:18px 0 18px 22px;border-left:3px solid var(--tc);margin-bottom:12px;opacity:.3;transition:opacity .5s}.lk li.in{opacity:1}.lk b{font:700 21px "Syne";display:block;color:#ece8e0}.lk p{margin:6px 0 0;color:#c6c2ba}
+.room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,370px) 1fr minmax(0,360px);gap:14px;min-height:72vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(18,20,22,.96);border:1px solid var(--ln);border-radius:4px;padding:18px}
+.pn h3{font:700 21px "Syne";margin:0 0 6px;color:#ece8e0}.pn .s{color:var(--m);font-size:14px;margin:0 0 12px}
+.opt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.opt button{all:unset;cursor:pointer;background:var(--pl);border-radius:2px;padding:7px 12px;font-size:14px;border:1.5px solid transparent}.opt button.on{border-color:var(--tc);color:var(--tc)}.opt button:focus-visible{outline:3px solid var(--gr)}
+.lb{font-size:13px;color:var(--m);font-weight:600}
+.rg{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}.rg input{grid-column:1/3;accent-color:var(--tc)}
+.mt .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px}.mt .row b{font-variant-numeric:tabular-nums}
+.gb{height:12px;background:var(--pl);border-radius:2px;overflow:hidden;margin:4px 0 10px}.gb i{display:block;height:100%;transition:width .4s}
+.stg{display:grid;gap:6px}.stg button{all:unset;cursor:pointer;background:var(--pl);border-radius:2px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;font-size:13px;border:1.5px solid transparent}.stg button b{font-size:15px}.stg button.on{border-color:var(--tc)}.stg button.ok{box-shadow:inset 3px 0 0 var(--gr)}.stg button:focus-visible{outline:3px solid var(--gr)}
+.dc{background:#ece8e0;color:var(--bg);border-radius:4px;padding:16px;font-size:14px}.dc b{font:700 19px "Syne"}.dc ul{margin:8px 0 0;padding-left:18px}
+.ac{margin-top:10px;font-size:13px;color:var(--gr);min-height:40px}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:var(--pl);border-radius:4px;padding:22px;transition:transform .4s}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:700 19px "Syne";margin-bottom:8px;color:var(--tc)}.idea p{margin:0;color:#c6c2ba;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{border-top:2px solid var(--tc);padding-top:14px}.tl b{display:block;font:700 48px "Syne";color:#ece8e0}.tl p{color:#c6c2ba;margin:4px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:700 20px "Syne";margin-bottom:8px;color:#ece8e0}.how p{margin:0;color:#c6c2ba}
+#ideas,#y30,#how{background:rgba(18,20,22,.84)}
+#close{background:#ece8e0;color:var(--bg);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:700 clamp(38px,4.4vw,62px)/1 "Syne";margin:0 0 20px;letter-spacing:-.02em}.letter p{font-size:18px;color:#3c3d3f}
+.sig{font:700 28px "Syne";margin-top:22px}.sig::after{content:"";display:block;width:90px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--tc),var(--gr))}.who{color:#6b6c6e;font-size:14px;margin-top:10px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#7b7c7e}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:22vh}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fr{grid-template-columns:100px 1fr}.fr b{font-size:19px}.bar small{display:none}#hero{background:linear-gradient(0deg,rgba(18,20,22,.95) 40%,transparent 75%)}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style></head><body>
+<div id="ld"><i></i></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1600)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>MACHT</b><small>A concept by The Beyond Horizon for MACHT. Projects, costs, carbon figures, stakeholders and decisions in it are sample data and rough estimates.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="P">Decide before you <em>pour.</em></h1>
+ <p>You wrote that sustainable construction is about systems, stakeholder incentives and value chains, not just buildings. The decisions that fix a building's carbon and cost are made in a room, long before the first concrete. This is a working concept of that room, for MACHT's clients.</p>
+ <a class="btn" href="#opt">Compare options</a> <a class="btn g" href="#room">Open the client room</a>
+</div></section>
+
+<section id="facts" class="pad" data-scene="facts"><div class="facts">
+ <div class="k">What we read before building this</div><h2 class="P rv">Design, economics and policy under one roof.</h2>
+ <div class="fr rv"><b>₹950 crore</b><p>Cumulative value in MACHT's project book, across government, private and philanthropic clients.</p></div>
+ <div class="fr rv"><b>3 offices</b><p>India, Italy and Abu Dhabi, with consultants, economists, architects and technicians.</p></div>
+ <div class="fr rv"><b>Saint-Gobain</b><p>You were cited in the 2025 Action Paper on Sustainable Construction.</p></div>
+ <div class="fr rv"><b>4 verticals</b><p>You wrote that MACHT is scaling across four, each with its own market conversation.</p></div>
+</div></section>
+
+<section id="miss" class="pad" data-scene="miss"><div class="wrap">
+ <div class="k">Where consulting value gets lost</div><h2 class="P rv">The thinking is in a PDF.</h2>
+ <ol class="lk" id="lk">
+  <li><b>Options as slides</b><p>Three design options become three decks, and the client compares them from memory.</p></li>
+  <li><b>Carbon comes late</b><p>Embodied carbon is calculated after the design is fixed, when it can no longer change anything.</p></li>
+  <li><b>Many stakeholders, one email chain</b><p>A government client, a funder and a contractor each approve a different version.</p></li>
+  <li><b>Four verticals, four ways of working</b><p>Every practice keeps its own files, so the firm's knowledge does not compound.</p></li>
+ </ol>
+</div></section>
+
+<section id="opt" class="room" data-scene="opt" aria-label="Option comparison, interactive">
+ <div class="k">The options board. This part is interactive</div>
+ <div class="cr">
+  <div class="pn"><h3>A district school, 6,000 m²</h3><p class="s">Change the structure and height. Cost and embodied carbon update as you go.</p>
+   <div class="lb">Structure</div><div class="opt" id="st"></div>
+   <div class="rg"><label for="fl">Storeys</label><b id="flv">3</b><input id="fl" type="range" min="1" max="6" value="3"></div>
+   <div class="lb" style="margin-top:10px">Facade</div><div class="opt" id="fc"></div>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite"><h3 id="ot"></h3><div class="mt" id="mt"></div><button class="btn" id="sv" style="width:100%;margin-top:12px">Share this option with the client</button><div class="ac" id="sa"></div></div>
+ </div>
+</section>
+
+<section id="room" class="room" data-scene="room" aria-label="Client room, interactive">
+ <div class="k">The client room. This part is interactive</div>
+ <div class="cr">
+  <div class="pn"><h3>Stages and approvals</h3><p class="s">Every stakeholder signs the same version. Tap a stage.</p><div class="stg" id="sg"></div></div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite"><div class="dc" id="dc"></div><button class="btn" id="apv" style="width:100%;margin-top:10px">Approve as the client</button><div class="ac" id="aa"></div></div>
+ </div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with MACHT</div><h2 class="P rv">Past the project book.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Living project book</b><p>Every project, its value and outcome, searchable by sector for the next proposal.</p></div>
+  <div class="idea rv"><b>3D walkthroughs</b><p>Clients and funders walk through the building in a browser, before approval.</p></div>
+  <div class="idea rv"><b>Carbon ledger</b><p>Embodied and operational carbon tracked from first sketch to handover.</p></div>
+  <div class="idea rv"><b>One firm system</b><p>Four verticals and three offices on one set of templates and data.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture MACHT in 2030</div><h2 class="P rv">The consultancy that shows the trade off.</h2>
+ <div class="tl rv"><div><b>2027</b><p>Every option compared live.</p></div><div><b>2028</b><p>Carbon decided at sketch.</p></div><div><b>2029</b><p>Clients in one room.</p></div><div><b>2030</b><p>The reference for decisions.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="P rv">A whole tech team for one hire's salary.</h2>
+ <div class="how rv"><div><b>One vertical first</b><p>The options board and client room for one live project, so the team sees it work.</p></div><div><b>Three timezones</b><p>India works across Italy and Abu Dhabi hours easily.</p></div><div><b>For years</b><p>The same team on monthly terms, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to be MACHT's tech team.</h2>
+ <p>An options board that shows cost and carbon while the design can still change, a client room where every stakeholder signs the same version, and a team that stays to turn the project book into a living system.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js, Flutter and Three.js. A nine stage factory system we built runs in production every day.</p>
+ <div class="sig">Divyansh Sharma</div><div class="who">CEO, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for MACHT by The Beyond Horizon. Facts come from Rishin Mitra's public profile and posts. Every project, cost, carbon figure, stakeholder and decision in it is sample data and a rough illustration, not engineering advice.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);const S={st:0,fc:0,sg:2,flash:0,ok:new Set([0,1])};
+const ST=[['RCC frame',32000,420,0xcfcac1],['Steel frame',36000,380,0x9aa3ab],['Timber hybrid',38500,210,0xc9a06c]],FC=[['Brick, local',0,0],['Glass curtain',4200,60],['Stone, fly ash block',1200,-25]];
+const opt=(id,a,isOn)=>$(id).innerHTML=a.map((x,i)=>`<button data-i="${i}" class="${isOn(i)?'on':''}">${x}</button>`).join('');
+function ob(){opt('#st',ST.map(s=>s[0]),i=>i==S.st);opt('#fc',FC.map(f=>f[0]),i=>i==S.fc);const f=+$('#fl').value;$('#flv').textContent=f;const area=6000,s=ST[S.st],c=FC[S.fc];
+ const cost=area*(s[1]+c[1])*(1+(f>4?(f-4)*.06:0))/1e7,co=area*(s[2]+c[2])*(1+(f>4?(f-4)*.08:0))/1000,foot=area/f;
+ $('#ot').textContent=`${s[0]}, ${f} storeys, ${c[0].toLowerCase()}`;
+ $('#mt').innerHTML=`<div class="row"><span>Rough cost</span><b>₹${cost.toFixed(1)} crore</b></div><div class="row"><span>Embodied carbon</span><b>${Math.round(co).toLocaleString('en-IN')} t CO₂e</b></div><div class="gb"><i style="width:${Math.min(100,co/30)}%;background:${co<1600?'var(--gr)':co<2600?'#d9b056':'var(--tc)'}"></i></div><div class="row"><span>Footprint on site</span><b>${Math.round(foot).toLocaleString('en-IN')} m²</b></div><div class="row"><span>Open ground left for play</span><b>${Math.max(0,Math.round(100-foot/80))}%</b></div>`}
+['st','fc'].forEach(id=>$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;id=='st'?S.st=+b.dataset.i:S.fc=+b.dataset.i;S.flash=1;$('#sa').textContent='';ob()});$('#fl').addEventListener('input',()=>{S.flash=1;ob()});
+$('#sv').onclick=()=>{$('#sa').textContent='Shared as Option C in the client room, with the numbers frozen at today\'s rates. The district engineer and the funder can comment on it side by side with A and B.';S.flash=1};ob();
+const SG=[['Brief and site study',['District education office','CSR funder']],['Concept options',['District education office','CSR funder','Principal']],['Design development',['District education office','CSR funder','PWD engineer']],['Tender drawings',['PWD engineer','Contractor']],['Construction and handover',['PWD engineer','Contractor','Principal']]];
+function sg(){$('#sg').innerHTML=SG.map((s,i)=>`<button data-i="${i}" class="${i==S.sg?'on':''} ${S.ok.has(i)?'ok':''}"><b>${s[0]}</b><span style="color:${S.ok.has(i)?'var(--gr)':'var(--m)'}">${S.ok.has(i)?'Approved':i==S.sg?'Open':'Later'}</span></button>`).join('');const s=SG[S.sg];
+ $('#dc').innerHTML=`<b>${s[0]}</b><div style="color:#6b6c6e">Version ${S.sg+1}.${S.ok.has(S.sg)?'3, signed':'2, for review'}</div><ul>${s[1].map((p,j)=>`<li>${p}, ${S.ok.has(S.sg)||j<1?'signed':'waiting'}</li>`).join('')}</ul><div style="margin-top:8px">${S.sg==2?'Decision on the table: timber hybrid saves about half the embodied carbon for about 20% more cost. Funder comments attached.':'All comments and drawings for this stage in one place.'}</div>`}
+$('#sg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sg=+b.dataset.i;$('#aa').textContent='';S.flash=1;sg()};
+$('#apv').onclick=()=>{S.ok.add(S.sg);$('#aa').textContent=`${SG[S.sg][0]} approved on the same version by every stakeholder. The next stage opens and the team is notified.`;S.flash=1;sg()};sg();
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting)}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#lk li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0x121416,fog:[22,80],sky:0xfff1df,ground:0x070808,hemi:.85,sun:1.6,env:['#fffaf2','#e6d8c2','#86ab80','#1e2124','#070808'],start:[0,7,14],
+ cams:{hero:t=>[[6+Math.sin(t*.1)*2,6,11],[0,1.2,0]],facts:[[0,6,12],[0,1.2,0]],miss:[[0,6,12],[0,1.2,0]],opt:[[5,6,9],[0,1.2,0]],room:[[0,8,10],[0,.6,0]],ideas:[[0,9,22],[0,0,0]],y30:[[0,9,22],[0,0,0]],how:[[0,9,22],[0,0,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.75},o||{}));const G=new THREE.Group();Sc.add(G);
+ const site=new THREE.Mesh(new THREE.BoxGeometry(7,.2,5),M(0x2f3a2e));site.position.y=-.1;G.add(site);
+ const ground=new THREE.Mesh(new THREE.BoxGeometry(6,.02,4),M(0x86ab80));ground.position.y=.01;G.add(ground);
+ const bld=new THREE.Group();G.add(bld);const floors=[];for(let i=0;i<6;i++){const f=new THREE.Mesh(new THREE.BoxGeometry(1,.48,1),M(0xcfcac1));f.position.y=.25+i*.5;bld.add(f);floors.push(f)}
+ const slabs=[];for(let i=0;i<6;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(1.04,.04,1.04),M(0x2a2c2e));s.position.y=.5+i*.5;bld.add(s);slabs.push(s)}
+ const trees=[];for(let i=0;i<10;i++){const t=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),M(0x5f8a5a));t.position.set(-2.6+Math.random()*5.2,.3,-1.7+Math.random()*3.4);G.add(t);trees.push(t)}
+ const sun=BH.sprite(0xffd9a0,2.4);sun.position.set(-3,4,-2);G.add(sun);
+ BH.loop((dt,t,sc)=>{const X={hero:5,facts:-6.5,miss:6.5,opt:0,room:0,ideas:0,y30:0,how:0}[sc]??0;const far=['ideas','y30','how'].includes(sc);
+  G.scale.setScalar(sc==='hero'?(BH.mob?.45:.85):.65);G.position.x=BH.ease(G.position.x,BH.mob?0:X,.04);G.position.z=BH.ease(G.position.z,far?-24:0,.04);G.position.y=BH.ease(G.position.y,far?-4:BH.mob?(sc==='hero'?6:-2):0,.05);G.rotation.y+=dt*.08;
+  const f=sc==='hero'?(3+Math.round(Math.sin(t*.4)*2)):+$('#fl').value;const fp=Math.sqrt(6000/f)/30;
+  bld.scale.x=BH.ease(bld.scale.x,fp,.06);bld.scale.z=BH.ease(bld.scale.z,fp*.7,.06);
+  const col=new THREE.Color(ST[S.st][3]);floors.forEach((fl,i)=>{const on=i<f;fl.scale.y=BH.ease(fl.scale.y,on?1:.001,.1);fl.visible=fl.scale.y>.01;fl.material.color.lerp(col,.08);fl.material.emissive=new THREE.Color(sc==='room'&&i<=S.sg?0x86ab80:0);fl.material.emissiveIntensity=.25});
+  slabs.forEach((s,i)=>s.visible=i<f);trees.forEach((tr,i)=>{const free=Math.abs(tr.position.x)>bld.scale.x*.6||Math.abs(tr.position.z)>bld.scale.z*.6;tr.scale.setScalar(BH.ease(tr.scale.x,free?1:.001,.08))});if(S.flash)S.flash=Math.max(0,S.flash-dt)});
+}
+</script></body></html>
