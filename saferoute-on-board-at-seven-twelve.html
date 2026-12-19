@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Saferoute · the morning run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--yellow:#ffc72c;--char:#1d1d1f;--sky:#eaf2fb;--road:#cfd9e6;--green:#1f9d55;--red:#e0352b;--mute:#5f6b7a;--line:#d8e1ec}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{font-family:Figtree,system-ui,sans-serif;background:#f7f9fc;color:var(--char);line-height:1.5}
+.banner{background:var(--char);color:#f5f5f5;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;line-height:1.02}
+h1{font-size:clamp(42px,5.6vw,78px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(32px,3.6vw,46px);font-weight:700;margin-bottom:10px}
+.lead{font-size:18px;color:var(--mute);max-width:58ch}
+header{padding:60px 0 26px}
+header h1 span{background:linear-gradient(transparent 58%,var(--yellow) 58%)}
+header .lead{margin-top:16px}
+section{padding:70px 0}
+/* run */
+.run{display:grid;grid-template-columns:1fr 330px;gap:30px;align-items:start}
+.mapbox{background:var(--sky);border-radius:26px;position:relative;overflow:hidden}
+#map{display:block;width:100%;height:auto}
+.road{fill:none;stroke:var(--road);stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.route{fill:none;stroke:var(--yellow);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.done{fill:none;stroke:var(--char);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.stop circle{fill:#fff;stroke:var(--char);stroke-width:3;transition:fill .3s}
+.stop.picked circle{fill:var(--green);stroke:var(--green)}
+.stop text{font:600 13px Figtree;fill:var(--char)}
+.orr{font:700 12px Figtree;fill:#8796ab;letter-spacing:.04em}
+.rain line{stroke:#7fa3cc;stroke-width:1.5;opacity:.6}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:18px 22px;background:#fff;border-top:1px solid var(--line)}
+.controls input[type=range]{flex:1;min-width:200px;accent-color:var(--char)}
+.clock{font:800 26px "Baloo 2";min-width:80px}
+.tog{padding:9px 14px;border-radius:99px;border:1.5px solid var(--char);background:#fff;font:600 14px Figtree;cursor:pointer;color:var(--char)}
+.tog.on{background:var(--char);color:#fff}
+.sos{border-color:var(--red);color:var(--red)}
+.sos.on{background:var(--red);color:#fff}
+/* phone */
+.phone{background:var(--char);border-radius:42px;padding:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);position:sticky;top:20px}
+.screen{background:#fff;border-radius:32px;min-height:600px;padding:18px 16px;overflow:hidden;position:relative}
+.ph-top{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mute)}
+.kid{display:flex;gap:12px;align-items:center;margin:16px 0 14px}
+.av{width:46px;height:46px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font:800 20px "Baloo 2"}
+.kid b{display:block;font-size:17px}
+.kid small{color:var(--mute)}
+.status{padding:14px;border-radius:18px;background:var(--sky);font-weight:600}
+.status .big{font:800 24px "Baloo 2";display:block;line-height:1.1;margin-top:2px}
+.status.ok{background:#e3f5ea;color:#145c34}
+.status.warn{background:#fff4d6;color:#7a5500}
+.status.alarm{background:var(--red);color:#fff}
+.notes{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.note{padding:10px 12px;border-radius:14px;background:#f3f5f9;font-size:13px;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+.note b{display:block;font-size:13px}
+.note time{color:var(--mute);font-size:11px}
+@keyframes pop{from{transform:translateY(-14px) scale(.96);opacity:0}}
+.driver{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px;border-radius:14px;border:1px dashed var(--char);font-size:13px}
+.driver .pic{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#c9d6e8,#8aa3c4);flex:none;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.driver .pic i{width:22px;height:22px;border-radius:50% 50% 0 0;background:#55708f;display:block}
+.flash{position:absolute;inset:0;background:var(--red);opacity:0;pointer-events:none}
+.flash.go{animation:fl 1.2s ease-out}
+@keyframes fl{0%{opacity:.85}100%{opacity:0}}
+/* planner */
+.plan{display:grid;grid-template-columns:1fr 340px;gap:30px;margin-top:30px}
+.grid{background:#fff;border:1px solid var(--line);border-radius:22px;position:relative;cursor:crosshair}
+#pg{display:block;width:100%;height:auto}
+.sum{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.sum .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum .row b{font:800 22px "Baloo 2"}
+.sum label{display:block;font-weight:600;font-size:14px;margin-top:16px}
+.sum input{width:100%;accent-color:var(--char)}
+.margin{margin-top:16px;padding:16px;border-radius:16px;background:var(--yellow)}
+.margin b{display:block;font:800 34px "Baloo 2";line-height:1}
+.clear{margin-top:14px;padding:9px 14px;border-radius:12px;border:1px solid var(--char);background:#fff;font:600 14px Figtree;cursor:pointer}
+.hint{position:absolute;left:18px;top:14px;font-size:13px;color:var(--mute);font-weight:600}
+/* close */
+.close{background:var(--char);color:#fff;border-radius:28px;padding:54px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin:30px 0 80px}
+.close ol{padding-left:22px;display:grid;gap:9px;color:#e5e5e5}
+.close .sig{margin-top:20px;color:var(--yellow)}
+.small{font-size:12px;color:var(--mute);margin-top:10px}
+@media (max-width:900px){.run,.plan,.close{grid-template-columns:1fr}.phone{position:static;max-width:340px;margin:0 auto}.screen{min-height:480px}.close{padding:30px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">A concept by The Beyond Horizon for Saferoute. Not affiliated. Children, stops, drivers and fees here are sample data.</div>
+<div class="wrap">
+<header>
+ <h1>"She got on." <span>The one message every parent waits for.</span></h1>
+ <p class="lead">Drag the morning run and watch the parent's phone. Add rain on Outer Ring Road, swap the driver, press SOS. Then plan a new route below.</p>
+</header>
+
+<section style="padding-top:20px">
+ <div class="run">
+  <div class="mapbox">
+   <svg id="map" viewBox="0 0 760 500" aria-label="Morning route map">
+    <g id="roads"></g>
+    <text class="orr" x="46" y="124">OUTER RING ROAD</text>
+    <path id="routeP" class="route" d=""/>
+    <path id="doneP" class="done" d=""/>
+    <g id="stops"></g>
+    <g id="rain" class="rain" style="display:none"></g>
+    <g id="van" transform="translate(0,0)">
+     <rect x="-22" y="-13" width="44" height="26" rx="7" fill="#ffc72c" stroke="#1d1d1f" stroke-width="2.5"/>
+     <rect x="-15" y="-8" width="9" height="8" rx="2" fill="#1d1d1f"/><rect x="-3" y="-8" width="9" height="8" rx="2" fill="#1d1d1f"/><rect x="9" y="-8" width="8" height="8" rx="2" fill="#1d1d1f"/>
+     <circle cx="-12" cy="14" r="4.5" fill="#1d1d1f"/><circle cx="12" cy="14" r="4.5" fill="#1d1d1f"/>
+    </g>
+   </svg>
+   <div class="controls">
+    <span class="clock" id="clock">7:00</span>
+    <input type="range" id="t" min="0" max="1000" value="0" aria-label="Time on the morning run">
+    <button class="tog" id="play">Play the run</button>
+    <button class="tog" id="rainB">Rain on ORR</button>
+    <button class="tog" id="subB">Substitute driver</button>
+    <button class="tog sos" id="sosB">SOS</button>
+   </div>
+  </div>
+  <div class="phone"><div class="screen" id="screen">
+   <div class="ph-top"><span>Saferoute</span><span id="phclock">7:00</span></div>
+   <div class="kid"><div class="av">A</div><div><b>Anaya, Grade 3</b><small>Van KA 01 AB 4471 · Stop 3, HSR Sector 2</small></div></div>
+   <div class="status" id="status"><small>Right now</small><span class="big" id="stxt">Van leaves the depot at 7:00</span></div>
+   <div id="drv"></div>
+   <div class="notes" id="notes"></div>
+   <div class="flash" id="flash"></div>
+  </div></div>
+ </div>
+</section>
+
+<section>
+ <h2>Plan the next route before you buy the next van.</h2>
+ <p class="lead">Tap the grid to drop stops. Saferoute works out the ride time, the fee per child and what the route earns in a month.</p>
+ <div class="plan">
+  <div class="grid"><span class="hint">Tap to add a stop. The school is the star.</span><svg id="pg" viewBox="0 0 700 420"></svg></div>
+  <div class="sum">
+   <div class="row"><span>Stops</span><b id="ns">0</b></div>
+   <div class="row"><span>Longest ride</span><b id="ride">0 min</b></div>
+   <div class="row"><span>Route length</span><b id="km">0 km</b></div>
+   <label>Children per stop <span id="cpsv">3</span></label><input type="range" id="cps" min="1" max="4" value="3">
+   <label>Monthly fee per child <span id="feev">₹3,200</span></label><input type="range" id="fee" min="2000" max="5000" step="100" value="3200">
+   <div class="margin"><span>Monthly margin on this route</span><b id="mg">₹0</b><span id="mgd" style="font-size:13px"></span></div>
+   <button class="clear" id="clr">Clear stops</button>
+   <p class="small">Sample costs: van lease, driver, attendant and fuel at about ₹12 per km.</p>
+  </div>
+ </div>
+</section>
+
+<div class="close">
+ <div>
+  <h2>Built for Saferoute</h2>
+  <ol>
+   <li>Boarding and school gate alerts, so no parent calls the driver</li>
+   <li>Live location with delay messages when traffic or rain hits</li>
+   <li>Substitute driver photo and check before pickup, plus SOS</li>
+   <li>A route board for stops, timing, fees and margin</li>
+  </ol>
+  <p class="sig">A whole team for one hire's salary, led by our CTO from IIT Roorkee who writes the code himself.</p>
+ </div>
+ <div>
+  <h2>Later</h2>
+  <ol>
+   <li>A school dashboard with every van at 8 am</li>
+   <li>A driver app with checklists and tap attendance</li>
+   <li>Fees on UPI autopay</li>
+   <li>Van partners joining on your app and standards</li>
+  </ol>
+ </div>
+</div>
+</div>
+
+<script>
+const S="http://www.w3.org/2000/svg",$=id=>document.getElementById(id);
+// roads
+const roads=["M40 140 H720","M40 360 H720","M140 40 V470","M380 40 V470","M620 40 V470","M140 250 H620","M380 250 Q500 250 620 140"];
+roads.forEach(d=>{const p=document.createElementNS(S,'path');p.setAttribute('d',d);p.setAttribute('class','road');$('roads').appendChild(p)});
+// route through stops
+const pts=[[60,360,"Depot"],[140,360,"Stop 1 · Agara"],[140,250,"Stop 2 · HSR Sector 6"],[380,250,"Stop 3 · HSR Sector 2"],[380,140,"Stop 4 · Bellandur"],[620,140,"Stop 5 · Kadubeesanahalli"],[620,360,"Greenfield School"]];
+const d="M"+pts.map(p=>p[0]+" "+p[1]).join(" L");$('routeP').setAttribute('d',d);$('doneP').setAttribute('d',d);
+const RP=$('routeP'),DP=$('doneP'),L=RP.getTotalLength();DP.style.strokeDasharray=L;DP.style.strokeDashoffset=L;
+const stopLen=[];let acc=0;pts.forEach((p,i)=>{if(i>0)acc+=Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1]);stopLen.push(acc)});
+pts.forEach((p,i)=>{const g=document.createElementNS(S,'g');g.setAttribute('class','stop');g.innerHTML=i==pts.length-1?`<rect x="${p[0]-14}" y="${p[1]-14}" width="28" height="28" rx="6" fill="#1d1d1f"/><text x="${p[0]-150}" y="${p[1]+34}">${p[2]}</text>`:`<circle cx="${p[0]}" cy="${p[1]}" r="10"/><text x="${p[0]+(i==4?-12:i==5?-14:14)}" y="${p[1]+(i==4?-16:i==5?28:-16)}" text-anchor="${i==4||i==5?"end":"start"}">${p[2]}</text>`;g.dataset.i=i;$('stops').appendChild(g)});
+// rain
+for(let i=0;i<70;i++){const l=document.createElementNS(S,'line');const x=Math.random()*760,y=Math.random()*500;l.setAttribute('x1',x);l.setAttribute('y1',y);l.setAttribute('x2',x-6);l.setAttribute('y2',y+14);$('rain').appendChild(l)}
+let rainOn=false,subOn=false,sosOn=false,fired=new Set();
+function rainAnim(t){if(rainOn){[...$('rain').children].forEach((l,i)=>{const y=((t/6+i*37)%520)-20;l.setAttribute('y1',y);l.setAttribute('y2',y+14)})}requestAnimationFrame(rainAnim)}requestAnimationFrame(rainAnim);
+// timeline: base 7:00 to 7:55 , rain adds 12 minutes after stop 4
+function minutesAt(k){const base=k*55;const rainDelay=rainOn&&k>.55?Math.min(12,(k-.55)/.45*12):0;return base+rainDelay}
+const hm=m=>{m=Math.round(m);return `7:${String(m).padStart(2,'0')}`.replace(/7:(\d\d)/,(a,b)=>+b>=60?`8:${String(+b-60).padStart(2,'0')}`:a)};
+function note(title,body){const n=document.createElement('div');n.className='note';n.innerHTML=`<b>${title}</b>${body}<br><time>${$('clock').textContent}</time>`;$('notes').prepend(n);while($('notes').children.length>4)$('notes').lastChild.remove()}
+function setStatus(cls,txt){$('status').className='status '+cls;$('stxt').textContent=txt}
+function update(v){const k=v/1000,len=L*k,pt=RP.getPointAtLength(len),pt2=RP.getPointAtLength(Math.min(L,len+2));const ang=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI;const flip=Math.abs(ang)>90;
+ $('van').setAttribute('transform',`translate(${pt.x},${pt.y-2}) ${flip?'scale(-1,1)':''}`);DP.style.strokeDashoffset=L-len;
+ const m=minutesAt(k);$('clock').textContent=hm(m);$('phclock').textContent=hm(m);
+ document.querySelectorAll('.stop').forEach(g=>g.classList.toggle('picked',len>=stopLen[g.dataset.i]-1&&g.dataset.i>0&&g.dataset.i<6));
+ if(sosOn)return;
+ if(len<stopLen[3]-1){const eta=hm(minutesAt(stopLen[3]/L));setStatus('','Van arrives at your stop around '+eta);}
+ else if(len<stopLen[6]-2){setStatus('ok','Anaya is on the van');}
+ else setStatus('ok','Anaya reached school');
+ if(len>=stopLen[2]-1&&!fired.has('near')){fired.add('near');note('Van is 2 stops away','Please be at HSR Sector 2 in about 6 minutes.')}
+ if(len>=stopLen[3]-1&&!fired.has('on')){fired.add('on');note('Anaya boarded','Tapped in at Stop 3. Seat 4, next to the attendant.')}
+ if(rainOn&&len>=stopLen[4]-1&&!fired.has('rain')){fired.add('rain');note('Rain on Outer Ring Road','Traffic is slow near Bellandur. New school arrival around '+hm(minutesAt(1))+'. The school has been told.');setStatus('warn','Running about 12 minutes late')}
+ if(len>=stopLen[6]-2&&!fired.has('gate')){fired.add('gate');note('Reached the school gate','Anaya walked in with her class teacher at '+$('clock').textContent+'.')}}
+$('t').oninput=e=>update(+e.target.value);
+let playing=null;$('play').onclick=()=>{if(playing){cancelAnimationFrame(playing);playing=null;$('play').classList.remove('on');$('play').textContent='Play the run';return}
+ if(+$('t').value>=1000){$('t').value=0;fired.clear();$('notes').innerHTML=''}
+ $('play').classList.add('on');$('play').textContent='Pause';let last=performance.now();(function f(n){const dt=n-last;last=n;let v=+$('t').value+dt*.045;if(v>=1000){v=1000;$('play').classList.remove('on');$('play').textContent='Play the run';playing=null;$('t').value=v;update(v);return}$('t').value=v;update(v);playing=requestAnimationFrame(f)})(last)};
+$('rainB').onclick=()=>{rainOn=!rainOn;$('rainB').classList.toggle('on',rainOn);$('rain').style.display=rainOn?'':'none';fired.delete('rain');update(+$('t').value)};
+$('subB').onclick=()=>{subOn=!subOn;$('subB').classList.toggle('on',subOn);$('drv').innerHTML=subOn?`<div class="driver"><div class="pic"><i></i></div><div><b>Today's driver is Ramesh K</b> Substitute for Manju. Licence and police check verified. Photo sent before pickup.</div></div>`:'';if(subOn)note('Driver change today','Ramesh K is driving. His photo and checks are attached.')};
+$('sosB').onclick=()=>{sosOn=!sosOn;$('sosB').classList.toggle('on',sosOn);if(sosOn){$('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');setStatus('alarm','SOS pressed in the van');note('SOS from Van KA 01 AB 4471','Saferoute ops is calling the driver now. Live location shared with you and the school.')}else{note('All clear','Ops spoke to the driver. A child felt unwell and is fine. The run continues.');update(+$('t').value)}};
+update(0);
+// planner
+const pg=$('pg');const school=[600,90];let stops=[];
+function drawPlan(){pg.innerHTML='';for(let x=0;x<=700;x+=50){pg.insertAdjacentHTML('beforeend',`<line x1="${x}" y1="0" x2="${x}" y2="420" stroke="#eef2f7"/>`)}for(let y=0;y<=420;y+=50){pg.insertAdjacentHTML('beforeend',`<line x1="0" y1="${y}" x2="700" y2="${y}" stroke="#eef2f7"/>`)}
+ // nearest neighbour order ending at school
+ let order=[],rest=[...stops],cur=rest.length?rest.reduce((a,b)=>Math.hypot(b[0]-school[0],b[1]-school[1])>Math.hypot(a[0]-school[0],a[1]-school[1])?b:a):null;
+ while(cur){order.push(cur);rest=rest.filter(p=>p!==cur);cur=rest.length?rest.reduce((a,b)=>Math.hypot(b[0]-cur[0],b[1]-cur[1])<Math.hypot(a[0]-cur[0],a[1]-cur[1])?b:a):null}
+ const path=[...order,school];if(path.length>1){const pathEl=document.createElementNS(S,'path');pathEl.setAttribute('d','M'+path.map(p=>p.join(' ')).join(' L'));pathEl.setAttribute('fill','none');pathEl.setAttribute('stroke','#ffc72c');pathEl.setAttribute('stroke-width','6');pathEl.setAttribute('stroke-linecap','round');pathEl.setAttribute('stroke-linejoin','round');pg.appendChild(pathEl);const Lp=pathEl.getTotalLength();pathEl.style.strokeDasharray=Lp;pathEl.style.strokeDashoffset=Lp;pathEl.getBoundingClientRect();pathEl.style.transition='stroke-dashoffset .8s ease-out';pathEl.style.strokeDashoffset=0}
+ order.forEach((p,i)=>pg.insertAdjacentHTML('beforeend',`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#fff" stroke="#1d1d1f" stroke-width="3"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-family="Figtree" font-weight="700" font-size="13">${i+1}</text>`));
+ pg.insertAdjacentHTML('beforeend',`<path d="M${school[0]} ${school[1]-18} L${school[0]+5} ${school[1]-5} L${school[0]+18} ${school[1]-5} L${school[0]+8} ${school[1]+4} L${school[0]+12} ${school[1]+18} L${school[0]} ${school[1]+10} L${school[0]-12} ${school[1]+18} L${school[0]-8} ${school[1]+4} L${school[0]-18} ${school[1]-5} L${school[0]-5} ${school[1]-5} Z" fill="#1d1d1f"/><text x="${school[0]}" y="${school[1]+40}" text-anchor="middle" font-family="Figtree" font-weight="600" font-size="13">School</text>`);
+ let px=0;for(let i=1;i<path.length;i++)px+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);const km=px/50*0.9;
+ const cps=+$('cps').value,fee=+$('fee').value,kids=order.length*cps,ride=Math.round(km*2.6+order.length*1.5);const revenue=kids*fee,cost=order.length?30000+km*2*12*22:0,margin=revenue-cost;
+ $('ns').textContent=order.length;$('ride').textContent=ride+' min';$('km').textContent=km.toFixed(1)+' km';$('cpsv').textContent=cps;$('feev').textContent='₹'+fee.toLocaleString('en-IN');
+ $('mg').textContent=(margin<0?'-₹':'₹')+Math.abs(Math.round(margin)).toLocaleString('en-IN');$('mgd').textContent=order.length?`${kids} children · ₹${Math.round(revenue).toLocaleString('en-IN')} in, ₹${Math.round(cost).toLocaleString('en-IN')} out${ride>45?' · ride is long, split the route':''}`:'';
+ document.querySelector('.margin').style.background=margin<0?'#ffd6d2':'#ffc72c'}
+pg.addEventListener('click',e=>{const r=pg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*700,y=(e.clientY-r.top)/r.height*420;if(stops.length<9){stops.push([x,y]);drawPlan()}});
+$('cps').oninput=drawPlan;$('fee').oninput=drawPlan;$('clr').onclick=()=>{stops=[];drawPlan()};
+stops=[[90,330],[200,360],[260,250],[400,300],[470,180]];drawPlan();
+</script>
+</body>
+</html>
