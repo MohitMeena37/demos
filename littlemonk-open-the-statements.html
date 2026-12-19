@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Open the statements together. A concept for Little Monk</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/literata/700-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter/600.css">
+<style>
+:root{--bg:#18131d;--pl:#241d2b;--sf:#ea8c2c;--sg:#9cc3a6;--cr:#f8f2e8;--m:#b2a7b8;--ln:rgba(248,242,232,.14)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--cr);font:17px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}section{position:relative;z-index:1}
+.P{font-family:"Literata",Georgia,serif;font-weight:700;line-height:1;letter-spacing:-.02em}
+#ld{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .7s,visibility .7s}#ld.out{opacity:0;visibility:hidden}#ld i{width:40px;height:40px;border-radius:50%;border:3px solid var(--sf);animation:br 2s ease-in-out infinite}@keyframes br{50%{transform:scale(1.4);opacity:.4}}
+.bar{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;transition:transform .5s}.bar.off{transform:translateY(-110%)}
+.bar b{font:700 22px "Literata",serif;color:var(--sf)}.bar small{font-size:12px;color:var(--m);max-width:46ch;text-align:right}
+.pad{padding:16vh max(4vw,16px)}.k{font:600 13px "Inter";color:var(--sg);margin-bottom:14px}
+h2.P{font-size:clamp(40px,4.8vw,78px);margin:0 0 22px}
+.rv{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding:0 max(4vw,16px) 9vh;background:linear-gradient(90deg,rgba(24,19,29,.9) 0,rgba(24,19,29,.45) 45%,transparent 70%)}
+#hero h1{font-size:clamp(52px,6.4vw,108px);margin:0;max-width:10ch}#hero h1 em{color:var(--sf)}
+#hero p{max-width:46ch;font-size:19px;color:#ebe4ee;margin:18px 0 22px}
+.btn{display:inline-block;font:600 15px "Inter";background:var(--sf);color:#18131d;border:0;border-radius:999px;padding:14px 24px;cursor:pointer;text-decoration:none;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.g{background:transparent;color:var(--cr);box-shadow:inset 0 0 0 1.5px var(--ln)}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--sg);outline-offset:3px}
+.facts{max-width:620px;margin-left:auto;background:linear-gradient(270deg,rgba(24,19,29,.92),rgba(24,19,29,.6));padding:10px 0 10px 20px;border-radius:12px}.fr{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--ln)}.fr b{font:700 24px "Literata",serif;color:var(--sf)}.fr p{margin:0;color:#e0d8e4}
+#miss .wrap{max-width:560px;background:linear-gradient(90deg,rgba(24,19,29,.92),rgba(24,19,29,.5));border-radius:12px;padding:10px 20px}.lk{list-style:none;margin:0;padding:0}.lk li{padding:18px 0 18px 22px;border-left:3px solid var(--sf);margin-bottom:12px;opacity:.3;transition:opacity .5s}.lk li.in{opacity:1}.lk b{font:700 21px "Literata",serif;display:block}.lk p{margin:6px 0 0;color:#d0c6d6}
+.room{min-height:100svh;padding:12vh max(3vw,12px) 6vh}
+.cr{display:grid;grid-template-columns:minmax(0,370px) 1fr minmax(0,370px);gap:14px;min-height:72vh}.cr .mid{pointer-events:none}
+.pn{background:rgba(24,19,29,.95);border:1px solid var(--ln);border-radius:18px;padding:18px}
+.pn h3{font:700 21px "Literata",serif;margin:0 0 6px}.pn .s{color:var(--m);font-size:14px;margin:0 0 12px}
+.rg{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}.rg input{grid-column:1/3;accent-color:var(--sf)}
+.opt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.opt button{all:unset;cursor:pointer;background:var(--pl);border-radius:999px;padding:7px 13px;font-size:14px;border:1.5px solid transparent}.opt button.on{border-color:var(--sf);color:var(--sf)}.opt button:focus-visible{outline:3px solid var(--sg)}
+.lb{font-size:13px;color:var(--m);font-weight:600}
+.cd{background:var(--cr);color:var(--bg);border-radius:14px;padding:16px;font-size:14px}.cd b{font:700 20px "Literata",serif}.cd .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #e4dccd}
+.qs{margin-top:10px;background:#efe6f2;border-radius:10px;padding:10px;font-size:14px;color:#3a2c44}
+.bd .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--ln);font-size:14px}.bd .row b{font-variant-numeric:tabular-nums}
+.ac{margin-top:10px;font-size:13px;color:var(--sg);min-height:40px}
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.idea{background:var(--pl);border-radius:18px;padding:22px;transition:transform .4s}.idea:hover{transform:translateY(-6px)}.idea b{display:block;font:700 19px "Literata",serif;margin-bottom:8px;color:var(--sf)}.idea p{margin:0;color:#d0c6d6;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl div{border-top:2px solid var(--sf);padding-top:14px}.tl b{display:block;font:700 46px "Literata",serif}.tl p{color:#d0c6d6;margin:4px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.how b{display:block;font:700 20px "Literata",serif;margin-bottom:8px}.how p{margin:0;color:#d0c6d6}
+#ideas,#y30,#how{background:rgba(24,19,29,.82)}
+#close{background:var(--cr);color:var(--bg);padding:16vh max(4vw,16px)}.letter{max-width:680px;margin:auto}.letter h2{font:700 clamp(36px,4.2vw,60px)/1.02 "Literata",serif;margin:0 0 20px}.letter p{font-size:18px;color:#433849}
+.sig{font:italic 700 30px "Literata",serif;margin-top:22px}.sig::after{content:"";display:block;width:90px;height:3px;margin-top:8px;background:linear-gradient(90deg,var(--sf),var(--sg))}.who{color:#6f6475;font-size:14px;margin-top:10px}.fine{max-width:680px;margin:30px auto 0;font-size:12px;color:#7f7485}
+@media(max-width:980px){.cr{grid-template-columns:1fr}.cr .mid{height:22vh}.ideas,.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fr{grid-template-columns:100px 1fr}.fr b{font-size:19px}.bar small{display:none}#hero{background:linear-gradient(0deg,rgba(24,19,29,.95) 40%,transparent 75%)}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style></head><body>
+<div id="ld"><i></i></div><script>setTimeout(()=>document.getElementById('ld').classList.add('out'),1600)</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"><b>Little Monk</b><small>A concept by The Beyond Horizon for Little Monk. Numbers, members and prices in it are sample data. Not financial advice.</small></div>
+
+<section id="hero" data-scene="hero"><div>
+ <h1 class="P">Open the statements <em>together.</em></h1>
+ <p>Little Monk gets twenty seven thousand people thinking about money conversations. Most of them agree with the post and then do nothing, because there is nowhere to start. This is a working concept of the place they could start, built by Little Monk.</p>
+ <a class="btn" href="#date">Try a money date</a> <a class="btn g" href="#club">See the creator side</a>
+</div></section>
+
+<section id="facts" class="pad" data-scene="facts"><div class="facts">
+ <div class="k">What we read before building this</div><h2 class="P rv">An audience that wants to talk about money.</h2>
+ <div class="fr rv"><b>27,700+</b><p>People follow you on LinkedIn, by your profile.</p></div>
+ <div class="fr rv"><b>Little Monk</b><p>Where you are co-founder, alongside your work in digital marketing.</p></div>
+ <div class="fr rv"><b>Money talk</b><p>Little Monk is built around personal finance and money conversations.</p></div>
+ <div class="fr rv"><b>Bengaluru</b><p>Where you work, also as Digital Marketing Manager at Rooman Technologies.</p></div>
+</div></section>
+
+<section id="miss" class="pad" data-scene="miss"><div class="wrap">
+ <div class="k">Where a creator's audience leaks away</div><h2 class="P rv">A post is read once. A habit is built weekly.</h2>
+ <ol class="lk" id="lk">
+  <li><b>Likes, then nothing</b><p>A great post gets reactions and then the reader goes back to not talking about money.</p></li>
+  <li><b>The feed owns the audience</b><p>Twenty seven thousand followers live on a platform that decides who sees each post.</p></li>
+  <li><b>No product yet</b><p>An audience that trusts you has nothing to join, buy or come back to.</p></li>
+  <li><b>Time</b><p>Building it alone, next to a full time job, is a year of evenings.</p></li>
+ </ol>
+</div></section>
+
+<section id="date" class="room" data-scene="date" aria-label="Money date, interactive">
+ <div class="k">The money date. This part is interactive</div>
+ <div class="cr">
+  <div class="pn"><h3>Sunday, 20 minutes</h3><p class="s">Two people, one screen. Sample numbers only.</p>
+   <div class="rg"><label for="a">Partner A, monthly</label><b id="av">₹85,000</b><input id="a" type="range" min="20000" max="300000" step="5000" value="85000"><label for="b">Partner B, monthly</label><b id="bv">₹60,000</b><input id="b" type="range" min="0" max="300000" step="5000" value="60000"><label for="sp">Spent together this month</label><b id="spv">₹92,000</b><input id="sp" type="range" min="20000" max="250000" step="2000" value="92000"></div>
+   <div class="lb" style="margin-top:10px">Shared goal</div><div class="opt" id="goal"></div>
+  </div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite"><div class="cd" id="cd"></div><button class="btn" id="nx" style="width:100%;margin-top:10px">Next question</button></div>
+ </div>
+</section>
+
+<section id="club" class="room" data-scene="club" aria-label="Creator side, interactive">
+ <div class="k">Your side. This part is interactive</div>
+ <div class="cr">
+  <div class="pn"><h3>Little Monk club</h3><p class="s">Sample numbers. Move the sliders.</p>
+   <div class="rg"><label for="cv">Followers who join free</label><b id="cvv">3%</b><input id="cv" type="range" min="1" max="10" value="3"><label for="pd">Members who pay</label><b id="pdv">8%</b><input id="pd" type="range" min="2" max="20" value="8"><label for="pr">Monthly price</label><b id="prv">₹199</b><input id="pr" type="range" min="99" max="499" step="10" value="199"></div></div>
+  <div class="mid"></div>
+  <div class="pn" aria-live="polite"><h3>This month</h3><div class="bd" id="bd"></div><button class="btn" id="ws" style="width:100%;margin-top:12px">Announce Sunday's live session</button><div class="ac" id="wa"></div></div>
+ </div>
+</section>
+
+<section id="ideas" class="pad" data-scene="ideas">
+ <div class="k">Bigger things we would build with Little Monk</div><h2 class="P rv">Past the post.</h2>
+ <div class="ideas">
+  <div class="idea rv"><b>Weekly prompts</b><p>One question a week, sent to both partners, with your note on why it matters.</p></div>
+  <div class="idea rv"><b>Live sessions</b><p>Monthly money conversations hosted by you, booked and paid in the app.</p></div>
+  <div class="idea rv"><b>Hindi too</b><p>The same club in Hindi and Kannada for families outside the metros.</p></div>
+  <div class="idea rv"><b>Expert partners</b><p>Registered advisers listed for members who want professional advice.</p></div>
+ </div>
+</section>
+
+<section id="y30" class="pad" data-scene="y30">
+ <div class="k">Picture Little Monk in 2030</div><h2 class="P rv">Where Indian couples talk about money.</h2>
+ <div class="tl rv"><div><b>2027</b><p>The first thousand couples.</p></div><div><b>2028</b><p>A paid club that pays.</p></div><div><b>2029</b><p>In Hindi and beyond.</p></div><div><b>2030</b><p>The habit, not the post.</p></div></div>
+</section>
+
+<section id="how" class="pad" data-scene="how">
+ <div class="k">How we would work</div><h2 class="P rv">A product without a year of evenings.</h2>
+ <div class="how rv"><div><b>Small first</b><p>The money date and a free club, live in weeks, launched to your audience.</p></div><div><b>Then paid</b><p>Subscriptions and live sessions once members come back weekly.</p></div><div><b>For years</b><p>The same team on monthly terms, led by our CTO from IIT Roorkee who writes the code himself.</p></div></div>
+</section>
+
+<section id="close"><div class="letter">
+ <h2>We would like to build Little Monk's product.</h2>
+ <p>A money date for couples, a club your audience joins and comes back to, and a team that builds it and looks after it while you keep writing the posts that bring people in.</p>
+ <p>The Beyond Horizon is a product engineering studio in India working in Go, Next.js and Flutter. A nine stage factory system we built runs in production every day.</p>
+ <div class="sig">Mohit Meena</div><div class="who">Co-founder, The Beyond Horizon · contact@thebeyondhorizon.com</div>
+</div><p class="fine">A concept made for Little Monk by The Beyond Horizon. Facts come from Abhinav Jain's public profile. Every number, member and price in it is sample data. It is not financial advice.</p></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="bh-kit.js"></script>
+<script>
+const $=s=>document.querySelector(s);const S={g:0,q:0,flash:0};
+const GL=['Emergency fund','Home down payment','Child\'s education'],Q=['What is one money worry you have not said out loud?','Who pays which bill, and does that still feel fair?','If one of us lost income for three months, what would we do?','What is one thing we spend on that neither of us really values?'];
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function cd(){$("#goal").innerHTML=GL.map((g,i)=>`<button data-i="${i}" class="${i==S.g?'on':''}">${g}</button>`).join('');const a=+$('#a').value,b=+$('#b').value,sp=+$('#sp').value;$('#av').textContent=inr(a);$('#bv').textContent=inr(b);$('#spv').textContent=inr(sp);
+ const inc=a+b,left=inc-sp,sh=a/inc;const tgt=[6*sp,1500000,1000000][S.g];const months=left>0?Math.ceil(tgt/left):'never at this rate';
+ $('#cd').innerHTML=`<b>This month, together</b><div class="row"><span>Coming in</span><b>${inr(inc)}</b></div><div class="row"><span>Going out</span><b>${inr(sp)}</b></div><div class="row"><span>Left to save</span><b style="color:${left>0?'#2f6a3a':'#a8342a'}">${inr(left)}</b></div><div class="row"><span>A fair split by income</span><b>${Math.round(sh*100)} : ${100-Math.round(sh*100)}</b></div><div class="row"><span>${GL[S.g]}, ${inr(tgt)}</span><b>${typeof months=='number'?months+' months':months}</b></div><div class="qs"><b style="font:600 13px Inter">Question ${S.q+1} of ${Q.length}</b><br>${Q[S.q]}</div>`}
+['a','b','sp'].forEach(i=>$('#'+i).addEventListener('input',cd));$("#goal").onclick=e=>{const b=e.target.closest('button');if(!b)return;S.g=+b.dataset.i;S.flash=1;cd()};$('#nx').onclick=()=>{S.q=(S.q+1)%Q.length;S.flash=1;cd()};cd();
+function cl(){const cv=+$('#cv').value,pd=+$('#pd').value,pr=+$('#pr').value;$('#cvv').textContent=cv+'%';$('#pdv').textContent=pd+'%';$('#prv').textContent='₹'+pr;const mem=Math.round(27700*cv/100),paid=Math.round(mem*pd/100);
+ $('#bd').innerHTML=`<div class="row"><span>Free members</span><b>${mem.toLocaleString('en-IN')}</b></div><div class="row"><span>Couples who did a money date</span><b>${Math.round(mem*.4).toLocaleString('en-IN')}</b></div><div class="row"><span>Paid members</span><b>${paid.toLocaleString('en-IN')}</b></div><div class="row"><span>Monthly from the club</span><b>${inr(paid*pr)}</b></div><div class="row"><span>Followed on email, not the feed</span><b>${mem.toLocaleString('en-IN')}</b></div>`}
+['cv','pd','pr'].forEach(i=>$('#'+i).addEventListener('input',()=>{S.flash=1;cl()}));$('#ws').onclick=()=>{$('#wa').textContent=`Announced to ${Math.round(27700*(+$('#cv').value)/100).toLocaleString('en-IN')} members by email and WhatsApp, without waiting on the feed. Paid members get the recording.`;S.flash=1};cl();
+const lo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting)}),{rootMargin:'-35% 0px -35% 0px'});document.querySelectorAll('#lk li').forEach(l=>lo.observe(l));
+addEventListener('scroll',()=>$('#bar').classList.toggle('off',scrollY>innerHeight*.8),{passive:true});
+
+const B=BH.init({bg:0x18131d,fog:[20,70],sky:0xfff0e0,ground:0x09060b,hemi:.85,sun:1.2,env:['#fffaf2','#f6c89a','#9cc3a6','#241d2b','#09060b'],start:[0,4,11],
+ cams:{hero:t=>[[4+Math.sin(t*.12)*2,3.5,9],[0,1.2,0]],facts:[[0,4,10],[0,1.2,0]],miss:[[0,4,10],[0,1.2,0]],date:[[0,4,8],[0,1.2,0]],club:[[0,7,10],[0,.6,0]],ideas:[[0,8,20],[0,0,0]],y30:[[0,8,20],[0,0,0]],how:[[0,8,20],[0,0,0]]}});
+if(B){const Sc=B.S;const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6},o||{}));const G=new THREE.Group();Sc.add(G);
+ const pond=new THREE.Mesh(new THREE.CircleGeometry(3,64),M(0x2a2140,{roughness:.1,metalness:.3}));pond.rotation.x=-Math.PI/2;G.add(pond);
+ const stones=[];for(let i=0;i<2;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.7,32,24),M(i?0x9cc3a6:0xea8c2c));s.scale.y=.55;s.position.set(i?.75:-.75,.35,0);G.add(s);stones.push(s)}
+ const coins=[];for(let i=0;i<14;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.04,24),M(0xe9c46a,{metalness:.8,roughness:.25}));c.position.set(0,.8+i*.06,0);G.add(c);coins.push(c)}
+ const ripples=[0,1,2].map(i=>{const r=new THREE.Mesh(new THREE.RingGeometry(.9,.94,64),new THREE.MeshBasicMaterial({color:0xf8f2e8,transparent:true,opacity:.3,side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;r.position.y=.01;G.add(r);return r});
+ const dots=[];for(let i=0;i<60;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(.05,8,8),M(0xf8f2e8,{emissive:0xea8c2c,emissiveIntensity:0}));const a=Math.random()*6.28,r=1.6+Math.random()*1.3;d.position.set(Math.cos(a)*r,.08,Math.sin(a)*r);G.add(d);dots.push(d)}
+ BH.loop((dt,t,sc)=>{const X={hero:4.5,facts:-6,miss:6,date:0,club:0,ideas:0,y30:0,how:0}[sc]??0;const far=['ideas','y30','how'].includes(sc);
+  G.scale.setScalar(sc==='hero'?(BH.mob?.5:.9):.7);G.position.x=BH.ease(G.position.x,BH.mob?0:X,.04);G.position.z=BH.ease(G.position.z,far?-20:0,.04);G.position.y=BH.ease(G.position.y,far?-3:BH.mob?(sc==='hero'?3.8:-1.6):0,.05);G.rotation.y+=dt*.08;
+  const a=+$('#a').value,b=+$('#b').value,sp=+$('#sp').value;const left=Math.max(0,a+b-sp);const n=sc==='date'?Math.min(14,Math.round(left/12000)):sc==='hero'?Math.floor((t*2)%15):8;
+  coins.forEach((c,i)=>{c.visible=i<n;c.position.y=BH.ease(c.position.y,.72+i*.05,.1);c.position.x=Math.sin(i*.9)*.03});
+  stones[0].scale.x=BH.ease(stones[0].scale.x,sc==='date'?.7+a/(a+b)*.6:1,.05);stones[1].scale.x=BH.ease(stones[1].scale.x,sc==='date'?.7+b/(a+b)*.6:1,.05);
+  ripples.forEach((r,i)=>{const k=(t*.3+i/3)%1;r.scale.setScalar(1+k*2.2);r.material.opacity=.3*(1-k)});
+  const mem=sc==='club'?Math.round(60*(+$('#cv').value)/10):0;dots.forEach((d,i)=>{d.material.emissiveIntensity=i<mem?.8:0;d.scale.setScalar(i<mem?1.6:1)});if(S.flash)S.flash=Math.max(0,S.flash-dt)});
+}
+</script></body></html>
