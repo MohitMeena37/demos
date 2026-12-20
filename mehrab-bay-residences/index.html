@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 
 <style>
 .stage{position:relative;background:var(--stagebg)}
-.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--stagebg)}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--stagebg);max-width:1280px;margin:0 auto}
 #sq{position:absolute;inset:0}
 #sq>video,#sq>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .stick video{visibility:hidden}.stick video.on{visibility:inherit}
@@ -312,12 +312,12 @@ tap.onclick = async () => {   // some in-app browsers want one tap before any vi
 const MB = DV.mb || {x0: .207, x1: .84, y0: .10, y1: .95};
 let VB = null, lastK = '', CR = {x: 0, y: 0, w: 1, h: 1};
 function layout() {
-  const vw = innerWidth, vh = innerHeight, wide = vw > 900, a = vw / vh;
+  const stk = stage.firstElementChild, vw = stk.clientWidth, vh = stk.clientHeight, wide = vw > 900, a = vw / vh, sl = stk.getBoundingClientRect().left;
   CR = a >= 1 ? {w: 1, h: 1 / a} : {w: a, h: 1}; CR.x = (1 - CR.w) / 2; CR.y = (1 - CR.h) / 2; placeFloors();
   const Wv = Math.min(vw, vh * AR), Hv = Wv / AR;
   const bh = Math.max(0, (vh - Math.max(vw, vh) / AR) / 2) + 'px'; barT.style.height = bh; barB.style.height = bh;
   Object.assign(wbox.style, {width: Wv + 'px', height: Hv + 'px', left: (vw - Wv) / 2 + 'px', top: (vh - Hv) / 2 + 'px'});
-  const ib = suiteui.getBoundingClientRect();
+  const ib0 = suiteui.getBoundingClientRect(), ib = {right: ib0.right - sl, bottom: ib0.bottom};
   const Rg = wide ? {x0: Math.min(vw * .42, ib.right + 24), x1: vw - Math.max(vw * .03, 16), y0: 70, y1: vh - 24} : {x0: 0, x1: vw, y0: Math.min(vh * .5, ib.bottom + 12), y1: vh - 16};
   const mw = MB.x1 - MB.x0, mh = MB.y1 - MB.y0;
   const W0 = Math.min((Rg.x1 - Rg.x0) * .98 / mw, (Rg.y1 - Rg.y0) * .98 / mh * AR), H0 = W0 / AR;
@@ -340,7 +340,7 @@ function place(e, lk, cv) {   // e: 0 beside the words .. 1 fitted to the screen
 const tsvg = $('tsvg'), ttip = $('ttip'), levels = $('levels'), SUITE = 8; let level = SUITE;
 tsvg.innerHTML = DR.floors.map(f => `<polygon class="fl${f.level === SUITE ? ' suite' : ''}" data-l="${f.level}"><title>Level ${f.level}</title></polygon>`).join('');
 levels.innerHTML = DR.floors.slice().reverse().map(f => `<button type="button" data-l="${f.level}"><b>Level ${f.level}</b>${f.level === SUITE ? ' · sky suite' : ''}</button>`).join('');
-const sqToScreen = (x, y) => [(x - CR.x) / CR.w * innerWidth, (y - CR.y) / CR.h * innerHeight];   // square-frame coordinates (0..1) -> screen
+const sqToScreen = (x, y) => { const stk = stage.firstElementChild; return [(x - CR.x) / CR.w * stk.clientWidth, (y - CR.y) / CR.h * stk.clientHeight]; };   // square-frame coordinates (0..1) -> screen
 function placeFloors() { for (const pg of tsvg.children) { const f = DR.floors.find(q => q.level === +pg.dataset.l); pg.setAttribute('points', f.pts.map(p => sqToScreen(p[0], p[1]).map(v => v.toFixed(1)).join(',')).join(' ')); } }
 const tipAt = l => { const f = DR.floors.find(q => q.level === l); const x = f.pts.reduce((s, p) => s + p[0], 0) / 4, y = Math.min(...f.pts.map(p => p[1])); const [sx, sy] = sqToScreen(x, y); ttip.textContent = `Level ${l}${l === SUITE ? ', the sky suite' : ''}`; ttip.style.left = sx + 'px'; ttip.style.top = sy + 'px'; ttip.style.opacity = 1; };
 const mark = l => { for (const el of document.querySelectorAll('[data-l]')) el.classList.toggle('on', +el.dataset.l === l); };
