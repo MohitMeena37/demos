@@ -225,8 +225,8 @@ const walkOfTau = t => 1 + clamp((t - T0[2]) / (dur[2] - 1 / FPS)) * (NW - 1);
 const walkOfU = u => 1 + clamp((u - U.dive) / (U.walk - U.dive)) * (NW - 1);
 const uOfWalk = w => U.dive + (w - 1) / (NW - 1) * (U.walk - U.dive);
 const stage = $('stage'); stage.style.height = (U.end + 100) + 'vh';
-const uNow = () => clamp(-stage.getBoundingClientRect().top / innerHeight * 100, 0, U.end);
-const yOfU = u => stage.getBoundingClientRect().top + scrollY + u / 100 * innerHeight;
+const uNow = () => clamp(-stage.getBoundingClientRect().top / (stage.offsetHeight / parseFloat(stage.style.height) * 100) * 100, 0, U.end);   // the stage's own vh: phones change innerHeight when the address bar hides, vh does not
+const yOfU = u => stage.getBoundingClientRect().top + scrollY + u / 100 * (stage.offsetHeight / parseFloat(stage.style.height) * 100);
 
 const barT = $('barT'), barB = $('barB');
 const sq = $('sq'), post = $('post'), wbox = $('wbox'), hero = $('whero'), pano = $('wpano'), rname = $('rname'), rbox = $('rbox'), whint = $('whint'), wload = $('wload'), hots = $('hots'),
@@ -475,7 +475,9 @@ function frame(now) {
 function ask() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
 window.__walk = () => ({u: uS, uT: uNow(), tau, tT: tauOfU(uNow()), ap, adir, ok: P.map(p => (p.okf ? 'f' : '') + (p.okr ? 'r' : '')).join(','), paused: cur().paused, rate: cur().playbackRate, locked, TEND});
 addEventListener('scroll', () => { ask(); if (inLook && !look) endLook(); }, {passive: true});
-addEventListener('resize', () => { layout(); if (inLook) { sizePano(); renderPano(); } });
+let lastW = innerWidth, lastH = innerHeight;
+addEventListener('resize', () => { const dw = innerWidth !== lastW, dh = Math.abs(innerHeight - lastH) > .2 * lastH; if (!dw && !dh && 'ontouchstart' in window) return;   // a phone's address bar showing or hiding: no relayout mid-scroll
+  lastW = innerWidth; lastH = innerHeight; layout(); if (inLook) { sizePano(); renderPano(); } });
 document.fonts?.ready.then(layout);
 layout(); ask();
 // the flight starts by itself once it has loaded: down from the bay to the tower, then it waits for you
