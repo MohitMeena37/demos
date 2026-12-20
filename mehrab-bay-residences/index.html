@@ -232,7 +232,7 @@ const CUT = phone ? 'p' : 'w', MAXR = phone ? 2 : 3;
 // The film is drawn frame by frame from its own decoder, so the frame on screen is exactly the one the scroll asks for, in every browser.
 // FV stands in for a <video>: currentTime, paused, play(), pause(), playbackRate, seeking and the 'seeked' event, as the code below uses them.
 // The way back plays the same frames in reverse, so the reversed films are never downloaded.
-const USE_FV = await (async () => { try { if (!('VideoDecoder' in window) || !('EncodedVideoChunk' in window)) return false;
+const USE_FV = await (async () => { try { if (/[?&]video=1/.test(location.search) || !('VideoDecoder' in window) || !('EncodedVideoChunk' in window)) return false;
   return (await VideoDecoder.isConfigSupported({codec: 'avc1.640020', codedWidth: 1280, codedHeight: 720})).supported; } catch (e) { return false; } })();
 class Dec {
   constructor(buf, ix) {
@@ -243,7 +243,8 @@ class Dec {
     this.mk();
   }
   mk() {
-    this.d = new VideoDecoder({output: f => { const i = Math.round(f.timestamp * FPS / 1e6); const o = this.cache.get(i); if (o) o.close(); this.cache.set(i, f); }, error: e => console.warn('decoder', e)});
+    this.bm = [];   // each frame is copied out and handed straight back: phone decoders have only a few frame slots and stop when they are all held
+    this.d = new VideoDecoder({output: f => { const i = Math.round(f.timestamp * FPS / 1e6); this.bm.push(createImageBitmap(f).then(b => { f.close(); const o = this.cache.get(i); if (o) o.close(); this.cache.set(i, b); }, () => f.close())); }, error: e => { console.warn('decoder', e); try { this.d.close(); } catch (x) {} }});
     this.d.configure({codec: this.ix.codec, codedWidth: this.ix.w, codedHeight: this.ix.h, description: Uint8Array.from(atob(this.ix.desc), c => c.charCodeAt(0)), optimizeForLatency: true});
   }
   has(gi) { const g = this.gops[gi]; for (let i = g[2]; i <= g[3]; i++) if (!this.cache.has(i)) return false; return true; }
@@ -252,14 +253,14 @@ class Dec {
     if (this.pend.has(gi)) return this.pend.get(gi);
     const g = this.gops[gi], F = this.ix.f;
     const pr = this.q = this.q.then(async () => {
-      if (Math.abs(gi - this.focus) > 2) return;   // the scroll has moved on
+      if (Math.abs(gi - this.focus) > (phone ? 1 : 2)) return;   // the scroll has moved on
       if (this.d.state === 'closed') this.mk();
       for (let j = g[0]; j < g[1]; j++) this.d.decode(new EncodedVideoChunk({type: j === g[0] ? 'key' : 'delta', timestamp: Math.round(F[j][3] * 1e6 / FPS), data: new Uint8Array(this.buf, F[j][0], F[j][1])}));
-      await this.d.flush();
+      await this.d.flush(); await Promise.all(this.bm); this.bm = [];
     }).catch(e => console.warn(e)).finally(() => { this.pend.delete(gi); this.trim(); });
     this.pend.set(gi, pr); return pr;
   }
-  trim() { for (const [i, f] of this.cache) if (Math.abs(this.gof[i] - this.focus) > 2) { f.close(); this.cache.delete(i); } }
+  trim() { const keep = phone ? 1 : 2; for (const [i, f] of this.cache) if (Math.abs(this.gof[i] - this.focus) > keep) { f.close(); this.cache.delete(i); } }
   want(i, dir) { i = Math.max(0, Math.min(this.n - 1, i)); const gi = this.gof[i]; this.focus = gi; const r = this.gop(gi); this.gop(gi + (dir < 0 ? -1 : 1)); return r; }
 }
 const FVS = new Set(); let fvLast = 0; const fvDt = [];
@@ -359,7 +360,7 @@ if (USE_FV) (async () => {   // frame player: forward films only, in the order t
       const PIECES = FM.pieces || {}, n = PIECES[stem];
       const blob = n ? new Blob(await Promise.all(Array.from({length: n}, async (_, i) => (await fetch(`media/v/${stem}.part${i}`)).blob()))) : await (await fetch(url)).blob();
       const dec = new Dec(await blob.arrayBuffer(), IX[stem]); p.f.attach(dec, p.d); p.r.attach(dec, p.d); p.okf = p.okr = true;
-      p.f.currentTime = hf; if (p.i === 0) { show(p.f); post.style.display = 'none'; }
+      p.f.currentTime = hf; if (p.i === 0) { show(p.f); post.style.display = 'none'; setTimeout(() => { if (p.f.shown < 0) location.replace(location.pathname + '?video=1'); }, 5000); }   // no frame from this decoder: use the plain video player
     } catch (e) { console.warn('film', stem, e); }
     got += sizes[name] || 0; wload.textContent = got < total ? `Loading ${Math.round(got / total * 100)}%` : ''; ask();
   }
