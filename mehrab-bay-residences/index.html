@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehrab Bay Residences, explore the sky suite</title>
+<meta name="claude:search" content="An interactive property website for a penthouse sky suite at Mehrab Bay Residences. Pick a floor on the photo-real tower, turn the suite seen from above and tap any room, or scroll to walk in through the front door and through every room to the pool; stop anywhere to look around in 360 degrees. Includes photos, a floor plan and a viewing request form, like a luxury developer launch site.">
+<link rel="icon" href="data:,">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<script>(() => { const ph = innerWidth < innerHeight && Math.min(innerWidth, innerHeight) < 760, E = window.__early = {};
+  for (const u of ph ? ['media/v/p_a_f_11.mp4'] : ['media/v/w_a_f_11.part0', 'media/v/w_a_f_11.part1']) E[u] = fetch(u).then(r => { if (!r.ok) throw r.status; return r.blob(); });
+  for (const u of ['data.json', 'media/v/film12.json']) E[u] = fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); }); })();</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<style>
+/* VOICE: quiet and formal, a private launch for one penthouse
+   IDEA: the visit itself: choose the floor, see the suite from above, walk in through the front door, stop and look around
+   PICTURE: a real drone flight to the tower, the floor rising into view, the walk graded like the photographs
+   COLOUR and TYPE: espresso and sandstone from the oak and travertine, brass from the fittings, never blue; Cormorant Garamond with Inter
+   LAYOUT: one pinned stage, one continuous camera from the bay to the pool; calm text bands at the end */
+:root{color-scheme:dark;--bg:#15110e;--bg2:#1e1813;--navy:#0f0c0a;--stagebg:#15110e;--ink:#efe6d8;--mute:#b8ab98;--em:#c39a5e;--line:rgba(239,230,216,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:18px;padding:12px max(4vw,16px);background:linear-gradient(rgba(15,12,10,.75),rgba(15,12,10,0))}
+.brand{font:600 22px/1 "Cormorant Garamond",Georgia,serif;text-decoration:none;color:var(--ink);white-space:nowrap}
+.bar nav{display:flex;gap:4px 16px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.bar nav a{text-decoration:none;font-size:14px;color:var(--mute);padding:8px 0}
+.bar nav a:hover{color:var(--ink)}
+.prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--em);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:700px){.bar nav{display:none}}
+</style>
+<header class="bar"><a class="brand" href="#stage" data-u="floors">Mehrab Bay</a><nav><a href="#stage" data-u="floors">Floors</a><a href="#stage" data-u="above">From above</a><a href="#stage" data-u="walk">Walk through</a><a href="#photos">Photos</a><a href="#viewing">Book a viewing</a></nav><i class="prog" id="prog"></i></header>
+
+<style>
+.stage{position:relative;background:var(--stagebg)}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--stagebg)}
+#sq{position:absolute;inset:0}
+#sq>video,#sq>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stick video{visibility:hidden}.stick video.on{visibility:inherit}
+.tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;margin:0}
+[hidden]{display:none!important}
+#wbox{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
+#wbox>video,#wbox>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#whero{transition:opacity .25s}
+#wpano{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .2s;pointer-events:none}
+#wpano.on{opacity:1}
+.stick.look{cursor:grab}.stick.looking{cursor:grabbing}
+.stick{touch-action:pan-y}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(15,12,10,.62) 0%,rgba(15,12,10,0) 24%,rgba(15,12,10,0) 68%,rgba(15,12,10,.72) 100%)}
+.ov{position:absolute;transition:opacity .25s}
+.lede{left:max(5vw,18px);top:max(90px,14vh);max-width:560px;pointer-events:none}
+.lede h1{font-size:clamp(40px,6.2vw,76px);line-height:1}
+.lede p{margin:14px 0 0;font-size:17px;color:#ece2d2;max-width:42ch;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+#tsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fl{fill:rgba(195,154,94,0);stroke:rgba(236,228,214,0);stroke-width:1.5;cursor:pointer;transition:fill .2s,stroke .2s}
+.fl:hover,.fl.on{fill:rgba(195,154,94,.34);stroke:#f0d6a6}
+.fl.suite{stroke:rgba(240,214,166,.6)}
+.tip{position:absolute;left:0;top:0;transform:translate(-50%,-150%);background:rgba(236,228,214,.95);color:#15110e;font-size:14px;font-weight:500;padding:7px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.levels{right:max(4vw,14px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;max-height:76vh;overflow:auto;padding:4px}
+.levels button{min-height:34px;min-width:124px;text-align:left;border:1px solid var(--line);background:rgba(15,12,10,.62);border-radius:6px;padding:5px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+.levels button:hover,.levels button.on{background:rgba(195,154,94,.38);border-color:#f0d6a6}
+.levels button b{font-weight:500}
+.go{pointer-events:auto;margin-top:18px;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--em);color:#17110a;font-weight:500;cursor:pointer}
+.go:hover{background:#d4ae74}
+.ghost{background:rgba(15,12,10,.5);color:var(--ink);border:1px solid rgba(236,228,214,.35)}
+.ghost:hover{background:rgba(236,228,214,.12)}
+.hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:13px;color:var(--mute);background:rgba(15,12,10,.58);padding:7px 14px;border-radius:999px;white-space:nowrap;transition:opacity .4s}
+.suiteui{left:max(5vw,18px);top:max(84px,12vh);width:min(320px,90vw)}
+.suiteui h2{font-size:clamp(34px,4.2vw,50px);line-height:1.04}
+.suiteui p{margin:12px 0 0;font-size:16.5px;color:#ece2d2}
+.suiteui,.room{text-shadow:0 1px 18px rgba(20,15,10,.55)}
+.figs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.figs2 b{display:block;font:600 26px/1 "Cormorant Garamond",Georgia,serif}
+.figs2 span{color:var(--mute);font-size:13px}
+#hots{position:absolute;inset:0;pointer-events:none;transition:opacity .25s}
+.hot{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 8px;border-radius:999px;border:0;background:rgba(236,228,214,.94);color:#15110e;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35);min-height:32px;pointer-events:auto}
+.hot::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--em)}
+.hot:hover{background:#fff}
+.card{position:absolute;right:max(4vw,14px);bottom:max(20px,5vh);width:min(380px,92vw);background:rgba(24,19,15,.96);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);display:none;z-index:5}
+.card.show{display:block}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
+.card .in{padding:16px 18px 18px}
+.card h3{font-size:28px;line-height:1.1}
+.card p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.card .row button{min-height:42px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;font-weight:500}
+.card .x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(15,12,10,.7);color:var(--ink);cursor:pointer;font-size:18px;line-height:1}
+.room{left:max(5vw,18px);bottom:clamp(26px,7vh,64px);pointer-events:none}
+.room small{display:block;color:var(--em);font-size:14px}
+.room h2{font-size:clamp(32px,4.6vw,48px)}
+.badge{position:absolute;right:max(4vw,14px);top:72px;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(195,154,94,.9);color:#17110a;font-weight:500;opacity:0;transition:opacity .3s}
+.badge.on{opacity:1}
+.b360{position:absolute;right:max(4vw,14px);bottom:clamp(26px,7vh,64px);margin:0;opacity:0;visibility:hidden;transition:opacity .3s}
+.wload{position:absolute;right:max(4vw,14px);bottom:22px;font-size:13px;color:var(--mute)}
+.turn{position:absolute;left:50%;top:76px;transform:translateX(-50%);font-size:13px;color:var(--mute);background:rgba(15,12,10,.6);padding:7px 14px;border-radius:999px;white-space:nowrap;display:none}
+.fade{position:absolute;inset:0;background:var(--stagebg);opacity:0;pointer-events:none;transition:opacity .22s}
+.fade.on{opacity:1}
+@media (orientation:portrait) and (max-width:700px){.turn{display:block}}
+@media (max-width:700px){.levels{top:auto;bottom:64px;transform:none;flex-direction:row;max-width:92vw;overflow-x:auto;right:4vw}.levels button{min-width:100px}.lede{top:76px;right:18px}.lede h1{font-size:38px;line-height:1.02}.lede p{font-size:15.5px}.suiteui{top:70px;right:18px;width:auto}.suiteui h2{font-size:32px}.suiteui p{font-size:15px}.figs2{display:none}.hot{font-size:11.5px;padding:4px 8px 4px 6px;min-height:26px;gap:5px}.b360{bottom:64px;min-height:40px;padding:0 16px;font-size:14px}}
+</style>
+<section class="stage" id="stage" aria-label="Mehrab Bay Residences: from the bay to the tower, into the sky suite and through every room">
+  <div class="stick">
+    <div id="sq"><img id="post" src="img/poster.jpg" alt=""><video id="vaf" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="A drone flight over the bay to the tower"></video><video id="var" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label=""></video></div>
+    <div id="barT" class="bar" style="top:0"></div><div id="barB" class="bar" style="bottom:0"></div>
+    <div id="wbox"><video id="vbf" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="The camera flies into the sky suite through the terrace, turns to the view, rises to the view from above, then flies down to the front door"></video><video id="vbr" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label=""></video><video id="vcf" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="The walk through every room of the sky suite"></video><video id="vcr" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label=""></video><img id="whero" src="dive/hero.jpg" srcset="dive/hero_s.jpg 1280w, dive/hero.jpg 2560w" sizes="100vw" alt="The sky suite seen from above with the roof removed: living room, kitchen, bedroom, ensuite and the terrace with its pool" width="2560" height="1440"></div>
+    <canvas id="wpano" aria-label="360 degree view. Drag to look around."></canvas>
+    <div class="veil"></div>
+    <div class="ov lede" id="lede"><h1>Mehrab Bay Residences</h1><p>Scroll to fly in from the bay. Choose a floor on the tower, or keep going and walk through the sky suite.</p></div>
+    <svg id="tsvg" class="ov" role="group" aria-label="Floors"></svg>
+    <span class="tip" id="ttip"></span>
+    <div class="ov levels" id="levels" aria-label="Floors"></div>
+    <div id="hots" class="ov"></div>
+    <div class="ov suiteui" id="suiteui"><h2 id="atitle">Level 8, the sky suite</h2><p>Tap a room to look inside, or scroll and fly down to the front door.</p><button class="go" id="startWalk" type="button">Start at the front door</button>
+      <div class="figs2"><div><b>112 m²</b><span>inside</span></div><div><b>39 m²</b><span>terrace</span></div><div><b>26 m²</b><span>private pool</span></div><div><b>1</b><span>bedroom suite</span></div></div></div>
+    <div class="card" id="card" role="dialog" aria-label="Room"><button class="x" id="cardX" type="button" aria-label="Close">×</button><img id="cimg" alt=""><div class="in"><h3 id="cname"></h3><p id="cdesc"></p><div class="row"><button class="go" id="cwalk" type="button" style="margin:0">Walk in here</button><button class="go ghost" id="c360" type="button" style="margin:0">Look around 360°</button></div></div></div>
+    <div class="ov room" id="rbox"><small id="rsub">Mehrab Bay, the sky suite</small><h2 id="rname">The front door</h2></div>
+    <div class="hint" id="whint">Scroll to fly in</div>
+    <div class="wload" id="wload"></div>
+    <div class="turn ov" id="turn">Turn your phone sideways to see the whole view</div>
+    <button class="go tap" id="tap" type="button" hidden>Tap to start</button>
+    <div class="fade" id="fade"></div>
+  </div>
+</section>
+
+<style>
+.band{padding:clamp(56px,9vw,110px) max(5vw,18px);background:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto}
+.band h2{font-size:clamp(34px,4.4vw,48px);line-height:1.05}
+.band .lead{color:var(--mute);max-width:62ch;margin:12px 0 0;font-size:17px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.gal figcaption{margin-top:8px;font-size:15px;color:var(--mute)}
+@media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.gal{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
+.figs b{display:block;font:600 clamp(30px,3.4vw,44px)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap}
+.figs span{color:var(--mute);font-size:14px}
+@media (max-width:800px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.planbox{max-width:760px;margin:30px auto 0}
+.planbox img{display:block;width:100%;height:auto;border-radius:8px}
+.vw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.vw form{display:grid;gap:14px;background:var(--bg);padding:clamp(20px,3vw,32px);border-radius:10px;border:1px solid var(--line)}
+.vw label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.vw input,.vw select{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:#15110e;border:1px solid rgba(236,228,214,.22);border-radius:6px;padding:12px;min-height:46px;width:100%}
+.done{display:none;margin:0}form.sent .done{display:block}form.sent label,form.sent .go{display:none}
+@media (max-width:760px){.vw{grid-template-columns:minmax(0,1fr)}}
+footer{padding:32px max(5vw,18px) 44px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="photos">
+  <div class="wrap">
+    <h2>Photographs of the suite</h2>
+    <p class="lead">The finished rooms at night: emerald velvet, walnut, travertine and brass, with the city across the water.</p>
+    <div class="gal" id="gal"></div>
+    <div class="figs"><div><b>112 m²</b><span>inside</span></div><div><b>39 m²</b><span>terrace</span></div><div><b>26 m²</b><span>private pool</span></div><div><b>1</b><span>bedroom suite</span></div><div><b>1.5</b><span>baths</span></div><div><b>3.0 m</b><span>ceilings</span></div></div>
+    <div class="planbox"><img src="img/plan.jpg" alt="Floor plan of the sky suite with terrace and pool" width="1500" height="1460" loading="lazy"></div>
+  </div>
+</section>
+<section class="band" id="viewing" style="background:var(--bg2)">
+  <div class="wrap vw">
+    <div><h2>Book a private viewing</h2><p class="lead">Viewings run in the evening, when the suite looks the way it does here. Leave your details and choose a time.</p></div>
+    <form id="vf" novalidate>
+      <label>Your name<input name="n" autocomplete="name" required></label>
+      <label>Phone or WhatsApp<input name="t" type="tel" autocomplete="tel" required></label>
+      <label>Preferred time<select name="w"><option>Weekday evening</option><option>Weekend evening</option><option>Weekend daytime</option></select></label>
+      <button class="go" type="submit" style="margin:0">Request a viewing</button>
+      <p class="done" id="done"></p>
+    </form>
+  </div>
+</section>
+<footer><div class="wrap">Mehrab Bay Residences is a demonstration project by The Beyond Horizon. The walk, the views from above and the 360° views are rendered from our 3D model; the photographs are made from the same model. Small details can differ from the final design.</div></footer>
+
+<script type="module">
+import * as THREE from 'three';
+const early = (u, mk) => { const e = window.__early && window.__early[u]; if (e) { delete window.__early[u]; return e.catch(mk); } return mk(); };   // a download the page head already started
+{
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const s5 = t => t * t * t * (t * (t * 6 - 15) + 10);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const coarse = matchMedia('(pointer: coarse)').matches;
+const phone = innerWidth < innerHeight && Math.min(innerWidth, innerHeight) < 760;   // upright phones get a lighter cut of the film
+const [D, FM] = await Promise.all(['data.json', 'media/v/film12.json'].map(f => early(f, () => fetch(f).then(r => r.json()))));
+const ROOMS = {
+  'Arrival': {img: 'arrival', d: 'Foyer, 3.4 m². Travertine underfoot and a fluted oak screen.'},
+  'Living room': {img: 'living', d: '60 m² with dining and kitchen. Emerald velvet, a fire set in stone.'},
+  'Dining': {img: 'living', d: 'An oak table for six on the glass.'},
+  'Kitchen': {img: 'kitchen', d: 'Green marble island, brass pendants, a full oak wall.'},
+  'Bedroom': {img: 'bedroom', d: '25 m². Navy velvet headboard, fluted oak wall.'},
+  'Dressing room': {img: null, d: 'Walk-in, oak wardrobes on two walls.'},
+  'Ensuite': {img: 'ensuite', d: '10.5 m². Emerald zellige, a freestanding stone tub.'},
+  'Powder room': {img: null, d: 'Guest powder room by the front door.'},
+  'Terrace and pool': {img: 'terrace', d: '39 m² of teak along a 12.8 m infinity pool.'}
+};
+const setText = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+const setOp = (el, o) => { const v = o.toFixed(2); if (el._o !== v) { el._o = v; el.style.opacity = v; el.style.visibility = o < .01 ? 'hidden' : 'visible'; } };
+
+/* ---------- one film, one timeline. The film is real 60 fps video in three parts (the flight to the tower; the flight into the
+   chosen floor, through the glass, the turn to the view, the rise to the view from above and the flight down to the door; the walk). Scrolling sets where the film should be; the video
+   PLAYS there, forwards or backwards (each part has a reversed file), so every frame comes from the device's video decoder. ---------- */
+const FPS = FM.fps, DV = D.dive, DR = D.drone, NW = D.N, AR = 16 / 9, hf = .5 / FPS;
+const dur = FM.parts.map(p => p.n / FPS), T0 = [0, dur[0], dur[0] + dur[1]], TEND = T0[2] + dur[2];
+const tFl = (FM.flight - .5) / FPS, tLi = T0[1] + (FM.lift - .5) / FPS;      // where the film waits: at the tower, and above the suite
+const MV = FM.move || {d0: 0, d1: .4, lk0: 1};   // inside part two, in seconds: the roof melts away d0..d1, the model eases into its place from lk0
+const U = {flight: 210, tower: 300, push: 300, rise: 730, hold: 800}; U.dive = U.hold + 192; U.walk = U.dive + NW * 2; U.end = U.walk;
+const KN = [[0, hf], [U.flight, tFl], [U.tower, tFl], [U.rise, tLi], [U.hold, tLi], [U.dive, T0[2]], [U.walk, TEND - hf]];
+const tauOfU = u => { for (let i = 1; i < KN.length; i++) if (u <= KN[i][0]) { const [u0, t0] = KN[i - 1], [u1, t1] = KN[i]; return t0 + (u - u0) / (u1 - u0) * (t1 - t0); } return TEND - hf; };
+const uOfTau = t => { for (let i = 1; i < KN.length; i++) { const [u0, t0] = KN[i - 1], [u1, t1] = KN[i]; if (t1 > t0 && t <= t1) return u0 + (t - t0) / (t1 - t0) * (u1 - u0); } return U.end; };
+const walkOfTau = t => 1 + clamp((t - T0[2]) / (dur[2] - 1 / FPS)) * (NW - 1);
+const walkOfU = u => 1 + clamp((u - U.dive) / (U.walk - U.dive)) * (NW - 1);
+const uOfWalk = w => U.dive + (w - 1) / (NW - 1) * (U.walk - U.dive);
+const stage = $('stage'); stage.style.height = (U.end + 100) + 'vh';
+const uNow = () => clamp(-stage.getBoundingClientRect().top / innerHeight * 100, 0, U.end);
+const yOfU = u => stage.getBoundingClientRect().top + scrollY + u / 100 * innerHeight;
+
+const barT = $('barT'), barB = $('barB');
+const sq = $('sq'), post = $('post'), wbox = $('wbox'), hero = $('whero'), pano = $('wpano'), rname = $('rname'), rbox = $('rbox'), whint = $('whint'), wload = $('wload'), hots = $('hots'),
+  suiteui = $('suiteui'), fade = $('fade'), lede = $('lede'), tap = $('tap'), stick = stage.querySelector('.stick'), veil = stick.querySelector('.veil');
+const CUT = phone ? 'p' : 'w', MAXR = phone ? 2 : 3;
+const P = FM.parts.map((p, i) => ({i, id: p.id, tag: p.tag || '', d: dur[i], t0: T0[i], f: $('v' + p.id + 'f'), r: $('v' + p.id + 'r'), okf: false, okr: false}));
+let ap = 0, adir = 1, tau = hf, turnWait = null, locked = false, rate = .3;
+const cur = () => adir > 0 ? P[ap].f : P[ap].r;
+const localOf = (p, dir) => dir > 0 ? p.f.currentTime : p.d - p.r.currentTime;
+function show(v) { for (const x of v.parentNode.querySelectorAll('video')) x.classList.toggle('on', x === v); }
+function seekEl(v, t, p) { const x = clamp(t, hf, p.d - hf); if (Math.abs(v.currentTime - x) > .25 / FPS) v.currentTime = x; }
+function play(v) { const q = v.play(); if (q) q.catch(e => { if (e.name === 'NotAllowedError') { locked = true; tap.hidden = false; } }); }
+function enter(np, dir) {   // cross into the next part: its file is already standing on its first frame
+  const op = P[ap], p = P[np], old = cur(); if (!old.paused) old.pause();
+  if (np > ap) { if (op.okr) seekEl(op.r, 0, op); } else if (op.okf) seekEl(op.f, 0, op);   // the part we leave gets ready for the way back
+  let v = dir > 0 ? p.f : p.r;
+  if (dir < 0 && !p.okr) { wantRev(p); v = p.f; seekEl(v, p.d, p); dir = 1; } else seekEl(v, 0, p);
+  ap = np; adir = dir; show(v);
+}
+function wantRev(p) { if (!p.okr && p.rurl && !p.rwait) { p.rwait = true; const v = p.r; v.addEventListener('loadeddata', () => { v.currentTime = hf; p.okr = true; ask(); }, {once: true}); v.src = p.rurl; v.load(); } }
+function finishTurn() { if (!turnWait) return; show(turnWait.v); adir = turnWait.dir; turnWait = null; ask(); }
+function turn(dir) {   // same part, same picture, the file that runs the other way: swap once its frame is ready
+  const p = P[ap], t = localOf(p, adir), v = dir > 0 ? p.f : p.r; cur().pause();
+  turnWait = {v, dir, at: performance.now()}; seekEl(v, dir > 0 ? t : p.d - t, p); if (!v.seeking) finishTurn();
+}
+for (const p of P) for (const k of 'fr') p[k].addEventListener('seeked', e => { if (turnWait && turnWait.v === e.target) finishTurn(); ask(); });
+function seekTo(t) {   // a long jump: go there directly
+  const np = t < T0[1] ? 0 : t < T0[2] ? 1 : 2, p = P[np]; if (!p.okf) return false;
+  cur().pause(); turnWait = null; ap = np; adir = 1; seekEl(p.f, t - p.t0, p); show(p.f);
+  if (np > 0) { const a = P[0]; if (a.okr) { seekEl(a.r, 0, a); show(a.r); } else if (a.okf) { seekEl(a.f, a.d, a); show(a.f); } }   // the tower's last frame waits behind the dissolve
+  return true;
+}
+function chase(tT) {   // play the film towards where the scroll says it should be; true while it is still moving
+  const p = P[ap], v = cur();
+  if (!(adir > 0 ? p.okf : p.okr)) return false;
+  if (turnWait) { if (performance.now() - turnWait.at > 700) finishTurn(); return true; }
+  tau = p.t0 + clamp(localOf(p, adir), 0, p.d);
+  const diff = tT - tau, ad = Math.abs(diff), eps = .6 / FPS;
+  if (ad < eps) { if (!v.paused) v.pause(); return false; }
+  if (ad > 9 || still.matches) { if (!v.seeking) seekTo(tT); return true; }
+  const dir = diff > 0 ? 1 : -1;
+  if (dir > 0 && tau >= p.t0 + p.d - 1 / FPS) { if (ap < 2 && P[ap + 1].okf) { enter(ap + 1, 1); return true; } if (!v.paused) v.pause(); return ap < 2; }
+  if (dir < 0 && tau <= p.t0 + 1 / FPS) { if (ap > 0) { enter(ap - 1, -1); return true; } if (!v.paused) v.pause(); return false; }
+  if (dir !== adir) {
+    if (ad < .05) { if (!v.paused) v.pause(); return false; }
+    if (dir < 0 && !p.okr) { wantRev(p); if (!v.paused) v.pause(); if (!v.seeking) seekEl(v, tT - p.t0, p); return true; }   // reversed file still loading: step back
+    turn(dir); return true;
+  }
+  // flow: speed follows the distance still to go, picking up gently and easing out long after the scroll has stopped
+  // Even cadence: the film only plays at speeds that divide the screen's refresh evenly (1/4, 1/2, 1, 2, 3x), so every refresh
+  // shows the next frame, as a video player does. An in-between speed (say 1.3x) repeats or skips a frame every few refreshes,
+  // and that is seen as stutter. The gear follows the distance still to go, with slack so it does not hunt.
+  const g = rate;
+  rate = v.paused ? (ad > .5 ? 1 : .5)
+    : g >= 3 ? (ad < 3.5 ? 2 : 3) : g >= 2 ? (ad > 5.5 && MAXR >= 3 ? 3 : ad < 1.6 ? 1 : 2)
+    : g >= 1 ? (ad > 2.6 ? 2 : ad < .22 ? .5 : 1) : g >= .5 ? (ad > .36 ? 1 : ad < .06 ? .25 : .5) : (ad > .12 ? .5 : .25);
+  if (v.playbackRate !== rate) v.playbackRate = rate;
+  if (v.paused && !locked) play(v);
+  return true;
+}
+(async () => {   // the files, in the order they are needed: forwards first, then the reversed ones
+  const sizes = FM.sizes[CUT], total = Object.values(sizes).reduce((a, b) => a + b, 0); let got = 0;
+  const PIECES = FM.pieces || {};   // GitHub copy: films over the upload limit are stored in pieces and joined here into the same file
+  const getBlob = async (stem, url) => {
+    const n = PIECES[stem]; if (!n) return early(url, async () => (await fetch(url)).blob());
+    const bs = await Promise.all(Array.from({ length: n }, async (_, i) => { const pu = `media/v/${stem}.part${i}`; const b = await early(pu, async () => { const r = await fetch(pu); if (!r.ok) throw new Error('piece ' + r.status); return r.blob(); }); got += b.size; wload.textContent = got < total ? `Loading ${Math.round(Math.min(got, total) / total * 100)}%` : ''; return b; }));
+    return new Blob(bs, { type: 'video/mp4' });
+  };
+  for (const k of 'fr') for (const p of P) {
+    const name = `${CUT}_${p.id}_${k}`, v = p[k];
+    const url = `media/v/${name}${p.tag}.mp4`; const base = got;   // rebuilt parts carry a tag in their file name, so no browser plays an old copy against the new timeline
+    const setSrc = src => new Promise((res, rej) => { const done = f => () => { v.removeEventListener('loadeddata', ok); v.removeEventListener('error', bad); clearTimeout(tm); f(); }, ok = done(res), bad = done(rej), tm = setTimeout(bad, 25000);
+      v.addEventListener('loadeddata', ok); v.addEventListener('error', bad); v.src = src; v.load(); });
+    try {   // the whole file in memory (instant seeks); if this host won't play from memory, play from its address
+      if (phone && k === 'r') { try { p.rurl = URL.createObjectURL(await getBlob(name + p.tag, url)); } catch (e) { p.rurl = url; } }   // phones: opened only when first needed (few video decoders)
+      else {
+        try { const b = await getBlob(name + p.tag, url); await setSrc(URL.createObjectURL(b)); } catch (e) { await setSrc(url); }
+        v.currentTime = hf; p['ok' + k] = true; if (p.i === 0 && k === 'f') { show(v); post.style.display = 'none'; }
+      }
+    } catch (e) {}
+    got = base + (sizes[name] || 0); wload.textContent = got < total ? `Loading ${Math.round(got / total * 100)}%` : ''; ask();
+  }
+})();
+tap.onclick = async () => {   // some in-app browsers want one tap before any video may play
+  for (const p of P) for (const k of 'fr') { const v = p[k]; if (v.src) { try { const t = v.currentTime; await v.play(); v.pause(); v.currentTime = t; } catch (e) {} } }
+  locked = false; tap.hidden = true; ask();
+};
+
+// placement. The flight fills the screen (the square film is cropped to the screen's shape), and so does the way into the suite
+// (its frame starts as the centre band of the flight's last frame). The suite from above sits beside the words; the flight down
+// and the walk are fitted to the screen, never cropped.
+const MB = DV.mb || {x0: .207, x1: .84, y0: .10, y1: .95};
+let VB = null, lastK = '', CR = {x: 0, y: 0, w: 1, h: 1};
+function layout() {
+  const vw = innerWidth, vh = innerHeight, wide = vw > 900, a = vw / vh;
+  CR = a >= 1 ? {w: 1, h: 1 / a} : {w: a, h: 1}; CR.x = (1 - CR.w) / 2; CR.y = (1 - CR.h) / 2; placeFloors();
+  const Wv = Math.min(vw, vh * AR), Hv = Wv / AR;
+  const bh = Math.max(0, (vh - Math.max(vw, vh) / AR) / 2) + 'px'; barT.style.height = bh; barB.style.height = bh;
+  Object.assign(wbox.style, {width: Wv + 'px', height: Hv + 'px', left: (vw - Wv) / 2 + 'px', top: (vh - Hv) / 2 + 'px'});
+  const ib = suiteui.getBoundingClientRect();
+  const Rg = wide ? {x0: Math.min(vw * .42, ib.right + 24), x1: vw - Math.max(vw * .03, 16), y0: 70, y1: vh - 24} : {x0: 0, x1: vw, y0: Math.min(vh * .5, ib.bottom + 12), y1: vh - 16};
+  const mw = MB.x1 - MB.x0, mh = MB.y1 - MB.y0;
+  const W0 = Math.min((Rg.x1 - Rg.x0) * .98 / mw, (Rg.y1 - Rg.y0) * .98 / mh * AR), H0 = W0 / AR;
+  const cx0 = (Rg.x0 + Rg.x1) / 2 - ((MB.x0 + MB.x1) / 2 - .5) * W0, cy0 = (Rg.y0 + Rg.y1) / 2 - ((MB.y0 + MB.y1) / 2 - .5) * H0;
+  VB = {vw, vh, Wv, Hv, W0, H0, dx: cx0 - vw / 2, dy: cy0 - vh / 2};
+  placeHots(); lastK = ''; ask();
+}
+function place(e, lk, cv) {   // e: 0 beside the words .. 1 fitted to the screen (the walk). lk: 1 filling the screen like the flight .. 0.
+  // cv: 0 the same picture as the flight's last frame (its centre band) .. 1 grown to cover the screen (upright phones)
+  const key = e + '|' + lk + '|' + cv; if (!VB || key === lastK) return; lastK = key;
+  let W = VB.W0 + (VB.Wv - VB.W0) * e;
+  const fit = (c, size, room) => size <= room ? Math.min(Math.max(c, size / 2), room - size / 2) : Math.min(Math.max(c, room - size / 2), size / 2);
+  let cxp = VB.vw / 2 + VB.dx * (1 - e), cyp = VB.vh / 2 + VB.dy * (1 - e);
+  const k = Math.min(1, e * 3); cxp += (fit(cxp, W, VB.vw) - cxp) * k; cyp += (fit(cyp, W / AR, VB.vh) - cyp) * k;
+  if (lk > 0) { const S0 = Math.max(VB.vw, VB.vh), S = S0 + (Math.max(VB.vw, VB.vh * AR) - S0) * cv; W += (S - W) * lk; cxp += (VB.vw / 2 - cxp) * lk; cyp += (VB.vh / 2 - cyp) * lk; }
+  wbox.style.transform = `translate(${(cxp - VB.vw / 2).toFixed(1)}px,${(cyp - VB.vh / 2).toFixed(1)}px) scale(${(W / VB.Wv).toFixed(4)})`;
+}
+
+/* ---------- choosing a floor, on the tower as the flight arrives ---------- */
+const tsvg = $('tsvg'), ttip = $('ttip'), levels = $('levels'), SUITE = 8; let level = SUITE;
+tsvg.innerHTML = DR.floors.map(f => `<polygon class="fl${f.level === SUITE ? ' suite' : ''}" data-l="${f.level}"><title>Level ${f.level}</title></polygon>`).join('');
+levels.innerHTML = DR.floors.slice().reverse().map(f => `<button type="button" data-l="${f.level}"><b>Level ${f.level}</b>${f.level === SUITE ? ' · sky suite' : ''}</button>`).join('');
+const sqToScreen = (x, y) => [(x - CR.x) / CR.w * innerWidth, (y - CR.y) / CR.h * innerHeight];   // square-frame coordinates (0..1) -> screen
+function placeFloors() { for (const pg of tsvg.children) { const f = DR.floors.find(q => q.level === +pg.dataset.l); pg.setAttribute('points', f.pts.map(p => sqToScreen(p[0], p[1]).map(v => v.toFixed(1)).join(',')).join(' ')); } }
+const tipAt = l => { const f = DR.floors.find(q => q.level === l); const x = f.pts.reduce((s, p) => s + p[0], 0) / 4, y = Math.min(...f.pts.map(p => p[1])); const [sx, sy] = sqToScreen(x, y); ttip.textContent = `Level ${l}${l === SUITE ? ', the sky suite' : ''}`; ttip.style.left = sx + 'px'; ttip.style.top = sy + 'px'; ttip.style.opacity = 1; };
+const mark = l => { for (const el of document.querySelectorAll('[data-l]')) el.classList.toggle('on', +el.dataset.l === l); };
+const pickFloor = l => { level = l; mark(l); setText($('atitle'), `Level ${l}, the sky suite`); ttip.style.opacity = 0; playTo(U.rise + 2); };
+tsvg.addEventListener('pointerover', e => { const l = +e.target.dataset?.l; if (l) { mark(l); tipAt(l); } });
+tsvg.addEventListener('pointerleave', () => { ttip.style.opacity = 0; mark(level); });
+tsvg.addEventListener('click', e => { const l = +e.target.dataset?.l; if (l) pickFloor(l); });
+levels.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickFloor(+b.dataset.l); });
+levels.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b) { mark(+b.dataset.l); tipAt(+b.dataset.l); } });
+mark(SUITE);
+{ const sb = levels.querySelector(`[data-l="${SUITE}"]`); if (sb) requestAnimationFrame(() => { levels.scrollLeft = sb.offsetLeft - levels.clientWidth / 2 + sb.offsetWidth / 2; levels.scrollTop = sb.offsetTop - levels.clientHeight / 2; }); }
+
+/* ---------- the suite from above: tap a room ---------- */
+const HR = DV.rooms;
+hots.innerHTML = Object.keys(ROOMS).filter(n => HR[n]).map(n => `<button class="hot" type="button" data-r="${esc(n)}">${esc(n)}</button>`).join('');
+function placeHots() { if (!VB) return; for (const b of hots.children) { const p = HR[b.dataset.r]; const x = VB.vw / 2 + VB.dx + (p[0] - .5) * VB.W0, y = VB.vh / 2 + VB.dy + (.5 - p[1]) * VB.H0; b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; } }
+const card = $('card'); let cardRoom = null;
+hots.addEventListener('click', e => {
+  const b = e.target.closest('.hot'); if (!b) return; cardRoom = b.dataset.r; const Rm = ROOMS[cardRoom];
+  $('cname').textContent = cardRoom; $('cdesc').textContent = Rm.d;
+  const ci = $('cimg'); if (Rm.img) { ci.style.display = ''; ci.src = `img/${Rm.img}.jpg`; ci.alt = cardRoom; } else ci.style.display = 'none';
+  card.classList.add('show');
+});
+$('cardX').onclick = () => card.classList.remove('show');
+$('cwalk').onclick = () => { card.classList.remove('show'); jumpTo(uOfWalk(D.rooms[cardRoom]?.f || 1)); };
+$('c360').style.display = 'none';
+$('startWalk').onclick = () => playTo(U.dive + 1);
+
+// moving for the visitor: the page scrolls by itself and the film plays along; any wheel, touch or key takes over
+let gl8 = null;
+function glide(u, ms, done) {
+  if (still.matches) { scrollTo(0, yOfU(u)); done && setTimeout(done, 60); return; }
+  const y0 = scrollY, y1 = yOfU(u), t0 = performance.now(); gl8 = {stop: false};
+  const me = gl8, step = t => { if (me.stop) return; const k = clamp((t - t0) / ms); scrollTo(0, y0 + (y1 - y0) * s5(k)); if (k < 1) requestAnimationFrame(step); else { gl8 = null; done && done(); } };
+  requestAnimationFrame(step);
+}
+// the same, but in step with the film: the page follows the film's own clock, so the video plays at exactly its normal speed
+// (the camera moves already start and stop gently by themselves). Used for every move the site makes for the visitor.
+function playTo(u, done) {
+  const tA = tauOfU(uNow()), tB = tauOfU(u), d = Math.abs(tB - tA), sg = tB >= tA ? 1 : -1;
+  if (still.matches || d < .05) { scrollTo(0, yOfU(u)); done && setTimeout(done, 60); return; }
+  if (d > 14) { jumpTo(u, done); return; }
+  const t0 = performance.now(); gl8 = {stop: false};
+  const me = gl8, step = now => { if (me.stop) return; const el = (now - t0) / 1000 + .3;   // the page leads the film by a third of a second
+    if (el >= d) { scrollTo(0, yOfU(u)); gl8 = null; done && done(); return; }
+    const tt = tA + sg * el; let uu = uOfTau(tt); if (sg > 0 && tt > tFl && uu < U.tower) uu = U.tower; scrollTo(0, yOfU(uu)); requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+for (const t of ['wheel', 'touchstart', 'keydown']) addEventListener(t, () => { if (gl8) gl8.stop = true; }, {passive: true});
+function jumpTo(u, done) {
+  if (Math.abs(tauOfU(u) - tauOfU(uNow())) < 5) { playTo(u, done); return; }
+  fade.classList.add('on'); setTimeout(() => { scrollTo(0, yOfU(u)); seekTo(tauOfU(u)); ask(); setTimeout(() => { fade.classList.remove('on'); done && setTimeout(done, 260); }, 240); }, 230);
+}
+
+/* ---------- looking around, like a person: stop walking and drag (or swipe sideways) to turn your head ---------- */
+const order = Object.entries(D.rooms).sort((a, b) => a[1].f - b[1].f);
+const roomAt = w => { if (w <= D.door[1] + 6) return 'The front door'; let n = 'Arrival'; for (const [name, r] of order) if (r.near < 1.6 && w >= r.f - 40) n = name; return n; };
+const hasPano = i => !D.pano || D.pano.includes(i);
+const walkStops = D.stops.map((s, i) => ({...s, i})).filter(s => s.f && hasPano(s.i));
+const nearestStop = w => walkStops.reduce((a, s) => Math.abs(s.f - w) < Math.abs(a.f - w) ? s : a);
+const P3 = new THREE.WebGLRenderer({canvas: pano, antialias: false}); P3.setPixelRatio(Math.min(1.5, devicePixelRatio || 1));
+const pscn = new THREE.Scene(), pcam = new THREE.PerspectiveCamera(58.7, 16 / 9, .1, 100), tl = new THREE.TextureLoader();
+const texCache = new Map(); let yaw = 0, pitch = -4 * Math.PI / 180, look = null, inLook = false, lookStop = -1;
+const panoUrl = i => `pano2/s${String(i).padStart(2, '0')}${phone ? '_m' : ''}.jpg`;
+const loadPano = i => { if (!texCache.has(i)) texCache.set(i, new Promise(res => tl.load(panoUrl(i), t => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, () => res(null)))); return texCache.get(i); };
+function sizePano() { const w = pano.clientWidth, h = pano.clientHeight; P3.setSize(w, h, false); const fpx = VB ? VB.Wv / 2 : w / 2; pcam.fov = Math.min(90, 2 * Math.atan(h / 2 / fpx) * 180 / Math.PI); pcam.aspect = w / h; pcam.updateProjectionMatrix(); }
+function renderPano() { const d = new THREE.Vector3(Math.cos(pitch) * Math.cos(yaw), Math.sin(pitch), Math.cos(pitch) * Math.sin(yaw)); pcam.position.set(0, 0, 0); pcam.lookAt(d); P3.render(pscn, pcam); }
+const endLook = () => { if (!inLook) return; inLook = false; pano.classList.remove('on'); stick.classList.remove('looking'); lookStop = -1; };
+stick.addEventListener('pointerdown', e => {
+  const u = uNow(); if (u < U.dive + 2 || e.target.closest('button,a,.card')) return;
+  const s = nearestStop(Math.round(walkOfU(u)));
+  look = {x: e.clientX, y: e.clientY, id: e.pointerId, started: false, s, yaw: 0, pitch: -4 * Math.PI / 180};
+  loadPano(s.i);
+});
+stick.addEventListener('pointermove', async e => {
+  if (!look || e.pointerId !== look.id) return;
+  const dx = e.clientX - look.x, dy = e.clientY - look.y;
+  if (!look.started) {
+    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return;   // vertical moves stay a scroll
+    look.started = true;
+    if (lookStop !== look.s.i) { const t = await loadPano(look.s.i); if (!t || !look) return; pscn.background = t; yaw = 0; pitch = -4 * Math.PI / 180; lookStop = look.s.i; }
+    look.yaw = yaw; look.pitch = pitch; sizePano(); renderPano(); pano.classList.add('on'); inLook = true; stick.classList.add('looking');
+    if (Math.abs(look.s.f - Math.round(walkOfU(uNow()))) > 1) scrollTo(0, yOfU(uOfWalk(look.s.f)));
+    try { stick.setPointerCapture(e.pointerId); } catch (_) {}
+  }
+  const k = (pcam.fov * Math.PI / 180) / pano.clientHeight; yaw = look.yaw - dx * k; pitch = clamp(look.pitch + dy * k * .6, -1.2, 1.2); renderPano();
+});
+const upLook = () => { look = null; stick.classList.remove('looking'); };
+stick.addEventListener('pointerup', upLook); stick.addEventListener('pointercancel', upLook);
+
+/* ---------- one loop, run only while something moves ---------- */
+const prog = $('prog'), STONE = D.stone || [92, 82, 72]; let queued = false, lastT = 0, uS = 0, lastSW = -1;
+function frame(now) {
+  queued = false; const dt = Math.min(64, Math.max(0, now - (lastT || now))); lastT = now;
+  const uT = uNow(), tT = tauOfU(uT); let moving = chase(tT);
+  const chasing = Math.abs(tT - tau) > 1.5 / FPS, cand = chasing ? uOfTau(tau) : uT;
+  uS += (cand - uS) * (still.matches ? 1 : 1 - Math.exp(-dt / 60)); if (Math.abs(cand - uS) > .03) moving = true; else uS = cand;
+  const u = uS, tM = T0[1], tB = tau - tM, tDive = T0[2] - tLi;
+  // the flight's last frame and the first frame of the way in are the same picture: the wide film fades in over it, then the square one goes
+  // on a screen that is not 16:9 the way in is a strip across the middle. Its top and bottom close over the still tower frame first
+  // (bars), then the strip takes over and the square film goes: never a moving strip between still pieces
+  setOp(barT, s5(clamp(tB / .25))); setOp(barB, s5(clamp(tB / .25))); setOp(wbox, s5(clamp((tB - .2) / .2))); setOp(sq, tB < .42 ? 1 : 0);
+  const lk = tB <= MV.lk0 ? 1 : 1 - s5(clamp((tB - MV.lk0) / (tLi - tM - MV.lk0)));
+  const eD = tau <= tLi ? 0 : s5(clamp((tau - tLi) / (tDive * .8)));
+  place(Math.round(eD * 1000) / 1000, Math.round(lk * 1000) / 1000, 0);   // fitted to the width, never enlarged or cropped
+  // around the film: warm stone while the suite is shown as a model, espresso for the night flight and the walk
+  const sw = tau <= tLi ? s5(clamp((tB - MV.d0) / (MV.d1 - MV.d0))) : s5(clamp(1 - (tau - (tLi + tDive * .5)) / (tDive * .5)));
+  const swq = Math.round(sw * 40); if (swq !== lastSW) { lastSW = swq; const t = swq / 40, m = (a, b) => Math.round(a + (b - a) * t);
+    document.documentElement.style.setProperty('--stagebg', `rgb(${m(21, STONE[0])},${m(17, STONE[1])},${m(14, STONE[2])})`); veil.style.opacity = (1 - .7 * t).toFixed(2); }
+  setOp(hero, !chasing && u > U.rise - 2 && u < U.hold + 3 ? 1 : 0);
+  const tw = clamp(Math.min((u - (U.flight - 24)) / 24, (U.tower - u) / 16)); setOp(tsvg, tw); setOp(levels, tw); if (tw < .5) ttip.style.opacity = 0;
+  setOp(lede, clamp(1 - u / 50));
+  const io = clamp(Math.min((u - (U.rise - 12)) / 10, 1 - (u - U.hold) / 8)); setOp(suiteui, io); setOp(hots, io); if (io < .5) card.classList.remove('show');
+  const wu = u - U.dive; setOp(rbox, clamp((wu + 26) / 18)); setOp($('turn'), clamp((wu + 40) / 20) * (inLook ? 0 : 1));
+  if (wu > -26) setText(rname, roomAt(Math.max(1, Math.round(walkOfTau(tau)))));
+  stick.classList.toggle('look', wu > 2);
+  setText(whint, u < U.flight - 40 ? 'Scroll to fly in' : u < U.tower ? 'Choose a floor, or keep scrolling' : u < U.rise - 4 ? 'Keep scrolling' : u < U.dive ? 'Keep scrolling to fly down to the front door' : (coarse ? 'Scroll to walk. Swipe sideways to look around.' : 'Scroll to walk. Drag to look around.'));
+  if (ap < 2 && !P[ap + 1].okf && tT > P[ap].t0 + P[ap].d) setText(whint, (wload.textContent || 'Loading') + ', the next part of the film is still arriving');   // say why nothing moves yet
+  setOp(whint, inLook ? 0 : 1);
+  prog.style.transform = `scaleX(${clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4)})`;
+  if (moving) ask();
+}
+function ask() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+window.__walk = () => ({u: uS, uT: uNow(), tau, tT: tauOfU(uNow()), ap, adir, ok: P.map(p => (p.okf ? 'f' : '') + (p.okr ? 'r' : '')).join(','), paused: cur().paused, rate: cur().playbackRate, locked, TEND});
+addEventListener('scroll', () => { ask(); if (inLook && !look) endLook(); }, {passive: true});
+addEventListener('resize', () => { layout(); if (inLook) { sizePano(); renderPano(); } });
+document.fonts?.ready.then(layout);
+layout(); ask();
+// the flight starts by itself once it has loaded: down from the bay to the tower, then it waits for you
+if (!still.matches && uNow() < 2) { const t0 = performance.now(); const wait = () => { if (P[0].okf || performance.now() - t0 > 15000) setTimeout(() => { if (uNow() < 2 && !gl8) playTo(U.flight + 2); }, 300); else setTimeout(wait, 150); }; wait(); }
+
+/* ---------- nav, photos, form ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-u]'); if (!a) return; e.preventDefault();
+  const to = {floors: U.flight + 2, above: U.rise + 2, walk: U.dive + 1}[a.dataset.u]; playTo(to);
+});
+$('gal').innerHTML = [['living','Living and dining'],['arrival','Arrival'],['kitchen','Kitchen'],['bedroom','Bedroom'],['bedview','The view from the bed'],['ensuite','Ensuite'],['terrace','Terrace and pool']].map(([f, t]) => `<figure><img src="img/${f}.jpg" alt="${esc(t)}" loading="lazy" width="1920" height="1080"><figcaption>${esc(t)}</figcaption></figure>`).join('');
+const vf = $('vf');
+vf.addEventListener('submit', e => { e.preventDefault(); const n = vf.elements.n.value.trim(), t = vf.elements.t.value.trim(); if (!n || !t) { (n ? vf.elements.t : vf.elements.n).focus(); return; } $('done').textContent = `Thank you, ${n}. This is a demo site, so nothing was sent. On a live launch this request goes straight to the developer's sales team.`; vf.classList.add('sent'); });
+}
+</script>
+</body>
+</html>
