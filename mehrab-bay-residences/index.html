@@ -372,13 +372,13 @@ else (async () => {   // the files, in the order they are needed: forwards first
     return new Blob(await Promise.all(Array.from({ length: n }, async (_, i) => (await fetch(`media/v/${stem}.part${i}`)).blob())), { type: 'video/mp4' }); };
   for (const k of 'fr') for (const p of P) {
     const name = `${CUT}_${p.id}_${k}`, v = p[k];
-    const url = `media/v/${name}${p.tag}.mp4`;   // rebuilt parts carry a tag in their file name, so no browser plays an old copy against the new timeline
+    const tg = CUT === 'p' && FM.ptag ? FM.ptag : p.tag, url = `media/v/${name}${tg}.mp4`;   // phones: the 30 frames a second films   // rebuilt parts carry a tag in their file name, so no browser plays an old copy against the new timeline
     const setSrc = src => new Promise((res, rej) => { const done = f => () => { v.removeEventListener('loadeddata', ok); v.removeEventListener('error', bad); clearTimeout(tm); f(); }, ok = done(res), bad = done(rej), tm = setTimeout(bad, 25000);
       v.addEventListener('loadeddata', ok); v.addEventListener('error', bad); v.src = src; v.load(); });
     try {   // the whole file in memory (instant seeks); if this host won't play from memory, play from its address
-      if (phone && k === 'r') { try { p.rurl = URL.createObjectURL(await getBlob(name + p.tag, url)); } catch (e) { p.rurl = url; } }   // phones: opened only when first needed (few video decoders)
+      if (phone && k === 'r') { try { p.rurl = URL.createObjectURL(await getBlob(name + tg, url)); } catch (e) { p.rurl = url; } }   // phones: opened only when first needed (few video decoders)
       else {
-        try { const b = await getBlob(name + p.tag, url); await setSrc(URL.createObjectURL(b)); } catch (e) { await setSrc(url); }
+        try { const b = await getBlob(name + tg, url); await setSrc(URL.createObjectURL(b)); } catch (e) { await setSrc(url); }
         v.currentTime = hf; p['ok' + k] = true; if (p.i === 0 && k === 'f') { show(v); post.style.display = 'none'; }
       }
     } catch (e) {}
