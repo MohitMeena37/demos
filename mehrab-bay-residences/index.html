@@ -45,7 +45,9 @@ button{font:inherit;color:inherit}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--stagebg);max-width:1280px;margin:0 auto}
 #sq{position:absolute;inset:0}
 #sq>video,#sq>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.stick video{visibility:hidden}.stick video.on{visibility:inherit}
+.stick video,.stick canvas.fv{visibility:hidden}.stick video.on,.stick canvas.fv.on{visibility:inherit}
+#sq>canvas.fv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#wbox>canvas.fv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;margin:0}
 [hidden]{display:none!important}
 #wbox{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
@@ -226,11 +228,78 @@ const barT = $('barT'), barB = $('barB');
 const sq = $('sq'), post = $('post'), wbox = $('wbox'), hero = $('whero'), pano = $('wpano'), rname = $('rname'), rbox = $('rbox'), whint = $('whint'), wload = $('wload'), hots = $('hots'),
   suiteui = $('suiteui'), fade = $('fade'), lede = $('lede'), tap = $('tap'), stick = stage.querySelector('.stick'), veil = stick.querySelector('.veil');
 const CUT = phone ? 'p' : 'w', MAXR = phone ? 2 : 3;
-const P = FM.parts.map((p, i) => ({i, id: p.id, tag: p.tag || '', d: dur[i], t0: T0[i], f: $('v' + p.id + 'f'), r: $('v' + p.id + 'r'), okf: false, okr: false}));
+
+// The film is drawn frame by frame from its own decoder, so the frame on screen is exactly the one the scroll asks for, in every browser.
+// FV stands in for a <video>: currentTime, paused, play(), pause(), playbackRate, seeking and the 'seeked' event, as the code below uses them.
+// The way back plays the same frames in reverse, so the reversed films are never downloaded.
+const USE_FV = await (async () => { try { if (!('VideoDecoder' in window) || !('EncodedVideoChunk' in window)) return false;
+  return (await VideoDecoder.isConfigSupported({codec: 'avc1.640020', codedWidth: 1280, codedHeight: 720})).supported; } catch (e) { return false; } })();
+class Dec {
+  constructor(buf, ix) {
+    this.buf = buf; this.ix = ix; this.n = ix.n; this.cache = new Map(); this.pend = new Map(); this.q = Promise.resolve(); this.focus = 0;
+    this.gops = []; const F = ix.f; let s = 0;
+    for (let k = 1; k <= F.length; k++) if (k === F.length || F[k][2]) { let lo = 1e9, hi = -1; for (let j = s; j < k; j++) { lo = Math.min(lo, F[j][3]); hi = Math.max(hi, F[j][3]); } this.gops.push([s, k, lo, hi]); s = k; }
+    this.gof = new Int32Array(this.n); this.gops.forEach((g, gi) => { for (let i = g[2]; i <= g[3]; i++) this.gof[i] = gi; });
+    this.mk();
+  }
+  mk() {
+    this.d = new VideoDecoder({output: f => { const i = Math.round(f.timestamp * FPS / 1e6); const o = this.cache.get(i); if (o) o.close(); this.cache.set(i, f); }, error: e => console.warn('decoder', e)});
+    this.d.configure({codec: this.ix.codec, codedWidth: this.ix.w, codedHeight: this.ix.h, description: Uint8Array.from(atob(this.ix.desc), c => c.charCodeAt(0)), optimizeForLatency: true});
+  }
+  has(gi) { const g = this.gops[gi]; for (let i = g[2]; i <= g[3]; i++) if (!this.cache.has(i)) return false; return true; }
+  gop(gi) {
+    if (gi < 0 || gi >= this.gops.length || this.has(gi)) return Promise.resolve();
+    if (this.pend.has(gi)) return this.pend.get(gi);
+    const g = this.gops[gi], F = this.ix.f;
+    const pr = this.q = this.q.then(async () => {
+      if (Math.abs(gi - this.focus) > 2) return;   // the scroll has moved on
+      if (this.d.state === 'closed') this.mk();
+      for (let j = g[0]; j < g[1]; j++) this.d.decode(new EncodedVideoChunk({type: j === g[0] ? 'key' : 'delta', timestamp: Math.round(F[j][3] * 1e6 / FPS), data: new Uint8Array(this.buf, F[j][0], F[j][1])}));
+      await this.d.flush();
+    }).catch(e => console.warn(e)).finally(() => { this.pend.delete(gi); this.trim(); });
+    this.pend.set(gi, pr); return pr;
+  }
+  trim() { for (const [i, f] of this.cache) if (Math.abs(this.gof[i] - this.focus) > 2) { f.close(); this.cache.delete(i); } }
+  want(i, dir) { i = Math.max(0, Math.min(this.n - 1, i)); const gi = this.gof[i]; this.focus = gi; const r = this.gop(gi); this.gop(gi + (dir < 0 ? -1 : 1)); return r; }
+}
+const FVS = new Set(); let fvLast = 0; const fvDt = [];
+class FV extends EventTarget {
+  constructor(vid, rev) {
+    super(); const c = document.createElement('canvas'); c.className = 'fv'; c.id = vid.id; c.setAttribute('aria-label', vid.getAttribute('aria-label') || ''); c.setAttribute('role', 'img');
+    vid.replaceWith(c); this.el = c; this.parentNode = c.parentNode; this.classList = c.classList; this.ctx = c.getContext('2d', {alpha: false});
+    this.rev = rev; this.t = 0; this.paused = true; this.seeking = false; this.playbackRate = 1; this.shown = -1; this.dec = null; this.d = 0; this.wait = false;
+  }
+  attach(dec, d) { this.dec = dec; this.d = d; this.el.width = dec.ix.w; this.el.height = dec.ix.h; }
+  get currentTime() { return this.t; }
+  set currentTime(x) { this.t = Math.max(0, Math.min(this.d, x)); this.seeking = true; this.paint(); }
+  idx() { const k = Math.min(this.dec.n - 1, Math.max(0, Math.floor(this.t * FPS))); return this.rev ? this.dec.n - 1 - k : k; }
+  paint() {
+    if (!this.dec) return; const i = this.idx(), f = this.dec.cache.get(i), dir = (this.rev ? -1 : 1) * (this.paused ? 0 : 1);
+    if (f) {
+      if (i !== this.shown) { this.ctx.drawImage(f, 0, 0, this.el.width, this.el.height); this.shown = i; }
+      this.dec.want(i, dir);
+      if (this.seeking) { this.seeking = false; queueMicrotask(() => this.dispatchEvent(new Event('seeked'))); }
+    } else if (!this.wait) { this.wait = true; this.dec.want(i, dir).then(() => { this.wait = false; this.paint(); }); }
+  }
+  play() { this.paused = false; FVS.add(this); if (FVS.size === 1) { fvLast = 0; requestAnimationFrame(fvTick); } return Promise.resolve(); }
+  pause() { this.paused = true; FVS.delete(this); }
+}
+function fvTick(now) {   // playing films step by whole refreshes, so at 1x every refresh shows the next frame
+  if (!FVS.size) return;
+  if (fvLast) { fvDt.push(now - fvLast); if (fvDt.length > 30) fvDt.shift(); }
+  const R = fvDt.length > 4 ? [...fvDt].sort((a, b) => a - b)[fvDt.length >> 1] : 1000 / 60, n = fvLast ? Math.max(1, Math.round((now - fvLast) / R)) : 0; fvLast = now;
+  for (const v of [...FVS]) {
+    if (v.dec && !v.wait) { v.t += v.playbackRate * n * R / 1000; if (v.t >= v.d - .5 / FPS) { v.t = v.d - .5 / FPS; v.pause(); } }
+    v.paint();
+  }
+  ask(); if (FVS.size) requestAnimationFrame(fvTick);
+}
+const mkV = (id, rev) => USE_FV ? new FV($(id), rev) : $(id);
+const P = FM.parts.map((p, i) => ({i, id: p.id, tag: p.tag || '', d: dur[i], t0: T0[i], f: mkV('v' + p.id + 'f', false), r: mkV('v' + p.id + 'r', true), okf: false, okr: false}));
 let ap = 0, adir = 1, tau = hf, turnWait = null, locked = false, rate = .3;
 const cur = () => adir > 0 ? P[ap].f : P[ap].r;
 const localOf = (p, dir) => dir > 0 ? p.f.currentTime : p.d - p.r.currentTime;
-function show(v) { for (const x of v.parentNode.querySelectorAll('video')) x.classList.toggle('on', x === v); }
+function show(v) { const el = v.el || v; for (const x of el.parentNode.querySelectorAll('video, canvas.fv')) x.classList.toggle('on', x === el); }
 function seekEl(v, t, p) { const x = clamp(t, hf, p.d - hf); if (Math.abs(v.currentTime - x) > .25 / FPS) v.currentTime = x; }
 function play(v) { const q = v.play(); if (q) q.catch(e => { if (e.name === 'NotAllowedError') { locked = true; tap.hidden = false; } }); }
 function enter(np, dir) {   // cross into the next part: its file is already standing on its first frame
@@ -281,7 +350,21 @@ function chase(tT) {   // play the film towards where the scroll says it should 
   if (v.paused && !locked) play(v);
   return true;
 }
-(async () => {   // the files, in the order they are needed: forwards first, then the reversed ones
+if (USE_FV) (async () => {   // frame player: forward films only, in the order they are needed
+  const sizes = FM.sizes[CUT], names = P.map(p => `${CUT}_${p.id}_f`), total = names.reduce((s, n) => s + (sizes[n] || 0), 0); let got = 0;
+  const IX = await (await fetch(`media/v/ix_${CUT}.json`)).json();
+  for (const p of P) {
+    const name = `${CUT}_${p.id}_f`, stem = name + p.tag, url = `media/v/${stem}.mp4`;
+    try {
+      const PIECES = FM.pieces || {}, n = PIECES[stem];
+      const blob = n ? new Blob(await Promise.all(Array.from({length: n}, async (_, i) => (await fetch(`media/v/${stem}.part${i}`)).blob()))) : await (await fetch(url)).blob();
+      const dec = new Dec(await blob.arrayBuffer(), IX[stem]); p.f.attach(dec, p.d); p.r.attach(dec, p.d); p.okf = p.okr = true;
+      p.f.currentTime = hf; if (p.i === 0) { show(p.f); post.style.display = 'none'; }
+    } catch (e) { console.warn('film', stem, e); }
+    got += sizes[name] || 0; wload.textContent = got < total ? `Loading ${Math.round(got / total * 100)}%` : ''; ask();
+  }
+})();
+else (async () => {   // the files, in the order they are needed: forwards first, then the reversed ones
   const sizes = FM.sizes[CUT], total = Object.values(sizes).reduce((a, b) => a + b, 0); let got = 0;
   const PIECES = FM.pieces || {};   // GitHub copy only: big films are stored in pieces and joined back into the same file
   const getBlob = async (stem, url) => { const n = PIECES[stem]; if (!n) return (await fetch(url)).blob();
