@@ -232,7 +232,7 @@ const CUT = phone ? 'p' : 'w', MAXR = phone ? 2 : 3;
 // The film is drawn frame by frame from its own decoder, so the frame on screen is exactly the one the scroll asks for, in every browser.
 // FV stands in for a <video>: currentTime, paused, play(), pause(), playbackRate, seeking and the 'seeked' event, as the code below uses them.
 // The way back plays the same frames in reverse, so the reversed films are never downloaded.
-const USE_FV = await (async () => { try { if (/[?&]video=1/.test(location.search) || !('VideoDecoder' in window) || !('EncodedVideoChunk' in window)) return false;
+const USE_FV = await (async () => { try { if (/[?&]video=1/.test(location.search) || coarse || phone || !('VideoDecoder' in window) || !('EncodedVideoChunk' in window)) return false;
   return (await VideoDecoder.isConfigSupported({codec: 'avc1.640020', codedWidth: 1280, codedHeight: 720})).supported; } catch (e) { return false; } })();
 class Dec {
   constructor(buf, ix) {
