@@ -7,11 +7,6 @@
 <title>Mehrab Bay Residences, explore the sky suite</title>
 <meta name="claude:search" content="An interactive property website for a penthouse sky suite at Mehrab Bay Residences. Pick a floor on the photo-real tower, turn the suite seen from above and tap any room, or scroll to walk in through the front door and through every room to the pool; stop anywhere to look around in 360 degrees. Includes photos, a floor plan and a viewing request form, like a luxury developer launch site.">
 <link rel="icon" href="data:,">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<script>(() => { const ph = innerWidth < innerHeight && Math.min(innerWidth, innerHeight) < 760, E = window.__early = {};
-  for (const u of ph ? ['media/v/p_a_f_11.mp4'] : ['media/v/w_a_f_11.part0', 'media/v/w_a_f_11.part1']) E[u] = fetch(u).then(r => { if (!r.ok) throw r.status; return r.blob(); });
-  for (const u of ['data.json', 'media/v/film13.json']) E[u] = fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); }); })();</script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -186,7 +181,6 @@ footer{padding:32px max(5vw,18px) 44px;color:var(--mute);font-size:14px;border-t
 
 <script type="module">
 import * as THREE from 'three';
-const early = (u, mk) => { const e = window.__early && window.__early[u]; if (e) { delete window.__early[u]; return e.catch(mk); } return mk(); };   // a download the page head already started
 {
 const $ = id => document.getElementById(id);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -195,7 +189,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const coarse = matchMedia('(pointer: coarse)').matches;
 const phone = innerWidth < innerHeight && Math.min(innerWidth, innerHeight) < 760;   // upright phones get a lighter cut of the film
-const [D, FM] = await Promise.all(['data.json', 'media/v/film13.json'].map(f => early(f, () => fetch(f).then(r => r.json()))));
+const [D, FM] = await Promise.all(['data.json', 'media/v/film13.json'].map(async f => (await fetch(f)).json()));
 const ROOMS = {
   'Arrival': {img: 'arrival', d: 'Foyer, 3.4 m². Travertine underfoot and a fluted oak screen.'},
   'Living room': {img: 'living', d: '60 m² with dining and kitchen. Emerald velvet, a fire set in stone.'},
@@ -289,15 +283,12 @@ function chase(tT) {   // play the film towards where the scroll says it should 
 }
 (async () => {   // the files, in the order they are needed: forwards first, then the reversed ones
   const sizes = FM.sizes[CUT], total = Object.values(sizes).reduce((a, b) => a + b, 0); let got = 0;
-  const PIECES = FM.pieces || {};   // GitHub copy: films over the upload limit are stored in pieces and joined here into the same file
-  const getBlob = async (stem, url) => {
-    const n = PIECES[stem]; if (!n) return early(url, async () => (await fetch(url)).blob());
-    const bs = await Promise.all(Array.from({ length: n }, async (_, i) => { const pu = `media/v/${stem}.part${i}`; const b = await early(pu, async () => { const r = await fetch(pu); if (!r.ok) throw new Error('piece ' + r.status); return r.blob(); }); got += b.size; wload.textContent = got < total ? `Loading ${Math.round(Math.min(got, total) / total * 100)}%` : ''; return b; }));
-    return new Blob(bs, { type: 'video/mp4' });
-  };
+  const PIECES = FM.pieces || {};   // GitHub copy only: big films are stored in pieces and joined back into the same file
+  const getBlob = async (stem, url) => { const n = PIECES[stem]; if (!n) return (await fetch(url)).blob();
+    return new Blob(await Promise.all(Array.from({ length: n }, async (_, i) => (await fetch(`media/v/${stem}.part${i}`)).blob())), { type: 'video/mp4' }); };
   for (const k of 'fr') for (const p of P) {
     const name = `${CUT}_${p.id}_${k}`, v = p[k];
-    const url = `media/v/${name}${p.tag}.mp4`; const base = got;   // rebuilt parts carry a tag in their file name, so no browser plays an old copy against the new timeline
+    const url = `media/v/${name}${p.tag}.mp4`;   // rebuilt parts carry a tag in their file name, so no browser plays an old copy against the new timeline
     const setSrc = src => new Promise((res, rej) => { const done = f => () => { v.removeEventListener('loadeddata', ok); v.removeEventListener('error', bad); clearTimeout(tm); f(); }, ok = done(res), bad = done(rej), tm = setTimeout(bad, 25000);
       v.addEventListener('loadeddata', ok); v.addEventListener('error', bad); v.src = src; v.load(); });
     try {   // the whole file in memory (instant seeks); if this host won't play from memory, play from its address
@@ -307,7 +298,7 @@ function chase(tT) {   // play the film towards where the scroll says it should 
         v.currentTime = hf; p['ok' + k] = true; if (p.i === 0 && k === 'f') { show(v); post.style.display = 'none'; }
       }
     } catch (e) {}
-    got = base + (sizes[name] || 0); wload.textContent = got < total ? `Loading ${Math.round(got / total * 100)}%` : ''; ask();
+    got += sizes[name] || 0; wload.textContent = got < total ? `Loading ${Math.round(got / total * 100)}%` : ''; ask();
   }
 })();
 tap.onclick = async () => {   // some in-app browsers want one tap before any video may play
