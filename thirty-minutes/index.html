@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before the mason asks twice. A concept for BuildZap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="city.jpg">
+<style>
+:root{--ink:#1c1d1f;--con:#d8d6d0;--con2:#c9c6be;--yel:#ffd21a;--blue:#2457d6;--red:#e2442f;--mute:#6c6a64;--line:rgba(28,29,31,.14);--disp:'Barlow Condensed',system-ui,sans-serif;--body:'Barlow',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--con);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s;background:#d8d6d0}
+main{position:relative;z-index:2}
+#loader{position:fixed;inset:0;z-index:70;background:var(--yel);display:flex;flex-direction:column;justify-content:flex-end;padding:7vw;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+#loader.done{transform:translateY(-100%)}#loader b{font-family:var(--disp);font-weight:800;font-size:clamp(90px,18vw,280px);line-height:.8;color:var(--ink);font-variant-numeric:tabular-nums}#loader span{color:var(--ink);font-size:14px;margin-top:10px;font-weight:600}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.top b{font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:.02em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:14px;font-weight:600;color:var(--blue)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh;color:#fff}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb0 2.6s cubic-bezier(.19,1,.22,1) .4s forwards}
+@keyframes kb0{to{transform:scale(1)}}.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,21,23,.95) 12%,rgba(20,21,23,.5) 55%,rgba(20,21,23,.2))}
+.hero .kick{color:var(--yel)}
+.hero h1{font-size:clamp(60px,10vw,180px);line-height:.84;max-width:9ch}.hero h1 em{font-style:normal;color:var(--yel)}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:22px;flex-wrap:wrap}.hero p{max-width:46ch;color:#e6e5e1;font-size:clamp(16px,1.3vw,19px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:13px;padding:5px 10px;border:1px solid rgba(255,255,255,.3);background:rgba(20,21,23,.4)}
+.statement{padding-top:20vh;padding-bottom:20vh;background:var(--con)}
+.statement p{font-family:var(--disp);font-weight:600;font-size:clamp(32px,4.4vw,76px);line-height:1;max-width:22ch;text-transform:uppercase}
+.statement p span{opacity:.15;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--blue)}
+.statement small{display:block;margin-top:30px;color:var(--mute);font-size:14px}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.flow{height:560vh}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:10vh;width:min(420px,88vw);height:250px;z-index:2}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(42px,5.2vw,90px);line-height:.88;margin:8px 0 14px}.step p{color:#2f3033;max-width:34ch}
+.meter{position:absolute;right:clamp(20px,4vw,56px);bottom:10vh;z-index:2;text-align:right}.meter b{font-family:var(--disp);font-weight:800;font-size:clamp(70px,8vw,140px);line-height:.85;color:var(--ink);font-variant-numeric:tabular-nums;display:block}.meter span{font-size:14px;color:var(--mute)}
+.lab{background:var(--ink);color:#eeece7;padding-top:18vh;padding-bottom:16vh}
+.lab .kick{color:var(--yel)}
+.lab h2{font-size:clamp(46px,6vw,104px);line-height:.88;max-width:13ch}.lab .lead-in{color:#a9a7a0;max-width:58ch;margin:18px 0 30px}
+.labg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.box{background:#26282b;padding:20px;border-left:4px solid var(--yel)}
+.box h3{font-family:var(--disp);font-weight:600;font-size:22px;text-transform:uppercase;margin-bottom:12px}
+.sites{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.sites button{padding:7px 11px;border:1px solid rgba(238,236,231,.22);font-size:14px}.sites button.sel{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(238,236,231,.08);font-size:15px}.it small{display:block;color:#9a988f;font-size:12.5px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:30px;height:30px;border:1px solid rgba(238,236,231,.25);font-weight:600}.qty b{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+.eta{font-family:var(--disp);font-weight:800;font-size:96px;line-height:.85;color:var(--yel);font-variant-numeric:tabular-nums}.eta small{font-size:24px}
+.road{height:8px;background:#3a3c40;margin:14px 0 6px;position:relative}.road i{position:absolute;left:0;top:0;bottom:0;background:var(--yel);transition:width .5s}.road em{position:absolute;top:-6px;left:calc(30/45*100%);width:2px;height:20px;background:#eeece7}
+.rl{display:flex;justify-content:space-between;font-size:12px;color:#9a988f}
+.facts div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(238,236,231,.08);font-size:14.5px}.facts b{font-weight:600;text-align:right}
+.team{padding-top:20vh;padding-bottom:20vh;background:var(--con)}
+.team h2{font-size:clamp(46px,6vw,104px);line-height:.88;max-width:14ch}
+.ship{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}.ship div{border-top:4px solid var(--ink);padding-top:12px}.ship b{font-family:var(--disp);font-weight:600;font-size:22px;text-transform:uppercase;display:block;margin-bottom:6px}.ship p{color:var(--mute);font-size:15px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:52px}
+.c2{padding:22px;border:2px solid var(--ink)}.c2.us{background:var(--yel);border-color:var(--yel)}
+.c2 h3{font-family:var(--disp);font-weight:600;font-size:24px;text-transform:uppercase}.c2 ul{list-style:none;margin-top:10px}.c2 li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.years{height:420vh;background:var(--con2)}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%)}
+.yr{flex:0 0 min(440px,78vw)}.yr b{font-family:var(--disp);font-weight:800;font-size:clamp(100px,13vw,220px);line-height:.8;color:var(--ink)}.yr:last-child b{color:var(--blue)}
+.yr h3{font-family:var(--disp);font-weight:600;font-size:28px;text-transform:uppercase;margin:14px 0 6px}.yr p{color:#4a4946;max-width:34ch;font-size:15px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px)}
+.close{min-height:105vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh;color:#fff}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,21,23,.95),rgba(20,21,23,.3) 70%)}
+.close h2{font-size:clamp(60px,10vw,180px);line-height:.84;max-width:10ch}.close h2 em{font-style:normal;color:var(--yel)}
+.close p{max-width:52ch;color:#e6e5e1;margin-top:22px;font-size:clamp(16px,1.3vw,19px)}.close small{display:block;color:#a9a7a0;margin-top:40px;font-size:11px}
+@media (max-width:900px){.top{padding:16px 20px}.top span{display:none}.hero h1{font-size:64px}.hero p{font-size:16px}
+ .flow .stick::before{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(216,214,208,.98) 45%,rgba(216,214,208,0));z-index:1}
+ .steps{bottom:5vh;height:230px}.step h2{font-size:44px}.meter{bottom:calc(5vh + 236px);right:20px}.meter b{font-size:64px}
+ .labg,.vs{grid-template-columns:minmax(0,1fr)}.ship{grid-template-columns:repeat(2,minmax(0,1fr))}.yr h3{font-size:24px}.close h2{font-size:64px}.eta{font-size:80px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="loader"><b id="lc">0</b><span>Minutes, from order to site</span></div>
+<div class="top"><b>BUILDZAP</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="city.jpg" alt="Towers under construction seen from above, with sites and roads around them"></div>
+    <div class="kick" style="margin-bottom:14px">Gurugram and Faridabad, construction supply in 30 minutes</div>
+    <h1 class="split">Before the mason <em>asks twice.</em></h1>
+    <div class="row"><p>Cement, wire, pipe and paint at the site before the work stops. A concept for how BuildZap's orders, dark stores and riders could run as the cities grow. Built from what you have shared about BuildZap.</p><div class="kick">Scroll</div></div>
+    <div class="chips"><span>Contractor app</span><span>Dark stores</span><span>Rider routing</span><span>Builder accounts</span></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:26px">From your post</div>
+    <p id="state">Why should a contractor lose half a day running around for materials <span class="m">when we could get it to them in 30 minutes?</span></p>
+    <small>Nadar Kathuria, founder and CEO of BuildZap, on the Faridabad launch</small>
+  </section>
+  <section class="pin flow" id="k-flow"><div class="stick">
+    <div class="steps">
+      <div class="step"><div class="kick">00:00</div><h2>The site runs short.</h2><p>Six bags of cement, two coils of wire. The contractor orders from the site in a few taps, or on WhatsApp.</p></div>
+      <div class="step"><div class="kick">00:02</div><h2>The nearest store picks it.</h2><p>The order goes to the dark store that has every item in stock and can reach the site inside the promise.</p></div>
+      <div class="step"><div class="kick">00:09</div><h2>The right vehicle leaves.</h2><p>Bike for fittings, three wheeler for cement, pickup for pipes, chosen by weight and size, with a live link for the contractor.</p></div>
+      <div class="step"><div class="kick">Next city</div><h2>Faridabad joins the map.</h2><p>A new store, its own stock and riders, and the same 30 minute promise, live from the first day.</p></div>
+    </div>
+    <div class="meter"><b id="mv">0</b><span id="ml">sites ordering</span></div>
+  </div></section>
+  <section class="lab pad">
+    <div class="kick">This part works</div>
+    <h2 class="split" style="margin-top:12px">Will it reach in 30?</h2>
+    <p class="lead-in">Pick a site and fill the basket. BuildZap picks the store, the vehicle and the route, and tells the contractor honestly when it will arrive. Sample stores, sample stock and sample times.</p>
+    <div class="labg">
+      <div class="box"><h3>The order</h3>
+        <div class="sites" id="sites"></div>
+        <div id="items"></div>
+      </div>
+      <div class="box"><h3>What BuildZap does</h3>
+        <div class="eta" id="eta">–</div>
+        <div class="road"><i id="rb"></i><em></em></div><div class="rl"><span>Order</span><span>30 min</span><span>45</span></div>
+        <div class="facts" id="facts" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+  <section class="team pad">
+    <div class="kick">You are scaling from Gurugram to Faridabad</div>
+    <h2 class="split" style="margin-top:12px">A tech team that scales with you, paid monthly.</h2>
+    <div class="ship">
+      <div><b>Apps</b><p>Contractor app, rider app and store app, Android first.</p></div>
+      <div><b>Dispatch</b><p>Store choice, vehicle choice and routing against the 30 minute promise.</p></div>
+      <div><b>Stock</b><p>Each dark store's stock, reorders and the items that run out on Saturdays.</p></div>
+      <div><b>Builders</b><p>Accounts, credit limits, GST invoices and monthly statements.</p></div>
+    </div>
+    <div class="vs">
+      <div class="c2"><h3>Hiring a tech team</h3><ul><li>A CTO, then app, backend and data engineers, one by one</li><li>Months of hiring while the next city waits</li><li>Salaries and equity for each of them</li></ul></div>
+      <div class="c2 us"><h3>Your tech team, monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>Mobile, backend, maps and testing from the first week</li><li>One monthly price, and the code is yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack">
+      <div class="yr"><b>2027</b><h3>All of NCR</h3><p>Noida, Ghaziabad and Delhi on the same promise.</p></div>
+      <div class="yr"><b>2028</b><h3>Builder credit</h3><p>Monthly accounts for builders who order every day.</p></div>
+      <div class="yr"><b>2029</b><h3>Planned orders</h3><p>Materials arriving before each stage of the build starts.</p></div>
+      <div class="yr"><b>2030</b><h3>Every city that builds</h3><p>India's construction supply, on site in 30 minutes.</p></div>
+    </div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="crew.jpg" alt="Workers in yellow helmets on the floors of a building under construction" loading="lazy"></div>
+    <h2 class="split">Nothing slows <em>the site.</em></h2>
+    <p>A whole tech team monthly, for about what one senior developer costs, led by our IIT Roorkee CTO who writes the code himself. Built with you for years, and the code is yours.</p>
+    <small>A concept with sample stores, sample stock and sample times, not BuildZap's real data. Photographs from Unsplash. Built for Nadar Kathuria by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={idx:-1,prog:0,show:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.09});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.07)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split').forEach(el=>{if(!el.closest('.hero'))io.observe(el)});
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const F=$('#k-flow'),Y=$('#k-years');
+function onScroll(){const fr=F.getBoundingClientRect(),fp=prog(F),idx=fr.top<=1&&fr.bottom>=innerHeight*.5?Math.min(3,Math.floor(fp*4*.999)):-1;S.idx=idx;S.prog=fp;
+ F.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx));
+ S.show=(fr.top<innerHeight&&fr.bottom>0)?1:0;$('#gl').style.opacity=fr.top<innerHeight*.6&&fr.bottom>innerHeight*.4?1:0;
+ const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.35),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+ const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+(function(){let n=0;const iv=setInterval(()=>{n+=1;$('#lc').textContent=n;if(n>=30){clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))},300)}},RM?1:45)})();
+/* lab */
+const SITES=[['Sector 56, Gurugram',0,3.2],['DLF Phase 3',0,5.1],['Golf Course Ext Road',0,8.4],['Sector 21, Faridabad',1,4.0],['Sector 88, Faridabad',1,9.6]];
+const STORES=['Gurugram dark store','Faridabad dark store'];
+const IT=[['Cement bag, 50 kg',50,'cement',6],['Copper wire coil, 90 m',4,'wire',2],['PVC pipe, 3 m',3,'pipe',0],['Wall putty, 20 kg',20,'putty',0],['Paint, 20 L',26,'paint',0],['Switches and fittings box',2,'fit',1]];
+const STOCK=[{cement:400,wire:60,pipe:80,putty:120,paint:40,fit:300},{cement:260,wire:8,pipe:50,putty:90,paint:25,fit:150}];
+let site=0;const Q=IT.map(x=>x[3]);
+SITES.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];if(!i)b.className='sel';b.onclick=()=>{site=i;document.querySelectorAll('#sites button').forEach(o=>o.classList.toggle('sel',o===b));run()};$('#sites').appendChild(b)});
+$('#items').innerHTML=IT.map((x,i)=>`<div class="it"><div>${x[0]}<small>${x[1]} kg each</small></div><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Less">−</button><b id="q${i}">${Q[i]}</b><button data-i="${i}" data-d="1" aria-label="More">+</button></div></div>`).join('');
+document.querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;Q[i]=Math.max(0,Math.min(60,Q[i]+ +b.dataset.d*(i===0?2:1)));$('#q'+i).textContent=Q[i];run()});
+function run(){const s=SITES[site];let st=s[1];const need={};IT.forEach((x,i)=>{need[x[2]]=(need[x[2]]||0)+Q[i]});
+ const short=Object.keys(need).filter(k=>need[k]>STOCK[st][k]);let km=s[2],note='';
+ if(short.length){const other=1-st;const ok=Object.keys(need).every(k=>need[k]<=STOCK[other][k]);if(ok){note=`Short on ${short.join(', ')} at the ${STORES[st].split(' ')[0]} store, so the ${STORES[other]} sends it`;st=other;km+=17}else note='Part of the order is split into a second trip'}
+ const kg=IT.reduce((a,x,i)=>a+x[1]*Q[i],0),long=Q[2]>0;let veh,spd;
+ if(kg===0){$('#eta').innerHTML='–';$('#rb').style.width='0';$('#facts').innerHTML='<div><span>Add something to the basket</span><b></b></div>';return}
+ if(long||kg>500){veh='Pickup';spd=24}else if(kg>40){veh='Three wheeler';spd=22}else{veh='Bike';spd=28}
+ const pick=4+Math.ceil(Object.values(need).filter(v=>v>0).length*1.2)+(kg>300?4:0),drive=Math.round(km/spd*60*1.15),eta=pick+drive;
+ $('#eta').innerHTML=eta+'<small> min</small>';$('#rb').style.width=Math.min(100,eta/45*100)+'%';$('#rb').style.background=eta<=30?'#ffd21a':'#e2442f';
+ $('#facts').innerHTML=`<div><span>Store</span><b>${STORES[st]}</b></div><div><span>Vehicle</span><b>${veh}, ${kg.toLocaleString('en-IN')} kg${long?', 3 m pipes':''}</b></div><div><span>Picking and loading</span><b>${pick} min</b></div><div><span>Drive, ${km.toFixed(1)} km</span><b>${drive} min</b></div>`+(note?`<div><span>Note</span><b>${note}</b></div>`:'')+`<div><span>Promise</span><b style="color:${eta<=30?'#ffd21a':'#ff8a70'}">${eta<=30?'Inside 30 minutes':'Contractor told '+eta+' min before paying'}</b></div>`}
+run();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.6:2));R.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene();let asp=innerWidth/innerHeight;const cam=new THREE.OrthographicCamera(-asp,asp,1,-1,-1,1);
+const W=MOB?asp*.95:asp*.62,CX=MOB?0:asp*.3,CY=MOB?.42:.08,H=MOB?.55:.82;
+// roads grid
+const roadM=new THREE.LineBasicMaterial({color:0xb5b2aa});const g=new THREE.Group();scene.add(g);
+const step=MOB?.12:.11;for(let x=-W;x<=W+1e-6;x+=step){const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(CX+x,CY-H,0),new THREE.Vector3(CX+x,CY+H,0)]);g.add(new THREE.Line(geo,roadM))}
+for(let y=-H;y<=H+1e-6;y+=step){const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(CX-W,CY+y,0),new THREE.Vector3(CX+W,CY+y,0)]);g.add(new THREE.Line(geo,roadM))}
+const snap=v=>Math.round(v/step)*step;
+const ST=[new THREE.Vector2(CX+snap(-W*.45),CY+snap(H*.25)),new THREE.Vector2(CX+snap(W*.5),CY+snap(-H*.45))];
+const stores=ST.map((p,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.07,.07),new THREE.MeshBasicMaterial({color:i?0x9a978f:0x1c1d1f}));m.position.set(p.x,p.y,.2);scene.add(m);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(.995,1,96),new THREE.MeshBasicMaterial({color:0x2457d6,transparent:true,opacity:0}));ring.position.set(p.x,p.y,.1);ring.scale.setScalar(.001);scene.add(ring);
+ const fill=new THREE.Mesh(new THREE.CircleGeometry(1,96),new THREE.MeshBasicMaterial({color:0xffd21a,transparent:true,opacity:0}));fill.position.set(p.x,p.y,.05);fill.scale.setScalar(.001);scene.add(fill);return {m,ring,fill,p}});
+// sites
+let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const NS=MOB?16:22;const SITES=[];for(let i=0;i<NS;i++){const s=i%3===2?1:0;const base=ST[s];const a=rnd()*Math.PI*2,r=(.12+rnd()*.32)*(MOB?.9:1.1);let x=CX+snap(base.x-CX+Math.cos(a)*r),y=CY+snap(base.y-CY+Math.sin(a)*r);x=Math.max(CX-W,Math.min(CX+W,x));y=Math.max(CY-H,Math.min(CY+H,y));
+ const m=new THREE.Mesh(new THREE.CircleGeometry(.018,20),new THREE.MeshBasicMaterial({color:0xe2442f,transparent:true,opacity:0}));m.position.set(x,y,.15);scene.add(m);SITES.push({m,x,y,s,born:rnd()*6})}
+// riders
+const riders=SITES.map((st,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.026,.026),new THREE.MeshBasicMaterial({color:0x2457d6}));m.position.z=.3;m.visible=false;scene.add(m);
+ const tr=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0x2457d6,transparent:true,opacity:.6}));scene.add(tr);tr.visible=false;return {m,tr,t:rnd()}});
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight)});
+const clock=new THREE.Clock();let cnt=0;
+(function loop(){requestAnimationFrame(loop);if(!S.show)return;const t=clock.getElapsedTime(),idx=Math.max(0,S.idx);
+ const fbOn=idx===3;
+ stores.forEach((s,i)=>{const on=(i===0&&idx>=1)||(i===1&&fbOn);const rad=on?(MOB?.42:.52):.001;s.ring.scale.setScalar(s.ring.scale.x+(rad-s.ring.scale.x)*.06);s.fill.scale.setScalar(s.ring.scale.x);s.ring.material.opacity=on?.9:0;s.fill.material.opacity=on?.16:0;
+  s.m.material.color.set(i===1&&!fbOn?0x9a978f:0x1c1d1f);s.m.rotation.z=on?t:0});
+ SITES.forEach((st,i)=>{const vis=st.s===0||fbOn;const pulse=.6+.4*Math.sin(t*3+i);st.m.material.opacity+=((vis?1:0)-st.m.material.opacity)*.08;st.m.scale.setScalar(vis?(idx>=2?.8:1+pulse*.4):1);
+  const r=riders[i];const go=idx>=2&&vis;r.m.visible=go;r.tr.visible=go;if(go){r.t=(r.t+.004)%1.3;const k=Math.min(1,r.t);const sp=ST[st.s];const corner=new THREE.Vector2(st.x,sp.y);const d1=Math.abs(st.x-sp.x),d2=Math.abs(st.y-sp.y),L=d1+d2||1;let px,py;const dd=k*L;if(dd<d1){px=sp.x+Math.sign(st.x-sp.x)*dd;py=sp.y}else{px=st.x;py=sp.y+Math.sign(st.y-sp.y)*(dd-d1)}r.m.position.set(px,py,.3);
+   const pts=r.tr.geometry.attributes.position.array;pts[0]=sp.x;pts[1]=sp.y;pts[2]=.25;pts[3]=dd<d1?px:corner.x;pts[4]=corner.y;pts[5]=.25;pts[6]=px;pts[7]=py;pts[8]=.25;r.tr.geometry.attributes.position.needsUpdate=true}});
+ const nS=SITES.filter(s=>s.s===0).length;const tgt=[nS,1,27,2][idx];cnt+=(tgt-cnt)*.08;document.getElementById('mv').textContent=Math.round(cnt);
+ document.getElementById('ml').textContent=['sites ordering now','store picks the order','minutes on average, sample','cities, one promise'][idx];
+ R.render(scene,cam)})();
+</script>
+</body>
+</html>
