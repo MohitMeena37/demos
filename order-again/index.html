@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order again in one tap. An ordering app concept for Dinesh C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="bag.jpg">
+<style>
+:root{--marble:#f4f3f1;--green:#0f3d2e;--green2:#1d6b51;--saf:#f4a300;--ink:#14211c;--mute:#6b7a73;--line:rgba(20,33,28,.12);--disp:'Archivo',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--marble);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid var(--saf);outline-offset:3px;border-radius:8px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;transition:opacity .6s}
+main{position:relative;z-index:1}
+#loader{position:fixed;inset:0;z-index:70;background:var(--green);color:#fff;display:flex;align-items:flex-end;padding:6vw;transition:clip-path 1.1s cubic-bezier(.77,0,.18,1)}
+#loader.done{clip-path:inset(0 0 100% 0)}#loader b{font-family:var(--disp);font-weight:900;font-size:clamp(80px,15vw,220px);line-height:.85;color:var(--saf)}#loader span{margin-left:18px;font-size:13px;color:#b9d3c8}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.top b{font-family:var(--disp);font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.02em}.top span{font-size:12px}
+.bar{position:fixed;left:0;bottom:0;height:3px;background:var(--saf);z-index:41;width:0}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:12px;font-weight:600;color:var(--green2);letter-spacing:.02em}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+.hero{height:170vh}.hero .stick::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(244,243,241,.92) 0%,rgba(244,243,241,.6) 38%,rgba(244,243,241,0) 60%)}.hero .stick{z-index:0}.hero .stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:10vh}
+.hero h1{font-family:var(--disp);font-weight:900;font-size:clamp(58px,10vw,190px);line-height:.85;letter-spacing:-.045em;text-transform:uppercase;max-width:9ch}
+.hero h1 em{font-style:normal;color:var(--saf)}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:26px;flex-wrap:wrap}
+.hero p{max-width:40ch;color:#34443d;font-size:clamp(15px,1.25vw,18px)}
+.statement{background:var(--green);color:#e9f3ee;padding-top:22vh;padding-bottom:20vh}
+.statement p{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,76px);line-height:1;letter-spacing:-.035em;max-width:21ch}
+.statement p span{opacity:.15;transition:opacity .25s}.statement p span.lit{opacity:1}.statement .m{color:var(--saf)}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.app{height:520vh}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:11vh;width:min(460px,88vw);height:260px;z-index:3}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step h2{font-family:var(--disp);font-weight:900;font-size:clamp(40px,5.2vw,92px);line-height:.88;letter-spacing:-.045em;text-transform:uppercase;margin:10px 0 14px}.step p{color:#34443d;max-width:38ch}
+.shop{background:#fff;padding-top:18vh;padding-bottom:16vh}
+.shop h2,.team h2{font-family:var(--disp);font-weight:900;font-size:clamp(40px,5.6vw,98px);line-height:.88;letter-spacing:-.045em;text-transform:uppercase;max-width:14ch}
+.shop .lead-in{color:var(--mute);max-width:54ch;margin:18px 0 34px}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.pan{border-radius:24px;border:1px solid var(--line);padding:20px;background:var(--marble)}
+.pan h3{font-family:var(--disp);font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:-.01em}
+.pan p.m{color:var(--mute);font-size:13px}
+.search{margin:12px 0;display:flex;gap:8px}.search input{flex:1;padding:11px 14px;border-radius:12px;border:1px solid var(--line);font:inherit;background:#fff}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.cats button{padding:7px 12px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;background:#fff}.cats button.sel{background:var(--green);color:#fff;border-color:var(--green)}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.p{background:#fff;border-radius:16px;padding:12px;border:1px solid var(--line)}
+.p .sw{height:70px;border-radius:12px;margin-bottom:8px}
+.p b{display:block;font-size:13.5px}.p i{font-style:normal;font-size:12px;color:var(--mute)}
+.p .rowp{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.p button{padding:6px 10px;border-radius:10px;background:var(--green);color:#fff;font-size:12px;font-weight:600}
+.p .tier{font-size:10.5px;color:var(--green2);font-weight:600;margin-top:4px}
+.stock{font-size:10.5px;color:var(--mute)}
+.cart .line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.cart .tot{display:flex;justify-content:space-between;font-weight:700;margin-top:10px;font-size:16px}
+.cart .sv{color:var(--green2);font-size:12.5px;margin-top:4px}
+.big{width:100%;margin-top:10px;padding:13px;border-radius:14px;background:var(--saf);color:#2a1a00;font-weight:800}
+.sec{width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1px solid var(--line);font-weight:600;background:#fff}
+.upi{margin-top:10px;border-radius:14px;background:#fff;border:1px solid var(--line);padding:12px;font-size:13px;display:none}
+.upi b{font-family:var(--disp);font-size:18px}
+.track{display:flex;gap:6px;margin-top:10px}.track i{flex:1;height:6px;border-radius:3px;background:#e4e8e6}.track i.on{background:var(--green2)}
+.team{background:var(--green);color:#e9f3ee;padding-top:20vh;padding-bottom:20vh}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;margin-top:50px}
+.card{border-radius:24px;padding:24px;border:1px solid rgba(255,255,255,.18)}.card.us{background:var(--saf);color:#2a1a00;border-color:var(--saf)}
+.card h3{font-family:var(--disp);font-weight:800;font-size:22px;text-transform:uppercase}.card ul{list-style:none;margin-top:12px}.card li{padding:9px 0;border-top:1px solid rgba(255,255,255,.15);font-size:14px}.card.us li{border-color:rgba(42,26,0,.2)}
+.years{height:440vh;background:var(--marble)}
+.ytrack{position:absolute;top:50%;left:0;display:flex;gap:5vw;padding:0 10vw;transform:translateY(-50%)}
+.yr{flex:0 0 min(440px,78vw)}.yr b{font-family:var(--disp);font-weight:900;font-size:clamp(90px,12vw,200px);line-height:.8;letter-spacing:-.06em;color:var(--green)}
+.yr h3{font-family:var(--disp);font-weight:800;font-size:26px;margin:14px 0 6px;text-transform:uppercase}.yr p{color:var(--mute);max-width:34ch;font-size:14px}
+.years .label{position:absolute;top:12vh;left:clamp(20px,6vw,96px)}
+.close{height:105vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh;color:#fff}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,61,46,.95),rgba(15,61,46,.2) 65%)}
+.close h2{font-family:var(--disp);font-weight:900;font-size:clamp(56px,9.5vw,170px);line-height:.86;letter-spacing:-.05em;text-transform:uppercase;max-width:10ch}.close h2 em{font-style:normal;color:var(--saf)}
+.close p{max-width:50ch;color:#e3efe9;margin-top:24px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:#b9d3c8;margin-top:44px;font-size:11px}
+@media (max-width:900px){.hero .stick::before{background:linear-gradient(0deg,rgba(244,243,241,.95) 0%,rgba(244,243,241,.75) 45%,rgba(244,243,241,0) 62%)}.grid,.vs{grid-template-columns:minmax(0,1fr)}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:56px}.steps{bottom:5vh;height:230px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"></div>
+<div id="loader"><b id="lc">0</b><span>items in today's orders</span></div>
+<div class="top"><b>Order again</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero" id="k-hero"><div class="stick pad">
+    <div class="kick" style="margin-bottom:16px">Ecommerce and ordering app, design to the app stores</div>
+    <h1 class="split">Order again in <em>one tap.</em></h1>
+    <div class="row"><p>A catalogue people can search, a cart that handles bulk, UPI that just works, tracking they trust, and the button your regular customers will use every week.</p><div class="kick">Scroll</div></div>
+  </div></section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:30px;color:var(--saf)">From your post</div>
+    <p id="state">Product catalogue, search and categories. Cart, checkout and order placement. <span class="m">Secure payments, UPI, cards, wallets.</span> Order tracking and notifications. Admin panel and inventory. <span class="m">Support for bulk and repeat orders.</span> Design to the app stores.</p>
+  </section>
+  <section class="pin app" id="k-app"><div class="stick">
+    <div class="steps">
+      <div class="step"><div class="kick">Find it</div><h2>Search that understands.</h2><p>Categories, filters and search that forgives spelling, on Android and iPhone from one codebase.</p></div>
+      <div class="step"><div class="kick">Fill it</div><h2>Bulk without the pain.</h2><p>Case quantities, price breaks that apply on their own, and a cart that shows what was saved.</p></div>
+      <div class="step"><div class="kick">Pay it</div><h2>UPI in two taps.</h2><p>UPI, cards and wallets through a proper gateway, with the order confirmed only when the money is.</p></div>
+      <div class="step"><div class="kick">Again next week</div><h2>One tap reorder.</h2><p>Last week's order, back in the cart, with stock checked and the delivery slot remembered.</p></div>
+    </div>
+  </div></section>
+  <section class="shop pad">
+    <div class="kick">This part works</div>
+    <h2 class="split" style="margin-top:12px">Try the store and the admin at once.</h2>
+    <p class="lead-in">Search, add items, cross a bulk price break, pay with the sample UPI flow, then repeat the order. Watch the stock count drop the way your admin panel would see it. Sample products and prices.</p>
+    <div class="grid">
+      <div class="pan"><h3>Catalogue</h3><div class="search"><input id="q" placeholder="Search, try atta or rice" aria-label="Search products"></div><div class="cats" id="cats"></div><div class="prods" id="prods"></div></div>
+      <div class="pan cart"><h3>Cart</h3><p class="m" id="cm">Empty, add something</p><div id="lines" style="margin-top:8px"></div><div class="tot"><span>Total</span><span id="tot">₹0</span></div><div class="sv" id="sv"></div>
+        <button class="big" id="pay">Pay with UPI</button><div class="upi" id="upi"><b>Paid, ₹<span id="paid">0</span></b><br>Order confirmed, out for delivery tomorrow 8 to 10 am<div class="track"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+        <button class="sec" id="again">Order again in one tap</button></div>
+    </div>
+  </section>
+  <section class="team pad">
+    <div class="kick" style="color:var(--saf)">You asked for a freelance developer</div>
+    <h2 class="split" style="margin-top:12px">Or a team that stays after launch.</h2>
+    <div class="vs">
+      <div class="card"><h3>One freelancer</h3><ul><li>Design, app, backend, payments and store publishing on one person</li><li>Gone after launch, right when the bug reports start</li><li>No one to test before customers do</li></ul></div>
+      <div class="card us"><h3>Your tech team, monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>Designer, mobile, backend and QA from the first week</li><li>Post launch support built in, a new build on your phone every week, you own the code</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack">
+      <div class="yr"><b>2026</b><h3>Live on both stores</h3><p>Catalogue, cart, UPI, tracking and admin, launched together.</p></div>
+      <div class="yr"><b>2027</b><h3>Regulars on autopilot</h3><p>Repeat orders scheduled, reminders before they run out.</p></div>
+      <div class="yr"><b>2028</b><h3>Business buyers</h3><p>Credit terms, GST invoices and bulk price lists per customer.</p></div>
+      <div class="yr"><b>2030</b><h3>The app they open first</h3><p>Because ordering again is faster than calling.</p></div>
+    </div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="produce.jpg" alt="Paper bags with fruit and bread" loading="lazy"></div>
+    <h2 class="split">Your tech team, <em>for years.</em></h2>
+    <p>A whole team monthly, for about what one senior developer costs, led by our IIT Roorkee CTO who writes the code himself. Built, launched and looked after, and the code is yours.</p>
+    <small>Sample products, sample prices and a sample payment flow, made to show the idea. Photographs from Unsplash. Built for Dinesh C by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={hero:0,show:1,idx:-1,prog:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.09});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.06)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split').forEach(el=>io.observe(el));
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const A=$('#k-app'),Y=$('#k-years');
+function onScroll(){const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;$('#bar').style.width=(y/max*100)+'%';S.hero=prog($('#k-hero'));
+  const ar=A.getBoundingClientRect(),ap=prog(A),idx=ar.top<=1?Math.min(3,Math.floor(ap*4*.999)):-1;S.idx=idx;S.prog=ap;A.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx));
+  S.show=ar.bottom>0?1:0;$('#gl').style.opacity=S.show;
+  const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.35),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+  const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+(function(){let n=0;const iv=setInterval(()=>{n+=Math.max(1,Math.ceil((100-n)/8));$('#lc').textContent=Math.min(n,100);if(n>=100){clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))},200)}},RM?1:45)})();
+/* store */
+const PR=[{id:'atta',n:'Whole wheat atta 10 kg',c:'Staples',p:420,col:'#e9c98f',stock:140,tier:[5,395]},{id:'rice',n:'Sona masoori rice 25 kg',c:'Staples',p:1450,col:'#efe9dc',stock:60,tier:[4,1380]},{id:'dal',n:'Toor dal 5 kg',c:'Staples',p:780,col:'#f2c14e',stock:90,tier:[6,740]},
+ {id:'oil',n:'Sunflower oil 5 L',c:'Oils',p:690,col:'#f6d860',stock:75,tier:[4,655]},{id:'ghee',n:'Cow ghee 1 L',c:'Oils',p:610,col:'#f3dd9a',stock:50,tier:[6,585]},{id:'tea',n:'Assam tea 1 kg',c:'Beverages',p:520,col:'#7a3b1e',stock:80,tier:[5,495]},
+ {id:'sugar',n:'Sugar 10 kg',c:'Staples',p:450,col:'#ffffff',stock:110,tier:[5,430]},{id:'masala',n:'Garam masala 500 g',c:'Spices',p:260,col:'#9c4a1a',stock:70,tier:[10,240]},{id:'coffee',n:'Filter coffee 1 kg',c:'Beverages',p:640,col:'#4a2c1a',stock:40,tier:[4,610]}];
+let cat='All',q='',cart={},last=null;const fmt=n=>'₹'+n.toLocaleString('en-IN');
+['All','Staples','Oils','Spices','Beverages'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=c===cat?'sel':'';b.onclick=()=>{cat=c;document.querySelectorAll('#cats button').forEach(o=>o.className=o===b?'sel':'');rp()};$('#cats').appendChild(b)});
+$('#q').oninput=e=>{q=e.target.value.toLowerCase().trim();rp()};
+const fuzzy=(s,q)=>!q||s.toLowerCase().includes(q)||s.toLowerCase().replace(/a/g,'').includes(q.replace(/a/g,''));
+function rp(){$('#prods').innerHTML=PR.filter(p=>(cat==='All'||p.c===cat)&&fuzzy(p.n,q)).map(p=>`<div class="p"><div class="sw" style="background:linear-gradient(135deg,${p.col},#fff)"></div><b>${p.n}</b><i>${fmt(p.p)}</i><div class="tier">${p.tier[0]}+ at ${fmt(p.tier[1])} each</div><div class="rowp"><span class="stock">${p.stock} in stock</span><button data-id="${p.id}">Add</button></div></div>`).join('')||'<p class="m">Nothing found, try atta</p>';
+  document.querySelectorAll('#prods button').forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;rc()})}
+function price(p,qty){return qty>=p.tier[0]?p.tier[1]:p.p}
+function rc(){const ids=Object.keys(cart).filter(k=>cart[k]>0);let tot=0,save=0;$('#lines').innerHTML=ids.map(k=>{const p=PR.find(x=>x.id===k),qn=cart[k],u=price(p,qn);tot+=u*qn;save+=(p.p-u)*qn;return `<div class="line"><span>${p.n} × ${qn}${qn<p.tier[0]?` <small style="color:var(--mute)">(${p.tier[0]-qn} more for bulk price)</small>`:''}</span><b>${fmt(u*qn)}</b></div>`}).join('');
+  $('#tot').textContent=fmt(tot);$('#sv').textContent=save?`Bulk price applied, you saved ${fmt(save)}`:'';$('#cm').textContent=ids.length?`${ids.length} items`:'Empty, add something';return tot}
+$('#pay').onclick=()=>{const tot=rc();if(!tot)return;Object.keys(cart).forEach(k=>{const p=PR.find(x=>x.id===k);p.stock=Math.max(0,p.stock-cart[k])});last={...cart};$('#paid').textContent=tot.toLocaleString('en-IN');$('#upi').style.display='block';cart={};rc();rp()};
+$('#again').onclick=()=>{if(!last){cart={atta:5,dal:6,oil:2};}else cart={...last};$('#upi').style.display='none';rc()};
+rp();rc();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const S=window.S,MOB=innerWidth<900;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.5:2));R.setSize(innerWidth,innerHeight);R.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,innerWidth/innerHeight,.1,100);cam.position.set(0,0,12);
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const tex=new THREE.TextureLoader().load('bag.jpg');tex.colorSpace=THREE.SRGBColorSpace;
+const bgMat=new THREE.ShaderMaterial({uniforms:{t:{value:tex},uZoom:{value:1},uM:{value:new THREE.Vector2()},uDim:{value:0},uRes:{value:new THREE.Vector2(innerWidth,innerHeight)},a:{value:1.5}},
+ vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+ fragmentShader:`uniform sampler2D t;uniform float uZoom,uDim,a;uniform vec2 uM,uRes;varying vec2 vUv;void main(){float sa=uRes.x/uRes.y;vec2 s=sa>a?vec2(1.,a/sa):vec2(sa/a,1.);vec2 uv=(vUv-.5)*s/uZoom+.5+uM*.01;vec3 c=texture2D(t,uv).rgb;c=mix(c,vec3(.957,.953,.945),uDim);gl_FragColor=vec4(c,1.);}`,depthTest:false,depthWrite:false,toneMapped:false});
+const bg=new THREE.Mesh(new THREE.PlaneGeometry(2,2),bgMat);bg.frustumCulled=false;bg.renderOrder=-1;scene.add(bg);
+const key=new THREE.DirectionalLight(0xffffff,1.2);key.position.set(4,6,8);scene.add(key);
+// phone
+const phone=new THREE.Group();scene.add(phone);
+const body=new THREE.Mesh(new RoundedBoxGeometry(2.3,4.7,.26,6,.32),new THREE.MeshPhysicalMaterial({color:0x16201c,metalness:.6,roughness:.25,clearcoat:1}));phone.add(body);
+const sc=document.createElement('canvas');sc.width=460;sc.height=940;const sx=sc.getContext('2d');const stex=new THREE.CanvasTexture(sc);stex.colorSpace=THREE.SRGBColorSpace;stex.anisotropy=8;
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(2.08,4.25),new THREE.MeshBasicMaterial({map:stex,toneMapped:false}));screen.position.z=.135;phone.add(screen);
+function rr(x,y,w,h,r,f){sx.beginPath();sx.roundRect(x,y,w,h,r);sx.fillStyle=f;sx.fill()}
+function txt(t,x,y,s,c,w){sx.fillStyle=c;sx.font=`${w||600} ${s}px Inter, sans-serif`;sx.fillText(t,x,y)}
+const ITEMS=[['Atta 10 kg','₹420','#e9c98f'],['Rice 25 kg','₹1,450','#efe9dc'],['Toor dal 5 kg','₹780','#f2c14e'],['Oil 5 L','₹690','#f6d860'],['Tea 1 kg','₹520','#7a3b1e'],['Ghee 1 L','₹610','#f3dd9a']];
+let lastIdx=-9;
+function drawScreen(idx,t){sx.fillStyle='#f6f5f2';sx.fillRect(0,0,460,940);txt('9:41',30,44,22,'#14211c',700);rr(170,22,120,30,15,'#0e1512');
+  if(idx<=0){txt('Good morning',30,110,22,'#6b7a73',500);txt('What do you need?',30,148,32,'#14211c',800);rr(30,175,400,56,16,'#fff');txt('Search atta, rice, dal',56,211,20,'#9aa7a1',500);
+    ['Staples','Oils','Spices','Drinks'].forEach((c,i)=>{rr(30+i*102,250,94,40,20,i===0?'#0f3d2e':'#fff');txt(c,46+i*102,277,17,i===0?'#fff':'#14211c',600)});
+    ITEMS.forEach((it,i)=>{const x=30+(i%2)*205,y=315+Math.floor(i/2)*190;rr(x,y,195,175,20,'#fff');rr(x+14,y+14,167,80,14,it[2]);txt(it[0],x+14,y+122,18,'#14211c',700);txt(it[1],x+14,y+150,18,'#1d6b51',700)})}
+  else if(idx===1){txt('Your cart',30,120,34,'#14211c',800);[['Atta 10 kg × 6','₹2,370'],['Toor dal 5 kg × 6','₹4,440'],['Oil 5 L × 4','₹2,620']].forEach((l,i)=>{rr(30,150+i*96,400,84,18,'#fff');txt(l[0],52,188+i*96,20,'#14211c',700);txt('Bulk price applied',52,214+i*96,16,'#1d6b51',600);txt(l[1],330,200+i*96,20,'#14211c',800)});
+    rr(30,460,400,70,18,'#e7f3ee');txt('You saved ₹570 on bulk',52,503,20,'#1d6b51',700);txt('Total',30,600,22,'#6b7a73',600);txt('₹9,430',30,645,44,'#14211c',800);rr(30,820,400,70,20,'#f4a300');txt('Pay ₹9,430',150,864,24,'#2a1a00',800)}
+  else if(idx===2){txt('Pay with UPI',30,120,34,'#14211c',800);rr(30,150,400,330,24,'#fff');const s=(Math.sin(t*3)+1)/2;rr(130,190,200,200,16,'#14211c');for(let i=0;i<8;i++)for(let j=0;j<8;j++)if((i*7+j*3)%5<2)rr(140+i*23,200+j*23,18,18,3,'#fff');
+    txt('Scan or choose your app',110,440,18,'#6b7a73',500);['UPI app 1','UPI app 2','Card','Wallet'].forEach((p,i)=>{rr(30,500+i*76,400,64,16,i===0?'#0f3d2e':'#fff');txt(p,56,540+i*76,19,i===0?'#fff':'#14211c',600)});
+    if(s>.7){rr(30,820,400,70,20,'#1d6b51');txt('Payment received',120,864,24,'#fff',800)}}
+  else{txt('Out for delivery',30,120,32,'#14211c',800);txt('Tomorrow, 8 to 10 am',30,156,20,'#6b7a73',500);rr(30,180,400,260,24,'#e8efe9');sx.strokeStyle='#1d6b51';sx.lineWidth=6;sx.beginPath();sx.moveTo(70,400);sx.bezierCurveTo(160,300,260,380,380,220);sx.stroke();
+    const k=(t*.15)%1;const bx=70+(380-70)*k,by=400-(180)*k;rr(bx-14,by-14,28,28,14,'#f4a300');
+    ['Packed','Picked up','On the way','Delivered'].forEach((s,i)=>{rr(30+i*100,470,90,8,4,i<3?'#1d6b51':'#dfe5e2');txt(s,30+i*100,505,14,'#6b7a73',600)});
+    rr(30,560,400,150,22,'#fff');txt('Same as last week?',52,600,22,'#14211c',800);txt('Atta, dal, oil, tea, 11 items',52,632,17,'#6b7a73',500);rr(52,652,356,44,14,'#0f3d2e');txt('Order again',180,681,18,'#fff',700);
+    rr(30,820,400,70,20,'#f4a300');txt('Reorder in one tap',110,864,24,'#2a1a00',800)}
+  stex.needsUpdate=true}
+// floating products
+const goods=[];const shapes=[new RoundedBoxGeometry(.7,.9,.4,4,.08),new THREE.CylinderGeometry(.3,.3,.8,32),new THREE.SphereGeometry(.32,32,32)];
+const cols=[0xe9c98f,0xf2c14e,0xf6d860,0x7a3b1e,0xd9e8c8,0xffa94d];
+for(let i=0;i<9;i++){const m=new THREE.Mesh(shapes[i%3],new THREE.MeshPhysicalMaterial({color:cols[i%6],roughness:.45,clearcoat:.6}));const a=i/9*Math.PI*2;m.userData={a,r:2.6+(i%3)*.35,y:(i%4-1.5)*.9,s:.6+Math.random()*.5};scene.add(m);goods.push(m)}
+const m=new THREE.Vector2(),mt=new THREE.Vector2();addEventListener('pointermove',e=>mt.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1)));
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();bgMat.uniforms.uRes.value.set(innerWidth,innerHeight)});
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!S.show)return;const t=clock.getElapsedTime();m.lerp(mt,.05);
+  const idx=S.idx;const inA=idx>=0;
+  if(idx!==lastIdx||idx===2||idx===3){drawScreen(idx,t);lastIdx=idx}
+  const tx=MOB?0:(inA?2.6:3.3),ty=MOB?(inA?1.4:1.6):0;phone.position.x+=(tx-phone.position.x)*.06;phone.position.y+=(ty-phone.position.y)*.06;
+  const s=MOB?.55:(inA?1:.9);phone.scale.setScalar(phone.scale.x+(s-phone.scale.x)*.06);
+  const spin=inA?Math.sin(S.prog*Math.PI*4)*.25:-.35+S.hero*.4;phone.rotation.y+=((spin+m.x*.2)-phone.rotation.y)*.06;phone.rotation.x+=((m.y*.12-.05)-phone.rotation.x)*.06;phone.rotation.z=Math.sin(t*.6)*.02;
+  goods.forEach((g,i)=>{const u=g.userData;const a=u.a+t*.25;g.position.set(phone.position.x+Math.cos(a)*u.r*phone.scale.x,phone.position.y+u.y*phone.scale.x+Math.sin(t+i)*.08,Math.sin(a)*u.r*.5-1.9);g.scale.setScalar(u.s*phone.scale.x*(inA?.75:1));g.rotation.x=t*.3+i;g.rotation.y=t*.4+i});
+  bgMat.uniforms.uM.value.copy(m);bgMat.uniforms.uZoom.value=1+S.hero*.1;bgMat.uniforms.uDim.value+=((inA?.88:.15+S.hero*.35)-bgMat.uniforms.uDim.value)*.06;
+  R.render(scene,cam)})();
+</script>
+</body>
+</html>
