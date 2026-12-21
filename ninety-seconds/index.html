@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ninety seconds to a decision. A concept for Baid Finserv's digital lending vertical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="stall.jpg">
+<style>
+:root{--ink:#070b16;--ink2:#0f1628;--mint:#2fe0a0;--gold:#ffc94d;--red:#ff5d6c;--ice:#dbe4ff;--mute:#8a94ad;--line:rgba(219,228,255,.13);--disp:'Unbounded',system-ui,sans-serif;--body:'Inter Tight',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--ice);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s;background:radial-gradient(ellipse at 55% 45%,#121c36,#070b16 70%)}
+main{position:relative;z-index:2}
+#loader{position:fixed;inset:0;z-index:70;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:7vw;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+#loader.done{transform:translateY(-100%)}#loader b{font-family:var(--disp);font-weight:700;font-size:clamp(70px,14vw,210px);line-height:.85;color:var(--mint);font-variant-numeric:tabular-nums}#loader span{color:var(--mute);font-size:13px;margin-top:10px}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.top b{font-family:var(--disp);font-weight:500;font-size:15px;letter-spacing:.04em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;font-weight:600;color:var(--mint)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+h1,h2{font-family:var(--disp);font-weight:700;letter-spacing:-.03em}
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(1.08);animation:kb0 2.6s cubic-bezier(.19,1,.22,1) .4s forwards}
+@keyframes kb0{to{transform:scale(1)}}.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,11,22,.96) 10%,rgba(7,11,22,.55) 55%,rgba(7,11,22,.35))}
+.hero h1{font-size:clamp(44px,7vw,124px);line-height:.92;max-width:11ch}.hero h1 em{font-style:normal;color:var(--mint)}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:22px;flex-wrap:wrap}.hero p{max-width:46ch;color:#cfd7ea;font-size:clamp(15px,1.25vw,18px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:12px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(7,11,22,.5)}
+.statement{padding-top:20vh;padding-bottom:20vh;background:var(--ink)}
+.statement p{font-family:var(--disp);font-weight:500;font-size:clamp(26px,3.6vw,60px);line-height:1.12;max-width:24ch;letter-spacing:-.02em}
+.statement p span{opacity:.15;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--mint)}
+.statement small{display:block;margin-top:30px;color:var(--mute);font-size:13px}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.flow{height:560vh}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:10vh;width:min(440px,88vw);height:250px;z-index:2}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(32px,4.2vw,72px);line-height:.98;margin:10px 0 14px}.step p{color:#cfd7ea;max-width:36ch}
+.gates{position:absolute;top:15vh;left:0;right:0;z-index:2;display:flex;justify-content:space-around;padding:0 6vw;pointer-events:none}
+.gates span{font-size:12px;font-weight:600;color:var(--mute);transition:color .5s;text-align:center;width:120px}.gates span.on{color:var(--ice)}.gates span b{display:block;font-family:var(--disp);font-size:18px;color:inherit}
+.meter{position:absolute;right:clamp(20px,4vw,56px);bottom:10vh;z-index:2;text-align:right}.meter b{font-family:var(--disp);font-size:clamp(46px,5.4vw,92px);line-height:.9;color:var(--mint);font-variant-numeric:tabular-nums;display:block}.meter span{font-size:13px;color:var(--mute)}
+.lab{background:#eef1f8;color:#0b1226;padding-top:18vh;padding-bottom:16vh}
+.lab h2{font-size:clamp(38px,5vw,86px);line-height:.95;max-width:15ch}.lab .lead-in{color:#4f5a75;max-width:58ch;margin:18px 0 30px}
+.labg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.box{background:#fff;border-radius:22px;padding:20px;border:1px solid rgba(11,18,38,.1)}
+.box h3{font-family:var(--disp);font-weight:500;font-size:18px;margin-bottom:12px}
+.rule{padding:10px 0;border-top:1px solid rgba(11,18,38,.08)}.rule:first-of-type{border-top:0}.rule .l{display:flex;justify-content:space-between;font-size:14px}.rule .l b{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#0faa74}
+.bars{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0 14px}.bars i{display:block;transition:width .5s}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stats div{background:#f4f6fb;border-radius:12px;padding:10px}.stats small{display:block;font-size:11.5px;color:#5c6782}.stats b{font-family:var(--disp);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
+.apps{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}.apps button{padding:8px 12px;border-radius:99px;border:1px solid rgba(11,18,38,.15);font-size:13px}.apps button.sel{background:#0b1226;color:#fff;border-color:#0b1226}
+.dec{border-radius:16px;padding:14px;background:#f4f6fb;font-size:13.5px}.dec .h{display:flex;justify-content:space-between;align-items:center}.dec .tag{font-weight:700;font-size:12px;padding:4px 10px;border-radius:99px}
+.tag.ok{background:#d9f7ea;color:#0a7a52}.tag.rev{background:#fff3d6;color:#9a6500}.tag.no{background:#ffe1e4;color:#b3243a}
+.dec ul{list-style:none;margin-top:8px}.dec li{padding:5px 0;border-top:1px solid rgba(11,18,38,.07);display:flex;justify-content:space-between;gap:10px}.dec li span:last-child{font-weight:600;text-align:right}
+.kfs{margin-top:10px;font-size:12px;color:#5c6782}
+.team{padding-top:20vh;padding-bottom:20vh}
+.team h2{font-size:clamp(38px,5vw,86px);line-height:.95;max-width:16ch}
+.ship{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}.ship div{border-top:1px solid var(--mint);padding-top:12px}.ship b{font-family:var(--disp);font-weight:500;font-size:17px;display:block;margin-bottom:6px}.ship p{color:var(--mute);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:52px}
+.c2{border-radius:20px;padding:22px;border:1px solid var(--line)}.c2.us{background:var(--mint);color:#05251a;border-color:var(--mint)}
+.c2 h3{font-family:var(--disp);font-weight:500;font-size:19px}.c2 ul{list-style:none;margin-top:10px}.c2 li{padding:9px 0;border-top:1px solid var(--line);font-size:14px}.c2.us li{border-color:rgba(5,37,26,.2)}
+.years{height:420vh}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%)}
+.yr{flex:0 0 min(440px,78vw)}.yr b{font-family:var(--disp);font-weight:700;font-size:clamp(80px,11vw,180px);line-height:.85;color:var(--mint)}
+.yr h3{font-family:var(--disp);font-weight:500;font-size:22px;margin:14px 0 6px}.yr p{color:var(--mute);max-width:34ch;font-size:14px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px)}
+.close{min-height:105vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,11,22,.96),rgba(7,11,22,.3) 70%)}
+.close h2{font-size:clamp(44px,7vw,124px);line-height:.92;max-width:12ch}.close h2 em{font-style:normal;color:var(--mint)}
+.close p{max-width:52ch;color:#cfd7ea;margin-top:22px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:40px;font-size:11px}
+@media (max-width:900px){.top{padding:16px 20px}.top span{display:none}.top b{font-size:13px}.hero h1{font-size:44px}.hero p{font-size:15px}
+ .flow .stick::before{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(0deg,rgba(7,11,22,.96) 40%,rgba(7,11,22,0));z-index:1}
+ .steps{bottom:5vh;height:230px}.step h2{font-size:32px}.gates{top:64px;padding:0 8px}.gates span{width:80px;font-size:10px}.gates span b{font-size:14px}.meter{top:auto;bottom:calc(5vh + 236px);right:20px}.meter b{font-size:38px}
+ .labg,.vs{grid-template-columns:minmax(0,1fr)}.ship{grid-template-columns:repeat(2,minmax(0,1fr))}.yr h3{font-size:19px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="loader"><b id="lc">0 s</b><span>Application to decision</span></div>
+<div class="top"><b>BAID FINSERV · DIGITAL</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="stall.jpg" alt="A small shop owner at his stall at night"></div>
+    <div class="kick" style="margin-bottom:14px">Unsecured personal, salary and business loans</div>
+    <h1 class="split">Ninety seconds to a <em>decision.</em></h1>
+    <div class="row"><p>He applies at 9 pm from his phone. KYC, his bank statement through the Account Aggregator, the bureau and your rules all run before his tea goes cold. A concept for the tech first lending vertical on Baid Finserv's NBFC base.</p><div class="kick">Scroll</div></div>
+    <div class="chips"><span>LOS and LMS</span><span>Business rules engine</span><span>Account Aggregator</span><span>Bureau and KYC APIs</span></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:26px">From your post</div>
+    <p id="state">A new age, tech first digital lending vertical, <span class="m">backed by an established NBFC foundation,</span> focused on <span class="m">high velocity unsecured personal loans, salary loans and unsecured business loans.</span></p>
+    <small>Aman Baid, Director, Baid Finserv, looking for the person to own the technology from zero to scale</small>
+  </section>
+  <section class="pin flow" id="k-flow"><div class="stick">
+    <div class="gates" id="gates"><span><b>01</b>KYC</span><span><b>02</b>Account Aggregator</span><span><b>03</b>Bureau</span><span><b>04</b>Rules</span></div>
+    <div class="steps">
+      <div class="step"><div class="kick">00:12</div><h2>Who is applying.</h2><p>PAN, Aadhaar based KYC and a live selfie check, without a branch visit.</p></div>
+      <div class="step"><div class="kick">00:34</div><h2>What the bank account says.</h2><p>Salary credits, bounces and existing EMIs read from the Account Aggregator, not from a PDF that can be edited.</p></div>
+      <div class="step"><div class="kick">00:51</div><h2>What the bureau says.</h2><p>Score, enquiries and delinquencies pulled in one call and stored with the case.</p></div>
+      <div class="step"><div class="kick">01:30</div><h2>Your rules decide.</h2><p>Approve, send for review or decline, with the reason saved, the key fact statement shown and the money sent straight to the borrower's account.</p></div>
+    </div>
+    <div class="meter"><b id="mv">0</b><span id="ml">applications in the last hour</span></div>
+  </div></section>
+  <section class="lab pad">
+    <div class="kick" style="color:#0a7a52">This part works</div>
+    <h2 class="split" style="margin-top:12px">Set the rules, see the book.</h2>
+    <p class="lead-in">Move the cut offs and 400 sample applicants are decided again instantly. Then test one applicant and see the reasons. Sample data and sample rules, not credit advice.</p>
+    <div class="labg">
+      <div class="box"><h3>Business rules</h3>
+        <div class="rule"><div class="l"><span>Minimum bureau score</span><b id="v1">680</b></div><input type="range" id="r1" min="600" max="800" step="5" value="680" aria-label="Minimum bureau score"></div>
+        <div class="rule"><div class="l"><span>Maximum FOIR</span><b id="v2">55%</b></div><input type="range" id="r2" min="30" max="70" step="1" value="55" aria-label="Maximum FOIR"></div>
+        <div class="rule"><div class="l"><span>Minimum monthly income</span><b id="v3">₹ 20,000</b></div><input type="range" id="r3" min="12000" max="60000" step="1000" value="20000" aria-label="Minimum monthly income"></div>
+        <div class="rule"><div class="l"><span>Maximum loan, times income</span><b id="v4">2.0x</b></div><input type="range" id="r4" min="0.5" max="4" step="0.1" value="2" aria-label="Loan multiple"></div>
+      </div>
+      <div class="box"><h3>Today's 400 applications</h3>
+        <div class="bars"><i id="ba" style="background:#2fe0a0"></i><i id="bb" style="background:#ffc94d"></i><i id="bc" style="background:#ff5d6c"></i></div>
+        <div class="stats"><div><small>Approved</small><b id="s1">–</b></div><div><small>Review</small><b id="s2">–</b></div><div><small>Declined</small><b id="s3">–</b></div><div><small>Disbursed</small><b id="s4">–</b></div><div><small>Avg ticket</small><b id="s5">–</b></div><div><small>Expected loss</small><b id="s6">–</b></div></div>
+        <div class="apps" id="apps"></div>
+        <div class="dec" id="dec"></div>
+      </div>
+    </div>
+  </section>
+  <section class="team pad">
+    <div class="kick">You posted for a tech co founder to own this</div>
+    <h2 class="split" style="margin-top:12px">Or a whole lending tech team, paid monthly.</h2>
+    <div class="ship">
+      <div><b>LOS and LMS</b><p>Application to closure, collections and foreclosure, on your own stack.</p></div>
+      <div><b>Rules engine</b><p>Your product head changes cut offs without a release.</p></div>
+      <div><b>Integrations</b><p>Account Aggregator, bureaus, KYC, eSign, eNACH and payouts.</p></div>
+      <div><b>Compliance</b><p>Key fact statements, audit trails and borrower consent kept with every case.</p></div>
+    </div>
+    <div class="vs">
+      <div class="c2"><h3>One tech co founder</h3><ul><li>Months to find the profile you described</li><li>Asks for a large share of the vertical</li><li>Still needs a team under them before anything ships</li></ul></div>
+      <div class="c2 us"><h3>Your tech team, monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>Backend, web, mobile, data and testing from the first week, in Rajasthan like you</li><li>Paid monthly, the equity stays with you, and the code is yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack">
+      <div class="yr"><b>2027</b><h3>First loans out</h3><p>Salary loans decided and disbursed the same day.</p></div>
+      <div class="yr"><b>2028</b><h3>Business loans</h3><p>Shop owners scored on their bank flows and GST, not only bureau.</p></div>
+      <div class="yr"><b>2029</b><h3>Partners</h3><p>Lending inside other apps through your own APIs.</p></div>
+      <div class="yr"><b>2030</b><h3>Jaipur's lending platform</h3><p>The NBFC that decides in seconds and collects with care.</p></div>
+    </div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="jaipur.jpg" alt="Jaipur seen from the hills at dusk" loading="lazy"></div>
+    <h2 class="split">From Jaipur, <em>in seconds.</em></h2>
+    <p>A whole tech team monthly, for about what one senior developer costs, led by our IIT Roorkee CTO who writes the code himself. We are in Rajasthan too. Built for the vertical, looked after every month, and the code is yours.</p>
+    <small>A concept with sample applicants, sample rules and sample numbers. Not credit or legal advice. Photographs from Unsplash. Built for Aman Baid by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={idx:-1,prog:0,show:0,count:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.09});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.07)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split').forEach(el=>{if(!el.closest('.hero'))io.observe(el)});
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const F=$('#k-flow'),Y=$('#k-years');
+function onScroll(){const fr=F.getBoundingClientRect(),fp=prog(F),idx=fr.top<=1&&fr.bottom>=innerHeight*.5?Math.min(3,Math.floor(fp*4*.999)):-1;S.idx=idx;S.prog=fp;
+ F.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx));document.querySelectorAll('#gates span').forEach((s,i)=>s.classList.toggle('on',i<=idx));
+ S.show=(fr.top<innerHeight&&fr.bottom>0)?1:0;$('#gl').style.opacity=fr.top<innerHeight*.6&&fr.bottom>innerHeight*.4?1:0;
+ const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.35),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+ const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+(function(){let n=0;const iv=setInterval(()=>{n+=Math.max(1,Math.ceil((90-n)/6));$('#lc').textContent=Math.min(n,90)+' s';if(n>=90){clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))},250)}},RM?1:45)})();
+/* rules lab */
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const AP=[];for(let i=0;i<400;i++){const sc=Math.round(560+rnd()*290),inc=Math.round((12000+Math.pow(rnd(),1.7)*130000)/500)*500,foir=Math.round(10+rnd()*65),ask=Math.round(inc*(.6+rnd()*3.2)/1000)*1000;AP.push({sc,inc,foir,ask})}
+const fmt=n=>'₹ '+Math.round(n).toLocaleString('en-IN');const L=n=>n>=1e7?'₹ '+(n/1e7).toFixed(2)+' Cr':n>=1e5?'₹ '+(n/1e5).toFixed(1)+' L':fmt(n);
+function decide(a,R){const why=[];let st='ok';if(a.sc<R.sc-25){st='no';why.push(['Bureau score',a.sc+' below '+R.sc])}else if(a.sc<R.sc){st='rev';why.push(['Bureau score',a.sc+', close to the cut off'])}
+ if(a.inc<R.inc){st='no';why.push(['Income',fmt(a.inc)+' below '+fmt(R.inc)])}
+ if(a.foir>R.foir+8){st='no';why.push(['FOIR',a.foir+'% above '+R.foir+'%'])}else if(a.foir>R.foir&&st!=='no'){st='rev';why.push(['FOIR',a.foir+'%, slightly high'])}
+ const amt=Math.min(a.ask,Math.round(a.inc*R.mult/1000)*1000);return {st,why,amt}}
+function R(){return {sc:+$('#r1').value,foir:+$('#r2').value,inc:+$('#r3').value,mult:+$('#r4').value}}
+let pick=0;const NAMES=[['Ravi, salaried, Jaipur',{sc:712,inc:32000,foir:38,ask:60000}],['Seema, shop owner, Ajmer',{sc:688,inc:45000,foir:52,ask:150000}],['Imtiaz, driver, Kota',{sc:641,inc:18000,foir:44,ask:30000}],['Neha, nurse, Udaipur',{sc:771,inc:41000,foir:29,ask:90000}]];
+NAMES.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n[0].split(',')[0];if(!i)b.className='sel';b.onclick=()=>{pick=i;document.querySelectorAll('#apps button').forEach(o=>o.classList.toggle('sel',o===b));run()};$('#apps').appendChild(b)});
+function run(){const r=R();$('#v1').textContent=r.sc;$('#v2').textContent=r.foir+'%';$('#v3').textContent=fmt(r.inc);$('#v4').textContent=r.mult.toFixed(1)+'x';
+ let a=0,b=0,c=0,dis=0,loss=0;AP.forEach(x=>{const d=decide(x,r);if(d.st==='ok'){a++;dis+=d.amt;loss+=d.amt*Math.max(.004,(820-x.sc)/2600)*(1+x.foir/120)}else if(d.st==='rev')b++;else c++});
+ $('#ba').style.width=a/4+'%';$('#bb').style.width=b/4+'%';$('#bc').style.width=c/4+'%';$('#s1').textContent=Math.round(a/4)+'%';$('#s2').textContent=Math.round(b/4)+'%';$('#s3').textContent=Math.round(c/4)+'%';$('#s4').textContent=L(dis);$('#s5').textContent=a?L(dis/a):'–';$('#s6').textContent=dis?(loss/dis*100).toFixed(1)+'%':'–';
+ const n=NAMES[pick],d=decide(n[1],r);const T={ok:['Approved','ok'],rev:['Manual review','rev'],no:['Declined','no']}[d.st];
+ $('#dec').innerHTML=`<div class="h"><b>${n[0]}</b><span class="tag ${T[1]}">${T[0]}</span></div><ul><li><span>Bureau score</span><span>${n[1].sc}</span></li><li><span>Monthly income, from AA</span><span>${fmt(n[1].inc)}</span></li><li><span>FOIR</span><span>${n[1].foir}%</span></li>${d.st!=='no'?`<li><span>Offer</span><span>${fmt(d.amt)}, 12 months</span></li>`:''}${d.why.map(w=>`<li><span>Reason, ${w[0]}</span><span>${w[1]}</span></li>`).join('')}</ul><div class="kfs">${d.st==='ok'?'Key fact statement shown before eSign. Money goes straight to the borrower\'s bank account.':d.st==='rev'?'Sent to a credit officer with the reasons attached.':'Decline reason saved with the case.'}</div>`}
+['r1','r2','r3','r4'].forEach(id=>$('#'+id).addEventListener('input',run));run();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.6:2));R.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene();let asp=innerWidth/innerHeight;const cam=new THREE.OrthographicCamera(-asp,asp,1,-1,-1,1);
+// path: desktop left->right at y=.1 ; phone top->bottom at x=0
+const G=MOB?[.62,.32,.02,-.28]:[-.75,-.25,.25,.75];
+const gates=[];G.forEach((g,i)=>{const geo=new THREE.RingGeometry(.15,.158,64);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x2a3657,transparent:true,opacity:.9}));if(MOB){m.position.set(0,g,0);m.scale.set(1.6,.5,1)}else{m.position.set(g*asp,.3,0);m.scale.set(.45,1.5,1)}scene.add(m);gates.push(m)});
+const N=MOB?700:1300;const geo=new THREE.BufferGeometry();const P=new Float32Array(N*3),C=new Float32Array(N*3);const D=[];
+for(let i=0;i<N;i++){const r=Math.random();D.push({s:Math.random()*-1.2,sp:.0016+Math.random()*.0022,fate:r<.12?0:r<.2?1:r<.33?2:r<.48?3:9,rev:Math.random()<.4,off:(Math.random()-.5)*.16,vy:0,out:0,x:0,y:0})}
+geo.setAttribute('position',new THREE.BufferAttribute(P,3));geo.setAttribute('color',new THREE.BufferAttribute(C,3));
+const pm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,uniforms:{px:{value:Math.min(devicePixelRatio,2)}},vertexShader:`varying vec3 vC;uniform float px;void main(){vC=color;gl_PointSize=${MOB?'4.5':'5.'}*px;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vC,smoothstep(.5,.05,d));}`});
+scene.add(new THREE.Points(geo,pm));
+const cI=new THREE.Color(0xdbe4ff),cOK=new THREE.Color(0x2fe0a0),cRV=new THREE.Color(0xffc94d),cNO=new THREE.Color(0xff5d6c);
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);asp=innerWidth/innerHeight;cam.left=-asp;cam.right=asp;cam.updateProjectionMatrix()});
+let mcount=0;const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!S.show)return;const t=clock.getElapsedTime();const idx=Math.max(0,S.idx);
+ gates.forEach((g,i)=>{const on=i<=idx;g.material.color.lerp(new THREE.Color(on?0x2fe0a0:0x2a3657),.06);g.material.opacity=on?.6+.3*Math.sin(t*3+i):.6});
+ for(let i=0;i<N;i++){const d=D[i];
+  if(d.out){d.out+=1;d.y+=d.vy;d.x+=MOB?d.vy*.0:.0;if(d.out>140){d.out=0;d.s=-.2-Math.random()*.4;d.vy=0}}
+  else{d.s+=d.sp*(S.idx>=0?1.6:1);const k=Math.min(3,Math.floor((d.s)/(1/4.2)));
+   const gi=d.fate;const gp=(gi+.85)/4.2;if(gi<=idx&&d.s>gp&&gi<4){d.out=1;d.vy=(d.rev&&gi===3?.0025:-.004)*(MOB?1:1)}
+   if(d.s>1.05){d.s=-.05-Math.random()*.3;mcount++}
+   const u=d.s;if(MOB){d.x=d.off*1.4+Math.sin(u*9+i)*.01;d.y=.92-u*1.5}else{d.x=(-1+u*2)*asp;d.y=.3+d.off+Math.sin(u*9+i)*.006}}
+  let col=cI;if(d.out){col=d.rev&&d.fate===3?cRV:cNO}else if(d.s>(Math.min(idx,3)+1)/4.2&&idx>=3)col=cOK;else if(d.s>.9&&idx>=3)col=cOK;
+  if(d.out&&MOB){d.x+=(d.rev&&d.fate===3?.004:-.004)}
+  P[i*3]=d.x;P[i*3+1]=d.y;C[i*3]=col.r;C[i*3+1]=col.g;C[i*3+2]=col.b}
+ geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;
+ const tgt=[1240,1240,1240,1240][idx];S.count+=(tgt*(.4+.6*((idx+1)/4))-S.count)*.03;document.getElementById('mv').textContent=Math.round(S.count).toLocaleString('en-IN');
+ document.getElementById('ml').textContent=['applications in the last hour','with bank data read','with bureau pulled','decided, no one waiting'][idx];
+ R.render(scene,cam)})();
+</script>
+</body>
+</html>
