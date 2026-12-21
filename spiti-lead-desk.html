@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spiti Lead Desk, a working concept for Spiti Lifespace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0f1d26; --deck:#162a36; --deck2:#1d3544; --line:#284454;
+  --amber:#f0a23b; --amber2:#ffd08a; --ok:#4fc3a1; --bad:#d9634f;
+  --paper:#eaf0f2; --mute:#8fa5b1;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--night);color:var(--paper);font-family:var(--body);font-size:15px;line-height:1.5;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+/* skyline */
+.sky{position:relative;height:420px;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(120% 90% at 70% 110%,#3a2a24 0%,#1b2a33 45%,var(--night) 75%)}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(18px,5vw,64px) 34px;max-width:1180px;margin:0 auto}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,29,38,.92) 0%,rgba(15,29,38,.7) 45%,rgba(15,29,38,0) 75%);pointer-events:none}
+.hero{z-index:2}
+.hero small{color:var(--amber2);font-weight:600;letter-spacing:.02em}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.4vw,54px);line-height:1.04;letter-spacing:-.02em;max-width:20ch;margin-top:6px}
+.hero p{color:var(--mute);max-width:56ch;margin-top:10px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,5vw,64px)}
+nav.tabs{display:flex;gap:6px;margin:26px 0 18px;flex-wrap:wrap}
+nav.tabs button{padding:10px 16px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-weight:500;transition:background .25s,color .25s,border-color .25s}
+nav.tabs button[aria-selected=true]{background:var(--amber);color:#1a1206;border-color:var(--amber);font-weight:600}
+.scene{display:none}.scene.on{display:block}
+
+/* scene 1: the sieve */
+.s1{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px}
+.stage{position:relative;height:560px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(#132530,#0f1f29);overflow:hidden;perspective:900px}
+.gates{position:absolute;left:8%;right:8%;top:120px;height:330px;transform:rotateX(28deg);transform-origin:50% 0;transform-style:preserve-3d}
+.gate{position:absolute;left:0;right:0;height:56px;border:1px dashed #3f6577;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;
+  background:repeating-linear-gradient(90deg,rgba(240,162,59,.07) 0 10px,transparent 10px 20px);font-size:13px;color:var(--mute)}
+.gate b{color:var(--paper);font-weight:600}
+.gate .n{font-family:var(--display);font-weight:700;color:var(--bad)}
+.g1{top:0}.g2{top:120px}.g3{top:240px}
+.gate.hot{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 0 40px -6px rgba(240,162,59,.6)}
+.lead{position:absolute;left:50%;top:-80px;width:200px;margin-left:-100px;padding:9px 11px;border-radius:10px;background:var(--deck2);border:1px solid #33566a;
+  font-size:12px;line-height:1.35;box-shadow:0 10px 24px -10px #000;will-change:transform,opacity;z-index:2}
+.lead i{font-style:normal;color:var(--mute)}
+.lead .tag{position:absolute;right:8px;top:8px;font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px}
+.lead.real{border-color:var(--ok)}.lead.real .tag{background:var(--ok);color:#06231b}
+.lead.fake{opacity:.85;border-color:var(--bad)}.lead.fake .tag{background:var(--bad);color:#2a0a05}
+.stamp{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:15px;color:var(--bad);transform:rotate(-8deg);letter-spacing:.04em;text-shadow:0 0 1px #000}
+.basin{position:absolute;left:0;right:0;bottom:0;height:86px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;color:var(--mute);font-size:13px;background:rgba(79,195,161,.05)}
+.go{position:absolute;left:50%;top:22px;transform:translateX(-50%);padding:12px 20px;border-radius:999px;background:var(--amber);color:#1a1206;font-weight:600;box-shadow:0 8px 30px -8px rgba(240,162,59,.8);z-index:10}
+.go[disabled]{cursor:default;background:#5a4524;color:#f6e2bf;box-shadow:none}
+
+.side{display:flex;flex-direction:column;gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--deck);padding:16px 18px}
+.card h3{font-family:var(--display);font-size:18px;font-weight:700;margin-bottom:4px}
+.card p.m{color:var(--mute);font-size:13px}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tally div{background:var(--deck2);border-radius:12px;padding:10px 12px}
+.tally b{display:block;font-family:var(--display);font-size:30px;font-weight:800;line-height:1}
+.tally span{font-size:12px;color:var(--mute)}
+.t-ok b{color:var(--ok)}.t-bad b{color:var(--bad)}
+.lanes{display:grid;gap:8px;margin-top:12px}
+.lane{display:grid;grid-template-columns:108px minmax(0,1fr) 54px;align-items:center;gap:10px;font-size:13px}
+.lane .chips{display:flex;gap:4px;flex-wrap:wrap;min-height:22px}
+.chip{width:22px;height:22px;border-radius:6px;background:var(--ok);display:grid;place-items:center;font-size:10px;font-weight:700;color:#06231b;animation:pop .35s ease-out}
+.chip.late{background:var(--amber)}
+.lane em{font-style:normal;color:var(--mute);text-align:right;font-size:12px}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+.why{font-size:13px;color:var(--mute);margin-top:10px}
+.why li{margin-left:16px}
+
+/* scene 2 */
+.s2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.board .row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
+.board .row.h{color:var(--mute);font-size:12px}
+.bar{height:6px;border-radius:3px;background:var(--deck2);margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.day h4{font-family:var(--display);font-size:15px;margin-bottom:6px}
+.slot{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px;padding:9px 11px;margin-bottom:6px;border-radius:10px;background:var(--deck2);border:1px solid transparent;font-size:12.5px;transition:border-color .2s,background .2s}
+.slot:hover{border-color:#3f6577}
+.slot.done{background:rgba(79,195,161,.12);border-color:var(--ok)}
+.slot.done .st{color:var(--ok)}
+.st{color:var(--mute);white-space:nowrap}
+.nudge{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(240,162,59,.1);border:1px solid rgba(240,162,59,.35);font-size:13px}
+
+/* scene 3 */
+.s3{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:22px;align-items:start}
+.pick{display:grid;gap:8px;margin-top:12px}
+.pick button{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--deck2);transition:border-color .2s}
+.pick button[aria-pressed=true]{border-color:var(--amber);box-shadow:inset 3px 0 0 var(--amber)}
+.pick small{display:block;color:var(--mute);font-size:12px}
+.phone{width:min(360px,100%);margin:0 auto;border-radius:34px;border:10px solid #0a141a;background:#f4f1ea;color:#1b2328;overflow:hidden;box-shadow:0 30px 60px -30px #000;min-height:600px;position:relative}
+.lp-hero{height:190px;position:relative;overflow:hidden}
+.lp-hero canvas{width:100%;height:100%;display:block}
+.lp-hero h2{position:absolute;left:16px;bottom:14px;color:#fff;font-family:var(--display);font-size:24px;line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.lp-body{padding:14px 16px 18px}
+.lp-body .price{font-family:var(--display);font-weight:700;font-size:18px}
+.trust{margin:12px 0;border-radius:12px;background:#fff;padding:10px 12px;border:1px solid #e3ddd0}
+.trust h5{font-size:12px;color:#6b5a3a;margin-bottom:6px}
+.trust li{list-style:none;display:flex;gap:8px;font-size:12.5px;padding:4px 0;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.trust li.in{opacity:1;transform:none}
+.trust li::before{content:"";flex:0 0 14px;height:14px;border-radius:50%;background:#2f9b7e;margin-top:3px}
+.form{display:grid;gap:7px}
+.form input,.form select{font:inherit;font-size:13px;padding:9px 10px;border-radius:9px;border:1px solid #d8d0bf;background:#fff;color:#1b2328}
+.form button{padding:11px;border-radius:9px;background:#1b2328;color:#fff;font-weight:600}
+.otp{display:none;font-size:12.5px;color:#2f6f5d;background:#e5f3ee;padding:8px 10px;border-radius:9px}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+
+footer{color:var(--mute);font-size:12px;padding:34px 0 40px;border-top:1px solid var(--line);margin-top:40px}
+
+@media (max-width:860px){
+  .s1,.s2,.s3{grid-template-columns:minmax(0,1fr)}
+  .stage{height:520px}
+  .lead{width:170px;margin-left:-85px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="sky">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero">
+    <small>A working concept for Spiti Lifespace, sample data</small>
+    <h1>Every ad lead checked before your team calls it</h1>
+    <p>Meta leads land, fake ones drop out, real buyers reach an advisor in minutes, site visits get tracked, and every new project gets its own page in a day.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-s="1">1. Today's ad leads</button>
+    <button role="tab" aria-selected="false" data-s="2">2. Advisors and site visits</button>
+    <button role="tab" aria-selected="false" data-s="3">3. New project page</button>
+  </nav>
+
+  <!-- SCENE 1 -->
+  <section class="scene on" id="s1">
+    <div class="s1">
+      <div class="stage" id="stage">
+        <button class="go" id="go">Run today's 40 Meta leads</button>
+        <div class="gates" aria-hidden="true">
+          <div class="gate g1"><span><b>Real number</b> OTP confirmed on the form</span><span class="n" id="n1">0</span></div>
+          <div class="gate g2"><span><b>Budget fits</b> ₹2.2 to 3 Cr for this project</span><span class="n" id="n2">0</span></div>
+          <div class="gate g3"><span><b>Wants a visit</b> within 60 days, in Mumbai</span><span class="n" id="n3">0</span></div>
+        </div>
+        <div class="basin" id="basin">Real buyers fall through to your advisors</div>
+      </div>
+
+      <div class="side">
+        <div class="card">
+          <h3>Today, project at ₹2.5 Cr</h3>
+          <p class="m">Three checks every lead passes before anyone on your team spends a call on it.</p>
+          <div class="tally">
+            <div><b id="tIn">0</b><span>leads from ads</span></div>
+            <div class="t-bad"><b id="tBad">0</b><span>dropped</span></div>
+            <div class="t-ok"><b id="tOk">0</b><span>real buyers</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Who gets each buyer</h3>
+          <p class="m">Shared in turn, first call within 5 minutes. Amber means the call is late.</p>
+          <div class="lanes" id="lanes"></div>
+          <ul class="why">
+            <li>Your Meta spend report shows cost per real buyer, not cost per form.</li>
+            <li>Dropped leads are kept with the reason, so the ad set that sends them can be cut.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2 -->
+  <section class="scene" id="s2">
+    <div class="s2">
+      <div class="card board">
+        <h3>This week, by advisor</h3>
+        <p class="m">Calls made, site visits done and bookings. Tap a visit on the right and watch the numbers move.</p>
+        <div class="row h"><span>Advisor</span><span>Calls</span><span>Visits</span><span>Bookings</span></div>
+        <div id="board"></div>
+        <div class="nudge" id="nudge">3 buyers had no follow up for 48 hours. They are back on top of Sneha's list for today.</div>
+      </div>
+      <div class="card">
+        <h3>Site visits this weekend</h3>
+        <p class="m">Booked from the call, reminders go on WhatsApp the evening before and two hours before.</p>
+        <div class="week" id="week"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3 -->
+  <section class="scene" id="s3">
+    <div class="s3">
+      <div class="card">
+        <h3>Pick a project</h3>
+        <p class="m">Your team adds the project once. The landing page, the trust check and the lead form are ready the same day, so no developer is needed for every new launch.</p>
+        <div class="pick" id="pick"></div>
+        <p class="note">Your due diligence on every developer is what sets Spiti apart. Here it sits on the page itself, where a buyer decides to trust you.</p>
+      </div>
+      <div>
+        <div class="phone" id="phone">
+          <div class="lp-hero"><canvas id="tower" width="680" height="380"></canvas><h2 id="lpName"></h2></div>
+          <div class="lp-body">
+            <div class="price" id="lpPrice"></div>
+            <div style="font-size:12.5px;color:#5b6468" id="lpWhere"></div>
+            <div class="trust"><h5>Checked by Spiti before we list it</h5><ul id="lpTrust"></ul></div>
+            <div class="form">
+              <input aria-label="Name" placeholder="Your name">
+              <input aria-label="Mobile" placeholder="Mobile number" inputmode="numeric">
+              <select aria-label="Budget"><option>Budget ₹2 to 2.5 Cr</option><option>₹2.5 to 3 Cr</option><option>Above ₹3 Cr</option></select>
+              <button id="lpBtn">Get the price sheet</button>
+              <div class="otp" id="otp">A 4 digit code went to your mobile. Only confirmed numbers reach the Spiti team.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Sample data and sample projects, made to show the idea. Built for Spiti Lifespace by The Beyond Horizon.</footer>
+</main>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- skyline with lit windows ---------- */
+(function(){
+  const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,blds=[];
+  function build(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio;blds=[];let px=0;
+    while(px<W){const w=(40+Math.random()*70)*devicePixelRatio,h=H*(.25+Math.random()*.55);blds.push({x:px,w,h,win:[]});px+=w+6*devicePixelRatio}
+    blds.forEach(b=>{for(let yy=H-b.h+14*devicePixelRatio;yy<H-10;yy+=14*devicePixelRatio)for(let xx=b.x+8*devicePixelRatio;xx<b.x+b.w-8*devicePixelRatio;xx+=12*devicePixelRatio)b.win.push({x:xx,y:yy,on:Math.random()<.28,t:Math.random()*1000})})}
+  function draw(t){x.clearRect(0,0,W,H);blds.forEach((b,i)=>{x.fillStyle=i%2?'#132531':'#17303d';x.fillRect(b.x,H-b.h,b.w,b.h);
+      b.win.forEach(w=>{if(!RM&&Math.random()<.0009)w.on=!w.on;if(w.on){x.fillStyle='rgba(255,196,110,'+(.55+.35*Math.sin((t+w.t)/900))+')';x.fillRect(w.x,w.y,5*devicePixelRatio,7*devicePixelRatio)}})});
+    if(!RM)requestAnimationFrame(draw)}
+  build();requestAnimationFrame(draw);addEventListener('resize',build);
+})();
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav.tabs button').forEach(o=>o.setAttribute('aria-selected',o===b));
+  document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id==='s'+b.dataset.s));
+  if(b.dataset.s==='3')renderLP();
+});
+
+/* ---------- scene 1: the sieve ---------- */
+const advisors=['Sneha','Rohan','Imran','Priya'];
+const lanes=document.getElementById('lanes');
+advisors.forEach(a=>{lanes.insertAdjacentHTML('beforeend',`<div class="lane"><span>${a}</span><span class="chips" id="ln-${a}"></span><em id="lt-${a}">0 buyers</em></div>`)});
+const first=['Amit','Neha','Rahul','Kavya','Sanjay','Pooja','Vikram','Anjali','Farhan','Meera','Arjun','Ritu','Karan','Divya','Nikhil','Sara'];
+const last=['Shah','Iyer','Desai','Kapoor','Nair','Patil','Mehta','Rao','Khan','Joshi'];
+function mk(i){
+  const r=Math.random();let fail=0,why='';
+  if(r<.22){fail=1;why='WRONG NUMBER'}else if(r<.37){fail=2;why='BUDGET ₹60 L'}else if(r<.47){fail=3;why='JUST BROWSING'}
+  const n=first[i%first.length]+' '+last[(i*7)%last.length];
+  const bud=fail===2?'₹60 L':['₹2.4 Cr','₹2.6 Cr','₹2.8 Cr','₹3 Cr'][i%4];
+  return {n,bud,fail,why,ph:'98'+String(10000000+((i*7919)%89999999)).slice(0,2)+'XX XXX'+(i%10)};
+}
+let running=false,cntIn=0,cntBad=0,cntOk=0,turn=0;const gateN=[0,0,0];
+const stage=document.getElementById('stage');
+function setT(){tIn.textContent=cntIn;tBad.textContent=cntBad;tOk.textContent=cntOk;n1.textContent=gateN[0]?'−'+gateN[0]:'0';n2.textContent=gateN[1]?'−'+gateN[1]:'0';n3.textContent=gateN[2]?'−'+gateN[2]:'0'}
+function drop(i){
+  const L=mk(i),el=document.createElement('div');el.className='lead';
+  el.innerHTML=`<b>${L.n}</b><br><i>${L.ph} · ${L.bud}</i><br><i>Meta ad, sample project</i>`;
+  stage.appendChild(el);cntIn++;setT();
+  const xoff=(Math.random()-.5)*160, H=stage.clientHeight;
+  // gate y positions in stage space (approx, after the tilt)
+  const sr=stage.getBoundingClientRect();const gy=[1,2,3].map(k=>{const r=document.querySelector('.g'+k).getBoundingClientRect();return r.top-sr.top+r.height/2-30});
+  const stopAt=L.fail?gy[L.fail-1]:H-80;
+  const t0=performance.now(),dur=RM?10:1500+Math.random()*500;
+  function step(t){const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    const y=-80+(stopAt+80)*e;el.style.transform=`translate(${xoff*e}px,${y}px) rotate(${(xoff/40)*e}deg)`;
+    if(k<1)return requestAnimationFrame(step);
+    if(L.fail){
+      const g=document.querySelector('.g'+L.fail);g.classList.add('hot');setTimeout(()=>g.classList.remove('hot'),300);
+      el.classList.add('fake');el.insertAdjacentHTML('beforeend',`<span class="tag">dropped</span><span class="stamp">${L.why}</span>`);
+      gateN[L.fail-1]++;cntBad++;setT();
+      const t1=performance.now(),dir=Math.random()<.5?-1:1;
+      (function fall(t){const k2=Math.min(1,(t-t1)/(RM?10:900));
+        el.style.transform=`translate(${xoff+dir*260*k2}px,${stopAt+40*k2}px) rotate(${dir*40*k2}deg)`;el.style.opacity=1-k2;
+        if(k2<1)requestAnimationFrame(fall);else el.remove()})(t1);
+    }else{
+      el.classList.add('real');el.insertAdjacentHTML('beforeend','<span class="tag">real buyer</span>');cntOk++;setT();
+      const a=advisors[turn++%advisors.length],ln=document.getElementById('ln-'+a);
+      setTimeout(()=>{el.style.transition='opacity .4s';el.style.opacity=0;setTimeout(()=>el.remove(),400);
+        const late=Math.random()<.12;ln.insertAdjacentHTML('beforeend',`<span class="chip${late?' late':''}" title="${L.n}">${L.n[0]}</span>`);
+        document.getElementById('lt-'+a).textContent=ln.children.length+(ln.children.length===1?' buyer':' buyers')},500);
+    }}
+  requestAnimationFrame(step);
+}
+go.onclick=()=>{if(running)return;running=true;go.disabled=true;go.textContent='Checking leads';
+  let i=0;const iv=setInterval(()=>{drop(i++);if(i>=40){clearInterval(iv);setTimeout(()=>{go.disabled=false;running=false;go.textContent='Run tomorrow\'s leads'},2600)}},RM?20:230)};
+
+/* ---------- scene 2: board and visits ---------- */
+const team={Sneha:{c:46,v:5,b:1},Rohan:{c:38,v:3,b:0},Imran:{c:51,v:6,b:2},Priya:{c:29,v:2,b:0}};
+function board(){const max=60;document.getElementById('board').innerHTML=Object.entries(team).map(([n,s])=>
+  `<div class="row"><span>${n}</span><span>${s.c}<div class="bar"><i style="width:${s.c/max*100}%"></i></div></span><span>${s.v}<div class="bar"><i style="width:${s.v/10*100}%"></i></div></span><span>${s.b}<div class="bar"><i style="width:${s.b/4*100}%"></i></div></span></div>`).join('')}
+board();
+const visits={Saturday:[['11:00','Kavya Iyer, 3 BHK','Sneha'],['12:30','Farhan Khan, 2 BHK','Imran'],['16:00','Ritu Nair, 3 BHK','Rohan']],
+              Sunday:[['10:30','Arjun Mehta, 3 BHK','Priya'],['13:00','Sara Desai, 2 BHK','Imran'],['17:00','Nikhil Rao, 4 BHK','Sneha']]};
+const week=document.getElementById('week');
+Object.entries(visits).forEach(([d,list])=>{week.insertAdjacentHTML('beforeend',`<div class="day"><h4>${d}</h4>${list.map(v=>
+  `<button class="slot" data-a="${v[2]}"><span><b>${v[0]}</b> ${v[1]}<br><span style="color:var(--mute)">with ${v[2]}</span></span><span class="st">Booked</span></button>`).join('')}</div>`)});
+week.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{if(s.classList.contains('done'))return;s.classList.add('done');s.querySelector('.st').textContent='Visit done';
+  const a=s.dataset.a;team[a].v++;if(Math.random()<.35)team[a].b++;board();
+  nudge.textContent=`${a} logged a visit. The buyer gets a thank you and the brochure on WhatsApp, and a follow up lands on ${a}'s list for Tuesday.`});
+
+/* ---------- scene 3: project page ---------- */
+const projects=[
+  {n:'Sample Towers, Goregaon East',p:'3 BHK from ₹2.5 Cr',w:'5 minutes from Oberoi Mall, ready in 2028',f:22,
+   t:['RERA registered, number checked on MahaRERA','Developer delivered its last 4 projects on time','Title and approvals reviewed by Spiti','Possession date matches the RERA filing']},
+  {n:'Sample Heights, Malad West',p:'2 BHK from ₹1.6 Cr',w:'Near Infiniti Mall, ready in 2027',f:30,
+   t:['RERA registered, number checked on MahaRERA','Construction at 14th of 30 floors, site visited by Spiti','Bank loans approved by 4 lenders','Possession date matches the RERA filing']},
+  {n:'Sample Residency, Andheri East',p:'4 BHK from ₹4.1 Cr',w:'Walk to the metro, ready to move',f:18,
+   t:['Occupation certificate received','Developer with 20 years in Mumbai','Society formed, maintenance fixed','Title and approvals reviewed by Spiti']}];
+let cur=0;
+const pick=document.getElementById('pick');
+projects.forEach((p,i)=>{pick.insertAdjacentHTML('beforeend',`<button aria-pressed="${i===0}" data-i="${i}"><b>${p.n}</b><small>${p.p}</small></button>`)});
+pick.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;pick.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));renderLP()});
+function tower(floors){const c=document.getElementById('tower'),x=c.getContext('2d'),W=c.width,H=c.height;
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2c4657');g.addColorStop(1,'#c98a4b');x.fillStyle=g;x.fillRect(0,0,W,H);
+  let f=0;const fh=(H-40)/floors;
+  (function grow(){x.fillStyle='#1a2a33';x.fillRect(W*.34,H-20-(f+1)*fh,W*.32,fh-2);
+    for(let k=0;k<6;k++){x.fillStyle=Math.random()<.5?'#ffd08a':'#30495a';x.fillRect(W*.36+k*W*.048,H-20-(f+1)*fh+fh*.25,W*.03,fh*.45)}
+    if(++f<floors)RM?grow():setTimeout(grow,28)})()}
+function renderLP(){const p=projects[cur];lpName.textContent=p.n.split(',')[0];lpPrice.textContent=p.p;lpWhere.textContent=p.w;
+  lpTrust.innerHTML=p.t.map(t=>`<li>${t}</li>`).join('');otp.style.display='none';tower(p.f);
+  [...lpTrust.children].forEach((li,i)=>setTimeout(()=>li.classList.add('in'),RM?0:500+i*260))}
+lpBtn.onclick=e=>{e.preventDefault();otp.style.display='block'};
+</script>
+</body>
+</html>
