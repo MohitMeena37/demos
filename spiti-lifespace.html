@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spiti Lifespace, real buyers only. A working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0b1820;--deck:#13252f;--deck2:#1a3240;--line:#2a4656;--amber:#f0a23b;--amber2:#ffd08a;--ok:#4fc3a1;--bad:#e0644f;--paper:#edf2f3;--mute:#93a9b4;
+ --display:'Bricolage Grotesque',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--night);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:8px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+.sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(130% 80% at 75% 100%,#5a3424 0%,#2a2a33 30%,#13232d 60%,var(--night) 85%)}
+main{position:relative;z-index:1}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:50;background:var(--night);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:6vw;transition:opacity .7s,visibility .7s}
+#loader b{font-family:var(--display);font-weight:800;font-size:clamp(90px,18vw,240px);line-height:.85;color:var(--amber);letter-spacing:-.04em}
+#loader span{color:var(--mute);margin-top:12px}
+#loader.done{opacity:0;visibility:hidden}
+
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px);font-size:13px;color:var(--mute);pointer-events:none}
+.top b{color:var(--paper);font-family:var(--display);font-size:17px;letter-spacing:-.01em}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--amber);z-index:21;width:0}
+
+.pad{padding:0 clamp(18px,6vw,90px)}
+/* hero */
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,9vw,150px);line-height:.9;letter-spacing:-.04em;max-width:11ch;text-shadow:0 4px 40px rgba(0,0,0,.45)}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{max-width:44ch;color:#c9d6dc;margin-top:22px;font-size:clamp(15px,1.4vw,19px)}
+.cue{margin-top:34px;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.cue i{width:1px;height:46px;background:linear-gradient(var(--amber),transparent);display:block;animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.marq{padding:9vh 0;background:linear-gradient(180deg,rgba(11,24,32,0),rgba(11,24,32,.85) 30%,rgba(11,24,32,.85) 70%,rgba(11,24,32,0));overflow:hidden}
+.mrow{display:flex;gap:46px;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,72px);letter-spacing:-.02em;will-change:transform}
+.mrow span{color:transparent;-webkit-text-stroke:1px #4a6b7c}
+.mrow span.f{color:var(--paper);-webkit-text-stroke:0}
+.mrow span.a{color:var(--amber);-webkit-text-stroke:0}
+.mlabel{color:var(--mute);font-size:13px;margin:0 clamp(18px,6vw,90px) 18px}
+
+/* pinned scroll scenes */
+.pin{position:relative}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.steps{position:absolute;left:clamp(18px,6vw,90px);bottom:12vh;max-width:min(520px,86vw)}
+.step{position:absolute;bottom:0;left:0;width:min(520px,86vw);opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s;pointer-events:none}
+.step.on{opacity:1;transform:none}
+.step small{color:var(--amber2);font-weight:600;font-size:13px}
+.step h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.2vw,78px);line-height:.95;letter-spacing:-.03em;margin:8px 0 14px;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.step p{color:#c9d6dc;max-width:42ch;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,24,32,.75) 0%,rgba(11,24,32,.2) 45%,rgba(11,24,32,0) 70%);pointer-events:none}
+.meter{position:absolute;right:clamp(18px,5vw,70px);top:20vh;display:grid;gap:12px;text-align:right}
+.meter div{background:rgba(19,37,47,.72);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:12px 18px;min-width:180px}
+.meter b{font-family:var(--display);font-size:clamp(30px,3.6vw,52px);font-weight:800;line-height:1;display:block}
+.meter span{font-size:12px;color:var(--mute)}
+.m-bad b{color:var(--bad)}.m-ok b{color:var(--ok)}
+
+/* desk (opaque) */
+.desk{background:var(--night);padding:14vh 0 12vh;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.desk h2,.block h2{font-family:var(--display);font-weight:800;font-size:clamp(38px,6vw,96px);line-height:.92;letter-spacing:-.035em;max-width:13ch}
+.desk .lead-in,.block .lead-in{color:var(--mute);max-width:52ch;margin:18px 0 34px}
+nav.tabs{display:flex;gap:6px;margin:0 0 18px;flex-wrap:wrap}
+nav.tabs button{padding:10px 16px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-weight:500}
+nav.tabs button[aria-selected=true]{background:var(--amber);color:#1a1206;border-color:var(--amber);font-weight:600}
+.scene{display:none}.scene.on{display:block}
+.s1{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px}
+.stage{position:relative;height:560px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(#122430,#0d1c25);overflow:hidden;perspective:900px}
+.gates{position:absolute;left:8%;right:8%;top:120px;height:330px;transform:rotateX(28deg);transform-origin:50% 0}
+.gate{position:absolute;left:0;right:0;height:56px;border:1px dashed #3f6577;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:repeating-linear-gradient(90deg,rgba(240,162,59,.07) 0 10px,transparent 10px 20px);font-size:13px;color:var(--mute)}
+.gate b{color:var(--paper)}.gate .n{font-family:var(--display);font-weight:700;color:var(--bad)}
+.g1{top:0}.g2{top:120px}.g3{top:240px}
+.gate.hot{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 0 40px -6px rgba(240,162,59,.6)}
+.lead{position:absolute;left:50%;top:-80px;width:200px;margin-left:-100px;padding:9px 11px;border-radius:10px;background:var(--deck2);border:1px solid #33566a;font-size:12px;line-height:1.35;box-shadow:0 10px 24px -10px #000;z-index:2}
+.lead i{font-style:normal;color:var(--mute)}
+.lead .tag{position:absolute;right:8px;top:8px;font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px}
+.lead.real{border-color:var(--ok)}.lead.real .tag{background:var(--ok);color:#06231b}
+.lead.fake{border-color:var(--bad)}.lead.fake .tag{background:var(--bad);color:#2a0a05}
+.stamp{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:15px;color:var(--bad);transform:rotate(-8deg)}
+.basin{position:absolute;left:0;right:0;bottom:0;height:86px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px;background:rgba(79,195,161,.05)}
+.go{position:absolute;left:50%;top:22px;transform:translateX(-50%);padding:12px 20px;border-radius:999px;background:var(--amber);color:#1a1206;font-weight:600;box-shadow:0 8px 30px -8px rgba(240,162,59,.8);z-index:10}
+.go[disabled]{background:#5a4524;color:#f6e2bf;box-shadow:none;cursor:default}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--deck);padding:16px 18px}
+.card h3{font-family:var(--display);font-size:19px;font-weight:700;margin-bottom:4px}
+.card p.m{color:var(--mute);font-size:13px}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tally div{background:var(--deck2);border-radius:12px;padding:10px 12px}
+.tally b{display:block;font-family:var(--display);font-size:30px;font-weight:800;line-height:1}
+.tally span{font-size:12px;color:var(--mute)}
+.t-ok b{color:var(--ok)}.t-bad b{color:var(--bad)}
+.lanes{display:grid;gap:8px;margin-top:12px}
+.lane{display:grid;grid-template-columns:90px minmax(0,1fr) 60px;align-items:center;gap:10px;font-size:13px}
+.lane .chips{display:flex;gap:4px;flex-wrap:wrap;min-height:22px}
+.chip{width:22px;height:22px;border-radius:6px;background:var(--ok);display:grid;place-items:center;font-size:10px;font-weight:700;color:#06231b;animation:pop .35s ease-out}
+.chip.late{background:var(--amber)}
+.lane em{font-style:normal;color:var(--mute);text-align:right;font-size:12px}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+.s2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.board .row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
+.board .row.h{color:var(--mute);font-size:12px}
+.bar{height:6px;border-radius:3px;background:var(--deck2);margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.day h4{font-family:var(--display);font-size:15px;margin-bottom:6px}
+.slot{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px;padding:9px 11px;margin-bottom:6px;border-radius:10px;background:var(--deck2);border:1px solid transparent;font-size:12.5px}
+.slot.done{background:rgba(79,195,161,.12);border-color:var(--ok)}.slot.done .st{color:var(--ok)}
+.st{color:var(--mute);white-space:nowrap}
+.nudge{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(240,162,59,.1);border:1px solid rgba(240,162,59,.35);font-size:13px}
+
+/* tower scene phone */
+.phonewrap{position:absolute;right:clamp(18px,7vw,120px);top:50%;transform:translateY(-50%)}
+.phone{width:300px;border-radius:34px;border:9px solid #070f14;background:#f4f1ea;color:#1b2328;overflow:hidden;box-shadow:0 40px 80px -30px #000;height:600px;position:relative}
+.lp-hero{height:170px;background:linear-gradient(#2c4657,#c98a4b);position:relative;overflow:hidden}
+.lp-hero .bld{position:absolute;bottom:0;left:50%;width:70px;margin-left:-35px;background:#1a2a33;transform-origin:bottom}
+.lp-hero h4{position:absolute;left:14px;bottom:12px;color:#fff;font-family:var(--display);font-size:22px;line-height:1.05}
+.lp-body{padding:14px}
+.lp-body .price{font-family:var(--display);font-weight:700;font-size:17px}
+.trust{margin:10px 0;border-radius:12px;background:#fff;padding:10px 12px;border:1px solid #e3ddd0}
+.trust h5{font-size:12px;color:#6b5a3a;margin-bottom:6px}
+.trust li{list-style:none;display:flex;gap:8px;font-size:12px;padding:4px 0;opacity:.15;transition:opacity .4s}
+.trust li.in{opacity:1}
+.trust li::before{content:"";flex:0 0 12px;height:12px;border-radius:50%;background:#2f9b7e;margin-top:3px}
+.fake-in{height:34px;border-radius:9px;border:1px solid #d8d0bf;background:#fff;margin-top:7px;font-size:12px;color:#8a8a8a;padding:8px 10px}
+.fake-btn{height:38px;border-radius:9px;background:#1b2328;color:#fff;margin-top:8px;display:grid;place-items:center;font-size:13px;font-weight:600}
+
+/* bento */
+.block{padding:16vh 0}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.b{border:1px solid var(--line);border-radius:22px;background:rgba(19,37,47,.86);backdrop-filter:blur(10px);padding:22px;min-height:220px;position:relative;overflow:hidden;opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
+.b.in{opacity:1;transform:none}
+.b h3{font-family:var(--display);font-size:24px;line-height:1.05;letter-spacing:-.01em;margin-bottom:8px;max-width:16ch}
+.b p{color:var(--mute);font-size:14px;max-width:38ch}
+.b1{grid-column:span 4}.b2{grid-column:span 2}.b3{grid-column:span 2}.b4{grid-column:span 2}.b5{grid-column:span 2}
+.viz{position:absolute;right:18px;bottom:18px;left:18px;height:70px;display:flex;align-items:flex-end;gap:6px}
+.viz i{flex:1;background:#2e5062;border-radius:6px 6px 2px 2px;height:10%;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.viz i.hi{background:var(--amber)}
+.b.in .viz i{height:var(--h)}
+.bubble{position:absolute;right:18px;bottom:20px;background:#1f3a2f;color:#cdeedf;border-radius:14px 14px 4px 14px;padding:8px 12px;font-size:12px;max-width:70%;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+
+/* years track */
+.years{height:420vh}
+.track{position:absolute;top:50%;left:0;display:flex;gap:4vw;padding:0 8vw;transform:translateY(-50%);will-change:transform}
+.yr{flex:0 0 min(460px,78vw);border-left:2px solid var(--amber);padding:6px 0 6px 26px}
+.yr b{font-family:var(--display);font-weight:800;font-size:clamp(70px,10vw,150px);line-height:.85;color:transparent;-webkit-text-stroke:1.5px var(--amber);display:block}
+.yr h3{font-family:var(--display);font-size:clamp(22px,2.4vw,32px);margin:16px 0 8px;line-height:1.05}
+.yr p{color:#c9d6dc;max-width:34ch}
+.years .stick::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,24,32,.55),rgba(11,24,32,.75));pointer-events:none}
+.years .label{position:absolute;top:12vh;left:clamp(18px,6vw,90px);color:var(--mute);font-size:13px}
+
+/* close */
+.close{min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(90% 80% at 20% 100%,rgba(240,162,59,.55),rgba(240,162,59,0) 60%),radial-gradient(80% 70% at 90% 10%,rgba(79,195,161,.25),rgba(79,195,161,0) 60%),var(--night)}
+.close h2{font-family:var(--display);font-weight:800;font-size:clamp(48px,9vw,150px);line-height:.88;letter-spacing:-.04em;max-width:12ch}
+.close p{color:#d9e3e7;max-width:48ch;margin-top:24px;font-size:clamp(15px,1.3vw,19px)}
+.close small{display:block;color:var(--mute);margin-top:60px;font-size:12px}
+
+@media (max-width:900px){
+  .s1,.s2{grid-template-columns:minmax(0,1fr)}
+  .stage{height:520px}
+  .lead{width:170px;margin-left:-85px;font-size:11px}
+  .meter{top:9vh;right:12px;gap:6px}.meter div{min-width:0;padding:6px 10px}.meter b{font-size:24px}.meter span{font-size:10px}
+  .steps{bottom:8vh}
+  .phonewrap{right:50%;transform:translate(50%,-62%) scale(.62);top:42%}
+  .bento{grid-template-columns:minmax(0,1fr)}.b1,.b2,.b3,.b4,.b5{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="progress" id="prog"></div>
+<div id="loader"><b id="lc">0</b><span>Checking today's leads for Spiti Lifespace</span></div>
+<div class="top"><b>Spiti Lifespace</b><span>A working concept, sample data</span></div>
+
+<main>
+  <section class="hero pad" id="k-hero">
+    <h1>Only <em>real buyers</em> reach your team.</h1>
+    <p>Twenty years of choosing projects you trust, now with leads you can trust. Ads, pages, advisors and site visits on one system built for Spiti.</p>
+    <div class="cue"><i></i>Scroll, the leads are already falling</div>
+  </section>
+
+  <section class="marq">
+    <div class="mlabel">From your own posts</div>
+    <div class="mrow" id="m1"><span class="f">fake and irrelevant leads</span><span>₹2.5 Cr ticket size</span><span class="a">lead distribution</span><span>follow ups</span><span class="f">site visits</span><span>team performance</span><span class="f">fake and irrelevant leads</span><span>₹2.5 Cr ticket size</span><span class="a">lead distribution</span><span>follow ups</span></div>
+    <div class="mrow" id="m2" style="margin-top:14px"><span>landing pages for every project</span><span class="a">trust and respect</span><span class="f">since 2005</span><span>chosen developers across MMR</span><span class="a">sales tracking</span><span>landing pages for every project</span><span class="a">trust and respect</span><span class="f">since 2005</span></div>
+  </section>
+
+  <section class="pin" id="k-filter" style="height:460vh">
+    <div class="stick">
+      <div class="scrim"></div>
+      <div class="meter">
+        <div><b id="mIn">0</b><span>leads from ads</span></div>
+        <div class="m-bad"><b id="mBad">0</b><span>dropped before any call</span></div>
+        <div class="m-ok"><b id="mOk">0</b><span>real buyers to advisors</span></div>
+      </div>
+      <div class="steps">
+        <div class="step" data-i="0"><small>Every evening</small><h2>Your ads bring hundreds of forms.</h2><p>Each one is a call your team has to make. On a ₹2.5 Cr project, most of them were never buyers.</p></div>
+        <div class="step" data-i="1"><small>Check 1</small><h2>Is the number real?</h2><p>The form sends a one time code. Wrong and fake numbers fall away before anyone dials them.</p></div>
+        <div class="step" data-i="2"><small>Check 2</small><h2>Does the budget fit?</h2><p>A buyer looking at ₹60 lakh is not a buyer for this tower. They go to a project that fits them, not to your advisors.</p></div>
+        <div class="step" data-i="3"><small>Check 3</small><h2>Will they visit?</h2><p>Only people planning to see the site in the next 60 days go through.</p></div>
+        <div class="step" data-i="4"><small>In minutes</small><h2>Real buyers light up an advisor.</h2><p>Shared in turn between your team, with the first call due in 5 minutes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="desk pad" id="k-desk">
+    <h2>Now run Spiti's day yourself.</h2>
+    <p class="lead-in">This part works. Press the button, watch 40 sample leads pass the three checks, then open the advisors tab and mark a weekend site visit as done.</p>
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-s="1">Today's ad leads</button>
+      <button role="tab" aria-selected="false" data-s="2">Advisors and site visits</button>
+    </nav>
+    <div class="scene on" id="s1">
+      <div class="s1">
+        <div class="stage" id="stage">
+          <button class="go" id="go">Run today's 40 Meta leads</button>
+          <div class="gates" aria-hidden="true">
+            <div class="gate g1"><span><b>Real number</b> OTP confirmed</span><span class="n" id="n1">0</span></div>
+            <div class="gate g2"><span><b>Budget fits</b> ₹2.2 to 3 Cr</span><span class="n" id="n2">0</span></div>
+            <div class="gate g3"><span><b>Wants a visit</b> within 60 days</span><span class="n" id="n3">0</span></div>
+          </div>
+          <div class="basin">Real buyers fall through to your advisors</div>
+        </div>
+        <div class="side">
+          <div class="card"><h3>Today, project at ₹2.5 Cr</h3><p class="m">Three checks before anyone spends a call.</p>
+            <div class="tally"><div><b id="tIn">0</b><span>leads from ads</span></div><div class="t-bad"><b id="tBad">0</b><span>dropped</span></div><div class="t-ok"><b id="tOk">0</b><span>real buyers</span></div></div></div>
+          <div class="card"><h3>Who gets each buyer</h3><p class="m">In turn, first call within 5 minutes. Amber means the call is late.</p><div class="lanes" id="lanes"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="scene" id="s2">
+      <div class="s2">
+        <div class="card board"><h3>This week, by advisor</h3><p class="m">Tap a visit on the right and watch the numbers move.</p>
+          <div class="row h"><span>Advisor</span><span>Calls</span><span>Visits</span><span>Bookings</span></div><div id="board"></div>
+          <div class="nudge" id="nudge">3 buyers had no follow up for 48 hours. They are back on top of Sneha's list today.</div></div>
+        <div class="card"><h3>Site visits this weekend</h3><p class="m">Reminders go on WhatsApp the evening before and two hours before.</p><div class="week" id="week"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pin" id="k-tower" style="height:380vh">
+    <div class="stick">
+      <div class="scrim"></div>
+      <div class="steps">
+        <div class="step" data-i="0"><small>A new project comes in</small><h2>Your team adds it once.</h2><p>Name, price, location and the documents you already check.</p></div>
+        <div class="step" data-i="1"><small>The same day</small><h2>Its page builds itself.</h2><p>A landing page for the ads, ready for every launch, with no developer to wait for.</p></div>
+        <div class="step" data-i="2"><small>Your edge, on the page</small><h2>Spiti's checks, floor by floor.</h2><p>RERA, the developer's delivery record, title and approvals. The trust you build in a meeting, shown before the first call.</p></div>
+        <div class="step" data-i="3"><small>Then</small><h2>The form keeps fakes out.</h2><p>One time code, budget, visit date. The leads it sends are the ones your advisors want.</p></div>
+      </div>
+      <div class="phonewrap"><div class="phone">
+        <div class="lp-hero"><div class="bld" id="pb"></div><h4>Sample Towers</h4></div>
+        <div class="lp-body"><div class="price">3 BHK from ₹2.5 Cr</div><div style="font-size:12px;color:#5b6468">Goregaon East, ready in 2028</div>
+          <div class="trust"><h5>Checked by Spiti before we list it</h5><ul id="tl"><li>RERA number checked on MahaRERA</li><li>Developer delivered its last 4 projects on time</li><li>Title and approvals reviewed by Spiti</li><li>Possession date matches the RERA filing</li></ul></div>
+          <div class="fake-in">Your name</div><div class="fake-in">Mobile number</div><div class="fake-in">Budget ₹2.5 to 3 Cr</div><div class="fake-btn" id="fb">Get the price sheet</div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="block pad">
+    <h2>Five bigger ideas, once this runs.</h2>
+    <p class="lead-in">Each one builds on the same system. We would add them one by one, month by month.</p>
+    <div class="bento">
+      <div class="b b1"><h3>Cost per real buyer, for every ad set</h3><p>Your Meta report today counts forms. This counts buyers who passed all three checks, so the budget moves to the ads that bring them.</p>
+        <div class="viz"><i style="--h:30%"></i><i style="--h:55%"></i><i class="hi" style="--h:92%"></i><i style="--h:40%"></i><i style="--h:22%"></i><i class="hi" style="--h:75%"></i><i style="--h:35%"></i><i style="--h:18%"></i></div></div>
+      <div class="b b2"><h3>Warm between visits</h3><p>Floor plans, site progress and a price update on WhatsApp, on time, without your team remembering.</p><div class="bubble">The 14th floor slab is done. Want to see it Saturday?</div></div>
+      <div class="b b3"><h3>A view for your developers</h3><p>Each builder sees the real buyers you sent them and how many visited. Reasons for them to call you first.</p></div>
+      <div class="b b4"><h3>A price sheet that knows the buyer</h3><p>The sheet opens on the flat that fits their budget and shows the loan they would need.</p></div>
+      <div class="b b5"><h3>Past buyers come back</h3><p>Resale and rentals for families you already helped. Business you have already earned.</p></div>
+    </div>
+  </section>
+
+  <section class="pin years" id="k-years">
+    <div class="stick">
+      <div class="label">Where this goes, year by year</div>
+      <div class="track" id="track">
+        <div class="yr"><b>2026</b><h3>Leads checked, pages in a day</h3><p>Every ad lead passes the three checks. Every new project gets its page the same day.</p></div>
+        <div class="yr"><b>2027</b><h3>One board for the whole team</h3><p>Calls, visits and bookings for every advisor. No buyer waits two days for a follow up.</p></div>
+        <div class="yr"><b>2028</b><h3>Developers come to you first</h3><p>They see the real buyers you bring, project after project.</p></div>
+        <div class="yr"><b>2029</b><h3>Your buyers come back</h3><p>Resale and rentals from families who bought through Spiti.</p></div>
+        <div class="yr"><b>2030</b><h3>Every rupee traced to a booking</h3><p>The most trusted advisor in Mumbai, with the numbers to show it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close pad">
+    <h2>Your tech team, for years.</h2>
+    <p>A whole team for the cost of one hire, led by our IIT Roorkee CTO who writes the code himself. Design, building, the apps and the care after launch, month after month.</p>
+    <small>Sample data and sample projects, made to show the idea. Built for Spiti Lifespace by The Beyond Horizon.</small>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOB=innerWidth<900;
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+/* ================= THREE ================= */
+let R,S,C,leads,lpos,lcol,lstate,rings=[],beacons=[],tower,floors=[],water;
+const N=MOB?700:1600;
+function init3d(){
+  if(!window.THREE)return;
+  R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:!MOB,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.5:2));R.setSize(innerWidth,innerHeight);
+  S=new THREE.Scene();S.fog=new THREE.Fog(0x13232d,140,420);
+  C=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.5,1200);
+  S.add(new THREE.HemisphereLight(0x8fb4c8,0x2a1a12,.55));
+  const sun=new THREE.DirectionalLight(0xffb070,1.1);sun.position.set(-200,60,-120);S.add(sun);
+
+  // window texture
+  const wc=document.createElement('canvas');wc.width=64;wc.height=128;const wx=wc.getContext('2d');
+  wx.fillStyle='#000';wx.fillRect(0,0,64,128);
+  for(let y=4;y<128;y+=8)for(let x=4;x<64;x+=8){if(Math.random()<.32){wx.fillStyle=Math.random()<.8?'#ffc670':'#bfe3ff';wx.fillRect(x,y,4,5)}}
+  const wt=new THREE.CanvasTexture(wc);wt.wrapS=wt.wrapT=THREE.RepeatWrapping;wt.magFilter=THREE.NearestFilter;
+  const mats=[];for(let k=0;k<6;k++){const t=wt.clone();t.needsUpdate=true;t.repeat.set(1,1+k);t.offset.set(Math.random(),Math.random());
+    mats.push(new THREE.MeshStandardMaterial({color:0x1b3140,roughness:.8,metalness:.15,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.9}))}
+  const city=new THREE.Group();S.add(city);
+  const count=MOB?140:320;
+  for(let i=0;i<count;i++){
+    let x=(Math.random()-.5)*360,z=(Math.random()-.5)*360;
+    if(Math.hypot(x,z)<22||x<-120)continue;
+    const k=Math.floor(Math.random()*6),h=10+k*12+Math.random()*8,w=6+Math.random()*8,d=6+Math.random()*8;
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mats[k]);m.position.set(x,h/2,z);city.add(m);
+  }
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({color:0x0c1820,roughness:1}));ground.rotation.x=-Math.PI/2;S.add(ground);
+  water=new THREE.Mesh(new THREE.PlaneGeometry(400,900),new THREE.MeshStandardMaterial({color:0x14324a,roughness:.25,metalness:.7,transparent:true,opacity:.95}));
+  water.rotation.x=-Math.PI/2;water.position.set(-330,.2,0);S.add(water);
+
+  // rings (the three checks)
+  const ringCols=[0xf0a23b,0xf0a23b,0xf0a23b];
+  [78,56,34].forEach((y,i)=>{
+    const g=new THREE.Group();
+    const tor=new THREE.Mesh(new THREE.TorusGeometry(44,.45,8,120),new THREE.MeshBasicMaterial({color:ringCols[i],transparent:true,opacity:0}));
+    tor.rotation.x=Math.PI/2;g.add(tor);
+    const disc=new THREE.Mesh(new THREE.CircleGeometry(44,80),new THREE.MeshBasicMaterial({color:0xf0a23b,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+    disc.rotation.x=Math.PI/2;g.add(disc);
+    const ticks=new THREE.Group();for(let a=0;a<36;a++){const t=new THREE.Mesh(new THREE.BoxGeometry(.3,.3,3),tor.material);const an=a/36*Math.PI*2;t.position.set(Math.cos(an)*44,0,Math.sin(an)*44);t.lookAt(0,0,0);ticks.add(t)}g.add(ticks);
+    g.position.y=y;g.userData={tor,disc,ticks,y};S.add(g);rings.push(g);
+  });
+
+  // advisor beacons
+  [[26,24],[-24,22],[22,-26],[-26,-22]].forEach(([x,z])=>{
+    const b=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,160,16,1,true),new THREE.MeshBasicMaterial({color:0x4fc3a1,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+    b.position.set(x,80,z);S.add(b);beacons.push(b);
+  });
+
+  // project tower at centre
+  tower=new THREE.Group();S.add(tower);
+  const fl=30,glass=new THREE.MeshStandardMaterial({color:0x22394a,roughness:.3,metalness:.6,emissive:0xffb35c,emissiveIntensity:0});
+  for(let f=0;f<fl;f++){const m=new THREE.Mesh(new THREE.BoxGeometry(14,2.6,14),glass.clone());m.position.y=1.5+f*3;m.scale.set(1,0.001,1);m.visible=false;tower.add(m);floors.push(m);
+    const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(14.1,2.7,14.1)),new THREE.LineBasicMaterial({color:0xf0a23b,transparent:true,opacity:.0}));m.add(edge);m.userData.edge=edge}
+
+  // leads (particles)
+  const sp=document.createElement('canvas');sp.width=sp.height=64;const sx=sp.getContext('2d');const gr=sx.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.3,'rgba(255,255,255,.7)');gr.addColorStop(1,'rgba(255,255,255,0)');sx.fillStyle=gr;sx.fillRect(0,0,64,64);
+  const geo=new THREE.BufferGeometry();lpos=new Float32Array(N*3);lcol=new Float32Array(N*3);lstate=[];
+  for(let i=0;i<N;i++){spawn(i,true)}
+  geo.setAttribute('position',new THREE.BufferAttribute(lpos,3));geo.setAttribute('color',new THREE.BufferAttribute(lcol,3));
+  leads=new THREE.Points(geo,new THREE.PointsMaterial({size:MOB?2.6:2.2,map:new THREE.CanvasTexture(sp),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  S.add(leads);
+  addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()});
+}
+function spawn(i,first){
+  const r=Math.sqrt(Math.random())*40,a=Math.random()*Math.PI*2;
+  const fail=Math.random()<.24?1:Math.random()<.2?2:Math.random()<.15?3:0;
+  lstate[i]={fail,mode:0,vx:0,vy:-(.18+Math.random()*.22),vz:0,b:Math.floor(Math.random()*4),counted:false};
+  lpos[i*3]=Math.cos(a)*r;lpos[i*3+1]=first?Math.random()*170+10:150+Math.random()*60;lpos[i*3+2]=Math.sin(a)*r;
+  setCol(i,.75,.85,1);
+}
+function setCol(i,r,g,b){lcol[i*3]=r;lcol[i*3+1]=g;lcol[i*3+2]=b}
+let cIn=0,cBad=0,cOk=0;
+function stepLeads(filterOn,beaconOn){
+  for(let i=0;i<N;i++){const s=lstate[i],p=i*3;
+    if(s.mode===0){
+      lpos[p+1]+=s.vy*(RM?0:1)*1.6;
+      if(filterOn&&!s.counted&&lpos[p+1]<rings[0].userData.y+2){s.counted=true;cIn++}
+      if(filterOn&&s.fail&&lpos[p+1]<rings[s.fail-1].userData.y){
+        if(rings[s.fail-1].userData.on){s.mode=1;const a=Math.atan2(lpos[p+2],lpos[p]);s.vx=Math.cos(a)*.8-0.9;s.vz=Math.sin(a)*.8;s.vy=.2;setCol(i,1,.35,.25);cBad++}
+      }
+      if(lpos[p+1]<30&&s.mode===0){
+        if(filterOn&&beaconOn&&!s.fail){s.mode=2;setCol(i,1,.78,.35);cOk++}
+        else if(lpos[p+1]<2){spawn(i,false)}
+      }
+    }else if(s.mode===1){ // dropped: drift to the sea and fall
+      lpos[p]+=s.vx;lpos[p+2]+=s.vz;lpos[p+1]+=s.vy;s.vy-=.035;
+      if(lpos[p+1]<0)spawn(i,false);
+    }else if(s.mode===2){ // to advisor beacon
+      const b=beacons[s.b].position,tx=b.x,ty=6+Math.random()*2,tz=b.z;
+      lpos[p]+= (tx-lpos[p])*.05;lpos[p+1]+=(ty-lpos[p+1])*.04;lpos[p+2]+=(tz-lpos[p+2])*.05;
+      setCol(i,.35,.95,.75);
+      if(Math.abs(lpos[p]-tx)<1&&Math.abs(lpos[p+2]-tz)<1)spawn(i,false);
+    }
+  }
+  leads.geometry.attributes.position.needsUpdate=true;leads.geometry.attributes.color.needsUpdate=true;
+}
+
+/* ================= SCROLL ================= */
+const secs={hero:$('#k-hero'),filter:$('#k-filter'),desk:$('#k-desk'),tower:$('#k-tower'),years:$('#k-years')};
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+function vis(el){const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}
+const cams={
+  hero:{p:[150,95,190],l:[0,40,0]},
+  filterA:{p:[0,120,128],l:[0,52,0]},
+  filterB:{p:[70,70,90],l:[0,40,0]},
+  tower:{p:[44,98,44],l:[-14,30,0]},
+  high:{p:[0,300,140],l:[0,0,0]}
+};
+let camP=[150,95,190],camL=[0,40,0];
+function mix(a,b,t){return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}
+function stepsOn(sec,n,p){const idx=Math.min(n-1,Math.floor(p*n*0.999));sec.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx));return idx}
+
+let fIdx=-1,tP=0;
+function onScroll(){
+  const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(y/max*100)+'%';
+  // marquee
+  $('#m1').style.transform=`translateX(${-y*.35%1400}px)`;$('#m2').style.transform=`translateX(${-1400+y*.3%1400}px)`;
+  const fp=prog(secs.filter),tp=prog(secs.tower),yp=prog(secs.years);
+  fIdx=stepsOn(secs.filter,5,fp);stepsOn(secs.tower,4,tp);tP=tp;
+  // years track
+  const tr=$('#track'),w=tr.scrollWidth-innerWidth+innerWidth*.16;tr.style.transform=`translate(${-w*ease(yp)}px,-50%)`;
+  // camera target
+  const heroEnd=secs.filter.offsetTop, fTop=secs.filter.offsetTop, fEnd=fTop+secs.filter.offsetHeight-innerHeight;
+  const tTop=secs.tower.offsetTop, tEnd=tTop+secs.tower.offsetHeight-innerHeight, yTop=secs.years.offsetTop;
+  let P,L;
+  if(y<fTop){const t=ease(clamp(y/fTop,0,1));P=mix(cams.hero.p,cams.filterA.p,t);L=mix(cams.hero.l,cams.filterA.l,t)}
+  else if(y<=fEnd){const t=ease(fp);P=mix(cams.filterA.p,cams.filterB.p,t);L=mix(cams.filterA.l,cams.filterB.l,t)}
+  else if(y<tTop){const t=ease(clamp((y-fEnd)/(tTop-fEnd),0,1));P=mix(cams.filterB.p,cams.tower.p,t);L=mix(cams.filterB.l,cams.tower.l,t)}
+  else if(y<=tEnd){const a=Math.PI/4+tp*Math.PI*1.1,r=lerp(62,80,tp);P=[Math.cos(a)*r,lerp(98,118,tp),Math.sin(a)*r];L=[-14,lerp(30,55,tp),0]}
+  else{const t=ease(clamp((y-tEnd)/(yTop+innerHeight-tEnd),0,1));const a=Math.PI/4+Math.PI*1.1;const P0=[Math.cos(a)*80,118,Math.sin(a)*80];P=mix(P0,cams.high.p,t);L=mix([-14,55,0],cams.high.l,t)}
+  camP=P;camL=L;
+  // phone page fill
+  const fl=Math.floor(clamp(tp*1.6,0,1)*30);$('#pb').style.height=(fl/30*130)+'px';
+  [...$('#tl').children].forEach((li,i)=>li.classList.toggle('in',tp>.45+i*.08));
+  $('#fb').style.background=tp>.8?'#2f9b7e':'#1b2328';$('#fb').textContent=tp>.8?'Code sent, only real numbers get through':'Get the price sheet';
+  // bento reveal
+  document.querySelectorAll('.b').forEach(b=>{if(b.getBoundingClientRect().top<innerHeight*.85)b.classList.add('in')});
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+let cur=[150,95,190],curL=[0,40,0];
+function loop(t){
+  requestAnimationFrame(loop);
+  if(!R)return;
+  const k=RM?1:.06;cur=mix(cur,camP,k);curL=mix(curL,camL,k);
+  C.position.set(...cur);C.lookAt(...curL);
+  const inFilter=vis(secs.filter)&&fIdx>=0, past=scrollY>secs.desk.offsetTop, f=inFilter?fIdx:(past?-1:(scrollY>secs.filter.offsetTop?4:-1));
+  rings.forEach((g,i)=>{const on=f>=i+1;g.userData.on=on;const o=g.userData.tor.material;o.opacity=lerp(o.opacity,on?.95:(f>=0?.12:0),.08);
+    g.userData.disc.material.opacity=lerp(g.userData.disc.material.opacity,on?.07:0,.08);g.rotation.y+=.002*(i%2?1:-1)});
+  beacons.forEach(b=>b.material.opacity=lerp(b.material.opacity,f>=4?.35:0,.06));
+  stepLeads(f>=1,f>=4);
+  if(inFilter){mIn.textContent=cIn;mBad.textContent=cBad;mOk.textContent=cOk}
+  // tower
+  const tv=vis(secs.tower)||scrollY>secs.tower.offsetTop;const built=tv?clamp(tP*1.6,0,1)*floors.length:0;
+  floors.forEach((m,i)=>{const v=clamp(built-i,0,1);m.visible=v>0;m.scale.y=Math.max(.001,v);
+    m.material.emissiveIntensity=lerp(m.material.emissiveIntensity,(tP>.45&&i<Math.floor((tP-.45)/.45*30))?.55:.05,.1);
+    m.userData.edge.material.opacity=v*.7});
+  R.render(S,C);
+}
+
+/* loader */
+(function(){let n=0;const iv=setInterval(()=>{n+=Math.ceil((100-n)/7);$('#lc').textContent=n;if(n>=100){clearInterval(iv);$('#loader').classList.add('done')}},RM?1:55)})();
+try{init3d()}catch(e){console.warn(e)}
+onScroll();requestAnimationFrame(loop);
+
+/* ================= WORKING DESK ================= */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav.tabs button').forEach(o=>o.setAttribute('aria-selected',o===b));
+  document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id==='s'+b.dataset.s))});
+const advisors=['Sneha','Rohan','Imran','Priya'],lanes=$('#lanes');
+advisors.forEach(a=>lanes.insertAdjacentHTML('beforeend',`<div class="lane"><span>${a}</span><span class="chips" id="ln-${a}"></span><em id="lt-${a}">0 buyers</em></div>`));
+const first=['Amit','Neha','Rahul','Kavya','Sanjay','Pooja','Vikram','Anjali','Farhan','Meera','Arjun','Ritu','Karan','Divya','Nikhil','Sara'],last=['Shah','Iyer','Desai','Kapoor','Nair','Patil','Mehta','Rao','Khan','Joshi'];
+function mk(i){const r=Math.random();let fail=0,why='';if(r<.22){fail=1;why='WRONG NUMBER'}else if(r<.37){fail=2;why='BUDGET ₹60 L'}else if(r<.47){fail=3;why='JUST BROWSING'}
+  return{n:first[i%16]+' '+last[(i*7)%10],bud:fail===2?'₹60 L':['₹2.4 Cr','₹2.6 Cr','₹2.8 Cr','₹3 Cr'][i%4],fail,why,ph:'98XXX XX'+String(100+i).slice(-3)}}
+let running=false,ci=0,cb=0,co=0,turn=0;const gN=[0,0,0],stage=$('#stage');
+function setT(){tIn.textContent=ci;tBad.textContent=cb;tOk.textContent=co;n1.textContent=gN[0]?'−'+gN[0]:'0';n2.textContent=gN[1]?'−'+gN[1]:'0';n3.textContent=gN[2]?'−'+gN[2]:'0'}
+function drop(i){const L=mk(i),el=document.createElement('div');el.className='lead';el.innerHTML=`<b>${L.n}</b><br><i>${L.ph} · ${L.bud}</i><br><i>Meta ad, sample project</i>`;
+  stage.appendChild(el);ci++;setT();const xo=(Math.random()-.5)*160,H=stage.clientHeight,sr=stage.getBoundingClientRect();
+  const gy=[1,2,3].map(k=>{const r=document.querySelector('.g'+k).getBoundingClientRect();return r.top-sr.top+r.height/2-30});
+  const stop=L.fail?gy[L.fail-1]:H-80,t0=performance.now(),dur=RM?10:1500+Math.random()*500;
+  (function st(t){const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;el.style.transform=`translate(${xo*e}px,${-80+(stop+80)*e}px) rotate(${xo/40*e}deg)`;
+    if(k<1)return requestAnimationFrame(st);
+    if(L.fail){const g=$('.g'+L.fail);g.classList.add('hot');setTimeout(()=>g.classList.remove('hot'),300);el.classList.add('fake');el.insertAdjacentHTML('beforeend',`<span class="tag">dropped</span><span class="stamp">${L.why}</span>`);gN[L.fail-1]++;cb++;setT();
+      const t1=performance.now(),d=Math.random()<.5?-1:1;(function f(t){const q=Math.min(1,(t-t1)/(RM?10:900));el.style.transform=`translate(${xo+d*260*q}px,${stop+40*q}px) rotate(${d*40*q}deg)`;el.style.opacity=1-q;if(q<1)requestAnimationFrame(f);else el.remove()})(t1)}
+    else{el.classList.add('real');el.insertAdjacentHTML('beforeend','<span class="tag">real buyer</span>');co++;setT();const a=advisors[turn++%4],ln=$('#ln-'+a);
+      setTimeout(()=>{el.style.transition='opacity .4s';el.style.opacity=0;setTimeout(()=>el.remove(),400);ln.insertAdjacentHTML('beforeend',`<span class="chip${Math.random()<.12?' late':''}">${L.n[0]}</span>`);const c=ln.children.length;$('#lt-'+a).textContent=c+(c===1?' buyer':' buyers')},500)}})(t0)}
+go.onclick=()=>{if(running)return;running=true;go.disabled=true;go.textContent='Checking leads';let i=0;const iv=setInterval(()=>{drop(i++);if(i>=40){clearInterval(iv);setTimeout(()=>{go.disabled=false;running=false;go.textContent="Run tomorrow's leads"},2600)}},RM?20:230)};
+const team={Sneha:{c:46,v:5,b:1},Rohan:{c:38,v:3,b:0},Imran:{c:51,v:6,b:2},Priya:{c:29,v:2,b:0}};
+function board(){$('#board').innerHTML=Object.entries(team).map(([n,s])=>`<div class="row"><span>${n}</span><span>${s.c}<div class="bar"><i style="width:${s.c/60*100}%"></i></div></span><span>${s.v}<div class="bar"><i style="width:${s.v*10}%"></i></div></span><span>${s.b}<div class="bar"><i style="width:${s.b*25}%"></i></div></span></div>`).join('')}
+board();
+const visits={Saturday:[['11:00','Kavya Iyer, 3 BHK','Sneha'],['12:30','Farhan Khan, 2 BHK','Imran'],['16:00','Ritu Nair, 3 BHK','Rohan']],Sunday:[['10:30','Arjun Mehta, 3 BHK','Priya'],['13:00','Sara Desai, 2 BHK','Imran'],['17:00','Nikhil Rao, 4 BHK','Sneha']]};
+Object.entries(visits).forEach(([d,l])=>$('#week').insertAdjacentHTML('beforeend',`<div class="day"><h4>${d}</h4>${l.map(v=>`<button class="slot" data-a="${v[2]}"><span><b>${v[0]}</b> ${v[1]}<br><span style="color:var(--mute)">with ${v[2]}</span></span><span class="st">Booked</span></button>`).join('')}</div>`));
+document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{if(s.classList.contains('done'))return;s.classList.add('done');s.querySelector('.st').textContent='Visit done';const a=s.dataset.a;team[a].v++;if(Math.random()<.35)team[a].b++;board();
+  nudge.textContent=`${a} logged a visit. The buyer gets a thank you and the brochure on WhatsApp, and a follow up lands on ${a}'s list for Tuesday.`});
+</script>
+</body>
+</html>
