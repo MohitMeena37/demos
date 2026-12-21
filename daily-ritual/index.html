@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A daily ritual, delivered. A concept for BARNAA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="cup.jpg">
+<style>
+:root{--bark:#1a120c;--bark2:#2a1d13;--gold:#f2a516;--gold2:#ffd27a;--leaf:#4f7d45;--cream:#f6ecdc;--mute:#b9a690;--line:rgba(246,236,220,.14);--disp:'Gloock',Georgia,serif;--body:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bark);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s}
+main{position:relative;z-index:2}
+#loader{position:fixed;inset:0;z-index:70;background:var(--bark);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity 1s,visibility 1s}
+#loader.done{opacity:0;visibility:hidden}#loader i{width:90px;height:90px;border-radius:50%;background:conic-gradient(var(--gold) var(--p,0%),rgba(242,165,22,.12) 0);display:block}#loader span{color:var(--mute);font-size:13px}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.top b{font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:.12em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;font-weight:600;color:var(--gold2)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(110%);transition:transform 1.2s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+h1,h2{font-family:var(--disp);font-weight:400;letter-spacing:-.015em}
+.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;gap:5vw;padding-top:14vh;padding-bottom:9vh}
+.hero h1{font-size:clamp(54px,8vw,140px);line-height:.95}.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{max-width:44ch;color:#e6d8c3;margin-top:22px;font-size:clamp(15px,1.25vw,18px)}
+.hero .pic{position:relative;border-radius:200px 200px 22px 22px;overflow:hidden;aspect-ratio:3/4;max-height:78vh;justify-self:end;width:100%}
+.hero .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);animation:kb0 2.4s cubic-bezier(.19,1,.22,1) .4s forwards}
+@keyframes kb0{to{transform:scale(1)}}
+.badge{position:absolute;left:16px;bottom:16px;background:rgba(26,18,12,.78);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:12.5px}.badge b{display:block;font-family:var(--disp);font-weight:400;font-size:18px;color:var(--gold2)}
+.statement{padding-top:20vh;padding-bottom:20vh}
+.statement p{font-family:var(--disp);font-size:clamp(32px,4.6vw,76px);line-height:1.08;max-width:21ch}
+.statement p span{opacity:.15;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--gold)}
+.statement small{display:block;margin-top:30px;color:var(--mute);font-size:13px}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.flow{height:520vh}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:11vh;width:min(440px,88vw);height:250px;z-index:2}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(40px,5vw,86px);line-height:1;margin:10px 0 14px}.step p{color:#e6d8c3;max-width:36ch}
+.stepnum{position:absolute;right:clamp(20px,4vw,56px);bottom:11vh;z-index:2;font-family:var(--disp);font-size:clamp(70px,9vw,150px);line-height:.8;color:var(--gold)}
+.lab{background:var(--cream);color:#2a1d13;padding-top:18vh;padding-bottom:16vh}
+.lab h2{font-size:clamp(42px,5.6vw,96px);line-height:.98;max-width:14ch}.lab .lead-in{color:#6c5b48;max-width:56ch;margin:18px 0 28px}
+.tabs{display:flex;gap:6px;margin-bottom:16px}.tabs button{padding:10px 16px;border-radius:99px;border:1px solid rgba(42,29,19,.2);font-weight:600;font-size:14px}.tabs button.sel{background:#2a1d13;color:var(--cream);border-color:#2a1d13}
+.panel{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.panel.on{display:grid}
+.box{background:#fff;border-radius:22px;padding:20px;border:1px solid rgba(42,29,19,.1)}
+.box h3{font-family:var(--disp);font-weight:400;font-size:24px;margin-bottom:10px}
+label{display:block;font-size:12.5px;color:#6c5b48;margin:12px 0 6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{padding:9px 14px;border-radius:12px;border:1px solid rgba(42,29,19,.18);font-size:14px}.seg button.sel{background:var(--gold);border-color:var(--gold);color:#2a1d13;font-weight:600}
+input[type=range]{width:100%;accent-color:#c98208}input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(42,29,19,.18)}
+.sum{font-size:14px}.sum .r{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(42,29,19,.1)}.sum .r:first-child{border-top:0}
+.big{font-family:var(--disp);font-size:44px;line-height:1;margin:8px 0}
+.go{width:100%;padding:14px;border-radius:14px;background:#2a1d13;color:var(--cream);font-weight:600;margin-top:12px}
+.ok{display:none;margin-top:10px;background:#fff6e2;border-radius:14px;padding:12px 14px;font-size:13.5px}.ok.show{display:block}.ok b{font-family:var(--disp);font-weight:400;font-size:20px;display:block}
+.hamp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hamp button{border:1px solid rgba(42,29,19,.15);border-radius:14px;padding:12px 10px;text-align:left;font-size:12.5px}.hamp button b{display:block;font-size:14px}.hamp button.sel{border-color:var(--gold);background:#fff6e2}
+.card{margin-top:12px;border-radius:16px;background:linear-gradient(135deg,#2a1d13,#4a321f);color:var(--cream);padding:16px;min-height:96px}.card small{color:var(--gold2);font-size:11px}.card p{font-family:var(--disp);font-size:20px;line-height:1.2;margin-top:6px}
+.team{padding-top:20vh;padding-bottom:20vh}
+.team h2{font-size:clamp(42px,5.6vw,96px);line-height:.98;max-width:15ch}
+.ship{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}.ship div{border-top:1px solid var(--gold);padding-top:12px}.ship b{font-family:var(--disp);font-weight:400;font-size:22px;display:block;margin-bottom:6px}.ship p{color:var(--mute);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:52px}
+.c2{border-radius:20px;padding:22px;border:1px solid var(--line)}.c2.us{background:var(--gold);color:#2a1d13;border-color:var(--gold)}
+.c2 h3{font-family:var(--disp);font-weight:400;font-size:26px}.c2 ul{list-style:none;margin-top:10px}.c2 li{padding:9px 0;border-top:1px solid var(--line);font-size:14px}.c2.us li{border-color:rgba(42,29,19,.2)}
+.years{height:420vh}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%)}
+.yr{flex:0 0 min(440px,78vw)}.yr b{font-family:var(--disp);font-weight:400;font-size:clamp(100px,13vw,210px);line-height:.85;color:var(--gold)}
+.yr h3{font-family:var(--disp);font-weight:400;font-size:30px;margin:12px 0 6px}.yr p{color:var(--mute);max-width:34ch;font-size:14px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px)}.years .ph{position:absolute;inset:0;opacity:.2}.years .ph img{width:100%;height:100%;object-fit:cover}
+.close{min-height:105vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,18,12,.96),rgba(26,18,12,.25) 70%)}
+.close h2{font-size:clamp(56px,9vw,160px);line-height:.95;max-width:11ch}.close h2 em{font-style:normal;color:var(--gold)}
+.close p{max-width:52ch;color:#e6d8c3;margin-top:22px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:40px;font-size:11px}
+@media (max-width:900px){.top{padding:16px 20px}.top span{display:none}
+ .hero{grid-template-columns:1fr;padding-top:76px;gap:22px;align-items:start}.hero .pic{order:-1;aspect-ratio:4/4.4;max-height:52vh;border-radius:160px 160px 18px 18px}.hero h1{font-size:50px}.hero p{font-size:15px;margin-top:14px}
+ .flow .stick::before{content:"";position:absolute;left:0;right:0;bottom:0;height:56%;background:linear-gradient(0deg,rgba(26,18,12,.96) 35%,rgba(26,18,12,0));z-index:1}
+ .steps{bottom:5vh;height:240px}.step h2{font-size:40px}.stepnum{display:none}
+ .panel{grid-template-columns:minmax(0,1fr)}.ship{grid-template-columns:repeat(2,minmax(0,1fr))}.vs{grid-template-columns:minmax(0,1fr)}.big{font-size:38px}.hamp button{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="loader"><i id="lp"></i><span>Brewing the first cup</span></div>
+<div class="top"><b>BARNAA</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div>
+      <div class="kick" style="margin-bottom:14px">Functional wellness from Assam</div>
+      <h1 class="split">A daily ritual, <em>delivered.</em></h1>
+      <p>BARNAA Curcumino is patented. The next step is making it part of someone's morning, every morning, and on every corporate gifting list in India. A concept for the store and the systems behind that.</p>
+    </div>
+    <div class="pic"><img src="cup.jpg" alt="A cup of golden turmeric drink on a dark wooden table"><div class="badge"><b>Patented in India</b>Formula and process</div></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:26px">From your posts</div>
+    <p id="state">BARNAA Curcumino <span class="m">has been granted a patent in India</span> for its plant based, naturally bio activated curcumin. At World Food India, <span class="m">genuine buyers were impressed from the very first sip.</span></p>
+    <small>Bimal Poudel, Co Founder and CEO, BARNAA</small>
+  </section>
+  <section class="pin flow" id="k-flow"><div class="stick">
+    <div class="steps">
+      <div class="step"><div class="kick">From the soil</div><h2>Grown in Assam.</h2><p>The story starts in the gardens, and the store should tell it in the first three seconds.</p></div>
+      <div class="step"><div class="kick">The science</div><h2>Bio activated, and patented.</h2><p>Why Curcumino works, shown simply, so a first time buyer trusts it before they taste it.</p></div>
+      <div class="step"><div class="kick">The ritual</div><h2>One cup, every morning.</h2><p>A subscription that arrives before the jar runs out, paused or skipped in one tap.</p></div>
+      <div class="step"><div class="kick">The gift</div><h2>On every Diwali list.</h2><p>Corporate hampers with the company's own card, ordered for 500 people in one go.</p></div>
+    </div>
+    <div class="stepnum" id="sn">01</div>
+  </div></section>
+  <section class="lab pad">
+    <div class="kick" style="color:#a06806">This part works</div>
+    <h2 class="split" style="margin-top:12px">Try the ritual and the gift.</h2>
+    <p class="lead-in">Build a monthly ritual for a family, or a corporate gift order with a company card. Sample prices, not BARNAA's real ones.</p>
+    <div class="tabs"><button class="sel" data-t="sub">Daily ritual</button><button data-t="gift">Corporate gifting</button></div>
+    <div class="panel on" id="p-sub">
+      <div class="box"><h3>Your ritual</h3>
+        <label>Cups a day</label><div class="seg" id="cups"><button>1</button><button class="sel">2</button><button>3</button></div>
+        <label>People at home</label><div class="seg" id="ppl"><button>1</button><button class="sel">2</button><button>3</button><button>4</button></div>
+        <label>Plan</label><div class="seg" id="plan"><button class="sel" data-d="0">Monthly</button><button data-d="8">Quarterly, save 8%</button><button data-d="15">Yearly, save 15%</button></div>
+      </div>
+      <div class="box"><h3>Every month</h3><div class="big" id="sp">–</div><div class="sum" id="ss"></div><button class="go" id="sgo">Start the ritual</button><div class="ok" id="sok"><b>Ritual started</b><span id="st"></span></div></div>
+    </div>
+    <div class="panel" id="p-gift">
+      <div class="box"><h3>The hamper</h3>
+        <div class="hamp" id="hamp"><button class="sel" data-p="899"><b>Morning</b>2 Curcumino, 1 tea</button><button data-p="1499"><b>Wellness</b>3 Curcumino, RTDs, tea</button><button data-p="2499"><b>Elegance</b>Full range, wooden box</button></div>
+        <label>Quantity, <span id="qv">250</span> boxes</label><input type="range" id="q" min="25" max="2000" step="25" value="250">
+        <label>Message on the card</label><input type="text" id="msg" value="Wishing your family a healthy new year">
+        <div class="card"><small>CARD PREVIEW</small><p id="cp">Wishing your family a healthy new year</p></div>
+      </div>
+      <div class="box"><h3>Your order</h3><div class="big" id="gp">–</div><div class="sum" id="gs"></div><button class="go" id="ggo">Request this order</button><div class="ok" id="gok"><b>Order requested</b><span id="gt"></span></div></div>
+    </div>
+  </section>
+  <section class="team pad">
+    <div class="kick">What we would build and run for BARNAA</div>
+    <h2 class="split" style="margin-top:12px">A tech team that grows with the brand.</h2>
+    <div class="ship">
+      <div><b>The store</b><p>A store that tells the Assam and patent story, fast on every phone.</p></div>
+      <div><b>Subscriptions</b><p>Daily rituals billed monthly, with pause, skip and reminders.</p></div>
+      <div><b>Gifting portal</b><p>Companies order hampers with their own card and a list of addresses.</p></div>
+      <div><b>Investor numbers</b><p>Repeat rate, subscribers and gifting revenue, live for your seed round.</p></div>
+    </div>
+    <div class="vs">
+      <div class="c2"><h3>Freelancers and apps</h3><ul><li>One person for the store, another for subscriptions, plugins for the rest</li><li>Nobody owns the numbers investors ask for</li><li>Gone when the work is done</li></ul></div>
+      <div class="c2 us"><h3>Your tech team, monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>Design, web, mobile and testing from the first week</li><li>A new version every week, and the code is yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="ph"><img src="hands.jpg" alt="" loading="lazy"></div>
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack">
+      <div class="yr"><b>2027</b><h3>The ritual store</h3><p>Subscribers drinking Curcumino every morning across India.</p></div>
+      <div class="yr"><b>2028</b><h3>Every gifting list</h3><p>Corporate hampers for Diwali, new year and onboarding kits.</p></div>
+      <div class="yr"><b>2029</b><h3>Shelves abroad</h3><p>Export buyers ordering from a trade portal.</p></div>
+      <div class="yr"><b>2030</b><h3>Assam's wellness name</h3><p>The patented drink the world knows Assam for, beyond tea.</p></div>
+    </div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="garden.jpg" alt="A path through a tea garden in Assam" loading="lazy"></div>
+    <h2 class="split">Beyond <em>elegance.</em></h2>
+    <p>A whole tech team monthly, for about what one senior developer costs, led by our IIT Roorkee CTO who writes the code himself. Built for BARNAA, looked after every month, and the code is yours.</p>
+    <small>A concept with sample prices and sample products. Photographs from Unsplash, not BARNAA products. Built for Bimal Poudel by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={idx:-1,prog:0,show:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.09});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.07)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split').forEach(el=>{if(!el.closest('.hero'))io.observe(el)});
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const F=$('#k-flow'),Y=$('#k-years');
+function onScroll(){const fr=F.getBoundingClientRect(),fp=prog(F),idx=fr.top<=1&&fr.bottom>=innerHeight*.5?Math.min(3,Math.floor(fp*4*.999)):-1;S.idx=idx;S.prog=fp;
+ F.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx));$('#sn').textContent='0'+(Math.max(0,idx)+1);
+ S.show=(fr.top<innerHeight&&fr.bottom>0)?1:0;$('#gl').style.opacity=fr.top<innerHeight*.6&&fr.bottom>innerHeight*.4?1:0;
+ const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.35),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+ const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+(function(){let n=0;const iv=setInterval(()=>{n+=Math.max(2,Math.ceil((100-n)/6));$('#lp').style.setProperty('--p',Math.min(n,100)+'%');if(n>=100){clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))},250)}},RM?1:45)})();
+/* lab */
+const fmt=n=>'₹ '+Math.round(n).toLocaleString('en-IN');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(o=>o.classList.toggle('sel',o===b));$('#p-sub').classList.toggle('on',b.dataset.t==='sub');$('#p-gift').classList.toggle('on',b.dataset.t==='gift')});
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(o=>o.classList.toggle('sel',o===b));cb()})}
+const val=id=>$('#'+id+' button.sel');
+function sub(){const cups=+val('cups').textContent,ppl=+val('ppl').textContent,d=+val('plan').dataset.d;const servings=cups*ppl*30;const jars=Math.ceil(servings/30);const price=jars*449*(1-d/100);
+ const nd=new Date();nd.setDate(nd.getDate()+5);const dd=nd.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+ $('#sp').textContent=fmt(price);$('#ss').innerHTML=`<div class="r"><span>Cups a month</span><b>${servings}</b></div><div class="r"><span>Jars of Curcumino, 30 cups each</span><b>${jars}</b></div><div class="r"><span>First delivery</span><b>${dd}</b></div><div class="r"><span>Reminder before the jar runs out</span><b>Day 25</b></div>`;$('#sok').classList.remove('show');return {jars,price,dd}}
+['cups','ppl','plan'].forEach(id=>seg(id,sub));sub();
+$('#sgo').onclick=()=>{const r=sub();$('#st').textContent=`${r.jars} jars every month from ${r.dd}. Pause, skip or change cups any time from WhatsApp.`;$('#sok').classList.add('show')};
+function gift(){const p=+val('hamp').dataset.p,q=+$('#q').value;$('#qv').textContent=q;const off=q>=1000?15:q>=500?10:q>=100?5:0;const each=p*(1-off/100);const tot=each*q;const days=q>=1000?12:q>=500?9:6;
+ $('#gp').textContent=fmt(tot);$('#gs').innerHTML=`<div class="r"><span>Per box</span><b>${fmt(each)}</b></div><div class="r"><span>Volume discount</span><b>${off}%</b></div><div class="r"><span>Ready to ship</span><b>${days} days</b></div><div class="r"><span>Delivery</span><b>Each address, tracked</b></div>`;$('#gok').classList.remove('show');return {q,tot,days}}
+seg('hamp',gift);$('#q').oninput=gift;$('#msg').oninput=e=>{$('#cp').textContent=e.target.value||'Your message here'};gift();
+$('#ggo').onclick=()=>{const r=gift();$('#gt').textContent=`${r.q} hampers, ${fmt(r.tot)} before GST, ready in ${r.days} days. Upload the address list and every box is tracked to the door.`;$('#gok').classList.add('show')};
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.5:2));R.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,0,10);
+const U={uT:{value:0},uRes:{value:new THREE.Vector2(innerWidth,innerHeight)},uStep:{value:0},uC:{value:new THREE.Vector2(MOB?0:.32,MOB?.19:.05)},uR:{value:MOB?.43:.62},uM:{value:new THREE.Vector2()}};
+const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:U,vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+fragmentShader:`precision highp float;uniform float uT,uStep,uR;uniform vec2 uRes,uC,uM;varying vec2 vUv;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){vec2 p=(vUv-.5)*vec2(uRes.x/uRes.y,1.)*2.;vec2 q=p-vec2(uC.x*uRes.x/uRes.y*1.6,uC.y*2.);float r=length(q);
+ vec3 bg=mix(vec3(.10,.07,.045),vec3(.16,.11,.07),smoothstep(1.8,.0,length(p-vec2(.4,.2))));
+ float cup=smoothstep(uR+.004,uR,r);float rim=smoothstep(uR+.06,uR+.01,r)*(1.-cup);
+ float a=atan(q.y,q.x);float sw=uT*(.15+uStep*.07);
+ vec2 sp=vec2(cos(a+sw+r*3.),sin(a+sw+r*3.))*r*2.2+uM*.2;
+ float w=fbm(sp*1.6+vec2(fbm(sp*1.2+uT*.08),fbm(sp*1.3-uT*.07))*2.);
+ vec3 deep=vec3(.62,.30,.02),gold=vec3(.98,.68,.12),cream=vec3(1.,.9,.62);
+ vec3 liq=mix(deep,gold,smoothstep(.25,.75,w));liq=mix(liq,cream,smoothstep(.68,.95,w)*(.35+uStep*.15));
+ if(uStep<.5){liq=mix(liq,vec3(.30,.42,.18),smoothstep(.55,.2,w)*.55);}
+ float spark=step(.985-uStep*.004,h(floor(sp*40.+uT*.3)))*smoothstep(.6,.9,w)*(uStep>.5&&uStep<1.5?1.:.25);
+ liq+=spark*vec3(1.,.95,.7);
+ float sh=smoothstep(uR*.2,uR,r);liq*=1.-.35*sh;liq+=vec3(1.,.9,.7)*pow(max(0.,1.-length(q-vec2(-uR*.4,uR*.45))/uR),6.)*.5;
+ vec3 col=mix(bg,liq,cup)+rim*vec3(.85,.78,.66)*.9;
+ col*=1.-.25*smoothstep(.5,1.6,length(p));
+ gl_FragColor=vec4(pow(col,vec3(.95)),1.);}`}));m.frustumCulled=false;scene.add(m);
+// steam
+const N=MOB?60:110;const g=new THREE.BufferGeometry();const P=new Float32Array(N*3);const D=[];for(let i=0;i<N;i++){D.push({x:(Math.random()-.5)*.5,y:Math.random(),s:.5+Math.random(),ph:Math.random()*6});}
+g.setAttribute('position',new THREE.BufferAttribute(P,3));
+const pmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uPx:{value:Math.min(devicePixelRatio,2)}},vertexShader:`uniform float uPx;varying float vA;void main(){vA=1.-position.z;gl_PointSize=(30.+position.z*40.)*uPx;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vec3(1.,.93,.8),smoothstep(.5,0.,d)*.05*vA);}`});
+const steam=new THREE.Points(g,pmat);steam.frustumCulled=false;scene.add(steam);
+const mt=new THREE.Vector2();addEventListener('pointermove',e=>mt.set(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5));
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);U.uRes.value.set(innerWidth,innerHeight)});
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!S.show)return;const t=clock.getElapsedTime();U.uT.value=t;U.uStep.value+=((Math.max(0,S.idx))-U.uStep.value)*.04;U.uM.value.lerp(mt,.04);
+ const cx=U.uC.value.x*1.6*2/ (2) ,cy=U.uC.value.y*2;
+ for(let i=0;i<N;i++){const d=D[i];d.y+=.0025*d.s;if(d.y>1)d.y=0;const k=d.y;P[i*3]=(U.uC.value.x*1.6*(innerWidth/innerHeight))/(innerWidth/innerHeight)+d.x*(.6+k)+Math.sin(t+d.ph+k*4)*.05;P[i*3+1]=U.uC.value.y*2+U.uR.value*.6+k*.9;P[i*3+2]=k}
+ g.attributes.position.needsUpdate=true;R.render(scene,cam)})();
+</script>
+</body>
+</html>
