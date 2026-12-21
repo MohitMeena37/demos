@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The context the model cannot see. A concept for Zevis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="shenzhen.jpg">
+<style>
+:root{--ink:#0f1a2b;--paper:#eef1f5;--grn:#12a372;--amb:#f5a524;--red:#e5484d;--mute:#64748b;--line:rgba(15,26,43,.12);--disp:'Sora',system-ui,sans-serif;--body:'Sora','Noto Sans SC',system-ui,sans-serif;--zh:'Noto Sans SC',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--grn);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s;background:radial-gradient(ellipse at 60% 45%,#ffffff,#e3e8ef 75%)}
+main{position:relative;z-index:2}
+#loader{position:fixed;inset:0;z-index:70;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:7vw;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+#loader.done{transform:translateY(-100%)}#loader b{font-family:var(--disp);font-weight:700;font-size:clamp(70px,14vw,210px);line-height:.85;color:var(--grn);font-variant-numeric:tabular-nums}#loader span{color:#94a3b8;font-size:13px;margin-top:10px}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.top b{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:.04em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;font-weight:600;color:var(--grn)}
+.zh{font-family:var(--zh);display:block;color:var(--mute);font-weight:500}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+h1,h2{font-family:var(--disp);font-weight:700;letter-spacing:-.04em}
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh;color:#fff}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;transform:scale(1.08);animation:kb0 2.6s cubic-bezier(.19,1,.22,1) .4s forwards}
+@keyframes kb0{to{transform:scale(1)}}.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,26,43,.96) 14%,rgba(15,26,43,.5) 55%,rgba(15,26,43,.2))}
+.hero .zh{color:#b6c2d2;font-size:clamp(18px,2vw,28px);margin-top:12px}
+.hero h1{font-size:clamp(44px,6.6vw,116px);line-height:.94;max-width:13ch}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:22px;flex-wrap:wrap}.hero p{max-width:46ch;color:#dbe2ec;font-size:clamp(15px,1.2vw,17px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:12px;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.22);background:rgba(15,26,43,.45)}
+.statement{padding-top:20vh;padding-bottom:20vh;background:var(--paper)}
+.statement p{font-family:var(--disp);font-weight:600;font-size:clamp(26px,3.4vw,56px);line-height:1.14;max-width:25ch;letter-spacing:-.03em}
+.statement p span{opacity:.14;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--grn)}
+.statement small{display:block;margin-top:30px;color:var(--mute);font-size:13px}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.flow{height:560vh}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:10vh;width:min(430px,88vw);height:270px;z-index:2}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(32px,4vw,68px);line-height:.98;margin:10px 0 4px}.step .zh{font-size:clamp(16px,1.5vw,22px);margin-bottom:12px}.step p{color:#334155;max-width:35ch}
+.nodes{position:absolute;inset:0;z-index:2;pointer-events:none}.nodes span{position:absolute;font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.85);border:1px solid var(--line);transform:translate(-50%,-160%);opacity:0;transition:opacity .5s;white-space:nowrap}.nodes span.on{opacity:1}
+.meter{position:absolute;right:clamp(20px,4vw,56px);bottom:10vh;z-index:2;text-align:right}.meter b{font-family:var(--disp);font-weight:700;font-size:clamp(52px,6vw,100px);line-height:.9;color:var(--ink);font-variant-numeric:tabular-nums;display:block}.meter span{font-size:13px;color:var(--mute)}
+.lab{background:var(--ink);color:#e7edf5;padding-top:18vh;padding-bottom:16vh}
+.lab .zh{color:#8b9bb0}
+.lab h2{font-size:clamp(38px,5vw,86px);line-height:.95;max-width:15ch}.lab .lead-in{color:#9fb0c5;max-width:60ch;margin:18px 0 30px}
+.labg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.box{background:#16243a;border-radius:14px;padding:20px;border:1px solid rgba(231,237,245,.08)}
+.box h3{font-family:var(--disp);font-weight:600;font-size:18px;margin-bottom:12px}
+.rule{padding:10px 0;border-top:1px solid rgba(231,237,245,.07)}.rule:first-of-type{border-top:0}.rule .l{display:flex;justify-content:space-between;font-size:14px}.rule b{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--grn)}
+.ctx{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px;border-radius:10px;background:#1d2e48;font-size:14px}.ctx input{width:18px;height:18px;accent-color:var(--amb)}
+.sugg{border-radius:12px;padding:14px;margin-bottom:12px}.sugg.go{background:#0f3b2d;border:1px solid #12a372}.sugg.hold{background:#3d2c0c;border:1px solid #f5a524}
+.sugg b{font-family:var(--disp);font-size:20px;display:block}.sugg p{font-size:14px;color:#cbd5e1;margin-top:4px}
+.chart{width:100%;height:auto;display:block;background:#0f1a2b;border-radius:10px;margin:6px 0 12px}
+.act{display:flex;gap:8px}.act button{flex:1;padding:10px;border-radius:10px;font-weight:600;font-size:14px;background:#e7edf5;color:#0f1a2b}.act button.alt{background:transparent;border:1px solid rgba(231,237,245,.3);color:#e7edf5}
+.log{margin-top:12px;font-size:13px;color:#9fb0c5}.log div{padding:6px 0;border-top:1px solid rgba(231,237,245,.07)}
+.team{padding-top:20vh;padding-bottom:20vh;background:var(--paper)}
+.team h2{font-size:clamp(38px,5vw,86px);line-height:.95;max-width:15ch}
+.ship{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}.ship div{border-top:2px solid var(--ink);padding-top:12px}.ship b{font-family:var(--disp);font-weight:600;font-size:17px;display:block;margin-bottom:6px}.ship p{color:var(--mute);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:52px}
+.c2{border-radius:14px;padding:22px;border:1px solid var(--line);background:#fff}.c2.us{background:var(--ink);color:#e7edf5;border-color:var(--ink)}
+.c2 h3{font-family:var(--disp);font-weight:600;font-size:19px}.c2 ul{list-style:none;margin-top:10px}.c2 li{padding:9px 0;border-top:1px solid var(--line);font-size:14px}.c2.us li{border-color:rgba(231,237,245,.14)}
+.years{height:420vh;background:#e3e8ef}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%)}
+.yr{flex:0 0 min(440px,78vw)}.yr b{font-family:var(--disp);font-weight:700;font-size:clamp(80px,10.5vw,180px);line-height:.85;color:var(--ink);letter-spacing:-.05em}.yr:last-child b{color:var(--grn)}
+.yr h3{font-family:var(--disp);font-weight:600;font-size:22px;margin:14px 0 6px}.yr p{color:#475569;max-width:34ch;font-size:14px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px)}
+.close{min-height:105vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh;color:#fff}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,26,43,.96),rgba(15,26,43,.3) 70%)}
+.close h2{font-size:clamp(44px,6.6vw,116px);line-height:.94;max-width:13ch}.close .zh{color:#b6c2d2;font-size:clamp(18px,2vw,28px);margin-top:10px}
+.close p{max-width:52ch;color:#dbe2ec;margin-top:22px;font-size:clamp(15px,1.3vw,18px)}.close small{display:block;color:#94a3b8;margin-top:40px;font-size:11px}
+@media (max-width:900px){.top{padding:16px 20px}.top span{display:none}.hero h1{font-size:44px}.hero p{font-size:15px}
+ .flow .stick::before{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(0deg,rgba(238,241,245,.98) 45%,rgba(238,241,245,0));z-index:1}
+ .steps{bottom:5vh;height:260px}.step h2{font-size:32px}.meter{bottom:calc(5vh + 266px);right:20px}.meter b{font-size:42px}.nodes span{font-size:10.5px}
+ .labg,.vs{grid-template-columns:minmax(0,1fr)}.ship{grid-template-columns:repeat(2,minmax(0,1fr))}.yr h3{font-size:20px}.close h2{font-size:46px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="loader"><b id="lc">0</b><span>Signals a day, sample</span></div>
+<div class="top"><b>ZEVIS</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="shenzhen.jpg" alt="Shenzhen skyline at dusk with red flowers in front"></div>
+    <div class="kick" style="margin-bottom:14px;color:#5ee0b0">An AI brain for e-commerce operations, China to Brazil</div>
+    <h1 class="split">The context the model cannot see.</h1>
+    <span class="zh">通用模型看不到的经营上下文</span>
+    <div class="row"><p>Stock looks healthy, so the system says spend more on ads. The operator knows the next container may be late. A concept for Zevis, where AI finds the opportunity, a person makes the call, and the real result teaches the next decision.</p><div class="kick" style="color:#5ee0b0">Scroll</div></div>
+    <div class="chips"><span>Vertical AI</span><span>Human in the loop</span><span>Outcome memory</span><span>中文 and English</span></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:26px">From your post</div>
+    <p id="state">Let AI find the opportunity, let people make the key call, <span class="m">and turn real results into the basis for the next decision.</span></p>
+    <small>Runjie Zhang, Partner and COO, on why you are building Zevis</small>
+  </section>
+  <section class="pin flow" id="k-flow"><div class="stick">
+    <div class="nodes" id="nodes"></div>
+    <div class="steps">
+      <div class="step"><div class="kick">01</div><h2>Every signal in.</h2><span class="zh">所有经营数据接入</span><p>Orders, stock, ad spend, prices and inbound shipments from every store and marketplace, in one place.</p></div>
+      <div class="step"><div class="kick">02</div><h2>The context only people know.</h2><span class="zh">只有运营知道的信息</span><p>The next container may clear customs a week late. One line from the operator changes the whole answer.</p></div>
+      <div class="step"><div class="kick">03</div><h2>AI suggests, a person decides.</h2><span class="zh">AI 建议，人来拍板</span><p>Hold the ad budget for six days, then raise it when the stock lands. The operator approves or changes it.</p></div>
+      <div class="step"><div class="kick">04</div><h2>The result becomes memory.</h2><span class="zh">真实结果成为下一次决策的依据</span><p>Extra profit from the change is measured and stored, so the next suggestion starts smarter.</p></div>
+    </div>
+    <div class="meter"><b id="mv">0</b><span id="ml">signals a day, sample</span></div>
+  </div></section>
+  <section class="lab pad">
+    <div class="kick">This part works</div>
+    <h2 class="split" style="margin-top:12px">Should we raise the ads today?</h2>
+    <span class="zh" style="margin-top:8px">今天要不要加广告预算？</span>
+    <p class="lead-in">Set the stock, daily sales, the ad increase and when the next shipment lands. Then tick the one thing only the operator knows. Sample store, sample numbers in reais.</p>
+    <div class="labg">
+      <div class="box"><h3>The store</h3>
+        <div class="rule"><div class="l"><span>Units in stock</span><b id="v1">1,200</b></div><input type="range" id="r1" min="200" max="4000" step="50" value="1200" aria-label="Units in stock"></div>
+        <div class="rule"><div class="l"><span>Units sold a day</span><b id="v2">80</b></div><input type="range" id="r2" min="10" max="300" step="5" value="80" aria-label="Units sold a day"></div>
+        <div class="rule"><div class="l"><span>Raise ad budget by</span><b id="v3">40%</b></div><input type="range" id="r3" min="0" max="150" step="5" value="40" aria-label="Ad budget increase"></div>
+        <div class="rule"><div class="l"><span>Next shipment lands in</span><b id="v4">12 days</b></div><input type="range" id="r4" min="3" max="40" step="1" value="12" aria-label="Days until shipment"></div>
+        <label class="ctx"><input type="checkbox" id="late"> The operator knows this container may be 7 days late</label>
+      </div>
+      <div class="box"><h3>Zevis</h3>
+        <div class="sugg" id="sugg"></div>
+        <svg class="chart" id="chart" viewBox="0 0 400 140" role="img" aria-label="Stock over the next days"></svg>
+        <div class="act"><button id="ok">Approve</button><button class="alt" id="no">Change it</button></div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </section>
+  <section class="team pad">
+    <div class="kick">You are looking for a technical co-founder, ideally in Shenzhen</div>
+    <h2 class="split" style="margin-top:12px">Until then, a whole tech team, paid monthly.</h2>
+    <div class="ship">
+      <div><b>Data in</b><p>Connectors for marketplaces, ads, ERP and logistics.</p></div>
+      <div><b>Decision engine</b><p>Suggestions with the reason and the expected profit.</p></div>
+      <div><b>Outcome memory</b><p>Every approved action measured and fed back.</p></div>
+      <div><b>Operator app</b><p>中文, English and Português for teams on both sides.</p></div>
+    </div>
+    <div class="vs">
+      <div class="c2"><h3>Waiting for the right co-founder</h3><ul><li>The search can take months</li><li>Zevis waits while the market moves</li><li>One person still needs a team to ship</li></ul></div>
+      <div class="c2 us"><h3>A tech team, monthly, from now</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>Backend, AI, data and web from the first week, alongside your co-founder when you find them</li><li>Paid monthly, the equity stays with your founding team, and the code is yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack">
+      <div class="yr"><b>2027</b><h3>Your own stores</h3><p>Zevis running the decisions of your China to Brazil business.</p></div>
+      <div class="yr"><b>2028</b><h3>First customers</h3><p>Cross border sellers with ten people doing the work of a hundred.</p></div>
+      <div class="yr"><b>2029</b><h3>Seller agents</h3><p>Agents that know stock and delivery, ready for buyer agents.</p></div>
+      <div class="yr"><b>2030</b><h3>A2A marketplace</h3><p>Where buyer and seller agents decide if a deal is worth doing.</p></div>
+    </div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="port.jpg" alt="A container ship at a busy port seen from above" loading="lazy"></div>
+    <h2 class="split">Ten people, the work of a hundred.</h2>
+    <span class="zh">十个人，做一百个人的生意</span>
+    <p>A whole tech team monthly, for about what one senior engineer costs, led by our IIT Roorkee CTO who writes the code himself. Zevis stays yours, and so does the code.</p>
+    <small>A concept with a sample store and sample numbers. Photographs from Unsplash. Built for Runjie Zhang by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={idx:-1,prog:0,show:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.09});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.07)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split').forEach(el=>{if(!el.closest('.hero'))io.observe(el)});
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const F=$('#k-flow'),Y=$('#k-years');
+function onScroll(){const fr=F.getBoundingClientRect(),fp=prog(F),idx=fr.top<=1&&fr.bottom>=innerHeight*.5?Math.min(3,Math.floor(fp*4*.999)):-1;S.idx=idx;S.prog=fp;
+ F.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx));
+ S.show=(fr.top<innerHeight&&fr.bottom>0)?1:0;const v=fr.top<innerHeight*.6&&fr.bottom>innerHeight*.4?1:0;$('#gl').style.opacity=v;$('#nodes').style.opacity=v;
+ const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.35),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+ const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+(function(){let n=0;const iv=setInterval(()=>{n+=Math.max(1,Math.ceil((248-n)/7));$('#lc').textContent=Math.min(n,248);if(n>=248){clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))},300)}},RM?1:55)})();
+/* lab */
+const R$=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');const LOG=[];
+function model(){const s=+$('#r1').value,d=+$('#r2').value,u=+$('#r3').value/100,e=+$('#r4').value,late=$('#late').checked,eta=e+(late?7:0);
+ const lift=1+u*.55,nd=d*lift,days=s/nd,out=Math.max(0,eta-days),margin=38,adCost=d*u*6;
+ const extraPerDay=(nd-d)*margin-adCost;const gain=Math.min(days,eta)*extraPerDay;const lost=out*nd*margin;
+ // best budget keeping 2 days buffer
+ let best=0;for(let x=0;x<=1.5;x+=.05){const n2=d*(1+x*.55);if(s/n2>=eta+2)best=x}
+ return {s,d,u,e,late,eta,nd,days,out,gain,lost,best,margin}}
+function run(){const m=model();$('#v1').textContent=m.s.toLocaleString('en-US');$('#v2').textContent=m.d;$('#v3').textContent=Math.round(m.u*100)+'%';$('#v4').textContent=m.e+' days';
+ const ok=m.out<=0;const net=m.gain-m.lost;
+ $('#sugg').className='sugg '+(ok?'go':'hold');
+ $('#sugg').innerHTML=ok?`<b>Raise it ${Math.round(m.u*100)}%</b><p>Stock lasts ${m.days.toFixed(1)} days and the shipment lands in ${m.eta}. Expected extra profit about ${R$(net)}.</p>`:`<b>Hold at ${Math.round(m.best*100)}%, not ${Math.round(m.u*100)}%</b><p>At ${Math.round(m.u*100)}% you sell out on day ${m.days.toFixed(1)} and wait ${m.out.toFixed(1)} days for stock${m.late?', because the container is late':''}. That costs about ${R$(m.lost)} in lost sales. Raise it when the stock lands.</p>`;
+ // chart
+ const W=400,H=140,maxD=Math.max(m.eta+6,20),px=x=>20+x/maxD*370,py=v=>H-18-v/m.s*(H-36);let p=`M${px(0)} ${py(m.s)}`;
+ for(let t=1;t<=maxD;t++){let v=Math.max(0,m.s-m.nd*t);if(t>=m.eta){const left=Math.max(0,m.s-m.nd*m.eta);v=left+m.s-m.nd*(t-m.eta)}p+=` L${px(t)} ${py(clamp(v,0,m.s*1.6))}`}
+ $('#chart').innerHTML=`<line x1="20" x2="390" y1="${H-18}" y2="${H-18}" stroke="#334155"/>${m.out>0?`<rect x="${px(m.days)}" y="8" width="${px(m.eta)-px(m.days)}" height="${H-26}" fill="rgba(229,72,77,.18)"/><text x="${px(m.days)+4}" y="22" fill="#fca5a5" font-size="11" font-family="Sora">sold out</text>`:''}<line x1="${px(m.eta)}" x2="${px(m.eta)}" y1="8" y2="${H-18}" stroke="#f5a524" stroke-dasharray="3 3"/><text x="${px(m.eta)-4}" y="${H-24}" fill="#f5a524" font-size="11" text-anchor="end" font-family="Sora">shipment</text><path d="${p}" fill="none" stroke="#12a372" stroke-width="2.5"/><text x="22" y="${H-4}" fill="#64748b" font-size="10" font-family="Sora">today</text><text x="388" y="${H-4}" fill="#64748b" font-size="10" text-anchor="end" font-family="Sora">day ${maxD}</text>`}
+['r1','r2','r3','r4'].forEach(id=>$('#'+id).addEventListener('input',run));$('#late').addEventListener('change',run);
+function log(t){LOG.unshift(t);$('#log').innerHTML=LOG.slice(0,3).map(x=>`<div>${x}</div>`).join('')}
+$('#ok').onclick=()=>{const m=model();log(m.out>0?`Approved. Budget held at ${Math.round(m.best*100)}%. Result will be measured on day ${m.eta} and saved for next time.`:`Approved. Budget up ${Math.round(m.u*100)}%. Extra profit will be measured and saved.`)};
+$('#no').onclick=()=>{log('Changed by the operator. Zevis stores the reason with the result, so it learns this context.')};
+run();log('Last month: a late container in São Paulo cost 6 days of sales. Saved as context.');
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.6:2));R.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(MOB?48:36,innerWidth/innerHeight,.1,100);
+function place(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(MOB){cam.position.set(0,1.2,13);cam.lookAt(0,-1.4,0)}else{cam.position.set(-2.6,.6,11.5);cam.lookAt(-2.6,0,0)}}place();
+scene.add(new THREE.HemisphereLight(0xffffff,0xc9d3df,1.4));const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(3,5,6);scene.add(dl);
+const grp=new THREE.Group();grp.position.set(MOB?0:.9,MOB?.6:.5,0);scene.add(grp);
+const NODES=[['Orders',[-2.2,1.3,0],0],['Stock',[-2.4,-.2,.4],0],['Ad spend',[-1.8,-1.5,-.3],0],['Prices',[-.6,1.9,-.5],0],['Shipment',[-.4,-2,.6],1],['Zevis',[.6,0,0],2],['Operator',[2.3,.9,.3],3],['Result',[2.1,-1.1,-.2],4]];
+const M=[];const mk=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.35,metalness:.1,emissive:c,emissiveIntensity:.05});
+NODES.forEach(n=>{const r=n[2]===2?.42:.2;const m=new THREE.Mesh(new THREE.SphereGeometry(r,40,30),mk(n[2]===2?0x0f1a2b:0xb8c4d4));m.position.set(...n[1]);grp.add(m);M.push(m)});
+const E=[[0,5],[1,5],[2,5],[3,5],[4,5],[5,6],[6,7],[7,5]];const lineM=new THREE.LineBasicMaterial({color:0x94a3b8,transparent:true,opacity:.6});
+const curves=E.map(([a,b])=>{const pa=M[a].position,pb=M[b].position;const mid=pa.clone().add(pb).multiplyScalar(.5);mid.z+=.6;mid.y+=(a===7?-.8:.2);const c=new THREE.QuadraticBezierCurve3(pa.clone(),mid,pb.clone());grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(c.getPoints(40)),lineM));return c});
+const PULSE=[];curves.forEach((c,i)=>{for(let k=0;k<3;k++){const p=new THREE.Mesh(new THREE.SphereGeometry(.06,12,10),new THREE.MeshBasicMaterial({color:0x12a372}));grp.add(p);PULSE.push({p,c,i,t:k/3})}});
+const labels=document.getElementById('nodes');NODES.forEach((n,i)=>{const s=document.createElement('span');s.textContent=n[0];labels.appendChild(s)});
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);place()});
+const clock=new THREE.Clock();let cnt=0;const v=new THREE.Vector3();
+const G=new THREE.Color(0x12a372),A=new THREE.Color(0xf5a524),B=new THREE.Color(0xb8c4d4),INK=new THREE.Color(0x0f1a2b),BL=new THREE.Color(0x3b82f6);
+(function loop(){requestAnimationFrame(loop);if(!S.show)return;const t=clock.getElapsedTime(),idx=Math.max(0,S.idx);
+ M.forEach((m,i)=>{const role=NODES[i][2];let c=B;if(role===0&&idx>=0)c=G;if(role===1)c=idx>=1?A:B;if(role===2)c=INK;if(role===3)c=idx>=2?BL:B;if(role===4)c=idx>=3?G:B;m.material.color.lerp(c,.06);m.material.emissive.copy(m.material.color);
+  const pulse=(role===1&&idx===1)||(role===3&&idx===2)||(role===4&&idx===3)?1+.12*Math.sin(t*5):1;m.scale.setScalar((role===2?1+(idx>=3?.25:0):1)*pulse)});
+ PULSE.forEach(o=>{const active=(o.i<=4&&true)&&(o.i!==4||idx>=1)||(o.i===5&&idx>=2)||(o.i>=6&&idx>=3);o.p.visible=active&&(o.i<5||idx>=2);if(o.i>=6)o.p.visible=idx>=3;o.t=(o.t+.006)%1;o.c.getPoint(o.t,v);o.p.position.copy(v);o.p.material.color.copy(o.i===4?A:o.i>=5?BL:G)});
+ grp.rotation.y=Math.sin(t*.25)*.25;grp.updateMatrixWorld();
+ labels.querySelectorAll('span').forEach((s,i)=>{M[i].getWorldPosition(v);v.project(cam);s.style.left=((v.x+1)/2*innerWidth)+'px';s.style.top=((1-v.y)/2*innerHeight)+'px';const role=NODES[i][2];s.classList.toggle('on',S.idx>=0&&(role===0||role===2||(role===1&&idx>=1)||(role===3&&idx>=2)||(role===4&&idx>=3)))});
+ const tgt=[248,1,6,412][idx];cnt+=(tgt-cnt)*.08;document.getElementById('mv').textContent=(idx===3?'R$ ':'')+Math.round(cnt).toLocaleString('pt-BR');
+ document.getElementById('ml').textContent=['signals a day, sample','late container, known to one person','days to hold the budget','profit kept, measured, sample'][idx];
+ R.render(scene,cam)})();
+</script>
+</body>
+</html>
