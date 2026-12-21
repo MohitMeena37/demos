@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ground slowly, on purpose. A concept for Nimadi Farms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="spices.jpg">
+<style>
+:root{--ink:#24170f;--ink2:#33231a;--tur:#e7a817;--chil:#c8402a;--atta:#e8dcc3;--pale:#f6efe2;--mute:#a8957f;--line:rgba(246,239,226,.14);--disp:'Young Serif',Georgia,serif;--body:'Karla',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--pale);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--tur);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s;background:radial-gradient(ellipse at 60% 40%,#3e2a1c,#1c120b 72%)}
+main{position:relative;z-index:2}
+#loader{position:fixed;inset:0;z-index:70;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:7vw;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+#loader.done{transform:translateY(-100%)}#loader b{font-family:var(--disp);font-weight:400;font-size:clamp(70px,14vw,210px);line-height:.85;color:var(--tur);font-variant-numeric:tabular-nums}#loader span{color:var(--mute);font-size:14px;margin-top:10px}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.top b{font-family:var(--disp);font-weight:400;font-size:19px}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:14px;font-weight:700;color:var(--tur)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.05em}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+h1,h2{font-family:var(--disp);font-weight:400;letter-spacing:-.02em}
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scale(1.08);animation:kb0 2.6s cubic-bezier(.19,1,.22,1) .4s forwards}
+@keyframes kb0{to{transform:scale(1)}}.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(36,23,15,.97) 14%,rgba(36,23,15,.6) 55%,rgba(36,23,15,.3))}
+.hero h1{font-size:clamp(50px,7.6vw,132px);line-height:.95;max-width:11ch}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:22px;flex-wrap:wrap}.hero p{max-width:46ch;color:#eadfcd;font-size:clamp(16px,1.25vw,18px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:13px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:rgba(36,23,15,.5)}
+.statement{padding-top:20vh;padding-bottom:20vh;background:var(--ink)}
+.statement p{font-family:var(--disp);font-size:clamp(28px,3.8vw,64px);line-height:1.12;max-width:23ch}
+.statement p span{opacity:.15;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--tur)}
+.statement small{display:block;margin-top:30px;color:var(--mute);font-size:14px}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.flow{height:560vh}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:10vh;width:min(420px,88vw);height:250px;z-index:2}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(36px,4.4vw,76px);line-height:1;margin:10px 0 14px}.step p{color:#e3d6c2;max-width:34ch}
+.meter{position:absolute;right:clamp(20px,4vw,56px);bottom:10vh;z-index:2;text-align:right}.meter b{font-family:var(--disp);font-size:clamp(56px,6.4vw,108px);line-height:.9;color:var(--tur);font-variant-numeric:tabular-nums;display:block}.meter span{font-size:14px;color:var(--mute)}
+.lab{background:var(--pale);color:var(--ink);padding-top:18vh;padding-bottom:16vh}
+.lab .kick{color:#9a6a00}
+.lab h2{font-size:clamp(40px,5.2vw,90px);line-height:.98;max-width:14ch}.lab .lead-in{color:#6b5a48;max-width:58ch;margin:18px 0 30px}
+.labg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.box{background:#fffaf1;border-radius:16px;padding:20px;border:1px solid rgba(36,23,15,.1)}
+.box h3{font-family:var(--disp);font-size:21px;margin-bottom:12px;font-weight:400}
+.rule .l{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}.rule b{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#b77d00}
+.st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.st button{text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(36,23,15,.15);font-size:14px}.st button small{display:block;color:#7c6a56;font-size:12px}.st button.sel{background:var(--ink);color:var(--pale);border-color:var(--ink)}.st button.sel small{color:#cdbca5}
+.box ul{list-style:none}.box li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(36,23,15,.08);font-size:15px}.box li b{font-weight:700;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 16px}.tot b{font-family:var(--disp);font-size:38px;font-weight:400}
+.batch{border:1.5px dashed #b77d00;border-radius:14px;padding:14px;background:#fff6e0;font-size:14px}.batch .h{display:flex;justify-content:space-between;margin-bottom:6px}.batch .h b{font-family:var(--disp);font-weight:400;font-size:18px}.batch div.r{display:flex;justify-content:space-between;padding:3px 0}
+.bsel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.bsel button{font-size:12.5px;padding:5px 10px;border-radius:99px;border:1px solid rgba(36,23,15,.18)}.bsel button.sel{background:#b77d00;color:#fff;border-color:#b77d00}
+.team{padding-top:20vh;padding-bottom:20vh}
+.team h2{font-size:clamp(40px,5.2vw,90px);line-height:.98;max-width:15ch}
+.ship{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}.ship div{border-top:1px solid var(--tur);padding-top:12px}.ship b{font-family:var(--disp);font-weight:400;font-size:20px;display:block;margin-bottom:6px}.ship p{color:var(--mute);font-size:15px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:52px}
+.c2{border-radius:16px;padding:22px;border:1px solid var(--line)}.c2.us{background:var(--tur);color:var(--ink);border-color:var(--tur)}
+.c2 h3{font-family:var(--disp);font-weight:400;font-size:22px}.c2 ul{list-style:none;margin-top:10px}.c2 li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}.c2.us li{border-color:rgba(36,23,15,.2)}
+.years{height:420vh}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%)}
+.yr{flex:0 0 min(440px,78vw)}.yr b{font-family:var(--disp);font-size:clamp(84px,11vw,190px);line-height:.85;color:var(--tur);font-weight:400}
+.yr h3{font-family:var(--disp);font-weight:400;font-size:25px;margin:14px 0 6px}.yr p{color:var(--mute);max-width:34ch;font-size:15px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px)}
+.close{min-height:105vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(36,23,15,.96),rgba(36,23,15,.35) 70%)}
+.close h2{font-size:clamp(50px,7.6vw,132px);line-height:.95;max-width:12ch}
+.close p{max-width:52ch;color:#eadfcd;margin-top:22px;font-size:clamp(16px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:40px;font-size:11px}
+@media (max-width:900px){.top{padding:16px 20px}.top span{display:none}.hero h1{font-size:52px}.hero p{font-size:16px}
+ .flow .stick::before{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(28,18,11,.97) 45%,rgba(28,18,11,0));z-index:1}
+ .steps{bottom:5vh;height:230px}.step h2{font-size:38px}.meter{bottom:calc(5vh + 236px);right:20px}.meter b{font-size:48px}
+ .labg,.vs{grid-template-columns:minmax(0,1fr)}.ship{grid-template-columns:repeat(2,minmax(0,1fr))}.yr h3{font-size:21px}.close h2{font-size:54px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="loader"><b id="lc">0</b><span>Turns of the stone a minute, slow on purpose</span></div>
+<div class="top"><b>Nimadi Farms</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="spices.jpg" alt="Turmeric roots, coriander seeds and cinnamon in baskets"></div>
+    <div class="kick" style="margin-bottom:14px">Stone ground, wood pressed, Desi Cow A2 ghee</div>
+    <h1 class="split">Ground slowly, on purpose.</h1>
+    <div class="row"><p>A store where the jar tells you where the grain came from, when the stone ground it and how hot it got, and where a family's whole month of staples arrives on its own. A concept for Nimadi Farms.</p><div class="kick">Scroll</div></div>
+    <div class="chips"><span>Online store</span><span>Monthly kitchen plan</span><span>Batch story on every jar</span><span>Made in Nimar</span></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:26px">From your profile</div>
+    <p id="state">We were upgrading apps every year, <span class="m">but downgrading the food on our plates.</span></p>
+    <small>Ibrahim Adil, founder and chief farmer, Nimadi Farms</small>
+  </section>
+  <section class="pin flow" id="k-flow"><div class="stick">
+    <div class="steps">
+      <div class="step"><div class="kick">The grain</div><h2>It starts in Nimar.</h2><p>Wheat, turmeric and chilli from farms you know by name, logged when they come in.</p></div>
+      <div class="step"><div class="kick">The stone</div><h2>Slow, so it stays cool.</h2><p>The stone turns slowly and the flour stays cool, so the oils and aroma stay in. The speed is the point.</p></div>
+      <div class="step"><div class="kick">The jar</div><h2>Every batch has a story.</h2><p>Grind date, stone temperature and source farm printed on the jar and one scan away on the store.</p></div>
+      <div class="step"><div class="kick">The kitchen</div><h2>The month arrives on its own.</h2><p>Atta, oils, ghee and spices sized to the family, delivered before the dabba runs empty.</p></div>
+    </div>
+    <div class="meter"><b id="mv">0</b><span id="ml">kg of grain in today, sample</span></div>
+  </div></section>
+  <section class="lab pad">
+    <div class="kick">This part works</div>
+    <h2 class="split" style="margin-top:12px">Plan a family's month.</h2>
+    <p class="lead-in">Set the family size and pick the staples. The plan sizes the month, shows the price and the batch each jar comes from. Sample quantities, sample prices and sample batches.</p>
+    <div class="labg">
+      <div class="box"><h3>Your kitchen</h3>
+        <div class="rule"><div class="l"><span>People eating at home</span><b id="pv">4</b></div><input type="range" id="pp" min="1" max="10" step="1" value="4" aria-label="People"></div>
+        <div class="st" id="st"></div>
+      </div>
+      <div class="box"><h3>Your monthly box</h3>
+        <ul id="list"></ul>
+        <div class="tot"><span>A month, delivered</span><b id="tot">–</b></div>
+        <div class="bsel" id="bsel"></div>
+        <div class="batch" id="batch"></div>
+      </div>
+    </div>
+  </section>
+  <section class="team pad">
+    <div class="kick">You are raising your pre-seed</div>
+    <h2 class="split" style="margin-top:12px">A tech team, paid monthly, while you farm.</h2>
+    <div class="ship">
+      <div><b>The store</b><p>Fast on phones, UPI and cash on delivery, in Hindi and English.</p></div>
+      <div><b>Monthly plans</b><p>Subscriptions that pause, skip and resize with the family.</p></div>
+      <div><b>Batch records</b><p>Grind dates and sources logged at the mill and shown on each jar.</p></div>
+      <div><b>Operations</b><p>Stock, dispatch and reorders, so freshness never slips.</p></div>
+    </div>
+    <div class="vs">
+      <div class="c2"><h3>Building it yourself</h3><ul><li>You know tech, but every hour on code is an hour away from the soil and investors</li><li>Hiring a team before the round closes is hard</li><li>Freelancers come and go</li></ul></div>
+      <div class="c2 us"><h3>Your tech team, monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>Web, mobile, payments and testing from the first week</li><li>One monthly price, the equity stays with you, and the code is yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack">
+      <div class="yr"><b>2027</b><h3>Indore kitchens</h3><p>The first families on a monthly plan.</p></div>
+      <div class="yr"><b>2028</b><h3>Metros</h3><p>Delhi, Mumbai and Bengaluru, shipped fresh from the mill.</p></div>
+      <div class="yr"><b>2029</b><h3>Farmers on the label</h3><p>Every farm named, paid better for slow grown grain.</p></div>
+      <div class="yr"><b>2030</b><h3>Trusted staples</h3><p>The atta, oil and ghee India trusts again.</p></div>
+    </div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="chilli.jpg" alt="Dried red chillies in a jute sack" loading="lazy"></div>
+    <h2 class="split">Food that carries its story.</h2>
+    <p>A whole tech team monthly, for about what one senior developer costs, led by our IIT Roorkee CTO who writes the code himself. You keep the equity of Nimadi Farms, and the code is yours.</p>
+    <small>A concept with sample quantities, sample prices and sample batches. Photographs from Unsplash. Built for Ibrahim Adil by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={idx:-1,prog:0,show:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.09});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.07)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split').forEach(el=>{if(!el.closest('.hero'))io.observe(el)});
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const F=$('#k-flow'),Y=$('#k-years');
+function onScroll(){const fr=F.getBoundingClientRect(),fp=prog(F),idx=fr.top<=1&&fr.bottom>=innerHeight*.5?Math.min(3,Math.floor(fp*4*.999)):-1;S.idx=idx;S.prog=fp;
+ F.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx));
+ S.show=(fr.top<innerHeight&&fr.bottom>0)?1:0;$('#gl').style.opacity=fr.top<innerHeight*.6&&fr.bottom>innerHeight*.4?1:0;
+ const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.35),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+ const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+(function(){let n=0;const iv=setInterval(()=>{n+=1;$('#lc').textContent=n;if(n>=72){clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))},300)}},RM?1:20)})();
+/* lab */
+const ST=[['Stone ground atta','kg',5,62,'Wheat, Khargone','34°C'],['Wood pressed groundnut oil','L',.9,340,'Groundnut, Barwani','below 45°C'],['Desi Cow A2 ghee','g',150,2.4,'Bilona, Nimar','slow simmered'],['Turmeric powder','g',60,.9,'Turmeric, Khandwa','31°C'],['Red chilli powder','g',70,.8,'Chilli, Nimar','33°C'],['Coriander powder','g',70,.6,'Coriander, Khargone','32°C']];
+const on=[1,1,1,1,1,0];
+ST.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`${s[0]}<small>${s[4]}</small>`;if(on[i])b.className='sel';b.onclick=()=>{on[i]=on[i]?0:1;b.classList.toggle('sel',!!on[i]);run()};$('#st').appendChild(b)});
+let pick=0;
+function q(s,p){const v=s[2]*p;return s[1]==='g'?Math.ceil(v/50)*50:Math.ceil(v*2)/2}
+function run(){const p=+$('#pp').value;$('#pv').textContent=p;let tot=0;const rows=[];
+ ST.forEach((s,i)=>{if(!on[i])return;const v=q(s,p),price=s[1]==='g'?v*s[3]:v*s[3];tot+=price;rows.push(`<li><span>${s[0]}</span><b>${s[1]==='g'?(v>=1000?(v/1000).toFixed(1)+' kg':v+' g'):v+' '+s[1]} · ₹ ${Math.round(price).toLocaleString('en-IN')}</b></li>`)});
+ $('#list').innerHTML=rows.join('')||'<li><span>Pick a staple</span><b></b></li>';$('#tot').textContent='₹ '+Math.round(tot).toLocaleString('en-IN');
+ const sel=ST.map((s,i)=>i).filter(i=>on[i]);if(!sel.includes(pick))pick=sel[0]??0;
+ $('#bsel').innerHTML=sel.map(i=>`<button data-i="${i}" class="${i===pick?'sel':''}">${ST[i][0].split(' ').slice(-2).join(' ')}</button>`).join('');
+ document.querySelectorAll('#bsel button').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;run()});
+ const s=ST[pick],d=new Date();d.setDate(d.getDate()-((pick*3)%9+2));const ds=d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+ $('#batch').innerHTML=sel.length?`<div class="h"><b>Batch NF-${String(2412+pick*7).padStart(5,'0')}</b><span>${s[0]}</span></div><div class="r"><span>Source</span><b>${s[4]}</b></div><div class="r"><span>${pick===2?'Made':'Ground'} on</span><b>${ds}</b></div><div class="r"><span>${pick===1?'Press temperature':pick===2?'Method':'Stone temperature'}</span><b>${s[5]}</b></div><div class="r"><span>Preservatives</span><b>None</b></div>`:''}
+$('#pp').addEventListener('input',run);run();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.6:2));R.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(MOB?44:34,innerWidth/innerHeight,.1,100);
+function place(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(MOB){cam.position.set(0,3.4,10.5);cam.lookAt(0,-1.4,0)}else{cam.position.set(-3,3,12.5);cam.lookAt(-3,-.3,0)}}place();
+scene.add(new THREE.HemisphereLight(0xfff1dc,0x2a1a10,1.1));const dl=new THREE.DirectionalLight(0xffe2b0,2.2);dl.position.set(-3,6,4);scene.add(dl);
+const grp=new THREE.Group();grp.position.set(MOB?0:1.3,MOB?.3:.1,0);scene.add(grp);
+// stone texture
+const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.fillStyle='#5e564d';g.fillRect(0,0,256,256);for(let i=0;i<5000;i++){const v=70+Math.random()*70|0;g.fillStyle=`rgba(${v},${v-6},${v-14},.5)`;g.fillRect(Math.random()*256,Math.random()*256,1.6,1.6)}
+const tx=new THREE.CanvasTexture(cv);const stoneM=new THREE.MeshStandardMaterial({map:tx,roughness:.95});
+const lower=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.3,.45,64),stoneM);lower.position.y=-.3;grp.add(lower);
+const upper=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.22,.42,64),stoneM);upper.position.y=.16;grp.add(upper);
+const hole=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.44,24),new THREE.MeshStandardMaterial({color:0x1c120b}));hole.position.y=.17;grp.add(hole);
+const handle=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.7,12),new THREE.MeshStandardMaterial({color:0x6b4426,roughness:.8}));handle.position.set(.95,.6,0);upper.add(handle);handle.position.y=.45;
+const tray=new THREE.Mesh(new THREE.CylinderGeometry(1.75,1.75,.08,64),new THREE.MeshStandardMaterial({color:0x5a3a22,roughness:.9}));tray.position.y=-.56;grp.add(tray);
+// particles: grain falling in, flour out
+const N=MOB?700:1100;const geo=new THREE.BufferGeometry();const P=new Float32Array(N*3),C=new Float32Array(N*3);geo.setAttribute('position',new THREE.BufferAttribute(P,3));geo.setAttribute('color',new THREE.BufferAttribute(C,3));
+const pm=new THREE.PointsMaterial({size:MOB?.05:.045,vertexColors:true,transparent:true,opacity:.95,depthWrite:false});grp.add(new THREE.Points(geo,pm));
+const D=[];for(let i=0;i<N;i++)D.push({ph:i<N*.35?0:1,t:Math.random(),a:Math.random()*Math.PI*2,r:Math.random(),sp:.004+Math.random()*.006});
+const COL=[new THREE.Color(0xe8dcc3),new THREE.Color(0xe8dcc3),new THREE.Color(0xe7a817),new THREE.Color(0xc8402a)];const GR=new THREE.Color(0xc9a46a);
+// jars for step 4
+const jars=[];const jarM=c=>new THREE.MeshStandardMaterial({color:c,roughness:.35,transparent:true,opacity:.92});
+[[0xe8dcc3,-1.6],[0xe7a817,-.55],[0xc8402a,.55],[0xf1c75a,1.6]].forEach((j,i)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.8,32),jarM(j[0]));const lid=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.12,32),new THREE.MeshStandardMaterial({color:0x6b4426}));lid.position.y=.46;m.add(lid);m.position.set(j[1],-3,1.4);m.scale.setScalar(.001);grp.add(m);jars.push(m)});
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);place()});
+const clock=new THREE.Clock();let cnt=0,spin=0;
+(function loop(){requestAnimationFrame(loop);if(!S.show)return;const t=clock.getElapsedTime(),idx=Math.max(0,S.idx);
+ spin+=idx>=1?.006:.002;upper.rotation.y=spin;
+ const fc=COL[idx];
+ for(let i=0;i<N;i++){const d=D[i];d.t+=d.sp*(idx===0?.8:1);if(d.t>1){d.t=0;d.a=Math.random()*Math.PI*2;d.r=Math.random()}
+  let x,y,z,col;
+  if(d.ph===0){x=(Math.random()-.5)*.02+Math.sin(d.a)*.08*d.r;z=Math.cos(d.a)*.08*d.r;y=2.6-d.t*2.3;col=GR}
+  else{const rr=1.28+d.t*(.35+d.r*.25),a=d.a+spin*2;x=Math.cos(a)*rr;z=Math.sin(a)*rr;y=-.08-Math.pow(d.t,1.6)*.45;col=idx>=1?fc:GR}
+  if(idx===3&&d.ph===1){const j=jars[i%4].position;const k=ease(Math.min(1,d.t*1.2));x=x*(1-k)+j.x*k;y=y*(1-k)+(j.y+.1)*k;z=z*(1-k)+j.z*k}
+  P[i*3]=x;P[i*3+1]=y;P[i*3+2]=z;C[i*3]=col.r;C[i*3+1]=col.g;C[i*3+2]=col.b}
+ geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;
+ jars.forEach((j,i)=>{const s=idx>=2?1:.001;j.scale.setScalar(j.scale.x+(s-j.scale.x)*.07);j.position.y+=((idx>=2?-1.05:-3)-j.position.y)*.07;j.rotation.y=t*.3+i});
+ grp.rotation.y=Math.sin(t*.2)*.1;grp.rotation.x=.12;
+ const tgt=[480,72,34,1][idx];cnt+=(tgt-cnt)*.08;document.getElementById('mv').textContent=Math.round(cnt)+(idx===2?'°C':'');
+ document.getElementById('ml').textContent=['kg of grain in today, sample','turns a minute, sample','at the stone, sample','box a month, sized to the family'][idx];
+ R.render(scene,cam)})();
+</script>
+</body>
+</html>
