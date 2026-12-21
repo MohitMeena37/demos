@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BizMeals AI desk, every call answered. A working concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Fragment+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="night.jpg">
+<style>
+:root{--bg:#0d0d0f;--bg2:#17171b;--line:rgba(255,255,255,.1);--sig:#ff6b2c;--sig2:#ffb08a;--cool:#8fd3ff;--ok:#6be3a4;--paper:#f2f0ec;--mute:#9a979f;--disp:'Familjen Grotesk',system-ui,sans-serif;--mono:'Fragment Mono',ui-monospace,monospace;--body:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid var(--sig);outline-offset:3px;border-radius:8px}
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(3%,-4%)}50%{transform:translate(-5%,2%)}75%{transform:translate(4%,5%)}}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;transition:opacity .6s}
+main{position:relative;z-index:1}
+#loader{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;align-items:flex-end;padding:6vw;transition:clip-path 1.1s cubic-bezier(.77,0,.18,1)}
+#loader.done{clip-path:inset(0 0 100% 0)}#loader b{font-family:var(--disp);font-size:clamp(90px,16vw,240px);line-height:.85;color:var(--sig)}#loader span{font-family:var(--mono);font-size:12px;color:var(--mute);margin-left:20px}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);pointer-events:none}
+.top b{font-family:var(--disp);font-size:20px;font-weight:700}.top b i{font-style:normal;color:var(--sig)}.top span{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.bar{position:fixed;left:0;bottom:0;height:2px;background:var(--sig);z-index:41;width:0}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-family:var(--mono);font-size:11px;color:var(--sig2);letter-spacing:.04em}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+.hero{height:170vh}.hero .stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:10vh}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(56px,10vw,184px);line-height:.88;letter-spacing:-.04em;max-width:10ch}
+.hero h1 em{font-style:normal;color:var(--sig)}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:26px;flex-wrap:wrap}
+.hero p{max-width:42ch;color:#d4d1d6;font-size:clamp(15px,1.25vw,18px)}
+.live{font-family:var(--mono);font-size:12px;color:var(--mute);text-align:right;line-height:1.8}.live b{color:var(--ok);font-weight:400}
+.statement{background:var(--bg);padding-top:22vh;padding-bottom:20vh}
+.statement p{font-family:var(--disp);font-weight:700;font-size:clamp(34px,5vw,84px);line-height:1;letter-spacing:-.035em;max-width:19ch}
+.statement p span{opacity:.12;transition:opacity .25s}.statement p span.lit{opacity:1}.statement .m{color:var(--sig)}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.call{height:500vh}
+.call .photo{position:absolute;inset:0}.call .photo img{width:100%;height:100%;object-fit:cover;opacity:.3;filter:grayscale(1)}
+.call .stick::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,15,.8),rgba(13,13,15,0) 45%,rgba(13,13,15,.5));pointer-events:none;z-index:1}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:10vh;width:min(500px,88vw);height:250px;z-index:3}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step h2{font-family:var(--disp);font-weight:700;font-size:clamp(40px,5.2vw,90px);line-height:.92;letter-spacing:-.04em;margin:10px 0 14px}.step p{color:#d4d1d6;max-width:40ch}
+.trans{position:absolute;right:clamp(20px,7vw,120px);top:50%;transform:translateY(-50%);width:min(440px,90vw);z-index:3;display:flex;flex-direction:column;gap:10px}
+.msg{padding:12px 14px;border-radius:16px;font-size:14px;max-width:88%;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .6s}
+.msg.in{opacity:1;transform:none}
+.msg small{display:block;font-family:var(--mono);font-size:10px;color:var(--mute);margin-bottom:3px}
+.msg.ai{background:rgba(255,107,44,.14);border:1px solid rgba(255,107,44,.35);align-self:flex-start}
+.msg.cu{background:rgba(255,255,255,.07);border:1px solid var(--line);align-self:flex-end}
+.msg.sys{background:rgba(107,227,164,.1);border:1px solid rgba(107,227,164,.35);align-self:center;font-family:var(--mono);font-size:11.5px;max-width:100%}
+.desk{background:var(--paper);color:#151418;padding-top:18vh;padding-bottom:16vh}
+.desk h2,.saas h2,.team h2{font-family:var(--disp);font-weight:700;font-size:clamp(44px,6vw,104px);line-height:.9;letter-spacing:-.045em;max-width:14ch}
+.desk .lead-in{color:#5e5b63;max-width:54ch;margin:18px 0 34px}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.pan{border-radius:24px;background:#151418;color:var(--paper);padding:20px}
+.pan h3{font-family:var(--disp);font-weight:700;font-size:22px}
+.pan p.m{color:var(--mute);font-size:13px}
+.queue{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:14px}
+.queue i{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.07);transition:background .3s,transform .3s}
+.queue i.ai{background:var(--sig)}.queue i.hu{background:var(--cool)}.queue i.lead{background:var(--ok)}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.kp div{background:rgba(255,255,255,.05);border-radius:14px;padding:10px 12px}.kp b{display:block;font-family:var(--disp);font-size:28px;line-height:1}.kp span{font-family:var(--mono);font-size:10px;color:var(--mute)}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px}
+.ctrl input{accent-color:var(--sig);width:180px}
+.btn{padding:11px 16px;border-radius:99px;border:1px solid var(--line);font-size:13px}.btn.p{background:var(--sig);color:#250c00;border-color:var(--sig);font-weight:600}
+.log{font-family:var(--mono);font-size:11.5px;height:300px;overflow:hidden;margin-top:12px;color:#d4d1d6}
+.log div{padding:5px 0;border-bottom:1px solid var(--line);animation:fi .4s}.log .a{color:var(--sig2)}.log .h{color:var(--cool)}.log .l{color:var(--ok)}
+@keyframes fi{from{opacity:0;transform:translateY(-6px)}}
+.saas{background:var(--bg);padding-top:20vh;padding-bottom:18vh}
+.saas .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:40px}
+.reveal{overflow:hidden;clip-path:inset(18% 0 18% 0);transition:clip-path 1.4s cubic-bezier(.19,1,.22,1);height:min(70vh,620px)}.reveal.in{clip-path:inset(0)}
+.reveal img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.8s cubic-bezier(.19,1,.22,1)}.reveal.in img{transform:scale(1)}
+.clients .c{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.clients .c:last-child{border-bottom:1px solid var(--line)}
+.clients b{font-family:var(--disp);font-size:22px}.clients span{font-family:var(--mono);font-size:12px;color:var(--mute)}.clients em{font-style:normal;color:var(--ok);font-family:var(--mono);font-size:12px}
+.team{background:var(--paper);color:#151418;padding-top:20vh;padding-bottom:20vh}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;margin-top:50px}
+.card{border-radius:24px;padding:24px;border:1px solid rgba(0,0,0,.12);background:#fff}.card.us{background:#151418;color:var(--paper);border-color:#151418}
+.card h3{font-family:var(--disp);font-weight:700;font-size:24px}.card ul{list-style:none;margin-top:12px}.card li{padding:9px 0;border-top:1px solid rgba(0,0,0,.08);font-size:14px}.card.us li{border-color:var(--line)}
+.years{height:440vh;background:var(--bg)}
+.ytrack{position:absolute;top:50%;left:0;display:flex;gap:5vw;padding:0 10vw;transform:translateY(-50%)}
+.yr{flex:0 0 min(460px,78vw);border-top:1px solid var(--sig);padding-top:20px}.yr b{font-family:var(--disp);font-weight:700;font-size:clamp(80px,10vw,170px);line-height:.85;letter-spacing:-.05em;color:var(--sig)}
+.yr h3{font-family:var(--disp);font-weight:700;font-size:28px;margin:14px 0 6px;letter-spacing:-.02em}.yr p{color:var(--mute);max-width:34ch;font-size:14px}
+.years .label{position:absolute;top:12vh;left:clamp(20px,6vw,96px)}
+.close{height:105vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,13,15,.95),rgba(13,13,15,.35) 65%)}
+.close h2{font-family:var(--disp);font-weight:700;font-size:clamp(60px,10vw,180px);line-height:.86;letter-spacing:-.045em;max-width:10ch}.close h2 em{font-style:normal;color:var(--sig)}
+.close p{max-width:50ch;color:#d4d1d6;margin-top:24px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:44px;font-size:11px}
+@media (max-width:900px){.trans{right:auto;left:50%;top:34%;transform:translate(-50%,-50%) scale(.85)}.grid,.vs,.saas .row2{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:56px}.steps{bottom:5vh;height:220px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="bar" id="bar"></div>
+<div id="loader"><b id="lc">0</b><span>calls answered</span></div>
+<div class="top"><b>Biz<i>Meals</i> AI desk</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero" id="k-hero"><div class="stick pad">
+    <div class="kick" style="margin-bottom:16px">AI AGENTS FOR SUPPORT AND TELEMARKETING, BENGALURU</div>
+    <h1 class="split">Every call answered. <em>Even at 3 am.</em></h1>
+    <div class="row"><p>AI agents that pick up, understand, solve or hand over with a summary, and call back the leads your clients care about. Built into BizMeals, sold as your own product.</p>
+      <div class="live">LIVE CALLS <b id="lv1">128</b><br>HANDLED BY AI <b id="lv2">83%</b><br>AVG WAIT <b>0.4 s</b></div></div>
+  </div></section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:30px">FROM YOUR POSTS</div>
+    <p id="state">Looking for an <span class="m">AI agent developer</span> who can build agents for business needs. <span class="m">Building a SaaS product.</span> Digital marketing, BPO, customer support and telemarketing under one roof.</p>
+  </section>
+  <section class="pin call" id="k-call"><div class="stick">
+        <div class="steps">
+      <div class="step"><div class="kick">00:00</div><h2>It picks up on the first ring.</h2><p>No hold music. The agent knows the client's business, products and policies before it says hello.</p></div>
+      <div class="step"><div class="kick">00:12</div><h2>It understands the real question.</h2><p>Order, refund, booking or complaint, in English or Hindi, and it checks the client's system while it talks.</p></div>
+      <div class="step"><div class="kick">00:41</div><h2>It solves it, or hands over clean.</h2><p>Anything sensitive goes to your team with a summary, so the customer never repeats themselves.</p></div>
+      <div class="step"><div class="kick">AFTER THE CALL</div><h2>Your client sees every word.</h2><p>Transcript, outcome and the next action on their dashboard, under your BizMeals brand.</p></div>
+    </div>
+    <div class="trans" id="trans">
+      <div class="msg ai" data-s="0"><small>AI AGENT</small>Good evening, this is the sample store helpline. How can I help?</div>
+      <div class="msg cu" data-s="0"><small>CUSTOMER</small>My order was supposed to come yesterday and it hasn't.</div>
+      <div class="msg sys" data-s="1">Looked up order #48213, courier delayed at hub, new date Friday</div>
+      <div class="msg ai" data-s="1"><small>AI AGENT</small>I see it, the courier is running a day late. It will reach you on Friday. Should I send the tracking link on WhatsApp?</div>
+      <div class="msg cu" data-s="2"><small>CUSTOMER</small>Friday is too late, I want to cancel and get a refund.</div>
+      <div class="msg sys" data-s="2">Refund over policy limit, handed to Priya with summary, wait 9 s</div>
+      <div class="msg sys" data-s="3">Logged for client, outcome refund approved by Priya, CSAT 5 of 5</div>
+    </div>
+  </div></section>
+  <section class="desk pad">
+    <div class="kick" style="color:#b2410f">THIS PART WORKS</div>
+    <h2 class="split" style="margin-top:12px">Run tonight's shift.</h2>
+    <p class="lead-in">Set how much the AI handles, start the shift, and watch support calls get solved, sensitive ones go to people, and telemarketing calls turn into qualified leads. Sample calls and numbers.</p>
+    <div class="grid">
+      <div class="pan"><h3>Queue, 60 calls</h3><p class="m">Orange solved by AI, blue handed to your team, green a qualified lead.</p><div class="queue" id="queue"></div>
+        <div class="ctrl"><label for="share">AI handles up to</label><input type="range" id="share" min="30" max="95" value="80"><b id="shareV">80%</b><button class="btn p" id="start">Start the shift</button></div>
+        <div class="kp"><div><b id="kA" style="color:var(--sig)">0</b><span>SOLVED BY AI</span></div><div><b id="kH" style="color:var(--cool)">0</b><span>TO YOUR TEAM</span></div><div><b id="kL" style="color:var(--ok)">0</b><span>NEW LEADS</span></div><div><b id="kC">₹0</b><span>COST THIS SHIFT</span></div></div></div>
+      <div class="pan"><h3>Live log</h3><div class="log" id="log"></div></div>
+    </div>
+  </section>
+  <section class="saas pad">
+    <div class="kick">THE SAAS YOU ARE BUILDING</div>
+    <h2 class="split" style="margin-top:12px">Sell it under your own name.</h2>
+    <div class="row2">
+      <div class="reveal"><img src="team.jpg" alt="Support agents with headsets at their desks" loading="lazy"></div>
+      <div><p style="color:#d4d1d6;max-width:44ch;font-size:17px">Every client gets the AI desk with their own knowledge, their own numbers and their own dashboard. Your people handle what needs a person, and you bill monthly for both.</p>
+        <div class="clients" style="margin-top:30px"><div class="c"><b>Sample clinic</b><span>Appointments</span><em>91% by AI</em></div><div class="c"><b>Sample D2C store</b><span>Orders, returns</span><em>86% by AI</em></div><div class="c"><b>Sample real estate</b><span>Lead calls</span><em>212 leads</em></div><div class="c"><b>Sample school</b><span>Admissions</span><em>78% by AI</em></div></div></div>
+    </div>
+  </section>
+  <section class="team pad">
+    <div class="kick" style="color:#b2410f">YOU ARE LOOKING FOR AN AI AGENT DEVELOPER</div>
+    <h2 class="split" style="margin-top:12px">Get the whole team that builds it.</h2>
+    <div class="vs">
+      <div class="card"><h3>One developer</h3><ul><li>Agents, telephony, dashboard and billing on one person</li><li>Months before the SaaS is ready to sell</li><li>Nobody to test it before clients do</li></ul></div>
+      <div class="card us"><h3>Your tech team, paid monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>AI agents, apps, dashboards and QA from the first week</li><li>You keep the code, the data and the equity</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="label kick">WHERE BIZMEALS GOES</div>
+    <div class="ytrack" id="ytrack">
+      <div class="yr"><b>2026</b><h3>The AI desk goes live</h3><p>First clients on AI support, your team on the hard calls.</p></div>
+      <div class="yr"><b>2027</b><h3>Telemarketing that qualifies</h3><p>Outbound agents that call, qualify and book, every lead scored.</p></div>
+      <div class="yr"><b>2028</b><h3>The SaaS sells itself</h3><p>Clients sign up, train their agent and go live in a day.</p></div>
+      <div class="yr"><b>2029</b><h3>Every Indian language</h3><p>Support in the language the customer actually speaks.</p></div>
+      <div class="yr"><b>2030</b><h3>Hundreds of desks, one platform</h3><p>BizMeals runs the calls for businesses across India.</p></div>
+    </div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="floor.jpg" alt="An open office floor" loading="lazy"></div>
+    <h2 class="split">Your tech team, <em>for years.</em></h2>
+    <p>A whole team for the cost of one developer, paid monthly, led by our IIT Roorkee CTO who writes the code himself. You keep the code, the data and your equity.</p>
+    <small>Sample clients, sample calls and sample numbers, made to show the idea. Photographs from Unsplash. Built for BizMeals by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={hero:0,show:1,idx:-1,talk:0,who:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.09});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.06)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split,.reveal').forEach(el=>io.observe(el));
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const C=$('#k-call'),Y=$('#k-years');
+function onScroll(){const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;$('#bar').style.width=(y/max*100)+'%';S.hero=prog($('#k-hero'));
+  const cr=C.getBoundingClientRect(),cp=prog(C),idx=cr.top<=1?Math.min(3,Math.floor(cp*4*.999)):-1;S.idx=idx;
+  C.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx));C.querySelectorAll('.msg').forEach(m=>m.classList.toggle('in',idx>=+m.dataset.s));
+  S.who=idx===0||idx===1?0:(idx===2?1:2);
+  S.show=cr.bottom>0?1:0;$('#gl').style.opacity=S.show;
+  const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.35),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+  const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+(function(){let n=0;const iv=setInterval(()=>{n+=Math.max(1,Math.ceil((100-n)/8));$('#lc').textContent=Math.min(n,100);if(n>=100){clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))},200)}},RM?1:45)})();
+setInterval(()=>{$('#lv1').textContent=120+Math.floor(Math.random()*20)},1500);
+// simulated speech envelope for the orb
+(function talk(t){requestAnimationFrame(talk);const syl=Math.max(0,Math.sin(t/90))*Math.max(0,Math.sin(t/430+1));S.talk=RM?.2:syl})(0);
+/* shift simulator */
+const Q=$('#queue');for(let i=0;i<60;i++)Q.appendChild(document.createElement('i'));
+$('#share').oninput=e=>$('#shareV').textContent=e.target.value+'%';
+const SUP=['Order not delivered','Refund question','Change address','Clinic appointment','Payment failed','Product warranty','Admissions query'],OUT=['Campaign call, home loan','Campaign call, new launch','Campaign call, course enquiry'];
+function log(t,c){const l=$('#log'),d=document.createElement('div');d.className=c;d.textContent=new Date().toTimeString().slice(0,8)+'  '+t;l.prepend(d);while(l.children.length>14)l.lastChild.remove()}
+let run=false;$('#start').onclick=()=>{if(run)return;run=true;let i=0,a=0,h=0,l=0;const share=+$('#share').value/100;[...Q.children].forEach(c=>c.className='');$('#start').textContent='Shift running';
+  const iv=setInterval(()=>{const c=Q.children[i];const out=i%5===4;
+    if(out){if(Math.random()<.45){c.className='lead';l++;log(OUT[i%3]+', qualified, booked for Saturday','l')}else{c.className='ai';a++;log(OUT[i%3]+', not interested, marked','a')}}
+    else if(Math.random()<share){c.className='ai';a++;log(SUP[i%7]+', solved by AI in '+(30+Math.floor(Math.random()*60))+' s','a')}
+    else{c.className='hu';h++;log(SUP[i%7]+', handed to team with summary','h')}
+    $('#kA').textContent=a;$('#kH').textContent=h;$('#kL').textContent=l;$('#kC').textContent='₹'+(a*4+h*38+(l*6)).toLocaleString('en-IN');
+    if(++i>=60){clearInterval(iv);run=false;$('#start').textContent='Run another shift';log(`Shift done, ${a} by AI, ${h} by team, ${l} new leads`,'l')}},RM?10:140)};
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const S=window.S,MOB=innerWidth<900;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.5:1.75));R.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,100);cam.position.set(0,0,10);
+const tex=new THREE.TextureLoader().load('night.jpg');tex.colorSpace=THREE.SRGBColorSpace;
+const bgMat=new THREE.ShaderMaterial({uniforms:{t:{value:tex},uZoom:{value:1},uM:{value:new THREE.Vector2()},uDim:{value:.4},uRes:{value:new THREE.Vector2(innerWidth,innerHeight)},a:{value:1333/2000}},
+ vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+ fragmentShader:`uniform sampler2D t;uniform float uZoom,uDim,a;uniform vec2 uM,uRes;varying vec2 vUv;void main(){float sa=uRes.x/uRes.y;vec2 s=sa>a?vec2(1.,a/sa):vec2(sa/a,1.);vec2 uv=(vUv-.5)*s/uZoom+.5+uM*.01;uv.x=uv.x*.9+.08;
+ vec3 c=texture2D(t,uv).rgb;float g=dot(c,vec3(.3,.59,.11));c=mix(vec3(g),c,.2)*vec3(1.05,.98,.95);c*=1.-uDim;c*=smoothstep(1.3,.3,length((vUv-vec2(.7,.5))*vec2(1.,1.3)));gl_FragColor=vec4(c,1.);}`,depthTest:false,depthWrite:false});
+const bg=new THREE.Mesh(new THREE.PlaneGeometry(2,2),bgMat);bg.frustumCulled=false;bg.renderOrder=-1;scene.add(bg);
+// voice orb
+const geo=new THREE.IcosahedronGeometry(1.25,MOB?40:64);const base=geo.attributes.position.array.slice();
+const orbMat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uTalk:{value:0},uCol:{value:new THREE.Color(1.6,.55,.2)},uCol2:{value:new THREE.Color(1,.75,.6)}},
+ vertexShader:`uniform float uTime,uTalk;varying vec3 vN;varying vec3 vV;
+ vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}vec4 perm(vec4 x){return mod289(((x*34.)+1.)*x);}
+ float noise(vec3 p){vec3 a=floor(p);vec3 d=p-a;d=d*d*(3.-2.*d);vec4 b=a.xxyy+vec4(0.,1.,0.,1.);vec4 k1=perm(b.xyxy);vec4 k2=perm(k1.xyxy+b.zzww);vec4 c=k2+a.zzzz;vec4 k3=perm(c);vec4 k4=perm(c+1.);vec4 o1=fract(k3*(1./41.));vec4 o2=fract(k4*(1./41.));vec4 o3=o2*d.z+o1*(1.-d.z);vec2 o4=o3.yw*d.x+o3.xz*(1.-d.x);return o4.y*d.y+o4.x*(1.-d.y);}
+ void main(){vec3 p=position;float n=noise(p*1.6+vec3(uTime*.35))*.18+noise(p*4.+vec3(uTime*1.2))*.08*(.3+uTalk*2.);vec3 np=p*(1.+n+uTalk*.08);
+  vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(np,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform vec3 uCol,uCol2;uniform float uTalk;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-max(dot(vN,vV),0.),2.2);vec3 c=mix(uCol*.12,uCol*(1.2+uTalk*1.5),f)+uCol2*pow(f,6.)*1.2;gl_FragColor=vec4(c,1.);}`});
+const orb=new THREE.Mesh(geo,orbMat);orb.position.set(MOB?0:2.4,MOB?1.3:.4,0);scene.add(orb);
+const ringM=new THREE.MeshBasicMaterial({color:new THREE.Color(2,.7,.3),transparent:true,opacity:.5});const rings=[];
+for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(1.6+i*.25,.004,6,200),ringM.clone());r.position.copy(orb.position);r.rotation.x=1.2+i*.2;r.rotation.y=i*.5;scene.add(r);rings.push(r)}
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(scene,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.05,.6,.7));comp.addPass(new OutputPass());
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();bgMat.uniforms.uRes.value.set(innerWidth,innerHeight)});
+const m=new THREE.Vector2(),mt=new THREE.Vector2();addEventListener('pointermove',e=>mt.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1)));
+const COLS=[[new THREE.Color(1.6,.55,.2),new THREE.Color(1,.75,.6)],[new THREE.Color(.5,1.1,1.8),new THREE.Color(.7,.9,1)],[new THREE.Color(.45,1.6,.9),new THREE.Color(.7,1,.8)]];
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!S.show)return;const t=clock.getElapsedTime();m.lerp(mt,.05);
+  orbMat.uniforms.uTime.value=t;orbMat.uniforms.uTalk.value+=(S.talk-orbMat.uniforms.uTalk.value)*.3;
+  const [c1,c2]=COLS[S.idx<0?0:S.who];orbMat.uniforms.uCol.value.lerp(c1,.05);orbMat.uniforms.uCol2.value.lerp(c2,.05);rings.forEach((r,i)=>{r.rotation.z+=.003*(i+1);r.material.color.copy(orbMat.uniforms.uCol.value).multiplyScalar(1.2)});
+  const inCall=S.idx>=0;orb.position.x+=(((MOB?0:(inCall?-.2:2.4)))-orb.position.x)*.04;orb.position.y+=(((MOB?(inCall?2.2:2.2):(inCall?.2:.4)))-orb.position.y)*.04;
+  const sc=MOB?.6:(inCall?.75:1);orb.scale.setScalar(orb.scale.x+(sc-orb.scale.x)*.05);rings.forEach(r=>{r.position.copy(orb.position);r.scale.setScalar(orb.scale.x)});
+  bgMat.uniforms.uM.value.copy(m);bgMat.uniforms.uZoom.value=1+S.hero*.1;bgMat.uniforms.uDim.value=inCall?.85:.35+S.hero*.3;
+  orb.rotation.y=t*.15+m.x*.3;orb.rotation.x=m.y*.2;comp.render()})();
+</script>
+</body>
+</html>
