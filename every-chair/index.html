@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every chair, every bottle. A concept for Salon OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="chairs.jpg">
+<style>
+:root{--ink:#24102b;--ink2:#341a3d;--rose:#ff7aa2;--gold:#f0bf4c;--blush:#f7e4ea;--lav:#c9b6d4;--mute:#9a86a3;--line:rgba(247,228,234,.14);--disp:'Fraunces',Georgia,serif;--body:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--blush);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s;background:radial-gradient(ellipse at 60% 40%,#3d1f47,#1c0c21 72%)}
+main{position:relative;z-index:2}
+#loader{position:fixed;inset:0;z-index:70;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:7vw;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+#loader.done{transform:translateY(-100%)}#loader b{font-family:var(--disp);font-weight:700;font-size:clamp(70px,14vw,210px);line-height:.85;color:var(--rose);font-variant-numeric:tabular-nums}#loader span{color:var(--mute);font-size:13px;margin-top:10px}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.top b{font-family:var(--disp);font-weight:700;font-size:19px}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;font-weight:700;color:var(--rose)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+h1,h2{font-family:var(--disp);font-weight:400;letter-spacing:-.025em}
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:20% 50%;transform:scale(1.08);animation:kb0 2.6s cubic-bezier(.19,1,.22,1) .4s forwards}
+@keyframes kb0{to{transform:scale(1)}}.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(36,16,43,.97) 12%,rgba(36,16,43,.6) 55%,rgba(36,16,43,.3))}
+.hero h1{font-size:clamp(50px,7.8vw,136px);line-height:.92;max-width:11ch}.hero h1 em{color:var(--rose)}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:22px;flex-wrap:wrap}.hero p{max-width:46ch;color:#e9d5dd;font-size:clamp(15px,1.25vw,18px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(36,16,43,.5)}
+.statement{padding-top:20vh;padding-bottom:20vh;background:var(--ink)}
+.statement p{font-family:var(--disp);font-size:clamp(28px,3.8vw,64px);line-height:1.1;max-width:23ch}
+.statement p span{opacity:.15;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--rose);font-style:italic}
+.statement small{display:block;margin-top:30px;color:var(--mute);font-size:13px}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.flow{height:560vh}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:10vh;width:min(420px,88vw);height:250px;z-index:2}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(36px,4.4vw,76px);line-height:.98;margin:10px 0 14px}.step p{color:#e3cfd8;max-width:34ch}
+.tags{position:absolute;z-index:2;font-size:12px;font-weight:700;color:var(--mute)}
+.meter{position:absolute;right:clamp(20px,4vw,56px);bottom:10vh;z-index:2;text-align:right}.meter b{font-family:var(--disp);font-weight:700;font-size:clamp(52px,6vw,100px);line-height:.9;color:var(--gold);font-variant-numeric:tabular-nums;display:block}.meter span{font-size:13px;color:var(--mute)}
+.lab{background:var(--blush);color:var(--ink);padding-top:18vh;padding-bottom:16vh}
+.lab h2{font-size:clamp(42px,5.2vw,90px);line-height:.95;max-width:14ch}.lab .lead-in{color:#5e4766;max-width:58ch;margin:18px 0 30px}
+.labg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.box{background:#fff;border-radius:24px;padding:20px;border:1px solid rgba(36,16,43,.08)}
+.box h3{font-family:var(--disp);font-size:21px;margin-bottom:12px}
+.svc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.svc button{padding:8px 13px;border-radius:99px;border:1px solid rgba(36,16,43,.18);font-size:13px}.svc button.sel{background:var(--ink);color:var(--blush);border-color:var(--ink)}
+.rule .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}.rule b{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#d64f7a}
+.tl{margin-top:16px;font-size:12.5px}.tl .r{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:8px;padding:5px 0}
+.tl .bar{position:relative;height:24px;background:#f6eef2;border-radius:6px;overflow:hidden}.tl .bar i{position:absolute;top:0;bottom:0;background:#d8c7df;border-radius:5px}.tl .bar i.new{background:var(--rose);box-shadow:0 0 0 2px #24102b inset}
+.tl .r small{display:block;color:#8a7491;font-size:11px}
+.tl .ax{display:flex;justify-content:space-between;color:#8a7491;font-size:11px;margin-left:94px}
+.chat{background:#e8dfee;border-radius:18px;padding:14px;font-size:14px}
+.bub{max-width:88%;padding:9px 12px;border-radius:14px;margin-bottom:8px}.bub.in{background:#fff}.bub.out{background:#24102b;color:var(--blush);margin-left:auto}
+.stock{margin-top:14px}.stock div{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-top:1px solid rgba(36,16,43,.08)}.stock b.low{color:#c2185b}
+.team{padding-top:20vh;padding-bottom:20vh}
+.team h2{font-size:clamp(42px,5.2vw,90px);line-height:.95;max-width:15ch}
+.ship{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}.ship div{border-top:1px solid var(--rose);padding-top:12px}.ship b{font-family:var(--disp);font-size:20px;display:block;margin-bottom:6px;font-weight:400}.ship p{color:var(--mute);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:52px}
+.c2{border-radius:24px;padding:22px;border:1px solid var(--line)}.c2.us{background:var(--rose);color:var(--ink);border-color:var(--rose)}
+.c2 h3{font-family:var(--disp);font-size:22px;font-weight:400}.c2 ul{list-style:none;margin-top:10px}.c2 li{padding:9px 0;border-top:1px solid var(--line);font-size:14px}.c2.us li{border-color:rgba(36,16,43,.2)}
+.years{height:420vh}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%)}
+.yr{flex:0 0 min(440px,78vw)}.yr b{font-family:var(--disp);font-weight:700;font-size:clamp(84px,11vw,190px);line-height:.85;color:var(--gold)}
+.yr h3{font-family:var(--disp);font-weight:400;font-size:25px;margin:14px 0 6px}.yr p{color:var(--mute);max-width:34ch;font-size:14px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px)}
+.close{min-height:105vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(36,16,43,.96),rgba(36,16,43,.35) 70%)}
+.close h2{font-size:clamp(50px,7.8vw,136px);line-height:.92;max-width:11ch}.close h2 em{color:var(--rose)}
+.close p{max-width:52ch;color:#e9d5dd;margin-top:22px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:40px;font-size:11px}
+@media (max-width:900px){.top{padding:16px 20px}.top span{display:none}.hero h1{font-size:52px}.hero p{font-size:15px}
+ .flow .stick::before{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(28,12,33,.97) 45%,rgba(28,12,33,0));z-index:1}
+ .steps{bottom:5vh;height:230px}.step h2{font-size:36px}.meter{bottom:calc(5vh + 236px);right:20px}.meter b{font-size:44px}
+ .labg,.vs{grid-template-columns:minmax(0,1fr)}.ship{grid-template-columns:repeat(2,minmax(0,1fr))}.tl .r{grid-template-columns:70px minmax(0,1fr)}.tl .ax{margin-left:78px}.yr h3{font-size:21px}.close h2{font-size:54px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="loader"><b id="lc">0</b><span>Chairs booked before the salon opens</span></div>
+<div class="top"><b>Salon OS</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="chairs.jpg" alt="Black salon chairs facing round mirrors on a dark wall"></div>
+    <div class="kick" style="margin-bottom:14px">The first vertical of Physical World OS</div>
+    <h1 class="split">Every chair, every <em>bottle.</em></h1>
+    <div class="row"><p>Bookings, stylists, stock, suppliers, billing and the owner's numbers, run by one AI layer instead of a register, a WhatsApp group and memory. A concept for Salon OS, built by Edutec.</p><div class="kick">Scroll</div></div>
+    <div class="chips"><span>AI bookings</span><span>Staff and chairs</span><span>Stock and suppliers</span><span>Billing and CRM</span></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:26px">From your post</div>
+    <p id="state">An intelligent operating layer that connects <span class="m">customers, employees, inventory, suppliers, equipment</span> and business operations.</p>
+    <small>Gourab Ghosh, founder, building Physical World OS and Salon OS as its first vertical</small>
+  </section>
+  <section class="pin flow" id="k-flow"><div class="stick">
+    <div class="steps">
+      <div class="step"><div class="kick">11:48 pm</div><h2>She books on WhatsApp at midnight.</h2><p>The AI answers in her language, offers real free slots and takes the booking while the salon is closed.</p></div>
+      <div class="step"><div class="kick">10:00 am</div><h2>The right chair, the right stylist.</h2><p>Colour goes to the colourist, a quick cut fills the gap between two long bookings, walk ins get the next real slot.</p></div>
+      <div class="step"><div class="kick">2:15 pm</div><h2>Every bottle counted.</h2><p>Each service uses its product. When developer runs low, the order goes to the supplier before the weekend rush.</p></div>
+      <div class="step"><div class="kick">9:00 pm</div><h2>The owner sees the day.</h2><p>Chairs used, revenue by stylist, repeat clients and tomorrow's gaps, on one screen after closing.</p></div>
+    </div>
+    <div class="meter"><b id="mv">0</b><span id="ml">bookings taken overnight</span></div>
+  </div></section>
+  <section class="lab pad">
+    <div class="kick" style="color:#c2185b">This part works</div>
+    <h2 class="split" style="margin-top:12px">Book a walk in, see the day move.</h2>
+    <p class="lead-in">Pick a service and when she walks in. Salon OS finds the stylist with the skill and a free chair, replies on WhatsApp and takes the product out of stock. Sample salon, sample stylists.</p>
+    <div class="labg">
+      <div class="box"><h3>Today at the salon</h3>
+        <div class="svc" id="svc"></div>
+        <div class="rule"><div class="l"><span>She walks in at</span><b id="tv">12:30</b></div><input type="range" id="tm" min="20" max="38" step="1" value="25" aria-label="Walk in time"></div>
+        <div class="tl" id="tl"></div>
+      </div>
+      <div class="box"><h3>What Salon OS does</h3>
+        <div class="chat" id="chat"></div>
+        <div class="stock" id="stock"></div>
+      </div>
+    </div>
+  </section>
+  <section class="team pad">
+    <div class="kick">You posted for people to build Physical World OS with you</div>
+    <h2 class="split" style="margin-top:12px">A whole tech team, paid monthly.</h2>
+    <div class="ship">
+      <div><b>Salon OS first</b><p>Bookings, staff, stock, billing and CRM, live in salons.</p></div>
+      <div><b>The AI layer</b><p>WhatsApp and voice agents that book, remind and reorder.</p></div>
+      <div><b>Apps</b><p>Owner app, stylist app and a web dashboard, Android and iOS.</p></div>
+      <div><b>Next verticals</b><p>EduNest for schools and the next physical business, on the same core.</p></div>
+    </div>
+    <div class="vs">
+      <div class="c2"><h3>Hiring one by one</h3><ul><li>A CTO, then Android, iOS, web, backend and AI developers</li><li>Months before the first salon goes live</li><li>Equity or salaries for each of them</li></ul></div>
+      <div class="c2 us"><h3>Your tech team, monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>Backend, web, mobile, AI and testing from the first week</li><li>One monthly payment, the equity stays with you, and the code is yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack">
+      <div class="yr"><b>2027</b><h3>Salons live</h3><p>The first salons run their whole day on Salon OS.</p></div>
+      <div class="yr"><b>2028</b><h3>Schools</h3><p>EduNest on the same core, with its own app.</p></div>
+      <div class="yr"><b>2029</b><h3>Suppliers join</h3><p>Distributors take orders straight from the salons' stock.</p></div>
+      <div class="yr"><b>2030</b><h3>Physical World OS</h3><p>One AI layer for the businesses people walk into.</p></div>
+    </div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="styling.jpg" alt="A stylist working on a client's hair in a bright salon" loading="lazy"></div>
+    <h2 class="split">The salon that <em>runs itself.</em></h2>
+    <p>A whole tech team monthly, for about what one senior developer costs, led by our IIT Roorkee CTO who writes the code himself. Built with you for years, and the code is yours.</p>
+    <small>A concept with a sample salon, sample stylists and sample numbers. Photographs from Unsplash. Built for Gourab Ghosh by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={idx:-1,prog:0,show:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.09});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.07)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split').forEach(el=>{if(!el.closest('.hero'))io.observe(el)});
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const F=$('#k-flow'),Y=$('#k-years');
+function onScroll(){const fr=F.getBoundingClientRect(),fp=prog(F),idx=fr.top<=1&&fr.bottom>=innerHeight*.5?Math.min(3,Math.floor(fp*4*.999)):-1;S.idx=idx;S.prog=fp;
+ F.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx));
+ S.show=(fr.top<innerHeight&&fr.bottom>0)?1:0;$('#gl').style.opacity=fr.top<innerHeight*.6&&fr.bottom>innerHeight*.4?1:0;
+ const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.35),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+ const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+(function(){let n=0;const iv=setInterval(()=>{n+=1;$('#lc').textContent=n;if(n>=14){clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))},300)}},RM?1:100)})();
+/* lab */
+const SV=[['Haircut',2,['cut'],'Shampoo',30],['Global colour',4,['colour'],'Colour tubes',1],['Keratin',6,['colour','spa'],'Keratin kit',1],['Head spa',3,['spa'],'Spa oil',40],['Bridal',8,['colour','cut','spa'],'Bridal kit',1]];
+const ST=[['Asha',['colour','cut'],[[20,24],[30,34]]],['Ravi',['cut'],[[20,22],[23,25],[28,30],[34,36]]],['Meena',['spa','colour'],[[21,27],[32,35]]],['Imran',['cut'],[[24,26],[27,29],[31,33]]],['Pooja',['colour','spa','cut'],[[20,28]]],['Sana',['spa'],[[22,25],[29,31]]]];
+const STOCK={'Shampoo':[1840,500],'Colour tubes':[9,6],'Keratin kit':[3,2],'Spa oil':[620,300],'Bridal kit':[2,1]};
+let sv=0;SV.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];if(!i)b.className='sel';b.onclick=()=>{sv=i;document.querySelectorAll('#svc button').forEach(o=>o.classList.toggle('sel',o===b));run()};$('#svc').appendChild(b)});
+const T=h=>{const m=h*30;let H=Math.floor(m/60),M=m%60;const ap=H>=12?'pm':'am';const h12=H>12?H-12:H;return h12+':'+String(M).padStart(2,'0')+' '+ap};
+function run(){const t=+$('#tm').value,S0=SV[sv],len=S0[1];$('#tv').textContent=T(t);
+ let best=null;ST.forEach((s,i)=>{if(!S0[2].some(k=>s[1].includes(k)))return;let st=t;while(st<=40-len){if(!s[2].some(b=>st<b[1]&&st+len>b[0]))break;st++}if(st>40-len)return;if(!best||st<best.st)best={i,st}});
+ $('#tl').innerHTML=ST.map((s,i)=>`<div class="r"><div><b>${s[0]}</b><small>${s[1].join(', ')}</small></div><div class="bar">${s[2].map(b=>`<i style="left:${(b[0]-20)/20*100}%;width:${(b[1]-b[0])/20*100}%"></i>`).join('')}${best&&best.i===i?`<i class="new" style="left:${(best.st-20)/20*100}%;width:${len/20*100}%"></i>`:''}</div></div>`).join('')+`<div class="ax"><span>10 am</span><span>1 pm</span><span>4 pm</span><span>8 pm</span></div>`;
+ const wait=best?(best.st-t)*30:0;
+ $('#chat').innerHTML=`<div class="bub in">Hi, can I come in for ${S0[0].toLowerCase()} around ${T(t)}?</div>`+(best?`<div class="bub out">${wait?`${T(t)} is full. The earliest is ${T(best.st)}, about ${wait} minutes later,`:`Yes, ${T(best.st)} is free,`} with ${ST[best.i][0]}. ${len*30>=120?'It takes about '+(len/2)+' hours. ':''}Shall I book it?</div><div class="bub in">Yes please</div><div class="bub out">Booked. We will remind you an hour before.</div>`:`<div class="bub out">Today is full for ${S0[0].toLowerCase()}. Tomorrow at 11:00 am is free with ${ST.find(s=>S0[2].some(k=>s[1].includes(k)))[0]}. Shall I book it?</div>`);
+ const used={Haircut:40,'Global colour':2,'Keratin':1,'Head spa':40,'Bridal':1}[S0[0]];const k=S0[3],cur=STOCK[k],left=cur[0]-(best?used:0),unit=/Shampoo|Spa oil/.test(k)?' ml':'';
+ $('#stock').innerHTML=`<div><span>${k}</span><b class="${left<=cur[1]?'low':''}">${left.toLocaleString('en-IN')}${unit} left</b></div>`+(left<=cur[1]?`<div><span>Supplier order</span><b class="low">Raised for Friday</b></div>`:`<div><span>Reorder at</span><b>${cur[1]}${unit}</b></div>`)+`<div><span>Bill</span><b>${best?'Sent on WhatsApp after the service':'No booking yet'}</b></div>`}
+$('#tm').addEventListener('input',run);run();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.6:2));R.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene();let asp=innerWidth/innerHeight;const cam=new THREE.OrthographicCamera(-asp,asp,1,-1,-1,1);
+const ROSE=new THREE.Color(0xff7aa2),GOLD=new THREE.Color(0xf0bf4c),DIM=new THREE.Color(0x5a3a66),BL=new THREE.Color(0xf7e4ea);
+// chairs
+const K=MOB?1.05:1.4;const CH=[];for(let i=0;i<6;i++){let x,y;if(MOB){x=-.3+(i%3)*.3;y=.66-Math.floor(i/3)*.31}else{x=.08*asp+(i%3)*.36;y=.55-Math.floor(i/3)*.36}
+ const g=new THREE.Group();g.position.set(x,y,0);g.scale.setScalar(K);
+ const seat=new THREE.Mesh(new THREE.CircleGeometry(.055,40),new THREE.MeshBasicMaterial({color:0x3d2347}));g.add(seat);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(.075,.083,64),new THREE.MeshBasicMaterial({color:0x5a3a66}));g.add(ring);
+ const arc=new THREE.Mesh(new THREE.RingGeometry(.093,.106,64,1,Math.PI/2,.001),new THREE.MeshBasicMaterial({color:0xf0bf4c}));g.add(arc);
+ scene.add(g);CH.push({g,seat,ring,arc,u:0,x,y})}
+// bottles
+const BT=[];for(let i=0;i<5;i++){const x=MOB?(-.32+i*.16):(.08*asp-.05+i*.17),y=MOB?.2:-.2;const bg=new THREE.Mesh(new THREE.PlaneGeometry(.06,.2),new THREE.MeshBasicMaterial({color:0x3d2347}));bg.position.set(x,y,0);scene.add(bg);
+ const lv=new THREE.Mesh(new THREE.PlaneGeometry(.06,.2),new THREE.MeshBasicMaterial({color:0xc9b6d4}));lv.position.set(x,y,0);scene.add(lv);BT.push({lv,x,y,l:.85-i*.08,rate:i===2?.0016:.0004+i*.0001})}
+// people / messages particles
+const N=MOB?160:240;const geo=new THREE.BufferGeometry();const P=new Float32Array(N*3),C=new Float32Array(N*3);geo.setAttribute('position',new THREE.BufferAttribute(P,3));geo.setAttribute('color',new THREE.BufferAttribute(C,3));
+const pm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,uniforms:{px:{value:Math.min(devicePixelRatio,2)}},vertexShader:`varying vec3 vC;uniform float px;void main(){vC=color;gl_PointSize=${MOB?'6.':'8.'}*px;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vC,smoothstep(.5,.08,d));}`});
+scene.add(new THREE.Points(geo,pm));
+const src=()=>MOB?[-1.2*asp+Math.random()*.1, .95+Math.random()*.1]:[-asp-.05,.3+Math.random()*.5];
+const D=[];for(let i=0;i<N;i++){const s=src();D.push({x:(Math.random()*2-1)*asp,y:Math.random()*1.6-.4,c:i%6,t:Math.random(),sp:.004+Math.random()*.004,ord:0})}
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);asp=innerWidth/innerHeight;cam.left=-asp;cam.right=asp;cam.updateProjectionMatrix()});
+const clock=new THREE.Clock();let cnt=0;
+(function loop(){requestAnimationFrame(loop);if(!S.show)return;const t=clock.getElapsedTime(),idx=Math.max(0,S.idx);
+ for(let i=0;i<N;i++){const d=D[i];const ch=CH[d.c];let tx=ch.x,ty=ch.y,col=ROSE;
+  if(idx===0){tx=MOB?0:-.15*asp;ty=MOB?.85:.62;col=BL}
+  if(idx===2&&i%17===0){const b=BT[2];tx=MOB?asp+.2:asp+.2;ty=b.y;col=GOLD}
+  const dx=tx-d.x,dy=ty-d.y,dist=Math.hypot(dx,dy);
+  if(dist<.05*K){const s=src();d.x=s[0];d.y=s[1]+(Math.random()-.5)*.2}else{d.x+=dx/dist*d.sp*(1+idx*.3);d.y+=dy/dist*d.sp*(1+idx*.3)+Math.sin(t*3+i)*.0007}
+  P[i*3]=d.x;P[i*3+1]=d.y;C[i*3]=col.r*.9;C[i*3+1]=col.g*.9;C[i*3+2]=col.b*.9}
+ geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;
+ CH.forEach((c,i)=>{const on=idx>=1;c.ring.material.color.lerp(on?ROSE:DIM,.05);c.seat.material.color.lerp(new THREE.Color(on?0x5c2a55:0x3d2347),.05);
+  const tu=idx>=3?(.55+((i*37)%40)/100):0;c.u+=(tu-c.u)*.03;c.arc.geometry.dispose();c.arc.geometry=new THREE.RingGeometry(.093,.106,48,1,Math.PI/2-c.u*Math.PI*2,Math.max(.001,c.u*Math.PI*2))});
+ BT.forEach((b,i)=>{if(idx>=2){b.l-=b.rate;if(b.l<.12)b.l=.95}const show=idx>=2?1:.25;b.lv.scale.y=b.l;b.lv.position.y=b.y-.1+.1*b.l;b.lv.material.color.copy(b.l<.3?GOLD:new THREE.Color(0xc9b6d4));b.lv.material.opacity=show;b.lv.material.transparent=true});
+ const tgt=[23,58,1,86][idx];cnt+=(tgt-cnt)*.07;document.getElementById('mv').textContent=Math.round(cnt)+(idx===3?'%':'');
+ document.getElementById('ml').textContent=['bookings taken overnight','clients placed today','supplier order raised','of chair time used'][idx];
+ R.render(scene,cam)})();
+</script>
+</body>
+</html>
