@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before the steel is cut. A concept for IMDAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="floor.jpg">
+<style>
+:root{--ink:#15181d;--steel:#c9ced6;--paper:#e9ebee;--hot:#ff5a1f;--ok:#2a6bff;--warn:#ffb21a;--mute:#69717f;--line:rgba(21,24,29,.14);--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s;background:linear-gradient(180deg,#f2f3f5,#cfd4db);}
+#grid{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s;background-image:linear-gradient(rgba(21,24,29,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(21,24,29,.06) 1px,transparent 1px);background-size:48px 48px}
+main{position:relative;z-index:2}
+#loader{position:fixed;inset:0;z-index:70;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:7vw;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+#loader.done{transform:translateY(-100%)}#loader b{font-family:var(--disp);font-weight:800;font-size:clamp(70px,14vw,210px);line-height:.85;color:var(--hot);font-variant-numeric:tabular-nums}#loader span{color:#9aa1ad;font-size:13px;margin-top:10px}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.top b{font-family:var(--disp);font-weight:800;font-size:17px;letter-spacing:.01em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;font-weight:600;color:var(--hot)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.035em}
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh;color:#fff}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.08);animation:kb0 2.6s cubic-bezier(.19,1,.22,1) .4s forwards}
+@keyframes kb0{to{transform:scale(1)}}.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,17,21,.95) 12%,rgba(15,17,21,.6) 55%,rgba(15,17,21,.25))}
+.hero h1{font-size:clamp(48px,7.6vw,132px);line-height:.9;max-width:10ch}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:22px;flex-wrap:wrap}.hero p{max-width:46ch;color:#dfe2e7;font-size:clamp(15px,1.25vw,18px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:12px;padding:6px 10px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:rgba(15,17,21,.4)}
+.statement{padding-top:20vh;padding-bottom:20vh;background:var(--paper)}
+.statement p{font-family:var(--disp);font-weight:500;font-size:clamp(28px,3.8vw,64px);line-height:1.08;max-width:22ch;letter-spacing:-.025em}
+.statement p span{opacity:.14;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--hot)}
+.statement small{display:block;margin-top:30px;color:var(--mute);font-size:13px}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.flow{height:560vh}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:10vh;width:min(420px,88vw);height:250px;z-index:2}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(34px,4.4vw,76px);line-height:.95;margin:10px 0 14px}.step p{color:#3b414b;max-width:34ch}
+.legend{position:absolute;top:13vh;left:clamp(20px,6vw,96px);z-index:2;display:flex;gap:14px;font-size:12px;font-weight:500;opacity:0;transition:opacity .6s}.legend.on{opacity:1}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.meter{position:absolute;right:clamp(20px,4vw,56px);bottom:10vh;z-index:2;text-align:right}.meter b{font-family:var(--disp);font-weight:800;font-size:clamp(52px,6vw,100px);line-height:.9;color:var(--hot);font-variant-numeric:tabular-nums;display:block}.meter span{font-size:13px;color:var(--mute)}
+.lab{background:var(--ink);color:var(--paper);padding-top:18vh;padding-bottom:16vh}
+.lab h2{font-size:clamp(40px,5.2vw,90px);line-height:.93;max-width:14ch}.lab .lead-in{color:#a8afbb;max-width:58ch;margin:18px 0 30px}
+.labg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
+.box{background:#1e2228;border-radius:10px;padding:20px;border:1px solid rgba(233,235,238,.1)}
+.box h3{font-family:var(--disp);font-weight:500;font-size:19px;margin-bottom:12px}
+.mats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.mats button{padding:7px 11px;border-radius:4px;border:1px solid rgba(233,235,238,.2);font-size:13px}.mats button.sel{background:var(--paper);color:var(--ink)}
+.rule{padding:10px 0;border-top:1px solid rgba(233,235,238,.08)}.rule .l{display:flex;justify-content:space-between;font-size:14px}.rule .l b{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--hot)}
+svg.sec{width:100%;height:auto;display:block;background:#262b32;border-radius:8px;margin-bottom:14px}
+.checks{list-style:none}.checks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid rgba(233,235,238,.08);font-size:14px}.checks li:first-child{border-top:0}
+.checks .t{font-weight:700;font-size:11.5px;padding:3px 8px;border-radius:3px;height:fit-content;min-width:44px;text-align:center}
+.t.ok{background:#1d3c7a;color:#cfe0ff}.t.warn{background:#5a420c;color:#ffdc8c}.t.fail{background:#6b2410;color:#ffc6b3}
+.checks small{display:block;color:#9aa1ad;font-size:12.5px}
+.cyc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.cyc div{background:#262b32;border-radius:8px;padding:10px}.cyc small{display:block;font-size:11.5px;color:#9aa1ad}.cyc b{font-family:var(--disp);font-weight:500;font-size:21px;font-variant-numeric:tabular-nums}
+.team{padding-top:20vh;padding-bottom:20vh;background:var(--paper)}
+.team h2{font-size:clamp(40px,5.2vw,90px);line-height:.93;max-width:15ch}
+.ship{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}.ship div{border-top:2px solid var(--ink);padding-top:12px}.ship b{font-family:var(--disp);font-weight:500;font-size:18px;display:block;margin-bottom:6px}.ship p{color:var(--mute);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:52px}
+.c2{border-radius:10px;padding:22px;border:1px solid var(--line)}.c2.us{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.c2 h3{font-family:var(--disp);font-weight:500;font-size:20px}.c2 ul{list-style:none;margin-top:10px}.c2 li{padding:9px 0;border-top:1px solid var(--line);font-size:14px}.c2.us li{border-color:rgba(233,235,238,.15)}
+.years{height:420vh;background:var(--steel)}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%)}
+.yr{flex:0 0 min(440px,78vw)}.yr b{font-family:var(--disp);font-weight:800;font-size:clamp(84px,11vw,190px);line-height:.85;color:var(--ink);-webkit-text-stroke:0}.yr:last-child b{color:var(--hot)}
+.yr h3{font-family:var(--disp);font-weight:500;font-size:23px;margin:14px 0 6px}.yr p{color:#454c57;max-width:34ch;font-size:14px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px)}
+.close{min-height:105vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh;color:#fff}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,17,21,.95),rgba(15,17,21,.35) 70%)}
+.close h2{font-size:clamp(48px,7.6vw,132px);line-height:.9;max-width:11ch}
+.close p{max-width:52ch;color:#dfe2e7;margin-top:22px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:#9aa1ad;margin-top:40px;font-size:11px}
+@media (max-width:900px){.top{padding:16px 20px}.top span{display:none}.hero h1{font-size:50px}.hero p{font-size:15px}
+ .flow .stick::before{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(233,235,238,.97) 45%,rgba(233,235,238,0));z-index:1}
+ .steps{bottom:5vh;height:230px}.step h2{font-size:34px}.legend{top:62px;left:20px;gap:10px;font-size:11px}.meter{bottom:calc(5vh + 236px);right:20px}.meter b{font-size:42px}
+ .labg,.vs{grid-template-columns:minmax(0,1fr)}.ship{grid-template-columns:repeat(2,minmax(0,1fr))}.yr h3{font-size:20px}.close h2{font-size:52px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas><div id="grid" aria-hidden="true"></div>
+<div id="loader"><b id="lc">0</b><span>Design issues found before the mold is made</span></div>
+<div class="top"><b>IMDAI</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="floor.jpg" alt="A row of injection molding machines on a factory floor"></div>
+    <div class="kick" style="margin-bottom:14px">An AI copilot for injection mold design</div>
+    <h1 class="split">Before the steel is cut.</h1>
+    <div class="row"><p>A mold costs months and a small fortune, and most of its problems were already in the part design. A concept for IMDAI, where the copilot reads the part and points at what will stick, sink or fill badly, while it is still a file.</p><div class="kick">Scroll</div></div>
+    <div class="chips"><span>CAD and meshes</span><span>Draft and wall checks</span><span>Gate and fill</span><span>Trained models</span></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:26px">From your post</div>
+    <p id="state">A hard, real engineering problem <span class="m">in a huge industry that hasn't yet got the AI tools it deserves.</span></p>
+    <small>Akiva Benjamin, founder of IMDAI, looking for the person to lead the technology from day one</small>
+  </section>
+  <section class="pin flow" id="k-flow"><div class="stick">
+    <div class="legend" id="legend"><span><i style="background:#2a6bff"></i>Fine</span><span><i style="background:#ffb21a"></i>Check</span><span><i style="background:#ff5a1f"></i>Will cause trouble</span></div>
+    <div class="steps">
+      <div class="step"><div class="kick">01 · The part</div><h2>It arrives as CAD.</h2><p>A housing comes in as a STEP file. It is meshed and read face by face in seconds.</p></div>
+      <div class="step"><div class="kick">02 · Draft</div><h2>Walls that will stick.</h2><p>Every face is measured against the pull direction. The two side walls and the ribs have no draft and would drag on the steel.</p></div>
+      <div class="step"><div class="kick">03 · Thickness</div><h2>Where it will sink.</h2><p>The solid boss is three times the nominal wall. It cools last and pulls a sink mark into the show surface.</p></div>
+      <div class="step"><div class="kick">04 · Fill</div><h2>Where the plastic goes.</h2><p>From one gate the melt front reaches the far corner last, with a weld line behind the boss. The copilot suggests where to move the gate.</p></div>
+    </div>
+    <div class="meter"><b id="mv">0</b><span id="ml">faces read</span></div>
+  </div></section>
+  <section class="lab pad">
+    <div class="kick">This part works</div>
+    <h2 class="split" style="margin-top:12px">Check a wall before you draw the mold.</h2>
+    <p class="lead-in">Pick a material, set the wall, the rib and the draft, and the checks run again with a cross section and a cycle time. Simple published rules of thumb, the kind a trained model would learn to go far beyond.</p>
+    <div class="labg">
+      <div class="box"><h3>Part settings</h3>
+        <div class="mats" id="mats"></div>
+        <div class="rule"><div class="l"><span>Nominal wall</span><b id="v1">2.5 mm</b></div><input type="range" id="r1" min="0.8" max="5" step="0.1" value="2.5" aria-label="Nominal wall thickness"></div>
+        <div class="rule"><div class="l"><span>Rib thickness, share of wall</span><b id="v2">80%</b></div><input type="range" id="r2" min="30" max="110" step="5" value="80" aria-label="Rib thickness as share of wall"></div>
+        <div class="rule"><div class="l"><span>Draft on side walls</span><b id="v3">0.5°</b></div><input type="range" id="r3" min="0" max="3" step="0.25" value="0.5" aria-label="Draft angle"></div>
+        <div class="rule"><div class="l"><span>Texture on the outside</span><b id="v4">Polished</b></div><input type="range" id="r4" min="0" max="3" step="1" value="0" aria-label="Texture depth"></div>
+        <div class="rule"><div class="l"><span>Cavities in the mold</span><b id="v5">4</b></div><input type="range" id="r5" min="1" max="16" step="1" value="4" aria-label="Number of cavities"></div>
+      </div>
+      <div class="box"><h3>Copilot checks</h3>
+        <svg class="sec" id="sec" viewBox="0 0 400 170" role="img" aria-label="Cross section of the wall and rib"></svg>
+        <ul class="checks" id="checks"></ul>
+        <div class="cyc"><div><small>Cooling time</small><b id="c1">–</b></div><div><small>Cycle</small><b id="c2">–</b></div><div><small>Parts a day</small><b id="c3">–</b></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="team pad">
+    <div class="kick">You posted for a technical co-founder to own this</div>
+    <h2 class="split" style="margin-top:12px">Or a whole tech team, paid monthly.</h2>
+    <div class="ship">
+      <div><b>3D pipeline</b><p>STEP and mesh import, face analysis, point clouds and the data you train on.</p></div>
+      <div><b>Models</b><p>Training, fine tuning and serving, on your own data, not just API calls.</p></div>
+      <div><b>The product</b><p>A fast 3D viewer in the browser, where designers see and fix issues.</p></div>
+      <div><b>Plugins</b><p>Into the CAD tools mold designers already use, when you are ready.</p></div>
+    </div>
+    <div class="vs">
+      <div class="c2"><h3>One technical co-founder</h3><ul><li>Months to find someone with ML, 3D data and manufacturing</li><li>Asks for a meaningful share of IMDAI</li><li>Still needs engineers around them to ship a product</li></ul></div>
+      <div class="c2 us"><h3>Your tech team, monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>ML, backend, 3D web and testing from the first week, and we already run a factory system in production</li><li>Paid monthly, the equity stays with you, and the code is yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack">
+      <div class="yr"><b>2027</b><h3>Design checks</h3><p>Draft, walls and ribs flagged on upload, with the fix shown.</p></div>
+      <div class="yr"><b>2028</b><h3>Gate and cooling</h3><p>Suggestions learned from thousands of simulation runs.</p></div>
+      <div class="yr"><b>2029</b><h3>Learns from tryouts</h3><p>Each mold shop's own trial results make the model sharper.</p></div>
+      <div class="yr"><b>2030</b><h3>In every mold office</h3><p>The second pair of eyes on every part, before a mold is ordered.</p></div>
+    </div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="tool.jpg" alt="A black molded plastic part on a white surface" loading="lazy"></div>
+    <h2 class="split">Right the first time.</h2>
+    <p>A whole tech team monthly, for about what one senior engineer costs, led by our IIT Roorkee CTO who writes the code himself. You keep the equity of IMDAI, and the code is yours.</p>
+    <small>A concept with a sample part, sample rules and sample numbers. Not engineering advice. Photographs from Unsplash. Built for Akiva Benjamin by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={idx:-1,prog:0,show:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.09});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.07)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split').forEach(el=>{if(!el.closest('.hero'))io.observe(el)});
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const F=$('#k-flow'),Y=$('#k-years');
+function onScroll(){const fr=F.getBoundingClientRect(),fp=prog(F),idx=fr.top<=1&&fr.bottom>=innerHeight*.5?Math.min(3,Math.floor(fp*4*.999)):-1;S.idx=idx;S.prog=fp;
+ F.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx));$('#legend').classList.toggle('on',idx>=1);
+ S.show=(fr.top<innerHeight&&fr.bottom>0)?1:0;const vis=fr.top<innerHeight*.6&&fr.bottom>innerHeight*.4?1:0;$('#gl').style.opacity=vis;$('#grid').style.opacity=vis;
+ const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.35),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+ const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+(function(){let n=0;const iv=setInterval(()=>{n+=1;$('#lc').textContent=n;if(n>=7){clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))},350)}},RM?1:190)})();
+/* lab */
+const MAT={ABS:{min:1.2,max:3.5,rib:.6,k:2.1,melt:'230°C'},PP:{min:.8,max:3.8,rib:.5,k:2.6,melt:'220°C'},PC:{min:1.0,max:4.0,rib:.6,k:2.0,melt:'300°C'},'PA66 GF30':{min:.8,max:3.0,rib:.5,k:1.7,melt:'290°C'}};
+let mat='ABS';Object.keys(MAT).forEach((m,i)=>{const b=document.createElement('button');b.textContent=m;if(!i)b.className='sel';b.onclick=()=>{mat=m;document.querySelectorAll('#mats button').forEach(o=>o.classList.toggle('sel',o===b));run()};$('#mats').appendChild(b)});
+const TEX=['Polished','Light texture','Medium texture','Heavy texture'],TEXD=[.5,1.5,3,4.5];
+function run(){const w=+$('#r1').value,rp=+$('#r2').value/100,dr=+$('#r3').value,tx=+$('#r4').value,cav=+$('#r5').value,M=MAT[mat];
+ $('#v1').textContent=w.toFixed(1)+' mm';$('#v2').textContent=Math.round(rp*100)+'%';$('#v3').textContent=dr.toFixed(2).replace(/0$/,'')+'°';$('#v4').textContent=TEX[tx];$('#v5').textContent=cav;
+ const C=[];const need=TEXD[tx];
+ if(w<M.min)C.push(['fail','Wall too thin',`${w.toFixed(1)} mm is below about ${M.min} mm for ${mat}. Expect short shots at the far end.`]);else if(w>M.max)C.push(['fail','Wall too thick',`${w.toFixed(1)} mm is above about ${M.max} mm for ${mat}. Long cooling, voids and sink.`]);else C.push(['ok','Wall thickness',`${w.toFixed(1)} mm sits inside the usual ${M.min} to ${M.max} mm range for ${mat}.`]);
+ if(rp>M.rib+.15)C.push(['fail','Rib will sink',`A rib at ${Math.round(rp*100)}% of the wall leaves a sink mark opposite it. Keep it near ${Math.round(M.rib*100)}% for ${mat}.`]);else if(rp>M.rib)C.push(['warn','Rib is borderline',`${Math.round(rp*100)}% of the wall may show a faint sink on a polished face.`]);else if(rp<.35)C.push(['warn','Rib may not fill',`At ${Math.round(rp*100)}% the rib is thin and hard to fill at its tip.`]);else C.push(['ok','Rib thickness',`${Math.round(rp*100)}% of the wall, no sink expected.`]);
+ if(dr<need-.5)C.push(['fail','Not enough draft',`${TEX[tx]} needs about ${need}° or more. At ${dr}° the part drags and scuffs on ejection.`]);else if(dr<need)C.push(['warn','Draft is tight',`${dr}° works on a good day. ${need}° is safer for ${TEX[tx].toLowerCase()}.`]);else C.push(['ok','Draft',`${dr}° releases cleanly with ${TEX[tx].toLowerCase()}.`]);
+ const tc=M.k*w*w,cyc=tc+4.5+w*.8,day=Math.floor(86400*.85/cyc)*cav;
+ $('#c1').textContent=tc.toFixed(1)+' s';$('#c2').textContent=cyc.toFixed(1)+' s';$('#c3').textContent=day.toLocaleString('en-US');
+ $('#checks').innerHTML=C.map(c=>`<li><span class="t ${c[0]}">${{ok:'Fine',warn:'Check',fail:'Fix'}[c[0]]}</span><div><b>${c[1]}</b><small>${c[2]}</small></div></li>`).join('');
+ // section
+ const s=26,W=w*s,RW=w*rp*s,H=70,base=120,dx=Math.tan(dr*Math.PI/180)*H*2.2,x0=200-RW/2,sink=rp>M.rib?Math.min(10,(rp-M.rib)*40+2):0;const col=rp>M.rib+.15?'#ff5a1f':rp>M.rib?'#ffb21a':'#5f8dff';
+ $('#sec').innerHTML=`<path d="M20 ${base} H${200-RW/2-14} Q200 ${base+sink} ${200+RW/2+14} ${base} H380 V${base-W} H${200+RW/2} L${200+RW/2-dx/2} ${base-W-H} H${200-RW/2+dx/2} L${200-RW/2} ${base-W} H20 Z" fill="#3a414b" stroke="${col}" stroke-width="2"/>`+
+ `<path d="M200 ${base-W} V${base-W-H}" stroke="rgba(233,235,238,.25)" stroke-dasharray="3 4"/>`+(sink?`<path d="M${200-RW/2-14} ${base+3} Q200 ${base+sink+3} ${200+RW/2+14} ${base+3}" fill="none" stroke="#ff5a1f" stroke-width="2"/><text x="200" y="${base+sink+20}" fill="#ffc6b3" font-size="12" text-anchor="middle" font-family="IBM Plex Sans">sink mark on the show face</text>`:`<text x="200" y="${base+22}" fill="#9aa1ad" font-size="12" text-anchor="middle" font-family="IBM Plex Sans">show face stays flat</text>`)+
+ `<text x="24" y="${base-W-8}" fill="#9aa1ad" font-size="12" font-family="IBM Plex Sans">wall ${w.toFixed(1)} mm</text><text x="${200+RW/2+10}" y="${base-W-H+14}" fill="#9aa1ad" font-size="12" font-family="IBM Plex Sans">rib ${(w*rp).toFixed(1)} mm</text>`}
+['r1','r2','r3','r4','r5'].forEach(id=>$('#'+id).addEventListener('input',run));run();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.6:2));R.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(MOB?40:32,innerWidth/innerHeight,.1,50);
+function place(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(MOB){cam.position.set(0,4.1,7.8);cam.lookAt(0,-.55,0)}else{cam.position.set(-1.6,3.1,5.6);cam.lookAt(-1.05,0,0)}}
+place();
+const U={mode:{value:0},fill:{value:0},t:{value:0},gate:{value:new THREE.Vector3(-1,.05,0)}};
+const mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:`attribute float thick;varying vec3 vN;varying vec3 vP;varying float vT;void main(){vN=normal;vP=position;vT=thick;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`uniform float mode;uniform float fill;uniform float t;uniform vec3 gate;varying vec3 vN;varying vec3 vP;varying float vT;
+void main(){vec3 n=normalize(vN);vec3 L=normalize(vec3(.4,1.,.6));float dif=.55+.45*max(dot(n,L),0.);
+vec3 base=vec3(.78,.8,.84);vec3 blue=vec3(.17,.42,1.);vec3 warn=vec3(1.,.7,.1);vec3 hot=vec3(1.,.35,.12);vec3 c=base;
+float side=1.-abs(n.y);float draft=abs(n.y);
+vec3 dc=side>.5?(draft<.012?hot:(draft<.03?warn:blue)):base*.92;
+vec3 tc=vT>2.2?hot:(vT>1.4?warn:blue);
+float d=distance(vP,gate);float front=fill*4.2;vec3 fc=d<front?mix(blue,vec3(.55,.75,1.),d/4.2):base*.75;fc+=vec3(1.)*smoothstep(.06,0.,abs(d-front))*.6;
+if(vP.z>-.08&&vP.z<.08&&vP.x>.9&&d<front&&d>3.)fc=mix(fc,hot,.85);
+c=mode<.5?base:(mode<1.5?dc:(mode<2.5?tc:fc));
+gl_FragColor=vec4(c*dif,1.);}`});
+const part=new THREE.Group();scene.add(part);
+function add(g,th,m){if(m)g.applyMatrix4(m);g=g.toNonIndexed();g.computeVertexNormals();const a=new Float32Array(g.attributes.position.count).fill(th);g.setAttribute('thick',new THREE.BufferAttribute(a,1));const me=new THREE.Mesh(g,mat);part.add(me);
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,30),new THREE.LineBasicMaterial({color:0x15181d,transparent:true,opacity:.35}));part.add(e)}
+const M=(x,y,z,rx=0,rz=0)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,0,rz)),new THREE.Vector3(1,1,1));
+const LX=2.4,LZ=1.5,H=.62,T=.07;
+add(new THREE.BoxGeometry(LX,T,LZ),1,M(0,T/2,0));
+// front/back walls drafted (tilted about x)
+add(new THREE.BoxGeometry(LX,H,T),1,M(0,H/2,LZ/2-T/2,-.06));add(new THREE.BoxGeometry(LX,H,T),1,M(0,H/2,-LZ/2+T/2,.06));
+// left/right walls no draft
+add(new THREE.BoxGeometry(T,H,LZ),1,M(-LX/2+T/2,H/2,0));add(new THREE.BoxGeometry(T,H,LZ),1,M(LX/2-T/2,H/2,0));
+// ribs no draft
+[-.45,.35].forEach(x=>add(new THREE.BoxGeometry(.055,H*.7,LZ-.2),1.2,M(x,H*.35,0)));
+// bosses: one solid thick, others cored
+add(new THREE.CylinderGeometry(.17,.17,H*.85,36),3,M(.85,H*.42,0));
+[[-.85,.42],[-.85,-.42]].forEach(p=>{add(new THREE.CylinderGeometry(.09,.1,H*.6,28,1,true),1,M(p[0],H*.3,p[1]));});
+part.position.set(MOB?0:.3,MOB?.55:-.1,0);
+const gm=new THREE.Mesh(new THREE.SphereGeometry(.05,16,12),new THREE.MeshBasicMaterial({color:0xff5a1f}));gm.position.copy(U.gate.value);part.add(gm);gm.visible=false;
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);place()});
+const clock=new THREE.Clock();let cnt=0;
+(function loop(){requestAnimationFrame(loop);if(!S.show)return;const t=clock.getElapsedTime(),idx=S.idx;U.t.value=t;
+ U.mode.value=Math.max(0,idx);gm.visible=idx===3;
+ const lp=idx===3?((S.prog*4-3)):0;U.fill.value=idx===3?Math.min(1,(t*.2)%1.25):0;
+ part.rotation.y=-.55+Math.sin(t*.25)*.25+(S.prog-.5)*.6;
+ const tgt=[1842,9,4,2][Math.max(0,idx)];cnt+=(tgt-cnt)*.08;document.getElementById('mv').textContent=Math.round(cnt).toLocaleString('en-US');
+ document.getElementById('ml').textContent=['faces read','faces without draft','sections too thick','flow issues'][Math.max(0,idx)];
+ R.render(scene,cam)})();
+</script>
+</body>
+</html>
