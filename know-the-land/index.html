@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Know the land before you pay. A concept for Jamidaar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500;125,800&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="fields.jpg">
+<style>
+:root{--ink:#141b15;--ink2:#1d281f;--gold:#e8b33a;--ok:#5fd38d;--bad:#ff6b5a;--amb:#f3c969;--pale:#eef0e6;--mute:#8f9a8c;--line:rgba(238,240,230,.13);--disp:'Archivo',system-ui,sans-serif;--body:'Noto Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--pale);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s;background:radial-gradient(ellipse at 55% 35%,#22301f,#0f150f 75%)}
+main{position:relative;z-index:2}
+#loader{position:fixed;inset:0;z-index:70;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:7vw;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+#loader.done{transform:translateY(-100%)}#loader b{font-family:var(--disp);font-weight:800;font-stretch:125%;font-size:clamp(64px,12vw,190px);line-height:.85;color:var(--gold);font-variant-numeric:tabular-nums}#loader span{color:var(--mute);font-size:13px;margin-top:10px}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.top b{font-family:var(--disp);font-weight:800;font-stretch:125%;font-size:15px;letter-spacing:.02em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;font-weight:600;color:var(--gold)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+h1,h2{font-family:var(--disp);font-weight:800;font-stretch:125%;letter-spacing:-.03em;text-transform:none}
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:35% 50%;transform:scale(1.08);animation:kb0 2.6s cubic-bezier(.19,1,.22,1) .4s forwards}
+@keyframes kb0{to{transform:scale(1)}}.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,27,21,.97) 12%,rgba(20,27,21,.55) 55%,rgba(20,27,21,.2))}
+.hero h1{font-size:clamp(40px,6.4vw,112px);line-height:.92;max-width:12ch}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:22px;flex-wrap:wrap}.hero p{max-width:46ch;color:#dfe3d6;font-size:clamp(15px,1.25vw,18px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:12px;padding:6px 10px;border-radius:3px;border:1px solid var(--line);background:rgba(20,27,21,.5)}
+.statement{padding-top:20vh;padding-bottom:20vh;background:var(--ink)}
+.statement p{font-family:var(--disp);font-weight:500;font-stretch:112%;font-size:clamp(26px,3.5vw,58px);line-height:1.12;max-width:24ch;letter-spacing:-.02em}
+.statement p span{opacity:.15;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--gold)}
+.statement small{display:block;margin-top:30px;color:var(--mute);font-size:13px}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.flow{height:560vh}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:10vh;width:min(430px,88vw);height:250px;z-index:2}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(30px,3.8vw,64px);line-height:.98;margin:10px 0 14px}.step p{color:#d6dbcd;max-width:35ch}
+.legend{position:absolute;top:13vh;left:clamp(20px,6vw,96px);z-index:2;display:flex;gap:14px;font-size:12px;opacity:0;transition:opacity .6s}.legend.on{opacity:1}.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.meter{position:absolute;right:clamp(20px,4vw,56px);bottom:10vh;z-index:2;text-align:right}.meter b{font-family:var(--disp);font-weight:800;font-stretch:125%;font-size:clamp(46px,5.4vw,92px);line-height:.9;color:var(--gold);font-variant-numeric:tabular-nums;display:block}.meter span{font-size:13px;color:var(--mute)}
+.lab{background:var(--pale);color:var(--ink);padding-top:18vh;padding-bottom:16vh}
+.lab h2{font-size:clamp(34px,4.4vw,76px);line-height:.95;max-width:15ch}.lab .lead-in{color:#4d5a4b;max-width:58ch;margin:18px 0 30px}
+.labg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
+.box{background:#fff;border-radius:6px;padding:20px;border:1px solid rgba(20,27,21,.12)}
+.box h3{font-family:var(--disp);font-weight:500;font-stretch:112%;font-size:18px;margin-bottom:12px}
+.plots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.plots button{padding:8px 12px;border-radius:3px;border:1px solid rgba(20,27,21,.2);font-size:13px}.plots button.sel{background:var(--ink);color:var(--pale)}
+.card{border:1px dashed rgba(20,27,21,.3);border-radius:4px;padding:12px;font-size:13.5px}.card div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.card b{font-weight:600;text-align:right}
+.rule{padding:14px 0 0}.rule .l{display:flex;justify-content:space-between;font-size:14px}.rule b{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#2f8f57}
+.verdict{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:4px;margin-bottom:10px;font-weight:600}
+.verdict.ok{background:#dcf5e5;color:#17633a}.verdict.amb{background:#fbefcc;color:#7a5400}.verdict.bad{background:#ffe0dc;color:#a52a1c}
+.cl{list-style:none}.cl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid rgba(20,27,21,.08);font-size:14px}.cl li i{font-style:normal;font-weight:800}.cl small{display:block;color:#5f6b5c;font-size:12.5px}
+.team{padding-top:20vh;padding-bottom:20vh}
+.team h2{font-size:clamp(34px,4.4vw,76px);line-height:.95;max-width:16ch}
+.ship{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}.ship div{border-top:1px solid var(--gold);padding-top:12px}.ship b{font-family:var(--disp);font-weight:500;font-stretch:112%;font-size:17px;display:block;margin-bottom:6px}.ship p{color:var(--mute);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:52px}
+.c2{border-radius:6px;padding:22px;border:1px solid var(--line)}.c2.us{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.c2 h3{font-family:var(--disp);font-weight:500;font-stretch:112%;font-size:19px}.c2 ul{list-style:none;margin-top:10px}.c2 li{padding:9px 0;border-top:1px solid var(--line);font-size:14px}.c2.us li{border-color:rgba(20,27,21,.2)}
+.years{height:420vh}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%)}
+.yr{flex:0 0 min(440px,78vw)}.yr b{font-family:var(--disp);font-weight:800;font-stretch:125%;font-size:clamp(76px,10vw,170px);line-height:.85;color:var(--gold)}
+.yr h3{font-family:var(--disp);font-weight:500;font-stretch:112%;font-size:21px;margin:14px 0 6px}.yr p{color:var(--mute);max-width:34ch;font-size:14px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px)}
+.close{min-height:105vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,27,21,.96),rgba(20,27,21,.3) 70%)}
+.close h2{font-size:clamp(40px,6.4vw,112px);line-height:.92;max-width:13ch}
+.close p{max-width:52ch;color:#dfe3d6;margin-top:22px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:40px;font-size:11px}
+@media (max-width:900px){.top{padding:16px 20px}.top span{display:none}.hero h1{font-size:40px}.hero p{font-size:15px}
+ .flow .stick::before{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(0deg,rgba(15,21,15,.97) 45%,rgba(15,21,15,0));z-index:1}
+ .steps{bottom:5vh;height:230px}.step h2{font-size:30px}.legend{top:62px;left:20px;gap:10px;font-size:11px}.meter{bottom:calc(5vh + 236px);right:20px}.meter b{font-size:40px}
+ .labg,.vs{grid-template-columns:minmax(0,1fr)}.ship{grid-template-columns:repeat(2,minmax(0,1fr))}.yr h3{font-size:19px}.close h2{font-size:42px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="loader"><b id="lc">0</b><span>Plots checked against the records</span></div>
+<div class="top"><b>JAMIDAAR</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="fields.jpg" alt="Golden paddy fields with brick kiln chimneys in the distance"></div>
+    <div class="kick" style="margin-bottom:14px">Land marketplace, Darbhanga, Bihar</div>
+    <h1 class="split">Know the land before you pay.</h1>
+    <div class="row"><p>A family saves for years to buy a few kattha. Jamidaar shows them the plot on the map, the khata and khesra, whose name is in the jamabandi and whether the mutation is done, before any money changes hands. A concept for Jamidaar.</p><div class="kick">Scroll</div></div>
+    <div class="chips"><span>Buy and sell</span><span>Record checks</span><span>GIS and maps</span><span>Web and mobile</span></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:26px">From your post</div>
+    <p id="state">Our mission is to transform the way people <span class="m">buy, sell and verify land</span> through technology.</p>
+    <small>Mohammad Imran, founder and CEO of Jamidaar Plot, Darbhanga</small>
+  </section>
+  <section class="pin flow" id="k-flow"><div class="stick">
+    <div class="legend" id="legend"><span><i style="background:#5fd38d"></i>Records match</span><span><i style="background:#f3c969"></i>Mutation pending</span><span><i style="background:#ff6b5a"></i>Dispute flagged</span></div>
+    <div class="steps">
+      <div class="step"><div class="kick">01 · The map</div><h2>Every plot, drawn where it is.</h2><p>Each listing sits on the map with its boundary, khesra number, area in kattha and the road that reaches it.</p></div>
+      <div class="step"><div class="kick">02 · The records</div><h2>Checked before it is shown.</h2><p>Seller's name against the jamabandi, mutation status and any dispute, so buyers only see what is clean or clearly marked.</p></div>
+      <div class="step"><div class="kick">03 · The water</div><h2>Before the flood comes.</h2><p>Darbhanga knows the monsoon. Low plots that went under water in past floods are marked before anyone pays for them.</p></div>
+      <div class="step"><div class="kick">04 · The deal</div><h2>From listing to registry.</h2><p>Site visit, token, agreement and registry date tracked in one place, with the buyer and seller both seeing each step.</p></div>
+    </div>
+    <div class="meter"><b id="mv">0</b><span id="ml">plots on the map</span></div>
+  </div></section>
+  <section class="lab pad">
+    <div class="kick" style="color:#2f8f57">This part works</div>
+    <h2 class="split" style="margin-top:12px">Check a plot like a careful buyer.</h2>
+    <p class="lead-in">Pick a sample plot and set the price the seller is asking. Jamidaar runs the checks a careful buyer would, and compares the price with nearby plots. Sample plots and sample records, not legal advice.</p>
+    <div class="labg">
+      <div class="box"><h3>The listing</h3>
+        <div class="plots" id="plots"></div>
+        <div class="card" id="card"></div>
+        <div class="rule"><div class="l"><span>Seller asks, per kattha</span><b id="pv">₹ 4,50,000</b></div><input type="range" id="pr" min="150000" max="900000" step="10000" value="450000" aria-label="Asking price per kattha"></div>
+      </div>
+      <div class="box"><h3>Jamidaar's check</h3>
+        <div class="verdict" id="verdict"></div>
+        <ul class="cl" id="cl"></ul>
+      </div>
+    </div>
+  </section>
+  <section class="team pad">
+    <div class="kick">You posted for a technical co-founder, equity partnership</div>
+    <h2 class="split" style="margin-top:12px">Or a whole tech team, paid monthly.</h2>
+    <div class="ship">
+      <div><b>Marketplace</b><p>Listings, search, enquiries and site visits, in Hindi and English.</p></div>
+      <div><b>Maps</b><p>Plot boundaries, roads and flood layers on a GIS map.</p></div>
+      <div><b>Verification</b><p>Record checks, documents and a clear status on every plot.</p></div>
+      <div><b>Apps</b><p>Android app first, then iOS, with Next.js and Node on the web.</p></div>
+    </div>
+    <div class="vs">
+      <div class="c2"><h3>One technical co-founder</h3><ul><li>Months to find one person who knows full stack, mobile, cloud and GIS</li><li>Takes a large share of Jamidaar</li><li>Still has to build everything alone</li></ul></div>
+      <div class="c2 us"><h3>Your tech team, monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>React, Next.js, Node, mobile, maps and AI from the first week</li><li>Paid monthly, the equity stays with you, and the code is yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack">
+      <div class="yr"><b>2027</b><h3>Darbhanga</h3><p>The first few hundred plots, checked and on the map.</p></div>
+      <div class="yr"><b>2028</b><h3>North Bihar</h3><p>Madhubani, Samastipur and Muzaffarpur on the same platform.</p></div>
+      <div class="yr"><b>2029</b><h3>Bwork joins in</h3><p>Surveyors, builders and workers booked for the land you just bought.</p></div>
+      <div class="yr"><b>2030</b><h3>Bihar's land app</h3><p>Where families buy land knowing exactly what they are buying.</p></div>
+    </div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="road.jpg" alt="A man walking his goats along a village road between green fields" loading="lazy"></div>
+    <h2 class="split">Every plot, clearly known.</h2>
+    <p>A whole tech team monthly, for about what one senior developer costs, led by our IIT Roorkee CTO who writes the code himself. You keep the equity of Jamidaar, and the code is yours.</p>
+    <small>A concept with sample plots, sample records and sample prices. Not legal advice. Photographs from Unsplash. Built for Mohammad Imran by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={idx:-1,prog:0,show:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.09});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.07)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split').forEach(el=>{if(!el.closest('.hero'))io.observe(el)});
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const F=$('#k-flow'),Y=$('#k-years');
+function onScroll(){const fr=F.getBoundingClientRect(),fp=prog(F),idx=fr.top<=1&&fr.bottom>=innerHeight*.5?Math.min(3,Math.floor(fp*4*.999)):-1;S.idx=idx;S.prog=fp;
+ F.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx));$('#legend').classList.toggle('on',idx>=1);
+ S.show=(fr.top<innerHeight&&fr.bottom>0)?1:0;$('#gl').style.opacity=fr.top<innerHeight*.6&&fr.bottom>innerHeight*.4?1:0;
+ const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.35),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+ const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+(function(){let n=0;const iv=setInterval(()=>{n+=Math.max(1,Math.ceil((63-n)/7));$('#lc').textContent=Math.min(n,63);if(n>=63){clearInterval(iv);setTimeout(()=>{$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))},300)}},RM?1:60)})();
+/* lab */
+const fmt=n=>'₹ '+Math.round(n).toLocaleString('en-IN');
+const PL=[
+ {n:'Laheriasarai',kh:'Khata 214, Khesra 1187',area:'3 kattha',road:'On a 20 ft road',median:520000,name:true,mut:true,disp:false,flood:'No flooding in past records',fl:0},
+ {n:'Benipur',kh:'Khata 88, Khesra 432',area:'5 kattha',road:'Via a 10 ft village lane',median:260000,name:true,mut:false,disp:false,flood:'Water stood here in a past monsoon',fl:1},
+ {n:'Bahadurpur',kh:'Khata 301, Khesra 2210',area:'2 kattha',road:'On the main road',median:610000,name:false,mut:true,disp:false,flood:'No flooding in past records',fl:0},
+ {n:'Jale',kh:'Khata 57, Khesra 96',area:'8 kattha',road:'No road access yet',median:190000,name:true,mut:true,disp:true,flood:'Low lying, under water in past floods',fl:2}];
+let p=0;PL.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.n;if(!i)b.className='sel';b.onclick=()=>{p=i;document.querySelectorAll('#plots button').forEach(o=>o.classList.toggle('sel',o===b));$('#pr').value=Math.round(x.median*1.05/10000)*10000;run()};$('#plots').appendChild(b)});
+function run(){const x=PL[p],ask=+$('#pr').value;$('#pv').textContent=fmt(ask);
+ $('#card').innerHTML=`<div><span>Location</span><b>${x.n}, Darbhanga</b></div><div><span>Record</span><b>${x.kh}</b></div><div><span>Area</span><b>${x.area}</b></div><div><span>Access</span><b>${x.road}</b></div>`;
+ const C=[];C.push(x.name?['ok','Seller named in the jamabandi','The name on the listing matches the land record.']:['bad','Seller not in the jamabandi','The record shows another name. Ask for the inheritance or sale papers first.']);
+ C.push(x.mut?['ok','Mutation done','Dakhil kharij is complete in the seller\'s name.']:['amb','Mutation pending','The dakhil kharij application is still open. Wait or make it a condition of the sale.']);
+ C.push(x.disp?['bad','Dispute flagged','A case is noted on this khesra. Do not pay a token until it is cleared.']:['ok','No dispute found','Nothing noted against this khesra.']);
+ C.push(x.fl===0?['ok','Flood check',x.flood+'.']:x.fl===1?['amb','Flood check',x.flood+'. Raise the plinth before building.']:['bad','Flood check',x.flood+'.']);
+ const diff=(ask-x.median)/x.median;C.push(Math.abs(diff)<=.12?['ok','Price is in line',`Nearby plots went for about ${fmt(x.median)} a kattha.`]:diff>0?['amb','Price looks high',`${Math.round(diff*100)}% above nearby plots at about ${fmt(x.median)} a kattha.`]:['amb','Price looks low',`${Math.round(-diff*100)}% below nearby plots. Low prices often hide a record problem.`]);
+ const bad=C.some(c=>c[0]==='bad'),amb=C.some(c=>c[0]==='amb');
+ $('#verdict').className='verdict '+(bad?'bad':amb?'amb':'ok');$('#verdict').innerHTML=bad?'<span>Do not pay yet</span><span>Fix first</span>':amb?'<span>Go ahead with care</span><span>Check the marked points</span>':'<span>Clean plot</span><span>Ready for a site visit</span>';
+ $('#cl').innerHTML=C.map(c=>`<li><i style="color:${{ok:'#2f8f57',amb:'#b07b00',bad:'#c0392b'}[c[0]]}">${{ok:'✓',amb:'!',bad:'×'}[c[0]]}</i><div><b>${c[1]}</b><small>${c[2]}</small></div></li>`).join('')}
+$('#pr').addEventListener('input',run);$('#pr').value=Math.round(PL[0].median*1.05/10000)*10000;run();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.6:2));R.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(MOB?52:38,innerWidth/innerHeight,.1,100);
+function place(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();if(MOB){cam.position.set(0,9.5,7.5);cam.lookAt(0,0,-1.6)}else{cam.position.set(-3.8,8.6,9.4);cam.lookAt(-2.4,0,.4)}}place();
+const NX=10,NZ=8,SZ=1.05;let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const pts=[];for(let i=0;i<=NX;i++){pts[i]=[];for(let j=0;j<=NZ;j++){const edge=i===0||j===0||i===NX||j===NZ;pts[i][j]=new THREE.Vector2((i-NX/2)*SZ+(edge?0:(rnd()-.5)*.45),(j-NZ/2)*SZ+(edge?0:(rnd()-.5)*.45))}}
+const grp=new THREE.Group();grp.position.set(MOB?0:1.2,0,0);scene.add(grp);
+const PL=[];const C_OK=new THREE.Color(0x5fd38d),C_AM=new THREE.Color(0xf3c969),C_BD=new THREE.Color(0xff6b5a),C_N=new THREE.Color(0x2b3a2a),C_W=new THREE.Color(0x3d7fc4);
+for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){if(rnd()<.06)continue;const a=pts[i][j],b=pts[i+1][j],c=pts[i+1][j+1],d=pts[i][j+1];const sh=new THREE.Shape([a,b,c,d]);
+ const g=new THREE.ShapeGeometry(sh);g.rotateX(Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x2b3a2a,side:THREE.DoubleSide,transparent:true,opacity:.92}));
+ const low=(i<4&&j>4)||(i<2)||rnd()<.08;const h=low?0:.02+rnd()*.05;m.position.y=h;m.scale.setScalar(.94);const cx=(a.x+b.x+c.x+d.x)/4,cz=(a.y+b.y+c.y+d.y)/4;m.position.x=cx*.06;m.position.z=cz*.06;
+ const lg=new THREE.BufferGeometry().setFromPoints([a,b,c,d,a].map(v=>new THREE.Vector3(v.x,0,v.y)));const ln=new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xe8b33a,transparent:true,opacity:0}));ln.position.y=h+.01;
+ grp.add(m);grp.add(ln);const r=rnd();PL.push({m,ln,low,h,st:r<.72?0:r<.88?1:2,cx,cz,lift:0})}
+// road
+const road=new THREE.Mesh(new THREE.PlaneGeometry(NX*SZ+1,.18),new THREE.MeshBasicMaterial({color:0x6b6455}));road.rotation.x=-Math.PI/2;road.position.set(0,.005,.02);grp.add(road);
+const water=new THREE.Mesh(new THREE.PlaneGeometry(NX*SZ+2,NZ*SZ+2),new THREE.MeshBasicMaterial({color:0x3d7fc4,transparent:true,opacity:0}));water.rotation.x=-Math.PI/2;water.position.y=-.1;grp.add(water);
+const hero=PL.find(p=>!p.low&&p.st===0&&Math.abs(p.cx)<1.5&&p.cz>0.5)||PL[30];
+const pin=new THREE.Mesh(new THREE.ConeGeometry(.12,.4,20),new THREE.MeshBasicMaterial({color:0xe8b33a}));pin.rotation.x=Math.PI;pin.position.set(hero.cx,1,hero.cz);grp.add(pin);pin.visible=false;
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);place()});
+const clock=new THREE.Clock();let cnt=0;
+(function loop(){requestAnimationFrame(loop);if(!S.show)return;const t=clock.getElapsedTime(),idx=Math.max(0,S.idx),sp=S.idx<0?0:S.prog*4-idx;
+ PL.forEach((p,k)=>{const show=idx>0||k/PL.length<Math.min(1,sp*1.6+.15);p.ln.material.opacity+=((show?.9:0)-p.ln.material.opacity)*.08;
+  let col=C_N;if(idx>=1)col=[C_OK,C_AM,C_BD][p.st];if(idx===2&&p.low)col=C_W;if(idx===3)col=p===hero?C_OK:C_N;
+  p.m.material.color.lerp(col,.07);const tl=idx===3&&p===hero?.35:0;p.lift+=(tl-p.lift)*.06;p.m.position.y=p.h+p.lift;p.ln.position.y=p.h+p.lift+.01});
+ water.material.opacity+=((idx===2?.35:0)-water.material.opacity)*.05;water.position.y=idx===2?.01+Math.sin(t*1.3)*.008:-.1;
+ pin.visible=idx===3;pin.position.y=1+Math.sin(t*2.4)*.08+hero.lift;
+ grp.rotation.y=Math.sin(t*.15)*.08+(S.prog-.5)*.2;
+ const lowN=PL.filter(p=>p.low).length,okN=PL.filter(p=>p.st===0).length;
+ const tgt=[PL.length,okN,lowN,1][idx];cnt+=(tgt-cnt)*.08;document.getElementById('mv').textContent=Math.round(cnt);
+ document.getElementById('ml').textContent=['plots on the map','with clean records','low plots marked for floods','deal on its way to registry'][idx];
+ R.render(scene,cam)})();
+</script>
+</body>
+</html>
