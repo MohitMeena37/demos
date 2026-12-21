@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Under the light it will live in. A concept for ViD and Vivant Textures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero.jpg">
+<style>
+:root{--night:#161310;--walnut:#2a1f18;--plaster:#ece6dc;--brass:#c39a5f;--brass2:#e2c08a;--mute:#a89c8c;--line:rgba(236,230,220,.14);--disp:'Marcellus',Georgia,serif;--body:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--plaster);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:0;transition:opacity .8s}
+main{position:relative;z-index:1}
+#loader{position:fixed;inset:0;z-index:70;background:var(--night);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity 1s,visibility 1s}
+#loader.done{opacity:0;visibility:hidden}#loader b{font-family:var(--disp);font-weight:400;font-size:clamp(60px,10vw,140px);color:var(--brass2);letter-spacing:.02em}#loader span{font-size:13px;color:var(--mute)}
+#loader i{display:block;width:160px;height:1px;background:var(--line);position:relative;overflow:hidden}#loader i::after{content:"";position:absolute;inset:0;background:var(--brass);transform:scaleX(var(--p,0));transform-origin:left}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:24px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.top b{font-family:var(--disp);font-weight:400;font-size:20px;letter-spacing:.04em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;color:var(--brass2);font-weight:500}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(110%);transition:transform 1.3s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+h1,h2{font-family:var(--disp);font-weight:400;letter-spacing:-.01em}
+/* hero */
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb0 2.6s cubic-bezier(.19,1,.22,1) .4s forwards}
+@keyframes kb0{to{transform:scale(1)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,19,16,.92) 0%,rgba(22,19,16,.35) 50%,rgba(22,19,16,.15) 100%)}
+.hero h1{font-size:clamp(52px,8.6vw,150px);line-height:.95;max-width:13ch}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero p{max-width:44ch;color:#ddd3c4;font-size:clamp(15px,1.2vw,18px)}
+/* statement */
+.statement{padding-top:24vh;padding-bottom:22vh;background:var(--night)}
+.statement p{font-family:var(--disp);font-size:clamp(30px,4.2vw,68px);line-height:1.12;max-width:23ch}
+.statement p span{opacity:.14;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--brass2)}
+.statement small{display:block;margin-top:36px;color:var(--mute);font-size:13px}
+/* light story */
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.light{height:520vh}
+.light .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,19,16,.86) 0%,rgba(22,19,16,.45) 36%,rgba(22,19,16,0) 60%);pointer-events:none}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:12vh;width:min(470px,88vw);height:300px}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(22px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(36px,4.4vw,74px);line-height:1;margin:12px 0 16px}.step p{color:#d9cfc0;max-width:38ch}
+.meter{position:absolute;right:clamp(20px,4vw,56px);bottom:12vh;text-align:right;font-variant-numeric:tabular-nums}
+.meter b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(48px,6vw,96px);line-height:1;color:var(--plaster)}.meter span{font-size:13px;color:var(--mute)}
+.meter .sw{width:180px;height:4px;border-radius:2px;margin:12px 0 0 auto;background:linear-gradient(90deg,#ffb46b,#fff1dc,#cfe0ff);position:relative}.meter .sw i{position:absolute;top:-5px;width:2px;height:14px;background:#fff;left:var(--k,50%);transition:left .6s}
+/* trades */
+.trades{height:420vh;background:var(--night)}
+.trades .ph{position:absolute;inset:0}.trades .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.82)}
+.trades svg{position:absolute;inset:0;width:100%;height:100%}
+.trades .ln{fill:none;stroke:rgba(236,230,220,.75);stroke-width:1.4;stroke-dasharray:6 6}
+.trades .hd{position:absolute;left:clamp(20px,6vw,96px);top:16vh;max-width:min(560px,86vw)}
+.trades .hd h2{font-size:clamp(36px,4.6vw,78px);line-height:1;margin:12px 0 14px}.trades .hd p{color:#ddd3c4;max-width:44ch}
+.pinm{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#d9614a;box-shadow:0 0 0 0 rgba(217,97,74,.6);animation:pulse 1.8s infinite;opacity:0;transition:opacity .5s,background .5s}
+.pinm.show{opacity:1}.pinm.ok{background:#7fa86b;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(217,97,74,0)}100%{box-shadow:0 0 0 0 rgba(217,97,74,0)}}
+.trades .stick::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,19,16,.85),rgba(22,19,16,.2) 55%,rgba(22,19,16,.5));pointer-events:none;z-index:0}.trades .hd,.pinm,.notes{z-index:2}
+.notes{position:absolute;right:clamp(20px,4vw,56px);bottom:10vh;display:flex;flex-direction:column;gap:10px;width:min(300px,86vw)}
+.note{position:relative;background:rgba(22,19,16,.88);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:14px;padding:14px 16px;font-size:13px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s}
+.note.show{opacity:1;transform:none}.note b{display:block;font-size:14px;margin-bottom:4px}.note .t{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.note .t span{font-size:11px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.note .fix{color:#a9cf95;margin-top:8px;display:none}.note.res .fix{display:block}
+/* lab */
+.lab{background:var(--plaster);color:var(--walnut);padding-top:18vh;padding-bottom:16vh}
+.lab h2{font-size:clamp(40px,5.4vw,92px);line-height:1;max-width:15ch}
+.lab .lead-in{max-width:56ch;margin:18px 0 38px;color:#6a5a4c}
+.labg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.view{position:relative;border-radius:22px;overflow:hidden;background:#222;aspect-ratio:4/3}
+#lab{width:100%;height:100%;display:block;touch-action:none}
+.view .hint{position:absolute;left:16px;bottom:14px;font-size:12px;color:#f1e9dc;background:rgba(0,0,0,.4);padding:6px 10px;border-radius:99px}
+.view .tag{position:absolute;right:16px;top:14px;font-size:12px;color:#f1e9dc;background:rgba(0,0,0,.4);padding:6px 10px;border-radius:99px}
+.ctrl{display:flex;flex-direction:column;gap:20px}
+.ctrl h3{font-size:13px;font-weight:600;margin-bottom:10px}
+.fins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fins button{aspect-ratio:1;border-radius:12px;background-size:cover;background-position:center;border:2px solid transparent;position:relative}
+.fins button.sel{border-color:var(--walnut)}.fins button span{position:absolute;left:6px;bottom:5px;font-size:10.5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.scenes{display:flex;gap:6px;flex-wrap:wrap}.scenes button{padding:9px 13px;border-radius:99px;border:1px solid rgba(42,31,24,.25);font-size:13px}.scenes button.sel{background:var(--walnut);color:var(--plaster);border-color:var(--walnut)}
+input[type=range]{width:100%;accent-color:var(--walnut)}
+.rowk{display:flex;justify-content:space-between;font-size:12.5px;color:#6a5a4c;margin-top:4px}
+.book{background:#fff;border-radius:18px;padding:18px;border:1px solid rgba(42,31,24,.12)}
+.book select,.book input[type=date]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(42,31,24,.2);font:inherit;background:#fff;margin-bottom:8px;color:var(--walnut)}
+.go{width:100%;padding:13px;border-radius:12px;background:var(--walnut);color:var(--plaster);font-weight:600}
+.card{display:none;margin-top:12px;border-radius:14px;background:#efe8dc;padding:14px;font-size:13.5px}.card.show{display:block}.card b{font-family:var(--disp);font-size:20px;font-weight:400;display:block;margin-bottom:4px}
+/* team */
+.team{padding-top:20vh;padding-bottom:20vh;position:relative}
+.team h2{font-size:clamp(40px,5.4vw,92px);line-height:1;max-width:16ch}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
+.tg div{border-top:1px solid var(--line);padding-top:18px}.tg b{font-family:var(--disp);font-weight:400;font-size:22px;display:block;margin-bottom:8px}.tg p{color:var(--mute);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:60px}
+.c2{border-radius:20px;padding:24px;border:1px solid var(--line)}.c2.us{background:var(--brass);color:#1f160f;border-color:var(--brass)}
+.c2 h3{font-family:var(--disp);font-weight:400;font-size:24px}.c2 ul{list-style:none;margin-top:12px}.c2 li{padding:9px 0;border-top:1px solid var(--line);font-size:14px}.c2.us li{border-color:rgba(31,22,15,.2)}
+/* years */
+.years{height:420vh}
+.ytrack{position:absolute;top:52%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%)}
+.yr{flex:0 0 min(440px,78vw)}.yr b{font-family:var(--disp);font-weight:400;font-size:clamp(90px,12vw,200px);line-height:.85;color:var(--brass2)}
+.yr h3{font-family:var(--disp);font-weight:400;font-size:28px;margin:16px 0 6px}.yr p{color:var(--mute);max-width:34ch;font-size:14px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px)}
+.years .ph{position:absolute;inset:0;opacity:.18}.years .ph img{width:100%;height:100%;object-fit:cover}
+/* close */
+.close{height:110vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,19,16,.95),rgba(22,19,16,.3) 70%)}
+.close h2{font-size:clamp(52px,8.4vw,150px);line-height:.98;max-width:12ch}
+.close p{max-width:52ch;color:#e3d9cb;margin-top:24px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:44px;font-size:11px}
+#grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+@media (max-width:900px){.labg,.vs{grid-template-columns:minmax(0,1fr)}.tg{grid-template-columns:repeat(2,minmax(0,1fr))}.meter{top:12vh;bottom:auto}.light .shade{background:linear-gradient(0deg,rgba(22,19,16,.92) 0%,rgba(22,19,16,.4) 50%,rgba(22,19,16,0) 70%)}.steps{bottom:6vh}.notes{left:20px;right:20px;width:auto;bottom:4vh;gap:6px}.note{padding:10px 12px;font-size:12px}.note .t{display:none}.trades .hd{top:12vh}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="loader"><b>ViD</b><i id="lp"></i><span>Warming the lights</span></div>
+<div class="top"><b>ViD · Vivant Textures</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="hero.jpg" alt="A calm living room with fluted wood, marble and warm cove lighting"></div>
+    <div class="kick" style="margin-bottom:18px">Premium fit out and European finishes, UAE and India</div>
+    <h1 class="split">Approve it under the light it will live in.</h1>
+    <div class="row"><p>A finish your client loves in the showroom can feel different at 9 pm in their villa. This is a concept for showing them the real thing before anyone signs.</p><div class="kick">Scroll</div></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:30px">From your posts</div>
+    <p id="state">A decorative finish can look quite different <span class="m">under showroom lighting and on site.</span> On a premium fit out, <span class="m">one detail can affect several trades.</span></p>
+    <small>Fazal Abdulla, on reviewing samples in the real space and resolving interfaces before installation</small>
+  </section>
+  <section class="pin light" id="k-light"><div class="stick">
+    <div class="shade"></div>
+    <div class="steps">
+      <div class="step"><div class="kick">The showroom</div><h2>Even, bright, flattering.</h2><p>Neutral light from the front hides every trowel mark. This is where most finishes get approved.</p></div>
+      <div class="step"><div class="kick">Evening in the villa</div><h2>Warm light, low and from the side.</h2><p>A 2700 K cove light rakes across the wall and the texture comes alive. Sometimes that is the point, sometimes it is a surprise.</p></div>
+      <div class="step"><div class="kick">North facing daylight</div><h2>Cool and soft.</h2><p>The same plaster reads greyer and flatter. The client sees this every morning.</p></div>
+      <div class="step"><div class="kick">The real room</div><h2>Every light the client will use.</h2><p>Saved against the project, so the approval is for the room, not for the showroom. Move your cursor to move the light.</p></div>
+    </div>
+    <div class="meter"><b id="kv">4000 K</b><span id="kn">Showroom, front light</span><div class="sw"><i id="kp"></i></div></div>
+  </div></section>
+  <section class="pin trades" id="k-trades"><div class="stick">
+    <div class="ph"><img src="site.jpg" alt="An empty room before fit out, with a ceiling cove" loading="lazy"></div>
+    
+    <div class="hd"><div class="kick">Before installation</div><h2 class="split">One ceiling, four trades.</h2><p>Every interface flagged and owned before the site team arrives, so nothing is cut twice.</p></div>
+    <div class="pinm" id="p1" style="left:46%;top:13%"></div><div class="pinm" id="p2" style="left:84%;top:17%"></div><div class="pinm" id="p3" style="left:66%;top:52%"></div><div class="notes">
+    <div class="note" id="n1"><b>Downlight on the ceiling joint</b>Lighting position moves 180 mm to clear the gypsum joint.<div class="t"><span>Ceiling</span><span>Lighting</span><span>MEP</span></div><div class="fix">Resolved, revised RCP shared with site</div></div>
+    <div class="note" id="n2"><b>Access panel behind the AC grille</b>Panel shifts so the FCU can be serviced without touching the cove.<div class="t"><span>MEP</span><span>Ceiling</span></div><div class="fix">Resolved, panel location approved</div></div>
+    <div class="note" id="n3"><b>Joinery meets textured wall</b>Shadow gap of 10 mm so the plaster is finished before the panels go in.<div class="t"><span>Joinery</span><span>Finishes</span></div><div class="fix">Resolved, sequence set in the programme</div></div></div>
+  </div></section>
+  <section class="lab pad">
+    <div class="kick" style="color:#8a6a3f">This part works</div>
+    <h2 class="split" style="margin-top:12px">Try a finish under four kinds of light.</h2>
+    <p class="lead-in">Pick a sample, pick the light, drag across the wall to move it, then request a sample review on site. Sample textures from photographs, not Vivant's actual range.</p>
+    <div class="labg">
+      <div class="view"><canvas id="lab" aria-label="Finish sample under adjustable light"></canvas><div class="hint">Drag to move the light</div><div class="tag" id="ltag">4000 K</div></div>
+      <div class="ctrl">
+        <div><h3>Sample</h3><div class="fins" id="fins"></div></div>
+        <div><h3>Light</h3><div class="scenes" id="scenes"></div></div>
+        <div><h3>Colour temperature</h3><input type="range" id="kel" min="2200" max="6500" step="100" value="4000" aria-label="Colour temperature"><div class="rowk"><span>Warm 2200 K</span><span>Cool 6500 K</span></div></div>
+        <div class="book"><h3>Request a sample review</h3>
+          <select id="ptype" aria-label="Project type"><option>Villa, Dubai</option><option>Villa, Abu Dhabi</option><option>Commercial, Dubai</option><option>Residence, Mumbai</option><option>Residence, Bengaluru</option></select>
+          <select id="slot" aria-label="Time"><option>Morning, daylight</option><option>Evening, under the client's lighting</option></select>
+          <button class="go" id="go">Request sample review</button>
+          <div class="card" id="card"><b>Review requested</b><span id="ctext"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="team pad">
+    <div class="kick">What we would build for ViD and Vivant</div>
+    <h2 class="split" style="margin-top:12px">A tech team behind both brands.</h2>
+    <div class="tg">
+      <div><b>Finish library</b><p>Every European range online, relit for the light of each project, for architects and clients.</p></div>
+      <div><b>Sample requests</b><p>Designers book a sample review in the real space, your team sees every request in one list.</p></div>
+      <div><b>Interface tracker</b><p>Ceiling, lighting, MEP and joinery clashes logged, owned and closed before installation.</p></div>
+      <div><b>Client handover</b><p>Approvals, finishes used, care guides and warranty in one link the client keeps.</p></div>
+    </div>
+    <div class="vs">
+      <div class="c2"><h3>Hiring one developer</h3><ul><li>Months to recruit in Dubai, and one person for web, app and backend</li><li>No designer, no testing</li><li>Leaves, and the knowledge leaves too</li></ul></div>
+      <div class="c2 us"><h3>Your tech team, monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>Designer, web, mobile, backend and testing from the first week, on Gulf hours</li><li>A new version to look at every week, and the code is yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="ph"><img src="fluted.jpg" alt="" loading="lazy"></div>
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack">
+      <div class="yr"><b>2026</b><h3>Samples, seen right</h3><p>The finish library and sample reviews live for Vivant Textures.</p></div>
+      <div class="yr"><b>2027</b><h3>Sites without surprises</h3><p>Every ViD project runs its interfaces through one tracker.</p></div>
+      <div class="yr"><b>2028</b><h3>Architects order direct</h3><p>Specifiers in the UAE and India request samples and quotes on their own.</p></div>
+      <div class="yr"><b>2030</b><h3>The name designers trust</h3><p>Because what was approved is what got built.</p></div>
+    </div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="close.jpg" alt="A finished luxury living room" loading="lazy"></div>
+    <h2 class="split">What was approved is what gets built.</h2>
+    <p>A whole tech team monthly, for about what one senior developer costs, led by our IIT Roorkee CTO who writes the code himself. Built for both brands, looked after every month, and the code is yours.</p>
+    <small>A concept with sample data. Textures and interiors are photographs from Unsplash, not ViD or Vivant Textures projects. Built for Fazal Abdulla by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={show:0,idx:-1,prog:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.085});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.07)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split:not(.hero .split)').forEach(el=>io.observe(el));
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const L=$('#k-light'),T=$('#k-trades'),Y=$('#k-years');
+const KN=[[4000,'Showroom, front light'],[2700,'Villa evening, cove light'],[6200,'North daylight, soft'],[3000,'Your room, your light']];
+function onScroll(){
+  const lr=L.getBoundingClientRect(),lp=prog(L),idx=lr.top<=1&&lr.bottom>=innerHeight*.5?Math.min(3,Math.floor(lp*4*.999)):-1;
+  S.idx=idx;S.prog=lp;L.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx));
+  S.show=(lr.top<innerHeight&&lr.bottom>0)?1:0;$('#gl').style.opacity=lr.top<innerHeight*.6&&lr.bottom>innerHeight*.3?1:0;
+  if(idx>=0){$('#kv').textContent=KN[idx][0]+' K';$('#kn').textContent=KN[idx][1];$('#kp').style.setProperty('--k',((KN[idx][0]-2200)/4300*100)+'%')}
+  const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.35),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+  const tp=prog(T),inT=T.getBoundingClientRect().top<=1;[1,2,3].forEach(i=>{const a=.12+(i-1)*.2;$('#p'+i).classList.toggle('show',inT&&tp>a);$('#n'+i).classList.toggle('show',inT&&tp>a+.04);const res=tp>.72+(i-1)*.06;$('#p'+i).classList.toggle('ok',res);$('#n'+i).classList.toggle('res',res)});
+  const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+window.startPage=()=>{$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))};
+setTimeout(()=>{if(!$('#loader').classList.contains('done'))startPage()},9000);
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+function kelvin(k){k/=100;let r,g,b;if(k<=66){r=255;g=99.47*Math.log(k)-161.12;b=k<=19?0:138.52*Math.log(k-10)-305.04}else{r=329.7*Math.pow(k-60,-.1332);g=288.12*Math.pow(k-60,-.0755);b=255}return new THREE.Color(clamp(r)/255,clamp(g)/255,clamp(b)/255)}
+function clamp(v){return Math.max(0,Math.min(255,v))}
+const FINS=[['f-stone.jpg','Stone grey'],['f-teal.jpg','Teal venetian'],['f-white.jpg','White lime'],['f-sand.jpg','Sand texture']];
+const loader=new THREE.TextureLoader();let loaded=0;const lp=document.getElementById('lp');
+const TEX=FINS.map(f=>{const t=loader.load(f[0],()=>{loaded++;lp.style.setProperty('--p',loaded/4);if(loaded===4)setTimeout(window.startPage,250)});t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.MirroredRepeatWrapping;return t});
+const FS=`precision highp float;uniform sampler2D t0,t1;uniform float uMix,uBump,uAmb,uInt,uGloss,uAspect,uScale;uniform vec3 uCol,uLight;varying vec2 vUv;
+float lum(sampler2D t,vec2 uv){return dot(texture2D(t,uv).rgb,vec3(.299,.587,.114));}
+vec3 shade(sampler2D t,vec2 uv,vec2 p){float e=1./1024.;float dx=lum(t,uv+vec2(e,0.))-lum(t,uv-vec2(e,0.));float dy=lum(t,uv+vec2(0.,e))-lum(t,uv-vec2(0.,e));
+ vec3 n=normalize(vec3(-dx*uBump,-dy*uBump,1.));vec3 L=uLight-vec3(p,0.);float d=length(L);L/=d;float att=uInt/(1.+d*d*.35);
+ float df=max(dot(n,L),0.);vec3 H=normalize(L+vec3(0.,0.,1.));float sp=pow(max(dot(n,H),0.),48.)*uGloss;
+ vec3 alb=pow(texture2D(t,uv).rgb,vec3(2.2));return alb*(uAmb+df*att*uCol)+sp*att*uCol;}
+void main(){vec2 p=(vUv-.5)*vec2(uAspect,1.)*2.;vec2 uv=vec2(vUv.x*uAspect,vUv.y)*uScale;
+ vec3 c=mix(shade(t0,uv,p),shade(t1,uv,p),uMix);c=c/(1.+c);c=pow(c,vec3(1./2.2));
+ float v=smoothstep(1.6,.4,length(p*vec2(.7,1.)));c*=mix(.55,1.,v);gl_FragColor=vec4(c,1.);}`;
+const VS=`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`;
+function makeWall(canvas,fixed){const R=new THREE.WebGLRenderer({canvas,antialias:false});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.3:1.6));
+ const U={t0:{value:TEX[0]},t1:{value:TEX[0]},uMix:{value:0},uBump:{value:9},uAmb:{value:.18},uInt:{value:2.2},uGloss:{value:.25},uAspect:{value:1},uScale:{value:1},uCol:{value:kelvin(4000)},uLight:{value:new THREE.Vector3(0,0,2.2)}};
+ const scene=new THREE.Scene(),cam=new THREE.Camera();const m=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:U,vertexShader:VS,fragmentShader:FS}));m.frustumCulled=false;scene.add(m);
+ // dust in the beam
+ const N=MOB?120:260,g=new THREE.BufferGeometry(),pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=Math.random()*2-1;pos[i*3+1]=Math.random()*2-1;pos[i*3+2]=Math.random()}g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const dm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uT:{value:0},uL:U.uLight,uCol:U.uCol,uA:U.uAspect},vertexShader:`uniform float uT,uA;uniform vec3 uL;varying float vA;void main(){vec3 p=position;p.y=mod(p.y+uT*.02*(.5+p.z)+1.,2.)-1.;p.x+=sin(uT*.3+p.z*9.)*.02;vec2 s=p.xy*vec2(uA,1.);float d=length(s-uL.xy);vA=smoothstep(1.4,.1,d)*(.25+.75*p.z);gl_PointSize=(1.+p.z*2.5)*${MOB?'1.3':'1.6'};gl_Position=vec4(p.xy,0.,1.);}`,fragmentShader:`uniform vec3 uCol;varying float vA;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(uCol,vA*smoothstep(.5,0.,d)*.55);}`});
+ const dust=new THREE.Points(g,dm);dust.frustumCulled=false;scene.add(dust);
+ function size(){const w=fixed?innerWidth:canvas.clientWidth,h=fixed?innerHeight:canvas.clientHeight;R.setSize(w,h,false);U.uAspect.value=w/h;U.uScale.value=fixed?(MOB?1.1:.75):1.1}size();addEventListener('resize',size);
+ return {R,U,render(t){dm.uniforms.uT.value=t;R.render(scene,cam)}}}
+const big=makeWall(document.getElementById('gl'),true),lab=makeWall(document.getElementById('lab'),false);
+// scene presets: light position (x in aspect space, y, z height), kelvin, intensity, ambient, bump, finish index
+const SC=[{l:[.3,.1,3.2],k:4000,i:2.6,a:.34,b:4,f:0},{l:[1.8,1.2,.45],k:2600,i:4.2,a:.03,b:18,f:0},{l:[-1.2,.9,2.4],k:6200,i:1.8,a:.3,b:5,f:0},{l:[.9,.6,.9],k:3000,i:2.8,a:.08,b:11,f:1}];
+const mouse=new THREE.Vector2(.5,.3),mt=new THREE.Vector2(.5,.3);addEventListener('pointermove',e=>mt.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1)));
+let cur=0,from=0,mixT=1;
+function setFin(U,i){if(U.t1.value===TEX[i])return false;U.t0.value=U.t1.value;U.t1.value=TEX[i];U.uMix.value=0;return true}
+const tL=new THREE.Vector3(),tC=new THREE.Color();
+// lab state
+const LS={f:0,scene:0,k:4000,light:new THREE.Vector3(.5,.4,1.2)};
+const LSC=[['Showroom',[.2,.2,2.6],4000,2.4,.22,6],['Villa evening',[1.4,1,.5],2700,3.2,.05,14],['Daylight',[-1,.9,2.4],6200,1.8,.3,5],['Spotlight',[.1,.9,.8],3000,3.4,.04,10]];
+const fins=document.getElementById('fins');FINS.forEach((f,i)=>{const b=document.createElement('button');b.style.backgroundImage=`url(${f[0]})`;b.innerHTML=`<span>${f[1]}</span>`;b.setAttribute('aria-label',f[1]);if(!i)b.className='sel';b.onclick=()=>{LS.f=i;fins.querySelectorAll('button').forEach(o=>o.classList.toggle('sel',o===b));setFin(lab.U,i)};fins.appendChild(b)});
+const scn=document.getElementById('scenes'),kel=document.getElementById('kel');
+LSC.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];if(!i)b.className='sel';b.onclick=()=>{LS.scene=i;scn.querySelectorAll('button').forEach(o=>o.classList.toggle('sel',o===b));LS.light.set(...s[1]);LS.k=s[2];kel.value=s[2]};scn.appendChild(b)});
+LS.light.set(...LSC[0][1]);setFin(lab.U,0);lab.U.uMix.value=1;
+kel.oninput=()=>{LS.k=+kel.value};
+const lc=document.getElementById('lab');let drag=false;const mv=e=>{const r=lc.getBoundingClientRect();const x=((e.clientX-r.left)/r.width*2-1)*(r.width/r.height),y=-((e.clientY-r.top)/r.height*2-1);LS.light.x=x;LS.light.y=y;LS.light.z=Math.max(.45,LS.light.z*.98)};
+lc.addEventListener('pointerdown',e=>{drag=true;lc.setPointerCapture(e.pointerId);mv(e)});lc.addEventListener('pointermove',e=>{if(drag)mv(e)});lc.addEventListener('pointerup',()=>drag=false);
+document.getElementById('go').onclick=()=>{const d=new Date();d.setDate(d.getDate()+2);const day=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});const sl=document.getElementById('slot').value;
+ document.getElementById('ctext').textContent=`${FINS[LS.f][1]} sample, reviewed on site at the ${document.getElementById('ptype').value} project, ${day}, ${sl.toLowerCase()}. Light noted as ${LSC[LS.scene][0].toLowerCase()} at ${LS.k} K. Your team sees this in the request list.`;document.getElementById('card').classList.add('show')};
+const lio=new IntersectionObserver(es=>es.forEach(e=>LS.vis=e.isIntersecting));lio.observe(lc);
+const clock=new THREE.Clock();lab.U.uLight.value.copy(LS.light);
+(function loop(){requestAnimationFrame(loop);const t=clock.getElapsedTime();mouse.lerp(mt,.06);
+ if(S.show){const i=Math.max(0,S.idx),s=SC[i],U=big.U;
+  if(i===3){tL.set(mouse.x*U.uAspect.value,mouse.y,.85)}else{tL.set(s.l[0]+Math.sin(t*.4)*.08,s.l[1]+Math.cos(t*.3)*.05,s.l[2])}
+  if(MOB&&i!==3){tL.x*=.6}
+  U.uLight.value.lerp(tL,.045);tC.copy(kelvin(s.k));U.uCol.value.lerp(tC,.05);U.uInt.value+=(s.i-U.uInt.value)*.05;U.uAmb.value+=(s.a-U.uAmb.value)*.05;U.uBump.value+=(s.b-U.uBump.value)*.05;
+  setFin(U,s.f);U.uMix.value=Math.min(1,U.uMix.value+.02);big.render(t)}
+ if(LS.vis){const U=lab.U,s=LSC[LS.scene];U.uLight.value.lerp(LS.light,.12);U.uCol.value.lerp(kelvin(LS.k),.12);U.uInt.value+=(s[3]-U.uInt.value)*.08;U.uAmb.value+=(s[4]-U.uAmb.value)*.08;U.uBump.value+=(s[5]-U.uBump.value)*.08;U.uMix.value=Math.min(1,U.uMix.value+.04);document.getElementById('ltag').textContent=LS.k+' K';lab.render(t)}
+})();
+// first frame so the fixed canvas is ready
+big.U.t1.value=TEX[0];big.U.uMix.value=1;
+</script>
+</body>
+</html>
