@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confidence you can watch grow. A concept for Nurche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero.jpg">
+<style>
+:root{--bg:#101a33;--bg2:#14203d;--fg:#f5f3ee;--fg2:#d6dae6;--acc:#ffc83d;--acc2:#ffd979;--acc3:#9a6b00;--onacc:#101a33;--mute:#97a1b8;--mute2:#b4bccd;--light:#f6f4ef;--ink:#101a33;--inkm:#4b556b;--disp:'Gabarito',sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif;--dw:800;--dw2:600;--dls:-.02em;--bgA95:rgba(16,26,51,0.95);--bgA97:rgba(16,26,51,0.97);--bgA85:rgba(16,26,51,0.85);--bgA55:rgba(16,26,51,0.55);--bgA35:rgba(16,26,51,0.35);--bgA10:rgba(16,26,51,0.1);--bgA00:rgba(16,26,51,0);--line:rgba(127,127,127,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:0;transition:opacity .9s}
+main{position:relative;z-index:1}
+#loader{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity 1s,visibility 1s;padding:20px;text-align:center}
+#loader.done{opacity:0;visibility:hidden}
+#loader b{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(44px,8vw,120px);line-height:.95;color:var(--fg)}
+#loader b em{font-style:normal;color:var(--acc)}
+#loader span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff;transition:opacity .4s}
+.top b{font-family:var(--disp);font-weight:var(--dw);font-size:20px;letter-spacing:.02em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;font-weight:600;color:var(--acc2)}
+h1,h2{font-family:var(--disp);font-weight:var(--dw);letter-spacing:var(--dls)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(110%);transition:transform 1.25s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+.hero{min-height:100vh;min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:8vh;padding-top:120px}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.1);animation:kb0 2.8s cubic-bezier(.19,1,.22,1) .3s forwards}
+@keyframes kb0{to{transform:scale(1)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bgA95) 0%,var(--bgA55) 42%,var(--bgA10) 75%)}
+.hero h1{font-size:clamp(50px,8.4vw,150px);line-height:.92;max-width:13ch}
+.hero .hiline{font-size:clamp(15px,1.3vw,19px);color:var(--acc2);margin-bottom:14px;font-weight:600}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:26px;flex-wrap:wrap}
+.hero p{max-width:48ch;color:var(--fg2);font-size:clamp(15px,1.2vw,18px)}
+.scroll{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}.scroll i{width:1px;height:40px;background:linear-gradient(var(--acc),transparent);animation:sc 1.8s infinite}@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.statement{padding-top:22vh;padding-bottom:20vh;background:var(--bg);position:relative}
+.statement p{font-family:var(--disp);font-weight:var(--dw2);font-size:clamp(34px,5vw,84px);line-height:1.04;max-width:20ch;letter-spacing:var(--dls)}
+.statement p span{opacity:.13;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--acc)}
+.statement small{display:block;margin-top:34px;color:var(--mute);font-size:13px;max-width:60ch}
+.statement .side{position:absolute;right:clamp(20px,6vw,96px);bottom:20vh;width:min(300px,28vw);border-radius:18px;overflow:hidden}
+.statement .side img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.story{height:560vh}
+.story .shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bgA85) 0%,var(--bgA35) 38%,var(--bgA00) 62%);pointer-events:none}
+.story .head{position:absolute;left:clamp(20px,6vw,96px);top:13vh;max-width:min(560px,80vw)}
+.story .head h2{font-size:clamp(30px,3.4vw,56px);line-height:1;margin-top:8px}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:11vh;width:min(470px,88vw);height:260px}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(22px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step .time{font-family:var(--disp);font-weight:var(--dw2);font-size:20px;color:var(--acc)}
+.step h3{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(36px,4.2vw,70px);line-height:.98;margin:8px 0 14px;letter-spacing:var(--dls)}.step p{color:var(--fg2);max-width:38ch}
+.stats{position:absolute;right:clamp(20px,4vw,56px);top:13vh;display:flex;flex-direction:column;gap:14px;text-align:right;font-variant-numeric:tabular-nums}
+.stats div{opacity:.22;transition:opacity .5s}.stats div.on{opacity:1}
+.stats b{display:block;font-family:var(--disp);font-weight:var(--dw);font-size:clamp(36px,4vw,64px);line-height:.95}.stats span{font-size:12px;color:var(--mute)}
+.dots{position:absolute;right:clamp(20px,4vw,56px);bottom:11vh;display:flex;gap:6px}.dots i{width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .4s}.dots i.on{background:var(--acc)}
+.lab{background:var(--light);color:var(--ink);padding-top:18vh;padding-bottom:14vh}
+.lab h2{font-size:clamp(44px,6vw,100px);line-height:.95;max-width:15ch}
+.lab .lead-in{max-width:60ch;margin:18px 0 44px;color:var(--inkm)}
+.lab .kick{color:var(--acc3)}
+.team{padding-top:18vh;padding-bottom:18vh;background:var(--bg2)}
+.team h2{font-size:clamp(44px,6vw,100px);line-height:.95;max-width:16ch;margin-top:12px}
+.tg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
+.tg4 div{border-top:2px solid var(--acc);padding-top:16px}.tg4 b{font-family:var(--disp);font-weight:var(--dw);font-size:26px;display:block;margin-bottom:6px;line-height:1.05}.tg4 p{color:var(--mute2);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:60px}
+.c2{border-radius:22px;padding:26px;border:1px solid var(--line)}.c2.us{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.c2 h3{font-family:var(--disp);font-weight:var(--dw);font-size:30px;line-height:1.05}.c2 ul{list-style:none;margin-top:14px}.c2 li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.years{height:420vh}
+.years .ph{position:absolute;inset:0;opacity:.25}.years .ph img{width:100%;height:100%;object-fit:cover}
+.years .stick::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),var(--bgA10) 50%,var(--bg));pointer-events:none}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%);z-index:1}
+.yr{flex:0 0 min(440px,80vw)}.yr b{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(100px,13vw,220px);line-height:.85;color:var(--acc)}
+.yr h3{font-family:var(--disp);font-weight:var(--dw);font-size:32px;margin:18px 0 6px;line-height:1.05}.yr p{color:var(--fg2);max-width:34ch;font-size:14.5px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px);z-index:1}
+.close{min-height:110vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bgA97) 10%,var(--bgA35) 70%)}
+.close h2{font-size:clamp(52px,8.4vw,150px);line-height:.92;max-width:13ch}
+.close p{max-width:56ch;color:var(--fg2);margin-top:24px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:44px;font-size:11px;max-width:80ch}
+#grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+.nc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+.ncR{display:flex;flex-direction:column;gap:18px}
+.ncc{background:#fff;border-radius:24px;padding:18px;border:1px solid #e7e3da}.ncc.dark{background:#101a33;color:#f5f3ee;border-color:#101a33}
+.nch{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}.nch b{font-family:var(--disp);font-weight:800;font-size:24px}.nch span{font-size:13px;color:#6b7386}.dark .nch span{color:#ffd979}
+textarea{width:100%;border-radius:16px;border:2px solid #e7e3da;padding:14px;font:inherit;font-size:16px;line-height:1.55;resize:vertical;color:#101a33;background:#fffdf7}
+textarea:focus{outline:none;border-color:#ffc83d}
+.nbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nb{padding:12px 16px;border-radius:14px;background:#101a33;color:#fff;font-weight:700;font-size:14px}.nb.y{background:#ffc83d;color:#101a33}
+.qs{display:flex;flex-direction:column;gap:8px;margin-top:12px}.qs div{background:#fff6da;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;animation:pp .4s both}
+@keyframes pp{from{opacity:0;transform:translateY(6px)}}
+.fbi{padding:10px 0;border-top:1px solid #23304f;font-size:14px;animation:pp .4s both}.fbi b{color:#ffd979;display:block;font-size:12.5px;margin-bottom:2px}
+.mu{color:#97a1b8;font-size:14px}
+.meter{height:10px;border-radius:5px;background:#23304f;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#ffc83d,#7fd19b);transition:width .8s}
+.pr{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #eee9de;font-size:14px}.pr b{font-family:var(--disp);font-size:22px;font-variant-numeric:tabular-nums}
+.din{margin-top:10px;background:#f6f4ef;border-radius:12px;padding:10px 12px;font-size:13.5px}
+mark{background:#ffe9a8;border-radius:4px;padding:0 2px}
+@media (max-width:900px){.nc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+ .top span{display:none}
+ .statement .side{position:relative;right:auto;bottom:auto;width:62%;margin-top:40px}
+ .story .shade{background:linear-gradient(0deg,var(--bgA95) 0%,var(--bgA55) 38%,var(--bgA00) 62%),linear-gradient(180deg,var(--bgA85) 0%,var(--bgA00) 30%)}
+ .story .head{top:11vh}.stats{top:auto;bottom:calc(6vh + 250px);right:20px;flex-direction:row;gap:16px}.stats b{font-size:28px}.stats span{font-size:10.5px}
+ .steps{bottom:6vh;height:230px}.step h3{font-size:36px}.step p{font-size:14.5px}.dots{display:none}
+ .tg4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="loader"><b>Nur<em>che</em></b><span id="lc">Opening a blank page</span></div>
+<div class="top" id="topbar"><b>Nurche</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="hero.jpg" alt="A smiling girl looking at the camera"></div>
+    <div class="hiline">Nurche, for children who think for themselves</div>
+    <h1 class="split">Confidence you can watch grow.</h1>
+    <div class="row"><p>A concept for Nurche. Creative writing, critical thinking, English and money skills in one platform, built by the AI native team you were about to hire one person for.</p><div class="scroll"><i></i>Scroll</div></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:28px">From your post</div>
+    <p id="state">We are building an experiential learning platform that helps children develop <span>future ready skills through Creative Writing, Critical Thinking, English Communication, and Money and Entrepreneurship.</span></p>
+    <small>Srikanth Reddy Karnati, from Nurche's hiring posts. You were looking for one AI native full stack developer. Here is what a whole AI native team would ship first.</small>
+    <div class="side"><img src="side.jpg" alt="A child writing in a notebook" loading="lazy"></div>
+  </section>
+  <section class="pin story" id="k-story"><div class="stick">
+    <div class="shade"></div>
+    <div class="head"><div class="kick">One child, one week</div><h2>From a blank page to a story she reads aloud.</h2></div>
+    <div class="stats" id="stats"><div id="st0"><b>0</b><span>questions, not answers</span></div><div id="st1"><b></b><span>drafts, both hers</span></div><div id="st2"><b></b><span>read aloud</span></div></div>
+    <div class="steps"><div class="step"><div class="time">Monday, 6:10 pm</div><h3>Aarohi, 9, stares at a blank page.</h3><p>The prompt asks what her street would say if it could talk. She has no idea where to start.</p></div><div class="step"><div class="time">Monday, 6:14 pm</div><h3>A coach that asks, not answers.</h3><p>Instead of writing it for her, the AI asks three questions. Who walks past? What does the street hear at night? What would it miss?</p></div><div class="step"><div class="time">Wednesday</div><h3>Her words, sharper.</h3><p>Feedback points at her own strongest line and one word she can make braver. She rewrites it herself.</p></div><div class="step"><div class="time">Friday</div><h3>She reads it aloud.</h3><p>A one minute recording. Pace, pauses and confidence tracked, and a mentor sends a voice note back.</p></div><div class="step"><div class="time">Sunday</div><h3>Her parents see the change.</h3><p>A weekly card with what she wrote, what improved and one question to ask her at dinner.</p></div></div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+  </div></section>
+  <section class="lab pad" id="lab">
+    <div class="kick">This part works, try it</div>
+    <h2 class="split" style="margin-top:12px">Be the child. Ask the coach.</h2>
+    <p class="lead-in">Edit the draft, ask for questions, then check it. The coach never rewrites the child's words, it only points and asks. In this demo the coach follows simple rules. In the product it runs on an AI model with your guardrails for children.</p>
+    <div class="nc">
+ <div class="ncL"><div class="ncc">
+  <div class="nch"><b>Write it your way</b><span>Prompt, what would your street say if it could talk?</span></div>
+  <textarea id="draft" rows="6" aria-label="Your story">My street is noisy. Lots of people walk on it. The tea shop is nice. At night it is very quiet and a dog sleeps there.</textarea>
+  <div class="nbtns"><button class="nb" id="ask">Ask me questions</button><button class="nb y" id="check">Check my draft</button></div>
+  <div id="qs" class="qs"></div>
+ </div></div>
+ <div class="ncR">
+  <div class="ncc dark" id="fb"><div class="nch"><b>Coach notes</b><span>for Aarohi</span></div><p class="mu">Press Check my draft to see notes.</p></div>
+  <div class="ncc pc"><div class="nch"><b>Parent card</b><span>This week</span></div><div id="pcard"><div class="pr"><span>Drafts written</span><b id="p1">0</b></div><div class="pr"><span>Braver words used</span><b id="p2">0</b></div><div class="pr"><span>Words in her latest draft</span><b id="p3">0</b></div><p class="din" id="p4">Ask at dinner, what did your street hear today?</p></div></div>
+ </div>
+</div>
+  </section>
+  <section class="team pad">
+    <div class="kick">What we would build for Nurche</div>
+    <h2 class="split">A whole AI native team, for that one salary.</h2>
+    <div class="tg4"><div><b>Child app</b><p>Writing, speaking, thinking and money activities, safe by design, on the phone the family already has.</p></div><div><b>AI coach with guardrails</b><p>It asks and points, never writes for the child. Parents and mentors set the limits.</p></div><div><b>Mentor console</b><p>Recordings to review, voice notes back, and every cohort's progress in one place.</p></div><div><b>Parent view</b><p>Weekly progress, sessions, payments and renewals, in the language the family prefers.</p></div></div>
+    <div class="vs">
+      <div class="c2"><h3>One AI native developer</h3><ul><li>Expected to design, build, test and ship alone</li><li>AI features with no one else checking them for children</li><li>Progress stops when he is busy or on leave</li></ul></div>
+      <div class="c2 us"><h3>Your tech team, paid monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>Design, web, mobile, backend, AI and testing, for about that one salary</li><li>Child safety checked in every release, and the code is yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="ph"><img src="side.jpg" alt="" loading="lazy"></div>
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack"><div class="yr"><b>2026</b><h3>Four skills live</h3><p>Writing, thinking, English and money, with the coach and the parent card.</p></div><div class="yr"><b>2027</b><h3>Mentors at scale</h3><p>One mentor guiding many more children, with the AI doing the first pass.</p></div><div class="yr"><b>2028</b><h3>Schools sign up</h3><p>Classrooms run Nurche weekly, teachers see every child.</p></div><div class="yr"><b>2030</b><h3>A generation that speaks up</h3><p>Children who write, argue and earn with confidence.</p></div></div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="close.jpg" alt="A group of smiling school children" loading="lazy" style="object-position:50% 50%"></div>
+    <h2 class="split">Every child, a voice of their own.</h2>
+    <p>A whole tech team for about the cost of the one AI native developer you were hiring, paid monthly, led by our IIT Roorkee CTO who writes the code himself. Looked after every month, and the code is yours.</p>
+    <small>A concept with sample children, text and numbers. The coach in this demo uses simple rules, not a live AI model. Photographs from Unsplash, not Nurche learners. Built for Srikanth Reddy Karnati by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={show:0,idx:-1,prog:0,sub:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.085});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.06)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split:not(.hero .split)').forEach(el=>io.observe(el));
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const C=$('#k-story'),Y=$('#k-years');const STV=[[1, ["0", "3", "3", "3", "3"]], [2, ["", "", "2", "2", "2"]], [3, ["", "", "", "1:04", "1:04"]]];
+function onScroll(){
+  const cr=C.getBoundingClientRect(),cp=prog(C),inC=cr.top<=1&&cr.bottom>=innerHeight*.5;const f=cp*5*.999,idx=inC?Math.min(4,Math.floor(f)):(cr.top>0?-1:4);
+  S.idx=idx;S.prog=cp;S.sub=inC?f-Math.floor(f):(cr.top>0?0:1);
+  C.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx&&inC));
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<=idx));
+  S.show=(cr.top<innerHeight&&cr.bottom>0)?1:0;$('#gl').style.opacity=cr.top<innerHeight*.55&&cr.bottom>innerHeight*.35?1:0;
+  if(idx>=0)STV.forEach((s,i)=>{const d=$('#st'+i);d.classList.toggle('on',idx>=s[0]);d.querySelector('b').textContent=s[1][idx]});
+  const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.3),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+  $('#topbar').style.opacity=scrollY>innerHeight*.8?0:1;
+  const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`;
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+window.startPage=()=>{if($('#loader').classList.contains('done'))return;$('#loader').classList.add('done');setTimeout(()=>$('#loader').style.display='none',1200);document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))};
+setTimeout(()=>window.startPage(),6000);
+</script>
+<script>
+(function(){
+const WEAK={nice:['cosy','cheerful','warm'],good:['bright','kind','lively'],very:['','',''],lots:['crowds','dozens','swarms'],big:['huge','towering','wide'],noisy:['buzzing','clattering','chattering'],quiet:['hushed','still','silent'],walk:['hurry','stroll','wander'],sad:['lonely','heavy','grey'],happy:['glowing','giddy','light']};
+let drafts=0,braver=0,firstWeak=null;
+document.getElementById('ask').onclick=()=>{const t=document.getElementById('draft').value.toLowerCase();const Q=[];
+ Q.push(t.includes('night')?'You wrote about the night. What sound does your street hear only at night?':'What does your street hear when everyone is asleep?');
+ Q.push(/dog|cat|cow|bird/.test(t)?'The animal on your street, what would it say about the people who pass by?':'Who is the first person to walk on your street every morning?');
+ Q.push('If your street could miss one thing, what would it be, and why?');
+ document.getElementById('qs').innerHTML=Q.map((q,i)=>`<div style="animation-delay:${i*.2}s">${q}</div>`).join('')};
+document.getElementById('check').onclick=()=>{const raw=document.getElementById('draft').value.trim();if(!raw)return;drafts++;
+ const words=raw.split(/\s+/).filter(Boolean);const sents=raw.split(/(?<=[.!?])\s+/).filter(s=>s.trim());
+ const weak=[...new Set(words.map(w=>w.toLowerCase().replace(/[^a-z]/g,'')).filter(w=>WEAK[w]))];
+ const vivid=s=>s.split(/\s+/).filter(w=>w.replace(/[^a-z]/gi,'').length>5).length+(/[0-9]|night|dog|tea|rain|smell|sound|hear/i.test(s)?2:0);
+ const best=sents.slice().sort((a,b)=>vivid(b)-vivid(a))[0]||raw;
+ const swaps=weak.filter(w=>WEAK[w][0]).slice(0,2);
+ if(firstWeak===null)firstWeak=weak.length;braver=Math.max(braver,Math.max(0,firstWeak-weak.length));
+ const conf=Math.min(100,Math.round(30+words.length*1.2+ (sents.length*3) - weak.length*6+ braver*8));
+ const out=[`<div class="fbi"><b>Your strongest line</b>${best.replace(/</g,'&lt;')}</div>`];
+ if(swaps.length)out.push(`<div class="fbi"><b>Make one word braver</b>You used "${swaps[0]}". Could it be ${WEAK[swaps[0]].map(x=>'"'+x+'"').join(', ')}? You choose.</div>`);
+ else out.push(`<div class="fbi"><b>Braver words</b>No tired words this time. Well chosen.</div>`);
+ out.push(`<div class="fbi"><b>Think one step deeper</b>${sents.length<5?'Add one sentence about how your street feels, not just what it looks like.':'Which sentence would you cut if you could keep only four? Why?'}</div>`);
+ out.push(`<div class="fbi"><b>Writing confidence</b><div class="meter"><i style="width:${conf}%"></i></div></div>`);
+ document.getElementById('fb').innerHTML='<div class="nch"><b>Coach notes</b><span>for Aarohi, draft '+drafts+'</span></div>'+out.join('');
+ document.getElementById('p1').textContent=drafts;document.getElementById('p2').textContent=braver;document.getElementById('p3').textContent=words.length;
+ document.getElementById('p4').textContent='Ask at dinner, '+(braver?'which new word did you choose this week, and why?':'what did your street hear today?')};
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const canvas=document.getElementById('gl');
+const PR=Math.min(devicePixelRatio,MOB?1.5:1.75);
+const R=new THREE.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(PR);R.setClearColor(0x101a33,1);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(MOB?56:42,1,.1,200);
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+const mouse={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5});
+const c01=v=>Math.max(0,Math.min(1,v));
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+
+const SENT='The street remembers every footstep.';
+function charTex(ch){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#fff';x.font='700 96px ui-monospace, Menlo, Consolas, "Courier New", monospace';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,64,70);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const cache={};const L=[];const geo=new THREE.PlaneGeometry(.34,.34);
+[...SENT].forEach((ch,i)=>{if(ch===' ')return;cache[ch]=cache[ch]||charTex(ch);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:cache[ch],transparent:true,color:0xf5f3ee,depthWrite:false}));
+ const a=rnd()*6.28,r=1.5+rnd()*3.2;m.userData={i,home:new THREE.Vector3(Math.cos(a)*r,(rnd()-.5)*3.4,Math.sin(a)*r-1.5),ph:rnd()*6,sp:.3+rnd()*.5};m.renderOrder=2;scene.add(m);L.push(m)});
+const cw=.2,total=21*cw;function tgtXY(i){if(i<20)return[-20*cw/2+i*cw+cw/2,.3];const j=i-21;return[-15*cw/2+j*cw+cw/2,-.3]}
+const page=new THREE.Mesh(new THREE.PlaneGeometry(total+.8,1.5),new THREE.MeshBasicMaterial({color:0x1c2a4f,transparent:true,opacity:0}));page.position.z=-.05;page.renderOrder=-1;page.material.depthWrite=false;scene.add(page);
+const qs=[0,1,2].map(i=>{const g=new THREE.Mesh(new THREE.SphereGeometry(.16,24,16),new THREE.MeshBasicMaterial({color:0xffc83d,transparent:true,opacity:0}));scene.add(g);return g});
+const rings=[0,1,2,3].map(()=>{const r=new THREE.Mesh(new THREE.RingGeometry(1,1.03,80),new THREE.MeshBasicMaterial({color:0xffd979,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));scene.add(r);return r});
+const bars=[.35,.5,.62,.8,1].map((h,i)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.4,1,.4),new THREE.MeshBasicMaterial({color:i===4?0xffc83d:0x3a4b7a}));b.userData={h};b.position.set((i-2)*.6,-1.4,0);b.scale.y=.001;scene.add(b);return b});
+const tv=new THREE.Vector3(),cp=new THREE.Vector3(0,0,12),ct=new THREE.Vector3(),tp=new THREE.Vector3(),tt=new THREE.Vector3();
+function update(t,idx,sub){const k=MOB?1.6:1;tp.set((MOB?0:-1.6)+Math.sin(t*.12)*.3+mouse.x*.8,.2-mouse.y*.3,(idx===0?9:7.5)*k);tt.set(MOB?0:-1.1,MOB?-.3:0,0);cp.lerp(tp,.04);ct.lerp(tt,.05);cam.position.copy(cp);cam.lookAt(ct);
+ L.forEach(m=>{const u=m.userData;let p;
+  if(idx===0){p=tv.copy(u.home);p.y+=Math.sin(t*u.sp+u.ph)*.2;m.rotation.z=Math.sin(t*.5+u.ph)*.6}
+  else if(idx===1){const a=t*.4+u.i*.35,q=u.i%3;const c=qs[q].position;p=tv.set(c.x+Math.cos(a)*(.6+(u.i%5)*.08),c.y+Math.sin(a)*(.6+(u.i%5)*.08),c.z);m.rotation.z*=.9}
+  else{const xy=tgtXY(u.i);p=tv.set(xy[0],xy[1]+(idx===4?.55:0),0);m.rotation.z*=.85}
+  m.position.lerp(p,idx>=2?.16:.05);m.material.color.setHex(idx>=2?0xffffff:0xf5f3ee);if(idx<2)m.lookAt(cam.position);else{m.rotation.set(0,0,0)}});
+ qs.forEach((q,i)=>{q.position.set((i-1)*2.2,Math.sin(t+i)*.3+.2,-.5);q.material.opacity+=((idx===1?1:0)-q.material.opacity)*.08;q.scale.setScalar(1+.15*Math.sin(t*3+i))});
+ page.material.opacity+=((idx>=2?.9:0)-page.material.opacity)*.06;page.position.y=idx===4?.55:0;
+ rings.forEach((r,i)=>{const a=(t*.45+i/4)%1;r.scale.setScalar(1.2+a*3);r.material.opacity=idx===3?(1-a)*.7:0;r.position.set(0,0,-.1)});
+ bars.forEach((b,i)=>{const tgt=idx===4?b.userData.h*1.4*c01(sub*1.6-i*.12):0.001;b.scale.y+=(tgt-b.scale.y)*.08;b.position.y=-1.3+b.scale.y/2;b.visible=b.scale.y>.01})}
+
+const clock=new THREE.Clock();let started=false;
+function frame(){requestAnimationFrame(frame);if(!S.show&&started)return;const t=clock.getElapsedTime();mouse.x+=(mouse.tx-mouse.x)*.04;mouse.y+=(mouse.ty-mouse.y)*.04;
+ update(t,Math.max(0,S.idx),S.idx<0?0:S.sub);R.render(scene,cam);if(!started){started=true;setTimeout(window.startPage,350)}}
+frame();
+</script>
+</body>
+</html>
