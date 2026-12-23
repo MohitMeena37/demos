@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every exception, before the auditor. A concept for ArgAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero.jpg">
+<style>
+:root{--bg:#0e0d12;--bg2:#141319;--fg:#f1eff4;--fg2:#cfcbd6;--acc:#ff5c8a;--acc2:#ff9fbb;--acc3:#c2285a;--onacc:#2a0613;--mute:#9893a1;--mute2:#b3aebb;--light:#f3f1f5;--ink:#0e0d12;--inkm:#55505e;--disp:'Instrument Serif',Georgia,serif;--body:'Geist',system-ui,sans-serif;--dw:400;--dw2:400;--dls:-.01em;--bgA95:rgba(14,13,18,0.95);--bgA97:rgba(14,13,18,0.97);--bgA85:rgba(14,13,18,0.85);--bgA55:rgba(14,13,18,0.55);--bgA35:rgba(14,13,18,0.35);--bgA10:rgba(14,13,18,0.1);--bgA00:rgba(14,13,18,0);--line:rgba(127,127,127,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:0;transition:opacity .9s}
+main{position:relative;z-index:1;overflow-x:clip}
+#loader{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity 1s,visibility 1s;padding:20px;text-align:center}
+#loader.done{opacity:0;visibility:hidden}
+#loader b{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(44px,8vw,120px);line-height:.95;color:var(--fg)}
+#loader b em{font-style:normal;color:var(--acc)}
+#loader span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff;transition:opacity .4s}
+.top b{font-family:var(--disp);font-weight:var(--dw);font-size:20px;letter-spacing:.02em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;font-weight:600;color:var(--acc2)}
+h1,h2{font-family:var(--disp);font-weight:var(--dw);letter-spacing:var(--dls)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(110%);transition:transform 1.25s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+.hero{min-height:100vh;min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:8vh;padding-top:120px}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.1);animation:kb0 2.8s cubic-bezier(.19,1,.22,1) .3s forwards}
+@keyframes kb0{to{transform:scale(1)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bgA95) 0%,var(--bgA55) 42%,var(--bgA10) 75%)}
+.hero h1{font-size:clamp(50px,8.4vw,150px);line-height:.92;max-width:13ch}
+.hero .hiline{font-size:clamp(15px,1.3vw,19px);color:var(--acc2);margin-bottom:14px;font-weight:600}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:26px;flex-wrap:wrap}
+.hero p{max-width:48ch;color:var(--fg2);font-size:clamp(15px,1.2vw,18px)}
+.scroll{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}.scroll i{width:1px;height:40px;background:linear-gradient(var(--acc),transparent);animation:sc 1.8s infinite}@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.statement{padding-top:22vh;padding-bottom:20vh;background:var(--bg);position:relative}
+.statement p{font-family:var(--disp);font-weight:var(--dw2);font-size:clamp(34px,4.6vw,78px);line-height:1.04;max-width:min(20ch,calc(100% - min(300px,28vw) - 40px));letter-spacing:var(--dls)}
+@media (max-width:900px){.statement p{max-width:20ch}}
+.statement p span{opacity:.13;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--acc)}
+.statement small{display:block;margin-top:34px;color:var(--mute);font-size:13px;max-width:60ch}
+.statement .side{position:absolute;right:clamp(20px,6vw,96px);bottom:20vh;width:min(300px,28vw);border-radius:18px;overflow:hidden}
+.statement .side img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.story{height:560vh}
+.story .shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bgA85) 0%,var(--bgA35) 38%,var(--bgA00) 62%);pointer-events:none}
+.story .head{position:absolute;left:clamp(20px,6vw,96px);top:13vh;max-width:min(560px,80vw)}
+.story .head h2{font-size:clamp(30px,3.4vw,56px);line-height:1;margin-top:8px}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:11vh;width:min(470px,88vw);height:260px}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(22px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step .time{font-family:var(--disp);font-weight:var(--dw2);font-size:20px;color:var(--acc)}
+.step h3{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(36px,4.2vw,70px);line-height:.98;margin:8px 0 14px;letter-spacing:var(--dls)}.step p{color:var(--fg2);max-width:38ch}
+.stats{position:absolute;right:clamp(20px,4vw,56px);top:13vh;display:flex;flex-direction:column;gap:14px;text-align:right;font-variant-numeric:tabular-nums}
+.stats div{opacity:.22;transition:opacity .5s}.stats div.on{opacity:1}
+.stats b{display:block;font-family:var(--disp);font-weight:var(--dw);font-size:clamp(36px,4vw,64px);line-height:.95}.stats span{font-size:12px;color:var(--mute)}
+.dots{position:absolute;right:clamp(20px,4vw,56px);bottom:11vh;display:flex;gap:6px}.dots i{width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .4s}.dots i.on{background:var(--acc)}
+.lab{background:var(--light);color:var(--ink);padding-top:18vh;padding-bottom:14vh}
+.lab h2{font-size:clamp(44px,6vw,100px);line-height:.95;max-width:15ch}
+.lab .lead-in{max-width:60ch;margin:18px 0 44px;color:var(--inkm)}
+.lab .kick{color:var(--acc3)}
+.team{padding-top:18vh;padding-bottom:18vh;background:var(--bg2)}
+.team h2{font-size:clamp(44px,6vw,100px);line-height:.95;max-width:16ch;margin-top:12px}
+.tg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
+.tg4 div{border-top:2px solid var(--acc);padding-top:16px}.tg4 b{font-family:var(--disp);font-weight:var(--dw);font-size:26px;display:block;margin-bottom:6px;line-height:1.05}.tg4 p{color:var(--mute2);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:60px}
+.c2{border-radius:22px;padding:26px;border:1px solid var(--line)}.c2.us{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.c2 h3{font-family:var(--disp);font-weight:var(--dw);font-size:30px;line-height:1.05}.c2 ul{list-style:none;margin-top:14px}.c2 li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.years{height:420vh}
+.years .ph{position:absolute;inset:0;opacity:.25}.years .ph img{width:100%;height:100%;object-fit:cover}
+.years .stick::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),var(--bgA10) 50%,var(--bg));pointer-events:none}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%);z-index:1}
+.yr{flex:0 0 min(440px,80vw)}.yr b{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(100px,13vw,220px);line-height:.85;color:var(--acc)}
+.yr h3{font-family:var(--disp);font-weight:var(--dw);font-size:32px;margin:18px 0 6px;line-height:1.05}.yr p{color:var(--fg2);max-width:34ch;font-size:14.5px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px);z-index:1}
+.close{min-height:110vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bgA97) 10%,var(--bgA35) 70%)}
+.close h2{font-size:clamp(52px,8.4vw,150px);line-height:.92;max-width:13ch}
+.close p{max-width:56ch;color:var(--fg2);margin-top:24px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:44px;font-size:11px;max-width:80ch}
+#grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+.ag{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:22px;align-items:start}
+.agc{background:#fff;border-radius:22px;padding:20px;border:1px solid #e4e0e9}.agc.dark{background:#0e0d12;color:#f1eff4;border-color:#0e0d12}
+.agh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;gap:8px;flex-wrap:wrap}.agh b{font-family:var(--disp);font-size:28px;font-weight:400}.agh span{font-size:12px;color:#c2285a}.dark .agh span{color:#ff9fbb}
+select{width:100%;padding:12px;border-radius:12px;border:1px solid #d8d3de;font:inherit;font-size:14px;background:#fff;color:#0e0d12}
+.ab{width:100%;padding:14px;border-radius:14px;background:#0e0d12;color:#fff;font-weight:600;font-size:15px;margin-top:10px}.ab.o{background:#ff5c8a;color:#2a0613}
+.ast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.ast div{background:#f5f3f7;border-radius:12px;padding:10px}.ast b{display:block;font-family:var(--disp);font-size:30px;line-height:1;font-variant-numeric:tabular-nums}.ast span{font-size:12px;color:#55505e}
+.xr{padding:12px;border-radius:14px;background:#18161f;margin-bottom:8px;font-size:13px;animation:fi .4s both}.xr .t{display:flex;justify-content:space-between;gap:8px}.xr b{font-weight:600}.xr .rk{font-size:11px;padding:2px 8px;border-radius:99px;background:#3a1220;color:#ff9fbb;white-space:nowrap}
+.xr p{color:#b3aebb;margin:4px 0 8px}.xr button{font-size:12px;padding:7px 10px;border-radius:9px;background:#2a2733;color:#f1eff4}.xr.done{opacity:.6}.xr.done button{background:#173b2a;color:#9be3bd}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}}
+.mu{color:#9893a1;font-size:13.5px}.af{font-size:13px;color:#55505e;margin-top:10px}
+.hidden{display:none!important}
+@media (max-width:900px){.ag{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+ .top span{display:none}
+ .statement .side{position:relative;right:auto;bottom:auto;width:62%;margin-top:40px}
+ .story .shade{background:linear-gradient(0deg,var(--bgA95) 0%,var(--bgA55) 38%,var(--bgA00) 62%),linear-gradient(180deg,var(--bgA85) 0%,var(--bgA00) 30%)}
+ .story .head{top:11vh}.stats{top:auto;bottom:calc(6vh + 250px);right:20px;flex-direction:row;gap:16px}.stats b{font-size:28px}.stats span{font-size:10.5px}
+ .steps{bottom:6vh;height:230px}.step h3{font-size:36px}.step p{font-size:14.5px}.dots{display:none}
+ .tg4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="loader"><b>Arg<em>AI</em></b><span id="lc">Testing 2,140 transactions</span></div>
+<div class="top" id="topbar"><b>ArgAI</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="hero.jpg" alt="Hands reviewing printed documents with a pen"></div>
+    <div class="hiline">ArgAI, operational intelligence for regulated businesses</div>
+    <h1 class="split">Every exception, before the auditor finds it.</h1>
+    <div class="row"><p>A concept for ArgAI. Controls tested on every transaction, not a sample, with exceptions routed to their owners and an audit ready file at the end.</p><div class="scroll"><i></i>Scroll</div></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:28px">From your post</div>
+    <p id="state">ArgAI is developing an AI powered platform focused on <span>operational intelligence, risk and governance</span> for businesses operating in regulated environments.</p>
+    <small>Ashna Sharma, Founder of ArgAI and Arg Collective, in your post last week. You described the platform and the person you need. Here is a first look at both.</small>
+    <div class="side"><img src="side.jpg" alt="Stacks of paper files in an office" loading="lazy"></div>
+  </section>
+  <section class="pin story" id="k-story"><div class="stick">
+    <div class="shade"></div>
+    <div class="head"><div class="kick">One control, one quarter</div><h2>Tested on the whole population, explained in plain words.</h2></div>
+    <div class="stats" id="stats"><div id="st0"><b>0</b><span>payments tested</span></div><div id="st1"><b></b><span>open exceptions</span></div><div id="st2"><b></b><span>to close</span></div></div>
+    <div class="steps"><div class="step"><div class="time">Quarter end</div><h3>Vendor payments, 2,140 of them.</h3><p>The control says nobody approves their own request, and nothing is split to stay under an approval limit.</p></div><div class="step"><div class="time">Hour one</div><h3>Every payment tested.</h3><p>The platform reads the ERP export and checks all 2,140 against the rule, not a sample of 25.</p></div><div class="step"><div class="time">Hour one</div><h3>Three exceptions, with reasons.</h3><p>Two invoices split under the ₹5 lakh limit. One approver who raised the request herself.</p></div><div class="step"><div class="time">Day two</div><h3>Owners respond, evidence attached.</h3><p>Each exception goes to its owner with a deadline. The explanation and the evidence are saved with it.</p></div><div class="step"><div class="time">Audit day</div><h3>An audit ready file.</h3><p>Population, test, exceptions and remediation, exported the way the auditor expects to see it.</p></div></div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+  </div></section>
+  <section class="lab pad" id="lab">
+    <div class="kick">This part works, try it</div>
+    <h2 class="split" style="margin-top:12px">Test a control on 400 sample payments.</h2>
+    <p class="lead-in">Pick a control, run it on every transaction, then assign the exceptions and export the file. Sample data, and the checks here are simple rules standing in for ArgAI's models.</p>
+    <div class="ag">
+ <div class="agc"><div class="agh"><b>Control test</b><span>Q3, vendor payments</span></div>
+  <select id="ctl" aria-label="Control"><option value="sod">Nobody approves their own request</option><option value="split">No invoices split under the ₹5 lakh limit</option><option value="dupbank">No two vendors share a bank account</option></select>
+  <button class="ab" id="run">Test all 400 payments</button>
+  <div class="ast"><div><b id="s1">0</b><span>tested</span></div><div><b id="s2">0</b><span>exceptions</span></div><div><b id="s3">0</b><span>closed</span></div></div>
+  <button class="ab o hidden" id="exp">Export audit ready file</button><div class="af" id="af"></div>
+ </div>
+ <div class="agc dark"><div class="agh"><b>Exceptions</b><span id="cn">run a test</span></div><div id="ex"><p class="mu">Run a test to see exceptions here.</p></div></div>
+</div>
+  </section>
+  <section class="team pad">
+    <div class="kick">What we would build for ArgAI</div>
+    <h2 class="split">The engineering function, from week one.</h2>
+    <div class="tg4"><div><b>Data connectors</b><p>ERP, bank and HR exports read safely, with nothing changed at the source.</p></div><div><b>Control testing</b><p>Full population tests written as plain rules, with AI for the judgement calls.</p></div><div><b>Exceptions workflow</b><p>Owners, deadlines, responses and evidence, all with an audit trail.</p></div><div><b>Audit ready reports</b><p>Files in the format auditors and regulators expect.</p></div></div>
+    <div class="vs">
+      <div class="c2"><h3>Waiting for an equity co-founder</h3><ul><li>Months of conversations before a line of code</li><li>A large share of ArgAI given away before the product proves itself</li><li>One engineer carrying architecture, security and delivery alone</li></ul></div>
+      <div class="c2 us"><h3>Your tech team, paid monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>Paid monthly, so the equity stays with you, and we help you hire your co-founder later</li><li>Secure by design for regulated clients, and the code is yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="ph"><img src="side.jpg" alt="" loading="lazy"></div>
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack"><div class="yr"><b>2026</b><h3>First controls live</h3><p>Tested with Arg Collective clients you already advise.</p></div><div class="yr"><b>2027</b><h3>Continuous monitoring</h3><p>Controls tested every day, not every quarter.</p></div><div class="yr"><b>2028</b><h3>Regulated sectors</h3><p>Banking, insurance and healthcare control libraries.</p></div><div class="yr"><b>2030</b><h3>Oversight that never sleeps</h3><p>The platform audit teams start their day with.</p></div></div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="close.jpg" alt="An empty boardroom with chairs around a long table" loading="lazy" style="object-position:50% 50%"></div>
+    <h2 class="split">Oversight that never sleeps.</h2>
+    <p>A whole tech team for about one senior engineer's cost, paid monthly, led by our IIT Roorkee CTO who writes the code himself. You keep your equity, and the code is yours.</p>
+    <small>A concept with sample transactions, names and amounts. The checks are simple rules in this demo. Photographs from Unsplash. Built for Ashna Sharma by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={show:0,idx:-1,prog:0,sub:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.085});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.06)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split:not(.hero .split)').forEach(el=>io.observe(el));
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const C=$('#k-story'),Y=$('#k-years');const STV=[[1, ["0", "2,140", "2,140", "2,140", "2,140"]], [2, ["", "", "3", "3", "0"]], [3, ["", "", "", "2 days", "2 days"]]];
+function onScroll(){
+  const cr=C.getBoundingClientRect(),cp=prog(C),inC=cr.top<=1&&cr.bottom>=innerHeight*.5;const f=cp*5*.999,idx=inC?Math.min(4,Math.floor(f)):(cr.top>0?-1:4);
+  S.idx=idx;S.prog=cp;S.sub=inC?f-Math.floor(f):(cr.top>0?0:1);
+  C.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx&&inC));
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<=idx));
+  S.show=(cr.top<innerHeight&&cr.bottom>0)?1:0;$('#gl').style.opacity=cr.top<innerHeight*.55&&cr.bottom>innerHeight*.35?1:0;
+  if(idx>=0)STV.forEach((s,i)=>{const d=$('#st'+i);d.classList.toggle('on',idx>=s[0]);d.querySelector('b').textContent=s[1][idx]});
+  const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.3),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+  $('#topbar').style.opacity=scrollY>innerHeight*.8?0:1;
+  const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`;
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+window.startPage=()=>{if($('#loader').classList.contains('done'))return;$('#loader').classList.add('done');setTimeout(()=>$('#loader').style.display='none',1200);document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))};
+setTimeout(()=>window.startPage(),6000);
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);let closed=0,total=0;
+const X={sod:[['PAY 20417, ₹3,84,000','Raised and approved by R. Mehta, finance','High','R. Mehta\'s manager'],['PAY 21102, ₹96,500','Raised and approved by S. Iyer on the same login','High','Head of finance']],
+split:[['INV 7781 and INV 7782, ₹4,90,000 each','Same vendor, same day, total ₹9,80,000 above the ₹5 lakh limit','High','Procurement lead'],['INV 8120 to 8122, ₹1,70,000 each','Three invoices in 2 days, total ₹5,10,000','Medium','Procurement lead'],['INV 9004 and INV 9005, ₹2,60,000 each','Same PO split into two bills','Medium','Plant accounts']],
+dupbank:[['Vendors V0412 and V1187','Both paid into account ending 4471, different names','High','Vendor master owner']]};
+$('run').onclick=()=>{const c=$('ctl').value,L=X[c];closed=0;total=L.length;let n=0;$('s3').textContent='0';
+ const iv=setInterval(()=>{n=Math.min(400,n+16);$('s1').textContent=n;if(n>=400){clearInterval(iv);$('s2').textContent=total;$('cn').textContent=total+' found in 400';
+  $('ex').innerHTML=L.map((x,i)=>`<div class="xr" id="x${i}" style="animation-delay:${i*.12}s"><div class="t"><b>${x[0]}</b><span class="rk">${x[2]} risk</span></div><p>${x[1]}</p><button data-i="${i}">Assign to ${x[3]}</button></div>`).join('');
+  $('ex').querySelectorAll('button').forEach(b=>b.onclick=()=>{const r=$('x'+b.dataset.i);if(r.classList.contains('done'))return;r.classList.add('done');b.textContent='Closed, evidence attached';closed++;$('s3').textContent=closed;if(closed===total)$('exp').classList.remove('hidden')});
+  $('exp').classList.add('hidden');$('af').textContent=''}},30)};
+$('exp').onclick=()=>{$('af').textContent='Audit file ready. 400 payments tested, '+total+' exceptions, all closed with owner responses and evidence, rule and run log attached.'};
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const canvas=document.getElementById('gl');
+const PR=Math.min(devicePixelRatio,MOB?1.5:1.75);
+const R=new THREE.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(PR);R.setClearColor(0x0e0d12,1);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(MOB?56:42,1,.1,200);
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+const mouse={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5});
+const c01=v=>Math.max(0,Math.min(1,v));
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+
+scene.add(new THREE.AmbientLight(0xffffff,.8));const dl=new THREE.DirectionalLight(0xffffff,1);dl.position.set(2,6,5);scene.add(dl);
+const W=MOB?22:34,H=MOB?26:22;const N=W*H;const geo=new THREE.BoxGeometry(.09,.09,.09);const mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6});
+const im=new THREE.InstancedMesh(geo,mat,N);scene.add(im);const dummy=new THREE.Object3D();const col=new THREE.Color();
+const EX=new Set();while(EX.size<3)EX.add(Math.floor(rnd()*N));const EXA=[...EX];
+const base=new THREE.Color(0x3a3644),ok=new THREE.Color(0x6e6a78),bad=new THREE.Color(0xff5c8a),fix=new THREE.Color(0x7fd8a6);
+const scan=new THREE.Mesh(new THREE.PlaneGeometry(.04,H*.13+.4),new THREE.MeshBasicMaterial({color:0xff9fbb,transparent:true,opacity:0}));scene.add(scan);
+const owners=[0,1,2].map(i=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.14,20,14),new THREE.MeshBasicMaterial({color:0xff9fbb,transparent:true,opacity:0}));scene.add(m);return m});
+const links=[0,1,2].map(()=>{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xff9fbb,transparent:true,opacity:0}));scene.add(l);return l});
+const doc=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.9),new THREE.MeshBasicMaterial({color:0xf1eff4,transparent:true,opacity:0}));scene.add(doc);
+const cp=new THREE.Vector3(0,0,10),ct=new THREE.Vector3(),tp=new THREE.Vector3(),tt=new THREE.Vector3();const sx=.13;
+function update(t,idx,sub){const k=MOB?1.25:1;tp.set((MOB?0:-1.1)+mouse.x*.8+Math.sin(t*.1)*.4,-.8-mouse.y*.4,9.5*k);tt.set(MOB?0:-.9,MOB?-.6:0,0);cp.lerp(tp,.04);ct.lerp(tt,.05);cam.position.copy(cp);cam.lookAt(ct);
+ const scanX=-W*sx/2+c01(sub*1.3)*W*sx;
+ for(let i=0;i<N;i++){const x=i%W,y=Math.floor(i/W);let px=(x-W/2)*sx,py=(y-H/2)*sx,pz=0;const e=EX.has(i);
+  let c=base;if(idx===1){c=px<scanX?ok:base}else if(idx>=2)c=ok;
+  if(e&&idx>=2){c=idx>=4||(idx===3&&sub>.6)?fix:bad;pz=idx===2||idx===3?.6+.1*Math.sin(t*4):0}
+  if(idx===4&&!e){pz=0}
+  const s=idx===4?.6:1;dummy.position.set(px*s,py*s,pz);dummy.rotation.set(0,0,0);dummy.scale.setScalar(e&&idx>=2&&idx<4?1.8:1);dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix);im.setColorAt(i,c)}
+ im.instanceMatrix.needsUpdate=true;im.instanceColor.needsUpdate=true;
+ scan.material.opacity=idx===1?.9:0;scan.position.set(scanX,0,.1);
+ EXA.forEach((ei,j)=>{const x=ei%W,y=Math.floor(ei/W);const p=new THREE.Vector3((x-W/2)*sx,(y-H/2)*sx,.6);const o=owners[j];o.position.set(W*sx/2+.5,.9-j*.9,.8);o.material.opacity+=((idx===3?1:0)-o.material.opacity)*.1;
+  const a=links[j].geometry.attributes.position.array;a[0]=p.x;a[1]=p.y;a[2]=p.z;a[3]=o.position.x;a[4]=o.position.y;a[5]=o.position.z;links[j].geometry.attributes.position.needsUpdate=true;links[j].material.opacity=o.material.opacity*.8});
+ doc.material.opacity+=((idx===4?.07:0)-doc.material.opacity)*.08;doc.position.set(0,0,-.1)}
+
+const clock=new THREE.Clock();let started=false;
+function frame(){requestAnimationFrame(frame);if(!S.show&&started)return;const t=clock.getElapsedTime();mouse.x+=(mouse.tx-mouse.x)*.04;mouse.y+=(mouse.ty-mouse.y)*.04;
+ update(t,Math.max(0,S.idx),S.idx<0?0:S.sub);R.render(scene,cam);if(!started){started=true;setTimeout(window.startPage,350)}}
+frame();
+</script>
+</body>
+</html>
