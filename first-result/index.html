@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rank higher, be visible. A concept for Rankvizo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero.jpg">
+<style>
+:root{--bg:#101418;--bg2:#151a20;--fg:#eef3f7;--fg2:#c9d3dc;--acc:#4fd1ff;--acc2:#a5e9ff;--acc3:#0b7ea8;--onacc:#04212d;--mute:#8f9ca8;--mute2:#aab6c1;--light:#eff3f6;--ink:#101418;--inkm:#4f5b66;--disp:'Unbounded',sans-serif;--body:'DM Sans',system-ui,sans-serif;--dw:700;--dw2:600;--dls:-.03em;--bgA95:rgba(16,20,24,0.95);--bgA97:rgba(16,20,24,0.97);--bgA85:rgba(16,20,24,0.85);--bgA55:rgba(16,20,24,0.55);--bgA35:rgba(16,20,24,0.35);--bgA10:rgba(16,20,24,0.1);--bgA00:rgba(16,20,24,0);--line:rgba(127,127,127,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:0;transition:opacity .9s}
+main{position:relative;z-index:1;overflow-x:clip}
+#loader{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity 1s,visibility 1s;padding:20px;text-align:center}
+#loader.done{opacity:0;visibility:hidden}
+#loader b{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(44px,8vw,120px);line-height:.95;color:var(--fg)}
+#loader b em{font-style:normal;color:var(--acc)}
+#loader span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff;transition:opacity .4s}
+.top b{font-family:var(--disp);font-weight:var(--dw);font-size:20px;letter-spacing:.02em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;font-weight:600;color:var(--acc2)}
+h1,h2{font-family:var(--disp);font-weight:var(--dw);letter-spacing:var(--dls)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(110%);transition:transform 1.25s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+.hero{min-height:100vh;min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:8vh;padding-top:120px}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.1);animation:kb0 2.8s cubic-bezier(.19,1,.22,1) .3s forwards}
+@keyframes kb0{to{transform:scale(1)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bgA95) 0%,var(--bgA55) 42%,var(--bgA10) 75%)}
+.hero h1{font-size:clamp(50px,8.4vw,150px);line-height:.92;max-width:13ch}
+.hero .hiline{font-size:clamp(15px,1.3vw,19px);color:var(--acc2);margin-bottom:14px;font-weight:600}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:26px;flex-wrap:wrap}
+.hero p{max-width:48ch;color:var(--fg2);font-size:clamp(15px,1.2vw,18px)}
+.scroll{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}.scroll i{width:1px;height:40px;background:linear-gradient(var(--acc),transparent);animation:sc 1.8s infinite}@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.statement{padding-top:22vh;padding-bottom:20vh;background:var(--bg);position:relative}
+.statement p{font-family:var(--disp);font-weight:var(--dw2);font-size:clamp(34px,4.6vw,78px);line-height:1.04;max-width:min(20ch,calc(100% - min(300px,28vw) - 40px));letter-spacing:var(--dls)}
+@media (max-width:900px){.statement p{max-width:20ch}}
+.statement p span{opacity:.13;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--acc)}
+.statement small{display:block;margin-top:34px;color:var(--mute);font-size:13px;max-width:60ch}
+.statement .side{position:absolute;right:clamp(20px,6vw,96px);bottom:20vh;width:min(300px,28vw);border-radius:18px;overflow:hidden}
+.statement .side img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.story{height:560vh}
+.story .shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bgA85) 0%,var(--bgA35) 38%,var(--bgA00) 62%);pointer-events:none}
+.story .head{position:absolute;left:clamp(20px,6vw,96px);top:13vh;max-width:min(560px,80vw)}
+.story .head h2{font-size:clamp(30px,3.4vw,56px);line-height:1;margin-top:8px}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:11vh;width:min(470px,88vw);height:260px}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(22px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step .time{font-family:var(--disp);font-weight:var(--dw2);font-size:20px;color:var(--acc)}
+.step h3{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(36px,4.2vw,70px);line-height:.98;margin:8px 0 14px;letter-spacing:var(--dls)}.step p{color:var(--fg2);max-width:38ch}
+.stats{position:absolute;right:clamp(20px,4vw,56px);top:13vh;display:flex;flex-direction:column;gap:14px;text-align:right;font-variant-numeric:tabular-nums}
+.stats div{opacity:.22;transition:opacity .5s}.stats div.on{opacity:1}
+.stats b{display:block;font-family:var(--disp);font-weight:var(--dw);font-size:clamp(36px,4vw,64px);line-height:.95}.stats span{font-size:12px;color:var(--mute)}
+.dots{position:absolute;right:clamp(20px,4vw,56px);bottom:11vh;display:flex;gap:6px}.dots i{width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .4s}.dots i.on{background:var(--acc)}
+.lab{background:var(--light);color:var(--ink);padding-top:18vh;padding-bottom:14vh}
+.lab h2{font-size:clamp(44px,6vw,100px);line-height:.95;max-width:15ch}
+.lab .lead-in{max-width:60ch;margin:18px 0 44px;color:var(--inkm)}
+.lab .kick{color:var(--acc3)}
+.team{padding-top:18vh;padding-bottom:18vh;background:var(--bg2)}
+.team h2{font-size:clamp(44px,6vw,100px);line-height:.95;max-width:16ch;margin-top:12px}
+.tg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
+.tg4 div{border-top:2px solid var(--acc);padding-top:16px}.tg4 b{font-family:var(--disp);font-weight:var(--dw);font-size:26px;display:block;margin-bottom:6px;line-height:1.05}.tg4 p{color:var(--mute2);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:60px}
+.c2{border-radius:22px;padding:26px;border:1px solid var(--line)}.c2.us{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.c2 h3{font-family:var(--disp);font-weight:var(--dw);font-size:30px;line-height:1.05}.c2 ul{list-style:none;margin-top:14px}.c2 li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.years{height:420vh}
+.years .ph{position:absolute;inset:0;opacity:.25}.years .ph img{width:100%;height:100%;object-fit:cover}
+.years .stick::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),var(--bgA10) 50%,var(--bg));pointer-events:none}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%);z-index:1}
+.yr{flex:0 0 min(440px,80vw)}.yr b{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(100px,13vw,220px);line-height:.85;color:var(--acc)}
+.yr h3{font-family:var(--disp);font-weight:var(--dw);font-size:32px;margin:18px 0 6px;line-height:1.05}.yr p{color:var(--fg2);max-width:34ch;font-size:14.5px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px);z-index:1}
+.close{min-height:110vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bgA97) 10%,var(--bgA35) 70%)}
+.close h2{font-size:clamp(52px,8.4vw,150px);line-height:.92;max-width:13ch}
+.close p{max-width:56ch;color:var(--fg2);margin-top:24px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:44px;font-size:11px;max-width:80ch}
+#grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.rkc{background:#fff;border-radius:22px;padding:20px;border:1px solid #dfe5ea}.rkc.dark{background:#101418;color:#eef3f7;border-color:#101418}
+.rkh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;gap:8px;flex-wrap:wrap}.rkh b{font-family:var(--disp);font-size:20px}.rkh span{font-size:12px;color:#0b7ea8}.dark .rkh span{color:#4fd1ff}
+.rkc label{display:block;font-size:13px;color:#4f5b66;margin-bottom:10px}.rkc input{display:block;width:100%;margin-top:4px;padding:12px;border-radius:12px;border:1px solid #d3dbe2;font:inherit;font-size:15px;color:#101418}
+.rb{width:100%;padding:14px;border-radius:14px;background:#101418;color:#fff;font-weight:700;font-size:15px;margin-top:4px}.rb.c{background:#4fd1ff;color:#04212d;margin-top:14px}
+.dial{position:relative;width:140px;margin:0 auto 10px}.dial svg{width:140px;height:140px}.dial b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:36px}
+#arc{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)}
+.rr{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px 0;border-top:1px solid #222c35;font-size:13.5px;animation:fi .4s both}.rr small{display:block;color:#8f9ca8;font-size:12px}.rr b.g{color:#7fe0a0}.rr b.a{color:#ffc35c}.rr b.r{color:#ff7d6b}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}}
+.cf{font-size:13px;color:#a5e9ff;margin-top:10px}
+.hidden{display:none!important}
+@media (max-width:900px){.rk{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+ .top span{display:none}
+ .statement .side{position:relative;right:auto;bottom:auto;width:62%;margin-top:40px}
+ .story .shade{background:linear-gradient(0deg,var(--bgA95) 0%,var(--bgA55) 38%,var(--bgA00) 62%),linear-gradient(180deg,var(--bgA85) 0%,var(--bgA00) 30%)}
+ .story .head{top:11vh}.stats{top:auto;bottom:calc(6vh + 250px);right:20px;flex-direction:row;gap:16px}.stats b{font-size:28px}.stats span{font-size:10.5px}
+ .steps{bottom:6vh;height:230px}.step h3{font-size:36px}.step p{font-size:14.5px}.dots{display:none}
+ .tg4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="loader"><b>RANK<em>VIZO</em></b><span id="lc">Checking where you rank</span></div>
+<div class="top" id="topbar"><b>RANKVIZO</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="hero.jpg" alt="A marketing team working on laptops"></div>
+    <div class="hiline">RANKVIZO, a digital marketing agency, Mumbai</div>
+    <h1 class="split">From page three to the first result.</h1>
+    <div class="row"><p>A concept for the Rankvizo website you posted about. Premium and fast on your own WordPress, with a free visibility check that turns visitors into clients.</p><div class="scroll"><i></i>Scroll</div></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:28px">From your post</div>
+    <p id="state">I envision a premium, modern, professional and fully functional website <span>that effectively represents our business, services and vision.</span></p>
+    <small>Vatsal Laddha, Founder of Rankvizo, in your post about building rankvizo.com from scratch. Rank Higher. Be Visible. Stay Optimised. So the site should prove it before anyone calls.</small>
+    <div class="side"><img src="side.jpg" alt="A team discussing work around a laptop" loading="lazy"></div>
+  </section>
+  <section class="pin story" id="k-story"><div class="stick">
+    <div class="shade"></div>
+    <div class="head"><div class="kick">One client, ten weeks</div><h2>The climb your site should show, not tell.</h2></div>
+    <div class="stats" id="stats"><div id="st0"><b>#27</b><span>Google position</span></div><div id="st1"><b></b><span>visits a month</span></div><div id="st2"><b></b><span>enquiries a month</span></div></div>
+    <div class="steps"><div class="step"><div class="time">Week 1</div><h3>A Mumbai boutique on page three.</h3><p>Searching western wear for women in Mumbai, nobody scrolls that far. That is where your client starts.</p></div><div class="step"><div class="time">Week 2</div><h3>The site is fixed first.</h3><p>Speed, structure and the basics Google reads, before a single rupee goes into ads.</p></div><div class="step"><div class="time">Week 6</div><h3>Content that answers real searches.</h3><p>Pages written for what people actually type, with local listings cleaned up.</p></div><div class="step"><div class="time">Week 10</div><h3>Page one, position three.</h3><p>Calls and WhatsApp enquiries tracked back to the search that brought them.</p></div><div class="step"><div class="time">Every month</div><h3>A report the client understands.</h3><p>Rankings, visits and enquiries on one page, sent from Rankvizo every month.</p></div></div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+  </div></section>
+  <section class="lab pad" id="lab">
+    <div class="kick">This part works, try it</div>
+    <h2 class="split" style="margin-top:12px">The free visibility check, working.</h2>
+    <p class="lead-in">The tool your website could offer every visitor. Enter a business, run the check, then book a call. Simulated results in this demo. On the live site it would read real page speed and search data.</p>
+    <div class="rk">
+ <div class="rkc"><div class="rkh"><b>Free visibility check</b><span>takes 20 seconds</span></div>
+  <label>Website<input id="site" value="www.yourbrand.in" aria-label="Website"></label>
+  <label>City<input id="city" value="Mumbai" aria-label="City"></label>
+  <label>What should people find you for<input id="kw" value="western wear for women" aria-label="Keyword"></label>
+  <button class="rb" id="run">Run my check</button>
+ </div>
+ <div class="rkc dark" id="res"><div class="rkh"><b>Your score</b><span id="rsub">Not checked yet</span></div>
+  <div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="#24303a" stroke-width="10" fill="none"/><circle id="arc" cx="60" cy="60" r="50" stroke="#4fd1ff" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/></svg><b id="score">0</b></div>
+  <div id="rows"></div>
+  <button class="rb c hidden" id="book">Book a free strategy call</button><div class="cf" id="cf"></div>
+ </div>
+</div>
+  </section>
+  <section class="team pad">
+    <div class="kick">What we would build for Rankvizo</div>
+    <h2 class="split">Your site first. Then your clients' sites.</h2>
+    <div class="tg4"><div><b>Rankvizo website</b><p>Premium and fast on your WordPress and MilesWeb hosting, easy for you to edit.</p></div><div><b>Free check tool</b><p>A visibility check that captures leads with their score attached.</p></div><div><b>Client websites</b><p>Sites for your marketing clients, built under the Rankvizo name.</p></div><div><b>Monthly reports</b><p>Rankings, visits and enquiries for each client, on one page.</p></div></div>
+    <div class="vs">
+      <div class="c2"><h3>A one time website</h3><ul><li>Built once on a template, then left alone</li><li>Nobody to build sites when your clients ask</li><li>Every change is a new quote</li></ul></div>
+      <div class="c2 us"><h3>Your build team, paid monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>Your site plus white label sites for your clients, so the team pays for itself</li><li>The code is yours, and every client site belongs to the client</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="ph"><img src="side.jpg" alt="" loading="lazy"></div>
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack"><div class="yr"><b>2026</b><h3>Rankvizo live</h3><p>A site that ranks itself and brings in clients.</p></div><div class="yr"><b>2027</b><h3>Client sites in house</h3><p>Websites as a service you sell, built under your name.</p></div><div class="yr"><b>2028</b><h3>The check as a lead engine</h3><p>Every visitor scored, every lead followed up.</p></div><div class="yr"><b>2030</b><h3>The agency that ranks first</h3><p>For its clients, and for itself.</p></div></div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="close.jpg" alt="A team in a meeting around laptops" loading="lazy" style="object-position:50% 50%"></div>
+    <h2 class="split">Rank higher. Be visible. Stay optimised.</h2>
+    <p>A whole build team behind Rankvizo, paid monthly, led by our IIT Roorkee CTO who writes the code himself. Your website first, then white label sites for your clients, and the code is yours.</p>
+    <small>A concept with sample clients, scores and numbers. The visibility check here is simulated. Photographs from Unsplash. Built for Vatsal Laddha by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={show:0,idx:-1,prog:0,sub:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.085});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.06)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split:not(.hero .split)').forEach(el=>io.observe(el));
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const C=$('#k-story'),Y=$('#k-years');const STV=[[0, ["#27", "#14", "#9", "#3", "#3"]], [2, ["", "", "1,240", "3,900", "3,900"]], [3, ["", "", "", "+41", "+41"]]];
+function onScroll(){
+  const cr=C.getBoundingClientRect(),cp=prog(C),inC=cr.top<=1&&cr.bottom>=innerHeight*.5;const f=cp*5*.999,idx=inC?Math.min(4,Math.floor(f)):(cr.top>0?-1:4);
+  S.idx=idx;S.prog=cp;S.sub=inC?f-Math.floor(f):(cr.top>0?0:1);
+  C.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx&&inC));
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<=idx));
+  S.show=(cr.top<innerHeight&&cr.bottom>0)?1:0;$('#gl').style.opacity=cr.top<innerHeight*.55&&cr.bottom>innerHeight*.35?1:0;
+  if(idx>=0)STV.forEach((s,i)=>{const d=$('#st'+i);d.classList.toggle('on',idx>=s[0]);d.querySelector('b').textContent=s[1][idx]});
+  const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.3),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+  $('#topbar').style.opacity=scrollY>innerHeight*.8?0:1;
+  const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`;
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+window.startPage=()=>{if($('#loader').classList.contains('done'))return;$('#loader').classList.add('done');setTimeout(()=>$('#loader').style.display='none',1200);document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))};
+setTimeout(()=>window.startPage(),6000);
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+function h(s){let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))%9973;return x}
+$('run').onclick=()=>{const s=$('site').value.trim()||'yourbrand.in',c=$('city').value.trim()||'your city',k=$('kw').value.trim()||'your service';const r=h(s+c+k);
+ const items=[['Mobile speed',35+r%40,'Largest image loads in '+(2+r%4)+'.'+(r%9)+' s on 4G'],['Page titles',50+(r*3)%45,(r%5+2)+' pages share the same title'],['Local listing',30+(r*7)%55,'Google Business Profile '+(r%2?'missing photos and hours':'not linked to the site')],['Content for "'+k+'"',25+(r*11)%50,'No page answers "'+k+' in '+c+'"'],['Technical basics',60+(r*13)%35,(r%3)+' broken links, sitemap '+(r%2?'present':'missing')]];
+ const sc=Math.round(items.reduce((a,b)=>a+b[1],0)/items.length);
+ $('arc').style.strokeDashoffset=314-314*sc/100;let n=0;const iv=setInterval(()=>{n=Math.min(sc,n+3);$('score').textContent=n;if(n>=sc)clearInterval(iv)},25);
+ $('rsub').textContent=s.replace(/^https?:\/\//,'')+', '+c;
+ $('rows').innerHTML=items.map((it,i)=>`<div class="rr" style="animation-delay:${i*.1}s"><span>${it[0]}<small>${it[2]}</small></span><b class="${it[1]>=70?'g':it[1]>=45?'a':'r'}">${it[1]}</b></div>`).join('');
+ $('book').classList.remove('hidden');$('cf').textContent=''};
+$('book').onclick=()=>{const d=new Date();d.setDate(d.getDate()+1);$('cf').textContent='Booked for '+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})+', 11 am. The report is in your inbox, and the Rankvizo team sees this lead with the score attached.'};
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const canvas=document.getElementById('gl');
+const PR=Math.min(devicePixelRatio,MOB?1.5:1.75);
+const R=new THREE.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(PR);R.setClearColor(0x101418,1);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(MOB?56:42,1,.1,200);
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+const mouse={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5});
+const c01=v=>Math.max(0,Math.min(1,v));
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+
+scene.add(new THREE.AmbientLight(0xffffff,1));
+function card(hl){const c=document.createElement('canvas');c.width=640;c.height=120;const x=c.getContext('2d');x.fillStyle=hl?'#0f2a36':'#1a2128';x.fillRect(0,0,640,120);x.fillStyle=hl?'#4fd1ff':'#3b4652';x.fillRect(24,28,300,18);x.fillStyle=hl?'#a5e9ff':'#2c353f';x.fillRect(24,60,520,12);x.fillRect(24,82,420,12);if(hl){x.strokeStyle='#4fd1ff';x.lineWidth=6;x.strokeRect(3,3,634,114)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const base=card(false),hlT=card(true);const N=12;const RR=[];
+for(let i=0;i<N;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.5),new THREE.MeshBasicMaterial({map:base,transparent:true}));scene.add(m);RR.push(m)}
+const me=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.5),new THREE.MeshBasicMaterial({map:hlT,transparent:true}));scene.add(me);
+const glow=new THREE.Mesh(new THREE.PlaneGeometry(3.1,.9),new THREE.MeshBasicMaterial({color:0x4fd1ff,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(glow);
+const bars=[...Array(10)].map((_,i)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.24,1,.24),new THREE.MeshBasicMaterial({color:i>6?0x4fd1ff:0x2c3a46}));b.scale.y=.001;scene.add(b);return b});
+const POS=[9,6,4,1,1];const tv=new THREE.Vector3(),cp=new THREE.Vector3(0,1,10),ct=new THREE.Vector3(),tp=new THREE.Vector3(),tt=new THREE.Vector3();let cur=10;
+function update(t,idx,sub){const k=MOB?1.55:1;tp.set((MOB?0:-.6)+mouse.x*.8+Math.sin(t*.1)*.3,1.6-mouse.y*.4,8.6*k);tt.set(MOB?0:-.5,MOB?-.2:.3,0);cp.lerp(tp,.04);ct.lerp(tt,.05);cam.position.copy(cp);cam.lookAt(ct);
+ const target=idx===0?9:idx===1?6+(1-sub)*2:idx===2?4:idx===3?1:1;cur+=(target-cur)*.05;
+ const slot=Math.round(cur);
+ RR.forEach((m,i)=>{const s=i>=slot-1?i+1:i;const y=2.4-s*.72;m.position.lerp(tv.set(MOB?0:1.1,y*.85,-s*.12),.08);m.material.opacity=idx===4?.15:1});
+ me.position.lerp(tv.set((MOB?0:1.1)+.2,(2.4-(cur-1)*.72)*.85,.5),.08);glow.position.set(me.position.x,me.position.y,.45);glow.material.opacity=.1+.06*Math.sin(t*3);
+ me.visible=glow.visible=idx<4;
+ const H=[.3,.35,.4,.5,.6,.75,.95,1.25,1.55,1.9];bars.forEach((b,i)=>{const tg=idx===4?H[i]*c01(sub*1.6-i*.06)*1.4:.001;b.scale.y+=(tg-b.scale.y)*.08;b.position.set((MOB?0:1.1)-1.35+i*.3,-.9+b.scale.y/2,.3);b.visible=b.scale.y>.01})}
+
+const clock=new THREE.Clock();let started=false;
+function frame(){requestAnimationFrame(frame);if(!S.show&&started)return;const t=clock.getElapsedTime();mouse.x+=(mouse.tx-mouse.x)*.04;mouse.y+=(mouse.ty-mouse.y)*.04;
+ update(t,Math.max(0,S.idx),S.idx<0?0:S.sub);R.render(scene,cam);if(!started){started=true;setTimeout(window.startPage,350)}}
+frame();
+</script>
+</body>
+</html>
