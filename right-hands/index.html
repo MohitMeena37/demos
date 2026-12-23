@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The right hands, one tap away. A concept for Mazdoor SYTU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero.jpg">
+<style>
+:root{--ink:#11151b;--ink2:#1a2029;--lime:#ede8de;--amber:#f5a524;--amber2:#ffc95e;--brick:#b4532a;--chalk:#8fb3c9;--ok:#7cc48a;--mute:#9aa3ad;--line:rgba(237,232,222,.13);--disp:'Big Shoulders Display',Impact,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;--hi:'Tiro Devanagari Hindi',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--lime);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:0;transition:opacity .9s}
+main{position:relative;z-index:1}
+#loader{position:fixed;inset:0;z-index:80;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity 1s,visibility 1s}
+#loader.done{opacity:0;visibility:hidden}
+#loader b{font-family:var(--disp);font-weight:800;font-size:clamp(56px,11vw,150px);letter-spacing:.01em;line-height:.9;color:var(--lime)}
+#loader b em{font-style:normal;color:var(--amber)}
+#loader span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff;transition:opacity .4s}
+.top b{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.03em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;font-weight:600;color:var(--amber2)}
+.hi{font-family:var(--hi);font-size:1.15em}
+h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.005em;text-transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(110%);transition:transform 1.25s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+/* hero */
+.hero{min-height:100vh;min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:8vh;padding-top:120px}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;transform:scale(1.1);animation:kb0 2.8s cubic-bezier(.19,1,.22,1) .3s forwards;filter:saturate(.92)}
+@keyframes kb0{to{transform:scale(1)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,21,27,.95) 0%,rgba(17,21,27,.55) 42%,rgba(17,21,27,.1) 75%)}
+.hero h1{font-size:clamp(58px,9.4vw,168px);line-height:.88;max-width:12ch}
+.hero .hiline{font-family:var(--hi);font-size:clamp(22px,2.4vw,34px);color:var(--amber2);margin-bottom:14px}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:26px;flex-wrap:wrap}
+.hero p{max-width:46ch;color:#dcd6cb;font-size:clamp(15px,1.2vw,18px)}
+.scroll{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}.scroll i{width:1px;height:40px;background:linear-gradient(var(--amber),transparent);animation:sc 1.8s infinite}@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* statement */
+.statement{padding-top:22vh;padding-bottom:20vh;background:var(--ink);position:relative}
+.statement p{font-family:var(--disp);font-weight:600;font-size:clamp(38px,5.6vw,92px);line-height:1;max-width:19ch}
+.statement p span{opacity:.13;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--amber)}
+.statement small{display:block;margin-top:34px;color:var(--mute);font-size:13px;max-width:60ch}
+.statement .side{position:absolute;right:clamp(20px,6vw,96px);bottom:20vh;width:min(300px,30vw);border-radius:18px;overflow:hidden}
+.statement .side img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.2)}
+/* city story */
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.city{height:560vh}
+.city .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,21,27,.85) 0%,rgba(17,21,27,.35) 38%,rgba(17,21,27,0) 62%);pointer-events:none}
+.city .head{position:absolute;left:clamp(20px,6vw,96px);top:13vh}
+.city .head h2{font-size:clamp(34px,3.6vw,60px);line-height:.95;margin-top:8px}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:11vh;width:min(460px,88vw);height:260px}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(22px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step .time{font-family:var(--disp);font-weight:600;font-size:22px;color:var(--amber)}
+.step h3{font-family:var(--disp);font-weight:800;font-size:clamp(40px,4.6vw,78px);line-height:.92;margin:8px 0 14px}.step p{color:#d4cec3;max-width:38ch}
+.stats{position:absolute;right:clamp(20px,4vw,56px);top:13vh;display:flex;flex-direction:column;gap:14px;text-align:right;font-variant-numeric:tabular-nums}
+.stats div{opacity:.25;transition:opacity .5s}.stats div.on{opacity:1}
+.stats b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(40px,4.4vw,70px);line-height:.9}.stats span{font-size:12px;color:var(--mute)}
+.dots{position:absolute;right:clamp(20px,4vw,56px);bottom:11vh;display:flex;gap:6px}.dots i{width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .4s}.dots i.on{background:var(--amber)}
+/* lab */
+.lab{background:var(--lime);color:var(--ink);padding-top:18vh;padding-bottom:14vh}
+.lab h2{font-size:clamp(48px,6.4vw,110px);line-height:.9;max-width:14ch}
+.lab .lead-in{max-width:58ch;margin:18px 0 44px;color:#4d5359}
+.phones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.ph-wrap h4{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.ph-wrap h4 small{font-weight:500;color:#6b7178}
+.phone{background:#0d1015;border-radius:36px;padding:10px;box-shadow:0 30px 60px -30px rgba(17,21,27,.55)}
+.scr{background:#f7f4ee;border-radius:28px;height:600px;overflow:hidden;position:relative;color:#11151b;display:flex;flex-direction:column}
+.scr.dark{background:#151a21;color:var(--lime)}
+.sb{display:flex;justify-content:space-between;padding:12px 20px 6px;font-size:11px;font-weight:600;opacity:.7}
+.app{flex:1;padding:6px 16px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto;scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+.apph{display:flex;justify-content:space-between;align-items:center}
+.apph b{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.02em}.apph b em{font-style:normal;color:var(--brick)}
+.lang{display:flex;border:1px solid rgba(17,21,27,.2);border-radius:99px;overflow:hidden;font-size:11px}.lang button{padding:4px 9px}.lang button.sel{background:#11151b;color:#fff}
+.loc{font-size:12px;color:#5d636a}.loc b{color:#11151b}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.svc button{background:#fff;border:1px solid rgba(17,21,27,.1);border-radius:14px;padding:9px 2px 7px;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.15}
+.svc button svg{width:22px;height:22px;stroke:#11151b;fill:none;stroke-width:1.6}
+.svc button.sel{background:#11151b;color:#fff;border-color:#11151b}.svc button.sel svg{stroke:var(--amber)}
+.iss{display:flex;flex-direction:column;gap:6px}
+.iss button{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px solid rgba(17,21,27,.08);border-radius:12px;padding:10px 12px;font-size:13px;text-align:left}
+.iss button.sel{border-color:var(--brick)}.iss button b{font-variant-numeric:tabular-nums}
+.bill{background:#fff;border-radius:14px;padding:10px 12px;font-size:12.5px}.bill div{display:flex;justify-content:space-between;padding:2px 0}.bill .tot{border-top:1px dashed rgba(17,21,27,.2);margin-top:4px;padding-top:6px;font-weight:700;font-size:14px}
+.note{font-size:11px;color:#6b7178}
+.cta{background:var(--brick);color:#fff;border-radius:14px;padding:14px;font-weight:700;font-size:14px;width:100%}
+.cta.dark{background:#11151b}.cta.ok{background:#2f7d45}.cta[disabled]{opacity:.45;cursor:default}
+.radar{position:relative;height:190px;border-radius:16px;background:#e9e4da;overflow:hidden;display:grid;place-items:center}
+.radar i{position:absolute;width:40px;height:40px;border-radius:50%;border:2px solid var(--brick);animation:rd 2.1s infinite cubic-bezier(.2,.6,.3,1);opacity:0}
+.radar i:nth-child(2){animation-delay:.7s}.radar i:nth-child(3){animation-delay:1.4s}
+@keyframes rd{0%{transform:scale(.4);opacity:.9}100%{transform:scale(5.5);opacity:0}}
+.radar span{position:relative;font-size:12px;font-weight:600;background:#fff;padding:6px 10px;border-radius:99px}
+.wk{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px}
+.wk .av{width:44px;height:44px;border-radius:50%;background:#11151b;color:var(--amber);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:18px;flex:none}
+.wk b{display:block;font-size:14px}.wk small{font-size:11.5px;color:#5d636a}
+.tagv{display:inline-block;font-size:10px;font-weight:700;color:#2f7d45;background:#e4f2e7;border-radius:99px;padding:2px 7px;margin-left:4px;vertical-align:2px}
+canvas.map{width:100%;height:170px;border-radius:14px;display:block;background:#e9e4da}
+.eta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px}.eta b{font-family:var(--disp);font-weight:800;font-size:28px;line-height:1}
+.otp{display:flex;gap:6px}.otp span{width:36px;height:42px;border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;border:1px solid rgba(17,21,27,.1)}
+.done{display:grid;place-items:center;text-align:center;gap:6px;padding:20px 0}
+.done .ck{width:64px;height:64px;border-radius:50%;background:#2f7d45;display:grid;place-items:center}.done .ck svg{width:30px;stroke:#fff;stroke-width:3;fill:none}
+.stars{display:flex;gap:4px;justify-content:center}.stars button{font-size:26px;color:#cfc8bb;line-height:1}.stars button.on{color:var(--amber)}
+.hidden{display:none!important}
+/* worker app */
+.wbar{display:flex;justify-content:space-between;align-items:center}
+.wbar b{font-family:var(--disp);font-weight:800;font-size:20px}
+.online{font-size:11px;font-weight:700;color:var(--ok);display:flex;align-items:center;gap:5px}.online i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(124,196,138,.2)}
+.wallet{background:#1e252f;border-radius:16px;padding:14px}.wallet span{font-size:11.5px;color:var(--mute)}.wallet b{display:block;font-family:var(--disp);font-weight:800;font-size:38px;line-height:1;margin-top:2px;font-variant-numeric:tabular-nums;transition:color .4s}.wallet b.up{color:var(--ok)}
+.wl{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#c9c3b8}.wl div{display:flex;justify-content:space-between;background:#1a2029;border-radius:10px;padding:8px 10px}
+.offer{background:var(--amber);color:#11151b;border-radius:18px;padding:14px;animation:ring .9s ease-in-out infinite alternate}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(245,165,36,.5)}to{box-shadow:0 0 0 10px rgba(245,165,36,0)}}
+.offer small{font-weight:700;font-size:11px}.offer b{display:block;font-family:var(--disp);font-weight:800;font-size:26px;line-height:1;margin:4px 0}.offer p{font-size:12.5px}
+.offer .btns{display:grid;grid-template-columns:1fr 2fr;gap:6px;margin-top:10px}.offer .btns button{border-radius:12px;padding:11px;font-weight:700;font-size:13px}.offer .skip{background:rgba(17,21,27,.12)}.offer .acc{background:#11151b;color:#fff}
+.timer{height:4px;border-radius:2px;background:rgba(17,21,27,.15);margin-top:10px;overflow:hidden}.timer i{display:block;height:100%;background:#11151b;transform-origin:left;animation:tm 15s linear forwards}@keyframes tm{to{transform:scaleX(0)}}
+.nav{background:#1e252f;border-radius:16px;padding:12px;font-size:12.5px}.nav b{font-family:var(--disp);font-weight:800;font-size:22px;display:block;color:var(--amber2)}
+.wbtn{background:var(--amber);color:#11151b;border-radius:14px;padding:13px;font-weight:700;font-size:14px;width:100%}
+.wbtn.g{background:var(--ok)}
+.idle{flex:1;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;border:1px dashed rgba(237,232,222,.15);border-radius:16px;padding:16px}
+/* console */
+.con{background:#11151b;color:var(--lime);border-radius:22px;padding:18px;height:620px;display:flex;flex-direction:column}
+.con h4{color:var(--lime)}.con h4 small{color:var(--mute)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.kp div{background:#1a2029;border-radius:12px;padding:10px}.kp b{display:block;font-family:var(--disp);font-weight:800;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}.kp span{font-size:11px;color:var(--mute)}
+#ops{width:100%;height:190px;border-radius:14px;background:#0b0e12;display:block}
+.log{flex:1;overflow:auto;margin-top:12px;font-size:12px;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin}
+.log div{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:7px 9px;background:#1a2029;border-radius:9px;animation:li .5s}
+.log div time{color:var(--amber2);font-variant-numeric:tabular-nums}
+@keyframes li{from{opacity:0;transform:translateY(6px)}}
+.reset{font-size:12px;text-decoration:underline;color:var(--mute)}
+.labfoot{display:flex;justify-content:space-between;gap:20px;margin-top:22px;font-size:13px;color:#4d5359;flex-wrap:wrap}
+/* karigar */
+.kar{padding-top:20vh;padding-bottom:16vh}
+.kar h2{font-size:clamp(48px,6.4vw,110px);line-height:.9;max-width:15ch;margin-top:12px}
+.kar .lead-in{max-width:56ch;color:#c9c3b8;margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:54px;perspective:1200px}
+.kc{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.19,1,.22,1)}
+.kc img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform .8s}
+.kc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,21,27,.95),rgba(17,21,27,0) 55%)}
+.kc .ov{position:absolute;left:18px;right:18px;bottom:18px;z-index:1}
+.kc .ov b{font-family:var(--disp);font-weight:800;font-size:30px;line-height:1;display:block}
+.kc .ov small{color:#c9c3b8;font-size:12.5px}
+.kc .ov .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.kc .ov .tg span{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:3px 9px;background:rgba(17,21,27,.4)}
+.kc .ov .tg span.v{color:var(--ok);border-color:rgba(124,196,138,.4)}
+/* team */
+.team{padding-top:18vh;padding-bottom:18vh;background:var(--ink2)}
+.team h2{font-size:clamp(48px,6.4vw,110px);line-height:.9;max-width:15ch;margin-top:12px}
+.tg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
+.tg4 div{border-top:2px solid var(--amber);padding-top:16px}.tg4 b{font-family:var(--disp);font-weight:800;font-size:28px;display:block;margin-bottom:6px;line-height:1}.tg4 p{color:#b8b2a8;font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:60px}
+.c2{border-radius:22px;padding:26px;border:1px solid var(--line)}.c2.us{background:var(--amber);color:#11151b;border-color:var(--amber)}
+.c2 h3{font-family:var(--disp);font-weight:800;font-size:32px;line-height:1}.c2 ul{list-style:none;margin-top:14px}.c2 li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}.c2.us li{border-color:rgba(17,21,27,.18)}
+/* years */
+.years{height:420vh}
+.years .ph{position:absolute;inset:0;opacity:.28}.years .ph img{width:100%;height:100%;object-fit:cover}
+.years .stick::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink),rgba(17,21,27,.2) 50%,var(--ink));pointer-events:none}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%);z-index:1}
+.yr{flex:0 0 min(440px,80vw)}.yr b{font-family:var(--disp);font-weight:800;font-size:clamp(110px,14vw,230px);line-height:.8;color:var(--amber)}
+.yr h3{font-family:var(--disp);font-weight:800;font-size:34px;margin:18px 0 6px;line-height:1}.yr p{color:#c9c3b8;max-width:34ch;font-size:14.5px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px);z-index:1}
+/* close */
+.close{min-height:110vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,21,27,.97) 10%,rgba(17,21,27,.35) 70%)}
+.close h2{font-size:clamp(58px,9vw,160px);line-height:.88;max-width:12ch}
+.close p{max-width:54ch;color:#ddd6ca;margin-top:24px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:44px;font-size:11px;max-width:80ch}
+#grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+@media (max-width:1100px){.phones{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.con{grid-column:1/-1;height:auto}.log{max-height:260px}}
+@media (max-width:900px){
+ .top span{display:none}
+ .statement .side{position:relative;right:auto;bottom:auto;width:62%;margin-top:40px}
+ .city .shade{background:linear-gradient(0deg,rgba(17,21,27,.95) 0%,rgba(17,21,27,.55) 38%,rgba(17,21,27,0) 62%),linear-gradient(180deg,rgba(17,21,27,.8) 0%,rgba(17,21,27,0) 30%)}
+ .city .head{top:11vh}.stats{top:auto;bottom:calc(6vh + 250px);right:20px;flex-direction:row;gap:16px}.stats b{font-size:30px}.stats span{font-size:10.5px}
+ .steps{bottom:6vh;height:230px}.step h3{font-size:40px}.step p{font-size:14.5px}.dots{display:none}
+ .phones{grid-template-columns:minmax(0,1fr);max-width:400px;margin:0 auto}
+ .cards{grid-template-columns:minmax(0,1fr);max-width:420px}
+ .tg4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="loader"><b>MAZDOOR <em>SYTU</em></b><span id="lc">Finding verified hands near you, 0</span></div>
+<div class="top" id="topbar"><b>MAZDOOR SYTU</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="hero.jpg" alt="Workers passing bricks hand to hand on a site"></div>
+    <div class="hiline">हर काम के लिए सही हाथ</div>
+    <h1 class="split">The right hands, one tap away.</h1>
+    <div class="row"><p>A concept for Mazdoor SYTU in Jhansi. The cinematic website you asked for, and the platform behind it that does the matching, maps, payments and tracking.</p><div class="scroll"><i></i>Scroll</div></div>
+  </section>
+
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:28px">From your posts</div>
+    <p id="state">We don't just want a website. <span class="m">We want something extraordinary.</span> Matching, notifications, maps, <span class="m">payments and tracking.</span></p>
+    <small>Parwat Kumar, in your Mazdoor SYTU hiring posts. So here is both, the extraordinary part and the part that has to work every day.</small>
+    <div class="side"><img src="hands.jpg" alt="A worker's hands covered in work dust" loading="lazy"></div>
+  </section>
+
+  <section class="pin city" id="k-city"><div class="stick">
+    <div class="shade"></div>
+    <div class="head"><div class="kick">One booking in Jhansi, start to finish</div><h2>Every dot is a verified worker.</h2></div>
+    <div class="stats" id="stats">
+      <div id="s1"><b id="v1">142</b><span>workers online</span></div>
+      <div id="s2"><b id="v2">6</b><span>within 3 km</span></div>
+      <div id="s3"><b id="v3">0:38</b><span>to accept</span></div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="time">7:42 pm, Sipri Bazar</div><h3>A ceiling fan sparks.</h3><p>Sunita taps Electrician, picks fan repair and sees the price before anyone comes. No calling around, no bargaining at the door.</p></div>
+      <div class="step"><div class="time">7:42 pm</div><h3>Six nearby electricians hear it.</h3><p>Only verified workers with the right skill, close by and free right now. Each phone rings with the job, the distance and the pay.</p></div>
+      <div class="step"><div class="time">7:43 pm</div><h3>Ravi takes it in 38 seconds.</h3><p>The others stop ringing. Sunita sees his photo, rating and how many jobs he has done.</p></div>
+      <div class="step"><div class="time">7:43 to 7:56 pm</div><h3>She watches him come.</h3><p>Live on the map, with a four digit code so the right person walks in. Your team sees every job moving across the city.</p></div>
+      <div class="step"><div class="time">8:21 pm</div><h3>Paid by UPI. Rated five.</h3><p>The money lands in Ravi's wallet the same night. A good rating moves him up for the next job. That is how the best hands stay with you.</p></div>
+    </div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+  </div></section>
+
+  <section class="lab pad" id="lab">
+    <div class="kick" style="color:var(--brick)">This part works, try it</div>
+    <h2 class="split" style="margin-top:12px">Book a job and watch both sides move.</h2>
+    <p class="lead-in">The customer app, the worker's phone and your operations screen, connected. Book on the first phone, accept on the second, and every step shows up on the third. Sample prices and names.</p>
+    <div class="phones">
+      <div class="ph-wrap"><h4>Customer app <small>Sunita, Sipri Bazar</small></h4>
+        <div class="phone"><div class="scr" id="cs">
+          <div class="sb"><span>7:42</span><span>Jio 4G</span></div>
+          <div class="app" id="capp"></div>
+        </div></div>
+      </div>
+      <div class="ph-wrap"><h4>Worker app <small id="wname">Ravi, electrician</small></h4>
+        <div class="phone"><div class="scr dark" id="ws">
+          <div class="sb"><span>7:42</span><span>Airtel 4G</span></div>
+          <div class="app" id="wapp"></div>
+        </div></div>
+      </div>
+      <div class="ph-wrap con-wrap"><div class="con">
+        <h4>Your operations screen <small>Jhansi, live</small></h4>
+        <div class="kp"><div><b id="k1">38</b><span>jobs today</span></div><div><b id="k2">142</b><span>workers online</span></div><div><b id="k3">₹14,260</b><span>paid out today</span></div></div>
+        <canvas id="ops" aria-label="Map of live jobs in Jhansi"></canvas>
+        <div class="log" id="log"></div>
+      </div></div>
+    </div>
+    <div class="labfoot"><span>Customers book in Hindi or English. Workers see their pay before they accept.</span><button class="reset" id="reset">Start again</button></div>
+  </section>
+
+  <section class="kar pad">
+    <div class="kick">The extraordinary part</div>
+    <h2 class="split">A website that makes the worker the hero.</h2>
+    <p class="lead-in">Every verified karigar gets a page with his face, his trade, his work and his ratings. Customers book a person, not a category. This page is built the way your post asked for, with Three.js, WebGL and smooth cinematic scroll, and built phone first.</p>
+    <div class="cards" id="cards">
+      <div class="kc"><img src="carpenter.jpg" alt="A carpenter cutting wood in his workshop" loading="lazy"><div class="ov"><b>Mohan</b><small>Carpenter, 14 years. Doors, beds, modular kitchens.</small><div class="tg"><span class="v">Verified</span><span>4.9 from 312 jobs</span></div></div></div>
+      <div class="kc"><img src="lineman.jpg" alt="An electrician working on an electricity pole" loading="lazy"><div class="ov"><b>Ravi</b><small>Electrician, 9 years. Wiring, fans, inverters.</small><div class="tg"><span class="v">Verified</span><span>4.8 from 212 jobs</span></div></div></div>
+      <div class="kc"><img src="face.jpg" alt="Portrait of an experienced worker" loading="lazy"><div class="ov"><b>Ramesh</b><small>Mistri, 22 years. Plaster, tiles, brickwork.</small><div class="tg"><span class="v">Verified</span><span>4.9 from 486 jobs</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="team pad">
+    <div class="kick">What we would build for Mazdoor SYTU</div>
+    <h2 class="split">The long term team you were looking for.</h2>
+    <div class="tg4">
+      <div><b>Customer app</b><p>Book by trade, clear prices, live tracking, UPI, ratings. Hindi and English.</p></div>
+      <div><b>Worker app</b><p>Jobs nearby with the pay shown, ID check, wallet, payouts and a work history that earns trust.</p></div>
+      <div><b>Operations</b><p>Every job on a city map, disputes, refunds, worker verification and payouts in one place.</p></div>
+      <div><b>The website</b><p>The cinematic site from your post, with a page for every karigar and every trade.</p></div>
+    </div>
+    <div class="vs">
+      <div class="c2"><h3>One freelance developer</h3><ul><li>One person for website, two apps, payments and maps</li><li>No designer, no tester, no one when he is busy</li><li>Leaves, and the knowledge leaves with him</li></ul></div>
+      <div class="c2 us"><h3>Your tech team, paid monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>Designer, web, mobile, backend and testing from week one</li><li>A new version on your phone every week, and the code is yours</li></ul></div>
+    </div>
+  </section>
+
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="ph"><img src="lane.jpg" alt="" loading="lazy"></div>
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack">
+      <div class="yr"><b>2026</b><h3>Jhansi, every trade</h3><p>Electricians, plumbers, carpenters, painters, mistris and daily labour, booked and paid in one app.</p></div>
+      <div class="yr"><b>2027</b><h3>Bundelkhand</h3><p>The same app in the next towns, with workers who already have ratings to carry with them.</p></div>
+      <div class="yr"><b>2028</b><h3>Contractors hire crews</h3><p>Builders post a site, book ten workers for a week and pay everyone on time, on record.</p></div>
+      <div class="yr"><b>2030</b><h3>Bharat's workforce platform</h3><p>Your own words, built one city at a time on a record of real work.</p></div>
+    </div>
+  </div></section>
+
+  <section class="close pad">
+    <div class="bg"><img src="close.jpg" alt="A carpenter resting among planks of wood" loading="lazy"></div>
+    <h2 class="split">Built as well as the work they do.</h2>
+    <p>A whole tech team for about one developer's cost, paid monthly, led by our IIT Roorkee CTO who writes the code himself. The website, both apps and the operations screen, looked after every month, and the code is yours.</p>
+    <small>A concept with sample names, prices and data, not real Mazdoor SYTU workers or rates. Photographs from Unsplash. Built for Parwat Kumar by The Beyond Horizon.</small>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={show:0,idx:-1,prog:0,sub:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.085});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.06)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split:not(.hero .split)').forEach(el=>io.observe(el));
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const C=$('#k-city'),Y=$('#k-years');
+const STV=[[142,0,'0:00'],[142,6,'0:00'],[142,6,'0:38'],[141,6,'0:38'],[142,6,'0:38']];
+function onScroll(){
+  const cr=C.getBoundingClientRect(),cp=prog(C),inC=cr.top<=1&&cr.bottom>=innerHeight*.5;const f=cp*5*.999,idx=inC?Math.min(4,Math.floor(f)):(cr.top>0?-1:4);
+  S.idx=idx;S.prog=cp;S.sub=inC?f-Math.floor(f):(cr.top>0?0:1);
+  C.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx&&inC));
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<=idx));
+  S.show=(cr.top<innerHeight&&cr.bottom>0)?1:0;$('#gl').style.opacity=cr.top<innerHeight*.55&&cr.bottom>innerHeight*.35?1:0;
+  if(idx>=0){$('#s2').classList.toggle('on',idx>=1);$('#s3').classList.toggle('on',idx>=2);$('#s1').classList.add('on');
+    $('#v3').textContent=idx>=2?'0:38':'0:'+String(Math.floor((idx===1?S.sub:0)*38)).padStart(2,'0')}
+  const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.3),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+  const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`;
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+window.startPage=()=>{if($('#loader').classList.contains('done'))return;$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))};
+(function(){let n=0;const el=$('#lc'),t=setInterval(()=>{n+=Math.ceil(Math.random()*9);if(n>=142){n=142;clearInterval(t)}el.textContent='Finding verified hands near you, '+n},45)})();
+setTimeout(()=>window.startPage(),6000);
+// tilt cards
+document.querySelectorAll('.kc').forEach(c=>{c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg)`;c.querySelector('img').style.transform=`scale(1.12) translate(${-x*14}px,${-y*14}px)`});c.addEventListener('pointerleave',()=>{c.style.transform='';c.querySelector('img').style.transform=''})});
+
+/* ===== working lab ===== */
+const SV=[
+ {k:'el',en:'Electrician',hi:'बिजली',w:'Ravi',wt:'electrician',ic:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',it:[['Fan not working','पंखा नहीं चल रहा',199],['Switchboard repair','स्विचबोर्ड ठीक करना',149],['MCB keeps tripping','MCB बार बार गिरता है',179]]},
+ {k:'pl',en:'Plumber',hi:'नल',w:'Salim',wt:'plumber',ic:'<path d="M4 10h9a3 3 0 0 1 3 3v7"/><path d="M4 6v8"/><path d="M14 20h4"/>',it:[['Tap leaking','नल टपक रहा',149],['Pipe leakage','पाइप लीक',249],['Motor fitting','मोटर लगाना',349]]},
+ {k:'cp',en:'Carpenter',hi:'बढ़ई',w:'Mohan',wt:'carpenter',ic:'<path d="m3 21 7-7"/><path d="M14 3l7 7-4 4-7-7z"/>',it:[['Door lock change','दरवाज़े का ताला',199],['Bed or almirah repair','बेड या अलमारी',299],['Furniture assembly','फर्नीचर जोड़ना',399]]},
+ {k:'pt',en:'Painter',hi:'पेंटर',w:'Deepak',wt:'painter',ic:'<rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-8v3"/><path d="M12 14v7"/>',it:[['One room touch up','एक कमरा टच अप',1499],['Damp wall treatment','सीलन का इलाज',899],['Door polish','दरवाज़ा पॉलिश',599]]},
+ {k:'ms',en:'Mistri',hi:'मिस्त्री',w:'Ramesh',wt:'mistri',ic:'<path d="M3 20h18"/><path d="M5 20V10h6v10"/><path d="M11 14h8v6"/>',it:[['Plaster patch','प्लास्टर',499],['Tile repair','टाइल ठीक करना',399],['Brickwork, one day','चिनाई, एक दिन',900]]},
+ {k:'lb',en:'Labour',hi:'मज़दूर',w:'Suresh',wt:'helper',ic:'<circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/>',it:[['Helper, full day','हेल्पर, पूरा दिन',600],['Loading, two hours','लोडिंग, दो घंटे',350],['Home shifting help','घर शिफ्टिंग',900]]},
+ {k:'ac',en:'AC repair',hi:'AC',w:'Imran',wt:'AC mechanic',ic:'<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 17v2M12 17v3M17 17v2"/>',it:[['AC service','AC सर्विस',499],['Gas refill check','गैस चेक',299],['AC not cooling','AC ठंडा नहीं',349]]},
+ {k:'sh',en:'Shifting',hi:'शिफ्टिंग',w:'Suresh',wt:'helper',ic:'<rect x="2" y="8" width="13" height="9"/><path d="M15 11h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/>',it:[['1 BHK local shift','1 BHK शिफ्ट',2499],['Few items, tempo','कुछ सामान, टेम्पो',899],['Packing only','सिर्फ पैकिंग',699]]}
+];
+const T={en:{loc:'Booking for',find:'Find a verified',visit:'Visit charge',work:'Work',tot:'You pay after the job',same:'Same price for everyone. No bargaining at the door.',what:'What needs doing?',searching:'Finding the nearest free',coming:'is on the way',code:'Share this code when he arrives',pay:'Pay',upi:'by UPI',rate:'How was the work?',done:'Done. Thank you.'},
+ hi:{loc:'बुकिंग',find:'वेरिफाइड',visit:'विज़िट चार्ज',work:'काम',tot:'काम के बाद भुगतान',same:'सबके लिए एक दाम, दरवाज़े पर मोलभाव नहीं।',what:'क्या काम है?',searching:'सबसे पास वाला ढूंढ रहे हैं',coming:'आ रहे हैं',code:'आने पर यह कोड बताएं',pay:'भुगतान',upi:'UPI से',rate:'काम कैसा लगा?',done:'हो गया, धन्यवाद।'}};
+const ST={lang:'en',svc:0,item:0,phase:'pick',eta:13,wal:1840,jobs:38,paid:14260,timers:[]};
+const VISIT=99,FEE=.1;
+const capp=$('#capp'),wapp=$('#wapp');
+function tm(){const m=42+Math.floor((Date.now()-t0)/9000);return (7+Math.floor(m/60))+':'+String(m%60).padStart(2,'0')}const t0=Date.now();
+function log(msg){const l=$('#log'),d=document.createElement('div');d.innerHTML=`<time>${tm()}</time><span>${msg}</span>`;l.prepend(d);while(l.children.length>14)l.lastChild.remove()}
+function later(fn,ms){const id=setTimeout(fn,ms);ST.timers.push(id)}
+function svc(){return SV[ST.svc]}function itm(){return svc().it[ST.item]}
+function L(k){return T[ST.lang][k]}
+function nm(o){return ST.lang==='hi'?o.hi:o.en}
+function renderC(){const s=svc(),it=itm(),price=it[2];
+ if(ST.phase==='pick'){capp.innerHTML=`<div class="apph"><b>MAZDOOR <em>SYTU</em></b><div class="lang"><button data-l="en" class="${ST.lang==='en'?'sel':''}">EN</button><button data-l="hi" class="${ST.lang==='hi'?'sel':''}">हिं</button></div></div>
+ <div class="loc">${L('loc')} <b>Sunita, Sipri Bazar, Jhansi</b></div>
+ <div class="svc">${SV.map((v,i)=>`<button data-s="${i}" class="${i===ST.svc?'sel':''}"><svg viewBox="0 0 24 24">${v.ic}</svg>${nm(v)}</button>`).join('')}</div>
+ <div class="loc"><b>${L('what')}</b></div>
+ <div class="iss">${s.it.map((v,i)=>`<button data-i="${i}" class="${i===ST.item?'sel':''}"><span>${ST.lang==='hi'?v[1]:v[0]}</span><b>₹${v[2].toLocaleString('en-IN')}</b></button>`).join('')}</div>
+ <div class="bill"><div><span>${L('visit')}</span><span>₹${VISIT}</span></div><div><span>${L('work')}</span><span>₹${price.toLocaleString('en-IN')}</span></div><div class="tot"><span>${L('tot')}</span><span>₹${(price+VISIT).toLocaleString('en-IN')}</span></div></div>
+ <div class="note">${L('same')}</div>
+ <button class="cta" id="book">${L('find')} ${ST.lang==='hi'?s.hi:s.en.toLowerCase()}</button>`;
+ capp.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ST.svc=+b.dataset.s;ST.item=0;renderC();$('#wname').textContent=svc().w+', '+svc().wt});
+ capp.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ST.item=+b.dataset.i;renderC()});
+ capp.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ST.lang=b.dataset.l;renderC()});
+ $('#book').onclick=book}
+ else if(ST.phase==='search'){capp.innerHTML=`<div class="apph"><b>MAZDOOR <em>SYTU</em></b></div><div class="loc"><b>${ST.lang==='hi'?it[1]:it[0]}</b>, ₹${(price+VISIT).toLocaleString('en-IN')}</div>
+ <div class="radar"><i></i><i></i><i></i><span>${L('searching')} ${ST.lang==='hi'?s.hi:s.en.toLowerCase()}</span></div>
+ <div class="note">6 verified ${s.en.toLowerCase()}s within 3 km are being asked. Accept on the worker phone, or wait.</div>`}
+ else if(ST.phase==='coming'||ST.phase==='work'){capp.innerHTML=`<div class="apph"><b>MAZDOOR <em>SYTU</em></b></div>
+ <div class="wk"><div class="av">${s.w[0]}</div><div><b>${s.w} <span class="tagv">Verified</span></b><small>${s.en}, 4.8 from 212 jobs</small></div></div>
+ <canvas class="map" id="cmap"></canvas>
+ <div class="eta"><span>${ST.phase==='work'?'Working on it now':s.w+' '+L('coming')}</span><b id="ceta">${ST.phase==='work'?'':ST.eta+' min'}</b></div>
+ <div class="loc">${L('code')}</div><div class="otp">${'4821'.split('').map(c=>`<span>${c}</span>`).join('')}</div>`;drawMap()}
+ else if(ST.phase==='pay'){capp.innerHTML=`<div class="apph"><b>MAZDOOR <em>SYTU</em></b></div>
+ <div class="wk"><div class="av">${s.w[0]}</div><div><b>${s.w} finished the job</b><small>${ST.lang==='hi'?it[1]:it[0]}, 8:21 pm</small></div></div>
+ <div class="bill"><div><span>${L('visit')}</span><span>₹${VISIT}</span></div><div><span>${L('work')}</span><span>₹${price.toLocaleString('en-IN')}</span></div><div class="tot"><span>Total</span><span>₹${(price+VISIT).toLocaleString('en-IN')}</span></div></div>
+ <button class="cta ok" id="pay">${L('pay')} ₹${(price+VISIT).toLocaleString('en-IN')} ${L('upi')}</button>`;$('#pay').onclick=pay}
+ else if(ST.phase==='rate'){capp.innerHTML=`<div class="apph"><b>MAZDOOR <em>SYTU</em></b></div><div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div><b>₹${(price+VISIT).toLocaleString('en-IN')} paid</b><span class="note">UPI ref 6153 2208 9147</span></div>
+ <div class="loc" style="text-align:center"><b>${L('rate')}</b></div><div class="stars">${[1,2,3,4,5].map(i=>`<button data-r="${i}" aria-label="${i} stars">★</button>`).join('')}</div>`;
+ capp.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>rate(+b.dataset.r))}
+ else if(ST.phase==='end'){capp.innerHTML=`<div class="apph"><b>MAZDOOR <em>SYTU</em></b></div><div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div><b>${L('done')}</b><span class="note">${s.w} is saved in your favourites for next time.</span></div><button class="cta dark" id="again">Book another job</button>`;$('#again').onclick=reset}
+}
+function renderW(){const s=svc(),it=itm(),price=it[2],earn=Math.round(price*(1-FEE))+VISIT;
+ const head=`<div class="wbar"><b>${s.w}</b><span class="online"><i></i>Online</span></div><div class="wallet"><span>Wallet, this week</span><b id="wal">₹${ST.wal.toLocaleString('en-IN')}</b></div>`;
+ if(ST.phase==='pick'){wapp.innerHTML=head+`<div class="idle">Waiting for a job near you.<br>Book one on the customer app.</div>`}
+ else if(ST.phase==='search'){wapp.innerHTML=head+`<div class="offer"><small>NEW JOB, 1.8 KM AWAY</small><b>${it[0]}</b><p>Sipri Bazar. You earn ₹${earn.toLocaleString('en-IN')} including the visit.</p><div class="timer"><i></i></div><div class="btns"><button class="skip" id="skip">Skip</button><button class="acc" id="acc">Accept</button></div></div>`;
+  $('#acc').onclick=()=>accept(false);$('#skip').onclick=()=>{log(`${s.w} skipped, offer goes to the next ${s.en.toLowerCase()}`);accept(true)}}
+ else if(ST.phase==='coming'){wapp.innerHTML=head+`<div class="nav"><span>Navigate to</span><b>Sipri Bazar, house 14</b>Sunita, ${it[0].toLowerCase()}</div><button class="wbtn" id="arr">I have arrived, enter code</button>`;$('#arr').onclick=arrive}
+ else if(ST.phase==='work'){wapp.innerHTML=head+`<div class="nav"><span>Code checked, 4821</span><b>Job started</b>${it[0]}</div><button class="wbtn g" id="fin">Job done, send bill</button>`;$('#fin').onclick=finish}
+ else if(ST.phase==='pay'){wapp.innerHTML=head+`<div class="idle">Bill sent to Sunita.<br>Waiting for UPI payment.</div>`}
+ else{wapp.innerHTML=head+`<div class="wl"><div><span>${it[0]}, Sipri Bazar</span><b>+₹${earn.toLocaleString('en-IN')}</b></div><div><span>Wiring, Civil Lines</span><b>+₹520</b></div><div><span>Fan repair, Nandanpura</span><b>+₹278</b></div></div><div class="note" style="color:var(--mute)">Paid to your bank every night at 10 pm.</div>`}
+}
+function both(){renderC();renderW()}
+function book(){ST.phase='search';both();log(`New booking, ${itm()[0].toLowerCase()} at Sipri Bazar. Sent to 6 ${svc().en.toLowerCase()}s nearby`);opsPing('new');later(()=>{if(ST.phase==='search'){log(`No answer in time, ${svc().w} gets it as the nearest`);accept()}},15000)}
+function accept(skipped){if(ST.phase!=='search')return;ST.phase='coming';ST.eta=13;both();log(`${svc().w} accepted ${skipped?'after one skip':'in 38 seconds'}. ETA 13 min`);opsPing('acc');
+ const tick=()=>{if(ST.phase!=='coming')return;ST.eta=Math.max(1,ST.eta-1);const e=$('#ceta');if(e)e.textContent=ST.eta+' min';drawMap();if(ST.eta>1)later(tick,900)};later(tick,900)}
+function arrive(){ST.phase='work';both();log(`${svc().w} arrived, code 4821 matched. Job started`)}
+function finish(){ST.phase='pay';both();log(`Job done, bill of ₹${(itm()[2]+VISIT).toLocaleString('en-IN')} sent to Sunita`)}
+function pay(){const s=svc(),it=itm(),earn=Math.round(it[2]*(1-FEE))+VISIT;ST.phase='rate';ST.wal+=earn;ST.jobs++;ST.paid+=earn;both();const w=$('#wal');if(w){w.classList.add('up')}
+ $('#k1').textContent=ST.jobs;$('#k3').textContent='₹'+ST.paid.toLocaleString('en-IN');log(`UPI payment received. ₹${earn.toLocaleString('en-IN')} to ${s.w}'s wallet, ₹${(it[2]+VISIT-earn).toLocaleString('en-IN')} platform fee`);opsPing('done')}
+function rate(n){ST.phase='end';both();log(`Sunita rated ${svc().w} ${n} out of 5${n>=4?', he moves up for the next job':', the team will call her'}`)}
+function reset(){ST.timers.forEach(clearTimeout);ST.timers=[];ST.phase='pick';both()}
+$('#reset').onclick=reset;
+function drawMap(){const c=$('#cmap');if(!c)return;const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.scale(d,d);const W=r.width,H=r.height;
+ g.fillStyle='#e9e4da';g.fillRect(0,0,W,H);g.strokeStyle='#fff';g.lineWidth=7;g.lineCap='round';
+ [[0,.3,1,.36],[0,.72,1,.66],[.22,0,.28,1],[.62,0,.7,1],[.0,.05,.9,1]].forEach(l=>{g.beginPath();g.moveTo(l[0]*W,l[1]*H);g.lineTo(l[2]*W,l[3]*H);g.stroke()});
+ const P=[[.12,.33],[.25,.34],[.26,.69],[.66,.68],[.68,.55]];const prog=ST.phase==='coming'?(13-ST.eta)/12:1;
+ g.strokeStyle='#b4532a';g.lineWidth=3.5;g.setLineDash([2,6]);g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0]*W,p[1]*H):g.moveTo(p[0]*W,p[1]*H));g.stroke();g.setLineDash([]);
+ const seg=prog*(P.length-1),i=Math.min(P.length-2,Math.floor(seg)),f=seg-i,x=(P[i][0]+(P[i+1][0]-P[i][0])*f)*W,y=(P[i][1]+(P[i+1][1]-P[i][1])*f)*H;
+ g.fillStyle='#11151b';g.beginPath();g.arc(P[4][0]*W,P[4][1]*H,7,0,7);g.fill();g.fillStyle='#fff';g.font='600 10px Hanken Grotesk, sans-serif';g.fillText('You',P[4][0]*W+10,P[4][1]*H+4);
+ g.fillStyle='rgba(245,165,36,.3)';g.beginPath();g.arc(x,y,14,0,7);g.fill();g.fillStyle='#f5a524';g.beginPath();g.arc(x,y,7,0,7);g.fill();g.strokeStyle='#11151b';g.lineWidth=2;g.stroke()}
+/* ops map */
+const ops=$('#ops'),og=ops.getContext('2d');const OP=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let i=0;i<120;i++)OP.push({x:rnd(),y:rnd(),b:rnd()<.12});const pings=[];
+function opsPing(t){pings.push({t,s:performance.now()})}
+function opsDraw(now){const r=ops.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){requestAnimationFrame(opsDraw);return}const d=Math.min(2,devicePixelRatio||1);if(ops.width!==Math.round(r.width*d)){ops.width=r.width*d;ops.height=r.height*d}const W=r.width,H=r.height;og.setTransform(d,0,0,d,0,0);
+ og.fillStyle='#0b0e12';og.fillRect(0,0,W,H);og.strokeStyle='rgba(143,179,201,.13)';og.lineWidth=1;for(let i=1;i<8;i++){og.beginPath();og.moveTo(i*W/8,0);og.lineTo(i*W/8+20,H);og.stroke()}for(let i=1;i<5;i++){og.beginPath();og.moveTo(0,i*H/5);og.lineTo(W,i*H/5-10);og.stroke()}
+ OP.forEach((p,i)=>{const tw=.5+.5*Math.sin(now/600+i);og.fillStyle=p.b?`rgba(180,83,42,${.6+.4*tw})`:`rgba(245,165,36,${.35+.4*tw})`;og.beginPath();og.arc(p.x*W,p.y*H,p.b?3:1.8,0,7);og.fill()});
+ const cx=W*.62,cy=H*.55;og.fillStyle='#ede8de';og.beginPath();og.arc(cx,cy,3.5,0,7);og.fill();
+ pings.forEach(p=>{const a=(now-p.s)/1600;if(a>1)return;og.strokeStyle=p.t==='done'?`rgba(124,196,138,${1-a})`:`rgba(245,165,36,${1-a})`;og.lineWidth=2;og.beginPath();og.arc(cx,cy,6+a*40,0,7);og.stroke()});
+ og.fillStyle='rgba(237,232,222,.55)';og.font='500 10px Hanken Grotesk, sans-serif';og.fillText('Sipri Bazar',cx+8,cy-6);og.fillText('Civil Lines',W*.2,H*.25);og.fillText('Nandanpura',W*.72,H*.2);og.fillText('Jhansi Fort',W*.12,H*.82);
+ requestAnimationFrame(opsDraw)}requestAnimationFrame(opsDraw);
+[['7:31','Plumber Salim closed a tap leak in Civil Lines, paid ₹248'],['7:36','New worker Arjun, painter, ID checked and approved'],['7:40','Mistri crew of 3 booked for 2 days in Nandanpura']].forEach(x=>{const l=$('#log'),dd=document.createElement('div');dd.innerHTML=`<time>${x[0]}</time><span>${x[1]}</span>`;l.prepend(dd)});
+both();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const canvas=document.getElementById('gl');
+const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.5:1.75));R.setClearColor(0x11151b,1);
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x11151b,.06);
+const cam=new THREE.PerspectiveCamera(MOB?58:42,1,.1,100);
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+// roads: spokes + rings + local grids
+const roads=[];
+for(let k=0;k<9;k++){const a=k/9*Math.PI*2+rnd()*.3,pts=[];for(let i=0;i<=40;i++){const r=.3+i/40*9;const w=Math.sin(i*.4+k)*.25;pts.push(new THREE.Vector3(Math.cos(a)*r+Math.cos(a+1.57)*w,0,Math.sin(a)*r+Math.sin(a+1.57)*w))}roads.push(pts)}
+[2.2,4.3,6.8].forEach((rr,j)=>{const pts=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,r=rr+Math.sin(a*3+j)*.35;pts.push(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r))}roads.push(pts)});
+for(let g=0;g<26;g++){const cx=(rnd()-.5)*12,cz=(rnd()-.5)*12,ang=rnd()*3,len=.8+rnd()*1.6;for(let s=0;s<4;s++){const o=(s-1.5)*.28;const p1=[],p2=[];for(let i=0;i<=10;i++){const t=(i/10-.5)*len;p1.push(new THREE.Vector3(cx+Math.cos(ang)*t-Math.sin(ang)*o,0,cz+Math.sin(ang)*t+Math.cos(ang)*o));p2.push(new THREE.Vector3(cx+Math.cos(ang+1.57)*t-Math.sin(ang+1.57)*o,0,cz+Math.sin(ang+1.57)*t+Math.cos(ang+1.57)*o))}roads.push(p1,p2)}}
+// sample dust along roads
+const N=MOB?7000:14000,pos=new Float32Array(N*3),col=new Float32Array(N*3),sz=new Float32Array(N),ph=new Float32Array(N);
+const cA=new THREE.Color(0x8fb3c9),cB=new THREE.Color(0xede8de);
+const samples=[];
+for(let i=0;i<N;i++){const r=roads[Math.floor(rnd()*roads.length)],t=rnd()*(r.length-1),k=Math.floor(t),f=t-k,p=r[k].clone().lerp(r[Math.min(k+1,r.length-1)],f);p.x+=(rnd()-.5)*.08;p.z+=(rnd()-.5)*.08;p.y=rnd()<.06?rnd()*.25:0;
+ pos.set([p.x,p.y,p.z],i*3);const d=p.length();const c=cA.clone().lerp(cB,Math.max(0,1-d/5)*.5);col.set([c.r,c.g,c.b],i*3);sz[i]=.6+rnd()*1.2;ph[i]=rnd()*6.28;if(i%40===0)samples.push(p)}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(pos,3));dg.setAttribute('color',new THREE.BufferAttribute(col,3));dg.setAttribute('sz',new THREE.BufferAttribute(sz,1));dg.setAttribute('ph',new THREE.BufferAttribute(ph,1));
+const PR=Math.min(devicePixelRatio,MOB?1.5:1.75);
+const dm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,uniforms:{uT:{value:0},uDim:{value:1},uPR:{value:PR}},
+ vertexShader:`attribute float sz;attribute float ph;uniform float uT,uPR;varying vec3 vC;varying float vA;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=sz*uPR*(26./-mv.z);vA=.45+.25*sin(uT*1.3+ph);gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform float uDim;varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(vC,vA*uDim*smoothstep(.5,.0,d));}`});
+scene.add(new THREE.Points(dg,dm));
+// workers
+const REQ=new THREE.Vector3(.6,0,.9);
+const W=[];for(let i=0;i<142;i++){const p=samples[Math.floor(rnd()*samples.length)].clone();p.y=0;W.push(p)}
+// ensure 6 near
+const nearIdx=[];const order=W.map((p,i)=>[p.distanceTo(REQ),i]).sort((a,b)=>a[0]-b[0]);
+const placeNear=[[1.4,.4],[-.9,1.1],[.7,-1.3],[-1.5,-.6],[1.9,1.6],[-.3,2.1]];placeNear.forEach((o,j)=>{const i=order[j][1];W[i].set(REQ.x+o[0],0,REQ.z+o[1]);nearIdx.push(i)});
+const CH=nearIdx[2];
+const wp=new Float32Array(W.length*3),wc=new Float32Array(W.length*3),ws=new Float32Array(W.length);W.forEach((p,i)=>{wp.set([p.x,.02,p.z],i*3);wc.set([1,.65,.14],i*3);ws[i]=1});
+const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.BufferAttribute(wp,3));wg.setAttribute('color',new THREE.BufferAttribute(wc,3));wg.setAttribute('ws',new THREE.BufferAttribute(ws,1));
+const wm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,uniforms:{uT:{value:0},uPR:{value:PR}},
+ vertexShader:`attribute float ws;uniform float uT,uPR;varying vec3 vC;varying float vW;void main(){vC=color;vW=ws;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=(4.+ws*3.)*uPR*(14./-mv.z);gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`varying vec3 vC;varying float vW;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float core=smoothstep(.22,.0,d),glow=smoothstep(.5,.0,d)*.55;gl_FragColor=vec4(vC*(core+glow),(core+glow)*clamp(vW,.0,1.));}`});
+scene.add(new THREE.Points(wg,wm));
+// request marker + rings
+const ringMat=()=>new THREE.MeshBasicMaterial({color:0xf5a524,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending});
+const rings=[0,1,2].map(()=>{const m=new THREE.Mesh(new THREE.RingGeometry(.9,1,64),ringMat());m.rotation.x=-Math.PI/2;m.position.copy(REQ);m.position.y=.01;scene.add(m);return m});
+const home=new THREE.Mesh(new THREE.SphereGeometry(.07,24,16),new THREE.MeshBasicMaterial({color:0xede8de}));home.position.copy(REQ);home.position.y=.07;scene.add(home);
+const beam=new THREE.Mesh(new THREE.CylinderGeometry(.01,.01,1.1,8,1,true),new THREE.MeshBasicMaterial({color:0xffc95e,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));beam.position.set(REQ.x,.55,REQ.z);scene.add(beam);
+// arcs to 6 near
+const arcs=nearIdx.map(i=>{const a=W[i],b=REQ,mid=a.clone().add(b).multiplyScalar(.5);mid.y=a.distanceTo(b)*.45;const cv=new THREE.QuadraticBezierCurve3(a.clone().setY(.03),mid,b.clone().setY(.07));const g=new THREE.BufferGeometry().setFromPoints(cv.getPoints(64));g.setDrawRange(0,0);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xffc95e,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(l);return {l,i}});
+// route on ground from chosen worker
+const A=W[CH].clone();const rp=[A.clone(),new THREE.Vector3(A.x,0,A.z+.9),new THREE.Vector3(REQ.x+.3,0,A.z+.9),new THREE.Vector3(REQ.x+.3,0,REQ.z),REQ.clone()];
+const rc=new THREE.CatmullRomCurve3(rp.map(p=>p.setY(.025)),false,'catmullrom',.1);const rPts=rc.getPoints(160);
+const rgeo=new THREE.BufferGeometry().setFromPoints(rPts);rgeo.setDrawRange(0,0);const route=new THREE.Line(rgeo,new THREE.LineBasicMaterial({color:0xede8de,transparent:true,opacity:.95}));scene.add(route);
+const rider=new THREE.Mesh(new THREE.SphereGeometry(.06,20,14),new THREE.MeshBasicMaterial({color:0xffc95e}));rider.visible=false;scene.add(rider);
+const halo=new THREE.Mesh(new THREE.RingGeometry(.1,.16,40),new THREE.MeshBasicMaterial({color:0xffc95e,transparent:true,opacity:.6,side:THREE.DoubleSide,depthWrite:false}));halo.rotation.x=-Math.PI/2;scene.add(halo);halo.visible=false;
+const okRing=new THREE.Mesh(new THREE.RingGeometry(.9,1,64),new THREE.MeshBasicMaterial({color:0x7cc48a,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));okRing.rotation.x=-Math.PI/2;okRing.position.set(REQ.x,.012,REQ.z);scene.add(okRing);
+// camera path per step
+const CAM=[[0,5.4,10.5,0,0,0],[REQ.x+1.5,3.4,REQ.z+5.2,REQ.x,0,REQ.z],[REQ.x+2.3,2.6,REQ.z+4,REQ.x,0,REQ.z+.2],[REQ.x-1.2,3.2,REQ.z+4.6,REQ.x+.2,0,REQ.z+.6],[REQ.x+3.5,4.6,REQ.z+6,REQ.x,0,REQ.z]];
+const cp=new THREE.Vector3(0,9,14),ct=new THREE.Vector3(),tp=new THREE.Vector3(),tt=new THREE.Vector3();
+const mouse={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5});
+const clock=new THREE.Clock();let started=false;
+function frame(){requestAnimationFrame(frame);const t=clock.getElapsedTime();if(!S.show&&started)return;
+ const idx=Math.max(0,S.idx),sub=S.idx<0?0:S.sub,c=CAM[idx];
+ const off=MOB?1.25:1;tp.set(c[0]*1+(MOB?0:-1.2),c[1]*off,c[2]*off);tt.set(c[3]+(MOB?0:-1.1),c[4],c[5]+(MOB?.6:0));
+ const orb=Math.sin(t*.12)*.5;tp.x+=orb;mouse.x+=(mouse.tx-mouse.x)*.04;mouse.y+=(mouse.ty-mouse.y)*.04;tp.x+=mouse.x*.8;tp.y+=-mouse.y*.5;
+ cp.lerp(tp,.035);ct.lerp(tt,.04);cam.position.copy(cp);cam.lookAt(ct);
+ dm.uniforms.uT.value=t;
+ // rings pulse in step 0..1
+ rings.forEach((m,j)=>{const a=((t*.55+j/3)%1);const on=idx<=1&&S.idx>=0?1:idx===2?.4:0;m.scale.setScalar(.15+a*1.6);m.material.opacity=(1-a)*.8*on});
+ beam.material.opacity+=(((S.idx>=0)?.7:0)-beam.material.opacity)*.08;
+ // worker sizes: near ones grow in step1+
+ const wsA=wg.attributes.ws,wcA=wg.attributes.color;
+ for(let i=0;i<W.length;i++){const near=nearIdx.includes(i);let tgt=1,cr=1,cg=.65,cb=.14;
+  if(idx>=1&&!near)tgt=.35;if(idx>=1&&near)tgt=1.9;if(idx>=2&&near&&i!==CH)tgt=.6;if(idx>=2&&i===CH)tgt=2.6;
+  if(idx===4&&i===CH){cr=.49;cg=.77;cb=.54}
+  wsA.array[i]+= (tgt-wsA.array[i])*.08;wcA.array[i*3]+=(cr-wcA.array[i*3])*.08;wcA.array[i*3+1]+=(cg-wcA.array[i*3+1])*.08;wcA.array[i*3+2]+=(cb-wcA.array[i*3+2])*.08}
+ wsA.needsUpdate=true;wcA.needsUpdate=true;
+ // arcs
+ arcs.forEach(({l,i},j)=>{let n=0,op=.9;if(idx===1)n=clamp01(sub*1.6-j*.1)*65;else if(idx>=2){n=65;op=i===CH?.95:Math.max(0,.9-(idx===2?sub*2:1))}if(idx>=3&&i===CH)op=Math.max(0,.95-(idx===3?sub*2:1));l.geometry.setDrawRange(0,Math.floor(n));l.material.opacity=op});
+ // route + rider
+ const rn=idx===3?Math.floor(clamp01(sub*1.4)*rPts.length):idx>3?rPts.length:idx===2?Math.floor(clamp01(sub*1.5-.4)*rPts.length*.25):0;rgeo.setDrawRange(0,rn);
+ const rv=idx>=3||(idx===2&&sub>.5);rider.visible=rv;halo.visible=rv;if(rv){const u=idx===3?clamp01(sub*1.1):idx>3?1:0;const p=rc.getPointAt(u);rider.position.set(p.x,.06,p.z);halo.position.set(p.x,.015,p.z);halo.scale.setScalar(1+.25*Math.sin(t*5))}
+ // ok ring on step 4
+ const oa=(t*.5)%1;okRing.scale.setScalar(.2+oa*1.8);okRing.material.opacity=idx===4?(1-oa)*.9:0;
+ R.render(scene,cam);
+ if(!started){started=true;setTimeout(window.startPage,350)}
+}
+function clamp01(v){return Math.max(0,Math.min(1,v))}
+frame();
+</script>
+</body>
+</html>
