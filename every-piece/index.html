@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every piece, counted without counting. A concept for Libas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero.jpg">
+<style>
+:root{--bg:#1a1220;--bg2:#21172a;--fg:#f4ede4;--fg2:#d9cfc6;--acc:#e7b04b;--acc2:#f0cd86;--acc3:#9a6a12;--onacc:#1a1220;--mute:#a3949e;--mute2:#bdb0b8;--light:#f4efe9;--ink:#1a1220;--inkm:#5d5160;--disp:'Gloock',Georgia,serif;--body:'Figtree',system-ui,sans-serif;--dw:400;--dw2:400;--dls:-.01em;--bgA95:rgba(26,18,32,0.95);--bgA97:rgba(26,18,32,0.97);--bgA85:rgba(26,18,32,0.85);--bgA55:rgba(26,18,32,0.55);--bgA35:rgba(26,18,32,0.35);--bgA10:rgba(26,18,32,0.1);--bgA00:rgba(26,18,32,0);--line:rgba(127,127,127,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:0;transition:opacity .9s}
+main{position:relative;z-index:1}
+#loader{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity 1s,visibility 1s;padding:20px;text-align:center}
+#loader.done{opacity:0;visibility:hidden}
+#loader b{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(44px,8vw,120px);line-height:.95;color:var(--fg)}
+#loader b em{font-style:normal;color:var(--acc)}
+#loader span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff;transition:opacity .4s}
+.top b{font-family:var(--disp);font-weight:var(--dw);font-size:20px;letter-spacing:.02em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;font-weight:600;color:var(--acc2)}
+h1,h2{font-family:var(--disp);font-weight:var(--dw);letter-spacing:var(--dls)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(110%);transition:transform 1.25s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+.hero{min-height:100vh;min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:8vh;padding-top:120px}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.1);animation:kb0 2.8s cubic-bezier(.19,1,.22,1) .3s forwards}
+@keyframes kb0{to{transform:scale(1)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bgA95) 0%,var(--bgA55) 42%,var(--bgA10) 75%)}
+.hero h1{font-size:clamp(50px,8.4vw,150px);line-height:.92;max-width:13ch}
+.hero .hiline{font-size:clamp(15px,1.3vw,19px);color:var(--acc2);margin-bottom:14px;font-weight:600}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:26px;flex-wrap:wrap}
+.hero p{max-width:48ch;color:var(--fg2);font-size:clamp(15px,1.2vw,18px)}
+.scroll{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}.scroll i{width:1px;height:40px;background:linear-gradient(var(--acc),transparent);animation:sc 1.8s infinite}@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.statement{padding-top:22vh;padding-bottom:20vh;background:var(--bg);position:relative}
+.statement p{font-family:var(--disp);font-weight:var(--dw2);font-size:clamp(34px,5vw,84px);line-height:1.04;max-width:20ch;letter-spacing:var(--dls)}
+.statement p span{opacity:.13;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--acc)}
+.statement small{display:block;margin-top:34px;color:var(--mute);font-size:13px;max-width:60ch}
+.statement .side{position:absolute;right:clamp(20px,6vw,96px);bottom:20vh;width:min(300px,28vw);border-radius:18px;overflow:hidden}
+.statement .side img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.story{height:560vh}
+.story .shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bgA85) 0%,var(--bgA35) 38%,var(--bgA00) 62%);pointer-events:none}
+.story .head{position:absolute;left:clamp(20px,6vw,96px);top:13vh;max-width:min(560px,80vw)}
+.story .head h2{font-size:clamp(30px,3.4vw,56px);line-height:1;margin-top:8px}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:11vh;width:min(470px,88vw);height:260px}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(22px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step .time{font-family:var(--disp);font-weight:var(--dw2);font-size:20px;color:var(--acc)}
+.step h3{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(36px,4.2vw,70px);line-height:.98;margin:8px 0 14px;letter-spacing:var(--dls)}.step p{color:var(--fg2);max-width:38ch}
+.stats{position:absolute;right:clamp(20px,4vw,56px);top:13vh;display:flex;flex-direction:column;gap:14px;text-align:right;font-variant-numeric:tabular-nums}
+.stats div{opacity:.22;transition:opacity .5s}.stats div.on{opacity:1}
+.stats b{display:block;font-family:var(--disp);font-weight:var(--dw);font-size:clamp(36px,4vw,64px);line-height:.95}.stats span{font-size:12px;color:var(--mute)}
+.dots{position:absolute;right:clamp(20px,4vw,56px);bottom:11vh;display:flex;gap:6px}.dots i{width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .4s}.dots i.on{background:var(--acc)}
+.lab{background:var(--light);color:var(--ink);padding-top:18vh;padding-bottom:14vh}
+.lab h2{font-size:clamp(44px,6vw,100px);line-height:.95;max-width:15ch}
+.lab .lead-in{max-width:60ch;margin:18px 0 44px;color:var(--inkm)}
+.lab .kick{color:var(--acc3)}
+.team{padding-top:18vh;padding-bottom:18vh;background:var(--bg2)}
+.team h2{font-size:clamp(44px,6vw,100px);line-height:.95;max-width:16ch;margin-top:12px}
+.tg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
+.tg4 div{border-top:2px solid var(--acc);padding-top:16px}.tg4 b{font-family:var(--disp);font-weight:var(--dw);font-size:26px;display:block;margin-bottom:6px;line-height:1.05}.tg4 p{color:var(--mute2);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:60px}
+.c2{border-radius:22px;padding:26px;border:1px solid var(--line)}.c2.us{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.c2 h3{font-family:var(--disp);font-weight:var(--dw);font-size:30px;line-height:1.05}.c2 ul{list-style:none;margin-top:14px}.c2 li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.years{height:420vh}
+.years .ph{position:absolute;inset:0;opacity:.25}.years .ph img{width:100%;height:100%;object-fit:cover}
+.years .stick::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),var(--bgA10) 50%,var(--bg));pointer-events:none}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%);z-index:1}
+.yr{flex:0 0 min(440px,80vw)}.yr b{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(100px,13vw,220px);line-height:.85;color:var(--acc)}
+.yr h3{font-family:var(--disp);font-weight:var(--dw);font-size:32px;margin:18px 0 6px;line-height:1.05}.yr p{color:var(--fg2);max-width:34ch;font-size:14.5px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px);z-index:1}
+.close{min-height:110vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bgA97) 10%,var(--bgA35) 70%)}
+.close h2{font-size:clamp(52px,8.4vw,150px);line-height:.92;max-width:13ch}
+.close p{max-width:56ch;color:var(--fg2);margin-top:24px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:44px;font-size:11px;max-width:80ch}
+#grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+.lb{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+.lbcol{display:flex;flex-direction:column;gap:18px}
+.lbc{background:#fff;border-radius:22px;padding:18px;border:1px solid #e8e0d8}.lbc.dark{background:#1a1220;color:#f4ede4;border-color:#1a1220}
+.lbh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap}.lbh b{font-family:var(--disp);font-weight:400;font-size:24px}.lbh span{font-size:12px;color:#7a6e78}.dark .lbh span{color:#e7b04b}
+.gate{height:150px;border-radius:16px;background:#f4efe9;position:relative;overflow:hidden}
+.arch{position:absolute;left:50%;top:14px;bottom:0;width:120px;transform:translateX(-50%);border:6px solid #1a1220;border-bottom:0;border-radius:10px 10px 0 0}
+.arch i{position:absolute;top:10px;width:6px;height:70%;background:#e7b04b;border-radius:3px;opacity:.3}.arch i:first-child{left:6px}.arch i:last-child{right:6px}
+.gate.on .arch i{animation:gl .3s 3 alternate}@keyframes gl{to{opacity:1;box-shadow:0 0 18px #e7b04b}}
+.ctn{position:absolute;left:8%;top:52px;width:110px;height:76px;background:#c69a63;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2b1d10;transition:left 1.4s cubic-bezier(.6,0,.3,1)}
+.ctn span{font-family:var(--disp);font-size:30px;line-height:1}.ctn small{font-size:10.5px}
+.gate.on .ctn{left:calc(92% - 110px)}
+.lbbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lbb{padding:12px 16px;border-radius:12px;background:#1a1220;color:#f4ede4;font-weight:600;font-size:14px}.lbb.o{background:#e7b04b;color:#1a1220}
+.note2{margin-top:10px;font-size:13px;color:#5d5160}.note2 b{color:#b23b2e}
+.sg{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}.sg th{color:#7a6e78;font-weight:500;text-align:center;padding:5px}.sg th:first-child,.sg td:first-child{text-align:left}.sg td{text-align:center;padding:6px 5px;border-top:1px solid #eee7e0}
+.sg td.low{color:#b23b2e;font-weight:700}.sg td.mv{background:#fbf1dc;font-weight:700}
+.ex div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #33283c;font-size:13.5px}.ex span{color:#a3949e}
+.flow{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.fs{display:flex;justify-content:space-between;align-items:center;background:#261c2f;border-radius:12px;padding:9px 12px;font-size:13px}.fs i{font-style:normal;font-size:11.5px;color:#a3949e}.fs.ok i{color:#8fd39b}.fs.now{outline:1px solid #e7b04b}
+.mutd{font-size:12px;color:#a3949e;margin-top:10px}
+.hidden{display:none!important}
+.tw{overflow-x:auto}
+@media (max-width:900px){.lb{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+ .top span{display:none}
+ .statement .side{position:relative;right:auto;bottom:auto;width:62%;margin-top:40px}
+ .story .shade{background:linear-gradient(0deg,var(--bgA95) 0%,var(--bgA55) 38%,var(--bgA00) 62%),linear-gradient(180deg,var(--bgA85) 0%,var(--bgA00) 30%)}
+ .story .head{top:11vh}.stats{top:auto;bottom:calc(6vh + 250px);right:20px;flex-direction:row;gap:16px}.stats b{font-size:28px}.stats span{font-size:10.5px}
+ .steps{bottom:6vh;height:230px}.step h3{font-size:36px}.step p{font-size:14.5px}.dots{display:none}
+ .tg4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="loader"><b>Libas</b><span id="lc">Reading 48 tags</span></div>
+<div class="top" id="topbar"><b>Libas</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="hero.jpg" alt="Two women in embroidered ethnic wear"></div>
+    <div class="hiline">Libas, from the warehouse to every exclusive brand outlet</div>
+    <h1 class="split">Every piece, counted without counting.</h1>
+    <div class="row"><p>A concept for the requirements in your post. RFID across the warehouse and the EBOs, with expense and workflow approvals on the same platform.</p><div class="scroll"><i></i>Scroll</div></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:28px">From your post</div>
+    <p id="state">We are looking for technology partners for <span>RFID solutions, implementation at warehouse and exclusive brand outlets,</span> expense management, workflow management, Zoho implementation and ITSM.</p>
+    <small>Madhav Sharma, Digital Transformation Leader at Libas, in your post last week. Here is a working idea of how the first three could fit together on one platform.</small>
+    <div class="side"><img src="side.jpg" alt="A long warehouse aisle of stacked cartons" loading="lazy"></div>
+  </section>
+  <section class="pin story" id="k-story"><div class="stick">
+    <div class="shade"></div>
+    <div class="head"><div class="kick">One carton, warehouse to store</div><h2>Read at the door, not counted by hand.</h2></div>
+    <div class="stats" id="stats"><div id="st0"><b>0</b><span>tags read</span></div><div id="st1"><b></b><span>per carton</span></div><div id="st2"><b></b><span>store cycle count</span></div></div>
+    <div class="steps"><div class="step"><div class="time">6:40 am, warehouse</div><h3>A carton of 48 kurtas leaves the rack.</h3><p>Every piece carries an RFID tag with its style, size and colour. Nobody opens the box to count.</p></div><div class="step"><div class="time">6:41 am</div><h3>One pass through the gate.</h3><p>All 48 tags read in under a second. Short by two, and the dispatch screen says which size before the truck leaves.</p></div><div class="step"><div class="time">2:15 pm, an EBO in Delhi</div><h3>Received the same way.</h3><p>The store reads the carton at the back door. The system matches the shelf before the floor opens.</p></div><div class="step"><div class="time">7:30 pm</div><h3>A cycle count every evening.</h3><p>A handheld reader walks the floor in four minutes. A missing piece shows up tonight, not at the quarterly audit.</p></div><div class="step"><div class="time">Month end</div><h3>Expenses and approvals in one place.</h3><p>Store bills, warehouse requests and IT tickets move through one workflow, each with a clear owner.</p></div></div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+  </div></section>
+  <section class="lab pad" id="lab">
+    <div class="kick">This part works, try it</div>
+    <h2 class="split" style="margin-top:12px">Scan a carton, then approve an expense.</h2>
+    <p class="lead-in">Two of your requirements working together. Read a carton at the gate and see where the style sits across stores, then move a store expense through approvals. Sample styles, stores and amounts.</p>
+    <div class="lb">
+ <div class="lbcol">
+  <div class="lbc"><div class="lbh"><b>RFID stock</b><span id="sty">Straight kurta, indigo block print</span></div>
+   <div class="gate"><div class="arch"><i></i><i></i></div><div class="ctn" id="ctn"><span id="tagn">0</span><small>tags read</small></div></div>
+   <div class="lbbtns"><button class="lbb" id="scan">Read carton at the gate</button><button class="lbb o hidden" id="repl">Suggest replenishment</button></div>
+   <div class="note2" id="scanres">Carton C 2207 for an EBO in Delhi. 48 pieces on the packing slip.</div>
+  </div>
+  <div class="lbc"><div class="lbh"><b>Where this style sits</b><span>sizes S to XXL</span></div><div id="grid"></div></div>
+ </div>
+ <div class="lbcol">
+  <div class="lbc dark"><div class="lbh"><b>Store expense</b><span id="exst">Draft</span></div>
+   <div class="ex"><div><span>Store</span><b>EBO 1, Delhi</b></div><div><span>Item</span><b>AC servicing, trial rooms</b></div><div><span>Amount</span><b>₹6,400</b></div><div><span>Bill</span><b>Photo attached</b></div></div>
+   <div class="flow" id="flow"></div>
+   <button class="lbb o" id="exbtn">Submit for approval</button>
+   <p class="mutd">Over ₹5,000 needs the area manager and finance. Approved bills sync to your accounts in Zoho.</p>
+  </div>
+ </div>
+</div>
+  </section>
+  <section class="team pad">
+    <div class="kick">What we would build for Libas</div>
+    <h2 class="split">One platform for the four things in your post.</h2>
+    <div class="tg4"><div><b>RFID, warehouse to EBO</b><p>Tags, gates and handhelds feeding one stock picture, by style, size and store.</p></div><div><b>Expense management</b><p>Bills from the store floor, limits by role, approvals on the phone, synced to your accounts.</p></div><div><b>Workflow</b><p>Requests between stores, warehouse and head office, each with an owner and a deadline.</p></div><div><b>IT service desk</b><p>Store tickets, devices and fixes tracked with response times you can see.</p></div></div>
+    <div class="vs">
+      <div class="c2"><h3>Four separate vendors</h3><ul><li>RFID, expenses, workflow and ITSM each from a different company</li><li>Four logins and four contracts, with data that never meets</li><li>Nobody owns the gaps between them</li></ul></div>
+      <div class="c2 us"><h3>One tech team, paid monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>One team across all four, built around your Zoho setup</li><li>A release to test every week, and the code is yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="ph"><img src="side.jpg" alt="" loading="lazy"></div>
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack"><div class="yr"><b>2026</b><h3>Warehouse and first EBOs</h3><p>RFID at the gate and in the first stores, with expenses on one workflow.</p></div><div class="yr"><b>2027</b><h3>Every EBO counted nightly</h3><p>Cycle counts in minutes, and shrinkage you can see by store.</p></div><div class="yr"><b>2028</b><h3>Replenish by what sells</h3><p>Stock moves to the store that sells that size, before it runs out.</p></div><div class="yr"><b>2030</b><h3>Every piece, everywhere</h3><p>One live picture of every kurta Libas makes, from rack to customer.</p></div></div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="close.jpg" alt="Three women in embroidered lehengas" loading="lazy" style="object-position:50% 30%"></div>
+    <h2 class="split">Know every piece, everywhere.</h2>
+    <p>A whole tech team for about one senior developer's cost, paid monthly, led by our IIT Roorkee CTO who writes the code himself. RFID, expenses, workflow and the service desk on one platform, looked after every month, and the code is yours.</p>
+    <small>A concept with sample styles, stores, quantities and amounts, not Libas data. Photographs from Unsplash, not Libas products. Built for Madhav Sharma and Libas by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={show:0,idx:-1,prog:0,sub:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.085});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.06)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split:not(.hero .split)').forEach(el=>io.observe(el));
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const C=$('#k-story'),Y=$('#k-years');const STV=[[1, ["0", "48", "48", "48", "48"]], [1, ["", "0.8 s", "0.8 s", "0.8 s", "0.8 s"]], [3, ["", "", "", "4 min", "4 min"]]];
+function onScroll(){
+  const cr=C.getBoundingClientRect(),cp=prog(C),inC=cr.top<=1&&cr.bottom>=innerHeight*.5;const f=cp*5*.999,idx=inC?Math.min(4,Math.floor(f)):(cr.top>0?-1:4);
+  S.idx=idx;S.prog=cp;S.sub=inC?f-Math.floor(f):(cr.top>0?0:1);
+  C.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx&&inC));
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<=idx));
+  S.show=(cr.top<innerHeight&&cr.bottom>0)?1:0;$('#gl').style.opacity=cr.top<innerHeight*.55&&cr.bottom>innerHeight*.35?1:0;
+  if(idx>=0)STV.forEach((s,i)=>{const d=$('#st'+i);d.classList.toggle('on',idx>=s[0]);d.querySelector('b').textContent=s[1][idx]});
+  const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.3),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+  $('#topbar').style.opacity=scrollY>innerHeight*.8?0:1;
+  const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`;
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+window.startPage=()=>{if($('#loader').classList.contains('done'))return;$('#loader').classList.add('done');setTimeout(()=>$('#loader').style.display='none',1200);document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))};
+setTimeout(()=>window.startPage(),6000);
+</script>
+<script>
+(function(){
+const SZ=['S','M','L','XL','XXL'];const LOC=[['Warehouse, Gurugram',[38,52,47,30,14]],['EBO 1, Delhi',[3,1,4,2,1]],['EBO 2, Mumbai',[2,4,3,3,1]],['EBO 3, Jaipur',[4,2,0,2,2]],['EBO 4, Bengaluru',[1,3,3,1,0]],['EBO 5, Kolkata',[2,2,2,3,1]]];
+const mv={};function grid(){document.getElementById('grid').innerHTML=`<div class="tw"><table class="sg"><tr><th>Location</th>${SZ.map(s=>`<th>${s}</th>`).join('')}</tr>${LOC.map((l,r)=>`<tr><td>${l[0]}</td>${l[1].map((v,c)=>`<td class="${mv[r+'_'+c]?'mv':(r&&v<2?'low':'')}">${v}</td>`).join('')}</tr>`).join('')}</table></div>`}grid();
+document.getElementById('scan').onclick=function(){const g=document.querySelector('.gate');g.classList.remove('on');void g.offsetWidth;g.classList.add('on');let n=0;const el=document.getElementById('tagn');const iv=setInterval(()=>{n+=3;if(n>=46){n=46;clearInterval(iv);
+ document.getElementById('scanres').innerHTML='46 of 48 read. <b>Short by 2 in size M</b>, flagged before dispatch. The packer is told which box to reopen.';LOC[1][1][1]+=2;grid();document.getElementById('repl').classList.remove('hidden')}el.textContent=n},45);this.textContent='Read again'};
+document.getElementById('repl').onclick=function(){const moves=[];for(let r=1;r<LOC.length;r++)LOC[r][1].forEach((v,c)=>{if(v<2){const q=3-v;LOC[0][1][c]-=q;LOC[r][1][c]+=q;mv[r+'_'+c]=1;moves.push(`${q} ${SZ[c]} to ${LOC[r][0].split(',')[0]}`)}});grid();
+ document.getElementById('scanres').innerHTML=moves.length?'Transfer list sent to the warehouse: '+moves.join(', ')+'.':'Every store has at least two in each size.';this.classList.add('hidden')};
+const ST=[['Store manager, EBO 1','Submitted with bill'],['Area manager, North','Approves store spends'],['Finance, head office','Over ₹5,000'],['Synced to Zoho','Posted to accounts']];let at=-1;
+function flow(){document.getElementById('flow').innerHTML=ST.map((s,i)=>`<div class="fs ${i<=at?'ok':''} ${i===at+1&&at>=0&&at<3?'now':''}"><span>${s[0]}</span><i>${i<=at?(i===0?'Submitted':i===3?'Synced':'Approved'):s[1]}</i></div>`).join('')}flow();
+const b=document.getElementById('exbtn');b.onclick=function(){at++;flow();const lab=['Approve as area manager','Approve as finance','Done'];
+ document.getElementById('exst').textContent=at===0?'Waiting for area manager':at===1?'Waiting for finance':'Approved and synced';if(at===2){at=3;flow();this.textContent='Approved in one day';this.disabled=true;this.style.opacity=.6}else this.textContent=lab[at]};
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const canvas=document.getElementById('gl');
+const PR=Math.min(devicePixelRatio,MOB?1.5:1.75);
+const R=new THREE.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(PR);R.setClearColor(0x1a1220,1);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(MOB?56:42,1,.1,200);
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+const mouse={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5});
+const c01=v=>Math.max(0,Math.min(1,v));
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+
+scene.fog=new THREE.Fog(0x1a1220,14,34);
+scene.add(new THREE.HemisphereLight(0xfff1e0,0x1a1220,1.2));const dl=new THREE.DirectionalLight(0xffffff,1.3);dl.position.set(3,7,6);scene.add(dl);
+const PAL=[0x2c3e7a,0x8c1c3a,0xd9a441,0x2f6b55,0xe9dccb,0x5b2a6e,0xb4532a,0x1f5f74];
+// garments: kurta shape via ShapeGeometry
+const sh=new THREE.Shape();sh.moveTo(-.18,.5);sh.lineTo(-.42,.38);sh.lineTo(-.5,.1);sh.lineTo(-.34,.06);sh.lineTo(-.26,.22);sh.lineTo(-.28,-.7);sh.lineTo(.28,-.7);sh.lineTo(.26,.22);sh.lineTo(.34,.06);sh.lineTo(.5,.1);sh.lineTo(.42,.38);sh.lineTo(.18,.5);sh.quadraticCurveTo(0,.36,-.18,.5);
+const kg=new THREE.ShapeGeometry(sh);const N=48;const G=[];
+for(let i=0;i<N;i++){const m=new THREE.Mesh(kg,new THREE.MeshStandardMaterial({color:PAL[i%PAL.length],roughness:.85,side:THREE.DoubleSide}));m.userData={i,ph:rnd()*6};scene.add(m);G.push(m)}
+const tagMat=new THREE.MeshBasicMaterial({color:0xf0cd86,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+const tags=G.map(m=>{const t=new THREE.Mesh(new THREE.RingGeometry(.05,.075,20),tagMat.clone());scene.add(t);return t});
+// rail
+const rail=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,5,8),new THREE.MeshStandardMaterial({color:0xbfa77a,metalness:.9,roughness:.3}));rail.rotation.z=Math.PI/2;rail.position.y=1.15;scene.add(rail);
+// carton
+const box=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.1,1.1),new THREE.MeshStandardMaterial({color:0xc69a63,roughness:.9}));scene.add(box);
+// gate
+const gate=new THREE.Group();const gm=new THREE.MeshStandardMaterial({color:0x2a2030,roughness:.5,metalness:.4});const gl=new THREE.MeshBasicMaterial({color:0xe7b04b,transparent:true,opacity:.25});
+[-1.2,1.2].forEach(x=>{const p=new THREE.Mesh(new THREE.BoxGeometry(.18,2.6,.3),gm);p.position.set(x,.3,0);gate.add(p);const s=new THREE.Mesh(new THREE.BoxGeometry(.05,2,.32),gl);s.position.set(x+(x<0?.1:-.1),.3,0);gate.add(s)});const top=new THREE.Mesh(new THREE.BoxGeometry(2.6,.18,.3),gm);top.position.y=1.6;gate.add(top);scene.add(gate);
+// scanner ring
+const scanR=new THREE.Mesh(new THREE.TorusGeometry(.9,.02,8,60),new THREE.MeshBasicMaterial({color:0xe7b04b,transparent:true,opacity:0}));scene.add(scanR);
+const tv=new THREE.Vector3(),cp=new THREE.Vector3(0,2,12),ct=new THREE.Vector3(),tp=new THREE.Vector3(),tt=new THREE.Vector3();
+const CAM=[[0,.6,8.5],[0,.5,7.5],[0,.5,8],[0,.4,7.8],[0,1.5,10]];const MISS=[13,29];
+function update(t,idx,sub){const c=CAM[idx],k=MOB?1.45:1;tp.set((MOB?0:-1.8)+Math.sin(t*.12)*.4+mouse.x*.8,c[1]+.3-mouse.y*.4,c[2]*k);tt.set(MOB?0:-1.0,MOB?-.4:0,0);cp.lerp(tp,.04);ct.lerp(tt,.05);cam.position.copy(cp);cam.lookAt(ct);
+ const bx=idx===0?-6:idx===1?-3.2+c01(sub*1.2)*6.4:9;box.position.lerp(tv.set(bx,-.6,0),.08);gate.position.set(0,-.6,0);gate.visible=idx===1;
+ gate.children.forEach(ch=>{if(ch.material===gl)gl.opacity=idx===1&&Math.abs(box.position.x)<1.4?.9:.25});
+ rail.visible=idx!==1;
+ G.forEach((m,i)=>{const u=m.userData;let p,s=1,ry=0;
+  if(idx===0||idx>=2){const col=i%12,row=Math.floor(i/12);p=tv.set((col-5.5)*.36+(row%2)*.18,.75-row*.05,-row*.55);ry=Math.sin(t*.8+u.ph)*.12;
+   if(idx>=3&&MISS.includes(i))s=idx===3?(.5+.5*Math.sin(t*6)):1}
+  else{const col=i%8,row=Math.floor(i/8);p=tv.set(box.position.x+(col-3.5)*.16,box.position.y+(row-2.5)*.14+.1,box.position.z+.6);s=.18}
+  m.position.lerp(p,idx===1?.25:.06);m.scale.setScalar(m.scale.x+(s-m.scale.x)*.1);m.rotation.y=ry;
+  const missing=idx===3&&MISS.includes(i);m.material.emissive=m.material.emissive||new THREE.Color();m.material.emissive.setHex(missing?0x6a1010:0x000000);
+  const tg=tags[i];tg.position.set(m.position.x,m.position.y+.15*m.scale.x,m.position.z+.02);tg.scale.setScalar(m.scale.x);
+  let op=0;if(idx===1&&Math.abs(box.position.x)<1.3)op=.9;if(idx===3){const sx=-2.4+c01(sub*1.3)*4.8;op=Math.abs(m.position.x-sx)<.5?1:0}tg.material.opacity+=(op-tg.material.opacity)*.3});
+ scanR.material.opacity=idx===3?.9:0;scanR.position.set(-2.4+c01(sub*1.3)*4.8,.3,-.6);scanR.rotation.y=Math.PI/2;
+}
+
+const clock=new THREE.Clock();let started=false;
+function frame(){requestAnimationFrame(frame);if(!S.show&&started)return;const t=clock.getElapsedTime();mouse.x+=(mouse.tx-mouse.x)*.04;mouse.y+=(mouse.ty-mouse.y)*.04;
+ update(t,Math.max(0,S.idx),S.idx<0?0:S.sub);R.render(scene,cam);if(!started){started=true;setTimeout(window.startPage,350)}}
+frame();
+</script>
+</body>
+</html>
