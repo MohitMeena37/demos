@@ -68,10 +68,13 @@ h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.005em;text-transf
 .ph-wrap h4{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 .ph-wrap h4 small{font-weight:500;color:#6b7178}
 .phone{background:#0d1015;border-radius:36px;padding:10px;box-shadow:0 30px 60px -30px rgba(17,21,27,.55)}
-.scr{background:#f7f4ee;border-radius:28px;height:600px;overflow:hidden;position:relative;color:#11151b;display:flex;flex-direction:column}
+.scr{background:#f7f4ee;border-radius:28px;height:640px;overflow:hidden;position:relative;color:#11151b;display:flex;flex-direction:column}
 .scr.dark{background:#151a21;color:var(--lime)}
 .sb{display:flex;justify-content:space-between;padding:12px 20px 6px;font-size:11px;font-weight:600;opacity:.7}
-.app{flex:1;padding:6px 16px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto;scrollbar-width:none}
+.app{flex:1;min-height:0;padding:6px 16px 0;display:flex;flex-direction:column;gap:9px;overflow:auto;scrollbar-width:none}
+.app>.cta,.app>.wbtn{position:sticky;bottom:0;margin-top:auto;flex:none;margin-bottom:14px;box-shadow:0 -14px 18px 4px #f7f4ee}
+.scr.dark .app>.wbtn{box-shadow:0 -14px 18px 4px #151a21}
+.app>:last-child:not(.cta):not(.wbtn){margin-bottom:14px}
 .app::-webkit-scrollbar{display:none}
 .apph{display:flex;justify-content:space-between;align-items:center}
 .apph b{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.02em}.apph b em{font-style:normal;color:var(--brick)}
@@ -120,7 +123,7 @@ canvas.map{width:100%;height:170px;border-radius:14px;display:block;background:#
 .wbtn.g{background:var(--ok)}
 .idle{flex:1;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;border:1px dashed rgba(237,232,222,.15);border-radius:16px;padding:16px}
 /* console */
-.con{background:#11151b;color:var(--lime);border-radius:22px;padding:18px;height:620px;display:flex;flex-direction:column}
+.con{background:#11151b;color:var(--lime);border-radius:22px;padding:18px;height:660px;display:flex;flex-direction:column}
 .con h4{color:var(--lime)}.con h4 small{color:var(--mute)}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}
 .kp div{background:#1a2029;border-radius:12px;padding:10px}.kp b{display:block;font-family:var(--disp);font-weight:800;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}.kp span{font-size:11px;color:var(--mute)}
@@ -313,10 +316,11 @@ function onScroll(){
   if(idx>=0){$('#s2').classList.toggle('on',idx>=1);$('#s3').classList.toggle('on',idx>=2);$('#s1').classList.add('on');
     $('#v3').textContent=idx>=2?'0:38':'0:'+String(Math.floor((idx===1?S.sub:0)*38)).padStart(2,'0')}
   const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.3),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+  $('#topbar').style.opacity=scrollY>innerHeight*.8?0:1;
   const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`;
 }
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-window.startPage=()=>{if($('#loader').classList.contains('done'))return;$('#loader').classList.add('done');document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))};
+window.startPage=()=>{if($('#loader').classList.contains('done'))return;$('#loader').classList.add('done');setTimeout(()=>$('#loader').style.display='none',1200);document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))};
 (function(){let n=0;const el=$('#lc'),t=setInterval(()=>{n+=Math.ceil(Math.random()*9);if(n>=142){n=142;clearInterval(t)}el.textContent='Finding verified hands near you, '+n},45)})();
 setTimeout(()=>window.startPage(),6000);
 // tilt cards
@@ -352,14 +356,14 @@ function renderC(){const s=svc(),it=itm(),price=it[2];
  <div class="iss">${s.it.map((v,i)=>`<button data-i="${i}" class="${i===ST.item?'sel':''}"><span>${ST.lang==='hi'?v[1]:v[0]}</span><b>₹${v[2].toLocaleString('en-IN')}</b></button>`).join('')}</div>
  <div class="bill"><div><span>${L('visit')}</span><span>₹${VISIT}</span></div><div><span>${L('work')}</span><span>₹${price.toLocaleString('en-IN')}</span></div><div class="tot"><span>${L('tot')}</span><span>₹${(price+VISIT).toLocaleString('en-IN')}</span></div></div>
  <div class="note">${L('same')}</div>
- <button class="cta" id="book">${L('find')} ${ST.lang==='hi'?s.hi:s.en.toLowerCase()}</button>`;
+ <button class="cta" id="book">${ST.lang==='hi'?s.hi+' के लिए वेरिफाइड कारीगर ढूंढें':'Find a verified '+s.wt}</button>`;
  capp.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ST.svc=+b.dataset.s;ST.item=0;renderC();$('#wname').textContent=svc().w+', '+svc().wt});
  capp.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ST.item=+b.dataset.i;renderC()});
  capp.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ST.lang=b.dataset.l;renderC()});
  $('#book').onclick=book}
  else if(ST.phase==='search'){capp.innerHTML=`<div class="apph"><b>MAZDOOR <em>SYTU</em></b></div><div class="loc"><b>${ST.lang==='hi'?it[1]:it[0]}</b>, ₹${(price+VISIT).toLocaleString('en-IN')}</div>
- <div class="radar"><i></i><i></i><i></i><span>${L('searching')} ${ST.lang==='hi'?s.hi:s.en.toLowerCase()}</span></div>
- <div class="note">6 verified ${s.en.toLowerCase()}s within 3 km are being asked. Accept on the worker phone, or wait.</div>`}
+ <div class="radar"><i></i><i></i><i></i><span>${ST.lang==='hi'?'सबसे पास वाला कारीगर ढूंढ रहे हैं':'Finding the nearest free '+s.wt}</span></div>
+ <div class="note">6 verified ${s.wt}s within 3 km are being asked. Accept on the worker phone, or wait.</div>`}
  else if(ST.phase==='coming'||ST.phase==='work'){capp.innerHTML=`<div class="apph"><b>MAZDOOR <em>SYTU</em></b></div>
  <div class="wk"><div class="av">${s.w[0]}</div><div><b>${s.w} <span class="tagv">Verified</span></b><small>${s.en}, 4.8 from 212 jobs</small></div></div>
  <canvas class="map" id="cmap"></canvas>
@@ -378,14 +382,14 @@ function renderW(){const s=svc(),it=itm(),price=it[2],earn=Math.round(price*(1-F
  const head=`<div class="wbar"><b>${s.w}</b><span class="online"><i></i>Online</span></div><div class="wallet"><span>Wallet, this week</span><b id="wal">₹${ST.wal.toLocaleString('en-IN')}</b></div>`;
  if(ST.phase==='pick'){wapp.innerHTML=head+`<div class="idle">Waiting for a job near you.<br>Book one on the customer app.</div>`}
  else if(ST.phase==='search'){wapp.innerHTML=head+`<div class="offer"><small>NEW JOB, 1.8 KM AWAY</small><b>${it[0]}</b><p>Sipri Bazar. You earn ₹${earn.toLocaleString('en-IN')} including the visit.</p><div class="timer"><i></i></div><div class="btns"><button class="skip" id="skip">Skip</button><button class="acc" id="acc">Accept</button></div></div>`;
-  $('#acc').onclick=()=>accept(false);$('#skip').onclick=()=>{log(`${s.w} skipped, offer goes to the next ${s.en.toLowerCase()}`);accept(true)}}
- else if(ST.phase==='coming'){wapp.innerHTML=head+`<div class="nav"><span>Navigate to</span><b>Sipri Bazar, house 14</b>Sunita, ${it[0].toLowerCase()}</div><button class="wbtn" id="arr">I have arrived, enter code</button>`;$('#arr').onclick=arrive}
+  $('#acc').onclick=()=>accept(false);$('#skip').onclick=()=>{log(`${s.w} skipped, offer goes to the next ${s.wt}`);accept(true)}}
+ else if(ST.phase==='coming'){wapp.innerHTML=head+`<div class="nav"><span>Navigate to</span><b>Sipri Bazar, house 14</b>Sunita, ${it[0]}</div><button class="wbtn" id="arr">I have arrived, enter code</button>`;$('#arr').onclick=arrive}
  else if(ST.phase==='work'){wapp.innerHTML=head+`<div class="nav"><span>Code checked, 4821</span><b>Job started</b>${it[0]}</div><button class="wbtn g" id="fin">Job done, send bill</button>`;$('#fin').onclick=finish}
  else if(ST.phase==='pay'){wapp.innerHTML=head+`<div class="idle">Bill sent to Sunita.<br>Waiting for UPI payment.</div>`}
  else{wapp.innerHTML=head+`<div class="wl"><div><span>${it[0]}, Sipri Bazar</span><b>+₹${earn.toLocaleString('en-IN')}</b></div><div><span>Wiring, Civil Lines</span><b>+₹520</b></div><div><span>Fan repair, Nandanpura</span><b>+₹278</b></div></div><div class="note" style="color:var(--mute)">Paid to your bank every night at 10 pm.</div>`}
 }
 function both(){renderC();renderW()}
-function book(){ST.phase='search';both();log(`New booking, ${itm()[0].toLowerCase()} at Sipri Bazar. Sent to 6 ${svc().en.toLowerCase()}s nearby`);opsPing('new');later(()=>{if(ST.phase==='search'){log(`No answer in time, ${svc().w} gets it as the nearest`);accept()}},15000)}
+function book(){ST.phase='search';both();log(`New booking, ${itm()[0].toLowerCase()} at Sipri Bazar. Sent to 6 ${svc().wt}s nearby`);opsPing('new');later(()=>{if(ST.phase==='search'){log(`No answer in time, ${svc().w} gets it as the nearest`);accept()}},15000)}
 function accept(skipped){if(ST.phase!=='search')return;ST.phase='coming';ST.eta=13;both();log(`${svc().w} accepted ${skipped?'after one skip':'in 38 seconds'}. ETA 13 min`);opsPing('acc');
  const tick=()=>{if(ST.phase!=='coming')return;ST.eta=Math.max(1,ST.eta-1);const e=$('#ceta');if(e)e.textContent=ST.eta+' min';drawMap();if(ST.eta>1)later(tick,900)};later(tick,900)}
 function arrive(){ST.phase='work';both();log(`${svc().w} arrived, code 4821 matched. Job started`)}
