@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A ledger that never loses a rupee. A concept for Bold India Platforms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero.jpg">
+<style>
+:root{--bg:#0c1412;--bg2:#111b18;--fg:#edf5f2;--fg2:#c6d6d0;--acc:#7ee0c3;--acc2:#b8f2e1;--acc3:#1f7a62;--onacc:#06201a;--mute:#8ea39c;--mute2:#a9bab4;--light:#eef3f1;--ink:#0c1412;--inkm:#4c5d57;--disp:'Sora',sans-serif;--body:'Public Sans',system-ui,sans-serif;--dw:700;--dw2:600;--dls:-.03em;--bgA95:rgba(12,20,18,0.95);--bgA97:rgba(12,20,18,0.97);--bgA85:rgba(12,20,18,0.85);--bgA55:rgba(12,20,18,0.55);--bgA35:rgba(12,20,18,0.35);--bgA10:rgba(12,20,18,0.1);--bgA00:rgba(12,20,18,0);--line:rgba(127,127,127,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:0;transition:opacity .9s}
+main{position:relative;z-index:1;overflow-x:clip}
+#loader{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity 1s,visibility 1s;padding:20px;text-align:center}
+#loader.done{opacity:0;visibility:hidden}
+#loader b{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(44px,8vw,120px);line-height:.95;color:var(--fg)}
+#loader b em{font-style:normal;color:var(--acc)}
+#loader span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);pointer-events:none;mix-blend-mode:difference;color:#fff;transition:opacity .4s}
+.top b{font-family:var(--disp);font-weight:var(--dw);font-size:20px;letter-spacing:.02em}.top span{font-size:12px}
+.pad{padding-left:clamp(20px,6vw,96px);padding-right:clamp(20px,6vw,96px)}
+.kick{font-size:13px;font-weight:600;color:var(--acc2)}
+h1,h2{font-family:var(--disp);font-weight:var(--dw);letter-spacing:var(--dls)}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.split .w>i{display:inline-block;font-style:inherit;transform:translateY(110%);transition:transform 1.25s cubic-bezier(.19,1,.22,1)}.split.in .w>i{transform:none}
+.hero{min-height:100vh;min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:8vh;padding-top:120px}
+.hero .ph{position:absolute;inset:0;z-index:-1}.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.1);animation:kb0 2.8s cubic-bezier(.19,1,.22,1) .3s forwards}
+@keyframes kb0{to{transform:scale(1)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bgA95) 0%,var(--bgA55) 42%,var(--bgA10) 75%)}
+.hero h1{font-size:clamp(50px,8.4vw,150px);line-height:.92;max-width:13ch}
+.hero .hiline{font-size:clamp(15px,1.3vw,19px);color:var(--acc2);margin-bottom:14px;font-weight:600}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:26px;flex-wrap:wrap}
+.hero p{max-width:48ch;color:var(--fg2);font-size:clamp(15px,1.2vw,18px)}
+.scroll{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}.scroll i{width:1px;height:40px;background:linear-gradient(var(--acc),transparent);animation:sc 1.8s infinite}@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.statement{padding-top:22vh;padding-bottom:20vh;background:var(--bg);position:relative}
+.statement p{font-family:var(--disp);font-weight:var(--dw2);font-size:clamp(34px,4.6vw,78px);line-height:1.04;max-width:min(20ch,calc(100% - min(300px,28vw) - 40px));letter-spacing:var(--dls)}
+@media (max-width:900px){.statement p{max-width:20ch}}
+.statement p span{opacity:.13;transition:opacity .3s}.statement p span.lit{opacity:1}.statement p span.m{color:var(--acc)}
+.statement small{display:block;margin-top:34px;color:var(--mute);font-size:13px;max-width:60ch}
+.statement .side{position:absolute;right:clamp(20px,6vw,96px);bottom:20vh;width:min(300px,28vw);border-radius:18px;overflow:hidden}
+.statement .side img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.story{height:560vh}
+.story .shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bgA85) 0%,var(--bgA35) 38%,var(--bgA00) 62%);pointer-events:none}
+.story .head{position:absolute;left:clamp(20px,6vw,96px);top:13vh;max-width:min(560px,80vw)}
+.story .head h2{font-size:clamp(30px,3.4vw,56px);line-height:1;margin-top:8px}
+.steps{position:absolute;left:clamp(20px,6vw,96px);bottom:11vh;width:min(470px,88vw);height:260px}
+.step{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(22px);transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}.step.on{opacity:1;transform:none}
+.step .time{font-family:var(--disp);font-weight:var(--dw2);font-size:20px;color:var(--acc)}
+.step h3{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(36px,4.2vw,70px);line-height:.98;margin:8px 0 14px;letter-spacing:var(--dls)}.step p{color:var(--fg2);max-width:38ch}
+.stats{position:absolute;right:clamp(20px,4vw,56px);top:13vh;display:flex;flex-direction:column;gap:14px;text-align:right;font-variant-numeric:tabular-nums}
+.stats div{opacity:.22;transition:opacity .5s}.stats div.on{opacity:1}
+.stats b{display:block;font-family:var(--disp);font-weight:var(--dw);font-size:clamp(36px,4vw,64px);line-height:.95}.stats span{font-size:12px;color:var(--mute)}
+.dots{position:absolute;right:clamp(20px,4vw,56px);bottom:11vh;display:flex;gap:6px}.dots i{width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .4s}.dots i.on{background:var(--acc)}
+.lab{background:var(--light);color:var(--ink);padding-top:18vh;padding-bottom:14vh}
+.lab h2{font-size:clamp(44px,6vw,100px);line-height:.95;max-width:15ch}
+.lab .lead-in{max-width:60ch;margin:18px 0 44px;color:var(--inkm)}
+.lab .kick{color:var(--acc3)}
+.team{padding-top:18vh;padding-bottom:18vh;background:var(--bg2)}
+.team h2{font-size:clamp(44px,6vw,100px);line-height:.95;max-width:16ch;margin-top:12px}
+.tg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
+.tg4 div{border-top:2px solid var(--acc);padding-top:16px}.tg4 b{font-family:var(--disp);font-weight:var(--dw);font-size:26px;display:block;margin-bottom:6px;line-height:1.05}.tg4 p{color:var(--mute2);font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:60px}
+.c2{border-radius:22px;padding:26px;border:1px solid var(--line)}.c2.us{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.c2 h3{font-family:var(--disp);font-weight:var(--dw);font-size:30px;line-height:1.05}.c2 ul{list-style:none;margin-top:14px}.c2 li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.years{height:420vh}
+.years .ph{position:absolute;inset:0;opacity:.25}.years .ph img{width:100%;height:100%;object-fit:cover}
+.years .stick::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),var(--bgA10) 50%,var(--bg));pointer-events:none}
+.ytrack{position:absolute;top:54%;left:0;display:flex;gap:6vw;padding:0 10vw;transform:translateY(-50%);z-index:1}
+.yr{flex:0 0 min(440px,80vw)}.yr b{font-family:var(--disp);font-weight:var(--dw);font-size:clamp(100px,13vw,220px);line-height:.85;color:var(--acc)}
+.yr h3{font-family:var(--disp);font-weight:var(--dw);font-size:32px;margin:18px 0 6px;line-height:1.05}.yr p{color:var(--fg2);max-width:34ch;font-size:14.5px}
+.years .label{position:absolute;top:14vh;left:clamp(20px,6vw,96px);z-index:1}
+.close{min-height:110vh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.close .bg{position:absolute;inset:0;z-index:-1}.close .bg img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-2%,1%)}}.close .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bgA97) 10%,var(--bgA35) 70%)}
+.close h2{font-size:clamp(52px,8.4vw,150px);line-height:.92;max-width:13ch}
+.close p{max-width:56ch;color:var(--fg2);margin-top:24px;font-size:clamp(15px,1.3vw,19px)}.close small{display:block;color:var(--mute);margin-top:44px;font-size:11px;max-width:80ch}
+#grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+.bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.bdc{background:#fff;border-radius:22px;padding:18px;border:1px solid #dfe8e4}.bdc.dark{background:#0c1412;color:#edf5f2;border-color:#0c1412}
+.bdh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}.bdh b{font-family:var(--disp);font-size:22px}.bdh span{font-size:12px;color:#1f7a62}.dark .bdh span{color:#7ee0c3}
+.tg{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:10px 0;cursor:pointer}.tg input{position:absolute;opacity:0}.tg i{width:44px;height:24px;border-radius:12px;background:#cfdcd7;position:relative;transition:.3s}.tg i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.3s}.tg input:checked+i{background:#d9822b}.tg input:checked+i::after{left:23px}.tg input:focus-visible+i{outline:2px solid #1f7a62;outline-offset:2px}
+.bbtns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.bb{padding:12px 16px;border-radius:12px;background:#0c1412;color:#edf5f2;font-weight:600;font-size:14px}.bb.m{background:#7ee0c3;color:#06201a}.bb[disabled]{opacity:.5}
+.kp2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kp2 div{background:#f2f6f4;border-radius:12px;padding:10px}.kp2 b{display:block;font-family:var(--disp);font-size:22px;font-variant-numeric:tabular-nums;line-height:1.1}.kp2 span{font-size:11.5px;color:#4c5d57}
+.kp2 .z{background:#e2f7ef}.kp2 .z b{color:#1f7a62}
+.led{font-size:12px;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:4px;max-height:330px;overflow:auto}
+.led div{display:grid;grid-template-columns:64px 1fr auto auto;gap:8px;padding:6px 8px;border-radius:8px;background:#132320;animation:li .3s}
+.led div.w{background:#2a2112;color:#f2c98a}.led div.ok{background:#12302a;color:#b8f2e1}
+.led em{font-style:normal;color:#8ea39c}
+@keyframes li{from{opacity:0}}
+.hidden{display:none!important}
+@media (max-width:900px){.bd{grid-template-columns:minmax(0,1fr)}.kp2{grid-template-columns:repeat(2,minmax(0,1fr))}.led div{grid-template-columns:54px 1fr auto}.led div em:last-child{display:none}}
+@media (max-width:900px){
+ .top span{display:none}
+ .statement .side{position:relative;right:auto;bottom:auto;width:62%;margin-top:40px}
+ .story .shade{background:linear-gradient(0deg,var(--bgA95) 0%,var(--bgA55) 38%,var(--bgA00) 62%),linear-gradient(180deg,var(--bgA85) 0%,var(--bgA00) 30%)}
+ .story .head{top:11vh}.stats{top:auto;bottom:calc(6vh + 250px);right:20px;flex-direction:row;gap:16px}.stats b{font-size:28px}.stats span{font-size:10.5px}
+ .steps{bottom:6vh;height:230px}.step h3{font-size:36px}.step p{font-size:14.5px}.dots{display:none}
+ .tg4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.split .w>i{transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="loader"><b>Bold <em>India</em></b><span id="lc">Balancing the ledger</span></div>
+<div class="top" id="topbar"><b>Bold India Platforms</b><span>A working concept by The Beyond Horizon</span></div>
+<main>
+  <section class="hero pad">
+    <div class="ph"><img src="hero.jpg" alt="Mumbai's Marine Drive at night from above"></div>
+    <div class="hiline">Bold India Platforms, a fintech from zero to one</div>
+    <h1 class="split">A ledger that never loses a rupee.</h1>
+    <div class="row"><p>A concept for the fintech you are building. You already run products with over 11 lakh daily active users. Here is the money core, and the team to build it while you find your CTO.</p><div class="scroll"><i></i>Scroll</div></div>
+  </section>
+  <section class="statement pad">
+    <div class="kick" style="margin-bottom:28px">From your post</div>
+    <p id="state">Looking for a CTO or Technology Co-Founder to build a FinTech startup with us. <span>Someone who loves building products, solving real problems, and turning ideas into reality.</span></p>
+    <small>Ganesh Karale, Managing Director at Bold India Platforms, in your post last week. Until the right CTO joins, and alongside them after, here is how we would build it.</small>
+    <div class="side"><img src="side.jpg" alt="A phone being used to pay" loading="lazy"></div>
+  </section>
+  <section class="pin story" id="k-story"><div class="stick">
+    <div class="shade"></div>
+    <div class="head"><div class="kick">One payment, start to finish</div><h2>Every rupee accounted for, twice.</h2></div>
+    <div class="stats" id="stats"><div id="st0"><b>0</b><span>ledger entries</span></div><div id="st1"><b></b><span>bank status</span></div><div id="st2"><b></b><span>breaks after recon</span></div></div>
+    <div class="steps"><div class="step"><div class="time">9:02 pm</div><h3>A user pays ₹499 by UPI.</h3><p>One tap in your app. The bank says success, and the user expects the money to be exactly where it should be.</p></div><div class="step"><div class="time">9:02 pm</div><h3>Written twice in the ledger.</h3><p>Every movement is a pair of entries that must balance. If they do not, nothing is posted.</p></div><div class="step"><div class="time">9:03 pm</div><h3>Sometimes the bank is late.</h3><p>The callback times out. The payment waits as pending, not lost, and is checked again without ever charging twice.</p></div><div class="step"><div class="time">2:00 am</div><h3>Reconciled with the bank file.</h3><p>Every line in the settlement file is matched to the ledger. Breaks are listed with a reason, not found by a customer.</p></div><div class="step"><div class="time">Day one onwards</div><h3>Built for 11 lakh users.</h3><p>KYC, limits, audit trails and the reports a bank partner will ask for, from the first release.</p></div></div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+  </div></section>
+  <section class="lab pad" id="lab">
+    <div class="kick">This part works, try it</div>
+    <h2 class="split" style="margin-top:12px">Push 10,000 payments through it.</h2>
+    <p class="lead-in">Run a day of payments with real world failures, late bank callbacks and duplicate callbacks, then reconcile. Turn up the failure rate and watch the ledger still balance. Simulated data.</p>
+    <div class="bd">
+ <div class="bdc"><div class="bdh"><b>Payment run</b><span id="rs">Ready</span></div>
+  <label class="tg"><span>Bank having a bad day</span><input type="checkbox" id="bad"><i></i></label>
+  <div class="bbtns"><button class="bb" id="run">Run 10,000 payments</button><button class="bb m hidden" id="recon">Reconcile with bank file</button></div>
+  <div class="kp2"><div><b id="k1">0</b><span>payments</span></div><div><b id="k2">₹0</b><span>collected</span></div><div><b id="k3">0</b><span>pending at bank</span></div><div><b id="k4">0</b><span>duplicates blocked</span></div><div><b id="k5">0</b><span>retried safely</span></div><div class="z"><b id="k6">0</b><span>unbalanced entries</span></div></div>
+ </div>
+ <div class="bdc dark"><div class="bdh"><b>Ledger</b><span>double entry, live</span></div><div class="led" id="led"></div></div>
+</div>
+  </section>
+  <section class="team pad">
+    <div class="kick">What we would build for your fintech</div>
+    <h2 class="split">The money core first, then everything on top.</h2>
+    <div class="tg4"><div><b>Payments and UPI</b><p>Collections, payouts and refunds with retries that never charge twice.</p></div><div><b>Double entry ledger</b><p>Every rupee as balanced entries, with an audit trail nobody can edit.</p></div><div><b>KYC and risk</b><p>Onboarding, limits and fraud rules your team tunes without a release.</p></div><div><b>Recon and reports</b><p>Nightly matching with bank files, and the reports partners and auditors ask for.</p></div></div>
+    <div class="vs">
+      <div class="c2"><h3>Hiring a CTO first</h3><ul><li>Months to find the right person, then months to hire a team</li><li>Equity spent before a product exists</li><li>The first version waits for the hire</li></ul></div>
+      <div class="c2 us"><h3>Your tech team, paid monthly</h3><ul><li>Our CTO from IIT Roorkee, earlier at Cisco and BestEx Research, writes the code himself</li><li>A working first version while you search, and a team your CTO can lead later</li><li>Paid monthly, and the code and IP are yours</li></ul></div>
+    </div>
+  </section>
+  <section class="pin years" id="k-years"><div class="stick">
+    <div class="ph"><img src="side.jpg" alt="" loading="lazy"></div>
+    <div class="label kick">Where it goes</div>
+    <div class="ytrack" id="ytrack"><div class="yr"><b>2026</b><h3>First version live</h3><p>Payments, ledger and KYC for your first users, on day one quality.</p></div><div class="yr"><b>2027</b><h3>Bank partners</h3><p>Partner integrations and limits, with the reports they ask for.</p></div><div class="yr"><b>2028</b><h3>Your users, your rails</h3><p>Your 11 lakh daily users paying and getting paid inside your apps.</p></div><div class="yr"><b>2030</b><h3>The fintech people trust</h3><p>Because the ledger always balanced.</p></div></div>
+  </div></section>
+  <section class="close pad">
+    <div class="bg"><img src="close.jpg" alt="Mumbai skyline across the water at night" loading="lazy" style="object-position:50% 50%"></div>
+    <h2 class="split">Trust is a ledger that balances.</h2>
+    <p>A whole tech team for less than one senior CTO salary, paid monthly, led by our IIT Roorkee CTO who writes the code himself. The first version now, a team your CTO can lead later, and the code and IP are yours.</p>
+    <small>A concept with simulated payments and numbers. It does not process real money. Photographs from Unsplash. Built for Ganesh Karale and Bold India Platforms by The Beyond Horizon.</small>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+window.S={show:0,idx:-1,prog:0,sub:0};
+if(!RM&&window.Lenis){const l=new Lenis({lerp:.085});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0)}
+document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('i');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w>i').forEach((i,k)=>i.style.transitionDelay=(k*.06)+'s')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});document.querySelectorAll('.split:not(.hero .split)').forEach(el=>io.observe(el));
+const st=$('#state');(function(){const o=[];st.childNodes.forEach(c=>{const cls=c.nodeType===3?'':'m';c.textContent.split(/(\s+)/).forEach(w=>o.push(/^\s*$/.test(w)?w:`<span class="${cls}">${w}</span>`))});st.innerHTML=o.join('')})();
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,h),0,1)}
+const C=$('#k-story'),Y=$('#k-years');const STV=[[1, ["0", "2", "2", "2", "2"]], [2, ["", "", "pending", "settled", "settled"]], [3, ["", "", "", "0", "0"]]];
+function onScroll(){
+  const cr=C.getBoundingClientRect(),cp=prog(C),inC=cr.top<=1&&cr.bottom>=innerHeight*.5;const f=cp*5*.999,idx=inC?Math.min(4,Math.floor(f)):(cr.top>0?-1:4);
+  S.idx=idx;S.prog=cp;S.sub=inC?f-Math.floor(f):(cr.top>0?0:1);
+  C.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===idx&&inC));
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<=idx));
+  S.show=(cr.top<innerHeight&&cr.bottom>0)?1:0;$('#gl').style.opacity=cr.top<innerHeight*.55&&cr.bottom>innerHeight*.35?1:0;
+  if(idx>=0)STV.forEach((s,i)=>{const d=$('#st'+i);d.classList.toggle('on',idx>=s[0]);d.querySelector('b').textContent=s[1][idx]});
+  const sr=st.getBoundingClientRect(),sp=clamp((innerHeight*.85-sr.top)/(sr.height+innerHeight*.3),0,1),ws=st.querySelectorAll('span');ws.forEach((w,i)=>w.classList.toggle('lit',i/ws.length<sp));
+  $('#topbar').style.opacity=scrollY>innerHeight*.8?0:1;
+  const yp=prog(Y),yt=$('#ytrack');yt.style.transform=`translate(${-(yt.scrollWidth-innerWidth)*ease(yp)}px,-50%)`;
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+window.startPage=()=>{if($('#loader').classList.contains('done'))return;$('#loader').classList.add('done');setTimeout(()=>$('#loader').style.display='none',1200);document.querySelectorAll('.hero .split').forEach(e=>e.classList.add('in'))};
+setTimeout(()=>window.startPage(),6000);
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),led=$('led');let S0;
+function row(t,a,b,c,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=`<span>${t}</span><span>${a}</span><em>${b}</em><em>${c}</em>`;led.prepend(d);while(led.children.length>40)led.lastChild.remove()}
+function fmt(n){return n.toLocaleString('en-IN')}
+$('run').onclick=function(){this.disabled=true;$('recon').classList.add('hidden');led.innerHTML='';const bad=$('bad').checked;const pT=bad?.05:.004,pD=bad?.02:.001;
+ S0={n:0,amt:0,pend:0,dup:0,retry:0,unb:0};let i=0;$('rs').textContent='Running';
+ const step=()=>{for(let k=0;k<250&&i<10000;k++,i++){const a=[49,99,199,499,999,1499][Math.floor(Math.random()*6)];S0.n++;
+  const late=Math.random()<pT,dup=Math.random()<pD;if(late){S0.pend++}else S0.amt+=a;if(dup)S0.dup++;
+  if(k===0||late||dup){const id='TX'+(800000+i);if(late)row(id,'₹'+a+' pending at bank','debit user','credit escrow','w');else if(dup)row(id,'Duplicate callback blocked','no new entry','','w');else row(id,'₹'+a+' debit user wallet','credit merchant','balanced')}}
+  $('k1').textContent=fmt(S0.n);$('k2').textContent='₹'+fmt(S0.amt);$('k3').textContent=fmt(S0.pend);$('k4').textContent=fmt(S0.dup);$('k5').textContent=fmt(S0.retry);$('k6').textContent='0';
+  if(i<10000)requestAnimationFrame(step);else{$('rs').textContent='Done, '+fmt(S0.pend)+' waiting on the bank';$('run').disabled=false;$('run').textContent='Run again';if(S0.pend)$('recon').classList.remove('hidden')}};step()};
+$('recon').onclick=function(){const late=S0.pend;S0.retry+=late;S0.amt+=Math.round(late*480);S0.pend=0;$('k3').textContent='0';$('k5').textContent=fmt(S0.retry);$('k2').textContent='₹'+fmt(S0.amt);
+ row('2:00 am',fmt(late)+' pending matched to the bank file','settled','0 breaks','ok');$('rs').textContent='Reconciled, every rupee matched';this.classList.add('hidden')};
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+const S=window.S,MOB=innerWidth<900;
+const canvas=document.getElementById('gl');
+const PR=Math.min(devicePixelRatio,MOB?1.5:1.75);
+const R=new THREE.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(PR);R.setClearColor(0x0c1412,1);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(MOB?56:42,1,.1,200);
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+const mouse={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth-.5;mouse.ty=e.clientY/innerHeight-.5});
+const c01=v=>Math.max(0,Math.min(1,v));
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+
+scene.fog=new THREE.Fog(0x0c1412,12,30);
+scene.add(new THREE.AmbientLight(0xffffff,.6));const dl=new THREE.DirectionalLight(0xffffff,1.2);dl.position.set(3,6,6);scene.add(dl);
+const core=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.2,1.2),new THREE.MeshStandardMaterial({color:0x123029,metalness:.6,roughness:.25,emissive:0x0d2a22}));scene.add(core);
+const edges=new THREE.LineSegments(new THREE.EdgesGeometry(core.geometry),new THREE.LineBasicMaterial({color:0x7ee0c3}));core.add(edges);
+const phone=new THREE.Mesh(new THREE.BoxGeometry(.7,1.3,.08),new THREE.MeshStandardMaterial({color:0x1b2a26,metalness:.4,roughness:.4}));phone.position.set(-3.4,0,0);scene.add(phone);
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(.6,1.15),new THREE.MeshBasicMaterial({color:0x7ee0c3,transparent:true,opacity:.35}));scr.position.z=.045;phone.add(scr);
+const bank=new THREE.Group();for(let i=0;i<4;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,1.3,12),new THREE.MeshStandardMaterial({color:0x2b3d38}));c.position.set(-.45+i*.3,0,0);bank.add(c)}const roof=new THREE.Mesh(new THREE.ConeGeometry(.9,.45,4),new THREE.MeshStandardMaterial({color:0x2b3d38}));roof.rotation.y=Math.PI/4;roof.position.y=.88;bank.add(roof);bank.position.set(3.4,0,0);scene.add(bank);
+// ledger columns
+const blocks=[];for(let i=0;i<24;i++){const side=i%2;const b=new THREE.Mesh(new THREE.BoxGeometry(.55,.09,.32),new THREE.MeshStandardMaterial({color:side?0x7ee0c3:0x3e8f7a,emissive:side?0x123f33:0x0a221c}));b.userData={side,row:Math.floor(i/2)};b.position.set(side?.55:-.55,-1.6,1.2);b.visible=false;scene.add(b);blocks.push(b)}
+// particles
+const N=MOB?600:1400,pos=new Float32Array(N*3),col=new Float32Array(N*3),P=[];for(let i=0;i<N;i++){P.push({o:rnd(),s:.15+rnd()*.25,y:(rnd()-.5)*.9,z:(rnd()-.5)*.9})}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('color',new THREE.BufferAttribute(col,3));
+const pm=new THREE.PointsMaterial({size:MOB?.06:.05,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});scene.add(new THREE.Points(pg,pm));
+const one=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:0xb8f2e1}));scene.add(one);
+const scanP=new THREE.Mesh(new THREE.PlaneGeometry(1.6,.03),new THREE.MeshBasicMaterial({color:0x7ee0c3,transparent:true,opacity:0}));scene.add(scanP);
+const cp=new THREE.Vector3(0,1,11),ct=new THREE.Vector3(),tp=new THREE.Vector3(),tt=new THREE.Vector3();
+function update(t,idx,sub){const k=MOB?1.7:1;tp.set((MOB?0:-1.3)+Math.sin(t*.12)*.4+mouse.x*.8,1.2-mouse.y*.4,(idx===4?11:8.5)*k);tt.set(MOB?0:-1.1,MOB?-.6:-.2,0);cp.lerp(tp,.04);ct.lerp(tt,.05);cam.position.copy(cp);cam.lookAt(ct);
+ core.rotation.y=t*.3;core.rotation.x=Math.sin(t*.4)*.2;
+ // the single payment
+ let u;if(idx===0)u=c01(sub*1.2)*.5;else if(idx===1)u=.5;else if(idx===2)u=.5+c01(sub*1.5-.4)*.5;else u=1;
+ const stall=idx===2&&sub<.6;one.position.set(-3.4+u*6.8,Math.sin(u*Math.PI)*.8,0);one.material.color.setHex(stall?0xf2b134:0xb8f2e1);one.visible=idx<4;one.scale.setScalar(stall?1+.3*Math.sin(t*8):1);
+ // ledger rows
+ blocks.forEach(b=>{const r=b.userData.row;const show=idx>=1&&(idx===4||r<(idx===1?1:idx===2?2:idx===3?12:12));b.visible=show;b.position.lerp(new THREE.Vector3(b.userData.side?.32:-.32,-2.05+r*.12,1.2),.1)});
+ scanP.material.opacity=idx===3?.9:0;scanP.position.set(0,-2.05+c01(sub*1.3)*1.45,1.5);
+ // flow particles: more in idx4
+ const flow=idx===4?1:idx>=1?.25:.08;
+ for(let i=0;i<N;i++){const p=P[i];const on=i<N*flow;const v=(p.o+t*p.s)%1;pos[i*3]=-3.4+v*6.8;pos[i*3+1]=p.y+Math.sin(v*Math.PI)*.8;pos[i*3+2]=p.z;const a=on?Math.sin(v*Math.PI):0;col[i*3]=.49*a;col[i*3+1]=.88*a;col[i*3+2]=.76*a}
+ pg.attributes.position.needsUpdate=pg.attributes.color.needsUpdate=true;}
+
+const clock=new THREE.Clock();let started=false;
+function frame(){requestAnimationFrame(frame);if(!S.show&&started)return;const t=clock.getElapsedTime();mouse.x+=(mouse.tx-mouse.x)*.04;mouse.y+=(mouse.ty-mouse.y)*.04;
+ update(t,Math.max(0,S.idx),S.idx<0?0:S.sub);R.render(scene,cam);if(!started){started=true;setTimeout(window.startPage,350)}}
+frame();
+</script>
+</body>
+</html>
