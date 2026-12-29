@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>VedaNova Recovery OS, a demo for Vishwass Walavalkar</title>
+<meta name="theme-color" content="#1b1730">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e8a83a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1730;--bg2:#251f40;--ink:#f3effa;--mute:rgba(243,239,250,.7);--faint:rgba(243,239,250,.42);--line:rgba(243,239,250,.12);--tur:#e8a83a;--sage:#8fc9a9;--lav:#a99bf0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(27,23,48,.93),rgba(27,23,48,.6) 44%,rgba(27,23,48,.05) 72%)}
+@media (max-width:820px){.veil{background:linear-gradient(180deg,rgba(27,23,48,.5),rgba(27,23,48,.78) 34%,rgba(27,23,48,.93) 60%)}h1,h2,.sub,.hero p,.eb{text-shadow:0 2px 14px rgba(27,23,48,.95),0 0 4px rgba(27,23,48,.8)}}
+.fore{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;perspective:900px}
+main{position:relative;z-index:2}
+a{color:inherit}button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--tur);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.02}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.pn{background:rgba(37,31,64,.8);border:1px solid var(--line);border-radius:22px}
+@supports (backdrop-filter:blur(8px)){@media (min-width:821px){.pn{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(37,31,64,.62)}}}
+@media (max-width:820px){.pn{background:rgba(37,31,64,.96)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:linear-gradient(rgba(27,23,48,.92),rgba(27,23,48,0))}
+.lg{font-family:"Bricolage Grotesque";font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.lg i{width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--tur),var(--sage),var(--lav),var(--tur))}
+.top small{font-size:12px;color:var(--mute);text-align:right}
+@media (max-width:820px){.lg{font-size:16px;white-space:nowrap}.top small{max-width:38%;line-height:1.3}}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px}
+.hero .k{font-size:14px;color:var(--tur);font-weight:600}
+.hero h1{font-size:clamp(44px,7.2vw,104px);max-width:11ch;margin-top:12px}
+.hero p{margin-top:18px;max-width:46ch;color:var(--mute);font-size:clamp(16px,1.4vw,19px)}
+.three{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.three span{font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.three span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.go{display:inline-flex;align-self:flex-start;margin-top:26px;padding:14px 24px;border-radius:999px;background:var(--tur);color:var(--bg);font-weight:600;text-decoration:none;min-height:48px;align-items:center}
+section.blk{padding:clamp(80px,12vw,140px) 0}
+.eb{font-size:14px;color:var(--tur);font-weight:600;margin-bottom:12px}
+.blk h2{font-size:clamp(34px,4.6vw,62px);max-width:15ch}
+.sub{margin-top:14px;color:var(--mute);max-width:56ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:32px;overflow:hidden}
+.grid2>div{min-width:0}
+.side{padding:20px;border-right:1px solid var(--line)}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line)}}
+.sc{position:relative;height:420px;touch-action:pan-y}
+.sc canvas{display:block;width:100%;height:100%}
+.sc .tag{position:absolute;left:16px;top:14px;font-size:13px;color:var(--mute);pointer-events:none}
+.sc .hint{position:absolute;right:16px;bottom:12px;font-size:12px;color:var(--faint);pointer-events:none}
+@media (max-width:900px){.sc{height:320px}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:600;border-color:var(--ink)}
+.lbl{font-size:13px;color:var(--mute);margin:16px 0 8px}
+.streams{display:grid;gap:8px;margin-top:14px}
+.st{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(27,23,48,.55)}
+.st i{width:10px;height:38px;border-radius:6px;background:var(--c)}
+.st b{display:block;font-weight:600}.st span{font-size:13px;color:var(--mute)}
+.st em{font-style:normal;font-family:"Bricolage Grotesque";font-size:22px}
+.split{display:flex;height:12px;border-radius:999px;overflow:hidden;margin-top:14px;background:rgba(27,23,48,.6)}
+.split div{transition:flex-basis .5s}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+.note{font-size:12px;color:var(--faint);margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(27,23,48,.7);max-width:100%}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;font-weight:600;font-size:15px;background:var(--tur);color:var(--bg)}
+.ther{display:grid;gap:8px;margin-top:14px}
+.th{padding:12px 14px;border-radius:14px;background:rgba(27,23,48,.55)}
+.th header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.th header b{display:flex;align-items:center;gap:8px}.th header b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.th header small{font-size:12px;color:var(--mute)}
+.th ol{list-style:none;display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.th li{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(243,239,250,.08)}
+.th li.new{background:var(--tur);color:var(--bg);animation:pop .5s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kp{padding:12px;border-radius:14px;background:rgba(27,23,48,.55)}
+.kp small{display:block;font-size:12px;color:var(--mute)}.kp b{font-family:"Bricolage Grotesque";font-size:clamp(22px,2.6vw,30px)}
+input[type=range]{width:100%;accent-color:#e8a83a;height:32px}
+.ex{display:grid;gap:6px;margin-top:12px}
+.ex button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;background:rgba(27,23,48,.55);min-height:48px}
+.ex i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--faint);display:grid;place-items:center;font-style:normal;font-size:12px}
+.ex button[aria-pressed="true"] i{background:var(--sage);border-color:var(--sage);color:var(--bg)}
+.ex small{font-size:12px;color:var(--mute)}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.idea{padding:24px}.idea h3{font-size:24px}.idea p{margin-top:8px;font-size:15px;color:var(--mute)}
+@media (max-width:760px){.ideas{grid-template-columns:minmax(0,1fr)}}
+.dream{margin-top:52px;font-family:"Bricolage Grotesque";font-weight:500;font-size:clamp(26px,3.4vw,46px);line-height:1.12;max-width:24ch}
+.team{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:start}
+.team ul{list-style:none;padding:6px 22px}.team li{padding:14px 0;border-top:1px solid var(--line)}.team li:first-child{border-top:0}
+.team li b{display:block;font-weight:600}.team li span{font-size:14px;color:var(--mute)}
+.offer{padding:28px;border-radius:22px;background:var(--tur);color:var(--bg)}.offer h3{font-size:28px}.offer p{margin-top:10px}
+@media (max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+footer{position:relative;z-index:2;padding:30px 0 60px;font-size:12px;color:var(--faint)}
+.fcard{position:absolute;left:0;top:0;width:240px;padding:14px 16px;border-radius:18px;background:rgba(60,50,100,.5);border:1px solid rgba(243,239,250,.18);filter:blur(4px);opacity:.6}
+.fcard small{font-size:12px;color:var(--mute)}.fcard b{display:block;font-family:"Bricolage Grotesque";font-size:19px}.fcard strong{display:block;font-family:"Bricolage Grotesque";font-size:22px;color:var(--tur)}
+@media (max-width:820px){.fcard{width:165px;padding:10px;filter:blur(3px);opacity:.48}.fcard b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.fore{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="fore" id="fore" aria-hidden="true"></div>
+<header class="top"><a class="lg" href="#top"><i></i>VedaNova Recovery OS</a><small>Demo for Vishwass Walavalkar</small></header>
+<main id="top">
+<section class="hero wrap" data-s="0">
+  <p class="k">For VedaNova Care, ahead of VedaNova@Home in January</p>
+  <h1>One recovery, at the clinic, at home and on the phone</h1>
+  <p>A working version of the system VedaNova needs to run every patient's plan across clinic visits, home visits and the app, and to carry it from one clinic in Ghatkopar to a hundred. The figure behind this page moves through a recovery as you scroll.</p>
+  <div class="three"><span style="--c:var(--tur)">Ayurveda</span><span style="--c:var(--sage)">Physiotherapy</span><span style="--c:var(--lav)">Movement science</span></div>
+  <a class="go" href="#plan">Build a recovery plan</a>
+</section>
+
+<section class="blk" id="plan" data-s="1">
+  <div class="wrap">
+    <p class="eb">The doctor's screen</p>
+    <h2>One plan joins all three therapies</h2>
+    <p class="sub">Pick where it hurts and where the patient wants to be treated. The system drafts an eight week plan that combines Ayurveda, physiotherapy and movement sessions for the doctor to approve, and splits it between clinic, home and the app.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <p class="lbl" style="margin-top:0">Where it hurts</p>
+        <div class="chips" id="areas"></div>
+        <p class="lbl">Where the patient wants care</p>
+        <div class="chips" id="mode"></div>
+        <div class="streams" id="streams"></div>
+        <div class="split" id="split"></div>
+        <div class="legend"><span style="--c:var(--tur)">Clinic</span><span style="--c:var(--sage)">Home visit</span><span style="--c:var(--lav)">App guided</span></div>
+        <p class="note">Sample plan. The treating doctor reviews and approves every plan before it starts.</p>
+      </div>
+      <div><div class="sc" id="scBody"><canvas aria-hidden="true"></canvas><span class="tag" id="bodyTag">Knee</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="home" data-s="2">
+  <div class="wrap">
+    <p class="eb">VedaNova@Home</p>
+    <h2>Home visits that plan their own routes</h2>
+    <p class="sub">Book a visit and the system gives it to the nearest therapist with room in the day, then redraws the route. This is the part that has to work on the first day of VedaNova@Home.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <div class="row"><select id="area" aria-label="Area"></select><select id="slot" aria-label="Time"></select><button class="btn" id="book">Book home visit</button></div>
+        <div class="ther" id="ther"></div>
+        <p class="note" id="km"></p>
+      </div>
+      <div><div class="sc" id="scMap"><canvas aria-hidden="true"></canvas><span class="tag">Today around Ghatkopar</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="app" data-s="3">
+  <div class="wrap">
+    <p class="eb">The patient's app</p>
+    <h2>Recovery the patient can see</h2>
+    <p class="sub">Between visits the app guides the day's exercises and records progress. Move through the weeks and watch the range of motion return and the pain come down.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <p class="lbl" style="margin-top:0">Week <b id="wk">1</b> of 8, knee recovery</p>
+        <input type="range" id="week" min="1" max="8" step="1" value="1" aria-label="Week">
+        <div class="kpis"><div class="kp"><small>Knee bend</small><b id="flex">85°</b></div><div class="kp"><small>Pain</small><b id="pain">7/10</b></div><div class="kp"><small>Sessions done</small><b id="done">0</b></div></div>
+        <p class="lbl">Today's exercises</p>
+        <div class="ex" id="ex"></div>
+      </div>
+      <div><div class="sc" id="scLeg"><canvas aria-hidden="true"></canvas><span class="tag" id="legTag">Sit to stand</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="net" data-s="4">
+  <div class="wrap">
+    <p class="eb">The road to 2030</p>
+    <h2>A hundred clinics on one system</h2>
+    <p class="sub">Your stated goal is 100 clinics and 5,000 patients a day by 2030. Slide through the years. Every new clinic opens on the same plans, records and app on day one.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <p class="lbl" style="margin-top:0">Year <b id="yr">2026</b></p>
+        <input type="range" id="year" min="2026" max="2030" step="1" value="2026" aria-label="Year">
+        <div class="kpis"><div class="kp"><small>Clinics</small><b id="cl">1</b></div><div class="kp"><small>Patients a day</small><b id="pd">40</b></div><div class="kp"><small>Cities</small><b id="ct">1</b></div></div>
+        <div class="ther" id="cities"></div>
+      </div>
+      <div><div class="sc" id="scNet"><canvas aria-hidden="true"></canvas><span class="tag">Clinics by city</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" data-s="5">
+  <div class="wrap">
+    <p class="eb">After that</p>
+    <h2>Bigger things we would build with you</h2>
+    <div class="ideas">
+      <div class="idea pn"><h3>Camera form check</h3><p>The phone watches each exercise and corrects the patient's form at home, so app sessions count like supervised ones.</p></div>
+      <div class="idea pn"><h3>Outcome records</h3><p>Pain, range of motion and recovery time for every patient, the evidence investors, insurers and doctors ask for.</p></div>
+      <div class="idea pn"><h3>Corporate and insurance plans</h3><p>Back and neck programmes sold to companies and covered by insurers, billed and tracked in the same system.</p></div>
+      <div class="idea pn"><h3>A clinic in a box</h3><p>Opening checklist, staff training, stock and daily reports, so clinic number 60 runs like clinic number one.</p></div>
+    </div>
+    <p class="dream">Picture VedaNova in 2030, a hundred clinics and thousands of homes, every patient's recovery on one record that follows them wherever they are treated.</p>
+  </div>
+</section>
+
+<section class="blk" id="team" data-s="6">
+  <div class="wrap">
+    <p class="eb">Who builds it</p>
+    <h2>A whole team for the salary of one developer</h2>
+    <div class="team">
+      <ul class="pn">
+        <li><b>Our CTO, an IIT Roorkee graduate</b><span>Designs the system and writes the code himself.</span></li>
+        <li><b>Design</b><span>Screens that a doctor, a therapist on a scooter and a 65 year old patient can all use.</span></li>
+        <li><b>Development</b><span>Plans, bookings, home visit routing, the patient app, billing and reports.</span></li>
+        <li><b>Testing</b><span>Every flow checked on real phones before a patient sees it.</span></li>
+        <li><b>Security</b><span>Patient records encrypted, with access by role and a full history of who saw what.</span></li>
+      </ul>
+      <div class="offer"><h3>We stay as your tech team for years</h3><p>You own the product and the code. You bring the care model, we build and run the technology with you.</p><p>Reply yes on LinkedIn and we will send the plan with prices.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Demo made by The Beyond Horizon for Vishwass Walavalkar. Patients, therapists and figures are sample data. Plans shown are examples, not medical advice.</div></footer>
+
+<script>
+window.VN={area:'knee',mode:'mix',week:1,year:2026,bookings:0};
+const emit=n=>dispatchEvent(new CustomEvent(n));
+const AREAS={knee:{n:'Knee',a:['Janu Basti','Oil pooling therapy around the knee'],p:['Knee mobilisation','Quadriceps and hip strength'],m:['Sit to stand and step ups','Balance on one leg']},
+ back:{n:'Lower back',a:['Kati Basti','Warm oil therapy for the lower back'],p:['Core stabilisation','Lumbar mobility work'],m:['Hip hinge practice','Bird dog and bridges']},
+ neck:{n:'Neck',a:['Greeva Basti','Warm oil therapy for the neck'],p:['Cervical posture correction','Soft tissue release'],m:['Chin tucks','Upper back openers']},
+ shoulder:{n:'Shoulder',a:['Abhyanga and Pinda Sweda','Massage and herbal bolus therapy'],p:['Shoulder mobilisation','Resistance band work'],m:['Wall slides','Pendulum swings']}};
+const MODES={clinic:['Mostly clinic',[.62,.1,.28]],mix:['Clinic and home',[.38,.32,.3]],home:['Mostly home',[.12,.55,.33]]};
+const ch=(id,obj,key,lab)=>{const el=document.getElementById(id);el.innerHTML=Object.keys(obj).map(k=>`<button data-k="${k}" aria-pressed="${VN[key]===k}">${lab(obj[k])}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;VN[key]=b.dataset.k;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderPlan();emit('vn:area')}};
+ch('areas',AREAS,'area',a=>a.n);ch('mode',MODES,'mode',m=>m[0]);
+function renderPlan(){const A=AREAS[VN.area],s=MODES[VN.mode][1];const total=32;const n=[10,12,10];
+  document.getElementById('streams').innerHTML=[['--tur','Ayurveda',A.a[0],A.a[1],n[0]],['--sage','Physiotherapy',A.p[0],A.p[1],n[1]],['--lav','Movement science',A.m[0],A.m[1],n[2]]].map(r=>`<div class="st" style="--c:var(${r[0]})"><i></i><div><b>${r[1]}, ${r[2]}</b><span>${r[3]}</span></div><em>${r[4]}</em></div>`).join('');
+  document.getElementById('split').innerHTML=s.map((v,i)=>`<div style="flex-basis:${v*100}%;background:var(${['--tur','--sage','--lav'][i]})"></div>`).join('');
+  document.getElementById('bodyTag').textContent=`${A.n}, ${total} sessions over 8 weeks, ${Math.round(s[0]*total)} clinic, ${Math.round(s[1]*total)} home, ${total-Math.round(s[0]*total)-Math.round(s[1]*total)} in the app`}
+/* home visits */
+const PL={Ghatkopar:[0,0],Vikhroli:[1.6,-2.2],Kanjurmarg:[2.1,-3.2],Bhandup:[2.6,-4.4],Mulund:[3.2,-5.8],Powai:[-.6,-3],Chembur:[.6,2.6],Kurla:[-1.8,1.4],Vidyavihar:[-.5,.9]};
+const TH=[{n:'Dr Sneha',c:'var(--tur)',h:'#e8a83a',v:[['Ghatkopar','9:00'],['Vidyavihar','11:00']]},{n:'Dr Rohan',c:'var(--sage)',h:'#8fc9a9',v:[['Vikhroli','9:30'],['Bhandup','12:00']]},{n:'Dr Farah',c:'var(--lav)',h:'#a99bf0',v:[['Chembur','10:00']]}];
+VN.TH=TH;VN.PL=PL;
+document.getElementById('area').innerHTML=Object.keys(PL).map(k=>`<option>${k}</option>`).join('');document.getElementById('area').value='Powai';
+document.getElementById('slot').innerHTML=['9:00','10:30','12:00','15:00','16:30','18:00'].map(k=>`<option>${k}</option>`).join('');document.getElementById('slot').value='15:00';
+const dist=(a,b)=>Math.hypot(PL[a][0]-PL[b][0],PL[a][1]-PL[b][1]);
+function routeKm(t){let k=0,p='Ghatkopar';t.v.forEach(v=>{k+=dist(p,v[0]);p=v[0]});return k*1.9}
+function renderTher(nw){document.getElementById('ther').innerHTML=TH.map((t,i)=>`<div class="th" style="--c:${t.c}"><header><b>${t.n}</b><small>${t.v.length} visits, ${routeKm(t).toFixed(1)} km</small></header><ol>${t.v.map((v,j)=>`<li class="${nw&&nw[0]===i&&nw[1]===j?'new':''}">${v[1]} ${v[0]}</li>`).join('')}</ol></div>`).join('');
+  const tot=TH.reduce((a,t)=>a+t.v.length,0);document.getElementById('km').textContent=`${tot} home visits today. Each therapist starts from the Ghatkopar clinic.`}
+document.getElementById('book').onclick=()=>{const a=document.getElementById('area').value,s=document.getElementById('slot').value;const tm=x=>{const[h,m]=x.split(':');return +h*60+ +m};
+  let best=-1,bc=1e9;TH.forEach((t,i)=>{if(t.v.length>=5||t.v.some(v=>v[1]===s))return;const last=t.v.length?t.v[t.v.length-1][0]:'Ghatkopar';const c=dist(last,a)+t.v.length*.6;if(c<bc){bc=c;best=i}});
+  if(best<0){document.getElementById('km').textContent='Every therapist is busy at that time. Pick another slot.';return}
+  const t=TH[best];t.v.push([a,s]);t.v.sort((x,y)=>tm(x[1])-tm(y[1]));renderTher([best,t.v.findIndex(v=>v[0]===a&&v[1]===s)]);VN.bookings++;emit('vn:route')};
+/* app */
+const EX=[['Sit to stand','3 sets of 10'],['Heel slides','2 sets of 15'],['Single leg balance','3 holds of 30 seconds']];const exd=new Set();
+function renderWeek(){const w=VN.week,k=1-Math.pow(1-(w-1)/7,1.6);const flex=Math.round(85+45*k),pain=Math.max(2,Math.round(7-5*k));document.getElementById('wk').textContent=w;document.getElementById('flex').textContent=flex+'°';document.getElementById('pain').textContent=pain+'/10';document.getElementById('done').textContent=Math.round((w-1)*4+exd.size);VN.flex=flex}
+document.getElementById('week').addEventListener('input',e=>{VN.week=+e.target.value;renderWeek();emit('vn:week')});
+document.getElementById('ex').innerHTML=EX.map((x,i)=>`<button data-i="${i}" aria-pressed="false"><i></i><span>${x[0]}<br><small>${x[1]}</small></span><small>Video</small></button>`).join('');
+document.getElementById('ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;exd.has(i)?exd.delete(i):exd.add(i);b.setAttribute('aria-pressed',exd.has(i));b.querySelector('i').textContent=exd.has(i)?'✓':'';document.getElementById('legTag').textContent=EX[i][0];renderWeek()};
+/* network */
+const CITY=[['Mumbai',[1,3,8,18,30]],['Pune',[0,1,3,8,14]],['Bengaluru',[0,0,2,6,12]],['Ahmedabad',[0,0,1,4,9]],['Hyderabad',[0,0,1,4,10]],['Delhi NCR',[0,0,0,3,13]],['Chennai',[0,0,0,1,6]],['Jaipur',[0,0,0,1,6]]];VN.CITY=CITY;
+const PD=[40,220,850,2300,5000];
+function renderYear(){const i=VN.year-2026;const n=CITY.reduce((a,c)=>a+c[1][i],0);document.getElementById('yr').textContent=VN.year;document.getElementById('cl').textContent=n;document.getElementById('pd').textContent=PD[i].toLocaleString('en-IN');document.getElementById('ct').textContent=CITY.filter(c=>c[1][i]).length;
+  document.getElementById('cities').innerHTML=CITY.filter(c=>c[1][i]).map(c=>`<div class="th" style="--c:var(--tur)"><header><b>${c[0]}</b><small>${c[1][i]} clinic${c[1][i]>1?'s':''}</small></header></div>`).join('')}
+document.getElementById('year').addEventListener('input',e=>{VN.year=+e.target.value;renderYear();emit('vn:year')});
+/* front layer */
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const fo=document.getElementById('fore'),sm=matchMedia('(max-width:820px)').matches;
+  const C=[['Clinic, Ghatkopar','Janu Basti','Session 6 of 10'],['Home visit','Chembur, Dr Farah','10:00'],['Patient app','Knee bend','118°'],['Pain score','Week 6','3/10'],['VedaNova@Home','Visits today','14']].slice(0,sm?3:5);
+  const D=[{s:'l',y:.3,k:1.5,r:-5},{s:'r',y:.85,k:1.7,r:4},{s:'l',y:1.45,k:1.6,r:3},{s:'r',y:1.95,k:1.4,r:-4},{s:'l',y:2.4,k:1.8,r:-3}];
+  const E=C.map((c,i)=>{const d=document.createElement('div');d.className='fcard';d.innerHTML=`<small>${c[0]}</small><b>${c[1]}</b><strong>${c[2]}</strong>`;fo.appendChild(d);return{d,o:D[i]}});
+  let mx=0;if(!sm)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+  (function t(){const vh=innerHeight,vw=innerWidth,cw=sm?165:240,sh=sm?40:Math.max(80,Math.min(130,(vw-1200)/2+40)),lp=vh*2.6;E.forEach(({d,o})=>{let y=(o.y*vh-scrollY*o.k)%lp;if(y<0)y+=lp;y-=vh*.55;const x=o.s==='l'?sh-cw:vw-sh;d.style.transform=`translate3d(${x+mx*30*o.k}px,${y}px,0) rotateY(${o.s==='l'?32:-32}deg) rotateZ(${o.r}deg)`});requestAnimationFrame(t)})();})();
+renderPlan();renderTher();renderWeek();renderYear();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const small=matchMedia('(max-width:820px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const BG=0x1b1730,TUR=0xe8a83a,SAGE=0x8fc9a9,LAV=0xa99bf0;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),UP=V(0,1,0);
+/* glow sprite texture */
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);const t=new THREE.CanvasTexture(c);return t}
+const GT=glowTex();
+/* the mobility figure: joints and bones built from primitives, posed every frame */
+const J=['pel','hl','hr','kl','kr','al','ar','ch','nk','hd','sl','sr','el','er','wl','wr'];
+const BONES=[['pel','ch'],['ch','nk'],['pel','hl'],['pel','hr'],['hl','kl'],['hr','kr'],['kl','al'],['kr','ar'],['ch','sl'],['ch','sr'],['sl','el'],['sr','er'],['el','wl'],['er','wr']];
+const REG={knee:['kl','kr'],back:['pel','hl','hr'],neck:['nk'],shoulder:['sl','sr']};
+function pose(s,arm,out){const p=out||{};const hipY=1.75-.62*s,hipZ=-.38*s;
+  p.pel=V(0,hipY,hipZ);p.hl=V(-.2,hipY-.05,hipZ);p.hr=V(.2,hipY-.05,hipZ);
+  p.kl=V(-.24,.92-.12*s,.38*s);p.kr=V(.24,.92-.12*s,.38*s);p.al=V(-.24,.1,0);p.ar=V(.24,.1,0);
+  const lean=.45*s;p.ch=V(0,hipY+.85*Math.cos(lean),hipZ+.85*Math.sin(lean));p.nk=p.ch.clone().add(V(0,.26*Math.cos(lean*.6),.26*Math.sin(lean*.6)));p.hd=p.nk.clone().add(V(0,.24,.04));
+  p.sl=p.ch.clone().add(V(-.36,-.04,0));p.sr=p.ch.clone().add(V(.36,-.04,0));
+  const a=arm;const d=V(0,-Math.cos(a),Math.sin(a));p.el=p.sl.clone().addScaledVector(d,.52).add(V(-.04,0,0));p.er=p.sr.clone().addScaledVector(d,.52).add(V(.04,0,0));p.wl=p.el.clone().addScaledVector(d,.48);p.wr=p.er.clone().addScaledVector(d,.48);return p}
+function makeFigure(opts={}){const g=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color:0xe9e4f7,roughness:.38,metalness:.05,emissive:0x2a2450,emissiveIntensity:.6,transparent:true,opacity:opts.op??1});
+  const jm={},jg=new THREE.SphereGeometry(1,20,16),bg=new THREE.CylinderGeometry(1,1,1,14);
+  J.forEach(k=>{const m=new THREE.Mesh(jg,mat.clone());m.scale.setScalar(k==='hd'?.2:k==='pel'||k==='ch'?.13:.075);g.add(m);jm[k]=m;
+    const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:TUR,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.setScalar(.7);m.add(halo);m.userData.halo=halo});
+  const bm=BONES.map(([a,b])=>{const r=(a==='pel'&&b==='ch')?.11:(a==='ch'&&b==='nk')?.06:.055;const m=new THREE.Mesh(bg,mat);m.userData={a,b,r};g.add(m);return m});
+  const p={};let hi=[];const q=new THREE.Quaternion(),dv=new THREE.Vector3();
+  return {g,mat,setHi(list){hi=list},update(s,arm,t){pose(s,arm,p);J.forEach(k=>{const m=jm[k];m.position.copy(p[k]);const on=hi.includes(k);const h=m.userData.halo;h.material.opacity+=((on?.85+Math.sin(t*4)*.15:0)-h.material.opacity)*.12;h.scale.setScalar((k==='hd'?2.6:on?9:7)*(1+Math.sin(t*3)*.08)*(k==='pel'||k==='ch'?.6:1));m.material.emissive.setHex(on?0x6a4a10:0x2a2450)});
+    bm.forEach(m=>{const A=p[m.userData.a],B=p[m.userData.b];dv.subVectors(B,A);const L=dv.length();m.position.addVectors(A,B).multiplyScalar(.5);q.setFromUnitVectors(UP,dv.normalize());m.quaternion.copy(q);m.scale.set(m.userData.r,L,m.userData.r)})}}}
+/* main background */
+const cv=document.getElementById('bg');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,powerPreference:'high-performance'})}catch(e){cv.style.display='none'}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.4:1.75));R.outputColorSpace=THREE.SRGBColorSpace;R.setClearColor(BG,1);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(BG,9,30);
+const cam=new THREE.PerspectiveCamera(small?50:38,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xfff0dd,0x2a2450,1.1));const kl=new THREE.DirectionalLight(0xffe0b0,1.6);kl.position.set(3,6,5);scene.add(kl);const rl=new THREE.PointLight(LAV,8,12);rl.position.set(-3,2,-2);scene.add(rl);
+const fig=makeFigure();scene.add(fig.g);
+/* floor: soft ring of light */
+const ring=new THREE.Mesh(new THREE.RingGeometry(1.1,1.16,96),new THREE.MeshBasicMaterial({color:TUR,transparent:true,opacity:.5,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.02;scene.add(ring);
+const pool=new THREE.Mesh(new THREE.CircleGeometry(2.4,64),new THREE.MeshBasicMaterial({map:GT,color:LAV,transparent:true,opacity:.35,depthWrite:false}));pool.rotation.x=-Math.PI/2;pool.position.y=.01;scene.add(pool);
+/* three ribbons of light: Ayurveda, physio, movement */
+const NP=small?260:520;const cols=[TUR,SAGE,LAV];const rib=cols.map((c,k)=>{const geo=new THREE.BufferGeometry();const pos=new Float32Array(NP*3);geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const pts=new THREE.Points(geo,new THREE.PointsMaterial({map:GT,color:c,size:small?.11:.09,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));pts.userData={k,seed:[...Array(NP)].map(()=>[Math.random(),Math.random(),Math.random()])};scene.add(pts);return pts});
+/* drifting motes */
+const MG=new THREE.BufferGeometry();const MN=small?250:600;const mp=new Float32Array(MN*3);for(let i=0;i<MN;i++){mp[i*3]=(Math.random()-.5)*30;mp[i*3+1]=Math.random()*12-2;mp[i*3+2]=(Math.random()-.5)*20-4}MG.setAttribute('position',new THREE.BufferAttribute(mp,3));const motes=new THREE.Points(MG,new THREE.PointsMaterial({map:GT,color:0xf3effa,size:.06,transparent:true,opacity:.5,depthWrite:false}));scene.add(motes);
+/* keyframes per section: camera xyz, look xyz, squat, arm, figure x */
+const FX=small?0:2.4;
+const KF=small?[[0,2.2,7.4,0,.5,0],[0,1.6,4.4,0,.4,0],[0,4,7,0,.6,0],[2.4,1.3,4.6,0,.3,0],[0,7,9,0,.2,0],[-1,2,8,0,.7,0],[0,2.2,7.4,0,.6,0]]
+             :[[0,2.2,7.6,-2.4,1.6,0],[-.4,1.7,5.4,-2.3,1.3,0],[2.6,4.4,7.4,-2.6,1.2,0],[3.6,1.5,5,-2,1.1,0],[0,7.5,9.5,-3.2,.8,0],[-2,2.4,8,-3.4,1.4,0],[0,2.2,7.6,-2.6,1.6,0]];
+const POSE=[[.25,1.4],[.05,.2],[.4,1.6],[.85,1.3],[.15,2.6],[.5,.9],[.25,1.4]];
+const secs=[...document.querySelectorAll('[data-s]')];let tops=[];const measure=()=>{tops=secs.map(s=>s.getBoundingClientRect().top+scrollY)};
+function at(){const y=scrollY+innerHeight*.5;let i=0;while(i<tops.length-1&&y>=tops[i+1])i++;const a=tops[i],b=tops[i+1]??a+innerHeight;let k=Math.min(1,Math.max(0,((y-a)/(b-a)-.5)/.5));k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return [i,Math.min(i+1,secs.length-1),k]}
+const rs=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();measure()};addEventListener('resize',rs);rs();addEventListener('load',measure);new ResizeObserver(measure).observe(document.body);
+let mx=0,my=0;if(!small)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+/* ---------- panel scenes ---------- */
+const panels=[];
+function panel(id,setup){const host=document.getElementById(id),el=host.querySelector('canvas');let r;try{r=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));r.setClearColor(0,0);r.outputColorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(34,1,.1,80);s.add(new THREE.HemisphereLight(0xfff0dd,0x2a2450,1.2));const d=new THREE.DirectionalLight(0xffe0b0,1.5);d.position.set(3,6,5);s.add(d);
+  const P={r,s,c,vis:false,rot:0,drag:0,tick:()=>{}};setup(P);
+  let down=false,px=0;el.addEventListener('pointerdown',e=>{down=true;px=e.clientX});addEventListener('pointerup',()=>down=false);el.addEventListener('pointermove',e=>{if(!down)return;P.drag+=(e.clientX-px)*.012;px=e.clientX});
+  new IntersectionObserver(es=>{P.vis=es[0].isIntersecting},{rootMargin:'80px'}).observe(el);
+  const sz=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix()};new ResizeObserver(sz).observe(el);sz();panels.push(P)}
+/* 1 body with highlighted region */
+panel('scBody',P=>{const f=makeFigure();P.s.add(f.g);const pl=new THREE.Mesh(new THREE.CircleGeometry(1.6,64),new THREE.MeshBasicMaterial({map:GT,color:TUR,transparent:true,opacity:.3,depthWrite:false}));pl.rotation.x=-Math.PI/2;P.s.add(pl);
+  const orb=cols.map((c,k)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(1.25+k*.18,.012,8,120),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.7}));P.s.add(m);return m});
+  P.c.position.set(0,1.6,6);const look=V(0,1.1,0);const FOC={knee:[0,1.25,4.4,0,1],back:[0,1.6,4,0,1.5],neck:[0,2.6,3.4,0,2.4],shoulder:[.6,2.4,3.6,0,2.2]};
+  P.tick=t=>{f.setHi(REG[VN.area]);f.update(.08+Math.sin(t*.8)*.06,.15,t);f.g.rotation.y=P.drag+Math.sin(t*.3)*.3;const F=FOC[VN.area];P.c.position.lerp(V(F[0],F[1],F[2]),.05);look.lerp(V(F[3],F[4],0),.05);P.c.lookAt(look);
+    orb.forEach((m,k)=>{m.position.copy(look);m.rotation.set(Math.PI/2+Math.sin(t*.5+k)*.5,t*(.3+k*.15),k);m.scale.setScalar(VN.area==='knee'||VN.area==='neck'?.55:.8)})}});
+/* 2 home visit map */
+panel('scMap',P=>{const g=new THREE.Group();P.s.add(g);const grid=new THREE.GridHelper(16,32,0x4a4170,0x332c55);g.add(grid);
+  const land=new THREE.Mesh(new THREE.CircleGeometry(7.5,80),new THREE.MeshBasicMaterial({color:0x251f40,transparent:true,opacity:.9}));land.rotation.x=-Math.PI/2;land.position.y=-.01;g.add(land);
+  const pins={};Object.entries(VN.PL).forEach(([n,[x,z]])=>{const h=n==='Ghatkopar'?1.2:.35;const m=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,h,12),new THREE.MeshStandardMaterial({color:n==='Ghatkopar'?TUR:0xf3effa,emissive:n==='Ghatkopar'?0x553a00:0x222,roughness:.5}));m.position.set(x,h/2,z);g.add(m);
+    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:n==='Ghatkopar'?TUR:0xf3effa,transparent:true,opacity:.6,depthWrite:false,blending:THREE.AdditiveBlending}));s.position.set(x,h+.1,z);s.scale.setScalar(.8);g.add(s);pins[n]=s;
+    const lc=document.createElement('canvas');lc.width=256;lc.height=64;const cx=lc.getContext('2d');cx.font='600 30px Figtree, sans-serif';cx.fillStyle='rgba(243,239,250,.85)';cx.fillText(n,4,42);const tx=new THREE.CanvasTexture(lc);tx.colorSpace=THREE.SRGBColorSpace;const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));lb.scale.set(1.6,.4,1);lb.position.set(x+.9,h+.35,z);g.add(lb)});
+  let lines=[],vans=[];
+  function draw(){lines.forEach(l=>g.remove(l));vans.forEach(v=>g.remove(v));lines=[];vans=[];VN.TH.forEach((t,i)=>{const pts=[V(0,.06,0)];t.v.forEach(v=>{const[x,z]=VN.PL[v[0]];pts.push(V(x,.06,z))});if(pts.length<2)return;
+    const cur=new THREE.CatmullRomCurve3(pts.map((p,j)=>p.clone().add(V(0,0,0))),false,'catmullrom',.2);const tube=new THREE.Mesh(new THREE.TubeGeometry(cur,80,.035,6,false),new THREE.MeshBasicMaterial({color:new THREE.Color(t.h)}));g.add(tube);lines.push(tube);
+    const van=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),new THREE.MeshBasicMaterial({color:new THREE.Color(t.h)}));van.userData={cur,o:i*.3};const hl=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:new THREE.Color(t.h),transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));hl.scale.setScalar(.9);van.add(hl);g.add(van);vans.push(van)})}
+  draw();addEventListener('vn:route',()=>{draw();const a=document.getElementById('area').value;pins[a].userData.flash=1});
+  P.c.position.set(0,9,9.5);P.c.lookAt(0,0,-1.4);
+  P.tick=t=>{g.rotation.y=P.drag+Math.sin(t*.2)*.15;g.position.z=1.2;vans.forEach(v=>{const u=((t*.06+v.userData.o)%1);v.position.copy(v.userData.cur.getPointAt(u));v.position.y=.14});
+    Object.values(pins).forEach(s=>{const f=s.userData.flash||0;s.scale.setScalar(.8+f*2.4+Math.sin(t*3)*.05);if(f)s.userData.flash=Math.max(0,f-.012)})}});
+/* 3 sit to stand with knee angle */
+panel('scLeg',P=>{const f=makeFigure();P.s.add(f.g);f.setHi(['kl','kr']);
+  const chair=new THREE.Group();const cm=new THREE.MeshStandardMaterial({color:0x4a4170,roughness:.7});const seat=new THREE.Mesh(new THREE.BoxGeometry(.9,.08,.8),cm);seat.position.set(0,.98,-.55);chair.add(seat);[[-.4,-.2],[.4,-.2],[-.4,-.9],[.4,-.9]].forEach(([x,z])=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.06,.98,.06),cm);l.position.set(x,.49,z);chair.add(l)});P.s.add(chair);
+  /* arc showing the knee bend */
+  let arc=null;const am=new THREE.MeshBasicMaterial({color:TUR,transparent:true,opacity:.8,side:THREE.DoubleSide});
+  P.c.position.set(4.6,1.6,2.6);P.c.lookAt(0,1,0);
+  P.tick=t=>{const fl=VN.flex||85;const amp=(fl-85)/45;const s=.3+.62*(.5-.5*Math.cos(t*1.4))*(.45+.55*amp);f.update(s,.7*s+.2,t);f.g.rotation.y=P.drag-.2;chair.rotation.y=f.g.rotation.y;
+    const ang=Math.PI-(.45*Math.PI*(.4+.6*amp))*(.5-.5*Math.cos(t*1.4));if(arc){f.g.remove(arc);arc.geometry.dispose()}arc=new THREE.Mesh(new THREE.RingGeometry(.22,.26,32,1,0,Math.max(.05,Math.PI-ang)),am);const kp=pose(s,0).kr;arc.position.copy(kp);arc.rotation.y=Math.PI/2;f.g.add(arc)}});
+/* 4 network towers */
+panel('scNet',P=>{const g=new THREE.Group();P.s.add(g);const base=new THREE.Mesh(new THREE.CircleGeometry(4.4,80),new THREE.MeshBasicMaterial({map:GT,color:LAV,transparent:true,opacity:.35,depthWrite:false}));base.rotation.x=-Math.PI/2;g.add(base);
+  const T=VN.CITY.map((c,i)=>{const a=i/VN.CITY.length*Math.PI*2;const r=i===0?0:2.6;const m=new THREE.Mesh(new THREE.CylinderGeometry(.28,.32,1,24),new THREE.MeshStandardMaterial({color:i===0?TUR:[SAGE,LAV][i%2],roughness:.4,emissive:i===0?0x553a00:0x1c1838}));m.position.set(Math.cos(a)*r,0,Math.sin(a)*r);g.add(m);
+    const cap=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:i===0?TUR:[SAGE,LAV][i%2],transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));cap.scale.setScalar(1.1);g.add(cap);
+    const lc=document.createElement('canvas');lc.width=256;lc.height=64;const cx=lc.getContext('2d');cx.font='600 30px Figtree, sans-serif';cx.fillStyle='rgba(243,239,250,.85)';cx.textAlign='center';cx.fillText(c[0],128,42);const tx=new THREE.CanvasTexture(lc);tx.colorSpace=THREE.SRGBColorSpace;const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));lb.scale.set(1.6,.4,1);g.add(lb);return{m,cap,lb,c,h:.01}});
+  /* links from Mumbai */
+  const lm=new THREE.LineBasicMaterial({color:0xf3effa,transparent:true,opacity:.25});const links=T.slice(1).map(o=>{const geo=new THREE.BufferGeometry().setFromPoints([V(0,.05,0),o.m.position.clone().setY(.05)]);const l=new THREE.Line(geo,lm);g.add(l);return l});
+  P.c.position.set(0,6.4,8.4);P.c.lookAt(0,1.2,0);
+  P.tick=t=>{const yi=VN.year-2026;g.rotation.y=P.drag+t*.12;T.forEach((o,i)=>{const n=o.c[1][yi];const target=n?.25+n*.13:.01;o.h+=(target-o.h)*.08;o.m.scale.y=o.h;o.m.position.y=o.h/2;o.m.visible=o.h>.03;o.cap.position.set(o.m.position.x,o.h+.1,o.m.position.z);o.cap.material.opacity=n?.6+Math.sin(t*3+i)*.25:0;o.lb.position.set(o.m.position.x,o.h+.55,o.m.position.z);o.lb.material.opacity=n?1:0;if(i>0)links[i-1].visible=!!n})}});
+/* ---------- loop ---------- */
+let vis=true;document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis){last=performance.now();loop()}});
+let last=performance.now(),t=0,sq=.25,arm=1.4;const cp=V(0,2.2,7.6),cl=V(-2.4,1.6,0);
+fig.setHi([]);addEventListener('vn:area',()=>fig.setHi(REG[VN.area]));
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)t+=dt;
+  const [A,B,k]=at(),a=KF[A],b=KF[B];const p=a.map((v,i)=>v+(b[i]-v)*k);const f=reduce?1:1-Math.pow(.03,dt);
+  cp.x+=(p[0]+mx*1.2-cp.x)*f;cp.y+=(p[1]-my*.8-cp.y)*f;cp.z+=(p[2]-cp.z)*f;cl.x+=(p[3]-cl.x)*f;cl.y+=(p[4]-cl.y)*f;cl.z+=(p[5]-cl.z)*f;cam.position.copy(cp);cam.lookAt(cl);
+  const pa=POSE[A],pb=POSE[B];const ts=pa[0]+(pb[0]-pa[0])*k,ta=pa[1]+(pb[1]-pa[1])*k;sq+=(ts-sq)*f;arm+=(ta-arm)*f;
+  const breath=Math.sin(t*1.1)*.05;fig.update(Math.max(0,sq+breath),arm+breath*2,t);fig.g.position.x=(A===0&&B===0)||small?0:0;fig.g.rotation.y=Math.sin(t*.25)*.5+mx*.4;
+  if(A===1||B===1)fig.setHi(REG[VN.area]);else if(A===3||B===3)fig.setHi(['kl','kr']);else fig.setHi([]);
+  ring.scale.setScalar(1+Math.sin(t*1.2)*.05);
+  /* ribbons spiral around the figure, opening wider as the patient recovers */
+  const open=A>=4?1.5:1;rib.forEach(pts=>{const {k:kk,seed}=pts.userData;const arr=pts.geometry.attributes.position.array;for(let i=0;i<NP;i++){const s=seed[i];const u=(s[0]+t*(.04+kk*.012))%1;const ang=u*Math.PI*2*3+kk*2.1;const rad=(1.1+kk*.28+Math.sin(u*12+t)*.12)*open+s[1]*.25;arr[i*3]=Math.cos(ang)*rad;arr[i*3+1]=.1+u*3.2+Math.sin(t+s[2]*6)*.05;arr[i*3+2]=Math.sin(ang)*rad}pts.geometry.attributes.position.needsUpdate=true});
+  motes.rotation.y=t*.01;motes.position.y=Math.sin(t*.2)*.3;
+  const gx=small?0:FX;fig.g.position.x=0;scene.position.x+=(((A===0||B===0)&&!small?0:0)-scene.position.x)*f;
+  R.render(scene,cam);
+  panels.forEach(P=>{if(P.vis){P.tick(t);P.r.render(P.s,P.c)}})}
+function loop(){if(!vis)return;requestAnimationFrame(n=>{frame(n);loop()})}loop();
+}
+</script>
+</body>
+</html>
