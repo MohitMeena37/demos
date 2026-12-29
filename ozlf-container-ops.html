@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>OZLF Container Ops, a demo for Harish Arora</title>
+<meta name="theme-color" content="#eceff1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23ff6a13'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,700;75..150,800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceff1;--ink:#101820;--mute:rgba(16,24,32,.68);--faint:rgba(16,24,32,.44);--line:rgba(16,24,32,.12);--or:#ff6a13;--bl:#1d5fbf;--gr:#2e9e6a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:Karla,system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(236,239,241,.96),rgba(236,239,241,.78) 42%,rgba(236,239,241,.04) 72%)}
+@media (max-width:820px){.veil{background:linear-gradient(180deg,rgba(236,239,241,.5),rgba(236,239,241,.84) 34%,rgba(236,239,241,.96) 60%)}h1,h2,.sub,.hero p,.eb{text-shadow:0 1px 12px rgba(236,239,241,.95)}}
+.fore{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;perspective:900px}
+main{position:relative;z-index:2}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:Anybody,system-ui,sans-serif;font-weight:800;font-stretch:118%;letter-spacing:-.02em;line-height:.98}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.pn{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:6px;box-shadow:0 24px 50px -28px rgba(16,24,32,.35)}
+@supports (backdrop-filter:blur(8px)){@media (min-width:821px){.pn{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(255,255,255,.76)}}}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:linear-gradient(rgba(236,239,241,.95),rgba(236,239,241,0))}
+.lg{font-family:Anybody;font-weight:800;font-stretch:130%;font-size:20px;text-decoration:none;white-space:nowrap}.lg span{color:var(--or)}
+.top small{font-size:12px;color:var(--mute);text-align:right}
+@media (max-width:820px){.lg{font-size:16px}.top small{max-width:42%;line-height:1.3}}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px}
+.hero .k{font-size:15px;color:var(--or);font-weight:700}
+.hero h1{font-size:clamp(38px,5.4vw,78px);max-width:13ch;margin-top:12px}
+.hero p{margin-top:18px;max-width:46ch;color:var(--mute);font-size:clamp(16px,1.4vw,19px)}
+.go{display:inline-flex;align-self:flex-start;margin-top:26px;padding:14px 24px;border-radius:4px;background:var(--or);color:#fff;font-weight:700;text-decoration:none;min-height:48px;align-items:center}
+section.blk{padding:clamp(80px,12vw,140px) 0}
+.eb{font-size:15px;color:var(--or);font-weight:700;margin-bottom:12px}
+.blk h2{font-size:clamp(32px,4.4vw,60px);max-width:16ch}
+.sub{margin-top:14px;color:var(--mute);max-width:56ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:32px;overflow:hidden}
+.grid2>div{min-width:0}
+.side{padding:22px;border-right:1px solid var(--line)}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line)}}
+.sc{position:relative;height:440px;touch-action:pan-y;background:linear-gradient(180deg,rgba(29,95,191,.05),rgba(255,255,255,0))}
+.sc canvas{display:block;width:100%;height:100%}
+.sc .tag{position:absolute;left:18px;top:14px;font-size:13px;color:var(--mute);pointer-events:none;max-width:80%}
+.sc .hint{position:absolute;right:18px;bottom:12px;font-size:12px;color:var(--faint);pointer-events:none}
+@media (max-width:900px){.sc{height:330px}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--line);font-size:14px;background:#fff}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.lbl{font-size:13px;color:var(--mute);margin:16px 0 8px}
+input[type=range]{width:100%;accent-color:#ff6a13;height:32px}
+.rows{display:grid;gap:6px;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:15px;padding:9px 12px;border-radius:4px;background:#f3f5f6}
+.row.t{background:var(--ink);color:#fff;font-weight:700}
+.btn{min-height:46px;padding:0 20px;border-radius:4px;font-weight:700;background:var(--or);color:#fff}
+.note{font-size:12px;color:var(--faint);margin-top:10px}
+.jobs{display:grid;gap:5px;margin-top:12px;max-height:260px;overflow:auto}
+.jb{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:4px;background:#f3f5f6;font-size:14px;animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.jb em{font-style:normal;font-family:Anybody;font-weight:800;font-stretch:110%;font-size:15px;color:var(--bl)}
+.jb small{display:block;font-size:12px;color:var(--mute)}
+.jb .st{font-size:12px;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.jb .st.u{border-color:var(--or);color:var(--or)}.jb .st.l{border-color:var(--gr);color:var(--gr)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.kp div{padding:10px;border-radius:4px;background:#f3f5f6}.kp small{display:block;font-size:12px;color:var(--mute)}.kp b{font-family:Anybody;font-weight:800;font-stretch:110%;font-size:26px;line-height:1.1}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.idea{padding:24px}.idea h3{font-size:24px}.idea p{margin-top:8px;font-size:15px;color:var(--mute)}
+@media (max-width:760px){.ideas{grid-template-columns:minmax(0,1fr)}}
+.dream{margin-top:52px;font-family:Anybody;font-weight:700;font-stretch:105%;font-size:clamp(24px,3.2vw,42px);line-height:1.1;max-width:24ch}
+.team{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:start}
+.team ul{list-style:none;padding:6px 22px}.team li{padding:14px 0;border-top:1px solid var(--line)}.team li:first-child{border-top:0}
+.team li b{display:block;font-weight:700}.team li span{font-size:14px;color:var(--mute)}
+.offer{padding:28px;border-radius:6px;background:var(--or);color:#fff}.offer h3{font-size:28px}.offer p{margin-top:10px}
+@media (max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+footer{position:relative;z-index:2;padding:30px 0 60px;font-size:12px;color:var(--faint)}
+.fcard{position:absolute;left:0;top:0;width:240px;padding:14px 16px;border-radius:6px;background:rgba(255,255,255,.75);border:1px solid rgba(16,24,32,.08);filter:blur(4px);opacity:.75;box-shadow:0 30px 60px rgba(16,24,32,.12)}
+.fcard small{font-size:12px;color:var(--mute)}.fcard b{display:block;font-family:Anybody;font-weight:800;font-size:17px}.fcard strong{display:block;font-family:Anybody;font-weight:800;font-size:22px;color:var(--or)}
+@media (max-width:820px){.fcard{width:165px;padding:10px;filter:blur(3px);opacity:.55}.fcard b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.fore{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="fore" id="fore" aria-hidden="true"></div>
+<header class="top"><a class="lg" href="#top">OZLF <span>CONTAINER OPS</span></a><small>Demo for Harish Arora</small></header>
+<main id="top">
+<section class="hero wrap" data-s="0">
+  <p class="k">Container loading and unloading, Australia wide</p>
+  <h1>Every container, every crew, every city on one screen</h1>
+  <p>A working version of the operations system OZ Labour Force needs as it grows past 600 staff and five cities into the international market. Clients book and price a job in a minute, crews are sent to the nearest site, and every container is tracked from doors open to invoice. The yard behind this page is live.</p>
+  <a class="go" href="#quote">Price a container</a>
+</section>
+
+<section class="blk" id="quote" data-s="1">
+  <div class="wrap">
+    <p class="eb">Client booking</p>
+    <h2>A container priced and booked in a minute</h2>
+    <p class="sub">Clients pick the container, the load and the carton count. The crew size, time on site and price are worked out from your own productivity rates, and the job lands on the roster.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <p class="lbl" style="margin-top:0">Container</p>
+        <div class="chips" id="cont"></div>
+        <p class="lbl">Load</p>
+        <div class="chips" id="load"></div>
+        <p class="lbl">Cartons <b id="cv">1,800</b></p>
+        <input type="range" id="cartons" min="200" max="4000" step="100" value="1800" aria-label="Carton count">
+        <div class="rows" id="q"></div>
+        <div style="margin-top:12px"><button class="btn" id="bk">Book this crew</button></div>
+        <p class="note" id="qNote">Sample rates in AUD.</p>
+      </div>
+      <div><div class="sc" id="scBox"><canvas aria-hidden="true"></canvas><span class="tag" id="bTag">40 ft container, loose cartons</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="jobs" data-s="2">
+  <div class="wrap">
+    <p class="eb">Live roster</p>
+    <h2>Five cities, every crew, today</h2>
+    <p class="sub">Every job and crew across Brisbane, Sydney, Melbourne, Adelaide and Perth. An urgent job goes to the nearest free crew in that city, and the client is told who is coming.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <div class="kp"><div><small>Jobs today</small><b id="jt">0</b></div><div><small>Crews on site</small><b id="cs">0</b></div><div><small>Staff working</small><b id="sw">0</b></div></div>
+        <div class="chips" id="city" style="margin-top:12px"></div>
+        <div style="margin-top:10px"><button class="btn" id="urg">Add an urgent job</button></div>
+        <div class="jobs" id="jl"></div>
+      </div>
+      <div><div class="sc" id="scMap"><canvas aria-hidden="true"></canvas><span class="tag" id="mTag">Jobs by city</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="job" data-s="3">
+  <div class="wrap">
+    <p class="eb">On the job</p>
+    <h2>Doors open to invoice, with proof</h2>
+    <p class="sub">The team leader logs start, cartons and any damage photos from a phone. The client watches progress live, and the timesheet becomes the invoice the moment the doors close.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <p class="lbl" style="margin-top:0">Time on site <b id="tv">0 min</b></p>
+        <input type="range" id="time" min="0" max="150" step="5" value="45" aria-label="Minutes on site">
+        <div class="kp"><div><small>Cartons out</small><b id="co">0</b></div><div><small>Per hour</small><b id="ph">0</b></div><div><small>Damage photos</small><b id="dp">0</b></div></div>
+        <div class="rows" id="inv"></div>
+      </div>
+      <div><div class="sc" id="scUnload"><canvas aria-hidden="true"></canvas><span class="tag" id="uTag">Unloading, container MSKU 482113</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" data-s="4">
+  <div class="wrap">
+    <p class="eb">After that</p>
+    <h2>Bigger things we would build with you</h2>
+    <div class="ideas">
+      <div class="idea pn"><h3>Crew app</h3><p>Shifts, site inductions, check in by location and payslips on every worker's phone.</p></div>
+      <div class="idea pn"><h3>Client portal</h3><p>Warehouses book, track and download proof of every job, with monthly volume reports.</p></div>
+      <div class="idea pn"><h3>Safety and compliance</h3><p>Inductions, incident reports and licences tracked for every worker and site.</p></div>
+      <div class="idea pn"><h3>Ready for new countries</h3><p>Currencies, award rates and languages set per country as OZLF goes international.</p></div>
+    </div>
+    <p class="dream">Picture OZLF in 2030, the labour partner every port and warehouse calls first, in Australia and beyond.</p>
+  </div>
+</section>
+
+<section class="blk" id="team" data-s="5">
+  <div class="wrap">
+    <p class="eb">Who builds it</p>
+    <h2>A whole team for the salary of one developer</h2>
+    <div class="team">
+      <ul class="pn">
+        <li><b>Our CTO, an IIT Roorkee graduate</b><span>Designs the system and writes the code himself.</span></li>
+        <li><b>Design</b><span>Screens a team leader can use with gloves on, and a portal clients enjoy.</span></li>
+        <li><b>Development</b><span>Booking, rostering, job tracking, timesheets, invoicing and the crew app.</span></li>
+        <li><b>Testing</b><span>Every flow tested on site phones before rollout, city by city.</span></li>
+        <li><b>Security</b><span>Worker and client data protected under Australian privacy law.</span></li>
+      </ul>
+      <div class="offer"><h3>We stay as your tech team for years</h3><p>You own the system and the code. You run the crews, we build and run the technology with you, working in your hours.</p><p>Reply yes on LinkedIn and we will send the plan with prices.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Demo made by The Beyond Horizon for Harish Arora. Rates, jobs, crews and figures are sample data.</div></footer>
+
+<script>
+window.OZ={cont:'40',load:'loose',cartons:1800,city:'BNE',time:45};
+const $=id=>document.getElementById(id),emit=n=>dispatchEvent(new CustomEvent(n));
+const CT={'20':['20 ft',1],'40':['40 ft',1.8],'40hc':['40 ft high cube',2]};const LD={loose:['Loose cartons',1],pal:['Palletised',.35],mix:['Mixed',.7]};
+const aud=v=>'A$'+Math.round(v).toLocaleString('en-AU');
+function chips(id,obj,key,lab,cb){const el=$(id);el.innerHTML=Object.keys(obj).map(k=>`<button data-k="${k}" aria-pressed="${OZ[key]===k}">${lab(obj[k])}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;OZ[key]=b.dataset.k;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));cb()}}
+function renderQ(){const c=OZ.cartons,l=LD[OZ.load][1];const crew=c>2500?4:c>1200?3:2;const perHr=crew*(OZ.load==='pal'?320:190);const hrs=Math.max(1,c*l/perHr*(OZ.load==='pal'?.35:1));const price=Math.max(280,hrs*crew*62+120);
+  $('cv').textContent=c.toLocaleString('en-AU');$('q').innerHTML=`<div class="row"><span>Crew</span><b>${crew} unloaders</b></div><div class="row"><span>Time on site</span><b>${hrs.toFixed(1)} hours</b></div><div class="row"><span>Rate from your productivity data</span><b>${Math.round(perHr/crew)} cartons a person an hour</b></div><div class="row t"><span>Price, GST excluded</span><span>${aud(price)}</span></div>`;$('bTag').textContent=`${CT[OZ.cont][0]} container, ${LD[OZ.load][0].toLowerCase()}, ${c.toLocaleString('en-AU')} cartons`;OZ.crew=crew;emit('oz:q')}
+chips('cont',CT,'cont',v=>v[0],renderQ);chips('load',LD,'load',v=>v[0],renderQ);$('cartons').addEventListener('input',e=>{OZ.cartons=+e.target.value;renderQ()});
+$('bk').onclick=()=>{$('qNote').textContent=`Booked for 7:00 tomorrow. A crew of ${OZ.crew} is rostered and the team leader's name is sent to the client.`};
+const CI={BNE:['Brisbane',[3.1,-.6]],SYD:['Sydney',[3.3,.6]],MEL:['Melbourne',[2.3,1.4]],ADL:['Adelaide',[1.1,1.0]],PER:['Perth',[-3.4,.6]]};OZ.CI=CI;
+const SITES={BNE:['Larapinta DC','Eagle Farm','Port of Brisbane'],SYD:['Moorebank','Eastern Creek','Port Botany'],MEL:['Truganina','Dandenong South','Laverton North'],ADL:['Gillman','Wingfield'],PER:['Kewdale','Hazelmere']};
+let JOBS=[];let jn=0;const seed=()=>{Object.keys(CI).forEach(k=>{const n=k==='BNE'||k==='SYD'||k==='MEL'?5:3;for(let i=0;i<n;i++)JOBS.push({c:k,site:SITES[k][i%SITES[k].length],ct:['20 ft','40 ft','40 HC'][(i+jn)%3],crew:2+(i%3),t:String(6+i*2).padStart(2,'0')+':00',st:i<2?'l':'s',u:false});jn++})};seed();OZ.JOBS=JOBS;
+function renderJ(){const live=JOBS.filter(j=>j.st==='l');$('jt').textContent=JOBS.length;$('cs').textContent=live.length;$('sw').textContent=JOBS.reduce((a,j)=>a+j.crew,0)*3;
+  $('city').innerHTML=Object.keys(CI).map(k=>`<button data-k="${k}" aria-pressed="${OZ.city===k}">${CI[k][0]}</button>`).join('');
+  $('jl').innerHTML=JOBS.filter(j=>j.c===OZ.city).slice().reverse().map(j=>`<div class="jb"><em>${j.t}</em><span>${j.site}, ${j.ct}<small>Crew of ${j.crew}${j.u?', sent from the nearest free crew':''}</small></span><span class="st ${j.u?'u':j.st==='l'?'l':''}">${j.u?'Urgent':j.st==='l'?'On site':'Scheduled'}</span></div>`).join('');$('mTag').textContent=`${JOBS.length} jobs today, ${CI[OZ.city][0]} selected`;emit('oz:j')}
+$('city').onclick=e=>{const b=e.target.closest('button');if(!b)return;OZ.city=b.dataset.k;renderJ()};
+$('urg').onclick=()=>{const k=OZ.city;JOBS.push({c:k,site:SITES[k][jn%SITES[k].length],ct:'40 HC',crew:3,t:'Now',st:'l',u:true});jn++;renderJ();emit('oz:urg')};
+function renderT(){const t=OZ.time=+$('time').value;const total=2200;const rate=880;const out=Math.min(total,Math.round(t/60*rate));const done=out>=total;$('tv').textContent=t+' min';$('co').textContent=out.toLocaleString('en-AU');$('ph').textContent=t?Math.round(out/(t/60)):0;$('dp').textContent=t>60?2:t>20?1:0;
+  const hrs=Math.max(.5,t/60);$('inv').innerHTML=`<div class="row"><span>Crew of 3, ${hrs.toFixed(2)} hours</span><b>${aud(hrs*3*62)}</b></div><div class="row"><span>Status</span><b>${done?'Doors closed, invoice sent to client':out?out+' of '+total+' cartons out':'Waiting for doors open'}</b></div>`;$('uTag').textContent=`Container MSKU 482113, ${Math.round(out/total*100)}% unloaded`;OZ.frac=out/total;emit('oz:t')}
+$('time').addEventListener('input',renderT);
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const fo=$('fore'),sm=matchMedia('(max-width:820px)').matches;
+  const C=[['Port Botany','40 HC, crew of 3','On site'],['Booked','Truganina, 7:00','A$742'],['Today','Staff working','231'],['Kewdale','Cartons an hour','880'],['Invoice','Sent at doors close','A$558']].slice(0,sm?3:5);
+  const D=[{s:'l',y:.3,k:1.5,r:-5},{s:'r',y:.85,k:1.7,r:4},{s:'l',y:1.45,k:1.6,r:3},{s:'r',y:1.95,k:1.4,r:-4},{s:'l',y:2.4,k:1.8,r:-3}];
+  const E=C.map((c,i)=>{const d=document.createElement('div');d.className='fcard';d.innerHTML=`<small>${c[0]}</small><b>${c[1]}</b><strong>${c[2]}</strong>`;fo.appendChild(d);return{d,o:D[i]}});
+  let mx=0;if(!sm)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+  (function t(){const vh=innerHeight,vw=innerWidth,cw=sm?165:240,sh=sm?40:Math.max(80,Math.min(130,(vw-1200)/2+40)),lp=vh*2.6;E.forEach(({d,o})=>{let y=(o.y*vh-scrollY*o.k)%lp;if(y<0)y+=lp;y-=vh*.55;const x=o.s==='l'?sh-cw:vw-sh;d.style.transform=`translate3d(${x+mx*30*o.k}px,${y}px,0) rotateY(${o.s==='l'?32:-32}deg) rotateZ(${o.r}deg)`});requestAnimationFrame(t)})();})();
+renderQ();renderJ();renderT();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const small=matchMedia('(max-width:820px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const BG=0xeceff1;const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const CC=[0x1d5fbf,0xff6a13,0x2e9e6a,0xb23a3a,0x6b7480,0xe0a72a];
+const texCache={};function corrTex(hex){if(texCache[hex])return texCache[hex];const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');const col=new THREE.Color(hex);x.fillStyle='#'+col.getHexString();x.fillRect(0,0,256,64);for(let i=0;i<256;i+=8){x.fillStyle='rgba(0,0,0,.16)';x.fillRect(i,0,3,64);x.fillStyle='rgba(255,255,255,.08)';x.fillRect(i+4,0,2,64)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;texCache[hex]=t;return t}
+function container(hex,len=2.4,open=false){const g=new THREE.Group();const H=1.04,W=.97;const m=new THREE.MeshStandardMaterial({map:corrTex(hex),roughness:.7,metalness:.2});m.map.repeat.set(len/1.2,1);
+  if(!open){const b=new THREE.Mesh(new THREE.BoxGeometry(len,H,W),m);b.position.y=H/2;g.add(b)}else{const mk=(w,h,d,x,y,z)=>{const p=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);p.position.set(x,y,z);g.add(p)};mk(len,.04,W,0,.02,0);mk(len,.04,W,0,H,0);mk(len,H,.04,0,H/2,W/2);mk(len,H,.04,0,H/2,-W/2);mk(.04,H,W,-len/2,H/2,0);
+    [-1,1].forEach(s=>{const d=new THREE.Mesh(new THREE.BoxGeometry(.04,H,W/2),m);d.geometry.translate(0,0,s*W/4);d.position.set(len/2,H/2,s*W/2*.0+s*W/2);d.rotation.y=s*-1.9;d.position.z=s*W/2;g.add(d)})}
+  const frame=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(len,H,W)),new THREE.LineBasicMaterial({color:0x111111,transparent:true,opacity:.25}));frame.position.y=H/2;g.add(frame);return g}
+const cartonM=new THREE.MeshStandardMaterial({color:0xc69c6d,roughness:.85});const cartonG=new THREE.BoxGeometry(.18,.14,.16);
+const cv=document.getElementById('bg');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,powerPreference:'high-performance'})}catch(e){cv.style.display='none'}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.4:1.75));R.outputColorSpace=THREE.SRGBColorSpace;R.setClearColor(BG,1);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(BG,18,52);
+const cam=new THREE.PerspectiveCamera(small?50:38,1,.1,120);
+scene.add(new THREE.HemisphereLight(0xffffff,0xb8c2c8,1.3));const sun=new THREE.DirectionalLight(0xfff4e0,2);sun.position.set(-6,10,6);scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({color:0xcfd5d9,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-1.5;scene.add(ground);
+const lines=new THREE.GridHelper(80,40,0xb9c1c6,0xc6cdd1);lines.position.y=-1.49;scene.add(lines);
+/* container stacks */
+const yard=new THREE.Group();yard.position.y=-1.5;if(!small)yard.position.x=3;scene.add(yard);const stacks=[];
+for(let r=0;r<(small?3:5);r++)for(let c=0;c<(small?4:6);c++){const h=1+((r*7+c*3)%4);for(let k=0;k<h;k++){const ct=container(CC[(r+c+k)%6]);ct.position.set(-9+c*2.7,k*1.06,-4-r*1.3);yard.add(ct);stacks.push(ct)}}
+/* gantry crane */
+const gm=new THREE.MeshStandardMaterial({color:0xff6a13,roughness:.5});const gantry=new THREE.Group();[[-4.5,-2],[4.5,-2],[-4.5,-9],[4.5,-9]].forEach(([x,z])=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.3,7,.3),gm);l.position.set(x,3.5,z);gantry.add(l)});[[-2],[-9]].forEach(([z])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(9.3,.4,.4),gm);b.position.set(0,7,z);gantry.add(b)});const trolley=new THREE.Mesh(new THREE.BoxGeometry(.8,.4,7.4),gm);trolley.position.set(0,6.7,-5.5);gantry.add(trolley);
+const spreader=container(0x1d5fbf);spreader.position.set(0,3,-5.5);gantry.add(spreader);const cable=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1,4),new THREE.MeshBasicMaterial({color:0x333333}));gantry.add(cable);gantry.position.set(small?-2:1.4,-1.5,0);scene.add(gantry);
+/* foreground unloading scene: open container, roller conveyor, cartons */
+const fg=new THREE.Group();fg.position.set(0,-1.5,2.6);scene.add(fg);const oc=container(0xff6a13,2.4,true);fg.add(oc);
+const roller=new THREE.Mesh(new THREE.BoxGeometry(3.2,.06,.42),new THREE.MeshStandardMaterial({color:0x9aa3aa,metalness:.6,roughness:.3}));roller.position.set(2.9,.35,0);fg.add(roller);
+const NC=small?14:24;const flow=[...Array(NC)].map((_,i)=>{const m=new THREE.Mesh(cartonG,cartonM);m.userData={u:i/NC};fg.add(m);return m});
+const pallet=new THREE.Group();const pal=new THREE.Mesh(new THREE.BoxGeometry(.9,.1,.9),new THREE.MeshStandardMaterial({color:0xb98a55}));pallet.add(pal);pallet.position.set(4.8,.05,0);fg.add(pallet);const palC=[];for(let i=0;i<30;i++){const m=new THREE.Mesh(cartonG,cartonM);m.position.set(-.3+(i%4)*.2,.17+Math.floor(i/16)*.15,-.3+Math.floor((i%16)/4)*.18);m.visible=false;pallet.add(m);palC.push(m)}
+const fork=new THREE.Group();const fb=new THREE.Mesh(new THREE.BoxGeometry(.9,.6,.6),new THREE.MeshStandardMaterial({color:0xe0a72a,roughness:.5}));fb.position.y=.4;fork.add(fb);const mast=new THREE.Mesh(new THREE.BoxGeometry(.08,1.4,.5),new THREE.MeshStandardMaterial({color:0x333333}));mast.position.set(.5,.7,0);fork.add(mast);fork.position.set(6.4,0,1.2);fg.add(fork);
+const KF=small?[[0,3.4,14,0,0,-1],[3,2,9,3,-.4,2],[-4,6,12,-2,0,-3],[2,3,8,3,-.6,2.6],[6,5,14,0,0,-2],[0,3.4,14,0,0,-1]]
+             :[[0,3.2,13,-4.6,.4,-1],[4,2,9.6,.6,-.4,1.6],[-5,6,12,-6.4,0,-3],[2.6,2.6,8.6,.4,-.4,2.4],[6,4.6,14,-3,0,-2],[0,3.2,13,-4.8,.4,-1]];
+const secs=[...document.querySelectorAll('section[data-s]')];let tops=[];const measure=()=>{tops=secs.map(s=>s.getBoundingClientRect().top+scrollY)};
+function at(){const y=scrollY+innerHeight*.5;let i=0;while(i<tops.length-1&&y>=tops[i+1])i++;const a=tops[i],b=tops[i+1]??a+innerHeight;let k=Math.min(1,Math.max(0,((y-a)/(b-a)-.5)/.5));k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return [i,Math.min(i+1,secs.length-1),k]}
+const rs=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();measure()};addEventListener('resize',rs);rs();addEventListener('load',measure);new ResizeObserver(measure).observe(document.body);
+let mx=0,my=0;if(!small)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const panels=[];
+function panel(id,setup){const host=document.getElementById(id),el=host.querySelector('canvas');let r;try{r=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));r.setClearColor(0,0);r.outputColorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(34,1,.1,80);s.add(new THREE.HemisphereLight(0xffffff,0xb8c2c8,1.4));const d=new THREE.DirectionalLight(0xfff4e0,1.8);d.position.set(-3,6,5);s.add(d);
+  const P={r,s,c,vis:false,drag:0,tick:()=>{}};setup(P);
+  let down=false,px=0;el.addEventListener('pointerdown',e=>{down=true;px=e.clientX});addEventListener('pointerup',()=>down=false);el.addEventListener('pointermove',e=>{if(!down)return;P.drag+=(e.clientX-px)*.012;px=e.clientX});
+  new IntersectionObserver(es=>{P.vis=es[0].isIntersecting},{rootMargin:'80px'}).observe(el);
+  const sz=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix()};new ResizeObserver(sz).observe(el);sz();panels.push(P)}
+/* 1 the chosen container, cutaway with cartons and crew */
+panel('scBox',P=>{const g=new THREE.Group();P.s.add(g);let ct=null,cartons=null,crew=[];const crewM=new THREE.MeshStandardMaterial({color:0xff6a13});const hm=new THREE.MeshStandardMaterial({color:0xffd23f});
+  function build(){if(ct)g.remove(ct);if(cartons)g.remove(cartons);crew.forEach(c=>g.remove(c));crew=[];const len=OZ.cont==='20'?2.4:4.8;ct=container(0x1d5fbf,len,true);if(OZ.cont==='40hc')ct.scale.y=1.12;g.add(ct);
+    const n=Math.min(600,Math.round(OZ.cartons/(OZ.load==='pal'?12:6)));const pal=OZ.load==='pal';cartons=new THREE.InstancedMesh(pal?new THREE.BoxGeometry(.4,.5,.4):cartonG,cartonM,n);const M=new THREE.Matrix4();let i=0;const sx=pal?.42:.19,sy=pal?.52:.145,sz=pal?.42:.17;const nx=Math.floor((len-.1)/sx),ny=Math.floor(.98*(OZ.cont==='40hc'?1.12:1)/sy),nz=Math.floor(.9/sz);
+    for(let x=0;x<nx&&i<n;x++)for(let y=0;y<ny&&i<n;y++)for(let z=0;z<nz&&i<n;z++){M.makeTranslation(-len/2+.1+x*sx,.06+y*sy+sy/2,-.42+z*sz+sz/2);cartons.setMatrixAt(i++,M)}cartons.count=i;g.add(cartons);
+    for(let k=0;k<OZ.crew;k++){const p=new THREE.Group();const b=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.3,4,8),crewM);b.position.y=.3;p.add(b);const h=new THREE.Mesh(new THREE.SphereGeometry(.08,12,8),hm);h.position.y=.6;p.add(h);p.position.set(len/2+.4+(k%2)*.3,0,-.5+k*.32);g.add(p);crew.push(p)}g.position.x=-len*.15}
+  build();addEventListener('oz:q',build);P.c.position.set(4,3.2,5.4);P.c.lookAt(0,.4,0);
+  P.tick=t=>{g.rotation.y=P.drag-.5+Math.sin(t*.3)*.2;crew.forEach((p,i)=>p.position.y=Math.abs(Math.sin(t*3+i))*.04)}});
+/* 2 Australia with job pillars */
+panel('scMap',P=>{const g=new THREE.Group();P.s.add(g);const sh=new THREE.Shape();const pts=[[-4.2,-.4],[-3.4,-1.6],[-1.6,-2.2],[-.6,-2.6],[.4,-2.2],[1.4,-2.9],[2.2,-2.2],[3.2,-1.4],[3.8,-.2],[3.6,1.0],[2.6,1.8],[1.4,1.4],[.6,1.6],[-.6,1.0],[-2,1.4],[-3.6,1.0]];sh.moveTo(pts[0][0],-pts[0][1]);pts.slice(1).forEach(p=>sh.lineTo(p[0],-p[1]));sh.closePath();
+  const land=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.2,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:2}),new THREE.MeshStandardMaterial({color:0xe7d7b9,roughness:.9}));land.rotation.x=-Math.PI/2;g.add(land);
+  const tas=new THREE.Mesh(new THREE.CylinderGeometry(.35,.3,.22,8),new THREE.MeshStandardMaterial({color:0xe7d7b9}));tas.position.set(2.6,.11,2.3);g.add(tas);
+  const P2={};Object.entries(OZ.CI).forEach(([k,[n,[x,z]]])=>{const grp=new THREE.Group();grp.position.set(x,.26,z);g.add(grp);const stack=new THREE.Group();grp.add(stack);
+    const lc=document.createElement('canvas');lc.width=256;lc.height=64;const cx=lc.getContext('2d');cx.font='700 30px Karla, sans-serif';cx.fillStyle='#101820';cx.textAlign='center';cx.fillText(n,128,42);const tx=new THREE.CanvasTexture(lc);tx.colorSpace=THREE.SRGBColorSpace;const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));lb.scale.set(1.4,.35,1);grp.add(lb);P2[k]={stack,lb,n:0}});
+  const sync=()=>{Object.entries(P2).forEach(([k,o])=>{const jobs=OZ.JOBS.filter(j=>j.c===k);while(o.stack.children.length<jobs.length){const i=o.stack.children.length;const j=jobs[i];const c=container(j.u?0xff6a13:CC[i%6],.6);c.scale.set(1,.28,.32);c.position.y=i*.31;c.userData.drop=1;o.stack.add(c)}o.lb.position.y=jobs.length*.31+.4})};sync();addEventListener('oz:j',sync);
+  P.c.position.set(0,8.6,8.2);P.c.lookAt(0,0,.2);
+  P.tick=(t,dt)=>{g.rotation.y=P.drag+Math.sin(t*.15)*.12;Object.entries(P2).forEach(([k,o])=>{o.stack.children.forEach((c,i)=>{if(c.userData.drop>0)c.userData.drop=Math.max(0,c.userData.drop-dt*2);c.position.y=i*.31+c.userData.drop*2});o.stack.scale.setScalar(k===OZ.city?1.25:1)})}});
+/* 3 unloading progress */
+panel('scUnload',P=>{const g=new THREE.Group();P.s.add(g);const len=4.8;const ct=container(0xb23a3a,len,true);g.add(ct);const N=320;const inside=new THREE.InstancedMesh(cartonG,cartonM,N);const M=new THREE.Matrix4();const slots=[];for(let x=0;x<24&&slots.length<N;x++)for(let y=0;y<6;y++)for(let z=0;z<5;z++){if(slots.length>=N)break;slots.push(V(-len/2+.12+x*.19,.08+y*.145+.07,-.4+z*.17+.08))}slots.forEach((s,i)=>{M.makeTranslation(s.x,s.y,s.z);inside.setMatrixAt(i,M)});g.add(inside);
+  const outPal=[];for(let p=0;p<3;p++){const pl=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(.9,.1,.9),new THREE.MeshStandardMaterial({color:0xb98a55}));pl.add(b);pl.position.set(len/2+1.1,0.05,-1.1+p*1.1);g.add(pl);outPal.push(pl)}
+  const out=new THREE.InstancedMesh(cartonG,cartonM,N);out.count=0;g.add(out);const outSlots=[];for(let p=0;p<3;p++)for(let i=0;i<110;i++)outSlots.push(V(len/2+1.1-.3+(i%4)*.2,.17+Math.floor(i/16)*.15,-1.1+p*1.1-.3+Math.floor((i%16)/4)*.2));
+  P.c.position.set(5.4,3.6,5.6);P.c.lookAt(.6,.4,0);
+  P.tick=t=>{g.rotation.y=P.drag-.3;const f=OZ.frac||0;const gone=Math.round(f*N);inside.count=N-gone;out.count=gone;for(let i=0;i<gone;i++){const s=outSlots[i]||outSlots[outSlots.length-1];M.makeTranslation(s.x,s.y,s.z);out.setMatrixAt(i,M)}out.instanceMatrix.needsUpdate=true}});
+let vis=true;document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis){last=performance.now();loop()}});
+let last=performance.now(),t=0;const cp=V(0,3.2,13),cl=V(-4.6,.4,-1);
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)t+=dt;
+  const [A,B,k]=at(),a=KF[A],b=KF[B];const p=a.map((v,i)=>v+(b[i]-v)*k);const f=reduce?1:1-Math.pow(.03,dt);
+  cp.x+=(p[0]+mx*1.2-cp.x)*f;cp.y+=(p[1]-my*.8-cp.y)*f;cp.z+=(p[2]-cp.z)*f;cl.x+=(p[3]-cl.x)*f;cl.y+=(p[4]-cl.y)*f;cl.z+=(p[5]-cl.z)*f;cam.position.copy(cp);cam.lookAt(cl);
+  const cyc=(t*.08)%1;trolley.position.x=Math.sin(t*.2)*3;spreader.position.x=trolley.position.x;spreader.position.y=2.2+Math.abs(Math.sin(t*.4))*3.4;cable.position.set(spreader.position.x,(6.7+spreader.position.y+1)/2,-5.5);cable.scale.y=Math.max(.1,6.7-spreader.position.y-1);
+  flow.forEach(m=>{m.userData.u=(m.userData.u+dt*.18)%1;const u=m.userData.u;if(u<.25){m.position.set(.6+u*4,.12+.14*Math.floor(u*8)%3*0,0)}else{const v=(u-.25)/.75;m.position.set(1.6+v*3,.42,0)}m.rotation.y=0});
+  const n=Math.floor((t*1.5)%31);palC.forEach((m,i)=>m.visible=i<n);fork.position.x=6.4+Math.sin(t*.5)*.4;
+  R.render(scene,cam);panels.forEach(P=>{if(P.vis){P.tick(t,dt);P.r.render(P.s,P.c)}})}
+function loop(){if(!vis)return;requestAnimationFrame(n=>{frame(n);loop()})}loop();
+}
+</script>
+</body>
+</html>
