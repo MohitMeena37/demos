@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ZEMCO MEP Control, a demo for Eng. Ziad Abulaila</title>
+<meta name="theme-color" content="#0b1d33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ffd400'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1d33;--bg2:#10273f;--ink:#eef4fa;--mute:rgba(238,244,250,.72);--faint:rgba(238,244,250,.42);--line:rgba(238,244,250,.12);--el:#ffd400;--hv:#39c6f0;--pl:#3ddc84;--fi:#ff5a4d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(57,198,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(57,198,240,.05) 1px,transparent 1px);background-size:40px 40px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(11,29,51,.94),rgba(11,29,51,.6) 44%,rgba(11,29,51,.04) 72%)}
+@media (max-width:820px){.veil{background:linear-gradient(180deg,rgba(11,29,51,.45),rgba(11,29,51,.8) 34%,rgba(11,29,51,.94) 60%)}h1,h2,.sub,.hero p,.eb{text-shadow:0 2px 14px rgba(11,29,51,.95)}}
+.fore{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;perspective:900px}
+main{position:relative;z-index:2}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--el);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;letter-spacing:.005em;line-height:.98}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.pn{background:rgba(16,39,63,.84);border:1px solid var(--line);border-radius:10px}
+@supports (backdrop-filter:blur(8px)){@media (min-width:821px){.pn{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(16,39,63,.64)}}}
+@media (max-width:820px){.pn{background:rgba(16,39,63,.96)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:linear-gradient(rgba(11,29,51,.94),rgba(11,29,51,0))}
+.lg{font-family:"Barlow Condensed";font-weight:700;font-size:24px;text-decoration:none;white-space:nowrap;letter-spacing:.04em}.lg span{color:var(--el)}
+.top small{font-size:12px;color:var(--mute);text-align:right}
+@media (max-width:820px){.lg{font-size:19px}.top small{max-width:42%;line-height:1.3}}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px}
+.hero .k{font-size:15px;color:var(--el);font-weight:600}
+.hero h1{font-size:clamp(50px,7.6vw,112px);max-width:11ch;margin-top:10px}
+.hero p{margin-top:18px;max-width:46ch;color:var(--mute);font-size:clamp(16px,1.4vw,19px)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:6px}.legend span::before{content:"";width:18px;height:4px;border-radius:2px;background:var(--c)}
+.go{display:inline-flex;align-self:flex-start;margin-top:24px;padding:14px 24px;border-radius:6px;background:var(--el);color:#1a1400;font-weight:600;text-decoration:none;min-height:48px;align-items:center}
+section.blk{padding:clamp(80px,12vw,140px) 0}
+.eb{font-size:15px;color:var(--el);font-weight:600;margin-bottom:12px}
+.blk h2{font-size:clamp(40px,5.4vw,74px);max-width:15ch}
+.sub{margin-top:14px;color:var(--mute);max-width:58ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:32px;overflow:hidden}
+.grid2>div{min-width:0}
+.side{padding:22px;border-right:1px solid var(--line)}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line)}}
+.sc{position:relative;height:450px;touch-action:pan-y}
+.sc canvas{display:block;width:100%;height:100%}
+.sc .tag{position:absolute;left:18px;top:14px;font-size:13px;color:var(--mute);pointer-events:none;max-width:80%}
+.sc .hint{position:absolute;right:18px;bottom:12px;font-size:12px;color:var(--faint);pointer-events:none}
+@media (max-width:900px){.sc{height:340px}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);font-size:14px;display:flex;align-items:center;gap:8px}
+.chips button::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c,transparent)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:600;border-color:var(--ink)}
+.lbl{font-size:13px;color:var(--mute);margin:16px 0 8px}
+input[type=range]{width:100%;accent-color:#ffd400;height:32px}
+.rows{display:grid;gap:6px;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:15px;padding:8px 12px;border-radius:6px;background:rgba(11,29,51,.6)}
+.row b{font-weight:600}
+.row.t{background:var(--el);color:#1a1400;font-weight:600}
+.verdict{margin-top:12px;padding:12px 14px;border-radius:6px;font-size:15px;border:1px solid}
+.verdict.bad{background:rgba(255,90,77,.12);border-color:rgba(255,90,77,.5)}.verdict.ok{background:rgba(61,220,132,.1);border-color:rgba(61,220,132,.45)}
+.verdict b{font-weight:600}
+.grid{display:grid;grid-template-columns:70px repeat(5,minmax(0,1fr));gap:3px;margin-top:10px;font-size:12px}
+.grid div{padding:6px 4px;border-radius:3px;text-align:center;background:rgba(11,29,51,.6)}
+.grid .h{background:none;color:var(--mute)}
+.grid .c{color:#06121f;font-weight:600}
+.btn{min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;background:var(--el);color:#1a1400}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.kp div{padding:10px;border-radius:6px;background:rgba(11,29,51,.6)}.kp small{display:block;font-size:12px;color:var(--mute)}.kp b{font-family:"Barlow Condensed";font-size:30px;line-height:1}
+.ap{display:grid;gap:6px}
+.apb{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:6px;background:rgba(11,29,51,.6);min-height:56px;width:100%}
+.apb em{font-style:normal;font-family:"Barlow Condensed";font-size:22px;font-weight:700}
+.apb b{display:block;font-weight:600;font-size:15px}.apb small{font-size:12px;color:var(--mute)}
+.st{font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap;font-weight:600}
+.st.s0{background:rgba(238,244,250,.12)}.st.s1{background:rgba(255,212,0,.2);color:var(--el)}.st.s2{background:rgba(61,220,132,.18);color:var(--pl)}
+.note{font-size:12px;color:var(--faint);margin-top:10px}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.idea{padding:24px}.idea h3{font-size:30px}.idea p{margin-top:8px;font-size:15px;color:var(--mute)}
+@media (max-width:760px){.ideas{grid-template-columns:minmax(0,1fr)}}
+.dream{margin-top:52px;font-family:"Barlow Condensed";font-weight:600;font-size:clamp(30px,4vw,54px);line-height:1.02;max-width:22ch}
+.team{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:start}
+.team ul{list-style:none;padding:6px 22px}.team li{padding:14px 0;border-top:1px solid var(--line)}.team li:first-child{border-top:0}
+.team li b{display:block;font-weight:600}.team li span{font-size:14px;color:var(--mute)}
+.offer{padding:28px;border-radius:10px;background:var(--el);color:#1a1400}.offer h3{font-size:34px}.offer p{margin-top:10px}
+@media (max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+footer{position:relative;z-index:2;padding:30px 0 60px;font-size:12px;color:var(--faint)}
+.fcard{position:absolute;left:0;top:0;width:240px;padding:14px 16px;border-radius:10px;background:rgba(30,60,92,.55);border:1px solid rgba(238,244,250,.18);filter:blur(4px);opacity:.62}
+.fcard small{font-size:12px;color:var(--mute)}.fcard b{display:block;font-family:"Barlow Condensed";font-size:22px;line-height:1.05}.fcard strong{display:block;font-family:"Barlow Condensed";font-size:26px;color:var(--el)}
+@media (max-width:820px){.fcard{width:165px;padding:10px;filter:blur(3px);opacity:.48}.fcard b{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.fore{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="fore" id="fore" aria-hidden="true"></div>
+<header class="top"><a class="lg" href="#top">ZEMCO <span>MEP CONTROL</span></a><small>Demo for Eng. Ziad Abulaila</small></header>
+<main id="top">
+<section class="hero wrap" data-s="0">
+  <p class="k">Electromechanical works, priced and delivered on engineering</p>
+  <h1>Every bid realistic, every project finished</h1>
+  <p>A working version of the estimating and project control system ZEMCO needs. Bids are built up from real quantities and rates, takeover projects are tracked floor by floor, and every DEWA, DM and DCD approval is on one screen. The building behind this page shows its services live.</p>
+  <div class="legend"><span style="--c:var(--el)">Electrical</span><span style="--c:var(--hv)">HVAC</span><span style="--c:var(--pl)">Plumbing</span><span style="--c:var(--fi)">Fire fighting</span></div>
+  <a class="go" href="#bid">Check a bid</a>
+</section>
+
+<section class="blk" id="bid" data-s="1">
+  <div class="wrap">
+    <p class="eb">Bid check</p>
+    <h2>A price built on engineering, not guesswork</h2>
+    <p class="sub">You wrote that MEP prices must rest on sound engineering and financial study, because unrealistic bids end in stopped works and withdrawn subcontractors. Here the price builds itself from the building, and any bid below cost is flagged before it reaches the client.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <div class="chips" id="sys"></div>
+        <p class="lbl">Floors <b id="fv">12</b>, about 1,200 m² each</p>
+        <input type="range" id="floors" min="3" max="30" value="12" aria-label="Floors">
+        <div class="rows" id="cost"></div>
+        <p class="lbl">Lowest competing bid <b id="cbv">0%</b> of our cost</p>
+        <input type="range" id="cb" min="60" max="110" value="78" aria-label="Competing bid as percent of cost">
+        <div class="verdict" id="ver"></div>
+      </div>
+      <div><div class="sc" id="scBid"><canvas aria-hidden="true"></canvas><span class="tag" id="bTag">Cost build up against the lowest bid</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="take" data-s="2">
+  <div class="wrap">
+    <p class="eb">Takeover projects</p>
+    <h2>Pick up where the last subcontractor stopped</h2>
+    <p class="sub">When ZEMCO is called in to finish works another contractor left, the first job is knowing exactly what is done. Survey each floor once, then log progress daily, and the client and consultant see the same picture.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <div class="grid" id="grid"></div>
+        <div class="kp"><div><small>Overall complete</small><b id="pc">0%</b></div><div><small>Floors handed over</small><b id="ho">0</b></div><div><small>Forecast finish</small><b id="ff">-</b></div></div>
+        <div style="margin-top:12px"><button class="btn" id="log">Log today's site progress</button></div>
+        <p class="note">Sample project, 10 floors.</p>
+      </div>
+      <div><div class="sc" id="scTower"><canvas aria-hidden="true"></canvas><span class="tag" id="tTag">Completion by floor</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="noc" data-s="3">
+  <div class="wrap">
+    <p class="eb">Approvals</p>
+    <h2>Every authority approval on one screen</h2>
+    <p class="sub">Drawings, inspections and NOCs for each authority, with what is pending and who is chasing it. Tap one to move it forward and see how the handover date changes.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <div class="ap" id="ap"></div>
+        <p class="note" id="apNote">Sample approval stages.</p>
+      </div>
+      <div><div class="sc" id="scNoc"><canvas aria-hidden="true"></canvas><span class="tag" id="nTag">Approvals</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" data-s="4">
+  <div class="wrap">
+    <p class="eb">After that</p>
+    <h2>Bigger things we would build with you</h2>
+    <div class="ideas">
+      <div class="idea pn"><h3>Quantities from drawings</h3><p>Cable, duct and pipe lengths read from the drawings into the estimate, so a tender takes hours, not weeks.</p></div>
+      <div class="idea pn"><h3>Site app for foremen</h3><p>Daily progress, photos and manpower logged from site in Arabic, English, Hindi or Urdu.</p></div>
+      <div class="idea pn"><h3>Variations and FIDIC claims</h3><p>Every instruction, delay and variation recorded with the contract clause, ready for the claim.</p></div>
+      <div class="idea pn"><h3>Supplier and stock control</h3><p>Material requests, deliveries and site stock matched to the BOQ, so nothing is ordered twice.</p></div>
+    </div>
+    <p class="dream">Picture ZEMCO in 2030, the MEP contractor developers call first, because every bid holds and every project is handed over on time.</p>
+  </div>
+</section>
+
+<section class="blk" id="team" data-s="5">
+  <div class="wrap">
+    <p class="eb">Who builds it</p>
+    <h2>A whole team for the salary of one developer</h2>
+    <div class="team">
+      <ul class="pn">
+        <li><b>Our CTO, an IIT Roorkee graduate</b><span>Designs the system and writes the code himself.</span></li>
+        <li><b>Design</b><span>Screens for the office, the site and the client, in Arabic and English.</span></li>
+        <li><b>Development</b><span>Estimating, BOQ, progress tracking, approvals, documents and reports.</span></li>
+        <li><b>Testing</b><span>Every estimate checked against your past tenders before use.</span></li>
+        <li><b>Security</b><span>Tender prices and contracts protected, with access by role.</span></li>
+      </ul>
+      <div class="offer"><h3>We stay as your tech team for years</h3><p>You own the system and the code. You bring the engineering, we build and run the technology with you.</p><p>Reply yes on LinkedIn and we will send the plan with prices.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Demo made by The Beyond Horizon for Eng. Ziad Abulaila. Rates, quantities, projects and approvals are sample data.</div></footer>
+
+<script>
+window.ZM={sys:{el:true,hv:true,pl:true,fi:true},floors:12,cb:78};
+const $=id=>document.getElementById(id),emit=n=>dispatchEvent(new CustomEvent(n));
+const SY={el:['Electrical','#ffd400',265],hv:['HVAC','#39c6f0',310],pl:['Plumbing','#3ddc84',120],fi:['Fire fighting','#ff5a4d',95]};
+const aed=v=>'AED '+Math.round(v).toLocaleString('en-US');
+function renderBid(){$('sys').innerHTML=Object.keys(SY).map(k=>`<button data-k="${k}" style="--c:${SY[k][1]}" aria-pressed="${ZM.sys[k]}">${SY[k][0]}</button>`).join('');
+  const area=ZM.floors*1200;const sel=Object.keys(SY).filter(k=>ZM.sys[k]);const direct=sel.reduce((a,k)=>a+SY[k][2]*area,0);const mat=direct*.58,lab=direct*.3,eq=direct*.12;const oh=direct*.09,risk=direct*.05,prof=(direct+oh+risk)*.08;const cost=direct+oh+risk;const price=cost+prof;
+  ZM.parts=[mat,lab,eq,oh,risk,prof];ZM.price=price;ZM.cost=cost;
+  $('fv').textContent=ZM.floors;$('cost').innerHTML=`<div class="row"><span>Materials</span><b>${aed(mat)}</b></div><div class="row"><span>Labour</span><b>${aed(lab)}</b></div><div class="row"><span>Plant and equipment</span><b>${aed(eq)}</b></div><div class="row"><span>Site overhead 9%</span><b>${aed(oh)}</b></div><div class="row"><span>Risk and contingency 5%</span><b>${aed(risk)}</b></div><div class="row"><span>Margin 8%</span><b>${aed(prof)}</b></div><div class="row t"><span>Realistic price</span><span>${aed(price)}</span></div>`;
+  const cb=ZM.cb;$('cbv').textContent=cb+'%';const v=$('ver');if(cb<92){v.className='verdict bad';v.innerHTML=`<b>A bid of ${aed(cost*cb/100)} is ${100-cb}% below real cost.</b> At that price the works are likely to stop or the contractor to withdraw. Send the client the cost build up with your offer.`}else{v.className='verdict ok';v.innerHTML=`<b>A bid of ${aed(cost*cb/100)} covers the real cost.</b> Compete on programme and quality.`}
+  $('bTag').textContent=`${sel.length} systems, ${(area/1000).toFixed(1)}k m², price ${aed(price)}`;emit('zm:bid')}
+$('sys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;ZM.sys[k]=!ZM.sys[k];if(!Object.values(ZM.sys).some(Boolean))ZM.sys[k]=true;renderBid()};
+$('floors').addEventListener('input',e=>{ZM.floors=+e.target.value;renderBid()});$('cb').addEventListener('input',e=>{ZM.cb=+e.target.value;renderBid()});
+/* takeover */
+const SK=['el','hv','pl','fi','elv'];const SN={el:'Elec',hv:'HVAC',pl:'Plumb',fi:'Fire',elv:'ELV'};
+ZM.prog=Array.from({length:10},(_,f)=>SK.map((s,j)=>Math.max(0,Math.min(100,Math.round(95-f*11-j*6+((f*7+j*13)%15))))));
+const colr=p=>p>=100?'#3ddc84':p>=70?'#a6e36b':p>=40?'#ffd400':p>=15?'#ff9f43':'#ff5a4d';
+function renderTake(){$('grid').innerHTML='<div class="h">Floor</div>'+SK.map(s=>`<div class="h">${SN[s]}</div>`).join('')+ZM.prog.map((r,f)=>`<div class="h">${f===0?'Ground':'Level '+f}</div>`+r.map(p=>`<div class="c" style="background:${colr(p)}">${p}%</div>`).join('')).reverse().join('');
+  const all=ZM.prog.flat();const pc=Math.round(all.reduce((a,b)=>a+b,0)/all.length);$('pc').textContent=pc+'%';$('ho').textContent=ZM.prog.filter(r=>r.every(p=>p>=100)).length;const wk=Math.ceil((100-pc)/3.2);const d=new Date();d.setDate(d.getDate()+wk*7);$('ff').textContent=pc>=100?'Done':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});$('tTag').textContent=`${pc}% complete, ${ZM.prog.filter(r=>r.every(p=>p>=100)).length} floors handed over`;emit('zm:take')}
+$('log').onclick=()=>{ZM.prog=ZM.prog.map((r,f)=>r.map((p,j)=>Math.min(100,p+(p<100?Math.round(4+((f+j)%4)*2):0))));renderTake()};
+/* approvals */
+const AP=[['DEWA','Electrical load and connection','Load approved, meter inspection booked',1],['DCD','Civil Defence fire systems','Drawings approved, site test pending',1],['DM','Dubai Municipality building services','Completion inspection submitted',0],['DEWA','Water connection','Approved',2],['Consultant','Testing and commissioning','Witness tests on levels 1 to 6 done',1]];ZM.AP=AP;
+const STX=['Pending','In progress','Approved'];
+function renderAp(){$('ap').innerHTML=AP.map((a,i)=>`<button class="apb" data-i="${i}"><em>${a[0]}</em><span><b>${a[1]}</b><small>${a[2]}</small></span><span class="st s${a[3]}">${STX[a[3]]}</span></button>`).join('');const done=AP.filter(a=>a[3]===2).length;const d=new Date();d.setDate(d.getDate()+(AP.length-done)*9);$('nTag').textContent=`${done} of ${AP.length} approved, handover by ${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}`;emit('zm:ap')}
+$('ap').onclick=e=>{const b=e.target.closest('.apb');if(!b)return;const a=AP[+b.dataset.i];a[3]=(a[3]+1)%3;a[2]=a[3]===2?'Approved, certificate uploaded':a[3]===1?'Submitted, follow up booked':'Waiting for documents';renderAp()};
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const fo=$('fore'),sm=matchMedia('(max-width:820px)').matches;
+  const C=[['Bid check','Lowest bid','22% below cost'],['Takeover','Level 7, HVAC','64%'],['DCD','Fire systems','Site test Sunday'],['Estimate','12 floors, 4 systems','AED 11.6M'],['Site today','Manpower','86']].slice(0,sm?3:5);
+  const D=[{s:'l',y:.3,k:1.5,r:-5},{s:'r',y:.85,k:1.7,r:4},{s:'l',y:1.45,k:1.6,r:3},{s:'r',y:1.95,k:1.4,r:-4},{s:'l',y:2.4,k:1.8,r:-3}];
+  const E=C.map((c,i)=>{const d=document.createElement('div');d.className='fcard';d.innerHTML=`<small>${c[0]}</small><b>${c[1]}</b><strong>${c[2]}</strong>`;fo.appendChild(d);return{d,o:D[i]}});
+  let mx=0;if(!sm)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+  (function t(){const vh=innerHeight,vw=innerWidth,cw=sm?165:240,sh=sm?40:Math.max(80,Math.min(130,(vw-1200)/2+40)),lp=vh*2.6;E.forEach(({d,o})=>{let y=(o.y*vh-scrollY*o.k)%lp;if(y<0)y+=lp;y-=vh*.55;const x=o.s==='l'?sh-cw:vw-sh;d.style.transform=`translate3d(${x+mx*30*o.k}px,${y}px,0) rotateY(${o.s==='l'?32:-32}deg) rotateZ(${o.r}deg)`});requestAnimationFrame(t)})();})();
+renderBid();renderTake();renderAp();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const small=matchMedia('(max-width:820px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const BG=0x0b1d33;const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const C={el:0xffd400,hv:0x39c6f0,pl:0x3ddc84,fi:0xff5a4d};
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}const GT=glowTex();
+/* building with MEP risers and branches */
+function tower(floors=14,opt={}){const g=new THREE.Group();const H=.62;const slabM=new THREE.MeshStandardMaterial({color:0x2a4562,roughness:.7,transparent:true,opacity:opt.slabOp??.85});const glassM=new THREE.MeshStandardMaterial({color:0x6fa8d6,roughness:.1,metalness:.4,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false});
+  const slabs=[];for(let f=0;f<floors;f++){const s=new THREE.Mesh(new THREE.BoxGeometry(4,.08,3),slabM.clone());s.position.y=f*H;g.add(s);slabs.push(s);const gl=new THREE.Mesh(new THREE.BoxGeometry(4,H-.08,3),glassM);gl.position.y=f*H+H/2;g.add(gl);
+    const edges=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(4,.08,3)),new THREE.LineBasicMaterial({color:0x39c6f0,transparent:true,opacity:.35}));edges.position.y=f*H;g.add(edges)}
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(4,.1,3),slabM);roof.position.y=floors*H;g.add(roof);
+  const risers=[];const RX={el:[-1.6,-1.2],hv:[-1.1,-1.2],pl:[1.4,-1.2],fi:[1.7,-1.0]};const Hall=floors*H;
+  Object.entries(RX).forEach(([k,[x,z]])=>{const geo=k==='hv'?new THREE.BoxGeometry(.22,Hall,.22):k==='el'?new THREE.BoxGeometry(.16,Hall,.05):new THREE.CylinderGeometry(.06,.06,Hall,10);const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:C[k],roughness:.4,emissive:C[k],emissiveIntensity:.25}));m.position.set(x,Hall/2,z);g.add(m);risers.push({k,m,x,z})});
+  const branches=[];for(let f=0;f<floors;f++){Object.entries(RX).forEach(([k,[x,z]],j)=>{const y=f*H+H*.78-j*.05;const len=3.2-j*.3;const geo=k==='hv'?new THREE.BoxGeometry(.14,.1,len):new THREE.CylinderGeometry(.03,.03,len,6);const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:C[k],roughness:.4,emissive:C[k],emissiveIntensity:.2}));if(k!=='hv')m.rotation.x=Math.PI/2;m.position.set(x,y,z+len/2);g.add(m);branches.push({k,m,f})})}
+  /* flow particles in risers */
+  const N=small?120:260;const pg=new THREE.BufferGeometry();const pp=new Float32Array(N*3),pc=new Float32Array(N*3);const seeds=[];const keys=Object.keys(RX);for(let i=0;i<N;i++){const k=keys[i%4];seeds.push({k,u:Math.random(),v:.08+Math.random()*.12});const c=new THREE.Color(C[k]);pc[i*3]=c.r;pc[i*3+1]=c.g;pc[i*3+2]=c.b}
+  pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('color',new THREE.BufferAttribute(pc,3));const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.09,vertexColors:true,map:GT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));g.add(pts);
+  g.userData={slabs,risers,branches,H,floors,flow(dt){for(let i=0;i<N;i++){const s=seeds[i];s.u=(s.u+dt*s.v)%1;const [x,z]=RX[s.k];pp[i*3]=x;pp[i*3+1]=s.u*Hall;pp[i*3+2]=z+.12}pg.attributes.position.needsUpdate=true}};return g}
+const cv=document.getElementById('bg');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,powerPreference:'high-performance'})}catch(e){cv.style.display='none'}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.4:1.75));R.outputColorSpace=THREE.SRGBColorSpace;R.setClearColor(BG,1);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(BG,24,62);
+const cam=new THREE.PerspectiveCamera(small?50:38,1,.1,120);
+scene.add(new THREE.HemisphereLight(0xcfe6ff,0x0b1d33,1.1));const kl=new THREE.DirectionalLight(0xffffff,1.4);kl.position.set(5,10,6);scene.add(kl);
+const T=tower(16);T.position.y=-3;scene.add(T);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0x0e2440,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-3.05;scene.add(ground);
+const grid=new THREE.GridHelper(60,60,0x1f4a73,0x15365a);grid.position.y=-3.04;scene.add(grid);
+/* crane */
+const crane=new THREE.Group();const cm=new THREE.MeshStandardMaterial({color:0xffd400,roughness:.5});const mast=new THREE.Mesh(new THREE.BoxGeometry(.25,12,.25),cm);mast.position.y=3;crane.add(mast);const jib=new THREE.Mesh(new THREE.BoxGeometry(7,.2,.2),cm);jib.position.set(2,9,0);crane.add(jib);const cab=new THREE.Mesh(new THREE.BoxGeometry(.5,.4,.4),cm);cab.position.set(0,8.6,0);crane.add(cab);const cable=new THREE.Mesh(new THREE.CylinderGeometry(.01,.01,3,4),new THREE.MeshBasicMaterial({color:0xeef4fa}));cable.position.set(4,7.5,0);crane.add(cable);const load=new THREE.Mesh(new THREE.BoxGeometry(.5,.3,.3),new THREE.MeshStandardMaterial({color:0x39c6f0}));load.position.set(4,6,0);crane.add(load);crane.position.set(-4.4,-3,-2.4);scene.add(crane);
+const city=[];for(let i=0;i<(small?10:22);i++){const h=2+Math.random()*9;const b=new THREE.Mesh(new THREE.BoxGeometry(1.4+Math.random(),h,1.4+Math.random()),new THREE.MeshStandardMaterial({color:0x173556,roughness:.8}));const a=Math.random()*6.28,r=10+Math.random()*12;b.position.set(Math.cos(a)*r,-3+h/2,Math.sin(a)*r-6);scene.add(b);city.push(b)}
+const KF=small?[[0,4,16,0,3.2,0],[3,2,11,0,1.2,0],[-4,6,12,0,3,0],[0,9,14,0,4,0],[5,3,14,0,2.6,0],[0,4,16,0,3.2,0]]
+             :[[0,3.4,13.5,-4,2.6,0],[4,2,11.5,-1.6,1.2,0],[-4,6,12.5,-3.4,3,0],[0,9,14,-4,3.6,0],[6,3,14,-3,2.4,0],[0,3.6,16,-4.4,2.6,0]];
+const secs=[...document.querySelectorAll('section[data-s]')];let tops=[];const measure=()=>{tops=secs.map(s=>s.getBoundingClientRect().top+scrollY)};
+function at(){const y=scrollY+innerHeight*.5;let i=0;while(i<tops.length-1&&y>=tops[i+1])i++;const a=tops[i],b=tops[i+1]??a+innerHeight;let k=Math.min(1,Math.max(0,((y-a)/(b-a)-.5)/.5));k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return [i,Math.min(i+1,secs.length-1),k]}
+const rs=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();measure()};addEventListener('resize',rs);rs();addEventListener('load',measure);new ResizeObserver(measure).observe(document.body);
+let mx=0,my=0;if(!small)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const panels=[];
+function panel(id,setup){const host=document.getElementById(id),el=host.querySelector('canvas');let r;try{r=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));r.setClearColor(0,0);r.outputColorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(34,1,.1,80);s.add(new THREE.HemisphereLight(0xcfe6ff,0x0b1d33,1.3));const d=new THREE.DirectionalLight(0xffffff,1.4);d.position.set(4,8,6);s.add(d);
+  const P={r,s,c,vis:false,drag:0,tick:()=>{}};setup(P);
+  let down=false,px=0;el.addEventListener('pointerdown',e=>{down=true;px=e.clientX});addEventListener('pointerup',()=>down=false);el.addEventListener('pointermove',e=>{if(!down)return;P.drag+=(e.clientX-px)*.012;px=e.clientX});
+  new IntersectionObserver(es=>{P.vis=es[0].isIntersecting},{rootMargin:'80px'}).observe(el);
+  const sz=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix()};new ResizeObserver(sz).observe(el);sz();panels.push(P)}
+/* 1 cost stack vs competitor */
+panel('scBid',P=>{const g=new THREE.Group();P.s.add(g);const cols=[0x39c6f0,0x3ddc84,0x8fa6c0,0xffd400,0xff9f43,0xeef4fa];const parts=cols.map(c=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1.2,1,1.2),new THREE.MeshStandardMaterial({color:c,roughness:.4}));m.position.x=-.9;g.add(m);return m});
+  const bid=new THREE.Mesh(new THREE.BoxGeometry(1.2,1,1.2),new THREE.MeshStandardMaterial({color:0xff5a4d,roughness:.4,transparent:true,opacity:.9}));bid.position.x=.9;g.add(bid);
+  const line=new THREE.Mesh(new THREE.BoxGeometry(3.4,.02,1.4),new THREE.MeshBasicMaterial({color:0xeef4fa,transparent:true,opacity:.6}));g.add(line);
+  const lab=(txt)=>{const lc=document.createElement('canvas');lc.width=256;lc.height=64;const cx=lc.getContext('2d');cx.font='600 30px Barlow, sans-serif';cx.fillStyle='#eef4fa';cx.textAlign='center';cx.fillText(txt,128,42);const tx=new THREE.CanvasTexture(lc);tx.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));s.scale.set(1.4,.35,1);return s};
+  const l1=lab('Our price'),l2=lab('Lowest bid');l1.position.set(-.9,-.3,.8);l2.position.set(.9,-.3,.8);g.add(l1,l2);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(5,4),new THREE.MeshBasicMaterial({color:0x39c6f0,transparent:true,opacity:.06}));floor.rotation.x=-Math.PI/2;g.add(floor);
+  const hs=parts.map(()=>.1);let bh=.1;P.c.position.set(3.6,3.4,6);P.c.lookAt(0,1.6,0);
+  P.tick=t=>{g.rotation.y=P.drag+Math.sin(t*.3)*.3;const scale=4/Math.max(1,ZM.price);let y=0;(ZM.parts||[]).forEach((v,i)=>{const h=Math.max(.02,v*scale);hs[i]+=(h-hs[i])*.08;parts[i].scale.y=hs[i];parts[i].position.y=y+hs[i]/2;y+=hs[i]});const costH=(ZM.cost||0)*scale;const bH=costH*ZM.cb/100;bh+=(bH-bh)*.08;bid.scale.y=Math.max(.02,bh);bid.position.y=bh/2;bid.material.color.setHex(ZM.cb<92?0xff5a4d:0x3ddc84);line.position.y=costH;l1.position.y=y+.3;l2.position.y=bh+.3}});
+/* 2 tower coloured by completion */
+panel('scTower',P=>{const tw=tower(10,{slabOp:.95});tw.position.y=-3;P.s.add(tw);const {slabs,branches}=tw.userData;const col=new THREE.Color();
+  P.c.position.set(7,4,9);P.c.lookAt(0,0,0);
+  const pc=p=>p>=100?0x3ddc84:p>=70?0xa6e36b:p>=40?0xffd400:p>=15?0xff9f43:0xff5a4d;const keyIx={el:0,hv:1,pl:2,fi:3};
+  P.tick=(t,dt)=>{tw.rotation.y=P.drag+t*.12;tw.userData.flow(dt);ZM.prog.forEach((r,f)=>{const avg=r.reduce((a,b)=>a+b,0)/r.length;slabs[f].material.color.lerp(col.setHex(pc(avg)),.08)});branches.forEach(b=>{const p=ZM.prog[b.f][keyIx[b.k]];b.m.scale.y=b.k==='hv'?1:Math.max(.02,p/100);b.m.visible=p>2})}});
+/* 3 authority shields */
+panel('scNoc',P=>{const g=new THREE.Group();P.s.add(g);const shields=ZM.AP.map((a,i)=>{const grp=new THREE.Group();const sh=new THREE.Shape();sh.moveTo(0,.6);sh.quadraticCurveTo(.5,.55,.5,.2);sh.lineTo(.5,-.1);sh.quadraticCurveTo(.45,-.5,0,-.7);sh.quadraticCurveTo(-.45,-.5,-.5,-.1);sh.lineTo(-.5,.2);sh.quadraticCurveTo(-.5,.55,0,.6);
+    const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:2}),new THREE.MeshStandardMaterial({color:0x2a4562,roughness:.35,metalness:.5}));grp.add(m);
+    const lc=document.createElement('canvas');lc.width=256;lc.height=128;const cx=lc.getContext('2d');cx.font='700 54px "Barlow Condensed", sans-serif';cx.fillStyle='#eef4fa';cx.textAlign='center';cx.fillText(a[0],128,80);const tx=new THREE.CanvasTexture(lc);tx.colorSpace=THREE.SRGBColorSpace;const lb=new THREE.Mesh(new THREE.PlaneGeometry(.9,.45),new THREE.MeshBasicMaterial({map:tx,transparent:true}));lb.position.z=.17;grp.add(lb);
+    const lamp=new THREE.Mesh(new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:0xffffff}));lamp.position.set(0,-.38,.18);grp.add(lamp);const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.setScalar(.6);halo.position.copy(lamp.position);grp.add(halo);
+    const a2=i/ZM.AP.length*Math.PI*2;grp.position.set(Math.cos(a2)*1.9,0,Math.sin(a2)*1.9);grp.userData={lamp,halo,m,i,a:a2};g.add(grp);return grp});
+  const core=new THREE.Mesh(new THREE.CylinderGeometry(.6,.7,.3,40),new THREE.MeshStandardMaterial({color:0xffd400,roughness:.4,emissive:0x332a00}));core.position.y=-.8;g.add(core);
+  P.c.position.set(0,1.8,6);P.c.lookAt(0,0,0);
+  P.tick=t=>{shields.forEach(s=>{const aa=s.userData.a+t*.2+P.drag;s.position.x=Math.cos(aa)*1.9;s.position.z=Math.sin(aa)*1.9;const st=ZM.AP[s.userData.i][3];const c=st===2?0x3ddc84:st===1?0xffd400:0x8fa6c0;s.userData.lamp.material.color.setHex(c);s.userData.halo.material.color.setHex(c);s.userData.halo.material.opacity=.6+Math.sin(t*4+s.userData.i)*.3*(st===1?1:0);s.position.y=Math.sin(t+s.userData.i)*.08+(st===2?.25:0);s.lookAt(P.c.position.x,s.position.y,P.c.position.z)});const done=ZM.AP.filter(a=>a[3]===2).length;core.scale.y=.4+done/ZM.AP.length*2.2;core.position.y=-.8+core.scale.y*.15}});
+let vis=true;document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis){last=performance.now();loop()}});
+let last=performance.now(),t=0;const cp=V(0,3.6,16),cl=V(-4.2,2.6,0);
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)t+=dt;
+  const [A,B,k]=at(),a=KF[A],b=KF[B];const p=a.map((v,i)=>v+(b[i]-v)*k);const f=reduce?1:1-Math.pow(.03,dt);
+  cp.x+=(p[0]+mx*1.2-cp.x)*f;cp.y+=(p[1]-my*.8-cp.y)*f;cp.z+=(p[2]-cp.z)*f;cl.x+=(p[3]-cl.x)*f;cl.y+=(p[4]-cl.y)*f;cl.z+=(p[5]-cl.z)*f;cam.position.copy(cp);cam.lookAt(cl);
+  T.rotation.y=t*.06+(A+k)*.5;T.userData.flow(dt);crane.rotation.y=Math.sin(t*.2)*.6;load.position.y=6+Math.sin(t*.5)*1.2;cable.scale.y=(9-load.position.y)/3;cable.position.y=(9+load.position.y)/2;
+  R.render(scene,cam);panels.forEach(P=>{if(P.vis){P.tick(t,dt);P.r.render(P.s,P.c)}})}
+function loop(){if(!vis)return;requestAnimationFrame(n=>{frame(n);loop()})}loop();
+}
+</script>
+</body>
+</html>
