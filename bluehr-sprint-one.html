@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>BlueHR, sprint one, a demo for C K Wadhwa</title>
+<meta name="theme-color" content="#0a2a8a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231852D9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b0:#061a5c;--b1:#0a2a8a;--blue:#1852D9;--sky:#91b4fa;--ice:#e1ecff;--white:#fff;--mute:rgba(225,236,255,.72);--faint:rgba(225,236,255,.45);--line:rgba(225,236,255,.16);--green:#34d399;--amber:#fbbf24;--red:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--b0);color:var(--white);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+#org{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.fore{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;perspective:900px}
+main{position:relative;z-index:2}
+a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.gl{background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:22px}
+@supports (backdrop-filter:blur(8px)){@media (min-width:821px){.gl{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}}}
+@media (max-width:820px){.gl{background:rgba(10,42,138,.96)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 22px}
+.lg{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+.lg i{width:30px;height:30px;border-radius:9px;background:var(--white);color:var(--blue);display:grid;place-items:center;font-style:normal;font-size:15px}
+.sp{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:rgba(6,26,92,.5)}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px}
+.pill{display:inline-flex;gap:8px;align-items:center;width:max-content;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(145,180,250,.15);color:var(--sky)}
+.hero h1{font-size:clamp(44px,7.6vw,110px);max-width:11ch;margin-top:16px}
+.hero h1 span{color:var(--sky)}
+.hero p{margin-top:18px;max-width:46ch;color:var(--mute);font-size:clamp(16px,1.4vw,19px)}
+.vel{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.vel div{padding:14px 18px;border-radius:16px;min-width:150px}
+.vel strong{display:block;font-size:30px;letter-spacing:-.03em}
+.vel span{font-size:12px;color:var(--mute)}
+.go{display:inline-flex;align-self:flex-start;margin-top:24px;padding:14px 22px;border-radius:12px;background:var(--white);color:var(--blue);font-weight:700;text-decoration:none;min-height:48px;align-items:center}
+section.blk{padding:clamp(80px,12vw,140px) 0}
+.eb{font-size:13px;font-weight:700;color:var(--sky);margin-bottom:12px}
+.blk h2{font-size:clamp(34px,4.8vw,64px);max-width:15ch}
+.sub{margin-top:14px;color:var(--mute);max-width:56ch}
+/* matcher */
+.mw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);margin-top:32px}
+.jd{padding:20px;border-right:1px solid var(--line);min-width:0}
+.jd label{font-size:13px;color:var(--mute)}
+.jd textarea{display:block;width:100%;margin-top:6px;min-height:120px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(6,26,92,.55);resize:vertical;line-height:1.5}
+.qs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.qs button{padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;min-height:38px}
+.run{margin-top:12px;width:100%;min-height:50px;border-radius:14px;background:var(--white);color:var(--blue);font-weight:800}
+.m3{position:relative;height:230px;margin-top:14px;border-radius:16px;overflow:hidden;background:radial-gradient(60% 70% at 50% 55%,rgba(145,180,250,.2),rgba(6,26,92,0) 70%)}
+.m3 canvas{display:block;width:100%;height:100%}
+.rk{padding:20px;min-width:0}
+.cand{display:grid;grid-template-columns:40px minmax(0,1fr) 64px;gap:12px;align-items:center;padding:12px;border-radius:14px;background:rgba(6,26,92,.45);margin-bottom:8px;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--b0)}
+.cand b{display:block;font-size:15px;font-weight:700}
+.cand small{display:block;font-size:12px;color:var(--mute);line-height:1.4}
+.sc{text-align:right;font-weight:800;font-size:20px}
+.sc small{display:block;font-size:11px;font-weight:500;color:var(--mute)}
+.why{font-size:12px;color:var(--sky);margin-top:2px}
+@media (max-width:900px){.mw{grid-template-columns:minmax(0,1fr)}.jd{border-right:0;border-bottom:1px solid var(--line)}}
+/* payroll */
+.pw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);margin-top:32px}
+.pt{padding:16px;border-right:1px solid var(--line);min-width:0;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px}
+td{padding:10px 8px;border-top:1px solid var(--line)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--amber);font-weight:700}
+.ps{padding:20px}
+.seg{display:flex;padding:4px;border-radius:12px;background:rgba(6,26,92,.6);width:max-content}
+.seg button{padding:8px 14px;border-radius:9px;font-size:13px;font-weight:700;color:var(--mute);min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--white);color:var(--blue)}
+.tot{margin-top:16px}.tot div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.tot b{font-variant-numeric:tabular-nums}
+.file{margin-top:14px;padding:12px;border-radius:12px;background:rgba(52,211,153,.12);font-size:13px;font-family:ui-monospace,monospace;white-space:pre;overflow:auto;color:#c9f7e3}
+.gen{margin-top:12px;width:100%;min-height:48px;border-radius:12px;background:var(--white);color:var(--blue);font-weight:800}
+@media (max-width:900px){.pw{grid-template-columns:minmax(0,1fr)}.pt{border-right:0;border-bottom:1px solid var(--line)}}
+/* roadmap */
+.rw{margin-top:32px;padding:18px}
+.rt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.lane{background:rgba(6,26,92,.5);border-radius:14px;padding:10px;min-height:180px}
+.lane h4{font-size:12px;color:var(--mute);font-weight:700;padding:2px 4px 8px;display:flex;justify-content:space-between}
+.tk{padding:10px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line);margin-bottom:6px;font-size:13px;font-weight:600;transition:transform .4s}
+.tk small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.tk.mv{animation:mv .6s}@keyframes mv{0%{transform:translateX(-14px);border-color:var(--sky)}}
+@media (max-width:900px){.lanes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.lanes::-webkit-scrollbar{display:none}.lane{flex:0 0 72%;scroll-snap-align:start}}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.idea{padding:24px}.idea h3{font-size:21px;letter-spacing:-.02em}.idea p{margin-top:8px;font-size:14px;color:var(--mute)}
+@media (max-width:760px){.ideas{grid-template-columns:minmax(0,1fr)}}
+.dream{margin-top:52px;font-weight:800;font-size:clamp(26px,3.4vw,44px);letter-spacing:-.03em;line-height:1.12;max-width:22ch}
+.dream span{color:var(--sky)}
+.team{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:start}
+.team ul{list-style:none;padding:6px 22px}.team li{padding:14px 0;border-top:1px solid var(--line)}.team li:first-child{border-top:0}
+.team li b{display:block}.team li span{font-size:14px;color:var(--mute)}
+.offer{padding:28px;border-radius:22px;background:var(--white);color:var(--b0)}.offer h3{font-size:26px}.offer p{margin-top:10px;color:#334}
+@media (max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+footer{position:relative;z-index:2;padding:30px 0 60px;font-size:12px;color:var(--faint)}
+.fcard{position:absolute;left:0;top:0;width:260px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);filter:blur(4px);opacity:.7}
+.fcard small{font-size:12px;color:var(--mute)}.fcard b{display:block;font-size:16px}.fcard strong{display:block;font-size:24px;color:var(--sky)}
+@media (max-width:820px){.fcard{width:170px;padding:10px;filter:blur(3px);opacity:.55}.fcard strong{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.fore{display:none}}
+</style>
+</head>
+<body>
+<canvas id="org" aria-hidden="true"></canvas>
+<div class="fore" id="fore" aria-hidden="true"></div>
+<header class="top"><a class="lg" href="#top"><i>B</i>BlueHR</a><span class="sp">Sprint one demo</span></header>
+<main id="top">
+<section class="hero wrap" data-s="0">
+  <span class="pill">What a full team ships for BlueHR</span>
+  <h1>Your roadmap, shipped by a <span>whole team</span></h1>
+  <p>You are hiring Python and WordPress developers one at a time. This page shows what a full team ships in BlueHR's first sprint, with design, backend, frontend and testing working together. Every part below works, try it.</p>
+  <div class="vel"><div class="gl"><strong id="v1">4</strong><span>people on your product</span></div><div class="gl"><strong>2 weeks</strong><span>per sprint, demo every Friday</span></div><div class="gl"><strong>1</strong><span>salary</span></div></div>
+  <a class="go" href="#match">See sprint one</a>
+</section>
+
+<section class="blk" id="match" data-s="1">
+  <div class="wrap">
+    <p class="eb">Sprint one · Talent Bank</p>
+    <h2>Paste a job, get a ranked shortlist</h2>
+    <p class="sub">Your Talent Bank already holds the resumes. The matcher reads the job, scores every candidate on skills, years, location and notice period, and says why. Edit the job or pick a quick one, then run it.</p>
+    <div class="mw gl">
+      <div class="jd">
+        <label for="jdt">Job description</label>
+        <textarea id="jdt">Python backend developer, 3+ years, Django and REST APIs, PostgreSQL, remote from India, can join within 30 days.</textarea>
+        <div class="qs"><button data-q="0">WordPress developer</button><button data-q="1">HR executive, Dubai</button><button data-q="2">React frontend</button></div>
+        <button class="run" id="run">Find best matches</button>
+        <div class="m3"><canvas id="orbit" aria-hidden="true"></canvas></div>
+      </div>
+      <div class="rk" id="rk" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="pay" data-s="2">
+  <div class="wrap">
+    <p class="eb">Sprint one · Payroll</p>
+    <h2>Payroll that files itself in the UAE</h2>
+    <p class="sub">BlueHR already sells in the UAE. Timesheets and leave flow into payroll, the run is checked, and the WPS salary file your client's bank needs is generated in one click.</p>
+    <div class="pw gl">
+      <div class="pt"><table><thead><tr><th>Employee</th><th>Days</th><th>Leave</th><th class="n">Net pay</th><th>Check</th></tr></thead><tbody id="pr"></tbody></table></div>
+      <div class="ps">
+        <div class="seg" role="group" aria-label="Month"><button data-m="0" aria-pressed="false">November</button><button data-m="1" aria-pressed="true">December</button></div>
+        <div class="tot" id="tot"></div>
+        <button class="gen" id="gen">Generate WPS file</button>
+        <div class="file" id="file" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="road" data-s="3">
+  <div class="wrap">
+    <p class="eb">How we work</p>
+    <h2>One hire or a whole team, watch the board move</h2>
+    <p class="sub">Same backlog, same two weeks. Switch between one developer and our team and see how far the sprint gets.</p>
+    <div class="rw gl">
+      <div class="rt"><div class="seg" role="group" aria-label="Team size"><button data-t="1" aria-pressed="false">One developer</button><button data-t="4" aria-pressed="true">Our team</button></div><span style="font-size:13px;color:var(--mute)" id="rsum"></span></div>
+      <div class="lanes" id="lanes"></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" data-s="4">
+  <div class="wrap">
+    <p class="eb">After sprint one</p>
+    <h2>Bigger things we would build with you</h2>
+    <div class="ideas">
+      <div class="idea gl"><h3>Employee mobile app</h3><p>Clock in, apply leave and see payslips from the phone, with the background tracker data behind it.</p></div>
+      <div class="idea gl"><h3>Gulf compliance pack</h3><p>WPS, gratuity and visa expiry tracking built in, so UAE and Saudi clients pick BlueHR over global tools.</p></div>
+      <div class="idea gl"><h3>Recruiter marketplace</h3><p>Agencies pay to place candidates from the Talent Bank into client roles, a second revenue line.</p></div>
+      <div class="idea gl"><h3>Productivity insights</h3><p>Idle time and timesheets turned into team reports a manager actually reads every Monday.</p></div>
+    </div>
+    <p class="dream">Picture BlueHR in 2030, the HR system thousands of Gulf and Indian companies run on, <span>shipped every two weeks by a team that knows it inside out</span>.</p>
+  </div>
+</section>
+
+<section class="blk" id="team" data-s="5">
+  <div class="wrap">
+    <p class="eb">Who builds it</p>
+    <h2>A whole team for the salary of one developer</h2>
+    <div class="team">
+      <ul class="gl">
+        <li><b>Our CTO, an IIT Roorkee graduate</b><span>Owns the architecture and writes the code himself.</span></li>
+        <li><b>Python and WordPress</b><span>The two roles you are hiring for, plus frontend, on day one.</span></li>
+        <li><b>Design</b><span>Screens your clients' HR teams enjoy using.</span></li>
+        <li><b>Testing</b><span>Every release checked before it reaches a customer.</span></li>
+      </ul>
+      <div class="offer"><h3>We stay as your tech team for years</h3><p>You own the code. We work in your repo, your tools and your sprint rhythm, and grow with BlueHR.</p><p>Reply yes on LinkedIn and we will send the plan with prices.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Demo made by The Beyond Horizon for C K Wadhwa. Candidates, employees and amounts are sample data. Not affiliated with BlueHR.</div></footer>
+
+<script>
+const emit=(n,d)=>dispatchEvent(new CustomEvent(n,{detail:d}));
+window.BH={scores:[],team:4};
+const POOL=[
+ {n:'Aditi Rao',r:'Python developer, 4 yrs',k:['python','django','rest','postgresql','api'],loc:'Pune',np:15,c:'#91b4fa'},
+ {n:'Karan Mehta',r:'Backend engineer, 6 yrs',k:['python','fastapi','postgresql','aws','rest'],loc:'Jaipur',np:60,c:'#34d399'},
+ {n:'Sana Qureshi',r:'WordPress developer, 5 yrs',k:['wordpress','php','woocommerce','elementor','seo'],loc:'Delhi',np:30,c:'#fbbf24'},
+ {n:'Rahul Verma',r:'Full stack, 3 yrs',k:['python','django','react','mysql'],loc:'Remote',np:7,c:'#f472b6'},
+ {n:'Fatima Al Nuaimi',r:'HR executive, 4 yrs',k:['hr','payroll','wps','recruitment','uae','arabic'],loc:'Dubai',np:30,c:'#a78bfa'},
+ {n:'Vikram Singh',r:'React developer, 4 yrs',k:['react','typescript','nextjs','tailwind','api'],loc:'Bengaluru',np:30,c:'#60a5fa'},
+ {n:'Neha Joshi',r:'PHP and WordPress, 2 yrs',k:['wordpress','php','html','css'],loc:'Indore',np:0,c:'#fb923c'},
+ {n:'Omar Haddad',r:'HR manager, 8 yrs',k:['hr','uae','labour law','payroll','gratuity'],loc:'Abu Dhabi',np:60,c:'#2dd4bf'}
+];
+const QJ=['WordPress developer, 2+ years, WooCommerce and Elementor, SEO basics, PHP, can join immediately, remote India.','HR executive in Dubai, UAE payroll and WPS, recruitment, Arabic a plus, 3+ years, notice under 30 days.','React frontend developer, TypeScript and Next.js, Tailwind, 3+ years, consumes REST APIs, remote India.'];
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{document.getElementById('jdt').value=QJ[+b.dataset.q];run()});
+function run(){const jd=document.getElementById('jdt').value.toLowerCase();const yrs=+(jd.match(/(\d+)\+?\s*years?/)||[0,0])[1];const days=+(jd.match(/within (\d+)/)||[0,99])[1];const immediate=/immediate/.test(jd);
+  const res=POOL.map(p=>{const hit=p.k.filter(k=>jd.includes(k.split(' ')[0]));let s=hit.length/Math.max(3,Math.min(p.k.length,5))*70;const py=+(p.r.match(/(\d+) yrs/)||[0,0])[1];if(py>=yrs)s+=12;if((/remote|india/.test(jd)&&!/dubai|abu dhabi/.test(p.loc.toLowerCase()))||(/dubai|uae/.test(jd)&&/dubai|abu dhabi/i.test(p.loc)))s+=10;if(immediate?p.np<=15:p.np<=days)s+=8;
+    return {...p,s:Math.min(99,Math.round(s)),hit}}).sort((a,b)=>b.s-a.s);
+  BH.scores=res.map(r=>({n:r.n,s:r.s,c:r.c}));
+  document.getElementById('rk').innerHTML=res.slice(0,5).map((r,i)=>`<div class="cand" style="animation-delay:${i*.07}s"><span class="av" style="background:${r.c}">${r.n.split(' ').map(x=>x[0]).join('')}</span><span><b>${r.n}</b><small>${r.r} · ${r.loc} · ${r.np?r.np+' days notice':'can join now'}</small><span class="why">${r.hit.length?'Matches '+r.hit.slice(0,4).join(', '):'Few skill matches'}</span></span><span class="sc">${r.s}<small>match</small></span></div>`).join('');emit('bh:match')}
+document.getElementById('run').onclick=run;
+/* payroll */
+const EMP=[['Ahmed Khan','Ops lead',14500],['Priya Nair','Accountant',11200],['John Mathew','Sales',9800],['Layla Saeed','HR',12600],['Ravi Kumar','Driver',4200],['Maria Santos','Admin',6400]];
+const LV=[[0,1,0,2,0,0],[0,2,1,0,3,0]];let mo=1;
+function renderPay(){const lv=LV[mo];let gross=0,ded=0;document.getElementById('pr').innerHTML=EMP.map((e,i)=>{const days=(mo?31:30)-lv[i];const unpaid=i===4&&mo?1:0;const net=e[2]-(unpaid?e[2]/30:0);gross+=e[2];ded+=e[2]-net;return `<tr><td>${e[0]}<br><small style="color:var(--mute)">${e[1]}</small></td><td>${days}</td><td>${lv[i]}${unpaid?' (1 unpaid)':''}</td><td class="n">AED ${Math.round(net).toLocaleString('en-US')}</td><td class="${unpaid?'warn':'ok'}">${unpaid?'Review':'Ready'}</td></tr>`}).join('');
+  document.getElementById('tot').innerHTML=`<div><span>Gross</span><b>AED ${gross.toLocaleString('en-US')}</b></div><div><span>Deductions</span><b>AED ${Math.round(ded).toLocaleString('en-US')}</b></div><div><span>Net to bank</span><b>AED ${Math.round(gross-ded).toLocaleString('en-US')}</b></div><div><span>Employees</span><b>${EMP.length}</b></div>`;document.getElementById('file').hidden=true}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mo=+b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPay()});
+document.getElementById('gen').onclick=()=>{const f=document.getElementById('file');f.hidden=false;f.textContent=`EDR,EMP-0001,IBAN AE•• •••• 0123,${mo?'2026-12-01':'2026-11-01'},${mo?'2026-12-31':'2026-11-30'},${mo?31:30},14500.00,0.00,0\nEDR,EMP-0002,IBAN AE•• •••• 7654,...\n... ${EMP.length} records\nSCR,EMPLOYER-ID,BANK-CODE,2026-12-31,1200,${EMP.length},AED`;emit('bh:file')};
+/* roadmap */
+const TK=[['Talent Bank matcher','Backend'],['WPS file export','Backend'],['Leave calendar sync','Frontend'],['Payslip PDF redesign','Design'],['Tracker idle alerts','Backend'],['WordPress site speed','WordPress'],['Arabic interface','Frontend'],['Gratuity calculator','Backend']];
+const LN=['Backlog','In progress','In review','Shipped'];
+function renderRoad(){const n=BH.team;const done=n===4?6:2,rev=n===4?1:1,prog=n===4?1:1;
+  const st=TK.map((t,i)=>i<done?3:i<done+rev?2:i<done+rev+prog?1:0);
+  document.getElementById('lanes').innerHTML=LN.map((l,k)=>{const ts=TK.filter((t,i)=>st[i]===k);return `<div class="lane"><h4>${l}<span>${ts.length}</span></h4>${ts.map(t=>`<div class="tk mv">${t[0]}<small>${t[1]}</small></div>`).join('')}</div>`}).join('');
+  document.getElementById('rsum').textContent=n===4?'Our team: 6 of 8 shipped this sprint':'One developer: 2 of 8 shipped this sprint';emit('bh:team')}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{BH.team=+b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderRoad()});
+/* front */
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const f=document.getElementById('fore'),sm=matchMedia('(max-width:820px)').matches;
+  const C=[['Shortlist','Python developer','5 matches'],['Payroll','December run','Ready'],['Leave','Layla Saeed','Approved'],['Timesheet','Ops team','96%'],['Talent Bank','New resumes','+42']].slice(0,sm?3:5);
+  const D=[{s:'l',y:.3,k:1.5,r:-5},{s:'r',y:.85,k:1.7,r:4},{s:'l',y:1.45,k:1.6,r:3},{s:'r',y:1.95,k:1.4,r:-4},{s:'l',y:2.4,k:1.8,r:-3}];
+  const E=C.map((c,i)=>{const d=document.createElement('div');d.className='fcard';d.innerHTML=`<small>${c[0]}</small><b>${c[1]}</b><strong>${c[2]}</strong>`;f.appendChild(d);return{d,o:D[i]}});
+  let mx=0;if(!sm)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+  (function t(){const vh=innerHeight,vw=innerWidth,cw=sm?170:260,sh=sm?40:Math.max(80,Math.min(130,(vw-1200)/2+40)),lp=vh*2.6;E.forEach(({d,o})=>{let y=(o.y*vh-scrollY*o.k)%lp;if(y<0)y+=lp;y-=vh*.55;const x=o.s==='l'?sh-cw:vw-sh;d.style.transform=`translate3d(${x+mx*30*o.k}px,${y}px,0) rotateY(${o.s==='l'?32:-32}deg) rotateZ(${o.r}deg)`});requestAnimationFrame(t)})();})();
+run();renderPay();renderRoad();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js';
+const small=matchMedia('(max-width:820px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=document.getElementById('org');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,powerPreference:'high-performance'})}catch(e){cv.style.display='none'}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.4:1.75));R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const bgU={a:{value:new THREE.Color(0x0a2a8a)},b:{value:new THREE.Color(0x040f3a)}};
+const bg=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthWrite:false,uniforms:bgU,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.9999,1.0);}',fragmentShader:'uniform vec3 a,b;varying vec2 u;void main(){float d=distance(u,vec2(0.7,0.65));gl_FragColor=vec4(mix(a,b,smoothstep(0.0,0.9,d)),1.0);}'}));bg.frustumCulled=false;scene.add(bg);
+const cam=new THREE.PerspectiveCamera(small?50:38,1,.1,100);
+scene.add(new THREE.AmbientLight(0xc3d6fd,.7));const kl=new THREE.DirectionalLight(0xffffff,1.4);kl.position.set(5,8,8);scene.add(kl);
+const pl=new THREE.PointLight(0x91b4fa,30,30);pl.position.set(-4,3,4);scene.add(pl);
+/* employee tiles: rounded blocks that form an org, then a heatmap, then a payroll stack, then a board */
+const N=small?28:46;const tiles=[];
+const geo=new RoundedBoxGeometry(.62,.62,.16,3,.1);
+const COLS=[0x91b4fa,0x34d399,0xfbbf24,0xf472b6,0xa78bfa,0x60a5fa];
+for(let i=0;i<N;i++){const c=new THREE.Color(COLS[i%COLS.length]);const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.35,metalness:.05,emissive:c,emissiveIntensity:.25}));
+  const face=new THREE.Mesh(new THREE.CircleGeometry(.13,24),new THREE.MeshBasicMaterial({color:c}));face.position.set(-.15,.12,.085);m.add(face);
+  const ln=new THREE.Mesh(new THREE.PlaneGeometry(.34,.05),new THREE.MeshBasicMaterial({color:0xc3d6fd}));ln.position.set(.04,-.1,.085);m.add(ln);
+  const ln2=ln.clone();ln2.scale.x=.6;ln2.position.set(-.03,-.19,.085);m.add(ln2);
+  m.userData={i,c,r:Math.random(),p:Math.random()*6.28};m.position.set((Math.random()-.5)*20,(Math.random()-.5)*12,-6);scene.add(m);tiles.push(m)}
+/* connection lines for org state */
+const lineMat=new THREE.LineBasicMaterial({color:0x91b4fa,transparent:true,opacity:0});const lines=new THREE.LineSegments(new THREE.BufferGeometry(),lineMat);scene.add(lines);
+const lp=new Float32Array(N*6);lines.geometry.setAttribute('position',new THREE.BufferAttribute(lp,3));
+const OX=small?0:4.6;const OY=small?3.2:.6;
+function orgPos(i){/* tree: 1, 3, 9, rest */ if(i===0)return [OX,OY+2.2,0];const L1=3,L2=9;if(i<=L1){return [OX+(i-2)*1.9,OY+1.1,0]}if(i<=L1+L2){const k=i-L1-1;return [OX+(k-4)*.74,OY,0]}const k=i-L1-L2-1,cols=small?6:9;return [OX+((k%cols)-(cols-1)/2)*.74,OY-1.1-Math.floor(k/cols)*.74,0]}
+function parent(i){if(i===0)return -1;if(i<=3)return 0;if(i<=12)return 1+Math.floor((i-4)/3);return 4+((i-13)%9)}
+function target(s,i,t,m){const u=m.userData;
+  switch(s){
+    case 0:{const p=orgPos(i);return [p[0],p[1]+Math.sin(t+u.p)*.05,p[2],0,1]}
+    case 1:{/* matcher: candidates orbit a JD tile, closer = better */const sc=BH.scores;const k=i%Math.max(1,sc.length);const s0=sc[k]?sc[k].s:50;const a=i/N*Math.PI*2+t*.15;const rr=1.4+(100-s0)/100*(small?3.2:5.5)+(i>=sc.length?2:0);return [OX+Math.cos(a)*rr,Math.sin(a)*rr*.55,Math.sin(a*2)*.6-1,a,1]}
+    case 2:{/* payroll: stacked like a pile of payslips */const col=i%6,row=Math.floor(i/6);return [OX+(col-2.5)*1.2,-2.6+row*.26,-1+(col%2)*.3,0,.9]}
+    case 3:{/* board: four lanes, filled by team size */const lane=Math.min(3,Math.floor(i/(N/4)));const k=i%Math.floor(N/4);const shipped=BH.team===4;const ln=lane===3&&!shipped&&k>4?0:lane;return [OX+(ln-1.5)*2.4,2.4-k*.6*(small?.9:1),-2,0,lane===3?1.15:1]}
+    case 4:{const a=u.r*6.28;return [OX+Math.cos(a)*(3+u.r*5),(u.p/6.28-.5)*7,-4-u.r*4,a,1]}
+    default:{const p=orgPos(i);return [p[0],p[1]+1.5+Math.sin(t+u.p)*.05,-1,0,1]}
+  }}
+const secs=[...document.querySelectorAll('[data-s]')];let tops=[];const measure=()=>{tops=secs.map(s=>s.getBoundingClientRect().top+scrollY)};
+function at(){const y=scrollY+innerHeight*.5;let i=0;while(i<tops.length-1&&y>=tops[i+1])i++;const a=tops[i],b=tops[i+1]??a+innerHeight;let k=Math.min(1,Math.max(0,((y-a)/(b-a)-.5)/.5));k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return [i,Math.min(i+1,secs.length-1),k]}
+const OP=small?[.2,.25,.3,.3,.35,.35]:[.95,.55,.6,.6,.6,.9];
+const rs=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();measure()};addEventListener('resize',rs);rs();addEventListener('load',measure);new ResizeObserver(measure).observe(document.body);
+let mx=0,my=0;if(!small)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+/* panel orbit: JD core with candidate spheres by score */
+function mini(el){let r;try{r=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:true})}catch(e){return null}r.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));r.setClearColor(0,0);
+  const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(35,1,.1,60);c.position.set(0,3.2,7.5);c.lookAt(0,0,0);s.add(new THREE.AmbientLight(0xffffff,.8));const d=new THREE.DirectionalLight(0xffffff,1.2);d.position.set(3,5,5);s.add(d);
+  const o={r,s,c,vis:false};new IntersectionObserver(es=>{o.vis=es[0].isIntersecting},{rootMargin:'80px'}).observe(el);const sz=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix()};new ResizeObserver(sz).observe(el);sz();return o}
+const mo=mini(document.getElementById('orbit'));const balls=[];
+if(mo){const core=new THREE.Mesh(new RoundedBoxGeometry(1,1.2,.2,3,.12),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0x1852D9,emissiveIntensity:.25}));mo.s.add(core);mo.core=core;
+  for(let r=1;r<=3;r++){const ring=new THREE.Mesh(new THREE.RingGeometry(r*1.05-.01,r*1.05+.01,64),new THREE.MeshBasicMaterial({color:0x91b4fa,transparent:true,opacity:.3,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;mo.s.add(ring)}
+  for(let i=0;i<8;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.2,24,16),new THREE.MeshStandardMaterial({color:0xffffff}));mo.s.add(b);balls.push(b)}}
+let vis=true;document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis){last=performance.now();loop()}});
+let last=performance.now(),t=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)t+=dt;
+  const [A,B,k]=at();const f=reduce?1:1-Math.pow(.02,dt);const op=OP[A]+(OP[B]-OP[A])*k;
+  tiles.forEach((m,i)=>{const a=target(A,i,t,m),b=target(B,i,t,m);const p=a.map((v,j)=>v+(b[j]-v)*k);
+    m.position.x+=(p[0]-m.position.x)*f;m.position.y+=(p[1]-m.position.y)*f;m.position.z+=(p[2]-m.position.z)*f;m.rotation.z+=((A===1?Math.sin(t+i)*.2:0)-m.rotation.z)*f;m.rotation.y=mx*.3;
+    m.scale.setScalar(m.scale.x+(p[4]-m.scale.x)*f);m.material.opacity=op;m.material.transparent=op<.95;
+    m.children.forEach(ch=>{ch.material.transparent=true;ch.material.opacity=op})});
+  const orgW=(A===0?1-k:0)+(B===0?k:0)+(A===5?1-k:0)+(B===5?k:0);lineMat.opacity=.35*Math.min(1,orgW);
+  if(lineMat.opacity>.01){for(let i=0;i<N;i++){const pa=parent(i);const a=tiles[i].position,b=pa<0?a:tiles[pa].position;lp.set([a.x,a.y,a.z,b.x,b.y,b.z],i*6)}lines.geometry.attributes.position.needsUpdate=true}
+  cam.position.set(mx*1.2,-my*.8,small?16:14);cam.lookAt(0,0,0);
+  R.render(scene,cam);
+  if(mo&&mo.vis){const sc=BH.scores;balls.forEach((b,i)=>{const s=sc[i]?sc[i].s:40;const rr=.9+(100-s)/100*2.6;const a=i/8*Math.PI*2+t*.4;b.position.x+=(Math.cos(a)*rr-b.position.x)*.1;b.position.z+=(Math.sin(a)*rr-b.position.z)*.1;b.position.y=Math.sin(t*2+i)*.08;b.material.color.set(sc[i]?sc[i].c:'#ffffff');b.scale.setScalar(.7+s/100*.8)});mo.core.rotation.y=t*.6;mo.r.render(mo.s,mo.c)}
+}
+function loop(){if(!vis)return;requestAnimationFrame(n=>{frame(n);loop()})}loop();
+}
+</script>
+</body>
+</html>
