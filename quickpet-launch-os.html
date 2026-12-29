@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Quickpet Launch OS, a demo for Aman Kumar</title>
+<meta name="theme-color" content="#1f36c7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1f36c7;--bg2:#1a2ea8;--deep:#14238a;--ink:#ffffff;--mute:rgba(255,255,255,.76);--faint:rgba(255,255,255,.5);--line:rgba(255,255,255,.16);--sun:#ffd23f;--pink:#ff8fb1;--mint:#7ef0c4;--bad:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(31,54,199,.92),rgba(31,54,199,.55) 44%,rgba(31,54,199,0) 72%)}
+@media (max-width:820px){.veil{background:linear-gradient(180deg,rgba(31,54,199,.45),rgba(31,54,199,.78) 34%,rgba(31,54,199,.94) 60%)}h1,h2,.sub,.hero p,.eb{text-shadow:0 2px 14px rgba(20,35,138,.9)}}
+.fore{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;perspective:900px}
+main{position:relative;z-index:2}
+a{color:inherit}button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.02}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.pn{background:rgba(20,35,138,.82);border:1px solid var(--line);border-radius:28px}
+@supports (backdrop-filter:blur(8px)){@media (min-width:821px){.pn{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(20,35,138,.62)}}}
+@media (max-width:820px){.pn{background:rgba(20,35,138,.96)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:linear-gradient(rgba(31,54,199,.94),rgba(31,54,199,0))}
+.lg{font-family:Unbounded;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}.lg span{color:var(--sun)}
+.top small{font-size:12px;color:var(--mute);text-align:right}
+@media (max-width:820px){.lg{font-size:15px}.top small{max-width:40%;line-height:1.3}}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px}
+.hero .k{font-size:15px;color:var(--sun);font-weight:700}
+.hero h1{font-size:clamp(40px,6.6vw,96px);max-width:11ch;margin-top:14px}
+.hero p{margin-top:18px;max-width:46ch;color:var(--mute);font-size:clamp(16px,1.4vw,19px)}
+.count{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.count div{padding:10px 16px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid var(--line)}
+.count b{display:block;font-family:Unbounded;font-size:26px;color:var(--sun);line-height:1.1}.count small{font-size:12px;color:var(--mute)}
+.go{display:inline-flex;align-self:flex-start;margin-top:26px;padding:14px 24px;border-radius:999px;background:var(--sun);color:var(--deep);font-weight:700;text-decoration:none;min-height:48px;align-items:center}
+section.blk{padding:clamp(80px,12vw,140px) 0}
+.eb{font-size:15px;color:var(--sun);font-weight:700;margin-bottom:12px}
+.blk h2{font-size:clamp(30px,4.2vw,56px);max-width:16ch}
+.sub{margin-top:14px;color:var(--mute);max-width:56ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:32px;overflow:hidden}
+.grid2>div{min-width:0}
+.side{padding:22px;border-right:1px solid var(--line)}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line)}}
+.sc{position:relative;height:420px;touch-action:pan-y}
+.sc canvas{display:block;width:100%;height:100%}
+.sc .tag{position:absolute;left:18px;top:14px;font-size:13px;color:var(--mute);pointer-events:none;max-width:80%}
+.sc .hint{position:absolute;right:18px;bottom:12px;font-size:12px;color:var(--faint);pointer-events:none}
+@media (max-width:900px){.sc{height:320px}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500}
+.chips button[aria-pressed="true"]{background:var(--sun);color:var(--deep);font-weight:700;border-color:var(--sun)}
+.lbl{font-size:13px;color:var(--mute);margin:16px 0 8px}
+input[type=range]{width:100%;accent-color:#ffd23f;height:32px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kp{padding:12px;border-radius:18px;background:rgba(31,54,199,.6)}
+.kp small{display:block;font-size:12px;color:var(--mute)}.kp b{font-family:Unbounded;font-size:clamp(18px,2.2vw,26px)}
+.msg{margin-top:12px;padding:12px 14px;border-radius:18px;background:rgba(255,210,63,.14);border:1px solid rgba(255,210,63,.4);font-size:14px}
+.msg b{color:var(--sun)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl td{padding:9px 4px;border-top:1px solid var(--line)}
+.tbl td.n{text-align:right;font-weight:700;white-space:nowrap}
+.tbl .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;min-width:60px}.tbl .bar i{display:block;height:100%;background:var(--c,var(--sun))}
+.stores{display:grid;gap:6px;margin-top:12px}
+.store{display:grid;grid-template-columns:minmax(0,1fr) 70px auto;gap:10px;align-items:center;padding:8px 12px;border-radius:14px;background:rgba(31,54,199,.55);font-size:14px}
+.store small{font-size:12px;color:var(--mute)}.store .lo{color:var(--bad);font-weight:700}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;background:var(--sun);color:var(--deep)}
+.btn2{min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid var(--line)}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.idea{padding:24px}.idea h3{font-size:21px}.idea p{margin-top:8px;font-size:15px;color:var(--mute)}
+@media (max-width:760px){.ideas{grid-template-columns:minmax(0,1fr)}}
+.dream{margin-top:52px;font-family:Unbounded;font-weight:500;font-size:clamp(22px,3vw,40px);line-height:1.15;max-width:24ch}
+.team{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:start}
+.team ul{list-style:none;padding:6px 22px}.team li{padding:14px 0;border-top:1px solid var(--line)}.team li:first-child{border-top:0}
+.team li b{display:block;font-weight:700}.team li span{font-size:14px;color:var(--mute)}
+.offer{padding:28px;border-radius:28px;background:var(--sun);color:var(--deep)}.offer h3{font-size:24px}.offer p{margin-top:10px}
+@media (max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+footer{position:relative;z-index:2;padding:30px 0 60px;font-size:12px;color:var(--faint)}
+.fcard{position:absolute;left:0;top:0;width:240px;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);filter:blur(4px);opacity:.7}
+.fcard small{font-size:12px;color:var(--mute)}.fcard b{display:block;font-family:Unbounded;font-size:16px}.fcard strong{display:block;font-family:Unbounded;font-size:22px;color:var(--sun)}
+@media (max-width:820px){.fcard{width:165px;padding:10px;filter:blur(3px);opacity:.5}.fcard b{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.fore{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="fore" id="fore" aria-hidden="true"></div>
+<header class="top"><a class="lg" href="#top">Quick<span>pet</span> Launch OS</a><small>Demo for Aman Kumar</small></header>
+<main id="top">
+<section class="hero wrap" data-s="0">
+  <p class="k">For the Delhi NCR launch on 18 January</p>
+  <h1>Every bowl full, every dark store stocked</h1>
+  <p>A working version of the system Quickpet needs from launch day. It knows when each pet's food will run out, keeps every dark store stocked across Delhi NCR, and shows sales on your own app and every quick commerce platform in one place.</p>
+  <div class="count"><div><b id="days">20</b><small>days to launch</small></div><div><b>8</b><small>NCR dark stores in the demo</small></div><div><b>5</b><small>sales channels</small></div></div>
+  <a class="go" href="#bowl">Set up a pet</a>
+</section>
+
+<section class="blk" id="bowl" data-s="1">
+  <div class="wrap">
+    <p class="eb">The pet parent's app</p>
+    <h2>Quickpet knows when the bag runs out</h2>
+    <p class="sub">Add a pet once. The app works out the daily portion, how long the bag will last, and reorders before the bowl is ever empty. That is how a one time buyer becomes a monthly customer.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <div class="chips" id="pet"></div>
+        <p class="lbl">Weight <b id="wv">18</b> kg</p>
+        <input type="range" id="wt" min="2" max="40" step="1" value="18" aria-label="Weight in kg">
+        <p class="lbl">Bag size</p>
+        <div class="chips" id="bag"></div>
+        <div class="kpis"><div class="kp"><small>Per day</small><b id="gpd">0 g</b></div><div class="kp"><small>Bag lasts</small><b id="last">0 days</b></div><div class="kp"><small>Orders a year</small><b id="opy">0</b></div></div>
+        <div class="msg" id="re"></div>
+      </div>
+      <div><div class="sc" id="scBowl"><canvas aria-hidden="true"></canvas><span class="tag" id="bowlTag">Today's portion</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="stock" data-s="2">
+  <div class="wrap">
+    <p class="eb">The quick commerce console</p>
+    <h2>Stock in every dark store, before it runs out</h2>
+    <p class="sub">Quick commerce lives or dies on availability. See today's sales by channel and stock in each dark store, get warned before a store goes out of stock, and send a restock in one tap.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <table class="tbl" id="ch"></table>
+        <div class="stores" id="stores"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="restock">Restock the low stores</button><button class="btn2" id="sell">Run two hours of sales</button></div>
+      </div>
+      <div><div class="sc" id="scStock"><canvas aria-hidden="true"></canvas><span class="tag" id="stockTag">Units in each dark store</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="launch" data-s="3">
+  <div class="wrap">
+    <p class="eb">18 January</p>
+    <h2>Launch day, hour by hour</h2>
+    <p class="sub">Slide through launch day. Orders light up across Delhi NCR as they come in, and the console tells you which areas are hot and where to push the performance budget.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <p class="lbl" style="margin-top:0">Time <b id="hr">8 am</b></p>
+        <input type="range" id="hour" min="8" max="23" step="1" value="8" aria-label="Hour of launch day">
+        <div class="kpis"><div class="kp"><small>Orders so far</small><b id="ord">0</b></div><div class="kp"><small>Revenue</small><b id="rev">₹0</b></div><div class="kp"><small>Repeat rate</small><b id="rep">0%</b></div></div>
+        <div class="msg" id="hot"></div>
+      </div>
+      <div><div class="sc" id="scMap"><canvas aria-hidden="true"></canvas><span class="tag">Orders across Delhi NCR</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="feed" data-s="4">
+  <div class="wrap">
+    <p class="eb">Feed the street</p>
+    <h2>A meal for a street dog with every order</h2>
+    <p class="sub">You wrote about people who feed street dogs and cats. Let customers add a meal for their colony's strays at checkout, and Quickpet delivers it to the feeders near them. A reason to choose Quickpet over a faster app.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <p class="lbl" style="margin-top:0">Colony</p>
+        <div class="chips" id="col"></div>
+        <div class="kpis"><div class="kp"><small>Meals given</small><b id="meals">0</b></div><div class="kp"><small>Feeders</small><b id="fd">0</b></div><div class="kp"><small>Customers who add one</small><b>22%</b></div></div>
+        <div style="margin-top:12px"><button class="btn" id="give">Add a meal to my order</button></div>
+        <p class="lbl" id="feedNote">Every meal is logged with a photo from the feeder.</p>
+      </div>
+      <div><div class="sc" id="scFeed"><canvas aria-hidden="true"></canvas><span class="tag">Meals delivered to feeders</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" data-s="5">
+  <div class="wrap">
+    <p class="eb">After that</p>
+    <h2>Bigger things we would build with you</h2>
+    <div class="ideas">
+      <div class="idea pn"><h3>Subscriptions</h3><p>Food on autopilot at a member price, the recurring revenue that makes a pet brand worth backing.</p></div>
+      <div class="idea pn"><h3>Vet and grooming bookings</h3><p>Book a vet call or a groomer in the same app, with the pet's records already there.</p></div>
+      <div class="idea pn"><h3>Demand forecasting</h3><p>Stock planned for each dark store by season, festival and pincode, so you never pay for empty shelves or dead stock.</p></div>
+      <div class="idea pn"><h3>An AI pet nutrition guide</h3><p>Answers in Hindi and English about what to feed, how much, and which Quickpet product fits.</p></div>
+    </div>
+    <p class="dream">Picture Quickpet in 2030, in every big Indian city, the brand pet parents never run out of because it reorders for them.</p>
+  </div>
+</section>
+
+<section class="blk" id="team" data-s="6">
+  <div class="wrap">
+    <p class="eb">Who builds it</p>
+    <h2>A whole team for the salary of one developer</h2>
+    <div class="team">
+      <ul class="pn">
+        <li><b>Our CTO, an IIT Roorkee graduate</b><span>Designs the system and writes the code himself.</span></li>
+        <li><b>Design</b><span>An app pet parents enjoy opening, and a console your ops team can run at speed.</span></li>
+        <li><b>Development</b><span>App, reorders, stock sync with the platforms, payments and dashboards.</span></li>
+        <li><b>Testing</b><span>Launch day load tested before 18 January.</span></li>
+        <li><b>Security</b><span>Payments and customer data protected from the first version.</span></li>
+      </ul>
+      <div class="offer"><h3>We stay as your tech team for years</h3><p>You own the product and the code. You build the brand, we build and run the technology with you.</p><p>Reply yes on LinkedIn and we will send the plan with prices.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Demo made by The Beyond Horizon for Aman Kumar. Every number on this page is sample data.</div></footer>
+
+<script>
+window.QP={pet:'dog',wt:18,bag:3,gpd:0,stock:[],hour:8,meals:0,col:'Noida Sector 50'};
+const emit=n=>dispatchEvent(new CustomEvent(n));
+const $=id=>document.getElementById(id);
+(()=>{const d=Math.ceil((new Date('2027-01-18T00:00:00+05:30')-new Date())/864e5);$('days').textContent=Math.max(0,d)})();
+const PET={dog:'Dog',cat:'Cat',puppy:'Puppy'};const BAG={1:'1 kg',3:'3 kg',10:'10 kg'};
+function chips(id,obj,key,cb){const el=$(id);el.innerHTML=Object.keys(obj).map(k=>`<button data-k="${k}" aria-pressed="${String(QP[key])===k}">${obj[k]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;QP[key]=isNaN(b.dataset.k)?b.dataset.k:+b.dataset.k;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));cb()}}
+function renderPet(){const w=QP.wt;let g=QP.pet==='cat'?Math.round(w*13+10):QP.pet==='puppy'?Math.round(30*Math.pow(w,.75)):Math.round(22*Math.pow(w,.75)+8);QP.gpd=g;const days=Math.floor(QP.bag*1000/g);
+  $('wv').textContent=w;$('gpd').textContent=g+' g';$('last').textContent=days+' days';$('opy').textContent=Math.round(365/days);
+  const d=new Date();d.setDate(d.getDate()+Math.max(1,days-3));$('re').innerHTML=`<b>Reorder set.</b> Quickpet will deliver the next ${BAG[QP.bag]} bag on ${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}, three days before the bowl runs empty. One tap to change it.`;
+  $('bowlTag').textContent=`${PET[QP.pet]}, ${w} kg, ${g} g a day`;emit('qp:pet')}
+chips('pet',PET,'pet',()=>{const r=$('wt');if(QP.pet==='cat'){r.max=9;if(QP.wt>9)QP.wt=4}else{r.max=40}r.value=QP.wt;renderPet()});chips('bag',BAG,'bag',renderPet);
+$('wt').addEventListener('input',e=>{QP.wt=+e.target.value;renderPet()});
+/* channels and stock */
+const CH=[['Quickpet app','#ffd23f',41200,96],['Blinkit','#7ef0c4',58600,141],['Zepto','#ff8fb1',47900,118],['Swiggy Instamart','#ffb36b',33100,80],['Amazon','#a8c1ff',21400,52]];
+const ST=[['Noida Sector 18',140],['Noida Sector 62',36],['Indirapuram',92],['Gurugram Sector 29',118],['Golf Course Road',28],['South Extension',104],['Dwarka',61],['Rohini',22]];QP.stock=ST.map(s=>s[1]);QP.ST=ST;
+const LOW=40;
+function renderStock(){const mx=Math.max(...CH.map(c=>c[2]));$('ch').innerHTML='<tr><td style="color:var(--mute);font-size:12px">Channel</td><td></td><td class="n" style="color:var(--mute);font-size:12px">Orders</td><td class="n" style="color:var(--mute);font-size:12px">Today</td></tr>'+CH.map(c=>`<tr><td>${c[0]}</td><td style="width:30%"><div class="bar" style="--c:${c[1]}"><i style="width:${c[2]/mx*100}%"></i></div></td><td class="n">${c[3]}</td><td class="n">₹${c[2].toLocaleString('en-IN')}</td></tr>`).join('');
+  $('stores').innerHTML=ST.map((s,i)=>{const v=QP.stock[i];return `<div class="store"><span>${s[0]}</span><small>${v} units</small><small class="${v<LOW?'lo':''}">${v<LOW?'Low, '+Math.max(1,Math.round(v/9))+' h left':'OK'}</small></div>`}).join('');
+  const low=QP.stock.filter(v=>v<LOW).length;$('stockTag').textContent=low?`${low} dark stores running low`:'Every dark store stocked';emit('qp:stock')}
+$('restock').onclick=()=>{QP.stock=QP.stock.map(v=>v<LOW?v+120:v);renderStock()};
+$('sell').onclick=()=>{QP.stock=QP.stock.map(v=>Math.max(0,v-Math.round(10+Math.random()*30)));CH.forEach(c=>{const n=Math.round(10+Math.random()*25);c[3]+=n;c[2]+=n*430});renderStock()};
+/* launch day */
+const AR=[['Noida',1.25],['Gurugram',1.15],['South Delhi',1],['Indirapuram',.8],['Dwarka',.6],['Rohini',.55]];QP.AR=AR;
+const curve=h=>{const x=h-8;return Math.round(1600*(1/(1+Math.exp(-(x-6)/2.2)))*(x/15*.6+.4))};
+function renderLaunch(){const h=QP.hour;const o=curve(h);$('hr').textContent=h===12?'12 noon':h>12?(h-12)+' pm':h+' am';$('ord').textContent=o.toLocaleString('en-IN');$('rev').textContent='₹'+(o*640/100000).toFixed(1)+' L';$('rep').textContent=Math.min(31,Math.round(4+(h-8)*1.8))+'%';
+  const hotA=h<12?AR[2]:h<17?AR[0]:h<20?AR[1]:AR[0];$('hot').innerHTML=`<b>Hot right now, ${hotA[0]}.</b> ${h<12?'Morning food runs from South Delhi homes. Push the morning reorder reminder.':h<17?'Noida offices ordering for home delivery after work. Raise the Noida ad budget for the next two hours.':h<20?'Gurugram evening peak. Golf Course Road store will need a restock by 9 pm.':'Late night treats and litter. Keep Noida and Indirapuram dark stores stocked overnight.'}`;QP.orders=o;emit('qp:hour')}
+$('hour').addEventListener('input',e=>{QP.hour=+e.target.value;renderLaunch()});
+/* feed the street */
+const COL={'Noida Sector 50':[4,0],'Indirapuram':[3,0],'Greater Kailash':[5,0],'Gurugram Sector 56':[3,0]};
+QP.meals=1284;
+function renderFeed(){$('meals').textContent=QP.meals.toLocaleString('en-IN');$('fd').textContent=Object.values(COL).reduce((a,c)=>a+c[0],0)}
+chips('col',Object.fromEntries(Object.keys(COL).map(k=>[k,k])),'col',()=>{emit('qp:col')});
+$('give').onclick=()=>{QP.meals++;COL[QP.col][1]++;$('feedNote').textContent=`One meal added for the strays of ${QP.col}. The nearest feeder gets it with tonight's delivery.`;renderFeed();emit('qp:give')};
+/* front */
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const fo=$('fore'),sm=matchMedia('(max-width:820px)').matches;
+  const C=[['Reorder','Bruno, Labrador','in 3 days'],['Dark store','Golf Course Road','28 units'],['Launch day','Orders by 8 pm','1,180'],['Feed the street','Meals this week','312'],['Blinkit','Today','₹58,600']].slice(0,sm?3:5);
+  const D=[{s:'l',y:.3,k:1.5,r:-5},{s:'r',y:.85,k:1.7,r:4},{s:'l',y:1.45,k:1.6,r:3},{s:'r',y:1.95,k:1.4,r:-4},{s:'l',y:2.4,k:1.8,r:-3}];
+  const E=C.map((c,i)=>{const d=document.createElement('div');d.className='fcard';d.innerHTML=`<small>${c[0]}</small><b>${c[1]}</b><strong>${c[2]}</strong>`;fo.appendChild(d);return{d,o:D[i]}});
+  let mx=0;if(!sm)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+  (function t(){const vh=innerHeight,vw=innerWidth,cw=sm?165:240,sh=sm?40:Math.max(80,Math.min(130,(vw-1200)/2+40)),lp=vh*2.6;E.forEach(({d,o})=>{let y=(o.y*vh-scrollY*o.k)%lp;if(y<0)y+=lp;y-=vh*.55;const x=o.s==='l'?sh-cw:vw-sh;d.style.transform=`translate3d(${x+mx*30*o.k}px,${y}px,0) rotateY(${o.s==='l'?32:-32}deg) rotateZ(${o.r}deg)`});requestAnimationFrame(t)})();})();
+renderPet();renderStock();renderLaunch();renderFeed();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const small=matchMedia('(max-width:820px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const BG=0x1f36c7,SUN=0xffd23f,PINK=0xff8fb1,MINT=0x7ef0c4,KIB=0xb5703a;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.4,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
+const GT=glowTex();
+function pawTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#fff';x.beginPath();x.ellipse(64,80,26,22,0,0,7);x.fill();[[30,46],[52,30],[76,30],[98,46]].forEach(([a,b])=>{x.beginPath();x.ellipse(a,b,11,14,0,0,7);x.fill()});return new THREE.CanvasTexture(c)}
+const PT=pawTex();
+function bowlGeo(){const p=[];p.push(new THREE.Vector2(0,0));p.push(new THREE.Vector2(1.05,0));p.push(new THREE.Vector2(1.15,.06));p.push(new THREE.Vector2(1.45,.62));p.push(new THREE.Vector2(1.55,.7));p.push(new THREE.Vector2(1.5,.74));p.push(new THREE.Vector2(1.32,.66));p.push(new THREE.Vector2(1.0,.2));p.push(new THREE.Vector2(0,.2));return new THREE.LatheGeometry(p,64)}
+function boneGeo(){const g=new THREE.Group();const m=new THREE.MeshStandardMaterial({color:0xfff6e8,roughness:.5});const sh=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,1,16),m);sh.rotation.z=Math.PI/2;g.add(sh);[[-.5,.1],[-.5,-.1],[.5,.1],[.5,-.1]].forEach(([x,y])=>{const s=new THREE.Mesh(new THREE.SphereGeometry(.17,16,12),m);s.position.set(x,y,0);g.add(s)});return g}
+function kibbleMesh(n,color=KIB){const geo=new THREE.TorusGeometry(.09,.05,8,14);const m=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color,roughness:.75}),n);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);return m}
+const cv=document.getElementById('bg');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,powerPreference:'high-performance'})}catch(e){cv.style.display='none'}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.4:1.75));R.outputColorSpace=THREE.SRGBColorSpace;R.setClearColor(BG,1);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(BG,10,32);
+const cam=new THREE.PerspectiveCamera(small?50:38,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xffffff,0x14238a,1.3));const kl=new THREE.DirectionalLight(0xfff1d0,1.8);kl.position.set(4,7,6);scene.add(kl);const pl=new THREE.PointLight(PINK,10,14);pl.position.set(-3,3,2);scene.add(pl);
+/* hero bowl */
+const bowl=new THREE.Mesh(bowlGeo(),new THREE.MeshStandardMaterial({color:SUN,roughness:.28,metalness:.15,side:THREE.DoubleSide}));scene.add(bowl);
+const shadow=new THREE.Mesh(new THREE.CircleGeometry(2.4,48),new THREE.MeshBasicMaterial({map:GT,color:0x0d1a6b,transparent:true,opacity:.55,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-.01;scene.add(shadow);
+/* kibble swarm */
+const KN=small?180:380;const kib=kibbleMesh(KN);scene.add(kib);const ks=[...Array(KN)].map(()=>({a:Math.random()*6.28,r:Math.random(),h:Math.random(),p:V(0,0,0),rx:Math.random()*6,ry:Math.random()*6}));
+/* bones and delivery bags */
+const bones=[...Array(small?5:9)].map((_,i)=>{const b=boneGeo();b.userData={a:i/9*6.28,r:3+Math.random()*2.5,y:Math.random()*3-.5,s:.6+Math.random()*.5};scene.add(b);return b});
+const bags=[...Array(small?4:7)].map((_,i)=>{const g=new THREE.Group();const m=new THREE.Mesh(new THREE.BoxGeometry(.8,1,.5),new THREE.MeshStandardMaterial({color:[SUN,PINK,MINT][i%3],roughness:.55}));g.add(m);const h=new THREE.Mesh(new THREE.TorusGeometry(.18,.03,8,20,Math.PI),new THREE.MeshStandardMaterial({color:0x14238a}));h.position.y=.5;g.add(h);
+  const lc=document.createElement('canvas');lc.width=128;lc.height=128;const cx=lc.getContext('2d');cx.drawImage(PT.image,24,24,80,80);const tx=new THREE.CanvasTexture(lc);const face=new THREE.Mesh(new THREE.PlaneGeometry(.5,.5),new THREE.MeshBasicMaterial({map:tx,transparent:true,color:0x14238a}));face.position.z=.26;g.add(face);g.userData={a:i/7*6.28+.4,r:4+Math.random()*2,y:Math.random()*3};scene.add(g);return g});
+/* paw prints trail on the floor */
+const paws=[...Array(small?10:18)].map((_,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.45,.45),new THREE.MeshBasicMaterial({map:PT,color:0xffffff,transparent:true,opacity:.18,depthWrite:false}));m.rotation.x=-Math.PI/2;scene.add(m);m.userData={i};return m});
+const FX=small?0:2.6;
+const KF=small?[[0,3.4,8.5,0,.2,0],[0,3,6,0,0,0],[0,6,8,0,0,0],[2,3.6,7.5,0,.2,0],[0,5,8,0,.6,0],[-1,3,9,0,.8,0],[0,3.4,8.5,0,.4,0]]
+             :[[0,3.2,9.6,-3.4,1.1,0],[-.6,3,7,-2.4,.8,0],[2.4,5.6,8.4,-2.6,.6,0],[3.6,3.2,7.6,-2.2,.6,0],[0,4.4,9.6,-3.4,1.2,0],[-2,3,9,-3.4,1.2,0],[0,3.2,9.6,-3.6,1.1,0]];
+const secs=[...document.querySelectorAll('[data-s]')];let tops=[];const measure=()=>{tops=secs.map(s=>s.getBoundingClientRect().top+scrollY)};
+function at(){const y=scrollY+innerHeight*.5;let i=0;while(i<tops.length-1&&y>=tops[i+1])i++;const a=tops[i],b=tops[i+1]??a+innerHeight;let k=Math.min(1,Math.max(0,((y-a)/(b-a)-.5)/.5));k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return [i,Math.min(i+1,secs.length-1),k]}
+/* kibble targets per section */
+const tmp=V(0,0,0);
+function kAt(s,i,t,o){const u=i/KN;switch(s){
+  case 0:{const a=o.a+t*(.25+o.r*.2);const r=2+o.r*1.6;return tmp.set(Math.cos(a)*r,.6+o.h*2.4+Math.sin(a*2+t)*.2,Math.sin(a)*r)}
+  case 1:{const a=o.a,r=Math.sqrt(o.r)*1.15;return tmp.set(Math.cos(a)*r,.3+o.h*.35*(1-r/1.3),Math.sin(a)*r)}
+  case 2:{const col=i%16,row=Math.floor(i/16)%8,lay=Math.floor(i/128);return tmp.set((col-7.5)*.34,.2+lay*.2+row*.0,(row-3.5)*.34)}
+  case 3:{const a=u*6.28*3+t*.5;const r=.6+u*3.4;return tmp.set(Math.cos(a)*r,.15+Math.sin(t*2+u*20)*.08,Math.sin(a)*r)}
+  case 4:{const a=u*6.28;const x=16*Math.pow(Math.sin(a),3),y=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);return tmp.set(x*.13+(small?0:1.2),1.8+y*.13+o.h*.1,o.r*.3)}
+  case 5:{return tmp.set(Math.cos(o.a)*(3+o.r*6),o.h*6-1,Math.sin(o.a)*(3+o.r*5)-2)}
+  default:{const a=o.a+t*(.25+o.r*.2);const r=2+o.r*1.6;return tmp.set(Math.cos(a)*r,.6+o.h*2.4,Math.sin(a)*r)}}}
+const rs=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();measure()};addEventListener('resize',rs);rs();addEventListener('load',measure);new ResizeObserver(measure).observe(document.body);
+let mx=0,my=0;if(!small)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+/* ---------- panels ---------- */
+const panels=[];
+function panel(id,setup){const host=document.getElementById(id),el=host.querySelector('canvas');let r;try{r=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));r.setClearColor(0,0);r.outputColorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(34,1,.1,80);s.add(new THREE.HemisphereLight(0xffffff,0x14238a,1.3));const d=new THREE.DirectionalLight(0xfff1d0,1.6);d.position.set(3,6,5);s.add(d);
+  const P={r,s,c,vis:false,drag:0,tick:()=>{}};setup(P);
+  let down=false,px=0;el.addEventListener('pointerdown',e=>{down=true;px=e.clientX});addEventListener('pointerup',()=>down=false);el.addEventListener('pointermove',e=>{if(!down)return;P.drag+=(e.clientX-px)*.012;px=e.clientX});
+  new IntersectionObserver(es=>{P.vis=es[0].isIntersecting},{rootMargin:'80px'}).observe(el);
+  const sz=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix()};new ResizeObserver(sz).observe(el);sz();panels.push(P)}
+/* 1 bowl fills with today's portion */
+panel('scBowl',P=>{const g=new THREE.Group();P.s.add(g);const b=new THREE.Mesh(bowlGeo(),new THREE.MeshStandardMaterial({color:PINK,roughness:.3,side:THREE.DoubleSide}));g.add(b);
+  const N=360;const k=kibbleMesh(N);g.add(k);const seed=[...Array(N)].map((_,i)=>({a:Math.random()*6.28,r:Math.sqrt(Math.random()),j:Math.random(),y:0,v:0}));const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),S=V(1,1,1),pos=V(0,0,0);
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(2.2,48),new THREE.MeshBasicMaterial({map:GT,color:0x0d1a6b,transparent:true,opacity:.5,depthWrite:false}));sh.rotation.x=-Math.PI/2;g.add(sh);
+  let shown=0;addEventListener('qp:pet',()=>{seed.forEach(s=>{s.y=4+Math.random()*3;s.v=0})});
+  P.c.position.set(0,3.6,5.6);P.c.lookAt(0,.4,0);
+  P.tick=(t,dt)=>{const want=Math.min(N,Math.round(QP.gpd*1.1));g.rotation.y=P.drag+t*.15;
+    for(let i=0;i<N;i++){const s=seed[i];const on=i<want;const lvl=i/Math.max(1,want);const r=s.r*(1.0+lvl*.3);const ty=.24+lvl*.42*(1-s.r*.4)+s.j*.06;
+      if(on){if(s.y>ty){s.v+=dt*9;s.y=Math.max(ty,s.y-s.v*dt)}else{s.y=ty;s.v=0}}else{s.y=9}
+      pos.set(Math.cos(s.a)*r,s.y,Math.sin(s.a)*r);E.set(s.a*3,s.j*6,s.a);Q.setFromEuler(E);M.compose(pos,Q,S);k.setMatrixAt(i,M)}k.instanceMatrix.needsUpdate=true}});
+/* 2 stock towers */
+panel('scStock',P=>{const g=new THREE.Group();P.s.add(g);const base=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshBasicMaterial({map:GT,color:0xffffff,transparent:true,opacity:.16,depthWrite:false}));base.rotation.x=-Math.PI/2;g.add(base);
+  const T=QP.ST.map((s,i)=>{const a=i/QP.ST.length*Math.PI*2;const grp=new THREE.Group();grp.position.set(Math.cos(a)*2.6,0,Math.sin(a)*2.6);g.add(grp);const m=new THREE.Mesh(new THREE.BoxGeometry(.6,1,.6),new THREE.MeshStandardMaterial({color:SUN,roughness:.4}));grp.add(m);
+    const lc=document.createElement('canvas');lc.width=320;lc.height=64;const cx=lc.getContext('2d');cx.font='700 28px Manrope, sans-serif';cx.fillStyle='#fff';cx.textAlign='center';cx.fillText(s[0],160,40);const tx=new THREE.CanvasTexture(lc);tx.colorSpace=THREE.SRGBColorSpace;const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));lb.scale.set(2,.4,1);grp.add(lb);
+    const warn=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:0xff6b6b,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));warn.scale.setScalar(1.6);grp.add(warn);return{m,lb,warn,h:.1}});
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.5,.6,.5,24),new THREE.MeshStandardMaterial({color:PINK,roughness:.4}));hub.position.y=.25;g.add(hub);
+  const lines=T.map((o,i)=>{const a=i/T.length*Math.PI*2;const geo=new THREE.BufferGeometry().setFromPoints([V(0,.1,0),V(Math.cos(a)*2.6,.1,Math.sin(a)*2.6)]);const l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.3}));g.add(l);return l});
+  const pkt=[...Array(8)].map((_,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.18,.18,.18),new THREE.MeshStandardMaterial({color:MINT}));m.userData={i,u:Math.random()};g.add(m);return m});
+  P.c.position.set(0,5.6,7.4);P.c.lookAt(0,.8,0);
+  P.tick=(t,dt)=>{g.rotation.y=P.drag+t*.1;T.forEach((o,i)=>{const v=QP.stock[i];const target=.15+v/60;o.h+=(target-o.h)*.08;o.m.scale.y=o.h;o.m.position.y=o.h/2;const low=v<40;o.m.material.color.setHex(low?0xff6b6b:SUN);o.lb.position.y=o.h+.45;o.warn.position.y=o.h+.1;o.warn.material.opacity=low?.5+Math.sin(t*6)*.4:0});
+    pkt.forEach(p=>{p.userData.u=(p.userData.u+dt*.35)%1;const i=p.userData.i%T.length;const a=i/T.length*Math.PI*2;const u=p.userData.u;p.position.set(Math.cos(a)*2.6*u,.25+Math.sin(u*Math.PI)*.6,Math.sin(a)*2.6*u);p.rotation.set(t,t*1.3,0);p.userData.restock=Math.max(0,(p.userData.restock||0)-dt);p.visible=QP.stock[i]<40||p.userData.restock>0})}
+  addEventListener('qp:stock',()=>{pkt.forEach(p=>p.userData.restock=0)});document.getElementById('restock').addEventListener('click',()=>{pkt.forEach(p=>{p.userData.restock=3;p.userData.u=0})})});
+/* 3 NCR map with order pulses */
+panel('scMap',P=>{const g=new THREE.Group();P.s.add(g);
+  const land=new THREE.Mesh(new THREE.CircleGeometry(5,80),new THREE.MeshBasicMaterial({color:0x14238a,transparent:true,opacity:.9}));land.rotation.x=-Math.PI/2;g.add(land);const grid=new THREE.GridHelper(10,20,0x3c56e6,0x2a43d6);grid.position.y=.01;g.add(grid);
+  const river=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-.6,0,-5),V(.2,0,-2),V(.4,0,0),V(.9,0,2),V(1.2,0,5)]),60,.12,6),new THREE.MeshBasicMaterial({color:0x5fa8ff,transparent:true,opacity:.7}));river.position.y=.02;g.add(river);
+  const POS={Noida:[2.4,.6],Gurugram:[-2.6,2.2],'South Delhi':[-.4,1.2],Indirapuram:[2.8,-1],Dwarka:[-2.8,-.2],Rohini:[-1.4,-2.8]};
+  const hubs=QP.AR.map(([n,w])=>{const [x,z]=POS[n];const m=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.3,20),new THREE.MeshStandardMaterial({color:SUN}));m.position.set(x,.15,z);g.add(m);
+    const lc=document.createElement('canvas');lc.width=256;lc.height=64;const cx=lc.getContext('2d');cx.font='700 30px Manrope, sans-serif';cx.fillStyle='#fff';cx.textAlign='center';cx.fillText(n,128,42);const tx=new THREE.CanvasTexture(lc);tx.colorSpace=THREE.SRGBColorSpace;const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));lb.scale.set(1.7,.42,1);lb.position.set(x,.9,z);g.add(lb);
+    const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:SUN,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending}));halo.position.set(x,.35,z);g.add(halo);return{x,z,w,halo}});
+  const PN=small?160:280;const dots=new THREE.InstancedMesh(new THREE.SphereGeometry(.05,8,6),new THREE.MeshBasicMaterial({color:PINK}),PN);g.add(dots);const ds=[...Array(PN)].map(()=>({h:Math.floor(Math.random()*hubs.length),a:Math.random()*6.28,r:Math.random(),u:Math.random()}));const M=new THREE.Matrix4(),pos=V(0,0,0),S=V(1,1,1),Q=new THREE.Quaternion();
+  const rings=[...Array(12)].map(()=>{const m=new THREE.Mesh(new THREE.RingGeometry(.1,.14,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.userData={u:Math.random(),h:Math.floor(Math.random()*hubs.length)};g.add(m);return m});
+  P.c.position.set(0,7.4,7.2);P.c.lookAt(0,0,0);
+  P.tick=(t,dt)=>{g.rotation.y=P.drag+Math.sin(t*.15)*.2;const frac=Math.min(1,(QP.orders||0)/1600);const show=Math.round(PN*frac);
+    ds.forEach((d,i)=>{const h=hubs[d.h];const vis=i<show*(h.w/1.25+.2);const r=.3+d.r*1.4*h.w;pos.set(h.x+Math.cos(d.a)*r,vis?.08+Math.sin(t*3+i)*.03:-5,h.z+Math.sin(d.a)*r);S.setScalar(vis?1:0.001);M.compose(pos,Q,S);dots.setMatrixAt(i,M)});dots.instanceMatrix.needsUpdate=true;
+    hubs.forEach((h,i)=>{h.halo.scale.setScalar(.8+frac*h.w*2+Math.sin(t*3+i)*.1)});
+    rings.forEach(r=>{r.userData.u+=dt*(.4+frac);if(r.userData.u>1){r.userData.u=0;r.userData.h=Math.floor(Math.random()*hubs.length)}const h=hubs[r.userData.h];r.position.set(h.x,.05,h.z);r.scale.setScalar(1+r.userData.u*8);r.material.opacity=(1-r.userData.u)*.7*Math.max(.15,frac)})}});
+/* 4 feed the street: meals fly to feeders */
+panel('scFeed',P=>{const g=new THREE.Group();P.s.add(g);const ground=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshBasicMaterial({map:GT,color:MINT,transparent:true,opacity:.25,depthWrite:false}));ground.rotation.x=-Math.PI/2;g.add(ground);
+  const feeders=[...Array(5)].map((_,i)=>{const a=i/5*Math.PI*2+.3;const x=Math.cos(a)*2.4,z=Math.sin(a)*2.4;const b=new THREE.Mesh(bowlGeo(),new THREE.MeshStandardMaterial({color:[SUN,PINK,MINT][i%3],roughness:.35,side:THREE.DoubleSide}));b.scale.setScalar(.38);b.position.set(x,0,z);g.add(b);
+    const paw=new THREE.Mesh(new THREE.PlaneGeometry(.5,.5),new THREE.MeshBasicMaterial({map:PT,transparent:true,color:0xffffff,opacity:.5,depthWrite:false}));paw.rotation.x=-Math.PI/2;paw.position.set(x*1.3,.02,z*1.3);g.add(paw);return{x,z,b,fill:0}});
+  const house=new THREE.Mesh(new THREE.BoxGeometry(.9,.7,.9),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5}));house.position.y=.35;g.add(house);const roof=new THREE.Mesh(new THREE.ConeGeometry(.8,.6,4),new THREE.MeshStandardMaterial({color:PINK}));roof.position.y=1;roof.rotation.y=Math.PI/4;g.add(roof);
+  const fly=[];addEventListener('qp:give',()=>{const f=feeders[Math.floor(Math.random()*feeders.length)];const m=new THREE.Mesh(new THREE.BoxGeometry(.22,.28,.14),new THREE.MeshStandardMaterial({color:SUN}));m.userData={u:0,f};g.add(m);fly.push(m)});
+  let auto=0;P.c.position.set(0,4.6,6.4);P.c.lookAt(0,.5,0);
+  P.tick=(t,dt)=>{g.rotation.y=P.drag+t*.12;auto+=dt;if(auto>1.4){auto=0;dispatchEvent(new CustomEvent('qp:give'))}
+    for(let i=fly.length-1;i>=0;i--){const m=fly[i];m.userData.u+=dt*.7;const u=m.userData.u,f=m.userData.f;m.position.set(f.x*u,.8+Math.sin(u*Math.PI)*1.6,f.z*u);m.rotation.set(t*3,t*2,0);if(u>=1){g.remove(m);fly.splice(i,1);f.fill=1}}
+    feeders.forEach(f=>{f.fill=Math.max(0,f.fill-dt*.5);f.b.scale.setScalar(.38+f.fill*.12)})}});
+/* ---------- loop ---------- */
+let vis=true;document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis){last=performance.now();loop()}});
+let last=performance.now(),t=0;const cp=V(0,3.2,9),cl=V(-2.6,1.1,0);const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),S=V(1,1,1);
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)t+=dt;
+  const [A,B,k]=at(),a=KF[A],b=KF[B];const p=a.map((v,i)=>v+(b[i]-v)*k);const f=reduce?1:1-Math.pow(.03,dt);
+  cp.x+=(p[0]+mx*1.2-cp.x)*f;cp.y+=(p[1]-my*.8-cp.y)*f;cp.z+=(p[2]-cp.z)*f;cl.x+=(p[3]-cl.x)*f;cl.y+=(p[4]-cl.y)*f;cl.z+=(p[5]-cl.z)*f;cam.position.copy(cp);cam.lookAt(cl);
+  const fk=reduce?1:1-Math.pow(.08,dt);
+  ks.forEach((o,i)=>{const aa=kAt(A,i,t,o).clone(),bb=kAt(B,i,t,o);aa.lerp(bb,k);o.p.lerp(aa,fk);E.set(o.rx+t*.5,o.ry+t*.4,0);Q.setFromEuler(E);M.compose(o.p,Q,S);kib.setMatrixAt(i,M)});kib.instanceMatrix.needsUpdate=true;
+  const inBowl=(A===1||B===1);bowl.rotation.y=t*.2;bowl.position.y=Math.sin(t*1.2)*.06;bowl.scale.setScalar(A===2||A===3?0.8:1);
+  bones.forEach((bn,i)=>{const u=bn.userData;const a=u.a+t*.08;bn.position.set(Math.cos(a)*u.r,u.y+1+Math.sin(t+i)*.3,Math.sin(a)*u.r-1);bn.rotation.set(t*.3+i,t*.4,t*.2+i);bn.scale.setScalar(u.s)});
+  bags.forEach((bg,i)=>{const u=bg.userData;const a=u.a-t*.06;bg.position.set(Math.cos(a)*u.r,u.y+.6+Math.sin(t*.8+i)*.25,Math.sin(a)*u.r-1.5);bg.rotation.y=-a+Math.PI/2;bg.rotation.z=Math.sin(t+i)*.15});
+  paws.forEach((pw,i)=>{const u=((i/paws.length)+t*.03)%1;const a=u*Math.PI*2;pw.position.set(Math.cos(a)*(3.2+(i%2)*.35),.02,Math.sin(a)*(3.2+(i%2)*.35));pw.rotation.z=-a;pw.material.opacity=.22*Math.sin(u*Math.PI)});
+  R.render(scene,cam);
+  panels.forEach(P=>{if(P.vis){P.tick(t,dt);P.r.render(P.s,P.c)}})}
+function loop(){if(!vis)return;requestAnimationFrame(n=>{frame(n);loop()})}loop();
+}
+</script>
+</body>
+</html>
