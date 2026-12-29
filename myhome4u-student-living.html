@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>myhome4u app, a demo for Rishabh Kumar</title>
+<meta name="theme-color" content="#eef4fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffb020'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4fb;--ink:#13213c;--mute:rgba(19,33,60,.68);--faint:rgba(19,33,60,.44);--line:rgba(19,33,60,.12);--mango:#ffb020;--trust:#18a06b;--sky:#3b7ddd;--warn:#e5534b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(238,244,251,.96),rgba(238,244,251,.78) 42%,rgba(238,244,251,.04) 72%)}
+@media (max-width:820px){.veil{background:linear-gradient(180deg,rgba(238,244,251,.5),rgba(238,244,251,.84) 34%,rgba(238,244,251,.96) 60%)}h1,h2,.sub,.hero p,.eb{text-shadow:0 1px 12px rgba(238,244,251,.95)}}
+.fore{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;perspective:900px}
+main{position:relative;z-index:2}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--mango);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.02}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.pn{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -32px rgba(19,33,60,.3)}
+@supports (backdrop-filter:blur(8px)){@media (min-width:821px){.pn{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(255,255,255,.76)}}}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:linear-gradient(rgba(238,244,251,.95),rgba(238,244,251,0))}
+.lg{font-family:Lexend;font-weight:700;font-size:21px;text-decoration:none;white-space:nowrap}.lg span{color:var(--mango)}
+.top small{font-size:12px;color:var(--mute);text-align:right}
+@media (max-width:820px){.lg{font-size:18px}.top small{max-width:42%;line-height:1.3}}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px}
+.hero .k{font-size:15px;color:var(--trust);font-weight:700}
+.hero h1{font-size:clamp(42px,6.6vw,96px);max-width:10ch;margin-top:12px}
+.hero p{margin-top:18px;max-width:46ch;color:var(--mute);font-size:clamp(16px,1.4vw,19px)}
+.go{display:inline-flex;align-self:flex-start;margin-top:26px;padding:14px 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;min-height:48px;align-items:center}
+section.blk{padding:clamp(80px,12vw,140px) 0}
+.eb{font-size:15px;color:var(--trust);font-weight:700;margin-bottom:12px}
+.blk h2{font-size:clamp(34px,4.6vw,60px);max-width:15ch}
+.sub{margin-top:14px;color:var(--mute);max-width:56ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:32px;overflow:hidden}
+.grid2>div{min-width:0}
+.side{padding:22px;border-right:1px solid var(--line)}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line)}}
+.sc{position:relative;height:440px;touch-action:pan-y;background:radial-gradient(70% 60% at 50% 60%,rgba(59,125,221,.08),rgba(255,255,255,0))}
+.sc canvas{display:block;width:100%;height:100%}
+.sc .tag{position:absolute;left:18px;top:14px;font-size:13px;color:var(--mute);pointer-events:none;max-width:80%}
+.sc .hint{position:absolute;right:18px;bottom:12px;font-size:12px;color:var(--faint);pointer-events:none}
+@media (max-width:900px){.sc{height:330px}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:#fff}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.lbl{font-size:13px;color:var(--mute);margin:16px 0 8px}
+input[type=range]{width:100%;accent-color:#ffb020;height:32px}
+.cards{display:grid;gap:8px;margin-top:12px}
+.hc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#f3f7fc;text-align:left;width:100%;border:2px solid transparent}
+.hc[aria-pressed="true"]{border-color:var(--mango);background:#fff}
+.hc b{display:block;font-weight:700}.hc small{display:block;font-size:13px;color:var(--mute)}
+.hc .tr{font-size:12px;font-weight:700;color:var(--trust)}
+.hc .pr{font-family:Lexend;font-weight:700;font-size:20px;white-space:nowrap}
+.empty{font-size:14px;color:var(--mute);padding:12px}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;background:var(--mango);color:#2a1a00}
+.btn2{min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid var(--line);background:#fff}
+.note{font-size:12px;color:var(--faint);margin-top:10px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.kp div{padding:10px;border-radius:14px;background:#f3f7fc}.kp small{display:block;font-size:12px;color:var(--mute)}.kp b{font-family:Lexend;font-size:24px;line-height:1.1}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.log{display:grid;gap:6px;margin-top:12px;max-height:230px;overflow:auto}
+.lg2{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:#f3f7fc;font-size:14px;animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.lg2 em{font-style:normal;font-family:Lexend;font-weight:500;color:var(--sky)}
+.lg2 small{display:block;font-size:12px;color:var(--mute)}
+.lg2 .st{font-size:12px;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.lg2 .st.ok{border-color:var(--trust);color:var(--trust)}.lg2 .st.w{border-color:var(--mango);color:#a86a00}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.idea{padding:24px}.idea h3{font-size:22px}.idea p{margin-top:8px;font-size:15px;color:var(--mute)}
+@media (max-width:760px){.ideas{grid-template-columns:minmax(0,1fr)}}
+.dream{margin-top:52px;font-family:Lexend;font-weight:500;font-size:clamp(24px,3.2vw,42px);line-height:1.14;max-width:24ch}
+.team{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:start}
+.team ul{list-style:none;padding:6px 22px}.team li{padding:14px 0;border-top:1px solid var(--line)}.team li:first-child{border-top:0}
+.team li b{display:block;font-weight:700}.team li span{font-size:14px;color:var(--mute)}
+.offer{padding:28px;border-radius:22px;background:var(--ink);color:#fff}.offer h3{font-size:26px}.offer p{margin-top:10px;color:rgba(255,255,255,.86)}
+@media (max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+footer{position:relative;z-index:2;padding:30px 0 60px;font-size:12px;color:var(--faint)}
+.fcard{position:absolute;left:0;top:0;width:240px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.74);border:1px solid rgba(19,33,60,.08);filter:blur(4px);opacity:.75;box-shadow:0 30px 60px rgba(19,33,60,.12)}
+.fcard small{font-size:12px;color:var(--mute)}.fcard b{display:block;font-family:Lexend;font-size:17px}.fcard strong{display:block;font-family:Lexend;font-size:22px;color:var(--trust)}
+@media (max-width:820px){.fcard{width:165px;padding:10px;filter:blur(3px);opacity:.55}.fcard b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.fore{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="fore" id="fore" aria-hidden="true"></div>
+<header class="top"><a class="lg" href="#top">myhome<span>4u</span></a><small>App demo for Rishabh Kumar</small></header>
+<main id="top">
+<section class="hero wrap" data-s="0">
+  <p class="k">Student housing in Noida, built on trust</p>
+  <h1>A safe bed near college, booked in minutes</h1>
+  <p>A working version of the app myhome4u needs. Students find a verified room near their college, parents see that their child is safe, and every hostel owner runs beds, rent and complaints from one screen. You once asked what matters more to students, price or trust. This app answers both. The hostel behind this page lights up as beds fill.</p>
+  <a class="go" href="#find">Find a bed</a>
+</section>
+
+<section class="blk" id="find" data-s="1">
+  <div class="wrap">
+    <p class="eb">For students</p>
+    <h2>Every room with its price and its trust score</h2>
+    <p class="sub">Pick a college, a budget and a room type. Each hostel shows its rent next to what makes it safe: verified photos, police checked owner, CCTV, a warden at night and reviews from parents.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <div class="chips" id="col"></div>
+        <p class="lbl">Budget up to <b id="bv">₹12,000</b> a month</p>
+        <input type="range" id="bud" min="5000" max="20000" step="500" value="12000" aria-label="Monthly budget in rupees">
+        <div class="chips" id="room"></div>
+        <div class="cards" id="list"></div>
+        <div style="margin-top:12px"><button class="btn" id="book">Book a visit, then the bed</button></div>
+        <p class="note" id="fNote">Sample hostels and prices.</p>
+      </div>
+      <div><div class="sc" id="scMap"><canvas aria-hidden="true"></canvas><span class="tag" id="mTag">Hostels near the college</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="owner" data-s="2">
+  <div class="wrap">
+    <p class="eb">For hostel owners</p>
+    <h2>Every bed, every rent, one screen</h2>
+    <p class="sub">Owners and wardens see which beds are full, empty or behind on rent. Rent reminders go out on WhatsApp in one tap, and a new student is given a bed straight from a booking.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <div class="kp"><div><small>Occupancy</small><b id="occ">0%</b></div><div><small>Rent due</small><b id="due">₹0</b></div><div><small>Empty beds</small><b id="emp">0</b></div></div>
+        <div class="legend"><span style="--c:#18a06b">Paid</span><span style="--c:#ffb020">Rent due</span><span style="--c:#c9d4e3">Empty</span></div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="remind">Send rent reminders</button><button class="btn2" id="assign">Give a bed to a new booking</button></div>
+        <p class="note" id="oNote">Sample hostel, 4 floors, 48 beds.</p>
+      </div>
+      <div><div class="sc" id="scHostel"><canvas aria-hidden="true"></canvas><span class="tag" id="hTag">Beds by floor</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="safe" data-s="3">
+  <div class="wrap">
+    <p class="eb">For parents</p>
+    <h2>Parents see their child is safe</h2>
+    <p class="sub">The gate logs who comes in and goes out, the warden marks night attendance, and parents get a quiet alert only when something is off. This is the trust that makes a parent choose myhome4u over a cheaper PG.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <div class="log" id="log"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="gate">Simulate a gate scan</button><button class="btn2" id="late">Student not back by 10 pm</button></div>
+      </div>
+      <div><div class="sc" id="scPhone"><canvas aria-hidden="true"></canvas><span class="tag">The parent's phone</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" data-s="4">
+  <div class="wrap">
+    <p class="eb">After that</p>
+    <h2>Bigger things we would build with you</h2>
+    <div class="ideas">
+      <div class="idea pn"><h3>Monthly rent in the app</h3><p>UPI autopay for rent, with receipts for parents and a cut for myhome4u on every payment.</p></div>
+      <div class="idea pn"><h3>Owner subscriptions</h3><p>Hostel owners pay monthly for the management screen, recurring income beyond bookings.</p></div>
+      <div class="idea pn"><h3>Meals, laundry and repairs</h3><p>Services ordered from the app, so a student's whole stay runs through myhome4u.</p></div>
+      <div class="idea pn"><h3>New cities</h3><p>Greater Noida, Delhi and Kota added city by city on the same app, with local owners onboarded fast.</p></div>
+    </div>
+    <p class="dream">Picture myhome4u in 2030, the first app every student and parent opens when college is decided, in every student city in India.</p>
+  </div>
+</section>
+
+<section class="blk" id="team" data-s="5">
+  <div class="wrap">
+    <p class="eb">Who builds it</p>
+    <h2>A whole team for the salary of one developer</h2>
+    <div class="team">
+      <ul class="pn">
+        <li><b>Our CTO, an IIT Roorkee graduate</b><span>Designs the system and writes the code himself.</span></li>
+        <li><b>Design</b><span>An app students like and parents trust, in Hindi and English.</span></li>
+        <li><b>Development</b><span>Android and iOS apps, owner dashboard, bookings, rent and gate logs.</span></li>
+        <li><b>Testing</b><span>Every flow tested on the phones students and parents really use.</span></li>
+        <li><b>Security</b><span>Student and parent data protected, with accounts that cannot be taken over.</span></li>
+      </ul>
+      <div class="offer"><h3>We stay as your tech team for years</h3><p>You own the app and the code. You grow myhome4u, we build and run the technology with you.</p><p>Reply yes on LinkedIn and we will send the plan with prices.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Demo made by The Beyond Horizon for Rishabh Kumar. Hostels, prices, students and figures are sample data.</div></footer>
+
+<script>
+window.MH={col:'amity',bud:12000,room:'double',sel:0};
+const $=id=>document.getElementById(id),emit=n=>dispatchEvent(new CustomEvent(n));
+const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+const COL={amity:['Amity, Sector 125'],jiit:['JIIT, Sector 62'],sharda:['Sharda, Knowledge Park'],galgotias:['Galgotias, Greater Noida'],bennett:['Bennett, Greater Noida']};
+const RM={single:['Single',1.45],double:['Double sharing',1],triple:['Triple sharing',.78]};
+const NAMES=['Sunrise Girls Residency','Campus Edge Boys Hostel','Green Nest PG','Scholars Home','Unity Living','Pearl Residency','Metro Stay Hostel'];
+const H={};Object.keys(COL).forEach((c,ci)=>{H[c]=NAMES.map((n,i)=>({n,km:(0.3+((i*7+ci*3)%18)/10).toFixed(1),base:6500+((i*13+ci*7)%9)*900,trust:[96,91,88,84,79,73,66][(i+ci)%7],ac:(i+ci)%2===0,meal:(i%3)!==1}))});MH.H=H;
+function chips(id,obj,key,lab,cb){const el=$(id);el.innerHTML=Object.keys(obj).map(k=>`<button data-k="${k}" aria-pressed="${MH[key]===k}">${lab(obj[k])}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;MH[key]=b.dataset.k;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));MH.sel=0;cb()}}
+function renderFind(){const f=RM[MH.room][1];const list=H[MH.col].map(h=>({...h,price:Math.round(h.base*f/100)*100})).filter(h=>h.price<=MH.bud).sort((a,b)=>b.trust-a.trust);MH.list=list;$('bv').textContent=inr(MH.bud);
+  $('list').innerHTML=list.length?list.slice(0,4).map((h,i)=>`<button class="hc" data-i="${i}" aria-pressed="${MH.sel===i}"><span><b>${h.n}</b><small>${h.km} km from campus, ${h.ac?'AC':'non AC'}${h.meal?', meals included':''}</small><span class="tr">Trust score ${h.trust} · ${h.trust>=85?'verified, police checked, night warden':h.trust>=75?'verified, CCTV':'photos verified'}</span></span><span class="pr">${inr(h.price)}</span></button>`).join(''):'<p class="empty">No rooms under this budget. Try a higher budget or triple sharing.</p>';
+  $('mTag').textContent=`${list.length} hostels near ${COL[MH.col][0]} under ${inr(MH.bud)}`;emit('mh:find')}
+chips('col',COL,'col',v=>v[0].split(',')[0],renderFind);chips('room',RM,'room',v=>v[0],renderFind);$('bud').addEventListener('input',e=>{MH.bud=+e.target.value;MH.sel=0;renderFind()});
+$('list').onclick=e=>{const b=e.target.closest('.hc');if(!b)return;MH.sel=+b.dataset.i;[...$('list').children].forEach(x=>x.setAttribute('aria-pressed',x===b));emit('mh:find')};
+$('book').onclick=()=>{const h=(MH.list||[])[MH.sel];$('fNote').textContent=h?`Visit booked at ${h.n} tomorrow at 11:00. The warden's number and the location are sent to the student and a parent.`:'Pick a hostel first.'};
+/* owner */
+MH.beds=Array.from({length:48},(_,i)=>{const r=(i*37)%100;return r<14?0:r<30?2:1});
+function renderOwner(){const b=MH.beds;const full=b.filter(x=>x>0).length,due=b.filter(x=>x===2).length,emp=b.filter(x=>x===0).length;$('occ').textContent=Math.round(full/b.length*100)+'%';$('due').textContent=inr(due*9500);$('emp').textContent=emp;$('hTag').textContent=`${full} of ${b.length} beds full, ${due} with rent due`;emit('mh:own')}
+$('remind').onclick=()=>{let n=0;MH.beds=MH.beds.map(x=>{if(x===2&&n<4){n++;return 1}return x});$('oNote').textContent=n?`Reminders sent on WhatsApp to ${MH.beds.filter(x=>x===2).length+n} students and their parents. ${n} paid by UPI in the first hour.`:'Everyone has paid this month.';renderOwner()};
+$('assign').onclick=()=>{const i=MH.beds.indexOf(0);if(i<0){$('oNote').textContent='The hostel is full. New bookings go to the waiting list.';return}MH.beds[i]=1;$('oNote').textContent=`Bed ${Math.floor(i/12)+1}${String.fromCharCode(65+(i%12))} given to Ananya from Amity. Welcome message and house rules sent.`;renderOwner();emit('mh:new')};
+/* parents */
+const LOG=[['08:12','Aarav left for college','Gate scan','ok'],['13:40','Lunch marked in the mess','Mess','ok'],['18:55','Aarav back at the hostel','Gate scan','ok'],['21:30','Night attendance done','Warden','ok']];MH.LOG=LOG;
+function renderLog(){$('log').innerHTML=LOG.slice().reverse().map(l=>`<div class="lg2"><em>${l[0]}</em><span>${l[1]}<small>${l[2]}</small></span><span class="st ${l[3]}">${l[3]==='ok'?'All good':'Alert sent'}</span></div>`).join('');emit('mh:log')}
+let gs=0;$('gate').onclick=()=>{gs++;const ins=gs%2;LOG.push([ins?'19:2'+gs%10:'08:0'+gs%10,ins?'Aarav back at the hostel':'Aarav left for college','Gate scan','ok']);renderLog()};
+$('late').onclick=()=>{LOG.push(['22:00','Aarav not back by 10 pm. Warden called him, he is 15 minutes away.','Warden and parent alert','w']);renderLog()};
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const fo=$('fore'),sm=matchMedia('(max-width:820px)').matches;
+  const C=[['Booked','Double sharing, Amity','₹9,500'],['Trust score','Sunrise Girls Residency','96'],['Owner','Rent collected today','₹1.4 L'],['Parent alert','Night attendance','All good'],['Occupancy','Sector 62 hostels','91%']].slice(0,sm?3:5);
+  const D=[{s:'l',y:.3,k:1.5,r:-5},{s:'r',y:.85,k:1.7,r:4},{s:'l',y:1.45,k:1.6,r:3},{s:'r',y:1.95,k:1.4,r:-4},{s:'l',y:2.4,k:1.8,r:-3}];
+  const E=C.map((c,i)=>{const d=document.createElement('div');d.className='fcard';d.innerHTML=`<small>${c[0]}</small><b>${c[1]}</b><strong>${c[2]}</strong>`;fo.appendChild(d);return{d,o:D[i]}});
+  let mx=0;if(!sm)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+  (function t(){const vh=innerHeight,vw=innerWidth,cw=sm?165:240,sh=sm?40:Math.max(80,Math.min(130,(vw-1200)/2+40)),lp=vh*2.6;E.forEach(({d,o})=>{let y=(o.y*vh-scrollY*o.k)%lp;if(y<0)y+=lp;y-=vh*.55;const x=o.s==='l'?sh-cw:vw-sh;d.style.transform=`translate3d(${x+mx*30*o.k}px,${y}px,0) rotateY(${o.s==='l'?32:-32}deg) rotateZ(${o.r}deg)`});requestAnimationFrame(t)})();})();
+renderFind();renderOwner();renderLog();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const small=matchMedia('(max-width:820px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const BG=0xeef4fb;const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const BEDC=[0xc9d4e3,0x18a06b,0xffb020];
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}const GT=glowTex();
+/* a cut away hostel: floors of rooms, each with beds that light up */
+function hostel(floors=4,perFloor=12,opt={}){const g=new THREE.Group();const wall=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.7});const slabM=new THREE.MeshStandardMaterial({color:0xdfe7f1,roughness:.8});const beds=[];const W=perFloor/2*1.1,D=2.6,H=1;
+  for(let f=0;f<floors;f++){const slab=new THREE.Mesh(new THREE.BoxGeometry(W+.4,.1,D+.4),slabM);slab.position.y=f*H;g.add(slab);
+    const back=new THREE.Mesh(new THREE.BoxGeometry(W+.4,H,.08),wall);back.position.set(0,f*H+H/2,-D/2-.16);g.add(back);
+    for(let r=0;r<=perFloor/2;r++){const p=new THREE.Mesh(new THREE.BoxGeometry(.05,H-.1,D/2-.1),wall);p.position.set(-W/2+r*1.1,f*H+H/2,-D/4);g.add(p)}
+    const corridor=new THREE.Mesh(new THREE.BoxGeometry(W,.02,.5),new THREE.MeshStandardMaterial({color:0xffb020,roughness:.6}));corridor.position.set(0,f*H+.06,.25);g.add(corridor);
+    for(let i=0;i<perFloor;i++){const room=Math.floor(i/2),side=i%2;const bx=-W/2+room*1.1+.3+side*.5,bz=-D/2+.55;const bed=new THREE.Group();const frame=new THREE.Mesh(new THREE.BoxGeometry(.36,.14,.8),new THREE.MeshStandardMaterial({color:0x8a6a4a,roughness:.7}));frame.position.y=.12;bed.add(frame);
+      const mat=new THREE.Mesh(new THREE.BoxGeometry(.34,.08,.76),new THREE.MeshStandardMaterial({color:0xc9d4e3,roughness:.6,emissive:0x000000}));mat.position.y=.23;bed.add(mat);const pil=new THREE.Mesh(new THREE.BoxGeometry(.26,.05,.14),new THREE.MeshStandardMaterial({color:0xffffff}));pil.position.set(0,.29,-.28);bed.add(pil);
+      const lamp=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:0xffd27a,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));lamp.position.set(0,.75,0);lamp.scale.setScalar(.9);bed.add(lamp);
+      bed.position.set(bx,f*H+.05,bz);bed.userData={mat,lamp};g.add(bed);beds.push(bed)}}
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(W+.6,.16,D+.6),new THREE.MeshStandardMaterial({color:0x13213c,roughness:.6}));roof.position.y=floors*H;g.add(roof);
+  const sign=document.createElement('canvas');sign.width=512;sign.height=96;const sx=sign.getContext('2d');sx.fillStyle='#ffb020';sx.fillRect(0,0,512,96);sx.fillStyle='#13213c';sx.font='700 58px Lexend, sans-serif';sx.textAlign='center';sx.fillText('myhome4u',256,68);const st=new THREE.CanvasTexture(sign);st.colorSpace=THREE.SRGBColorSpace;const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.45),new THREE.MeshBasicMaterial({map:st}));sg.position.set(0,floors*H+.4,0);g.add(sg);
+  g.userData={beds,set(states,t){beds.forEach((b,i)=>{const s=states[i%states.length];b.userData.mat.material.color.setHex(BEDC[s]);b.userData.mat.material.emissive.setHex(s===2?0x3a2400:s===1?0x002a18:0);b.userData.lamp.material.opacity=s?(.45+(s===2?Math.sin(t*4+i)*.35:0)):0;b.userData.lamp.material.color.setHex(s===2?0xffb020:0xffd27a)})}};return g}
+const cv=document.getElementById('bg');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,powerPreference:'high-performance'})}catch(e){cv.style.display='none'}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.4:1.75));R.outputColorSpace=THREE.SRGBColorSpace;R.setClearColor(BG,1);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(BG,16,46);
+const cam=new THREE.PerspectiveCamera(small?50:38,1,.1,120);
+scene.add(new THREE.HemisphereLight(0xffffff,0xc8d6e6,1.3));const sun=new THREE.DirectionalLight(0xfff4e0,1.8);sun.position.set(-5,10,7);scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({color:0xdfe9e2,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-2;scene.add(ground);
+const H1=hostel(5,12);H1.position.set(0,-2,0);scene.add(H1);const bgStates=Array.from({length:60},(_,i)=>{const r=(i*37)%100;return r<20?0:r<34?2:1});
+/* campus blocks and trees around */
+const campus=[];for(let i=0;i<(small?10:20);i++){const h=.8+Math.random()*3;const b=new THREE.Mesh(new THREE.BoxGeometry(1.4,h,1.2),new THREE.MeshStandardMaterial({color:[0xf8fbff,0xe3ecf7,0xd8e6f6][i%3],roughness:.8}));const a=Math.random()*6.28,r=9+Math.random()*12;b.position.set(Math.cos(a)*r,-2+h/2,Math.sin(a)*r-6);scene.add(b);campus.push(b)}
+for(let i=0;i<(small?14:30);i++){const tr=new THREE.Group();const tk=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,.6,6),new THREE.MeshStandardMaterial({color:0x8a6a4a}));tk.position.y=.3;tr.add(tk);const cr=new THREE.Mesh(new THREE.SphereGeometry(.4,10,8),new THREE.MeshStandardMaterial({color:[0x4caf7a,0x5fbf86,0x3f9e6b][i%3],roughness:.9}));cr.position.y=.85;tr.add(cr);const a=Math.random()*6.28,r=5+Math.random()*14;tr.position.set(Math.cos(a)*r,-2,Math.sin(a)*r-2);scene.add(tr)}
+/* students walking in */
+const kids=[...Array(small?6:12)].map((_,i)=>{const p=new THREE.Group();const b=new THREE.Mesh(new THREE.CapsuleGeometry(.1,.3,4,8),new THREE.MeshStandardMaterial({color:[0x3b7ddd,0xe5534b,0xffb020,0x18a06b][i%4]}));b.position.y=.3;p.add(b);const h=new THREE.Mesh(new THREE.SphereGeometry(.09,12,8),new THREE.MeshStandardMaterial({color:0x8a5a3a}));h.position.y=.6;p.add(h);const bag=new THREE.Mesh(new THREE.BoxGeometry(.14,.18,.08),new THREE.MeshStandardMaterial({color:0x13213c}));bag.position.set(0,.34,-.1);p.add(bag);p.userData={u:i/12,lane:(i%3-1)*.35};scene.add(p);return p});
+const path=new THREE.CatmullRomCurve3([V(10,-2,8),V(5,-2,5),V(2,-2,3),V(0,-2,1.8)]);
+const KF=small?[[0,3,15,0,.4,0],[3,2.4,11,0,.2,0],[-4,4,11,0,.6,0],[2,2,9,0,0,0],[5,5,15,0,.5,0],[0,3,15,0,.4,0]]
+             :[[0,2.6,14,-5,.6,0],[4,2.4,10.5,-1.6,.2,0],[-4,4,11.5,-5.4,.6,0],[3,1.6,9,-1.6,0,0],[6,4.6,15,-3.6,.5,0],[0,2.6,14,-5.2,.6,0]];
+const secs=[...document.querySelectorAll('section[data-s]')];let tops=[];const measure=()=>{tops=secs.map(s=>s.getBoundingClientRect().top+scrollY)};
+function at(){const y=scrollY+innerHeight*.5;let i=0;while(i<tops.length-1&&y>=tops[i+1])i++;const a=tops[i],b=tops[i+1]??a+innerHeight;let k=Math.min(1,Math.max(0,((y-a)/(b-a)-.5)/.5));k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return [i,Math.min(i+1,secs.length-1),k]}
+const rs=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();measure()};addEventListener('resize',rs);rs();addEventListener('load',measure);new ResizeObserver(measure).observe(document.body);
+let mx=0,my=0;if(!small)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const panels=[];
+function panel(id,setup){const host=document.getElementById(id),el=host.querySelector('canvas');let r;try{r=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));r.setClearColor(0,0);r.outputColorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(34,1,.1,80);s.add(new THREE.HemisphereLight(0xffffff,0xc8d6e6,1.4));const d=new THREE.DirectionalLight(0xfff4e0,1.6);d.position.set(-3,6,5);s.add(d);
+  const P={r,s,c,vis:false,drag:0,tick:()=>{}};setup(P);
+  let down=false,px=0;el.addEventListener('pointerdown',e=>{down=true;px=e.clientX});addEventListener('pointerup',()=>down=false);el.addEventListener('pointermove',e=>{if(!down)return;P.drag+=(e.clientX-px)*.012;px=e.clientX});
+  new IntersectionObserver(es=>{P.vis=es[0].isIntersecting},{rootMargin:'80px'}).observe(el);
+  const sz=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix()};new ResizeObserver(sz).observe(el);sz();panels.push(P)}
+/* 1 college with hostel pins at distance */
+panel('scMap',P=>{const g=new THREE.Group();P.s.add(g);const base=new THREE.Mesh(new THREE.CylinderGeometry(4,4,.12,64),new THREE.MeshStandardMaterial({color:0xe2ecdf,roughness:1}));base.position.y=-.06;g.add(base);
+  [1,2,3].forEach(k=>{const r=new THREE.Mesh(new THREE.TorusGeometry(k*1.2,.012,6,100),new THREE.MeshBasicMaterial({color:0x3b7ddd,transparent:true,opacity:.35}));r.rotation.x=Math.PI/2;r.position.y=.02;g.add(r)});
+  const uni=new THREE.Group();const ub=new THREE.Mesh(new THREE.BoxGeometry(1.1,.6,.7),new THREE.MeshStandardMaterial({color:0xffffff}));ub.position.y=.3;uni.add(ub);const dome=new THREE.Mesh(new THREE.SphereGeometry(.26,20,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x3b7ddd}));dome.position.y=.6;uni.add(dome);g.add(uni);
+  let pins=[];function build(){pins.forEach(p=>g.remove(p));pins=[];(MH.list||[]).forEach((h,i)=>{const a=i*2.1+.6;const r=Math.min(3.7,h.km*1.2);const grp=new THREE.Group();grp.position.set(Math.cos(a)*r,0,Math.sin(a)*r);const ht=.3+h.trust/100*.9;const m=new THREE.Mesh(new THREE.BoxGeometry(.34,ht,.34),new THREE.MeshStandardMaterial({color:h.trust>=85?0x18a06b:h.trust>=75?0x3b7ddd:0xc9d4e3,roughness:.5}));m.position.y=ht/2;grp.add(m);
+    const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:0xffb020,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));halo.position.y=ht+.2;halo.scale.setScalar(1.1);grp.add(halo);grp.userData={halo,i,ht};g.add(grp);pins.push(grp)})}
+  build();addEventListener('mh:find',build);P.c.position.set(0,5.6,6.6);P.c.lookAt(0,0,0);
+  P.tick=t=>{g.rotation.y=P.drag+t*.08;pins.forEach(p=>{const on=p.userData.i===MH.sel;p.userData.halo.material.opacity=on?.7+Math.sin(t*4)*.25:0;p.scale.setScalar(on?1.25:1)})}});
+/* 2 owner view of the hostel */
+panel('scHostel',P=>{const hs=hostel(4,12);hs.position.y=-1.8;P.s.add(hs);P.c.position.set(3.6,3.2,7.6);P.c.lookAt(0,.2,0);P.tick=t=>{hs.rotation.y=P.drag-.25+Math.sin(t*.25)*.15;hs.userData.set(MH.beds,t)}});
+/* 3 parent's phone with a live screen */
+panel('scPhone',P=>{const g=new THREE.Group();P.s.add(g);const body=new THREE.Mesh(new THREE.BoxGeometry(1.7,3.4,.16),new THREE.MeshPhysicalMaterial({color:0x13213c,roughness:.3,metalness:.4,clearcoat:1}));g.add(body);
+  const sc=document.createElement('canvas');sc.width=340;sc.height=680;const sx=sc.getContext('2d');const tx=new THREE.CanvasTexture(sc);tx.colorSpace=THREE.SRGBColorSpace;const scr=new THREE.Mesh(new THREE.PlaneGeometry(1.56,3.2),new THREE.MeshBasicMaterial({map:tx}));scr.position.z=.081;g.add(scr);
+  function draw(){sx.fillStyle='#f3f7fc';sx.fillRect(0,0,340,680);sx.fillStyle='#13213c';sx.fillRect(0,0,340,110);sx.fillStyle='#ffb020';sx.font='700 30px Lexend, sans-serif';sx.fillText('myhome4u',22,52);sx.fillStyle='#fff';sx.font='600 20px "Nunito Sans", sans-serif';sx.fillText('Aarav, Green Nest PG',22,88);
+    const last=MH.LOG.slice(-5).reverse();last.forEach((l,i)=>{const y=134+i*104;sx.fillStyle='#fff';sx.beginPath();sx.roundRect(16,y,308,90,16);sx.fill();sx.fillStyle=l[3]==='ok'?'#18a06b':'#ffb020';sx.beginPath();sx.arc(44,y+45,11,0,7);sx.fill();sx.fillStyle='#3b7ddd';sx.font='700 20px Lexend, sans-serif';sx.fillText(l[0],66,y+34);sx.fillStyle='#13213c';sx.font='600 17px "Nunito Sans", sans-serif';const w=l[1].length>30?l[1].slice(0,30)+'…':l[1];sx.fillText(w,66,y+62)});tx.needsUpdate=true}
+  draw();addEventListener('mh:log',draw);const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,.012,6,100),new THREE.MeshBasicMaterial({color:0x18a06b,transparent:true,opacity:.5}));ring.rotation.x=Math.PI/2;ring.position.y=-1.8;g.add(ring);
+  P.c.position.set(0,.3,7.2);P.c.lookAt(0,0,0);P.tick=t=>{g.rotation.y=P.drag+Math.sin(t*.5)*.35;g.position.y=Math.sin(t*1.2)*.06;const al=MH.LOG[MH.LOG.length-1][3]!=='ok';ring.material.color.setHex(al?0xffb020:0x18a06b);ring.scale.setScalar(1+Math.sin(t*3)*.03)}});
+let vis=true;document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis){last=performance.now();loop()}});
+let last=performance.now(),t=0;const cp=V(0,2.6,14),cl=V(-5,.6,0);
+function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;if(!reduce)t+=dt;
+  const [A,B,k]=at(),a=KF[A],b=KF[B];const p=a.map((v,i)=>v+(b[i]-v)*k);const f=reduce?1:1-Math.pow(.03,dt);
+  cp.x+=(p[0]+mx*1.2-cp.x)*f;cp.y+=(p[1]-my*.8-cp.y)*f;cp.z+=(p[2]-cp.z)*f;cl.x+=(p[3]-cl.x)*f;cl.y+=(p[4]-cl.y)*f;cl.z+=(p[5]-cl.z)*f;cam.position.copy(cp);cam.lookAt(cl);
+  const fill=Math.min(1,(A+k)/3);H1.userData.set(bgStates.map((s,i)=>i/bgStates.length<.35+fill*.6?s||1:0),t);H1.rotation.y=Math.sin(t*.1)*.15-.2;
+  kids.forEach((kd,i)=>{kd.userData.u=(kd.userData.u+dt*.05)%1;const pp=path.getPointAt(kd.userData.u),tg=path.getTangentAt(kd.userData.u);kd.position.set(pp.x+kd.userData.lane,-2+Math.abs(Math.sin(t*6+i))*.03,pp.z);kd.rotation.y=Math.atan2(tg.x,tg.z)});
+  R.render(scene,cam);panels.forEach(P=>{if(P.vis){P.tick(t,dt);P.r.render(P.s,P.c)}})}
+function loop(){if(!vis)return;requestAnimationFrame(n=>{frame(n);loop()})}loop();
+}
+</script>
+</body>
+</html>
