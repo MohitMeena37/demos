@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>BAPPA Store and Trade, a demo for Jay Sharma</title>
+<meta name="theme-color" content="#1d2a5b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d6307a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d2a5b;--bg2:#24346d;--deep:#141e45;--ink:#f6efe4;--mute:rgba(246,239,228,.72);--faint:rgba(246,239,228,.45);--line:rgba(246,239,228,.14);--rani:#e0438a;--saff:#f2a541;--leaf:#79c2a0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(29,42,91,.94),rgba(29,42,91,.62) 44%,rgba(29,42,91,.05) 72%)}
+@media (max-width:820px){.veil{background:linear-gradient(180deg,rgba(29,42,91,.5),rgba(29,42,91,.8) 34%,rgba(29,42,91,.94) 60%)}h1,h2,.sub,.hero p,.eb{text-shadow:0 2px 14px rgba(20,30,69,.95)}}
+.fore{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;perspective:900px}
+main{position:relative;z-index:2}
+a{color:inherit}button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--saff);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.04}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.pn{background:rgba(20,30,69,.82);border:1px solid var(--line);border-radius:20px}
+@supports (backdrop-filter:blur(8px)){@media (min-width:821px){.pn{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(20,30,69,.64)}}}
+@media (max-width:820px){.pn{background:rgba(20,30,69,.96)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:linear-gradient(rgba(29,42,91,.94),rgba(29,42,91,0))}
+.lg{font-family:Gloock;font-size:22px;text-decoration:none;letter-spacing:.06em;white-space:nowrap}.lg span{color:var(--rani)}
+.top small{font-size:12px;color:var(--mute);text-align:right}
+@media (max-width:820px){.lg{font-size:18px}.top small{max-width:45%;line-height:1.3}}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px}
+.hero .k{font-size:15px;color:var(--saff);font-weight:600}
+.hero h1{font-size:clamp(44px,7vw,104px);max-width:10ch;margin-top:12px}
+.hero p{margin-top:18px;max-width:46ch;color:var(--mute);font-size:clamp(16px,1.4vw,19px)}
+.alert{margin-top:22px;display:flex;gap:10px;align-items:flex-start;max-width:52ch;padding:12px 16px;border-radius:14px;background:rgba(224,67,138,.14);border:1px solid rgba(224,67,138,.45);font-size:14px}
+.alert i{flex:0 0 10px;height:10px;margin-top:6px;border-radius:50%;background:var(--rani);box-shadow:0 0 0 4px rgba(224,67,138,.25)}
+.go{display:inline-flex;align-self:flex-start;margin-top:24px;padding:14px 24px;border-radius:999px;background:var(--rani);color:#fff;font-weight:600;text-decoration:none;min-height:48px;align-items:center}
+section.blk{padding:clamp(80px,12vw,140px) 0}
+.eb{font-size:15px;color:var(--saff);font-weight:600;margin-bottom:12px}
+.blk h2{font-size:clamp(34px,4.8vw,64px);max-width:15ch}
+.sub{margin-top:14px;color:var(--mute);max-width:56ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:32px;overflow:hidden}
+.grid2>div{min-width:0}
+.side{padding:22px;border-right:1px solid var(--line)}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line)}}
+.sc{position:relative;height:440px;touch-action:pan-y}
+.sc canvas{display:block;width:100%;height:100%}
+.sc .tag{position:absolute;left:18px;top:14px;font-size:13px;color:var(--mute);pointer-events:none;max-width:80%}
+.sc .hint{position:absolute;right:18px;bottom:12px;font-size:12px;color:var(--faint);pointer-events:none}
+@media (max-width:900px){.sc{height:340px}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--deep);font-weight:600;border-color:var(--ink)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;background:var(--c);box-shadow:inset 0 0 0 3px var(--deep)}
+.sw button[aria-pressed="true"]{border-color:var(--ink)}
+.lbl{font-size:13px;color:var(--mute);margin:16px 0 8px}
+.price{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.price b{font-family:Gloock;font-size:36px;line-height:1}.price small{display:block;font-size:13px;color:var(--mute)}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;background:var(--rani);color:#fff}
+.btn2{min-height:44px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid var(--line)}
+.note{font-size:12px;color:var(--faint);margin-top:10px}
+.mode{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(29,42,91,.7);width:max-content;max-width:100%}
+.mode button{min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;color:var(--mute)}
+.mode button[aria-pressed="true"]{background:var(--saff);color:var(--deep);font-weight:700}
+.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.sz{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(29,42,91,.7);font-size:14px}
+.sz button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);font-weight:700;line-height:1}
+@media (max-width:480px){.sizes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wa{margin-top:14px;padding:14px;border-radius:16px;background:#0f3b32;border:1px solid rgba(121,194,160,.35);font-size:14px}
+.wa b{color:var(--leaf)}
+.rows{display:grid;gap:6px;margin-top:10px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:8px 10px;border-radius:12px;background:rgba(29,42,91,.6)}
+.row b{font-weight:700}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.stg{padding:10px;border-radius:14px;background:rgba(29,42,91,.7);text-align:left;min-height:64px}
+.stg small{display:block;font-size:12px;color:var(--mute)}.stg b{font-family:Gloock;font-size:26px;line-height:1.1}
+.stg[aria-pressed="true"]{outline:2px solid var(--saff)}
+.log{margin-top:12px;font-size:13px;color:var(--mute);max-height:120px;overflow:auto}
+.log div{padding:6px 0;border-top:1px solid var(--line)}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.idea{padding:24px}.idea h3{font-size:26px}.idea p{margin-top:8px;font-size:15px;color:var(--mute)}
+@media (max-width:760px){.ideas{grid-template-columns:minmax(0,1fr)}}
+.dream{margin-top:52px;font-family:Gloock;font-size:clamp(26px,3.4vw,46px);line-height:1.12;max-width:24ch}
+.team{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:start}
+.team ul{list-style:none;padding:6px 22px}.team li{padding:14px 0;border-top:1px solid var(--line)}.team li:first-child{border-top:0}
+.team li b{display:block;font-weight:600}.team li span{font-size:14px;color:var(--mute)}
+.offer{padding:28px;border-radius:20px;background:var(--rani);color:#fff}.offer h3{font-size:30px}.offer p{margin-top:10px}
+@media (max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+footer{position:relative;z-index:2;padding:30px 0 60px;font-size:12px;color:var(--faint)}
+.fcard{position:absolute;left:0;top:0;width:240px;padding:14px 16px;border-radius:18px;background:rgba(60,76,140,.5);border:1px solid rgba(246,239,228,.2);filter:blur(4px);opacity:.62}
+.fcard small{font-size:12px;color:var(--mute)}.fcard b{display:block;font-family:Gloock;font-size:20px}.fcard strong{display:block;font-family:Gloock;font-size:22px;color:var(--saff)}
+@media (max-width:820px){.fcard{width:165px;padding:10px;filter:blur(3px);opacity:.48}.fcard b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.fore{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="fore" id="fore" aria-hidden="true"></div>
+<header class="top"><a class="lg" href="#top">BAP<span>PA</span></a><small>Store and trade demo for Jay Sharma</small></header>
+<main id="top">
+<section class="hero wrap" data-s="0">
+  <p class="k">Jaipur women's ethnic wear, retail, wholesale and resell</p>
+  <h1>Beauty amplified, now online</h1>
+  <p>A working version of the store and trade portal BAPPA needs. Shoppers find the right kurta, co-ord or plus size set in their size, boutiques and resellers order sets at trade prices, and you see every batch move through production. The fabrics behind this page sway as you scroll.</p>
+  <div class="alert"><i></i><span>When we looked, www.bappastore.com, the website on your LinkedIn page, was not opening. Every visitor from Instagram and LinkedIn is landing on an error today.</span></div>
+  <a class="go" href="#shop">Open the store</a>
+</section>
+
+<section class="blk" id="shop" data-s="1">
+  <div class="wrap">
+    <p class="eb">The store</p>
+    <h2>Pick a style, a print and a size</h2>
+    <p class="sub">Every style from XS to 5XL, with plus size sets as their own collection. Change the print and colour and see the piece before you buy it.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <div class="chips" id="style"></div>
+        <p class="lbl">Print</p>
+        <div class="chips" id="print"></div>
+        <p class="lbl">Colour</p>
+        <div class="sw" id="col"></div>
+        <p class="lbl">Size</p>
+        <div class="chips" id="size"></div>
+        <div class="price"><div><small id="pname">Kurta</small><b id="pp">₹1,290</b></div><button class="btn" id="cart">Add to bag</button></div>
+        <p class="note" id="cartNote">Free delivery across India. COD available. Easy size exchange.</p>
+      </div>
+      <div><div class="sc" id="scGarment"><canvas aria-hidden="true"></canvas><span class="tag" id="gTag">Kurta, booti print, indigo</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="trade" data-s="2">
+  <div class="wrap">
+    <p class="eb">Wholesale and resell</p>
+    <h2>Boutiques order sets, resellers share with their margin</h2>
+    <p class="sub">The same catalogue, at trade prices. Boutiques order size sets with a minimum quantity, and resellers add their own margin and share the piece on WhatsApp in one tap.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <div class="mode" id="tmode"><button data-m="whole" aria-pressed="true">Boutique wholesale</button><button data-m="resell" aria-pressed="false">Reseller</button></div>
+        <div id="whole">
+          <p class="lbl">Co-ord set, pieces by size. Minimum 12 pieces.</p>
+          <div class="sizes" id="szq"></div>
+          <div class="rows" id="wsum"></div>
+          <div style="margin-top:12px"><button class="btn" id="place">Place wholesale order</button></div>
+        </div>
+        <div id="resell" hidden>
+          <p class="lbl">Your margin on a ₹1,890 co-ord set, trade price ₹1,040</p>
+          <input type="range" id="mar" min="100" max="900" step="10" value="350" aria-label="Your margin in rupees" style="width:100%;accent-color:#f2a541;height:32px">
+          <div class="rows" id="rsum"></div>
+          <div class="wa" id="wa"></div>
+          <div style="margin-top:12px"><button class="btn" id="share">Share on WhatsApp</button></div>
+        </div>
+        <p class="note" id="tNote">Sample trade prices.</p>
+      </div>
+      <div><div class="sc" id="scStack"><canvas aria-hidden="true"></canvas><span class="tag" id="sTag">Pieces in this order</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="make" data-s="3">
+  <div class="wrap">
+    <p class="eb">Production</p>
+    <h2>Every batch from cutting to packed</h2>
+    <p class="sub">Garment production on one board. See how many pieces sit at each stage, move a batch forward, and know which orders ship this week.</p>
+    <div class="grid2 pn">
+      <div class="side">
+        <div class="stages" id="stages"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="move">Move the next batch forward</button></div>
+        <div class="log" id="plog"></div>
+      </div>
+      <div><div class="sc" id="scLine"><canvas aria-hidden="true"></canvas><span class="tag" id="lTag">Batches on the line</span><span class="hint">Drag to turn</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" data-s="4">
+  <div class="wrap">
+    <p class="eb">After that</p>
+    <h2>Bigger things we would build with you</h2>
+    <div class="ideas">
+      <div class="idea pn"><h3>Instagram to checkout</h3><p>Every reel and post linked to the product, so a like becomes an order without a DM.</p></div>
+      <div class="idea pn"><h3>A reseller app</h3><p>Resellers across India get the new collection first, share it, and track their earnings.</p></div>
+      <div class="idea pn"><h3>Fit that learns</h3><p>Size suggestions from returns and exchanges, so plus size customers order once and keep it.</p></div>
+      <div class="idea pn"><h3>Marketplace sync</h3><p>Stock and orders kept in step with Myntra, Ajio and Amazon from one place.</p></div>
+    </div>
+    <p class="dream">Picture BAPPA in 2030, Jaipur ethnic wear sold in boutiques in every state and worn by women who found it online.</p>
+  </div>
+</section>
+
+<section class="blk" id="team" data-s="5">
+  <div class="wrap">
+    <p class="eb">Who builds it</p>
+    <h2>A whole team for the salary of one developer</h2>
+    <div class="team">
+      <ul class="pn">
+        <li><b>Our CTO, an IIT Roorkee graduate</b><span>Designs the system and writes the code himself.</span></li>
+        <li><b>Design</b><span>A store that looks as good as the clothes, on the phone your customers shop from.</span></li>
+        <li><b>Development</b><span>Store, trade portal, reseller sharing, production board, payments and shipping.</span></li>
+        <li><b>Testing</b><span>Every flow checked on real phones before a customer sees it.</span></li>
+        <li><b>Hosting and uptime</b><span>The site stays up, with the domain and renewals looked after for you.</span></li>
+      </ul>
+      <div class="offer"><h3>We stay as your tech team for years</h3><p>You own the store and the code. You design the collections, we build and run the technology with you.</p><p>Reply yes on LinkedIn and we will send the plan with prices.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Demo made by The Beyond Horizon for Jay Sharma. Prints, prices and orders are sample data.</div></footer>
+
+<script>
+window.BP={style:'kurta',print:'booti',col:'indigo',size:'M',qty:{XS:0,S:2,M:3,L:3,XL:2,XXL:2,'3XL':1,'4XL':1},mode:'whole',stage:[]};
+const $=id=>document.getElementById(id),emit=n=>dispatchEvent(new CustomEvent(n));
+const STY={kurta:['Kurta',1290],coord:['Co-ord set',1890],tunic:['Tunic',990],plus:['Plus size set',2190]};
+const PR={booti:'Booti',jaal:'Jaal',stripe:'Leheriya stripe',dabu:'Dabu dots'};
+const COL={indigo:['Indigo','#2b4aa8'],rani:['Rani pink','#e0438a'],saffron:['Saffron','#f2a541'],leaf:['Leaf green','#3f9b74'],ivory:['Ivory','#efe6d6']};
+const SIZ=['XS','S','M','L','XL','XXL','3XL','4XL','5XL'];
+function chips(id,obj,key,lab,cb){const el=$(id);el.innerHTML=Object.keys(obj).map(k=>`<button data-k="${k}" aria-pressed="${BP[key]===k}">${lab(obj[k],k)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;BP[key]=b.dataset.k;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));cb()}}
+function renderShop(){const s=STY[BP.style];const plus=['3XL','4XL','5XL'].includes(BP.size);const p=s[1]+(plus&&BP.style!=='plus'?150:0);$('pname').textContent=`${s[0]}, ${PR[BP.print]}, ${COL[BP.col][0]}, size ${BP.size}`;$('pp').textContent='₹'+p.toLocaleString('en-IN');$('gTag').textContent=`${s[0]}, ${PR[BP.print].toLowerCase()} print, ${COL[BP.col][0].toLowerCase()}`;emit('bp:garment')}
+chips('style',STY,'style',v=>v[0],renderShop);chips('print',PR,'print',v=>v,renderShop);chips('size',Object.fromEntries(SIZ.map(s=>[s,s])),'size',v=>v,renderShop);
+$('col').innerHTML=Object.keys(COL).map(k=>`<button data-k="${k}" style="--c:${COL[k][1]}" aria-label="${COL[k][0]}" aria-pressed="${BP.col===k}"></button>`).join('');$('col').onclick=e=>{const b=e.target.closest('button');if(!b)return;BP.col=b.dataset.k;[...$('col').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderShop()};
+$('cart').onclick=()=>{$('cartNote').textContent=`Added to bag. ${STY[BP.style][0]} in ${COL[BP.col][0].toLowerCase()}, size ${BP.size}. Delivery in 3 to 5 days.`};
+/* trade */
+const TP=1040;
+function renderWhole(){const sizes=Object.keys(BP.qty);$('szq').innerHTML=sizes.map(s=>`<div class="sz"><span>${s}</span><span><button data-z="${s}" data-d="-1" aria-label="Less ${s}">−</button> <b>${BP.qty[s]}</b> <button data-z="${s}" data-d="1" aria-label="More ${s}">+</button></span></div>`).join('');
+  const n=Object.values(BP.qty).reduce((a,b)=>a+b,0);const disc=n>=48?.12:n>=24?.07:0;const sub=n*TP,tot=Math.round(sub*(1-disc));
+  $('wsum').innerHTML=`<div class="row"><span>Pieces</span><b>${n}${n<12?' (minimum 12)':''}</b></div><div class="row"><span>Trade price</span><b>₹${TP.toLocaleString('en-IN')} each</b></div><div class="row"><span>Volume discount</span><b>${disc?Math.round(disc*100)+'%, at '+(disc>.1?'48':'24')+' pieces':'From 24 pieces'}</b></div><div class="row"><span>Order total</span><b>₹${tot.toLocaleString('en-IN')}</b></div>`;$('place').disabled=n<12;$('place').style.opacity=n<12?.5:1;BP.n=n;emit('bp:qty')}
+$('szq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.z;BP.qty[s]=Math.max(0,Math.min(24,BP.qty[s]+ +b.dataset.d));renderWhole()};
+$('place').onclick=()=>{$('tNote').textContent=`Order placed for ${BP.n} pieces. Proforma invoice sent on WhatsApp, dispatch from Jaipur in 7 days.`};
+function renderResell(){const m=+$('mar').value;const sell=TP+m;$('rsum').innerHTML=`<div class="row"><span>You pay BAPPA</span><b>₹${TP.toLocaleString('en-IN')}</b></div><div class="row"><span>Your customer pays</span><b>₹${sell.toLocaleString('en-IN')}</b></div><div class="row"><span>You earn</span><b style="color:var(--saff)">₹${m.toLocaleString('en-IN')}</b></div>`;
+  $('wa').innerHTML=`<b>Preview on WhatsApp</b><br>New from Jaipur. Rani pink co-ord set in a jaal print, sizes XS to 5XL. Only ₹${sell.toLocaleString('en-IN')}, free delivery. Reply to order.`;BP.margin=m;emit('bp:margin')}
+$('mar').addEventListener('input',renderResell);$('share').onclick=()=>{$('tNote').textContent='Shared with your WhatsApp contacts. BAPPA ships to your customer in your name, without our invoice.'};
+$('tmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;BP.mode=b.dataset.m;[...$('tmode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('whole').hidden=BP.mode!=='whole';$('resell').hidden=BP.mode!=='resell';$('sTag').textContent=BP.mode==='whole'?'Pieces in this order':'Your earnings stack up';emit('bp:qty')};
+/* production */
+const ST=['Cutting','Block printing','Stitching','Finishing','Quality check','Packed'];
+BP.batches=[{n:'Batch 41, kurtas, 60 pcs',s:5},{n:'Batch 42, co-ords, 48 pcs',s:3},{n:'Batch 43, plus size, 36 pcs',s:2},{n:'Batch 44, tunics, 72 pcs',s:1},{n:'Batch 45, kurtas, 60 pcs',s:0},{n:'Batch 46, co-ords, 48 pcs',s:0}];
+const plog=[];
+function renderLine(){const c=ST.map((_,i)=>BP.batches.filter(b=>b.s===i).reduce((a,b)=>a+ +b.n.match(/(\d+) pcs/)[1],0));$('stages').innerHTML=ST.map((s,i)=>`<div class="stg"><small>${s}</small><b>${c[i]}</b></div>`).join('');$('lTag').textContent=`${c.reduce((a,b)=>a+b,0)-c[5]} pieces in production, ${c[5]} packed`;$('plog').innerHTML=plog.slice(0,6).map(t=>`<div>${t}</div>`).join('');emit('bp:line')}
+$('move').onclick=()=>{const b=BP.batches.filter(b=>b.s<5).sort((x,y)=>y.s-x.s)[0];if(!b){plog.unshift('Everything is packed. Start a new batch.');BP.batches.forEach(x=>x.s=0)}else{b.s++;plog.unshift(`${b.n} moved to ${ST[b.s].toLowerCase()}`)}renderLine()};
+/* front */
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const fo=$('fore'),sm=matchMedia('(max-width:820px)').matches;
+  const C=[['New order','Co-ord set, rani pink','₹1,890'],['Boutique, Indore','Wholesale, 36 pieces','₹34,800'],['Reseller','Earned this week','₹4,200'],['Production','Batch 43','Stitching'],['Size','Plus size sets','3XL to 5XL']].slice(0,sm?3:5);
+  const D=[{s:'l',y:.3,k:1.5,r:-5},{s:'r',y:.85,k:1.7,r:4},{s:'l',y:1.45,k:1.6,r:3},{s:'r',y:1.95,k:1.4,r:-4},{s:'l',y:2.4,k:1.8,r:-3}];
+  const E=C.map((c,i)=>{const d=document.createElement('div');d.className='fcard';d.innerHTML=`<small>${c[0]}</small><b>${c[1]}</b><strong>${c[2]}</strong>`;fo.appendChild(d);return{d,o:D[i]}});
+  let mx=0;if(!sm)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+  (function t(){const vh=innerHeight,vw=innerWidth,cw=sm?165:240,sh=sm?40:Math.max(80,Math.min(130,(vw-1200)/2+40)),lp=vh*2.6;E.forEach(({d,o})=>{let y=(o.y*vh-scrollY*o.k)%lp;if(y<0)y+=lp;y-=vh*.55;const x=o.s==='l'?sh-cw:vw-sh;d.style.transform=`translate3d(${x+mx*30*o.k}px,${y}px,0) rotateY(${o.s==='l'?32:-32}deg) rotateZ(${o.r}deg)`});requestAnimationFrame(t)})();})();
+renderShop();renderWhole();renderResell();renderLine();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const small=matchMedia('(max-width:820px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const BG=0x1d2a5b;const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const HEX={indigo:'#2b4aa8',rani:'#e0438a',saffron:'#f2a541',leaf:'#3f9b74',ivory:'#efe6d6'};
+const INK={indigo:'#f3e9d8',rani:'#fff2d9',saffron:'#7a2140',leaf:'#f6efe4',ivory:'#2b4aa8'};
+/* original block print patterns drawn on canvas */
+function motif(x,kind,cx,cy,s,ink,acc){x.save();x.translate(cx,cy);
+  if(kind==='booti'){x.fillStyle=ink;for(let i=0;i<8;i++){x.rotate(Math.PI/4);x.beginPath();x.ellipse(0,s*.42,s*.13,s*.3,0,0,7);x.fill()}x.fillStyle=acc;x.beginPath();x.arc(0,0,s*.16,0,7);x.fill()}
+  else if(kind==='jaal'){x.strokeStyle=ink;x.lineWidth=s*.07;x.beginPath();x.moveTo(0,-s);x.quadraticCurveTo(s*.6,0,0,s);x.quadraticCurveTo(-s*.6,0,0,-s);x.stroke();x.fillStyle=acc;x.beginPath();x.arc(0,0,s*.14,0,7);x.fill()}
+  else if(kind==='dabu'){x.fillStyle=ink;x.beginPath();x.arc(0,0,s*.22,0,7);x.fill();x.fillStyle=acc;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{x.beginPath();x.arc(a*s*.5,b*s*.5,s*.08,0,7);x.fill()})}
+  x.restore()}
+function printCanvas(kind,col,w=512,h=512){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=HEX[col];x.fillRect(0,0,w,h);const ink=INK[col],acc=col==='saffron'?'#2b4aa8':'#f2a541';
+  if(kind==='stripe'){for(let y=-h;y<h*2;y+=36){x.strokeStyle=ink;x.globalAlpha=.75;x.lineWidth=10;x.beginPath();for(let xx=0;xx<=w;xx+=8){const yy=y+xx*.6+Math.sin(xx*.05)*6;xx?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke();x.strokeStyle=acc;x.globalAlpha=.6;x.lineWidth=3;x.beginPath();for(let xx=0;xx<=w;xx+=8){const yy=y+16+xx*.6+Math.sin(xx*.05)*6;xx?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke()}x.globalAlpha=1}
+  else{const s=kind==='jaal'?34:26,step=kind==='jaal'?64:56;for(let yy=0,r=0;yy<h+step;yy+=step,r++)for(let xx=(r%2)*step/2;xx<w+step;xx+=step)motif(x,kind,xx,yy,s,ink,acc)}
+  x.fillStyle=ink;x.globalAlpha=.9;x.fillRect(0,h-26,w,6);x.fillRect(0,h-14,w,3);x.globalAlpha=1;return c}
+/* garment silhouettes as alpha masks */
+function silhouette(style){const c=document.createElement('canvas');c.width=256;c.height=512;const x=c.getContext('2d');x.fillStyle='#fff';x.beginPath();
+  const W=256;const top=(bw,len,hem,sl)=>{x.moveTo(W/2-22,20);x.quadraticCurveTo(W/2,46,W/2+22,20);x.lineTo(W/2+bw,32);x.lineTo(W/2+bw+sl,120);x.lineTo(W/2+bw-14,132);x.lineTo(W/2+bw-12,180);x.lineTo(W/2+hem,len);x.lineTo(W/2-hem,len);x.lineTo(W/2-bw+12,180);x.lineTo(W/2-bw+14,132);x.lineTo(W/2-bw-sl,120);x.lineTo(W/2-bw,32);x.closePath()};
+  if(style==='kurta')top(58,470,98,22);if(style==='tunic')top(58,330,84,22);
+  if(style==='coord'){top(58,250,76,22);x.fill();x.beginPath();x.moveTo(W/2-60,270);x.lineTo(W/2+60,270);x.lineTo(W/2+72,500);x.lineTo(W/2+12,500);x.lineTo(W/2,330);x.lineTo(W/2-12,500);x.lineTo(W/2-72,500);x.closePath()}
+  if(style==='plus'){top(76,380,112,26);x.fill();x.beginPath();x.moveTo(W/2-70,392);x.lineTo(W/2+70,392);x.lineTo(W/2+80,506);x.lineTo(W/2+8,506);x.lineTo(W/2,440);x.lineTo(W/2-8,506);x.lineTo(W/2-80,506);x.closePath()}
+  x.fill();return c}
+function clothMat(kind,col,alpha){const t=new THREE.CanvasTexture(printCanvas(kind,col));t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;const m=new THREE.MeshStandardMaterial({map:t,side:THREE.DoubleSide,roughness:.85});if(alpha){const a=new THREE.CanvasTexture(alpha);m.alphaMap=a;m.alphaTest=.5;m.transparent=false}return m}
+/* a hanging cloth that sways: plane with vertex displacement */
+function cloth(w,h,mat,segX=18,segY=26){const g=new THREE.PlaneGeometry(w,h,segX,segY);g.translate(0,-h/2,0);const base=g.attributes.position.array.slice();const m=new THREE.Mesh(g,mat);m.userData={base,h,ph:Math.random()*6.28,amp:1};return m}
+function sway(m,t,wind=1){const a=m.geometry.attributes.position.array,b=m.userData.base,h=m.userData.h,ph=m.userData.ph,amp=m.userData.amp*wind;for(let i=0;i<a.length;i+=3){const x=b[i],y=b[i+1];const d=-y/h;a[i+2]=Math.sin(t*1.6+x*1.8+ph+d*2.2)*.22*d*d*amp+Math.sin(t*.9+ph)*.12*d*amp;a[i]=x+Math.sin(t*1.1+ph+d*3)*.05*d*amp}m.geometry.attributes.position.needsUpdate=true;m.geometry.computeVertexNormals()}
+const cv=document.getElementById('bg');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,powerPreference:'high-performance'})}catch(e){cv.style.display='none'}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.4:1.75));R.outputColorSpace=THREE.SRGBColorSpace;R.setClearColor(BG,1);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(BG,8,26);
+const cam=new THREE.PerspectiveCamera(small?52:40,1,.1,100);
+scene.add(new THREE.HemisphereLight(0xfff0dc,0x1d2a5b,1.2));const kl=new THREE.DirectionalLight(0xffdcb0,1.7);kl.position.set(4,6,6);scene.add(kl);const fl=new THREE.PointLight(0xe0438a,8,14);fl.position.set(-2,1,3);scene.add(fl);
+/* rows of fabric lengths hanging from bamboo rods, like a Jaipur market */
+const KINDS=['booti','jaal','stripe','dabu'],COLS=['indigo','rani','saffron','leaf','ivory'];
+const rods=[],cloths=[];const NR=small?3:4,PER=small?4:6;
+for(let r=0;r<NR;r++){const z=-r*2.4,y=4.2+r*.25;const rod=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,PER*1.25+1,10),new THREE.MeshStandardMaterial({color:0xc79a5b,roughness:.6}));rod.rotation.z=Math.PI/2;rod.position.set(0,y,z);scene.add(rod);rods.push(rod);
+  for(let i=0;i<PER;i++){const k=(r*PER+i);const m=cloth(.95,2.6+((k*7)%5)*.25,clothMat(KINDS[k%4],COLS[(k*3)%5]));m.position.set((i-(PER-1)/2)*1.25,y,z);m.userData.home=m.position.clone();m.userData.idx=k;scene.add(m);cloths.push(m)}}
+/* floating thread spools and buttons */
+const spools=[...Array(small?6:12)].map((_,i)=>{const g=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.34,20),new THREE.MeshStandardMaterial({color:new THREE.Color(Object.values(HEX)[i%5]),roughness:.7}));g.add(c);[.19,-.19].forEach(y=>{const e=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.05,20),new THREE.MeshStandardMaterial({color:0xc79a5b}));e.position.y=y;g.add(e)});g.userData={a:i/12*6.28,r:3.2+Math.random()*2,y:Math.random()*3+.5,s:.7+Math.random()*.6};scene.add(g);return g});
+const petals=new THREE.InstancedMesh(new THREE.CircleGeometry(.06,6),new THREE.MeshBasicMaterial({color:0xf2a541,side:THREE.DoubleSide,transparent:true,opacity:.8}),small?120:260);scene.add(petals);const ps=[...Array(petals.count)].map(()=>({x:(Math.random()-.5)*16,y:Math.random()*8,z:(Math.random()-.5)*10-2,v:.2+Math.random()*.4,r:Math.random()*6}));
+const KF=small?[[0,2.4,8,0,2.6,0],[0,2.6,6.4,0,2.4,-1],[2,3,7.6,0,2.2,-1],[-2,2.8,7.2,0,2.6,-2],[0,4.6,9,0,2.4,-2],[0,2.4,8,0,2.6,0]]
+             :[[0,2.6,8.2,-2.6,2.6,0],[-1,2.8,6.4,-2.4,2.4,-1],[2.4,3.2,7.4,-2.2,2.3,-1],[-2.2,2.6,7,-3,2.6,-2],[0,4,9,-3.2,2.4,-2],[0,2.6,8.2,-2.8,2.6,0]];
+const WIND=[1,.6,1.2,.8,1.6,1];
+const secs=[...document.querySelectorAll('section[data-s]')];let tops=[];const measure=()=>{tops=secs.map(s=>s.getBoundingClientRect().top+scrollY)};
+function at(){const y=scrollY+innerHeight*.5;let i=0;while(i<tops.length-1&&y>=tops[i+1])i++;const a=tops[i],b=tops[i+1]??a+innerHeight;let k=Math.min(1,Math.max(0,((y-a)/(b-a)-.5)/.5));k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return [i,Math.min(i+1,secs.length-1),k]}
+const rs=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();measure()};addEventListener('resize',rs);rs();addEventListener('load',measure);new ResizeObserver(measure).observe(document.body);
+let mx=0,my=0;if(!small)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+/* ---------- panels ---------- */
+const panels=[];
+function panel(id,setup){const host=document.getElementById(id),el=host.querySelector('canvas');let r;try{r=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:true})}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));r.setClearColor(0,0);r.outputColorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(34,1,.1,80);s.add(new THREE.HemisphereLight(0xfff0dc,0x1d2a5b,1.25));const d=new THREE.DirectionalLight(0xffdcb0,1.6);d.position.set(3,5,6);s.add(d);
+  const P={r,s,c,vis:false,drag:0,tick:()=>{}};setup(P);
+  let down=false,px=0;el.addEventListener('pointerdown',e=>{down=true;px=e.clientX});addEventListener('pointerup',()=>down=false);el.addEventListener('pointermove',e=>{if(!down)return;P.drag+=(e.clientX-px)*.012;px=e.clientX});
+  new IntersectionObserver(es=>{P.vis=es[0].isIntersecting},{rootMargin:'80px'}).observe(el);
+  const sz=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix()};new ResizeObserver(sz).observe(el);sz();panels.push(P)}
+/* 1 the garment on a hanger */
+panel('scGarment',P=>{const g=new THREE.Group();P.s.add(g);const hook=new THREE.Mesh(new THREE.TorusGeometry(.14,.025,8,24,Math.PI*1.4),new THREE.MeshStandardMaterial({color:0xc79a5b,metalness:.6,roughness:.3}));hook.position.y=2.32;hook.rotation.z=-.4;g.add(hook);
+  const bar=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.5,10),new THREE.MeshStandardMaterial({color:0xc79a5b,metalness:.6,roughness:.3}));bar.rotation.z=Math.PI/2;bar.position.y=2.08;g.add(bar);
+  let m=null;const build=()=>{if(m){g.remove(m);m.geometry.dispose()}const mat=clothMat(BP.print,BP.col,silhouette(BP.style));mat.map.repeat.set(1,2);m=cloth(1.6,3.2,mat,20,36);m.position.y=2.12;m.userData.amp=.5;g.add(m)};build();addEventListener('bp:garment',build);
+  const pool=new THREE.Mesh(new THREE.CircleGeometry(1.4,48),new THREE.MeshBasicMaterial({color:0xe0438a,transparent:true,opacity:.12}));pool.rotation.x=-Math.PI/2;pool.position.y=-1.2;g.add(pool);
+  P.c.position.set(0,.6,5.4);P.c.lookAt(0,.5,0);
+  P.tick=t=>{g.rotation.y=P.drag+Math.sin(t*.5)*.45;if(m)sway(m,t,.8)}});
+/* 2 folded stacks by size */
+panel('scStack',P=>{const g=new THREE.Group();P.s.add(g);const mats=COLS.map((c,i)=>{const t=new THREE.CanvasTexture(printCanvas(KINDS[i%4],c,256,256));t.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial({map:t,roughness:.85})});
+  const geo=new THREE.BoxGeometry(.7,.13,.55);const piles={};const SZ=Object.keys(BP.qty);
+  SZ.forEach((s,i)=>{const grp=new THREE.Group();grp.position.set((i%4-1.5)*.95,0,(Math.floor(i/4)-.5)*1.0);g.add(grp);piles[s]=grp;
+    const lc=document.createElement('canvas');lc.width=128;lc.height=64;const cx=lc.getContext('2d');cx.font='700 34px Instrument Sans, sans-serif';cx.fillStyle='#f6efe4';cx.textAlign='center';cx.fillText(s,64,44);const tx=new THREE.CanvasTexture(lc);tx.colorSpace=THREE.SRGBColorSpace;const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));lb.scale.set(.6,.3,1);lb.position.set(0,-.05,.45);grp.add(lb)});
+  const coins=[];const cg=new THREE.CylinderGeometry(.22,.22,.05,28),cm=new THREE.MeshStandardMaterial({color:0xf2a541,metalness:.8,roughness:.3});
+  function fill(){SZ.forEach((s,i)=>{const grp=piles[s];while(grp.children.length>1)grp.remove(grp.children[1]);if(BP.mode!=='whole')return;for(let k=0;k<BP.qty[s];k++){const b=new THREE.Mesh(geo,mats[(i+k)%mats.length]);b.position.y=.07+k*.135;b.rotation.y=(Math.random()-.5)*.12;b.userData.drop=1.5+k*.05;grp.add(b)}});
+    coins.forEach(c=>g.remove(c));coins.length=0;if(BP.mode==='resell'){const n=Math.round((BP.margin||350)/25);for(let k=0;k<n;k++){const c=new THREE.Mesh(cg,cm);const col=k%3;c.position.set((col-1)*.6,.03+Math.floor(k/3)*.055,0);c.userData.drop=1.5;g.add(c);coins.push(c)}}}
+  fill();addEventListener('bp:qty',fill);addEventListener('bp:margin',fill);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(3,48),new THREE.MeshBasicMaterial({color:0xf6efe4,transparent:true,opacity:.06}));floor.rotation.x=-Math.PI/2;g.add(floor);
+  P.c.position.set(0,3.6,5.2);P.c.lookAt(0,.6,0);
+  P.tick=(t,dt)=>{g.rotation.y=P.drag+Math.sin(t*.3)*.35;g.traverse(o=>{if(o.userData.drop>0){o.userData.drop=Math.max(0,o.userData.drop-dt*3);o.position.y+=0;o.visible=true;o.scale.setScalar(1-o.userData.drop*.0)}});
+    Object.values(piles).forEach(grp=>grp.children.forEach((b,k)=>{if(k&&b.userData.drop!==undefined){const base=.07+(k-1)*.135;b.position.y=base+b.userData.drop*1.2}}));coins.forEach((c,k)=>{c.position.y=.03+Math.floor(k/3)*.055+c.userData.drop*1.2})}});
+/* 3 production line */
+panel('scLine',P=>{const g=new THREE.Group();P.s.add(g);const N=6;const R0=2.3;
+  const NAMES=['Cutting','Block printing','Stitching','Finishing','Quality check','Packed'];
+  const st=NAMES.map((n,i)=>{const a=-Math.PI/2+i/N*Math.PI*2;const x=Math.cos(a)*R0,z=Math.sin(a)*R0;const pad=new THREE.Mesh(new THREE.CylinderGeometry(.55,.6,.12,32),new THREE.MeshStandardMaterial({color:i===5?0x79c2a0:0x2b4aa8,roughness:.5}));pad.position.set(x,0,z);g.add(pad);
+    const lc=document.createElement('canvas');lc.width=320;lc.height=64;const cx=lc.getContext('2d');cx.font='600 28px Instrument Sans, sans-serif';cx.fillStyle='#f6efe4';cx.textAlign='center';cx.fillText(n,160,42);const tx=new THREE.CanvasTexture(lc);tx.colorSpace=THREE.SRGBColorSpace;const lb=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));lb.scale.set(1.7,.34,1);lb.position.set(x*1.18,.32,z*1.18+.15);g.add(lb);return{x,z,pad}});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(R0,.03,8,120),new THREE.MeshBasicMaterial({color:0xc79a5b}));ring.rotation.x=Math.PI/2;g.add(ring);
+  const tools=[new THREE.Mesh(new THREE.BoxGeometry(.5,.08,.3),new THREE.MeshStandardMaterial({color:0xc79a5b})),new THREE.Mesh(new THREE.BoxGeometry(.3,.3,.3),new THREE.MeshStandardMaterial({color:0x8a5a2b})),new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.5,12),new THREE.MeshStandardMaterial({color:0xcfd6e6,metalness:.7,roughness:.3}))];
+  tools.forEach((m,i)=>{m.position.set(st[i].x,.35,st[i].z);g.add(m)});
+  const batches=BP.batches.map((b,i)=>{const mat=clothMat(KINDS[i%4],COLS[(i*2)%5],silhouette(['kurta','coord','plus','tunic','kurta','coord'][i]));const m=cloth(.5,1,mat,8,12);m.userData.amp=.6;const grp=new THREE.Group();grp.add(m);m.position.y=1.1;g.add(grp);grp.userData={b,pos:b.s,off:i*.37};return{grp,m}});
+  P.c.position.set(0,5.4,7.8);P.c.lookAt(0,.2,0);
+  P.tick=(t,dt)=>{g.rotation.y=P.drag+Math.sin(t*.2)*.2;batches.forEach(({grp,m},i)=>{const b=grp.userData.b;grp.userData.pos+=(b.s-grp.userData.pos)*.05;const p=grp.userData.pos;const lo=Math.floor(p),hi=Math.min(5,lo+1),f=p-lo;const A=st[lo],B=st[hi];
+      const same=BP.batches.filter((x,j)=>x.s===b.s&&j<i).length;grp.position.set(A.x+(B.x-A.x)*f,0,A.z+(B.z-A.z)*f);m.position.set(same*.28-.2,.62+same*.04,0);grp.lookAt(0,0,0);sway(m,t+i,.6)});
+    tools[0].rotation.y=t;tools[1].position.y=.35+Math.abs(Math.sin(t*3))*.25;tools[2].rotation.z=Math.sin(t*6)*.4;st.forEach((s,i)=>{s.pad.material.emissive=new THREE.Color(BP.batches.some(b=>b.s===i)?0x1a1a40:0)})}});
+/* ---------- loop ---------- */
+let vis=true;document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis){last=performance.now();loop()}});
+let last=performance.now(),t=0,wind=1;const cp=V(0,2.6,8.2),cl=V(-2.6,2.6,0);const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),S=V(1,1,1);let frameN=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)t+=dt;frameN++;
+  const [A,B,k]=at(),a=KF[A],b=KF[B];const p=a.map((v,i)=>v+(b[i]-v)*k);const f=reduce?1:1-Math.pow(.03,dt);
+  cp.x+=(p[0]+mx*1.2-cp.x)*f;cp.y+=(p[1]-my*.8-cp.y)*f;cp.z+=(p[2]-cp.z)*f;cl.x+=(p[3]-cl.x)*f;cl.y+=(p[4]-cl.y)*f;cl.z+=(p[5]-cl.z)*f;cam.position.copy(cp);cam.lookAt(cl);
+  const tw=WIND[A]+(WIND[B]-WIND[A])*k;wind+=(tw-wind)*f;
+  cloths.forEach((m,i)=>{if(!small||frameN%2===i%2)sway(m,t,wind)});
+  spools.forEach((s,i)=>{const u=s.userData;const a2=u.a+t*.07;s.position.set(Math.cos(a2)*u.r,u.y+Math.sin(t+i)*.3,Math.sin(a2)*u.r+1);s.rotation.set(t*.4+i,t*.3,i);s.scale.setScalar(u.s)});
+  ps.forEach((q,i)=>{q.y-=q.v*dt;q.x+=Math.sin(t+i)*dt*.3*wind;if(q.y<-1){q.y=8;q.x=(Math.random()-.5)*16}E.set(t+q.r,t*.7+q.r,0);Q.setFromEuler(E);M.compose(V(q.x,q.y,q.z),Q,S);petals.setMatrixAt(i,M)});petals.instanceMatrix.needsUpdate=true;
+  R.render(scene,cam);
+  panels.forEach(P=>{if(P.vis){P.tick(t,dt);P.r.render(P.s,P.c)}})}
+function loop(){if(!vis)return;requestAnimationFrame(n=>{frame(n);loop()})}loop();
+}
+</script>
+</body>
+</html>
