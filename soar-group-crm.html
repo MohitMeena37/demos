@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Soar Group CRM, a working demo for Joe Marston</title>
+<meta name="theme-color" content="#001822">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#001822; --ink2:#022432; --panel:#06303f; --line:rgba(246,242,226,.12);
+  --sun:#FFDA29; --teal:#1D7F92; --teal2:#2fb3c9; --cream:#F6F2E2; --mute:rgba(246,242,226,.68);
+  --red:#ff6b5b; --green:#58d39a;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 80% at 0% 40%,rgba(0,24,34,.92) 0%,rgba(0,24,34,.55) 45%,rgba(0,24,34,0) 75%)}
+main{position:relative;z-index:2}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:Unbounded,Poppins,sans-serif;line-height:1.12;letter-spacing:-.01em}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(0,24,34,.94);border-bottom:1px solid var(--line)}
+section[id]{scroll-margin-top:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:700;font-size:15px;white-space:nowrap}
+.brand i{width:26px;height:26px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:var(--ink);font-style:normal;font-size:13px}
+.top nav{display:flex;gap:4px}
+.top nav a{font-size:13px;text-decoration:none;padding:8px 10px;border-radius:999px;color:var(--mute)}
+.top nav a:hover{color:var(--cream);background:rgba(246,242,226,.08)}
+@media (max-width:820px){.top nav{display:none}}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:96px 0 56px}
+.hero h1{font-size:clamp(34px,6.2vw,76px);font-weight:800;max-width:12ch}
+.hero h1 b{color:var(--sun);font-weight:800}
+.hero p.lead{margin-top:20px;font-size:clamp(16px,1.6vw,19px);max-width:46ch;color:var(--mute)}
+.try{margin-top:28px;display:inline-flex;align-items:center;gap:12px;background:var(--sun);color:var(--ink);font-weight:600;padding:14px 22px;border-radius:999px;text-decoration:none;min-height:48px}
+.try span{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero small{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px}
+.facts div{min-width:120px}
+.facts strong{display:block;font-family:Unbounded;font-size:clamp(24px,3vw,34px);color:var(--cream)}
+.facts span{font-size:13px;color:var(--mute)}
+
+/* sections */
+section.blk{padding:clamp(70px,10vw,130px) 0}
+.kicker{font-size:14px;color:var(--sun);font-weight:600;margin-bottom:10px}
+.blk h2{font-size:clamp(26px,3.8vw,46px);max-width:20ch}
+.blk p.sub{margin-top:14px;color:var(--mute);max-width:60ch}
+.panel{background:rgba(2,36,50,.86);border:1px solid var(--line);border-radius:var(--r);margin-top:32px}
+@supports (backdrop-filter:blur(8px)){@media (min-width:900px){.panel{backdrop-filter:blur(8px);background:rgba(2,36,50,.72)}}}
+
+/* one place */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.ag{padding:22px;border-radius:var(--r);border:1px solid var(--line);background:rgba(2,36,50,.8)}
+.ag h3{font-size:17px}
+.ag p{font-size:14px;color:var(--mute);margin-top:8px}
+.ag .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+@media (max-width:820px){.three{grid-template-columns:1fr}}
+
+/* pipeline */
+.ptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:16px 16px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.ptotal{font-size:13px;color:var(--mute)}
+.ptotal b{color:var(--sun);font-weight:600}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:16px}
+.col{background:rgba(0,24,34,.55);border-radius:12px;padding:10px;min-height:220px}
+.col h4{font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:6px;padding:4px 4px 10px;color:var(--mute)}
+.col h4 em{font-style:normal;color:var(--cream)}
+.card{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;transition:transform .2s,border-color .2s}
+.card:hover{border-color:rgba(255,218,41,.5)}
+.card.flash{animation:land .6s}
+@keyframes land{0%{transform:scale(.94);border-color:var(--sun)}100%{transform:none}}
+.card b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.card .meta{display:flex;justify-content:space-between;gap:6px;margin-top:6px;font-size:12px;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;margin-top:6px;font-weight:600}
+.t-swu{background:rgba(255,218,41,.16);color:var(--sun)}
+.t-fya{background:rgba(47,179,201,.18);color:var(--teal2)}
+.t-lwu{background:rgba(246,242,226,.14);color:var(--cream)}
+@media (max-width:980px){
+  .board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:20px}
+  .col{flex:0 0 78%;scroll-snap-align:start}
+}
+@media (min-width:600px) and (max-width:980px){.col{flex-basis:42%}}
+.swipe{display:none;font-size:12px;color:var(--mute);padding:0 16px 14px}
+@media (max-width:980px){.swipe{display:block}}
+
+/* move sheet */
+.sheet{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(0,12,18,.6)}
+.sheet.open{display:flex}
+.sheet .box{width:min(520px,100%);background:var(--ink2);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+@media (min-width:700px){.sheet{align-items:center}.sheet .box{border-radius:18px}}
+.sheet h3{font-size:18px}
+.sheet p{font-size:14px;color:var(--mute);margin:6px 0 14px}
+.stagebtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stagebtns button{padding:12px;border-radius:10px;border:1px solid var(--line);text-align:left;font-size:14px;min-height:48px}
+.stagebtns button[disabled]{opacity:.4;cursor:default}
+.stagebtns button.won{background:var(--sun);color:var(--ink);border-color:var(--sun);font-weight:600}
+.close{margin-top:12px;width:100%;padding:12px;border-radius:10px;background:rgba(246,242,226,.08);min-height:46px}
+
+/* health */
+.hwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.hlist,.hdet,.fctl,.fout{min-width:0}
+.hlist{padding:12px;border-right:1px solid var(--line)}
+.hhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 12px;flex-wrap:wrap}
+.hhead span{font-size:13px;color:var(--mute)}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.7fr) minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;padding:12px 10px;border-radius:10px;border:1px solid transparent}
+.row:hover{background:rgba(246,242,226,.04)}
+.row[aria-selected="true"]{background:rgba(255,218,41,.08);border-color:rgba(255,218,41,.35)}
+.row b{font-size:14px;font-weight:600;display:block;line-height:1.3}
+.row small{font-size:12px;color:var(--mute)}
+.row .num{font-size:13px}
+.bar{display:block;margin-bottom:4px;height:6px;border-radius:9px;background:rgba(246,242,226,.12);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+.hdet{padding:20px}
+.hdet h3{font-size:20px}
+.hdet .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.hdet .kv div{background:rgba(0,24,34,.5);border-radius:10px;padding:10px}
+.hdet .kv small{display:block;font-size:11px;color:var(--mute)}
+.hdet .kv strong{font-size:16px}
+.spark{width:100%;height:70px;display:block}
+.next{margin-top:14px;padding:12px;border-radius:10px;background:rgba(47,179,201,.12);border:1px solid rgba(47,179,201,.35);font-size:14px}
+.next b{color:var(--teal2)}
+.tl{list-style:none;margin-top:14px;max-height:180px;overflow:auto}
+.tl li{font-size:13px;padding:8px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.tl li span{color:var(--mute);white-space:nowrap;min-width:52px}
+.note{display:flex;gap:8px;margin-top:12px}
+.note input{flex:1;min-width:0;background:rgba(0,24,34,.6);border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:12px;font:inherit;font-size:14px}
+.note button{background:var(--sun);color:var(--ink);font-weight:600;border-radius:10px;padding:0 16px;min-height:46px}
+@media (max-width:900px){
+  .hwrap{grid-template-columns:minmax(0,1fr)}
+  .hlist{border-right:0;border-bottom:1px solid var(--line)}
+  .row{grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr) minmax(0,1fr)}
+  .row .hide-s{display:none}
+  .hdet .kv{grid-template-columns:1fr 1fr 1fr}
+}
+
+/* forecast */
+.fwrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:0}
+.fctl{padding:22px;border-right:1px solid var(--line)}
+.fctl label{display:block;font-size:14px;margin-bottom:18px}
+.fctl label span{display:flex;justify-content:space-between;gap:8px}
+.fctl label b{color:var(--sun);font-weight:600}
+input[type=range]{width:100%;margin-top:10px;accent-color:#FFDA29;height:28px}
+.fout{padding:22px}
+.fbig{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:12px}
+.fbig small{display:block;font-size:12px;color:var(--mute)}
+.fbig strong{font-family:Unbounded;font-size:clamp(20px,2.6vw,30px)}
+#fchart{width:100%;height:260px;display:block}
+@media (max-width:900px){.fwrap{grid-template-columns:minmax(0,1fr)}.fctl{border-right:0;border-bottom:1px solid var(--line)}#fchart{height:210px}}
+
+/* plan */
+.gantt{padding:18px}
+.g{display:grid;grid-template-columns:minmax(150px,1.1fr) 3fr;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.g:first-child{border-top:0}
+.g p{font-size:14px;line-height:1.35}
+.g p small{display:block;color:var(--mute);font-size:12px}
+.track{position:relative;height:28px;border-radius:8px;background:rgba(0,24,34,.55)}
+.track i{position:absolute;top:4px;bottom:4px;border-radius:6px;background:linear-gradient(90deg,var(--teal),var(--teal2))}
+.track i.last{background:var(--sun)}
+.months{display:grid;grid-template-columns:minmax(150px,1.1fr) 3fr;gap:14px;padding:0 18px;font-size:12px;color:var(--mute)}
+.months div:last-child{display:grid;grid-template-columns:repeat(6,1fr)}
+@media (max-width:640px){.g,.months{grid-template-columns:1fr}.months div:first-child{display:none}.g{gap:8px}}
+
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
+.idea{padding:22px;border-radius:var(--r);background:rgba(2,36,50,.82);border:1px solid var(--line)}
+.idea h3{font-size:17px}
+.idea p{font-size:14px;color:var(--mute);margin-top:8px}
+@media (max-width:760px){.ideas{grid-template-columns:1fr}}
+.dream{margin-top:40px;font-family:Unbounded;font-size:clamp(20px,2.8vw,32px);line-height:1.3;max-width:28ch}
+.dream b{color:var(--sun);font-weight:700}
+
+/* team */
+.team{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start;margin-top:32px}
+.team ul{list-style:none}
+.team li{padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.team li b{display:block}
+.team li span{color:var(--mute);font-size:14px}
+.offer{padding:26px;border-radius:var(--r);background:var(--sun);color:var(--ink)}
+.offer h3{font-size:22px}
+.offer p{margin-top:10px;font-size:15px}
+@media (max-width:860px){.team{grid-template-columns:1fr}}
+footer{padding:40px 0 60px;font-size:12px;color:var(--mute);position:relative;z-index:2}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil"></div>
+
+<header class="top">
+  <div class="brand"><i>S</i>Soar Group CRM</div>
+  <nav aria-label="Sections">
+    <a href="#pipeline">Pipeline</a><a href="#health">Clients</a><a href="#forecast">Forecast</a><a href="#plan">Six months</a><a href="#team">Team</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" data-state="0">
+    <div class="wrap">
+      <h1>One CRM for the whole <b>Soar Group</b></h1>
+      <p class="lead">Every brand from first enquiry to renewal across Soar With Us, For You Advertising and Launch With Us, with spend and MER right on the card. Built around how your team works, owned by you, not rented per seat.</p>
+      <a class="try" href="#pipeline"><span></span>This demo is interactive, try it</a>
+      <small>Sample data. Move brands through the pipeline, open a client, drag the forecast sliders.</small>
+      <div class="facts">
+        <div><strong>3</strong><span>agencies on one record</span></div>
+        <div><strong>120</strong><span>people in one view</span></div>
+        <div><strong>65</strong><span>live brands tracked</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" data-state="1">
+    <div class="wrap">
+      <p class="kicker">One place, three agencies</p>
+      <h2>A brand that walks in for Meta can leave with TikTok Shop and a launch too</h2>
+      <p class="sub">Each agency keeps its own pipeline and its own way of working. Underneath, it is one brand record, so every team sees the full relationship and the group sells as one.</p>
+      <div class="three">
+        <div class="ag"><h3><span class="dot" style="background:#FFDA29"></span>Soar With Us</h3><p>Paid social and search pipeline, media plans, monthly growth reviews and renewals.</p></div>
+        <div class="ag"><h3><span class="dot" style="background:#2fb3c9"></span>For You Advertising</h3><p>TikTok paid, TikTok Shop and creator programmes, with creator spend tracked per brand.</p></div>
+        <div class="ag"><h3><span class="dot" style="background:#F6F2E2"></span>Launch With Us</h3><p>Launch projects with milestones, handing over to a retainer pipeline when they go live.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="pipeline" data-state="2">
+    <div class="wrap">
+      <p class="kicker">New business, live</p>
+      <h2>The group pipeline</h2>
+      <p class="sub">Tap any brand to move it to another stage. Totals update as you go, and a won brand lands straight in the client board below.</p>
+      <div class="panel">
+        <div class="ptools">
+          <div class="chips" role="group" aria-label="Filter by agency">
+            <button class="chip" data-f="all" aria-pressed="true">All</button>
+            <button class="chip" data-f="swu" aria-pressed="false">Soar With Us</button>
+            <button class="chip" data-f="fya" aria-pressed="false">For You</button>
+            <button class="chip" data-f="lwu" aria-pressed="false">Launch</button>
+          </div>
+          <div class="ptotal">Open pipeline <b id="ptot">£0</b> a month</div>
+        </div>
+        <div class="board" id="board"></div>
+        <p class="swipe">Swipe sideways to see every stage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="health" data-state="3">
+    <div class="wrap">
+      <p class="kicker">Live clients</p>
+      <h2>Every retainer, with its numbers on it</h2>
+      <p class="sub">Spend and MER come in from Meta, TikTok, Google and Triple Whale each night, so the health score is built from results, not from someone remembering to update a field.</p>
+      <div class="panel hwrap">
+        <div class="hlist">
+          <div class="hhead"><span id="hcount"></span>
+            <div class="chips" role="group" aria-label="Sort clients">
+              <button class="chip" data-s="risk" aria-pressed="true">Needs attention</button>
+              <button class="chip" data-s="fee" aria-pressed="false">Biggest retainers</button>
+            </div>
+          </div>
+          <div id="hrows" role="listbox" aria-label="Clients"></div>
+        </div>
+        <div class="hdet" id="hdet" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="forecast" data-state="4">
+    <div class="wrap">
+      <p class="kicker">Forecast</p>
+      <h2>See next year's book before it happens</h2>
+      <p class="sub">Drag the sliders. The forecast uses your own win rate and churn once the system has a few months of real data.</p>
+      <div class="panel fwrap">
+        <div class="fctl">
+          <label><span>New brands won a month <b id="vw">3</b></span><input id="sw" type="range" min="0" max="8" value="3"></label>
+          <label><span>Average retainer <b id="vr">£6,000</b></span><input id="sr" type="range" min="2000" max="15000" step="500" value="6000"></label>
+          <label><span>Brands lost a month <b id="vc">2.0%</b></span><input id="sc" type="range" min="0" max="8" step="0.5" value="2"></label>
+        </div>
+        <div class="fout">
+          <div class="fbig">
+            <div><small>Live brands in 12 months</small><strong id="ob">0</strong></div>
+            <div><small>Monthly retainers in 12 months</small><strong id="om">£0</strong></div>
+          </div>
+          <svg id="fchart" viewBox="0 0 600 260" preserveAspectRatio="none" role="img" aria-label="Twelve month forecast of monthly retainers"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="plan" data-state="5">
+    <div class="wrap">
+      <p class="kicker">Off HubSpot in six months</p>
+      <h2>Your timeline, month by month</h2>
+      <p class="sub">Nothing is switched off until your team has used the new system side by side and is happy with it. Every contact, deal and note comes across.</p>
+      <div class="panel">
+        <div class="months" style="padding-top:16px"><div></div><div><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span></div></div>
+        <div class="gantt" id="gantt"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" data-state="6">
+    <div class="wrap">
+      <p class="kicker">What comes after</p>
+      <h2>Bigger things we would build with you</h2>
+      <div class="ideas">
+        <div class="idea"><h3>A portal for every brand</h3><p>Clients log in to see live spend, creative tests and the plan for next month, so the Monday update writes itself.</p></div>
+        <div class="idea"><h3>A creative library that learns</h3><p>Every ad across 250+ brands tagged by hook, format and result, so a strategist can pull the ten best openers for a skincare launch in seconds.</p></div>
+        <div class="idea"><h3>Briefs drafted from winners</h3><p>An assistant that reads what is working for a brand and drafts the next creative brief for your team to edit.</p></div>
+        <div class="idea"><h3>New business scoring</h3><p>Shopify brands scored on growth signals before the first call, so your best people spend time on the brands most likely to sign.</p></div>
+      </div>
+      <p class="dream">Picture the Soar Group in 2030. Three agencies, hundreds of brands, and <b>one system that knows every one of them</b>, built for you and owned by you.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="team" data-state="7">
+    <div class="wrap">
+      <p class="kicker">Who builds it</p>
+      <h2>A whole team for the salary of one developer</h2>
+      <div class="team">
+        <ul>
+          <li><b>Our CTO, an IIT Roorkee graduate</b><span>Designs the system and writes the code himself.</span></li>
+          <li><b>Design</b><span>Screens your account managers will actually enjoy using every day.</span></li>
+          <li><b>Development</b><span>The CRM, the data feeds from Meta, TikTok, Google, Klaviyo and Triple Whale, and the migration.</span></li>
+          <li><b>Testing</b><span>Every release checked before your team sees it.</span></li>
+          <li><b>Proof</b><span>A nine stage factory system we built is running in production every day.</span></li>
+        </ul>
+        <div class="offer">
+          <h3>We stay as your tech team for years</h3>
+          <p>You own the code and the data. We keep building the portal, the creative library and whatever the group needs next.</p>
+          <p>Reply yes on LinkedIn and we will send the plan with prices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Demo made by The Beyond Horizon for Joe Marston. Brand names, figures and clients in it are sample data. Agency facts from the IPA Beacon 2026 profile of Soar With Us.</div></footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="box">
+    <h3 id="shT"></h3>
+    <p id="shP"></p>
+    <div class="stagebtns" id="shB"></div>
+    <button class="close" id="shC">Close</button>
+  </div>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const STAGES=['Enquiry','Discovery call','Audit sent','Proposal','Won'];
+const P_WEIGHT=[.1,.25,.45,.7,1];
+const AG={swu:'Soar With Us',fya:'For You',lwu:'Launch'};
+let deals=[
+ {id:1,n:'Northfold Coffee',ag:'swu',fee:7500,st:0,d:2,who:'OH',rev:'£4m a year'},
+ {id:2,n:'Lumen Skin',ag:'fya',fee:9000,st:1,d:5,who:'JM',rev:'£11m a year'},
+ {id:3,n:'Kettle and Kin',ag:'swu',fee:5500,st:0,d:1,who:'AR',rev:'£2m a year'},
+ {id:4,n:'Ridgeway Outdoor',ag:'lwu',fee:12000,st:2,d:8,who:'JM',rev:'New range launch'},
+ {id:5,n:'Pip Pet Co',ag:'fya',fee:6000,st:2,d:3,who:'SK',rev:'£6m a year'},
+ {id:6,n:'Halcyon Sleep',ag:'swu',fee:14000,st:3,d:6,who:'OH',rev:'£25m a year'},
+ {id:7,n:'Saltmarsh Swim',ag:'fya',fee:4500,st:1,d:4,who:'SK',rev:'£3m a year'},
+ {id:8,n:'Orchard Juice',ag:'lwu',fee:8000,st:3,d:2,who:'AR',rev:'Retail to DTC'},
+ {id:9,n:'Mossbank Candles',ag:'swu',fee:5000,st:4,d:0,who:'JM',rev:'£5m a year'}
+];
+let clients=[
+ {n:'Fettle Fitness',ag:'swu',fee:11000,spend:186000,mer:3.1,merT:3.6,h:48,ren:21,trend:[3.9,3.8,3.8,3.6,3.7,3.5,3.4,3.3,3.3,3.2,3.1,3.1],next:'MER down four weeks running. Book a creative reset before the renewal call on the 21st.',x:'TikTok Shop with For You is a fit, their bestseller sells under £30.'},
+ {n:'Bramble Baby',ag:'fya',fee:7000,spend:64000,mer:2.4,merT:2.5,h:66,ren:74,trend:[2.1,2.2,2.2,2.3,2.2,2.4,2.3,2.4,2.5,2.4,2.4,2.4],next:'Creator spend is 40% of budget. Share the creator league table at the next review.',x:'Meta prospecting with Soar With Us to back up the TikTok wins.'},
+ {n:'Copperleaf Tea',ag:'swu',fee:6500,spend:52000,mer:4.2,merT:3.8,h:88,ren:140,trend:[3.4,3.5,3.6,3.7,3.9,3.8,4.0,4.1,4.0,4.2,4.3,4.2],next:'Ahead of target for three months. Good moment to propose a bigger Q2 budget.',x:'A limited edition launch with Launch With Us before summer.'},
+ {n:'Vale Denim',ag:'lwu',fee:13000,spend:98000,mer:2.9,merT:3.0,h:72,ren:58,trend:[2.4,2.5,2.7,2.6,2.8,2.9,2.8,2.9,3.0,2.9,2.9,2.9],next:'Launch goes live in 3 weeks. Hand over to a retainer pipeline on launch day.',x:'Ongoing paid social with Soar With Us after launch.'},
+ {n:'Hollow Oak Spirits',ag:'fya',fee:9500,spend:120000,mer:1.9,merT:2.6,h:34,ren:12,trend:[2.7,2.6,2.6,2.4,2.3,2.3,2.1,2.0,2.0,1.9,1.9,1.9],next:'Biggest risk on the board. Renewal in 12 days and MER well under target. Senior call this week.',x:'Hold any upsell until results recover.'},
+ {n:'Sunday Gardens',ag:'swu',fee:5000,spend:41000,mer:3.5,merT:3.2,h:81,ren:96,trend:[3.0,3.1,3.1,3.2,3.3,3.3,3.4,3.4,3.5,3.5,3.4,3.5],next:'Steady. Send the quarterly review pack.',x:'TikTok creators with For You for the spring season.'},
+ {n:'Arlo Supplements',ag:'swu',fee:12500,spend:210000,mer:2.8,merT:2.8,h:63,ren:33,trend:[3.0,2.9,2.9,2.8,2.8,2.9,2.8,2.7,2.8,2.8,2.8,2.8],next:'On target but flat for two months. Bring a new channel test to the renewal.',x:'TikTok Shop subscriptions with For You.'},
+ {n:'Kiln Homeware',ag:'fya',fee:6000,spend:48000,mer:3.3,merT:3.0,h:79,ren:120,trend:[2.6,2.7,2.8,2.9,3.0,3.0,3.1,3.2,3.2,3.3,3.3,3.3],next:'Creator content is driving results. Ask for a case study.',x:'Google Shopping with Soar With Us.'}
+];
+const notes={};
+const gbp=v=>'£'+Math.round(v).toLocaleString('en-GB');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- pipeline ---------- */
+let filt='all', lastMoved=null;
+const board=document.getElementById('board');
+function renderBoard(){
+  const vis=deals.filter(d=>filt==='all'||d.ag===filt);
+  board.innerHTML=STAGES.map((s,i)=>{
+    const ds=vis.filter(d=>d.st===i);
+    const sum=ds.reduce((a,d)=>a+d.fee,0);
+    return `<div class="col"><h4>${s}<em>${ds.length} · ${gbp(sum)}</em></h4>${ds.map(d=>`
+      <button class="card${d.id===lastMoved?' flash':''}" data-id="${d.id}" aria-label="${esc(d.n)}, ${s}. Tap to move">
+        <b>${esc(d.n)}</b>
+        <span class="tag t-${d.ag}">${AG[d.ag]}</span>
+        <span class="meta"><span>${gbp(d.fee)} a month</span><span>${d.who} · ${d.d}d</span></span>
+      </button>`).join('')}</div>`;
+  }).join('');
+  const open=vis.filter(d=>d.st<4).reduce((a,d)=>a+d.fee*P_WEIGHT[d.st],0);
+  document.getElementById('ptot').textContent=gbp(open)+' weighted';
+}
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+  filt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderBoard();
+}));
+const sheet=document.getElementById('sheet');let openId=null,lastFocus=null;
+board.addEventListener('click',e=>{
+  const c=e.target.closest('.card');if(!c)return;
+  const d=deals.find(x=>x.id==c.dataset.id);openId=d.id;lastFocus=c;
+  document.getElementById('shT').textContent=d.n;
+  document.getElementById('shP').textContent=`${AG[d.ag]} · ${d.rev} · ${gbp(d.fee)} a month · in ${STAGES[d.st]} for ${d.d} days`;
+  document.getElementById('shB').innerHTML=STAGES.map((s,i)=>`<button data-to="${i}" ${i===d.st?'disabled':''} class="${i===4?'won':''}">${i===d.st?'Now in ':'Move to '}${s}</button>`).join('');
+  sheet.classList.add('open');document.querySelector('#shB button:not([disabled])').focus();
+});
+document.getElementById('shB').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-to]');if(!b||b.disabled)return;
+  const d=deals.find(x=>x.id===openId);const to=+b.dataset.to;
+  d.st=to;d.d=0;lastMoved=d.id;
+  if(to===4&&!clients.find(c=>c.n===d.n)){
+    clients.push({n:d.n,ag:d.ag,fee:d.fee,spend:0,mer:0,merT:3,h:90,ren:365,trend:[0,0,0,0,0,0,0,0,0,0,0,0],next:'Just won. Onboarding checklist created and the kickoff call booked.',x:'Introduce the other two agencies at the 90 day review.',isNew:true});
+    renderHealth();
+  }
+  closeSheet();renderBoard();
+});
+function closeSheet(){sheet.classList.remove('open');lastFocus&&document.querySelector(`.card[data-id="${openId}"]`)?.focus();}
+document.getElementById('shC').onclick=closeSheet;
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
+
+/* ---------- health ---------- */
+let sortBy='risk',sel=0;
+const hcol=h=>h<45?'var(--red)':h<70?'var(--sun)':'var(--green)';
+function sorted(){return [...clients].sort((a,b)=>sortBy==='risk'?a.h-b.h:b.fee-a.fee)}
+function renderHealth(){
+  const list=sorted();
+  if(sel>=list.length)sel=0;
+  document.getElementById('hcount').textContent=`${clients.length} live brands · ${gbp(clients.reduce((a,c)=>a+c.fee,0))} a month`;
+  document.getElementById('hrows').innerHTML=list.map((c,i)=>`
+    <button class="row" role="option" aria-selected="${i===sel}" data-i="${i}">
+      <span><b>${esc(c.n)}</b><small>${AG[c.ag]} · renews ${c.ren}d</small></span>
+      <span class="num">${gbp(c.fee)}<br><small>a month</small></span>
+      <span class="num hide-s">${c.mer?c.mer.toFixed(1)+'x':'new'}<br><small>MER</small></span>
+      <span><span class="bar"><i style="width:${c.h}%;background:${hcol(c.h)}"></i></span><small>Health ${c.h}</small></span>
+    </button>`).join('');
+  renderDetail(list[sel]);
+}
+function spark(t){
+  const v=t.filter(x=>x>0);if(v.length<2)return '<svg class="spark" viewBox="0 0 300 70"><text x="0" y="40" fill="rgba(246,242,226,.6)" font-size="13">Data starts after the first month</text></svg>';
+  const mn=Math.min(...v)-.2,mx=Math.max(...v)+.2;
+  const pts=t.map((x,i)=>`${(i/(t.length-1))*300},${70-((x-mn)/(mx-mn))*62-4}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#FFDA29" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function renderDetail(c){
+  const n=notes[c.n]||[];
+  const base=c.isNew?[['Today','Deal marked won in the pipeline'],['Today','Kickoff call booked']]:[['Mon','Weekly report sent, opened twice'],['Thu','Creative test: 3 new hooks live'],['2w','Monthly review call, notes saved'],['5w','Budget raised by 15%']];
+  document.getElementById('hdet').innerHTML=`
+    <h3>${esc(c.n)}</h3>
+    <div class="kv">
+      <div><small>Spend this month</small><strong>${c.spend?gbp(c.spend):'starting'}</strong></div>
+      <div><small>MER vs target</small><strong style="color:${c.mer>=c.merT?'var(--green)':'var(--red)'}">${c.mer?c.mer.toFixed(1)+'x':'n/a'}</strong> <small>target ${c.merT.toFixed(1)}x</small></div>
+      <div><small>Renewal</small><strong>${c.ren} days</strong></div>
+    </div>
+    <small style="color:var(--mute);font-size:12px">MER, last 12 weeks</small>
+    ${spark(c.trend)}
+    <div class="next"><b>Next step</b><br>${esc(c.next)}</div>
+    <div class="next" style="background:rgba(255,218,41,.08);border-color:rgba(255,218,41,.3)"><b style="color:var(--sun)">Across the group</b><br>${esc(c.x)}</div>
+    <ul class="tl">${n.map(x=>`<li><span>Now</span>${esc(x)}</li>`).join('')}${base.map(x=>`<li><span>${x[0]}</span>${x[1]}</li>`).join('')}</ul>
+    <form class="note" id="nf"><input id="ni" placeholder="Add a note for the team" aria-label="Add a note" maxlength="140"><button>Add</button></form>`;
+  document.getElementById('nf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('ni').value.trim();if(!v)return;(notes[c.n]=notes[c.n]||[]).unshift(v);renderDetail(c);document.getElementById('ni').focus();};
+}
+document.getElementById('hrows').addEventListener('click',e=>{
+  const r=e.target.closest('.row');if(!r)return;sel=+r.dataset.i;renderHealth();
+  if(window.matchMedia('(max-width:900px)').matches)document.getElementById('hdet').scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{
+  sortBy=b.dataset.s;sel=0;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderHealth();
+}));
+
+/* ---------- forecast ---------- */
+const sw=document.getElementById('sw'),sr=document.getElementById('sr'),sc=document.getElementById('sc');
+function forecast(){
+  const w=+sw.value,r=+sr.value,c=+sc.value/100;
+  document.getElementById('vw').textContent=w;document.getElementById('vr').textContent=gbp(r);document.getElementById('vc').textContent=(+sc.value).toFixed(1)+'%';
+  let b=65;const pts=[b];
+  for(let m=1;m<=12;m++){b=b*(1-c)+w;pts.push(b)}
+  const mrr=pts.map(x=>x*r);
+  document.getElementById('ob').textContent=Math.round(pts[12]);
+  document.getElementById('om').textContent=gbp(mrr[12]);
+  const mx=Math.max(...mrr)*1.12,mn=Math.min(...mrr)*.85;
+  const X=i=>20+i*(560/12),Y=v=>230-((v-mn)/(mx-mn))*200;
+  const line=mrr.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+  const svg=document.getElementById('fchart');
+  svg.innerHTML=`
+    <line x1="20" y1="230" x2="580" y2="230" stroke="rgba(246,242,226,.2)"/>
+    <polygon points="20,230 ${line} 580,230" fill="rgba(255,218,41,.12)"/>
+    <polyline points="${line}" fill="none" stroke="#FFDA29" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+    ${mrr.map((v,i)=>i%3===0?`<text x="${X(i)}" y="252" fill="rgba(246,242,226,.55)" font-size="12" text-anchor="middle">${i===0?'Now':'M'+i}</text>`:'').join('')}`;
+}
+[sw,sr,sc].forEach(s=>s.addEventListener('input',forecast));
+
+/* ---------- plan ---------- */
+const plan=[
+ ['Map what HubSpot does today','Pipelines, properties, workflows, reports',0,1],
+ ['Build the core CRM','Brands, contacts, deals, three agency pipelines',.6,2.4],
+ ['Connect the data feeds','Meta, TikTok, Google, Klaviyo, Triple Whale, Slack',1.8,3.6],
+ ['Run both side by side','Your team works in the new system, HubSpot stays on',3,4.6],
+ ['Health scores and forecasting','Built on your real numbers from months 2 to 4',3.8,5.4],
+ ['Switch HubSpot off','Final data check, then you stop paying for seats',5.2,6,true]
+];
+document.getElementById('gantt').innerHTML=plan.map(p=>`
+  <div class="g"><p>${p[0]}<small>${p[1]}</small></p>
+  <div class="track"><i class="${p[4]?'last':''}" style="left:${p[2]/6*100}%;width:${(p[3]-p[2])/6*100}%"></i></div></div>`).join('');
+
+renderBoard();renderHealth();forecast();
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const canvas=document.getElementById('bg');
+const small=matchMedia('(max-width:820px)').matches;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:!small,alpha:false,powerPreference:'low-power'});}catch(e){canvas.style.display='none';}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.25:1.6));
+renderer.setClearColor(0x001822,1);
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x001822,18,46);
+const cam=new THREE.PerspectiveCamera(50,1,.1,100);
+cam.position.set(0,1.5,16);
+
+/* lights */
+scene.add(new THREE.AmbientLight(0xffffff,1.1));
+const fill=new THREE.PointLight(0x2fb3c9,30,40);fill.position.set(-6,2,6);scene.add(fill);
+const key=new THREE.DirectionalLight(0xfff2c0,1.2);key.position.set(5,8,6);scene.add(key);
+
+/* stars */
+const SN=small?500:1200,sp=new Float32Array(SN*3);
+for(let i=0;i<SN;i++){sp[i*3]=(Math.random()-.5)*70;sp[i*3+1]=Math.random()*40-8;sp[i*3+2]=-Math.random()*40-4}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xF6F2E2,size:small?.06:.05,transparent:true,opacity:.55}));
+scene.add(stars);
+
+/* ground grid */
+const grid=new THREE.GridHelper(60,40,0x1D7F92,0x0a3a48);grid.position.y=-4.2;grid.material.transparent=true;grid.material.opacity=.35;scene.add(grid);
+
+/* brand orbs */
+const N=small?42:78;
+const geo=new THREE.SphereGeometry(.2,small?12:18,small?10:14);
+const mat=new THREE.MeshStandardMaterial({roughness:.3,metalness:.05});
+const orbs=new THREE.InstancedMesh(geo,mat,N);
+orbs.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+scene.add(orbs);
+const PAL=[new THREE.Color(0xFFDA29),new THREE.Color(0x2fb3c9),new THREE.Color(0xF6F2E2)];
+const RED=new THREE.Color(0xff6b5b);
+const base=[],risk=[];
+for(let i=0;i<N;i++){base.push(PAL[i%3].clone());risk.push(i%9===4)}
+/* trails: thin lines rising from orbs during pipeline state */
+const R=(a,b)=>a+Math.random()*(b-a);
+const seed=[...Array(N)].map(()=>({a:R(0,Math.PI*2),r:R(0,1),y:R(0,1),p:R(0,Math.PI*2),s:R(.6,1.4)}));
+
+/* states: target positions per orb */
+const W=small?4.2:9;
+function S(state,i,t){
+  const s=seed[i];
+  switch(state){
+    case 0: /* on the ground, scattered: enquiries waiting */
+      return small?[2.2+Math.cos(s.a)*s.r*1.7, -5.9+s.y*1.1+Math.sin(t*s.s+s.p)*.1, Math.sin(s.a)*s.r*1.6]:[6.5+Math.cos(s.a)*s.r*5, -2.8+s.y*3.6+Math.sin(t*s.s+s.p)*.15, Math.sin(s.a)*s.r*4-2];
+    case 1: /* three agency clusters lifting */
+      {const g=i%3,cx=(g-1)*(small?2.6:5)+(small?0:3);return [cx+Math.cos(s.a)*s.r*1.4, -1.5+s.y*2.2+Math.sin(t*s.s+s.p)*.12, Math.sin(s.a)*s.r*1.4-1];}
+    case 2: /* pipeline: five lanes, height grows with stage */
+      {const lane=i%5,x=(lane-2)*(small?1.7:2.6)+(small?0:3);return [x+Math.sin(s.p)*.35, -3.4+lane*1.45+s.y*1.6, (s.r-.5)*2-1];}
+    case 3: /* live clients: an orbit ring, risky ones fall below */
+      {const a=s.a+t*.18,rr=small?3.4:5.2,drop=risk[i]?-2.6-Math.sin(t*2+s.p)*.25:0;return [Math.cos(a)*rr+(small?0:3), 1+drop+Math.sin(a*3)*.3, Math.sin(a)*rr-3];}
+    case 4: /* forecast: rising spiral */
+      {const k=i/N,a=k*Math.PI*6+t*.25,rr=1.2+k*(small?2.6:4.4);return [Math.cos(a)*rr+(small?0:3), -3.2+k*8, Math.sin(a)*rr-3];}
+    case 5: /* migration: a path from left to right */
+      {const k=i/N;return [(k-.5)*(small?9:20)+(small?0:2), Math.sin(k*Math.PI)*2.4-1+Math.sin(t*1.5+k*8)*.08, -2+Math.cos(k*Math.PI*2)*1.2];}
+    case 6: /* ideas: wide constellation */
+      return [Math.cos(s.a)*(3+s.r*(small?3:8))+(small?0:2), -1+s.y*6, Math.sin(s.a)*4-5];
+    default: /* team: everything soars up and away */
+      return [Math.cos(s.a)*s.r*W, 4+s.y*12+Math.sin(t*s.s+s.p)*.2, -6-s.r*6];
+  }
+}
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+
+/* scroll to state */
+const secs=[...document.querySelectorAll('[data-state]')];
+let tops=[];
+function measure(){tops=secs.map(s=>s.getBoundingClientRect().top+scrollY)}
+function stateAt(){
+  const y=scrollY+innerHeight*.45;
+  let i=0;while(i<tops.length-1&&y>=tops[i+1])i++;
+  const a=tops[i],b=tops[i+1]??(a+innerHeight);
+  const local=Math.min(1,Math.max(0,(y-a)/(b-a)));
+  /* blend into next state in the last 35% of a section */
+  const k=Math.min(1,Math.max(0,(local-.65)/.35));
+  return [+secs[i].dataset.state,+(secs[i+1]?.dataset.state??secs[i].dataset.state),ease(k)];
+}
+
+function resize(){
+  const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();measure();
+}
+addEventListener('resize',resize);resize();
+addEventListener('load',measure);
+new ResizeObserver(measure).observe(document.body);
+
+let mx=0,my=0;
+if(!small)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+
+const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),col=new THREE.Color();
+const cur=[...Array(N)].map((_,i)=>new THREE.Vector3(...S(0,i,0)));
+let visible=true;document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)loop()});
+let last=performance.now(),t=0;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)t+=dt;
+  const [a,b,k]=stateAt();
+  for(let i=0;i<N;i++){
+    const p=S(a,i,t),qq=S(b,i,t);
+    const tx=p[0]+(qq[0]-p[0])*k,ty=p[1]+(qq[1]-p[1])*k,tz=p[2]+(qq[2]-p[2])*k;
+    const f=reduce?1:1-Math.pow(.02,dt);
+    cur[i].x+=(tx-cur[i].x)*f;cur[i].y+=(ty-cur[i].y)*f;cur[i].z+=(tz-cur[i].z)*f;
+    const isRisk=risk[i]&&(a===3||b===3);
+    const wgt=a===3&&b===3?1:a===3?1-k:b===3?k:0;
+    const s=1+(isRisk?.25*wgt:0)+(a===2?(i%5)*.06:0);
+    sc.set(s,s,s);m4.compose(cur[i],q,sc);orbs.setMatrixAt(i,m4);
+    col.copy(base[i]);if(isRisk)col.lerp(RED,wgt);orbs.setColorAt(i,col);
+  }
+  orbs.instanceMatrix.needsUpdate=true;orbs.instanceColor.needsUpdate=true;
+  stars.rotation.y=t*.01;
+  const lift=(a+(b-a)*k);
+  grid.position.y=-4.2-lift*.6;grid.material.opacity=Math.max(0,.35-lift*.05);
+  cam.position.x+=((mx*1.5)-cam.position.x)*.04;
+  cam.position.y+=((1.5-my*1+lift*.15)-cam.position.y)*.04;
+  cam.lookAt(small?0:2,lift*.25,-2);
+  renderer.render(scene,cam);
+}
+function loop(){if(!visible)return;requestAnimationFrame(n=>{frame(n);loop()})}
+loop();
+}
+</script>
+</body>
+</html>
