@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Snapwasher Territory OS, a demo for Fred Trope</title>
+<meta name="theme-color" content="#eaf8fb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2319c3d9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf8fb;--ink:#0b2545;--ink2:#2c4a6b;--mute:#5a7290;--faint:#8aa0b8;--aqua:#19c3d9;--aqua2:#0ea5c2;--lemon:#ffd84d;--coral:#ff7b6b;--card:#fff;--line:rgba(11,37,69,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+#town{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(234,248,251,.97) 0%,rgba(234,248,251,.88) 38%,rgba(234,248,251,.2) 66%,rgba(234,248,251,0) 80%)}
+@media (max-width:820px){.veil{background:linear-gradient(180deg,rgba(234,248,251,.15) 0%,rgba(234,248,251,.55) 30%,rgba(234,248,251,.94) 52%)}}
+.fore{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;perspective:900px}
+main{position:relative;z-index:2}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--aqua2);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.cd{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(11,37,69,.08)}
+@supports (backdrop-filter:blur(8px)){@media (min-width:821px){.cd{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(255,255,255,.72)}}}
+@media (max-width:820px){.cd{background:#fff}}
+.top{position:fixed;top:12px;left:12px;right:12px;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);box-shadow:0 8px 24px rgba(11,37,69,.06)}
+.lg{font-family:Outfit;font-weight:800;font-size:18px;text-decoration:none;display:flex;gap:8px;align-items:center}
+.lg i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--aqua) 20%)}
+.top a.c{padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px}
+.hero h1{font-size:clamp(46px,8vw,118px);max-width:10ch}
+.hero h1 span{color:var(--aqua2)}
+.hero p{margin-top:18px;max-width:42ch;color:var(--ink2);font-size:clamp(16px,1.4vw,19px)}
+.st{display:flex;gap:22px;margin-top:28px;flex-wrap:wrap}
+.st strong{display:block;font-family:Outfit;font-size:clamp(28px,3vw,40px)}
+.st span{font-size:13px;color:var(--mute)}
+.go{display:inline-flex;align-self:flex-start;margin-top:24px;padding:14px 22px;border-radius:999px;background:var(--aqua);color:var(--ink);font-weight:700;text-decoration:none;min-height:48px;align-items:center}
+@media (max-width:820px){.hero{justify-content:flex-end;padding-top:42svh}}
+section.blk{padding:clamp(80px,12vw,140px) 0}
+.eb{font-size:13px;font-weight:700;color:var(--aqua2);margin-bottom:12px}
+.blk h2{font-size:clamp(36px,5vw,66px);max-width:14ch}
+.sub{margin-top:14px;color:var(--ink2);max-width:54ch}
+/* territories */
+.tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:32px}
+.tl{padding:14px;border-right:1px solid var(--line);max-height:480px;overflow:auto}
+.tr{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:14px;border:1px solid transparent}
+.tr:hover{background:rgba(11,37,69,.03)}
+.tr[aria-selected="true"]{border-color:var(--aqua);background:rgba(25,195,217,.08)}
+.tr i{width:12px;height:12px;border-radius:50%}
+.tr b{display:block;font-weight:600}.tr small{font-size:12px;color:var(--mute)}
+.tr .s{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.av{background:rgba(20,184,133,.12);color:#0e9a6e}.sd{background:rgba(255,123,107,.14);color:#d4503e}.rs{background:rgba(255,216,77,.3);color:#8a6a00}
+.td{padding:20px;min-width:0}
+.td h3{font-size:28px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.kv div{padding:12px;border-radius:14px;background:rgba(11,37,69,.04)}
+.kv small{display:block;font-size:12px;color:var(--mute)}.kv strong{font-family:Outfit;font-size:22px}
+.rsv{width:100%;min-height:50px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700}
+.rsv[disabled]{opacity:.4;cursor:default}
+.tst{margin-top:8px;font-size:14px;color:#0e9a6e;min-height:22px}
+@media (max-width:900px){.tw{grid-template-columns:minmax(0,1fr)}.tl{border-right:0;border-bottom:1px solid var(--line);max-height:none}}
+/* ops */
+.ow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);margin-top:32px}
+.ob{padding:14px;border-right:1px solid var(--line);min-width:0}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ln{background:rgba(11,37,69,.04);border-radius:14px;padding:8px;min-height:220px}
+.ln h4{font-size:12px;font-weight:700;color:var(--mute);padding:2px 4px 8px;display:flex;justify-content:space-between}
+.or{display:block;width:100%;text-align:left;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-bottom:6px;font-size:13px}
+.or b{display:block;font-weight:600}.or small{display:block;font-size:11px;color:var(--mute)}
+.or:hover{border-color:var(--aqua)}
+.or.fl{animation:fl .6s}@keyframes fl{0%{transform:translateY(-6px);border-color:var(--lemon)}}
+.drum{padding:18px;min-width:0}
+.dm{position:relative;height:250px;border-radius:18px;overflow:hidden;background:radial-gradient(60% 70% at 50% 55%,rgba(25,195,217,.18),rgba(255,255,255,0) 70%)}
+.dm canvas{display:block;width:100%;height:100%}
+.dm span{position:absolute;left:12px;top:10px;font-size:12px;font-weight:700;color:var(--mute)}
+.today{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.today div{padding:10px;border-radius:12px;background:rgba(11,37,69,.04)}
+.today small{display:block;font-size:11px;color:var(--mute)}.today strong{font-family:Outfit;font-size:20px}
+@media (max-width:980px){.ow{grid-template-columns:minmax(0,1fr)}.ob{border-right:0;border-bottom:1px solid var(--line)}.lanes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.lanes::-webkit-scrollbar{display:none}.ln{flex:0 0 70%;scroll-snap-align:start}}
+/* pricing */
+.pw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:32px}
+.pc{padding:22px;border-right:1px solid var(--line)}
+.pc label{display:block;font-size:14px;margin-bottom:16px}
+.pc label span{display:flex;justify-content:space-between}.pc label b{color:var(--aqua2)}
+input[type=range]{width:100%;accent-color:#19c3d9;height:28px}
+.ex{display:flex;gap:6px;flex-wrap:wrap}
+.ex button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;min-height:40px}
+.ex button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.po{padding:22px}
+.tot{font-family:Outfit;font-size:clamp(44px,6vw,72px);line-height:1}
+.ll{margin-top:12px}.ll div{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+@media (max-width:900px){.pw{grid-template-columns:minmax(0,1fr)}.pc{border-right:0;border-bottom:1px solid var(--line)}}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.idea{padding:24px}.idea h3{font-size:23px}.idea p{margin-top:8px;font-size:14px;color:var(--ink2)}
+@media (max-width:760px){.ideas{grid-template-columns:minmax(0,1fr)}}
+.dream{margin-top:52px;font-family:Outfit;font-weight:700;font-size:clamp(26px,3.4vw,44px);letter-spacing:-.02em;line-height:1.12;max-width:22ch}
+.dream span{color:var(--aqua2)}
+.team{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:start}
+.team ul{list-style:none;padding:6px 22px}.team li{padding:14px 0;border-top:1px solid var(--line)}.team li:first-child{border-top:0}
+.team li b{display:block}.team li span{font-size:14px;color:var(--mute)}
+.offer{padding:28px;border-radius:24px;background:var(--ink);color:#fff}.offer h3{font-size:28px}.offer p{margin-top:10px;color:rgba(255,255,255,.82)}
+@media (max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+footer{position:relative;z-index:2;padding:30px 0 60px;font-size:12px;color:var(--faint)}
+.sheet{position:fixed;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;background:rgba(11,37,69,.35)}
+.sheet.open{display:flex}
+.sheet .bx{width:min(480px,100%);padding:22px 20px calc(20px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff}
+@media (min-width:700px){.sheet{align-items:center}.sheet .bx{border-radius:22px}}
+.sheet h3{font-size:22px}.sheet p{font-size:14px;color:var(--mute);margin:6px 0 14px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sg button{min-height:48px;padding:12px;border-radius:12px;border:1px solid var(--line);text-align:left;font-size:14px}
+.sg button[disabled]{opacity:.4}.sg button.dn{background:var(--aqua);border-color:var(--aqua);font-weight:700}
+.close{margin-top:12px;width:100%;min-height:46px;border-radius:12px;background:rgba(11,37,69,.06)}
+.fcard{position:absolute;left:0;top:0;width:250px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.6);border:1px solid rgba(11,37,69,.08);filter:blur(4px);opacity:.8;box-shadow:0 30px 60px rgba(11,37,69,.12)}
+.fcard small{font-size:12px;color:var(--mute)}.fcard b{display:block;font-family:Outfit;font-size:19px}.fcard strong{display:block;font-family:Outfit;font-size:22px;color:var(--aqua2)}
+@media (max-width:820px){.fcard{width:170px;padding:10px;filter:blur(3px);opacity:.6}.fcard b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.fore{display:none}}
+</style>
+</head>
+<body>
+<canvas id="town" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="fore" id="fore" aria-hidden="true"></div>
+<header class="top"><a class="lg" href="#top"><i></i>Snapwasher Territory OS</a><a class="c" href="#terr">Try it</a></header>
+<main id="top">
+<section class="hero wrap" data-s="0">
+  <h1>Sell a territory, run it from <span>one screen</span></h1>
+  <p>For Snapwasher's next stage, licensing exclusive territories. Buyers see what a territory is worth, licensees run pickups, washing and delivery, and you watch every van in every town. The town behind this page is live, every pin is an order.</p>
+  <div class="st"><div><strong>73</strong><span>service areas today</span></div><div><strong id="oc">0</strong><span>orders in this demo town</span></div><div><strong>$1.95</strong><span>per lb wash and fold</span></div></div>
+  <a class="go" href="#terr">Explore territories</a>
+</section>
+
+<section class="blk" id="terr" data-s="1">
+  <div class="wrap">
+    <p class="eb">Territory licensing</p>
+    <h2>A buyer sees the numbers before they sign</h2>
+    <p class="sub">Every territory shows households, likely weekly orders and revenue at your prices, and whether it is free, reserved or sold. Pick one and reserve it, the 3D map marks it.</p>
+    <div class="tw cd">
+      <div class="tl" id="tl" role="listbox" aria-label="Territories"></div>
+      <div class="td" id="td" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="ops" data-s="2">
+  <div class="wrap">
+    <p class="eb">Licensee operations</p>
+    <h2>Every bag, pickup to doorstep</h2>
+    <p class="sub">Each licensee runs their day from one board. Tap an order to move it, the drum spins while it washes and the van leaves when it is out for delivery.</p>
+    <div class="ow cd">
+      <div class="ob"><div class="lanes" id="lanes"></div></div>
+      <div class="drum"><div class="dm"><canvas id="drum" aria-hidden="true"></canvas><span id="ds">Drum idle</span></div><div class="today" id="today"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="price" data-s="3">
+  <div class="wrap">
+    <p class="eb">Customer quote</p>
+    <h2>The same prices in every territory</h2>
+    <p class="sub">Your price list, set once from head office, shown the same way in the app and on every licensee's site.</p>
+    <div class="pw cd">
+      <div class="pc">
+        <label><span>Laundry weight <b id="vw">15 lb</b></span><input type="range" id="sw" min="5" max="60" value="15"></label>
+        <div class="ex" role="group" aria-label="Add ons"><button data-x="exp" aria-pressed="false">Same day express</button><button data-x="cmf" aria-pressed="false">Comforter</button><button data-x="rug" aria-pressed="false">Bath rug</button><button data-x="hang" aria-pressed="false">Hang dry</button></div>
+      </div>
+      <div class="po"><div class="tot" id="tt">$30.00</div><small style="color:var(--mute)">estimated order total</small><div class="ll" id="ll"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" data-s="4">
+  <div class="wrap">
+    <p class="eb">After that</p>
+    <h2>Bigger things we would build with you</h2>
+    <div class="ideas">
+      <div class="idea cd"><h3>Route optimiser</h3><p>Pickups and deliveries ordered by AI each morning, so a licensee runs more stops with fewer vans.</p></div>
+      <div class="idea cd"><h3>Royalty engine</h3><p>Every licensee's sales tracked, royalties calculated and invoiced automatically each month.</p></div>
+      <div class="idea cd"><h3>Demand forecasting</h3><p>Orders predicted by zip code and season, so licensees staff and stock ahead of the rush.</p></div>
+      <div class="idea cd"><h3>Commercial accounts</h3><p>Gyms, salons and Airbnb hosts on recurring contracts, a steadier revenue line for every territory.</p></div>
+    </div>
+    <p class="dream">Picture Snapwasher in 2030, a licensed operator in every metro in America, <span>all running on the system you own</span>.</p>
+  </div>
+</section>
+
+<section class="blk" id="team" data-s="5">
+  <div class="wrap">
+    <p class="eb">Who builds it</p>
+    <h2>A real engineering team, for the cost of one hire</h2>
+    <div class="team">
+      <ul class="cd">
+        <li><b>Our CTO, an IIT Roorkee graduate</b><span>Takes your AI built platform and makes it ready for hundreds of licensees.</span></li>
+        <li><b>Design</b><span>Screens your licensees and drivers can use on the first day.</span></li>
+        <li><b>Development</b><span>Territory portal, operator app, routing, payments and royalties.</span></li>
+        <li><b>Testing</b><span>Every release checked before a licensee sees it.</span></li>
+      </ul>
+      <div class="offer"><h3>We stay as your tech team for years</h3><p>You own the code and the data. We keep building as every new territory goes live.</p><p>Reply yes on LinkedIn and we will send the plan with prices.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Demo made by The Beyond Horizon for Fred Trope. Territories, households, orders and revenue are sample data. Prices from snapwasher.com.</div></footer>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="bx"><h3 id="shT"></h3><p id="shP"></p><div class="sg" id="shB"></div><button class="close" id="shC">Close</button></div></div>
+
+<script>
+const emit=(n,d)=>dispatchEvent(new CustomEvent(n,{detail:d}));
+const T=[{n:'Hoboken, NJ',hh:24600,s:'sold'},{n:'Montclair, NJ',hh:15200,s:'av'},{n:'Princeton, NJ',hh:11800,s:'av'},{n:'Stamford, CT',hh:52400,s:'rs'},{n:'Austin North, TX',hh:88300,s:'av'},{n:'Scottsdale, AZ',hh:107000,s:'sold'},{n:'Naperville, IL',hh:52100,s:'av'},{n:'Charlotte South, NC',hh:66400,s:'av'}];
+window.SW={T,sel:1,stage:0,orders:0};
+const lab={sold:['Sold','sd'],av:['Available','av'],rs:['Reserved','rs']};
+const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+function renderT(){document.getElementById('tl').innerHTML=T.map((t,i)=>`<button class="tr" role="option" data-i="${i}" aria-selected="${i===SW.sel}"><i style="background:${t.s==='sold'?'#ff7b6b':t.s==='rs'?'#ffd84d':'#14b885'}"></i><span><b>${t.n}</b><small>${t.hh.toLocaleString('en-US')} households</small></span><span class="s ${lab[t.s][1]}">${lab[t.s][0]}</span></button>`).join('');
+  const t=T[SW.sel];const wk=Math.round(t.hh*.004),rev=wk*52*34;
+  document.getElementById('td').innerHTML=`<h3>${t.n}</h3><small style="color:var(--mute)">Exclusive territory</small><div class="kv"><div><small>Households</small><strong>${t.hh.toLocaleString('en-US')}</strong></div><div><small>Likely orders a week</small><strong>${wk.toLocaleString('en-US')}</strong></div><div><small>Revenue a year at your prices</small><strong>${usd(rev)}</strong></div><div><small>Average order</small><strong>$34</strong></div></div><button class="rsv" id="rsv" ${t.s!=='av'?'disabled':''}>${t.s==='av'?'Reserve this territory':t.s==='rs'?'Already reserved':'Already sold'}</button><p class="tst" id="tst"></p>`;
+  const b=document.getElementById('rsv');if(t.s==='av')b.onclick=()=>{t.s='rs';renderT();document.getElementById('tst').textContent='Reserved for 14 days. The buyer gets the licence pack and a call is booked.';emit('sw:terr')}}
+document.getElementById('tl').addEventListener('click',e=>{const b=e.target.closest('.tr');if(!b)return;SW.sel=+b.dataset.i;renderT();emit('sw:terr');if(matchMedia('(max-width:900px)').matches)document.getElementById('td').scrollIntoView({behavior:'smooth',block:'start'})});
+/* ops */
+const ST=['Picked up','Washing','Folding','Out for delivery'];
+const O=[{id:1,n:'Lisa M.',w:18,s:0,a:'Bloomfield Ave'},{id:2,n:'Kevin R.',w:24,s:1,a:'Park St'},{id:3,n:'Priya S.',w:12,s:1,a:'Valley Rd'},{id:4,n:'Tom B.',w:30,s:2,a:'Church St'},{id:5,n:'Ana G.',w:16,s:3,a:'Midland Ave'},{id:6,n:'Derek W.',w:21,s:0,a:'Grove St'}];let oo=null,ol=null;
+function renderO(){document.getElementById('lanes').innerHTML=ST.map((s,k)=>{const os=O.filter(o=>o.s===k);return `<div class="ln"><h4>${s}<span>${os.length}</span></h4>${os.map(o=>`<button class="or${o.id===ol?' fl':''}" data-o="${o.id}"><b>${o.n}</b><small>${o.w} lb · ${o.a}</small></button>`).join('')}</div>`}).join('');
+  const lbs=O.reduce((a,o)=>a+o.w,0);document.getElementById('today').innerHTML=`<div><small>Orders today</small><strong>${O.length}</strong></div><div><small>Pounds</small><strong>${lbs}</strong></div><div><small>Revenue</small><strong>${usd(lbs*1.95)}</strong></div>`;
+  SW.washing=O.filter(o=>o.s===1).length;SW.out=O.filter(o=>o.s===3).length;document.getElementById('ds').textContent=SW.washing?`${SW.washing} loads washing`:'Drum idle';emit('sw:ops')}
+const sheet=document.getElementById('sheet');
+document.getElementById('lanes').addEventListener('click',e=>{const b=e.target.closest('.or');if(!b)return;const o=O.find(x=>x.id==b.dataset.o);oo=o.id;document.getElementById('shT').textContent=o.n;document.getElementById('shP').textContent=`${o.w} lb · ${o.a}`;
+  document.getElementById('shB').innerHTML=[...ST,'Delivered'].map((s,i)=>`<button data-to="${i}" ${i===o.s?'disabled':''} class="${i===4?'dn':''}">${i===o.s?'Now ':'Move to '}${s.toLowerCase()}</button>`).join('');sheet.classList.add('open');document.querySelector('#shB button:not([disabled])').focus()});
+document.getElementById('shB').addEventListener('click',e=>{const b=e.target.closest('button[data-to]');if(!b||b.disabled)return;const o=O.find(x=>x.id===oo);const to=+b.dataset.to;if(to===4){O.splice(O.indexOf(o),1);O.push({id:Date.now()%1e6,n:['Jen K.','Omar F.','Sara L.','Mike D.'][Math.floor(Math.random()*4)],w:10+Math.floor(Math.random()*20),s:0,a:'New pickup'});emit('sw:delivered')}else{o.s=to;ol=o.id}sheet.classList.remove('open');renderO()});
+document.getElementById('shC').onclick=()=>sheet.classList.remove('open');sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('open')});addEventListener('keydown',e=>{if(e.key==='Escape')sheet.classList.remove('open')});
+/* pricing, from snapwasher.com */
+const X={exp:['Same day express',52.5,'flat'],cmf:['Comforter',8],rug:['Bath rug',8],hang:['Hang dry delicates',5]};const on=new Set();
+function renderP(){const w=+document.getElementById('sw').value;document.getElementById('vw').textContent=w+' lb';let base=Math.max(30,w*1.95);const lines=[['Wash and fold, '+w+' lb at $1.95',w*1.95]];if(w*1.95<30)lines.push(['Next day minimum',30-w*1.95]);
+  if(on.has('exp')){lines.push(['Same day express',Math.max(0,52.5-base)]);base=Math.max(base,52.5)}let tot=base;['cmf','rug','hang'].forEach(k=>{if(on.has(k)){lines.push([X[k][0],X[k][1]]);tot+=X[k][1]}});
+  document.getElementById('tt').textContent='$'+tot.toFixed(2);document.getElementById('ll').innerHTML=lines.map(l=>`<div><span>${l[0]}</span><b>$${l[1].toFixed(2)}</b></div>`).join('')}
+document.getElementById('sw').addEventListener('input',renderP);document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const k=b.dataset.x;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));renderP()});
+/* front */
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const f=document.getElementById('fore'),sm=matchMedia('(max-width:820px)').matches;
+  const C=[['Pickup','Lisa M., 18 lb','7:40 am'],['Territory','Montclair, NJ','Available'],['Delivered','Ana G.','On time'],['Royalty','December','Auto invoiced'],['Express','Kevin R.','$52.50']].slice(0,sm?3:5);
+  const D=[{s:'l',y:.3,k:1.5,r:-5},{s:'r',y:.85,k:1.7,r:4},{s:'l',y:1.45,k:1.6,r:3},{s:'r',y:1.95,k:1.4,r:-4},{s:'l',y:2.4,k:1.8,r:-3}];
+  const E=C.map((c,i)=>{const d=document.createElement('div');d.className='fcard';d.innerHTML=`<small>${c[0]}</small><b>${c[1]}</b><strong>${c[2]}</strong>`;f.appendChild(d);return{d,o:D[i]}});
+  let mx=0;if(!sm)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+  (function t(){const vh=innerHeight,vw=innerWidth,cw=sm?170:250,sh=sm?40:Math.max(80,Math.min(130,(vw-1200)/2+40)),lp=vh*2.6;E.forEach(({d,o})=>{let y=(o.y*vh-scrollY*o.k)%lp;if(y<0)y+=lp;y-=vh*.55;const x=o.s==='l'?sh-cw:vw-sh;d.style.transform=`translate3d(${x+mx*30*o.k}px,${y}px,0) rotateY(${o.s==='l'?32:-32}deg) rotateZ(${o.r}deg)`});requestAnimationFrame(t)})();})();
+renderT();renderO();renderP();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js';
+const small=matchMedia('(max-width:820px)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=document.getElementById('town');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!small,powerPreference:'high-performance'})}catch(e){cv.style.display='none'}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.4:1.75));R.outputColorSpace=THREE.SRGBColorSpace;R.setClearColor(0xeaf8fb,1);R.shadowMap.enabled=!small;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xeaf8fb,30,70);
+const cam=new THREE.OrthographicCamera(-10,10,10,-10,.1,200);
+scene.add(new THREE.HemisphereLight(0xffffff,0xbfe6ee,1.1));const sun=new THREE.DirectionalLight(0xffffff,1.3);sun.position.set(15,25,10);sun.castShadow=!small;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-25,right:25,top:25,bottom:-25});scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({color:0xd8f0f4}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+/* roads grid */
+const roadM=new THREE.MeshStandardMaterial({color:0xffffff});const G=small?5:7,SPc=4;
+for(let i=-G;i<=G;i++){const a=new THREE.Mesh(new THREE.PlaneGeometry(.7,G*2*SPc+4),roadM);a.rotation.x=-Math.PI/2;a.position.set(i*SPc,.01,0);scene.add(a);const b=a.clone();b.rotation.z=Math.PI/2;b.position.set(0,.01,i*SPc);scene.add(b)}
+/* houses */
+const houseCols=[0xffffff,0xfff3c4,0xcdeff5,0xffe0da];const houses=[];const hG=new RoundedBoxGeometry(1.4,1,1.4,2,.12),rG=new THREE.ConeGeometry(1.15,.7,4);rG.rotateY(Math.PI/4);
+for(let i=-G;i<G;i++)for(let j=-G;j<G;j++){for(let q=0;q<2;q++){if(Math.random()<.25)continue;const g=new THREE.Group();const col=houseCols[Math.floor(Math.random()*4)];const h=new THREE.Mesh(hG,new THREE.MeshStandardMaterial({color:col,roughness:.6}));h.position.y=.5;h.castShadow=true;h.receiveShadow=true;g.add(h);
+  const r=new THREE.Mesh(rG,new THREE.MeshStandardMaterial({color:0x6fb7c9,roughness:.7}));r.position.y=1.35;r.castShadow=true;g.add(r);g.position.set(i*SPc+SPc/2+(q?.9:-.9),0,j*SPc+SPc/2+(q?-.9:.9));g.scale.setScalar(.8);scene.add(g);houses.push(g)}}
+/* order pins */
+const pins=[];const pinG=new THREE.SphereGeometry(.28,16,12);
+function addPin(){const h=houses[Math.floor(Math.random()*houses.length)];const p=new THREE.Mesh(pinG,new THREE.MeshStandardMaterial({color:0x19c3d9,emissive:0x19c3d9,emissiveIntensity:.6}));p.position.set(h.position.x,2.4,h.position.z);p.userData={t:0,h};p.scale.setScalar(.01);scene.add(p);pins.push(p);SW.orders++;document.getElementById('oc').textContent=SW.orders;if(pins.length>(small?14:26)){const o=pins.shift();scene.remove(o)}}
+for(let i=0;i<8;i++)addPin();setInterval(()=>{if(!document.hidden)addPin()},1800);
+/* vans driving the grid */
+function van(){const g=new THREE.Group();const b=new THREE.Mesh(new RoundedBoxGeometry(1.4,.8,.8,2,.15),new THREE.MeshStandardMaterial({color:0xffffff}));b.position.y=.55;b.castShadow=true;g.add(b);
+  const s=new THREE.Mesh(new THREE.BoxGeometry(1.42,.22,.82),new THREE.MeshStandardMaterial({color:0x19c3d9}));s.position.y=.45;g.add(s);
+  const w=new THREE.Mesh(new THREE.BoxGeometry(.3,.35,.82),new THREE.MeshStandardMaterial({color:0x0b2545}));w.position.set(.56,.78,0);g.add(w);return g}
+const vans=[];for(let i=0;i<(small?4:7);i++){const v=van();v.userData={axis:i%2,line:(Math.floor(Math.random()*(G*2))-G)*SPc,pos:(Math.random()-.5)*G*2*SPc,sp:(Math.random()<.5?1:-1)*(2.5+Math.random()*2)};scene.add(v);vans.push(v)}
+/* territory hexes (shown when zoomed out) */
+const hexes=[];const hexG=new THREE.CylinderGeometry(3.4,3.4,.4,6);
+SW.T.forEach((t,i)=>{const m=new THREE.Mesh(hexG,new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:0}));const a=i/SW.T.length*Math.PI*2;m.position.set(Math.cos(a)*14,0,Math.sin(a)*14);m.userData={i};scene.add(m);hexes.push(m)});
+const KF=small?[[18,22,18,0,0,0,9],[30,46,30,0,0,0,26],[10,16,10,0,0,0,7],[18,26,18,0,0,0,12],[34,50,34,0,0,0,30],[14,18,14,0,0,0,9]]:[[16,18,16,-8,0,6,13],[28,40,28,-6,0,6,24],[12,14,12,-6,0,4,10],[20,22,20,-6,0,5,14],[32,46,32,0,0,0,30],[16,18,16,-8,0,6,13]];
+const secs=[...document.querySelectorAll('[data-s]')];let tops=[];const measure=()=>{tops=secs.map(s=>s.getBoundingClientRect().top+scrollY)};
+function at(){const y=scrollY+innerHeight*.5;let i=0;while(i<tops.length-1&&y>=tops[i+1])i++;const a=tops[i],b=tops[i+1]??a+innerHeight;let k=Math.min(1,Math.max(0,((y-a)/(b-a)-.5)/.5));k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return [i,Math.min(i+1,secs.length-1),k]}
+let zoom=10;const rs=()=>{R.setSize(innerWidth,innerHeight,false);measure()};addEventListener('resize',rs);rs();addEventListener('load',measure);new ResizeObserver(measure).observe(document.body);
+function setCam(z){const a=innerWidth/innerHeight;cam.left=-z*a;cam.right=z*a;cam.top=z;cam.bottom=-z;cam.updateProjectionMatrix()}
+let mx=0,my=0;if(!small)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+/* drum mini */
+let dr=null;(function(){const el=document.getElementById('drum');let r;try{r=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:true})}catch(e){return}r.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));r.setClearColor(0,0);r.outputColorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(32,1,.1,50);c.position.set(0,.4,7);c.lookAt(0,0,0);s.add(new THREE.HemisphereLight(0xffffff,0xbfe6ee,1.2));const d=new THREE.DirectionalLight(0xffffff,1.2);d.position.set(2,4,5);s.add(d);
+  const body=new THREE.Mesh(new RoundedBoxGeometry(3.2,3.4,2,4,.3),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.4}));body.position.z=-1.1;s.add(body);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.1,.14,16,48),new THREE.MeshStandardMaterial({color:0xc8d5e0,metalness:.7,roughness:.25}));ring.position.set(0,-.2,0);s.add(ring);
+  const glass=new THREE.Mesh(new THREE.CircleGeometry(1.0,48),new THREE.MeshStandardMaterial({color:0x9fe6f0,transparent:true,opacity:.35,roughness:.05}));glass.position.set(0,-.2,.05);s.add(glass);
+  const drum=new THREE.Group();drum.position.set(0,-.2,-.3);s.add(drum);
+  const clothes=[0xff7b6b,0xffd84d,0x19c3d9,0x0b2545,0xffffff,0x9b8cff];for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.16+Math.random()*.1,0),new THREE.MeshStandardMaterial({color:clothes[i%6],flatShading:true}));const a=Math.random()*6.28,rr=.3+Math.random()*.5;m.position.set(Math.cos(a)*rr,Math.sin(a)*rr,(Math.random()-.5)*.4);drum.add(m)}
+  const water=new THREE.Mesh(new THREE.CircleGeometry(.95,48,Math.PI,Math.PI),new THREE.MeshBasicMaterial({color:0x19c3d9,transparent:true,opacity:.25}));water.position.set(0,-.2,-.1);s.add(water);
+  const panel=new THREE.Mesh(new THREE.BoxGeometry(2.6,.4,.1),new THREE.MeshStandardMaterial({color:0x0b2545}));panel.position.set(0,1.35,-.05);s.add(panel);
+  const led=new THREE.Mesh(new THREE.CircleGeometry(.08,16),new THREE.MeshBasicMaterial({color:0x14b885}));led.position.set(1,1.35,.01);s.add(led);
+  dr={r,s,c,drum,water,led,vis:false,spin:0};new IntersectionObserver(es=>{dr.vis=es[0].isIntersecting},{rootMargin:'80px'}).observe(el);const sz=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix()};new ResizeObserver(sz).observe(el);sz()})();
+let vis=true;document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis){last=performance.now();loop()}});
+let last=performance.now(),t=0;const cp=new THREE.Vector3(16,18,16),cl=new THREE.Vector3(-6,0,4);
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!reduce)t+=dt;
+  const [A,B,k]=at(),a=KF[A],b=KF[B];const p=a.map((v,i)=>v+(b[i]-v)*k);const f=reduce?1:1-Math.pow(.03,dt);
+  cp.x+=(p[0]+mx*4-cp.x)*f;cp.y+=(p[1]-cp.y)*f;cp.z+=(p[2]+my*4-cp.z)*f;cl.x+=(p[3]-cl.x)*f;cl.z+=(p[5]-cl.z)*f;zoom+=(p[6]-zoom)*f;setCam(zoom);cam.position.copy(cp);cam.lookAt(cl);
+  const terrW=(A===1?1-k:0)+(B===1?k:0)+(A===4?1-k:0)+(B===4?k:0);
+  hexes.forEach((h,i)=>{const tt=SW.T[i];const col=tt.s==='sold'?0xff7b6b:tt.s==='rs'?0xffd84d:0x14b885;h.material.color.set(col);h.material.opacity=Math.min(.85,terrW)*(i===SW.sel?1:.6);h.position.y=.2+(i===SW.sel?.6+Math.sin(t*3)*.15:0)*terrW;h.visible=terrW>.02});
+  pins.forEach(pp=>{pp.userData.t+=dt;const s=Math.min(1,pp.userData.t*2);pp.scale.setScalar(s);pp.position.y=2.4+Math.sin(t*3+pp.id)*.15});
+  vans.forEach(v=>{const u=v.userData;const speed=u.sp*(1+(SW.out||0)*.3);u.pos+=speed*dt;const L=G*SPc;if(u.pos>L)u.pos=-L;if(u.pos<-L)u.pos=L;if(u.axis){v.position.set(u.pos,0,u.line+.4*Math.sign(speed));v.rotation.y=speed>0?0:Math.PI}else{v.position.set(u.line+.4*Math.sign(speed),0,u.pos);v.rotation.y=speed>0?-Math.PI/2:Math.PI/2}});
+  R.render(scene,cam);
+  if(dr&&dr.vis){const target=SW.washing?(3+SW.washing*2):.2;dr.spin+=(target-dr.spin)*.04;dr.drum.rotation.z-=dr.spin*dt;dr.drum.children.forEach((m,i)=>{m.position.y+=Math.sin(t*6+i)*.004*dr.spin});dr.water.material.opacity=SW.washing?.35:.08;dr.led.material.color.set(SW.washing?0xff7b6b:0x14b885);dr.r.render(dr.s,dr.c)}
+}
+function loop(){if(!vis)return;requestAnimationFrame(n=>{frame(n);loop()})}loop();
+}
+</script>
+</body>
+</html>
