@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Latexio, write the science, the format follows</title>
+<meta name="theme-color" content="#f6f4ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6f4ee'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-size='18' font-style='italic' fill='%231d3bb8'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--pap:#f6f4ee;--pap2:#ecE8dd;--ink:#121418;--blue:#1d3bb8;--red:#c23b2e;--grn:#1f7a4d;--mute:rgba(18,20,24,.62);--faint:rgba(18,20,24,.38);--line:rgba(18,20,24,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--pap);-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--pap);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.nr{font-family:Newsreader,Georgia,serif}
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,52px);background:rgba(246,244,238,.85);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .4s}
+.top.s{border-color:var(--line)}
+.top .mk{font-family:Newsreader;font-size:24px}.top .mk i{color:var(--blue)}
+.top nav{display:flex;gap:26px;font-size:14px;font-weight:500}
+@media (max-width:760px){.top nav a:not(:last-child){display:none}}
+.wrap{width:min(1280px,100% - 2*clamp(20px,4vw,52px));margin-inline:auto}
+.rv .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.rv .w i{display:inline-block;font-style:inherit;transform:translateY(108%);transition:transform 1s cubic-bezier(.2,.8,.1,1)}
+.rv.in .w i{transform:none}
+.fade{opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s}.fade.in{opacity:1;transform:none}
+.lab{font-family:"IBM Plex Mono";font-size:12.5px;color:var(--faint);margin-bottom:20px}.lab b{color:var(--blue);font-weight:500}
+.btn{display:inline-block;background:var(--ink);color:var(--pap);padding:14px 24px;border-radius:8px;font-weight:600;font-size:15px;transition:background .3s}.btn:hover{background:var(--blue)}
+
+/* hero: one paper, many journals */
+.hero{min-height:100svh;display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,70px);align-items:center;padding-top:90px;padding-bottom:40px}
+.hero h1{font-family:Newsreader;font-weight:400;font-size:clamp(48px,6.4vw,104px);line-height:.98;letter-spacing:-.02em}
+.hero h1 em{color:var(--blue)}
+.hero p{color:var(--mute);max-width:42ch;margin-top:22px}
+.hero .acts{display:flex;gap:20px;align-items:center;margin-top:30px;font-size:15px;font-weight:500}
+.hero .acts .ul{border-bottom:1px solid currentColor}
+.tpl{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tpl button{font-family:"IBM Plex Mono";font-size:12.5px;padding:7px 12px;border-radius:6px;border:1px solid var(--line);color:var(--mute);transition:all .3s}
+.tpl button.on{background:var(--ink);color:var(--pap);border-color:var(--ink)}
+.sheet{background:#fff;box-shadow:0 1px 0 var(--line),0 30px 60px rgba(18,20,24,.12);aspect-ratio:.74;max-height:78svh;width:100%;margin-inline:auto;position:relative;overflow:hidden;transition:padding .7s cubic-bezier(.2,.8,.1,1)}
+.pg{position:absolute;inset:0;padding:7% 7.5%;font-family:Newsreader;font-size:clamp(7px,.78vw,11.5px);line-height:1.35;color:#1b1b1b;transition:padding .7s cubic-bezier(.2,.8,.1,1)}
+.pg .b{will-change:transform}
+.pg .t{font-size:2.05em;line-height:1.1;text-align:center;margin-bottom:.4em}
+.pg .au{text-align:center;font-size:.95em;margin-bottom:1.2em;color:#444}
+.pg .abs{font-size:.92em;margin-bottom:1em}
+.pg .abs b{font-style:italic;font-weight:600}
+.pg .cols{column-count:2;column-gap:5%}
+.pg h6{font-size:1em;font-weight:600;font-variant:small-caps;letter-spacing:.04em;margin:.8em 0 .3em;break-after:avoid}
+.pg p{margin-bottom:.5em;text-align:justify;hyphens:auto}
+.pg .eq{margin:.6em 0;text-align:center;font-size:1.05em}
+.pg .fig{height:7em;margin:.5em 0;background:repeating-linear-gradient(90deg,transparent 0 10%,rgba(29,59,184,.05) 10% 10.4%),linear-gradient(#f3f2ee,#f3f2ee);border:1px solid #ddd;display:flex;align-items:flex-end;gap:5%;padding:4% 6% 0;break-inside:avoid}
+.pg .fig i{flex:1;background:var(--blue);opacity:.75}
+.pg .cap{font-size:.85em;color:#444;margin-bottom:.6em}
+.pg .ref{font-size:.82em;color:#333}
+.pg .run{position:absolute;top:2.6%;left:7.5%;right:7.5%;display:flex;justify-content:space-between;font-size:.8em;color:#777;font-family:"IBM Plex Sans"}
+/* templates */
+.pg.springer{padding:9% 11%}.pg.springer .cols{column-count:1}.pg.springer .t{text-align:left;font-size:2.3em}.pg.springer .au{text-align:left}.pg.springer h6{font-variant:normal;font-size:1.15em;letter-spacing:0}
+.pg.elsevier .t{font-family:"IBM Plex Sans";font-weight:500;font-size:1.8em;text-align:left}.pg.elsevier .au{text-align:left}.pg.elsevier .abs{border-top:1px solid #222;border-bottom:1px solid #222;padding:.6em 0}.pg.elsevier h6{font-family:"IBM Plex Sans";font-variant:normal;letter-spacing:0;font-size:.95em}
+.pg.thesis{padding:12% 13% 10% 16%}.pg.thesis .cols{column-count:1}.pg.thesis .t{font-size:2.6em;text-align:left;margin-bottom:.1em}.pg.thesis .t::before{content:"Chapter 3";display:block;font-size:.42em;color:#777;margin-bottom:.4em;font-family:"IBM Plex Sans"}.pg.thesis .au{display:none}.pg.thesis .abs{display:none}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:96px}.sheet{max-height:none;width:min(100%,420px)}.pg{font-size:7.4px}}
+
+/* story, scrubbed */
+.story{position:relative;height:600vh;background:var(--ink);color:var(--pap)}
+.story .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.shead{position:absolute;left:clamp(20px,4vw,52px);top:clamp(84px,12vh,120px);z-index:3}
+.shead small{font-family:"IBM Plex Mono";font-size:12.5px;color:rgba(246,244,238,.5)}
+.shead h2{font-family:Newsreader;font-weight:400;font-size:clamp(30px,3.4vw,54px);line-height:1.02;margin-top:6px}
+.stxt{position:absolute;left:clamp(20px,4vw,52px);bottom:clamp(36px,9vh,100px);z-index:3}
+.stxt p{position:absolute;left:0;bottom:0;width:min(36ch,calc(100vw - 40px));opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;color:rgba(246,244,238,.75)}
+.stxt p.on{opacity:1;transform:none}
+.ed{position:absolute;left:50%;top:52%;width:min(760px,92vw);height:min(470px,62svh);transform:translate(-50%,-50%);background:#1b1e24;border-radius:12px;box-shadow:0 40px 80px rgba(0,0,0,.45);overflow:hidden;font-family:"IBM Plex Mono";font-size:clamp(11px,1.05vw,14px)}
+.ed .tb{height:36px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid rgba(246,244,238,.08);color:rgba(246,244,238,.5);font-size:12px}
+.ed .tb i{width:9px;height:9px;border-radius:50%;background:rgba(246,244,238,.18)}
+.ed .tb .sov{margin-left:auto;color:#7fd3a5}
+.ed .src{padding:14px 18px;line-height:1.75;white-space:pre;color:#cfd3dc;position:relative}
+.ed .src .ln{display:block;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
+.ed .src .ln.on{opacity:1;transform:none}
+.k{color:#8fb4ff}.c{color:#e3b56a}.m{color:#c99bff}
+.err{background:rgba(194,59,46,.28);outline:1px solid rgba(255,120,110,.6)}
+.fix{background:rgba(31,122,77,.3);outline:1px solid rgba(127,211,165,.6)}
+.toastE{position:absolute;right:16px;bottom:16px;max-width:60%;background:#2a2e36;border-radius:8px;padding:10px 12px;font-size:12px;color:#f2c1bb;opacity:0;transition:opacity .4s}
+.toastE.ok{color:#a8e6c3}
+.curs{position:absolute;pointer-events:none;font-family:"IBM Plex Sans";font-size:11px;font-weight:600;transition:opacity .4s}
+.curs i{display:block;width:2px;height:18px}
+.curs span{position:absolute;left:2px;top:-18px;padding:1px 6px;border-radius:4px;color:#fff;white-space:nowrap}
+.doc{position:absolute;left:50%;top:40%;width:120px;height:150px;background:#fff;border-radius:6px;transform:translate(-50%,-50%);box-shadow:0 20px 40px rgba(0,0,0,.4);display:grid;place-items:center;color:#2b579a;font-family:"IBM Plex Sans";font-weight:700;font-size:28px}
+.doc::after{content:"thesis_final_v7.docx";position:absolute;bottom:-28px;font-size:12px;color:rgba(246,244,238,.7);font-weight:500;white-space:nowrap}
+.mini{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(330px,70vw);aspect-ratio:.74;background:#fff}
+.mini .pg{font-size:5.4px}
+
+/* institutions */
+.inst{padding:clamp(90px,15vh,170px) 0}
+.inst h2{font-family:Newsreader;font-weight:400;font-size:clamp(42px,5.6vw,92px);line-height:.98;max-width:15ch}
+.inst h2 em{color:var(--blue)}
+.dash{margin-top:50px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px)}
+.bars{display:grid;gap:16px}
+.bar{display:grid;grid-template-columns:150px 1fr 60px;align-items:center;gap:14px;font-size:14px}
+.bar .tr{height:10px;background:var(--pap2);border-radius:5px;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;background:var(--blue);border-radius:5px;transition:width 1.4s cubic-bezier(.2,.8,.1,1)}
+.bar b{font-family:"IBM Plex Mono";font-weight:500;text-align:right}
+.dash .nums{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.dash .nums div{border-top:1px solid var(--line);padding-top:14px}
+.dash .nums b{font-family:Newsreader;font-weight:400;font-size:clamp(38px,4vw,60px);line-height:1;display:block}
+.dash .nums span{font-size:14px;color:var(--mute)}
+@media (max-width:860px){.dash{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 50px}}
+.end{min-height:80svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 20px;border-top:1px solid var(--line)}
+.end h2{font-family:Newsreader;font-weight:400;font-size:clamp(50px,8.6vw,150px);line-height:.92}
+.end h2 em{color:var(--blue)}
+.end .btn{margin-top:34px}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px clamp(20px,4vw,52px);font-size:12.5px;color:var(--faint);border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.rv .w i,.fade{transition:none;transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<header class="top" id="topbar"><a class="mk" href="#">Late<i>x</i>io</a><nav><a href="#story">How it works</a><a href="#inst">Institutions</a><a href="#go">Start writing</a></nav></header>
+
+<template id="paperT">
+  <div class="run b"><span>Journal of Applied Optics</span><span>3</span></div>
+  <div class="t b">Low-loss silicon waveguides for on-chip photonic sensing</div>
+  <div class="au b">A. Sen, R. Mukherjee and P. Kumar &middot; Indian Institute of Technology Kharagpur</div>
+  <div class="abs b"><b>Abstract</b> We report a fabrication route for silicon-on-insulator waveguides with propagation loss below 0.8 dB/cm, and show refractive index sensing with a limit of detection of 2 × 10⁻⁵ RIU.</div>
+  <div class="cols">
+    <h6 class="b">1. Introduction</h6>
+    <p class="b">Integrated photonic sensors promise lab-grade measurement on a chip the size of a grain of rice. Their sensitivity is bounded by how much light survives the guide.</p>
+    <p class="b">We model the guided mode using the effective index method and the loss as</p>
+    <div class="eq b" data-tex="\alpha = \frac{10}{L}\log_{10}\!\left(\frac{P_{in}}{P_{out}}\right)"></div>
+    <h6 class="b">2. Method</h6>
+    <p class="b">Waveguides were patterned by electron beam lithography and etched to 220 nm. The resonance shift follows</p>
+    <div class="eq b" data-tex="\Delta\lambda = \lambda_0\,\frac{\partial n_{eff}}{\partial n_c}\,\frac{\Delta n_c}{n_g}"></div>
+    <div class="fig b"><i style="height:30%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:86%"></i></div>
+    <div class="cap b">Fig. 1. Measured loss for five etch depths.</div>
+    <h6 class="b">3. Results</h6>
+    <p class="b">The best devices show 0.74 dB/cm across the C band, and the sensor responds linearly over three orders of magnitude.</p>
+    <p class="ref b">[1] Bogaerts W. et al., Laser Photonics Rev. 6, 47 (2012).</p>
+  </div>
+</template>
+
+<main>
+<section class="hero wrap">
+  <div>
+    <h1 class="rv">Write the science. <em>The format follows.</em></h1>
+    <p class="fade">A collaborative LaTeX editor built at IIT Kharagpur. When one journal says no, your paper is ready for the next one in a single click. Data and AI stay on Indian cloud.</p>
+    <div class="acts fade"><a class="btn" href="#go">Start writing free</a><a class="ul" href="#story">See a paper get made</a></div>
+  </div>
+  <div>
+    <div class="tpl" id="tpl" role="tablist" aria-label="Journal template"><button class="on" data-c="ieee">IEEE</button><button data-c="elsevier">Elsevier</button><button data-c="springer">Springer</button><button data-c="thesis">IIT thesis</button></div>
+    <div class="sheet"><div class="pg ieee" id="hp"></div></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="pin">
+    <div class="shead"><small>From a messy draft to a submitted paper</small><h2 id="sh">Drop in your Word file</h2></div>
+    <div class="doc" id="doc">W</div>
+    <div class="ed" id="ed"><div class="tb"><i></i><i></i><i></i><span>paper.tex</span><span class="sov">Stored in India</span></div>
+      <div class="src" id="src"><span class="ln"><span class="k">\documentclass</span>{<span class="c">IEEEtran</span>}</span><span class="ln"><span class="k">\title</span>{Low-loss silicon waveguides}</span><span class="ln"><span class="k">\begin</span>{<span class="c">document</span>}</span><span class="ln"><span class="k">\maketitle</span></span><span class="ln"><span class="k">\section</span>{Introduction}</span><span class="ln">Integrated photonic sensors promise lab-grade</span><span class="ln" id="bad">measurement <span class="m">$\alpha = \frac{10}{L}\log(P_{in}/P_{out}$</span></span><span class="ln"><span class="k">\begin</span>{<span class="c">figure</span>}[t]</span><span class="ln">  <span class="k">\includegraphics</span>{loss.pdf}</span><span class="ln"><span class="k">\end</span>{<span class="c">figure</span>}</span><span class="ln"><span class="k">\cite</span>{bogaerts2012}</span></div>
+      <div class="toastE" id="te">! Missing ) inserted, line 7</div>
+      <div class="curs" id="c1" style="left:58%;top:118px;color:#e26d5a"><i style="background:#e26d5a"></i><span style="background:#e26d5a">Ritika</span></div>
+      <div class="curs" id="c2" style="left:34%;top:226px;color:#3aa57a"><i style="background:#3aa57a"></i><span style="background:#3aa57a">Prof. Sen</span></div>
+    </div>
+    <div class="mini" id="mini"><div class="pg ieee" id="mp"></div></div>
+    <div class="stxt" id="stxt">
+      <p class="on">Start from whatever you have. A Word file, a PDF or a photo of handwritten equations becomes clean LaTeX.</p>
+      <p>The source appears as structured LaTeX, with sections, equations, figures and citations in place.</p>
+      <p>A compile error stops most students for an hour. Here the AI finds it, explains it and repairs it.</p>
+      <p>Your co-authors write in the same file at the same time, with no limit on how many.</p>
+      <p>Pick the journal. The whole paper takes its template, ready to submit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="inst wrap" id="inst">
+  <div class="lab fade"><b>For libraries</b> One licence for the whole campus</div>
+  <h2 class="rv">See how your campus <em>writes.</em></h2>
+  <div class="dash">
+    <div class="bars" id="bars">
+      <div class="bar"><span>Electrical</span><div class="tr"><i data-w="88"></i></div><b>1,240</b></div>
+      <div class="bar"><span>Physics</span><div class="tr"><i data-w="71"></i></div><b>996</b></div>
+      <div class="bar"><span>Computer Science</span><div class="tr"><i data-w="64"></i></div><b>902</b></div>
+      <div class="bar"><span>Mechanical</span><div class="tr"><i data-w="42"></i></div><b>587</b></div>
+      <div class="bar"><span>Chemistry</span><div class="tr"><i data-w="33"></i></div><b>461</b></div>
+    </div>
+    <div class="nums">
+      <div class="fade"><b>4,186</b><span>papers and theses written this semester</span></div>
+      <div class="fade"><b>312</b><span>submitted straight from a journal template</span></div>
+      <div class="fade"><b>0</b><span>bytes sent to servers outside India</span></div>
+      <div class="fade"><b>1</b><span>licence, single sign-on for every department</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="go">
+  <h2 class="rv">Your next paper, <em>already formatted.</em></h2>
+  <a class="btn" href="https://latexio.com" target="_blank" rel="noopener">Open Latexio</a>
+</section>
+</main>
+<footer><span>Latexio, built at IIT Kharagpur</span><span>A concept site made by The Beyond Horizon. Figures and the sample paper are illustrative.</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),R=(p,a,b)=>clamp((p-a)/(b-a),0,1),eo=t=>1-Math.pow(1-t,3),mix=(a,b,t)=>a+(b-a)*t;
+document.querySelectorAll('.rv').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='w';const i=document.createElement('i');i.textContent=t;w.appendChild(i);f.appendChild(w)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.w i').forEach((i,k)=>i.style.transitionDelay=(k*.05)+'s')});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='bars')e.target.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%')}}),{threshold:.25});
+setTimeout(()=>document.querySelectorAll('.rv,.fade,#bars').forEach(el=>obs.observe(el)),150);
+let lenis;try{if(!reduce){lenis=new Lenis({lerp:.085});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length>1){e.preventDefault();lenis.scrollTo(h)}}))}}catch(e){}
+const topbar=document.getElementById('topbar');addEventListener('scroll',()=>topbar.classList.toggle('s',scrollY>30),{passive:true});
+
+/* fill papers */
+const T=document.getElementById('paperT');
+function fill(el){el.appendChild(T.content.cloneNode(true));el.querySelectorAll('.eq').forEach(e=>{try{katex.render(e.dataset.tex,e,{displayMode:false,throwOnError:false})}catch(_){e.textContent=e.dataset.tex}})}
+const hp=document.getElementById('hp'),mp=document.getElementById('mp');fill(hp);fill(mp);
+/* template switch with FLIP */
+const order=['ieee','elsevier','springer','thesis'];let cur=0,auto;
+function setT(pg,c){const bs=[...pg.querySelectorAll('.b')];const a=bs.map(b=>b.getBoundingClientRect());order.forEach(o=>pg.classList.remove(o));pg.classList.add(c);
+ const z=bs.map(b=>b.getBoundingClientRect());bs.forEach((b,i)=>{const dx=a[i].left-z[i].left,dy=a[i].top-z[i].top,sx=a[i].width/(z[i].width||1);b.style.transition='none';b.style.transformOrigin='0 0';b.style.transform=`translate(${dx}px,${dy}px) scale(${sx},1)`;b.style.opacity=.6});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>bs.forEach((b,i)=>{b.style.transition=`transform .9s cubic-bezier(.2,.8,.1,1) ${i*.02}s, opacity .6s`;b.style.transform='';b.style.opacity=1})))}
+const tb=[...document.querySelectorAll('#tpl button')];
+function pick(i,user){cur=i;tb.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});setT(hp,order[i]);if(user){clearInterval(auto);auto=null}}
+tb.forEach((b,i)=>b.addEventListener('click',()=>pick(i,true)));
+if(!reduce)auto=setInterval(()=>pick((cur+1)%4),3200);
+
+/* story */
+const story=document.getElementById('story'),doc=document.getElementById('doc'),ed=document.getElementById('ed'),lns=[...document.querySelectorAll('#src .ln')],bad=document.getElementById('bad'),te=document.getElementById('te'),c1=document.getElementById('c1'),c2=document.getElementById('c2'),mini=document.getElementById('mini'),sh=document.getElementById('sh'),sps=[...document.querySelectorAll('#stxt p')];
+const heads=['Drop in your Word file','It becomes LaTeX','The AI fixes the error','Co-authors join in','Pick the journal'];let sst=-1,lastTpl='';
+const S=(el,o,x='')=>{el.style.opacity=o;el.style.visibility=o<.01?'hidden':'visible';el.style.transform='translate(-50%,-50%) '+x};
+function drawStory(){const r=story.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=clamp(-r.top/(story.offsetHeight-innerHeight),0,1);
+ const dIn=eo(R(p,0,.05)),dDrop=eo(R(p,.08,.18));S(doc,dIn*(1-dDrop),`translateY(${mix(-40,120,dDrop)}px) scale(${1-dDrop*.6}) rotate(${mix(-8,0,dIn)}deg)`);
+ const eIn=eo(R(p,.12,.2)),eOut=eo(R(p,.8,.86));S(ed,eIn*(1-eOut),`scale(${mix(.94,1,eIn)*(1-eOut*.1)})`);
+ lns.forEach((l,i)=>l.classList.toggle('on',p>.2+i*.013));
+ const isErr=p>.42&&p<.52,isFix=p>=.52;bad.classList.toggle('err',isErr);bad.classList.toggle('fix',isFix&&p<.62);
+ const mm=bad.querySelector('.m');mm.textContent=isFix?'$\\alpha = \\frac{10}{L}\\log(P_{in}/P_{out})$':'$\\alpha = \\frac{10}{L}\\log(P_{in}/P_{out}$';
+ te.style.opacity=(p>.42&&p<.62)?1:0;te.textContent=isFix?'Fixed: added the closing ) on line 7. It compiles.':'! Missing ) inserted, line 7';te.classList.toggle('ok',isFix);
+ const cIn=p>.62&&p<.82;c1.style.opacity=cIn?1:0;c2.style.opacity=cIn?1:0;c1.style.transform=`translate(${Math.sin(p*60)*20}px,0)`;c2.style.transform=`translate(${Math.cos(p*50)*24}px,${Math.sin(p*30)*8}px)`;
+ const mIn=eo(R(p,.84,.9));S(mini,mIn,`scale(${mix(.8,1,mIn)})`);const tp=p<.9?'ieee':p<.94?'elsevier':p<.97?'springer':'thesis';if(tp!==lastTpl&&mIn>0){lastTpl=tp;setT(mp,tp)}
+ const st=p<.2?0:p<.42?1:p<.62?2:p<.83?3:4;if(st!==sst){sst=st;sh.textContent=heads[st];sps.forEach((e,k)=>e.classList.toggle('on',k===st))}}
+function loop(){drawStory();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script>
+</body>
+</html>
