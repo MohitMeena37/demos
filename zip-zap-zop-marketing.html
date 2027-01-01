@@ -121,7 +121,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 <main id="top">
 <section class="hero wrap" data-s="0">
   <h1 class="rv">Brands that sound like <em>themselves.</em></h1>
-  <div class="row"><p class="fade">A creative marketing studio from Kolkata. Strategy, content, campaigns and the websites that carry them, for 100+ brands in India and abroad.</p><small class="fade">Tap anywhere to pass the spark</small></div>
+  <div class="row"><p class="fade">A creative marketing studio from Kolkata. Strategy, content, campaigns and the websites that carry them, for 100+ brands in India and abroad.</p><small class="fade">Tap anywhere to light the ribbon</small></div>
 </section>
 
 <section class="mani wrap" data-s="1">
@@ -206,30 +206,37 @@ R.setPixelRatio(Math.min(devicePixelRatio,small?1.6:2));R.outputColorSpace=THREE
 const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(R),.03).texture;
 const cam=new THREE.PerspectiveCamera(small?44:32,1,.1,100);cam.position.set(0,0,12);
 const key=new THREE.DirectionalLight(0xfff0dc,2.2);key.position.set(-4,5,6);scene.add(key);const rim=new THREE.DirectionalLight(0x8a9bff,2);rim.position.set(5,-2,-4);scene.add(rim);
-/* the silk ribbon: one continuous strip looping three times, the zip zap zop circle */
-const N=small?360:620,W=small?.34:.3;
-const pos=new Float32Array(N*2*3),col=new Float32Array(N*2*3),uv=new Float32Array(N*2*2),idx=[];
-for(let i=0;i<N;i++){const a=i*2,b=i*2+1;uv.set([i/(N-1),0],a*2);uv.set([i/(N-1),1],b*2);if(i<N-1)idx.push(a,b,a+2,b,b+2,a+2)}
-const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));geo.setIndex(idx);
-const silk=new THREE.MeshPhysicalMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.28,metalness:.08,clearcoat:1,clearcoatRoughness:.18,sheen:1,sheenRoughness:.35,sheenColor:new THREE.Color(0xffe2c4),iridescence:.35,iridescenceIOR:1.3});
+/* the silk ribbon: one long strip of fabric drifting through the page.
+   A slow wave travels along it, it folds and shows its other side, the ends taper like a brush stroke. */
+const N=small?360:560,W=small?.5:.46,LEN=small?7.5:8.6;
+const pos=new Float32Array(N*2*3),col=new Float32Array(N*2*3),au=new Float32Array(N*2),av=new Float32Array(N*2),idx=[];
+for(let i=0;i<N;i++){au[i*2]=au[i*2+1]=i/(N-1);av[i*2]=0;av[i*2+1]=1;if(i<N-1){const a=i*2,b=i*2+1;idx.push(a,b,a+2,b,b+2,a+2)}}
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.setAttribute('aU',new THREE.BufferAttribute(au,1));geo.setAttribute('aV',new THREE.BufferAttribute(av,1));geo.setIndex(idx);
+const U={uHead:{value:-.2},uAmp:{value:0}};
+const silk=new THREE.MeshPhysicalMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.38,metalness:0,clearcoat:.55,clearcoatRoughness:.3,sheen:1,sheenRoughness:.35,sheenColor:new THREE.Color(0xfff1e0),iridescence:.18,iridescenceIOR:1.2});
+silk.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+ sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aU;attribute float aV;varying float vU;varying float vV;').replace('#include <begin_vertex>','#include <begin_vertex>\nvU=aU;vV=aV;');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uHead;uniform float uAmp;varying float vU;varying float vV;')
+  .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat dd=vU-uHead;float glow=exp(-dd*dd*700.)+exp(-max(0.,-dd)*18.)*step(dd,0.)*.25;totalEmissiveRadiance+=vec3(1.,.86,.66)*glow*uAmp;')};
 const ribbon=new THREE.Mesh(geo,silk);const rg=new THREE.Group();rg.add(ribbon);scene.add(rg);
-const PAL={base:[[0xf5a524],[0xf06f8f],[0x6c7bff]],svc:[0xf5a524,0xf06f8f,0x6c7bff,0x7fe0c4]};
+const PAL={svc:[0xf5a524,0xf06f8f,0x6c7bff,0x7fe0c4]};
 const cA=new THREE.Color(0xf5a524),cB=new THREE.Color(0xf06f8f),cC=new THREE.Color(0x6c7bff),tint=new THREE.Color(0xffffff);let tintK=0,tintT=0;
-function curve(t,tm,out){const k=3,r=1+.42*Math.cos(k*t+tm*.35);const w1=Math.sin(t*2+tm*.6)*.12,w2=Math.cos(t*5-tm*.8)*.06;out.set((r*Math.cos(t))*2.3+w1,(r*Math.sin(t))*1.55+w2,Math.sin(k*t+tm*.35)*1.05+Math.sin(t*4+tm)*.1);return out}
-const P=[...Array(N)].map(()=>new THREE.Vector3()),T=new THREE.Vector3(),Nn=new THREE.Vector3(),B=new THREE.Vector3(),up=new THREE.Vector3(0,0,1),tmp=new THREE.Vector3();
-function build(tm){for(let i=0;i<N;i++)curve(i/(N)*Math.PI*2,tm,P[i]);
- for(let i=0;i<N;i++){const p=P[i],q=P[(i+1)%N],o=P[(i-1+N)%N];T.subVectors(q,o).normalize();const tw=i/N*Math.PI*6+tm*.9;tmp.set(Math.cos(tw),Math.sin(tw),0);Nn.crossVectors(T,up).normalize();B.crossVectors(T,Nn).normalize();
-  const dir=Nn.multiplyScalar(Math.cos(tw)).add(B.multiplyScalar(Math.sin(tw))).normalize();const w=W*(.75+.25*Math.sin(i/N*Math.PI*6+tm*.5));
-  pos[i*6]=p.x+dir.x*w;pos[i*6+1]=p.y+dir.y*w;pos[i*6+2]=p.z+dir.z*w;pos[i*6+3]=p.x-dir.x*w;pos[i*6+4]=p.y-dir.y*w;pos[i*6+5]=p.z-dir.z*w;
-  const f=i/N*3;const c=f<1?cA.clone().lerp(cB,f):f<2?cB.clone().lerp(cC,f-1):cC.clone().lerp(cA,f-2);c.lerp(tint,tintK);col.set([c.r,c.g,c.b,c.r,c.g,c.b],i*6)}
+function curve(f,tm,out){const x=(f-.5)*LEN;
+ out.set(x,Math.sin(f*5.2-tm*.42)*.62+Math.sin(f*2.1+tm*.23)*.38,Math.cos(f*4.1-tm*.36)*1.1+Math.sin(f*1.3+tm*.2)*.4);return out}
+const P=[...Array(N)].map(()=>new THREE.Vector3()),TT=[...Array(N)].map(()=>new THREE.Vector3()),NR=[...Array(N)].map(()=>new THREE.Vector3());
+const ax=new THREE.Vector3(),q=new THREE.Quaternion(),d=new THREE.Vector3(),cc=new THREE.Color();
+function build(tm){for(let i=0;i<N;i++)curve(i/(N-1),tm,P[i]);
+ for(let i=0;i<N;i++)TT[i].subVectors(P[Math.min(N-1,i+1)],P[Math.max(0,i-1)]).normalize();
+ NR[0].set(0,1,0).sub(d.copy(TT[0]).multiplyScalar(TT[0].y)).normalize();
+ for(let i=1;i<N;i++){ax.crossVectors(TT[i-1],TT[i]);const l=ax.length();NR[i].copy(NR[i-1]);if(l>1e-7){q.setFromAxisAngle(ax.multiplyScalar(1/l),Math.asin(Math.min(1,l)));NR[i].applyQuaternion(q)}NR[i].sub(d.copy(TT[i]).multiplyScalar(NR[i].dot(TT[i]))).normalize()}
+ for(let i=0;i<N;i++){const f=i/(N-1);const ang=f*Math.PI*1.6+Math.sin(f*3.4-tm*.3)*1.15;q.setFromAxisAngle(TT[i],ang);d.copy(NR[i]).applyQuaternion(q);
+  const w=W*Math.min(1,f/.16)**.7*Math.min(1,(1-f)/.16)**.7*(1+Math.sin(f*7-tm*.5)*.12);const p=P[i];
+  pos[i*6]=p.x+d.x*w;pos[i*6+1]=p.y+d.y*w;pos[i*6+2]=p.z+d.z*w;pos[i*6+3]=p.x-d.x*w;pos[i*6+4]=p.y-d.y*w;pos[i*6+5]=p.z-d.z*w;
+  const g=f*2;if(g<1)cc.copy(cA).lerp(cB,g);else cc.copy(cB).lerp(cC,g-1);cc.lerp(tint,tintK);col.set([cc.r,cc.g,cc.b,cc.r,cc.g,cc.b],i*6)}
  geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;geo.computeVertexNormals()}
-/* the spark that runs along the ribbon */
-const gt=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.2,'rgba(255,220,160,.9)');g.addColorStop(1,'rgba(255,160,80,0)');x.fillStyle=g;x.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
-const spark=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));spark.scale.setScalar(.7);rg.add(spark);
-const trail=[...Array(22)].map((_,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.55*(1-i/22)}));s.scale.setScalar(.45*(1-i/26));rg.add(s);return s});
-const dust=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array([...Array(small?160:320)].flatMap(()=>[(Math.random()-.5)*18,(Math.random()-.5)*12,(Math.random()-.5)*8-2])),3)),new THREE.PointsMaterial({size:.03,color:0xf3efe8,transparent:true,opacity:.35,depthWrite:false}));scene.add(dust);
-let sparkU=0,sparkV=.06,flashes=[];
-addEventListener('zz:tap',()=>{sparkV=.55;for(let i=0;i<18;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));s.scale.setScalar(.22);s.position.copy(spark.position);s.userData={v:new THREE.Vector3((Math.random()-.5)*4,(Math.random()-.5)*4,(Math.random()-.5)*4),l:1};rg.add(s);flashes.push(s)}});
+const dust=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array([...Array(small?160:320)].flatMap(()=>[(Math.random()-.5)*18,(Math.random()-.5)*12,(Math.random()-.5)*8-2])),3)),new THREE.PointsMaterial({size:.03,color:0xf3efe8,transparent:true,opacity:.3,depthWrite:false}));scene.add(dust);
+let headP=-.2,amp=0;
+addEventListener('zz:tap',()=>{headP=-.05;amp=2.2});
 /* three sample products for the work chapters */
 function lathe(pts,m){return new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),64),m)}
 function clayTex(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle='#b8653f';x.fillRect(0,0,512,256);for(let i=0;i<2200;i++){x.fillStyle=`rgba(${Math.random()<.5?'60,25,10':'230,160,120'},${Math.random()*.12})`;x.fillRect(Math.random()*512,Math.random()*256,2,2)}for(let y=0;y<256;y+=9){x.fillStyle='rgba(80,35,15,.12)';x.fillRect(0,y,512,2)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
@@ -246,18 +253,16 @@ const products=[];
 products.forEach(p=>{p.scale.setScalar(.001);p.userData.s=0;scene.add(p)});
 const rs=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};addEventListener('resize',rs);rs();
 /* where the ribbon sits in each section */
-const L=small?[[.3,2.5,.5,0],[.2,-1.2,.75,0],[.9,-3.3,.34,0],[0,1.6,.55,1],[1.15,3.25,.3,0],[0,2.6,.55,0]]:[[2.6,.5,.95,0],[1.6,-.2,1.15,0],[3.4,.3,.75,0],[1.9,.1,.7,1],[4.3,-2.55,.45,0],[0,2.35,.62,0]];
-const cur={x:L[0][0],y:L[0][1],s:L[0][2],sx:1};let t=0,last=performance.now(),vis=true,hist=[];
+const L=small?[[.2,-3,.55,0],[.2,-1.2,.75,0],[.9,-3.3,.34,0],[0,1.6,.55,1],[.6,-3.2,.35,0],[.2,-1.7,.5,0]]:[[3.3,.45,.9,0],[2.2,-.5,1,0],[3.6,.4,.7,0],[2.2,.2,.62,1],[4.4,-2.6,.42,0],[2.3,2.3,.45,0]];
+const cur={x:L[0][0],y:L[0][1],s:L[0][2],sx:1};let t=0,last=performance.now(),vis=true,mxs=0,mys=0;
 document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis){last=performance.now();loop()}});
 addEventListener('zz:svc',()=>{const k=ZZ.svc>=0?ZZ.svc:(ZZ.hover>=0?ZZ.hover:-1);if(k>=0){tint.setHex(PAL.svc[k]);tintT=.62}else tintT=0});
 const lerp=(a,b,k)=>a+(b-a)*k;
-function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;if(!reduce)t+=dt;const k=reduce?1:1-Math.pow(.02,dt);
+function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;if(!reduce)t+=dt;const k=reduce?1:1-Math.pow(.08,dt);
  const s=ZZ.sec,l=L[s];const cul=s===4;cur.x=lerp(cur.x,l[0],k);cur.y=lerp(cur.y,l[1],k);cur.s=lerp(cur.s,l[2],k);cur.sx=lerp(cur.sx,1,k);
  tintK=lerp(tintK,tintT,k);build(t);
- rg.position.set(cur.x+ZZ.mouse.x*.5,cur.y-ZZ.mouse.y*.3,0);rg.scale.set(cur.s*cur.sx,cur.s,cur.s);rg.rotation.set(-.35+ZZ.mouse.y*.25+0,ZZ.mouse.x*.35+Math.sin(t*.15)*.2,Math.sin(t*.1)*.1+(s===3?t*.2:0));
- sparkV=lerp(sparkV,.06,dt*1.2);sparkU=(sparkU+sparkV*dt)%1;const sp=curve(sparkU*Math.PI*2,t,new THREE.Vector3());spark.position.copy(sp);spark.scale.setScalar(.55+Math.sin(t*30)*.08+sparkV);
- hist.unshift(sp.clone());if(hist.length>30)hist.pop();trail.forEach((tr,i)=>{const h=hist[Math.min(hist.length-1,i+1)];if(h)tr.position.copy(h)});
- for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.position.addScaledVector(f.userData.v,dt);f.userData.l-=dt*1.4;f.material.opacity=Math.max(0,f.userData.l);if(f.userData.l<=0){rg.remove(f);flashes.splice(i,1)}}
+ rg.position.set(cur.x+mxs*.35,cur.y-mys*.2,0);rg.scale.set(cur.s*cur.sx,cur.s,cur.s);mxs=lerp(mxs,ZZ.mouse.x,1-Math.pow(.05,dt));mys=lerp(mys,ZZ.mouse.y,1-Math.pow(.05,dt));rg.rotation.set(-.25+mys*.16,-.35+mxs*.16+Math.sin(t*.07)*.12,.32+Math.sin(t*.05)*.05);
+ if(headP<1.2){headP+=dt*.75}amp=lerp(amp,0,1-Math.pow(.4,dt));U.uHead.value=headP;U.uAmp.value=amp;
  dust.rotation.y=t*.01;dust.position.y=Math.sin(t*.2)*.1;
  products.forEach((p,i)=>{const on=s===3&&ZZ.work===i;p.userData.s=lerp(p.userData.s,on?(small?.85:1.15):0,1-Math.pow(.01,dt));p.scale.setScalar(Math.max(.001,p.userData.s));p.visible=p.userData.s>.01;p.position.x=small?0:1.9;if(small)p.position.y=(i===1?-1.3:i===0?-.8:-.5)+1.6;p.rotation.y=t*.4+ZZ.mouse.x*.6;p.rotation.x=-.15+ZZ.mouse.y*.2;
   if(p.userData.steam)p.userData.steam.forEach((st,j)=>{const ph=(t*.35+j/3)%1;st.position.y=1.5+ph*1.4;st.material.opacity=.22*(1-ph);st.scale.setScalar(1+ph*.8)})});
