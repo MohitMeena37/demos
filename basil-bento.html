@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Basil, made for the kid and the parent</title>
+<meta name="theme-color" content="#fbf5ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233f7d4e'/%3E%3Cpath d='M16 7c6 3 7 11 0 18-7-7-6-15 0-18z' fill='%23fbf5ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf5ea;--basil:#3f7d4e;--sun:#ffc94a;--sky:#8ec9e8;--blush:#f3a3a0;--ink:#2b2a28;--steel:#c7ccd1;--mute:rgba(43,42,40,.64);--faint:rgba(43,42,40,.4);--line:rgba(43,42,40,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--cream);-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .6s}
+body.parent{background:#f3f1ec}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--basil);outline-offset:3px}
+.B{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,4vw,48px)}
+.top .mk{font-family:"Bricolage Grotesque";font-weight:800;font-size:26px;color:var(--basil);letter-spacing:-.02em}
+.mode{display:flex;background:#fff;border-radius:40px;padding:4px;box-shadow:0 4px 18px rgba(43,42,40,.1);position:relative}
+.mode button{position:relative;z-index:1;padding:9px 18px;border-radius:40px;font-weight:700;font-size:14px;transition:color .4s}
+.mode i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:40px;background:var(--basil);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.mode button.on{color:#fff}
+body.parent .mode i{transform:translateX(100%)}
+.wrap{width:min(1260px,100% - 2*clamp(18px,4vw,48px));margin-inline:auto}
+.fade{opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s}.fade.in{opacity:1;transform:none}
+.k,.p{transition:opacity .4s}
+body:not(.parent) .p{display:none}body.parent .k{display:none}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding-top:90px}
+.hero h1{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(46px,6.6vw,108px);line-height:.95;letter-spacing:-.035em}
+.hero h1 .hl{color:var(--basil)}
+body.parent .hero h1{font-weight:600;letter-spacing:-.025em}
+.hero p{color:var(--mute);max-width:40ch;margin-top:20px}
+.btn{display:inline-block;margin-top:28px;background:var(--ink);color:var(--cream);padding:15px 26px;border-radius:40px;font-weight:700;font-size:15px;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px);background:var(--basil)}
+.boxwrap{position:relative;aspect-ratio:1.05;max-height:74svh;width:100%}
+.boxwrap svg{width:100%;height:100%;overflow:visible}
+.spec{position:absolute;font-size:13px;font-weight:700;background:#fff;border-radius:30px;padding:6px 12px;box-shadow:0 6px 18px rgba(43,42,40,.12);opacity:0;transform:scale(.8);transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1)}
+body.parent .spec{opacity:1;transform:none}
+.doodle{position:absolute;font-family:"Bricolage Grotesque";font-weight:800;font-size:15px;color:var(--basil);opacity:1;transition:opacity .4s}
+body.parent .doodle{opacity:0}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:96px}.boxwrap{order:-1;max-height:46svh;width:min(100%,460px);margin:0 auto}}
+
+/* a day with basil */
+.day{position:relative;height:620vh}
+.day .pin{position:sticky;top:0;height:100svh;overflow:hidden;transition:background .6s}
+.sky{position:absolute;inset:0;transition:background 1s}
+.sunarc{position:absolute;left:50%;top:10%;width:min(1100px,110vw);height:auto;transform:translateX(-50%)}
+.clock{position:absolute;left:clamp(18px,4vw,48px);top:clamp(84px,12vh,120px);z-index:3}
+.clock b{display:block;font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(56px,9vw,140px);line-height:.9;letter-spacing:-.04em}
+.clock span{font-weight:700;font-size:15px}
+.moment{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(36px,9vh,100px);z-index:3;width:min(34ch,calc(100vw - 36px))}
+.moment h3{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(28px,3vw,44px);line-height:1;letter-spacing:-.02em}
+.moment p{color:var(--mute);margin-top:8px}
+.prod{position:absolute;left:62%;top:56%;width:min(360px,60vw);transform:translate(-50%,-50%)}
+.prod svg{width:100%;height:auto;overflow:visible}
+@media (max-width:860px){.prod{left:50%;top:52%;width:62vw}}
+
+/* builder */
+.build{padding:clamp(90px,15vh,170px) 0}
+.build h2,.fam h2{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(40px,5.4vw,88px);line-height:.95;letter-spacing:-.035em;max-width:14ch}
+.build h2 .hl,.fam h2 .hl{color:var(--basil)}
+.bgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);margin-top:46px;align-items:center}
+.foods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.food{background:#fff;border-radius:18px;padding:14px 8px;text-align:center;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(43,42,40,.08);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.food:active{transform:scale(.92)}
+.food svg{width:54px;height:40px;display:block;margin:0 auto 6px}
+.packbar{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.packbar .btn{margin-top:0}
+.msg{font-weight:700;color:var(--basil);min-height:1.5em}
+.groups{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.groups span{font-size:13px;font-weight:700;padding:5px 11px;border-radius:20px;background:#fff;color:var(--faint);transition:all .3s}
+.groups span.on{background:var(--basil);color:#fff}
+.bbox svg{width:100%;height:auto;overflow:visible}
+@media (max-width:860px){.bgrid{grid-template-columns:1fr}.bbox{order:-1}}
+.fam{padding:clamp(80px,14vh,150px) 0;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px);margin-top:46px}
+.cols div{border-top:3px solid var(--ink);padding-top:14px}
+.cols b{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(38px,4vw,60px);line-height:1;display:block;letter-spacing:-.03em}
+.cols p{color:var(--mute);margin-top:8px;font-size:15.5px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.end{min-height:76svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--basil);color:var(--cream);padding:100px 18px}
+.end h2{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(50px,9vw,150px);line-height:.9;letter-spacing:-.04em}
+.end .btn{background:var(--sun);color:var(--ink)}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px clamp(18px,4vw,48px);font-size:12.5px;color:var(--faint)}
+@media (prefers-reduced-motion:reduce){.fade{transition:none;transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<header class="top"><a class="mk" href="#">basil</a><div class="mode" role="group" aria-label="Who is looking"><i></i><button class="on" id="mk">For kids</button><button id="mp">For parents</button></div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="stl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f3"/><stop offset=".5" stop-color="#c7ccd1"/><stop offset="1" stop-color="#9aa2aa"/></linearGradient>
+ <symbol id="f-roti" viewBox="0 0 60 44"><ellipse cx="30" cy="22" rx="26" ry="18" fill="#e9c27b"/><circle cx="20" cy="18" r="3" fill="#b9843d"/><circle cx="36" cy="26" r="2.6" fill="#b9843d"/><circle cx="32" cy="14" r="2" fill="#b9843d"/></symbol>
+ <symbol id="f-apple" viewBox="0 0 60 44"><path d="M18 14c8-6 16-2 24 0 10 3 10 24-12 26C8 38 8 20 18 14z" fill="#e8553e"/><path d="M30 12c0-6 4-9 8-10" stroke="#3f7d4e" stroke-width="3" fill="none"/></symbol>
+ <symbol id="f-dal" viewBox="0 0 60 44"><ellipse cx="30" cy="24" rx="24" ry="16" fill="#f2b33d"/><ellipse cx="24" cy="20" rx="6" ry="3" fill="#ffd77a"/></symbol>
+ <symbol id="f-idli" viewBox="0 0 60 44"><ellipse cx="20" cy="24" rx="15" ry="11" fill="#fffaf0" stroke="#e6dcc8" stroke-width="2"/><ellipse cx="40" cy="22" rx="15" ry="11" fill="#fffaf0" stroke="#e6dcc8" stroke-width="2"/></symbol>
+ <symbol id="f-cuc" viewBox="0 0 60 44"><circle cx="18" cy="22" r="12" fill="#7fb36a"/><circle cx="18" cy="22" r="8" fill="#d9eec6"/><circle cx="40" cy="22" r="12" fill="#7fb36a"/><circle cx="40" cy="22" r="8" fill="#d9eec6"/></symbol>
+ <symbol id="f-nut" viewBox="0 0 60 44"><ellipse cx="18" cy="22" rx="8" ry="11" fill="#c98b4e" transform="rotate(-20 18 22)"/><ellipse cx="32" cy="20" rx="8" ry="11" fill="#b87a3f" transform="rotate(15 32 20)"/><ellipse cx="44" cy="25" rx="7" ry="10" fill="#c98b4e"/></symbol>
+</defs></svg>
+
+<main>
+<section class="hero wrap">
+  <div>
+    <h1 class="B"><span class="k">Lunch that feels like <span class="hl">a little adventure.</span></span><span class="p">Steel inside. <span class="hl">Nothing to worry about.</span></span></h1>
+    <p class="k">Bentos, bottles and snack boxes that kids actually want to open. Tap the box and see what is inside today.</p>
+    <p class="p">304 grade stainless steel, leak proof lids and food safe silicone. Every Basil product has two users, and this view is for you.</p>
+    <a class="btn" href="#build"><span class="k">Pack a lunch</span><span class="p">See what it is made of</span></a>
+  </div>
+  <div class="boxwrap" id="boxwrap">
+    <svg viewBox="0 0 520 500" id="hbox" aria-label="A Basil bento box">
+      <ellipse cx="260" cy="440" rx="200" ry="22" fill="rgba(43,42,40,.12)"/>
+      <rect x="60" y="90" width="400" height="330" rx="46" fill="url(#stl)"/>
+      <rect x="80" y="110" width="360" height="290" rx="32" fill="#f4f6f7"/>
+      <g id="cmp"><rect x="96" y="126" width="160" height="128" rx="22" fill="#fff"/><rect x="268" y="126" width="156" height="128" rx="22" fill="#fff"/><rect x="96" y="266" width="100" height="118" rx="22" fill="#fff"/><rect x="208" y="266" width="216" height="118" rx="22" fill="#fff"/></g>
+      <g id="hfood"></g>
+      <g id="lid"><rect x="54" y="84" width="412" height="342" rx="50" fill="#3f7d4e"/><rect x="74" y="104" width="372" height="302" rx="36" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3"/><text x="260" y="268" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="56" fill="#fbf5ea">basil</text><circle cx="110" cy="255" r="14" fill="#ffc94a"/><circle cx="410" cy="255" r="14" fill="#ffc94a"/></g>
+    </svg>
+    <span class="spec" style="left:2%;top:14%">304 grade steel</span><span class="spec" style="right:0;top:26%">Leak proof lid</span><span class="spec" style="left:6%;bottom:14%">Food safe silicone</span><span class="spec" style="right:6%;bottom:6%">Dishwasher safe</span>
+    <span class="doodle" style="left:4%;top:8%">tap me!</span><span class="doodle" style="right:4%;bottom:10%">yum</span>
+  </div>
+</section>
+
+<section class="day" id="day">
+  <div class="pin" id="dpin">
+    <div class="sky" id="sky"></div>
+    <svg class="sunarc" viewBox="0 0 1100 420" aria-hidden="true"><path id="arc" d="M60 400 Q550 -120 1040 400" fill="none" stroke="rgba(43,42,40,.15)" stroke-width="2" stroke-dasharray="4 10"/><circle id="sun" r="30" fill="#ffc94a"/></svg>
+    <div class="clock"><b id="clk">7:00</b><span id="ampm">in the morning</span></div>
+    <div class="prod" id="prod" aria-hidden="true"></div>
+    <div class="moment"><h3 id="mh">Breakfast, fast</h3><p id="mp2"><span class="k">A cup that does not spill when the bus is honking.</span><span class="p">Double walled so milk stays warm, with a lid a four year old can close.</span></p></div>
+  </div>
+</section>
+
+<section class="build wrap" id="build">
+  <h2 class="B fade"><span class="k">Pack it <span class="hl">yourself.</span></span><span class="p">Balanced, <span class="hl">without a lecture.</span></span></h2>
+  <div class="bgrid">
+    <div>
+      <div class="foods" id="foods">
+        <button class="food" data-f="roti" data-g="grain"><svg><use href="#f-roti"/></svg>Roti</button>
+        <button class="food" data-f="idli" data-g="grain"><svg><use href="#f-idli"/></svg>Idli</button>
+        <button class="food" data-f="dal" data-g="protein"><svg><use href="#f-dal"/></svg>Dal</button>
+        <button class="food" data-f="nut" data-g="protein"><svg><use href="#f-nut"/></svg>Nuts</button>
+        <button class="food" data-f="apple" data-g="fruit"><svg><use href="#f-apple"/></svg>Apple</button>
+        <button class="food" data-f="cuc" data-g="veg"><svg><use href="#f-cuc"/></svg>Cucumber</button>
+      </div>
+      <div class="groups"><span data-g="grain">Grain</span><span data-g="protein">Protein</span><span data-g="fruit">Fruit</span><span data-g="veg">Veg</span></div>
+      <div class="packbar"><button class="btn" id="pack">Close the lid</button><button id="clear" style="font-weight:700;border-bottom:2px solid">Empty it</button></div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+    <div class="bbox"><svg viewBox="0 0 520 440" id="bb"><rect x="60" y="40" width="400" height="330" rx="46" fill="url(#stl)"/><rect x="80" y="60" width="360" height="290" rx="32" fill="#f4f6f7"/><g id="slots"><rect x="96" y="76" width="160" height="128" rx="22" fill="#fff"/><rect x="268" y="76" width="156" height="128" rx="22" fill="#fff"/><rect x="96" y="216" width="100" height="118" rx="22" fill="#fff"/><rect x="208" y="216" width="216" height="118" rx="22" fill="#fff"/></g><g id="bfood"></g><g id="blid" style="transform:translateY(-520px);opacity:0;transition:transform .8s cubic-bezier(.3,1.3,.5,1),opacity .3s"><rect x="54" y="34" width="412" height="342" rx="50" fill="#f3a3a0"/><text x="260" y="222" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="52" fill="#fbf5ea">packed!</text></g></svg></div>
+  </div>
+</section>
+
+<section class="fam wrap">
+  <h2 class="B fade">Loved by kids. <span class="hl">Trusted by parents.</span></h2>
+  <div class="cols">
+    <div class="fade"><b>1.5 lakh+</b><p>families packing Basil every school morning.</p></div>
+    <div class="fade"><b>304</b><p>grade stainless steel, nothing leaching into the food.</p></div>
+    <div class="fade"><b>2 users</b><p>in every product, the child who uses it and the parent who buys it.</p></div>
+  </div>
+</section>
+
+<section class="end">
+  <h2>Make every<br>lunch a story.</h2>
+  <a class="btn" href="#build">Start packing</a>
+</section>
+</main>
+<footer><span>Basil, Bengaluru</span><span>A concept site made by The Beyond Horizon. Product details shown are sample.</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),R=(p,a,b)=>clamp((p-a)/(b-a),0,1),eo=t=>1-Math.pow(1-t,3),mix=(a,b,t)=>a+(b-a)*t;
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.2});
+setTimeout(()=>document.querySelectorAll('.fade').forEach(el=>obs.observe(el)),100);
+let lenis;try{if(!reduce){lenis=new Lenis({lerp:.09});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length>1){e.preventDefault();lenis.scrollTo(h)}}))}}catch(e){}
+/* mode */
+const mk=document.getElementById('mk'),mpb=document.getElementById('mp');function setMode(p){document.body.classList.toggle('parent',p);mk.classList.toggle('on',!p);mpb.classList.toggle('on',p);mk.setAttribute('aria-pressed',!p);mpb.setAttribute('aria-pressed',p)}mk.onclick=()=>setMode(false);mpb.onclick=()=>setMode(true);
+/* hero box: lid pops open and food jumps in */
+const lid=document.getElementById('lid'),hfood=document.getElementById('hfood');const HF=[['roti',176,190,1.9],['apple',346,190,1.8],['dal',146,325,1.1],['cuc',316,325,2]];let open=false;
+function fillHero(){hfood.innerHTML=HF.map(([f,x,y,s],i)=>`<use href="#f-${f}" x="${x-30*s}" y="${y-22*s}" width="${60*s}" height="${44*s}" style="transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .6s ${.25+i*.12}s cubic-bezier(.3,1.6,.5,1) forwards"/>`).join('')}
+const st=document.createElement('style');st.textContent='@keyframes pop{from{opacity:0;transform:scale(.2) translateY(-40px)}to{opacity:1;transform:none}}';document.head.appendChild(st);
+function toggle(){open=!open;lid.style.transition='transform .8s cubic-bezier(.3,1.3,.5,1)';lid.style.transformOrigin='260px 84px';lid.style.transform=open?'translate(0,-230px) rotate(-8deg)':'none';if(open)fillHero()}
+document.getElementById('boxwrap').addEventListener('click',toggle);setTimeout(()=>{if(!open)toggle()},1400);
+/* day */
+const M=[[0,'7:00','in the morning','Breakfast, fast','cup','#fff5dc'],[.18,'9:30','at school','Water break','bottle','#e8f4fb'],[.36,'1:00','in the afternoon','Lunch with friends','bento','#fff0d9'],[.56,'4:30','after school','Snack in the park','snack','#eaf5e6'],[.76,'8:00','at night','Dinner at home','plate','#1f2340']];
+const PS={cup:'<svg viewBox="0 0 300 300"><rect x="80" y="70" width="140" height="180" rx="30" fill="#8ec9e8"/><rect x="70" y="52" width="160" height="34" rx="14" fill="#3f7d4e"/><path d="M220 120 q50 0 50 40 q0 40 -50 40" stroke="#8ec9e8" stroke-width="18" fill="none"/><circle cx="150" cy="160" r="26" fill="#ffc94a"/></svg>',
+ bottle:'<svg viewBox="0 0 300 300"><rect x="100" y="60" width="100" height="210" rx="40" fill="#f3a3a0"/><rect x="118" y="30" width="64" height="40" rx="12" fill="#3f7d4e"/><rect x="100" y="150" width="100" height="40" fill="#fbf5ea"/><text x="150" y="177" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="20" fill="#3f7d4e">basil</text></svg>',
+ bento:'<svg viewBox="0 0 300 300"><rect x="30" y="70" width="240" height="180" rx="30" fill="url(#stl)"/><rect x="44" y="84" width="212" height="152" rx="20" fill="#fff"/><use href="#f-roti" x="50" y="92" width="100" height="70"/><use href="#f-apple" x="150" y="92" width="100" height="70"/><use href="#f-dal" x="50" y="162" width="90" height="66"/><use href="#f-cuc" x="150" y="162" width="100" height="66"/></svg>',
+ snack:'<svg viewBox="0 0 300 300"><rect x="70" y="110" width="160" height="120" rx="26" fill="#ffc94a"/><rect x="60" y="92" width="180" height="32" rx="14" fill="#3f7d4e"/><use href="#f-nut" x="90" y="140" width="120" height="80"/></svg>',
+ plate:'<svg viewBox="0 0 300 300"><circle cx="150" cy="160" r="110" fill="#fbf5ea"/><circle cx="150" cy="160" r="84" fill="none" stroke="#e7ddc9" stroke-width="4"/><use href="#f-idli" x="80" y="110" width="140" height="100"/><circle cx="230" cy="60" r="20" fill="#f3f1ec"/></svg>'};
+const MK={cup:['A cup that does not spill when the bus is honking.','Double walled so milk stays warm, with a lid a four year old can close.'],bottle:['A bottle with their name on it, so it comes home.','Leak proof, one hand flip lid, and a label panel you can write on.'],bento:['Four little rooms so nothing touches anything.','Steel compartments, no plastic touching hot food, sealed so the dal stays put.'],snack:['Crunchy stays crunchy until the swing.','Airtight snack box sized for small hands and small portions.'],plate:['A plate shaped for sharing stories at dinner.','Divided steel plate, rounded edges, safe for the dishwasher.']};
+const day=document.getElementById('day'),sky=document.getElementById('sky'),arc=document.getElementById('arc'),sun=document.getElementById('sun'),clk=document.getElementById('clk'),ampm=document.getElementById('ampm'),mh=document.getElementById('mh'),mp2=document.getElementById('mp2'),prod=document.getElementById('prod'),dpin=document.getElementById('dpin');const aL=arc.getTotalLength();let cm=-1;
+function drawDay(t){const b=day.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;const p=clamp(-b.top/(day.offsetHeight-innerHeight),0,1);const pt=arc.getPointAtLength(p*aL);sun.setAttribute('cx',pt.x);sun.setAttribute('cy',pt.y);sun.setAttribute('fill',p>.76?'#f1f1e6':'#ffc94a');
+ let i=0;M.forEach((m,k)=>{if(p>=m[0])i=k});if(i!==cm){cm=i;const m=M[i];clk.textContent=m[1];ampm.textContent=m[2];mh.textContent=m[3];prod.innerHTML=PS[m[4]];prod.animate([{opacity:0,transform:'translate(-50%,-40%) scale(.7) rotate(-8deg)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)'}],{duration:700,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'both'});mp2.innerHTML=`<span class="k">${MK[m[4]][0]}</span><span class="p">${MK[m[4]][1]}</span>`;dpin.style.background=m[5];document.querySelectorAll('.day .clock, .day .moment').forEach(e=>e.style.color=i===4?'#fbf5ea':'');mh.style.color=i===4?'#fbf5ea':''}
+ prod.style.marginTop=Math.sin(t*1.6)*6+'px'}
+/* builder */
+const SL=[[176,140,1.9],[346,140,1.8],[146,275,1.1],[316,275,2]];let packed=[];const bfood=document.getElementById('bfood'),blid=document.getElementById('blid'),msg=document.getElementById('msg'),gEls=[...document.querySelectorAll('.groups span')];
+function render(){bfood.innerHTML=packed.map((f,i)=>{const [x,y,s]=SL[i];return `<use href="#f-${f.f}" x="${x-30*s}" y="${y-22*s}" width="${60*s}" height="${44*s}" style="transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both"/>`}).join('');const gs=new Set(packed.map(f=>f.g));gEls.forEach(e=>e.classList.toggle('on',gs.has(e.dataset.g)))}
+document.querySelectorAll('.food').forEach(b=>b.addEventListener('click',()=>{if(blid.style.transform==='translateY(0px)')return;if(packed.length>=4){msg.textContent='All four rooms are full. Close the lid or empty it.';return}packed.push({f:b.dataset.f,g:b.dataset.g});msg.textContent='';render()}));
+document.getElementById('pack').onclick=()=>{if(!packed.length){msg.textContent='Add something first.';return}blid.style.opacity=1;blid.style.transform='translateY(0px)';const gs=new Set(packed.map(f=>f.g)).size;msg.textContent=gs===4?'Packed, with all four food groups. Nice.':`Packed, with ${gs} of 4 food groups.`};
+document.getElementById('clear').onclick=()=>{packed=[];blid.style.transform='translateY(-520px)';blid.style.opacity=0;msg.textContent='';render()};
+function loop(now){drawDay(now/1000);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script>
+</body>
+</html>
